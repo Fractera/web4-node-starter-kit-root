@@ -67,9 +67,10 @@ export function postWords(post: Post, lang: string): PostWords {
   }
 }
 
-export const BLOG_UI: Record<string, { minRead: string; read: string; back: string; watch: string; crumb: string; suffix: string }> = {
-  en: { minRead: 'min read', read: 'Read', back: 'Back to all articles', watch: 'Watch the video', crumb: 'Blog', suffix: 'Blog' },
-  ru: { minRead: 'мин чтения', read: 'Читать', back: 'Ко всем статьям', watch: 'Смотреть видео', crumb: 'Блог', suffix: 'Блог' },
+// The index's words are the old blog's (c3885c84, `_data/<lang>.ts`): «Building in loops», «Featured», «Read».
+export const BLOG_UI: Record<string, { indexTitle: string; featured: string; minRead: string; read: string; back: string; watch: string; crumb: string; suffix: string }> = {
+  en: { indexTitle: 'Building in loops', featured: 'Featured', minRead: 'min read', read: 'Read', back: 'Back to all articles', watch: 'Watch the video', crumb: 'Blog', suffix: 'Blog' },
+  ru: { indexTitle: 'Разработка циклами', featured: 'Избранное', minRead: 'мин чтения', read: 'Читать', back: 'Ко всем статьям', watch: 'Смотреть видео', crumb: 'Блог', suffix: 'Блог' },
 }
 
 export const blogUi = (lang: string) => BLOG_UI[lang] ?? BLOG_UI.en

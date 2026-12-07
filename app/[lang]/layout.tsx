@@ -9,11 +9,7 @@ import { buildDesignCss } from "@/lib/design-css";
 import { DrawerProvider } from "@/providers/drawer-provider.client";
 import { TopMenu } from "@/components/menu/top/top-menu.server";
 import { FooterMenu } from "@/components/menu/footer/footer-menu.server";
-import { QuickNav } from "@/components/shell/quick-nav.client";
-import { quickNavWords } from "@/components/shell/quick-nav.i18n";
-import { ownId } from "@/lib/own-id";
 import { DrawerMenu } from "@/components/menu/drawer/drawer-menu.server";
-import { designSkill } from "@/lib/design-skill";
 import { bodyFontClass } from "@/lib/fonts";
 import { getAppConfig } from "@/config/app-config";
 import { constructMetadata } from "@/lib/construct-metadata";
@@ -181,17 +177,9 @@ export default async function LangLayout({
                 внутри него, а макет остаётся серверным и ничего не спрашивает. */}
             {/* Root step 1-2 (core, 2026-12-07): the yellow starter strip «You are looking at your starter template…» is removed —
                 this is the real Fractera site. The component stays in `components/shell/` (a byte copy shared with the services). */}
-            {/* 706-3 (владелец 2026-11-09): полоса быстрой навигации вместо жёлтой вывески стартера — видна только владельцу (эта машина или
-                вошедший архитектор на своём домене), стоит в потоке под шапкой; ведёт к брифу, настройкам сайта и подписке. */}
-            <QuickNav
-              lang={lang}
-              words={quickNavWords(lang)}
-              designHref={`/${lang}/admin/design`}
-              settingsHref={process.env.ARCHITECT_URL && ownId() ? `${process.env.ARCHITECT_URL.replace(/\/+$/, "")}/${lang}/${ownId()}/build/site-settings` : null}
-              subscriptionHref={process.env.ARCHITECT_URL && ownId() ? `${process.env.ARCHITECT_URL.replace(/\/+$/, "")}/${lang}/${ownId()}/build/subscription` : null}
-              showWidth={featureOn("viewportBadge")}
-              skill={designSkill()}
-            />
+            {/* Root step 1-2 (Roma, Telegram 1159, 2026-12-07: «та полоса которая вверху экрана она не нужна конкретно на Fractera»): the
+                owner's quick-nav strip (706-3: design and brief · site settings · subscription · width · design skill) is not drawn on
+                root; every other element keeps its own. The component stays in `components/shell/`. */}
             {children}
             <FooterMenu lang={lang} />
             {/* Left & right slide-in drawers (shadcn Sheet), controlled by the same

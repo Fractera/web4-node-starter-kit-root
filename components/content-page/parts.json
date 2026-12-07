@@ -44,6 +44,29 @@
           "последовательность"
         ]
       }
+    },
+    {
+      "id": "content-page-header",
+      "kind": "composite",
+      "path": "components/content-page/page-header.server.tsx",
+      "export": "PageHeader",
+      "what": {
+        "en": "The page header: crumbs, eyebrow, tags, title, subtitle and the line of facts.",
+        "ru": "Шапка страницы: крошки, надзаголовок, метки, заголовок, подзаголовок и строка сведений."
+      },
+      "how": "import { PageHeader } from \"@/components/content-page/page-header.server\"",
+      "words": {
+        "en": [
+          "page header",
+          "breadcrumbs",
+          "page title"
+        ],
+        "ru": [
+          "шапка страницы",
+          "крошки",
+          "заголовок страницы"
+        ]
+      }
     }
   ]
 }

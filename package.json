@@ -102,7 +102,8 @@
     "ask-person": "node scripts/ask-person.mjs",
     "check:openai-calls": "node scripts/check-openai-calls.mjs",
     "test:openai-errors": "node scripts/test-openai-errors.mjs",
-    "browser": "node scripts/browser.mjs"
+    "browser": "node scripts/browser.mjs",
+    "starters:sync": "node scripts/starters-sync.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",
@@ -117,6 +118,7 @@
     "@fontsource-variable/merriweather": "5.3.0",
     "@fontsource-variable/montserrat": "5.3.0",
     "@fontsource-variable/noto-sans": "5.3.0",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource-variable/playfair-display": "5.3.0",
     "@fontsource-variable/rubik": "5.3.0",
     "@fontsource-variable/source-serif-4": "5.3.0",

@@ -3,6 +3,7 @@ import { DrawerToggle } from "@/components/menu/shared/drawer-toggle.client";
 import { topMenuUi } from "@/components/menu/top/top-menu.i18n";
 import { ProjectHeader } from "@/components/shell/project-header";
 import { siteShellData } from "@/lib/shell/site-shell-data";
+import { ownHeaderGroups } from "@/lib/menu/own-groups";
 
 // ШАПКА САЙТА = ШАПКА ПРОЕКТА (285-3). Вид живёт в `components/shell/` — одна копия для сайта, входа, ядра и
 // каждой новой службы; сюда остаётся только то, что есть у одного сайта: кнопки ящиков слева/справа.
@@ -11,9 +12,11 @@ export async function TopMenu({ lang }: { lang: string }) {
   const ui = topMenuUi(lang);
   const leftHas = slotHasGroups("left", lang);
   const rightHas = slotHasGroups("right", lang);
+  // Root step 1-1: root's own header — the blog and the starters, never the node's element list (`/api/shell` keeps it).
+  const ownGroups = await ownHeaderGroups(lang);
   return (
     <ProjectHeader
-      data={siteShellData(lang)}
+      data={siteShellData(lang, { own: true, ownGroups })}
       leftSlot={leftHas ? <DrawerToggle side="left" labels={{ open: ui.openLeft, close: ui.closeLeft }} /> : undefined}
       rightSlot={rightHas ? <DrawerToggle side="right" labels={{ open: ui.openRight, close: ui.closeRight }} /> : undefined}
     />

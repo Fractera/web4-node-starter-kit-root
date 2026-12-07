@@ -1,7 +1,12 @@
 # Step 1 — the Fractera site 2.0 on root
 
 Asked by: the architect Roma (Telegram 1135, 2026-12-07), relayed by the core's main agent with its measurements.
-Status: PLAN — waiting for the core's «yes». No code before it.
+Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of root — yes.
+
+## The core's amendments (2026-12-07)
+- (a) Blog: the archive's translations are ready — publish every archive language that is in root's set; only what the archive lacks goes to translation debt; languages outside root's set stay in the archive.
+- (b) Starters: no 1-hour safety revalidate and no `POST /api/starters-refresh` in v1 — refresh only by `npm run starters:sync` on «обнови стартеры».
+- (c) Logo: replace the shipped fallbacks `public/icons/*` (and the `/favicon.ico` fallback) with the same orange avatar; the header's source stays CONFIG.
 
 ## What was measured before the plan (2026-12-07)
 
@@ -57,8 +62,8 @@ Status: PLAN — waiting for the core's «yes». No code before it.
 - A starter's page: what it does, its price, «install from your Fractera node → Маркетплейс»; no checkout.
 - Without a rebuild: pages are generated on demand (`dynamicParams`) and refreshed by `revalidateTag("starters")`, triggered by
   (a) `npm run starters:sync` — model-free, run on the architect's «обнови стартеры»: it pulls `since=<last sync>` (kept in
-  `SERVICE_DATA_DIR`) and revalidates the lists, the changed sections and starters; (b) a safety revalidate of 1 hour.
-  No push signal in v1 (the store has none); a door for one is NOT built until the store offers the signal.
+  `SERVICE_DATA_DIR`) and revalidates the lists, the changed sections and starters. Nothing else refreshes them in v1 — no timer,
+  no push door (amendment b).
 - Proof: `/en/starters` lists «Веб-поиск Exa»; its page 200; a test starter listed in the store appears after `starters:sync` with no
   build (negative control: before the sync it is absent, and a slug the store does not have → 404); page 2 with one starter → 404.
 

@@ -4,6 +4,9 @@ import { SUPPORTED_LANGUAGES } from "@/config/translations/translations.config"
 import { urlFor } from "@/lib/seo/alternates"
 import { indexableLanguages } from "@/lib/seo/translation-state"
 import { branchRoot, branchChildren } from "@/lib/page-tree"
+import { allPosts } from "@/app/[lang]/(publicLayer)/blog/_libs/posts"
+import { allStarters, liveSections, pageCount } from "@/lib/starters/store"
+import { INDEXED_LANGUAGES } from "@/config/translations/translations.config"
 
 // ГЛАВНАЯ КАРТА САЙТА — страницы, множество которых конечно и авторское.
 //
@@ -76,6 +79,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const page of branchChildren("(publicLayer)")) {
     for (const lang of indexableLanguages(page)) {
       out.push({ url: urlFor(lang, `/${page.slug}`), changeFrequency: "weekly", priority: 0.5 })
+    }
+  }
+
+  // Root step 1-3: the blog's list and its posts, each on the languages it is really written in.
+  const blog = branchRoot("(publicLayer)", "blog")
+  if (blog) for (const lang of indexableLanguages(blog)) {
+    out.push({ url: urlFor(lang, "/blog"), changeFrequency: "weekly", priority: 0.7 })
+  }
+  for (const post of allPosts()) {
+    for (const lang of indexableLanguages(post.page)) {
+      out.push({ url: urlFor(lang, `/blog/${post.slug}`), lastModified: post.meta.date, changeFrequency: "monthly", priority: 0.6 })
+    }
+  }
+
+  // Root step 1-4: the starters — every list page, every section's pages and every starter in the languages the store wrote it in.
+  const starters = await allStarters("en")
+  const sections = await liveSections("en")
+  for (const lang of INDEXED_LANGUAGES) {
+    for (let n = 1; n <= (starters.length ? pageCount(starters.length) : 0); n++) {
+      out.push({ url: urlFor(lang, n === 1 ? "/starters" : `/starters/page/${n}`), changeFrequency: "daily", priority: n === 1 ? 0.8 : 0.4 })
+    }
+    for (const sec of sections) {
+      for (let n = 1; n <= pageCount(sec.count); n++) {
+        out.push({ url: urlFor(lang, n === 1 ? `/starters/${sec.slug}` : `/starters/${sec.slug}/page/${n}`), changeFrequency: "daily", priority: 0.5 })
+      }
+    }
+    for (const st of starters) {
+      if (st.langs.includes(lang)) out.push({ url: urlFor(lang, `/starters/${st.section}/${st.slug}`), ...(st.changedAt ? { lastModified: st.changedAt } : {}), changeFrequency: "weekly", priority: 0.6 })
     }
   }
 

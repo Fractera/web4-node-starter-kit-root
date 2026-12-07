@@ -1,0 +1,15 @@
+import { buildAlternates } from '@/lib/seo/alternates'
+import { StartersRoute, startersPageMeta } from './_libs/starters-page'
+
+// /<lang>/starters — every starter, newest first, page 1 (root step 1-4; the template — `starters/_libs/starters-page.tsx`).
+type Params = { params: Promise<{ lang: string }> }
+
+export async function generateMetadata({ params }: Params) {
+  const p = await params
+  const m = await startersPageMeta(p)
+  return m ? { ...m.metadata, alternates: buildAlternates(p.lang, m.subPath, m.langs) } : {}
+}
+
+export default async function Page({ params }: Params) {
+  return <StartersRoute {...await params} />
+}

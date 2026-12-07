@@ -1,6 +1,6 @@
 // @api redraw the pages of this element at once after a change
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getSession } from "@/lib/auth/get-session";
 import { withSiblingCors } from "@/lib/sibling-origin";
 
@@ -33,7 +33,12 @@ export async function POST(req: NextRequest) {
     return withSiblingCors(req, NextResponse.json({ error: status === 401 ? "Unauthorized" : "Forbidden" }, { status }));
   }
   // Весь сайт: "/" — корень и файлы корня (manifest, robots, sitemap, llms.txt); "/[lang]" — все страницы на языках.
+  // Root step 1-4: `{ "tag": "starters" }` also expires the store's answers kept under that tag (`npm run starters:sync`), so the
+  // next visit reads the store again — a new starter appears with no rebuild.
+  const body = (await req.json().catch(() => null)) as { tag?: unknown } | null;
+  const tag = typeof body?.tag === "string" && /^[a-z0-9-]{1,40}$/.test(body.tag) ? body.tag : null;
+  if (tag) revalidateTag(tag, { expire: 0 });
   revalidatePath("/", "layout");
   revalidatePath("/[lang]", "layout");
-  return withSiblingCors(req, NextResponse.json({ ok: true, revalidated: ["/", "/[lang]"], ts: Date.now() }));
+  return withSiblingCors(req, NextResponse.json({ ok: true, revalidated: ["/", "/[lang]"], ...(tag ? { tag } : {}), ts: Date.now() }));
 }

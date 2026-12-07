@@ -12,7 +12,7 @@ import { appShellAuthSide } from "@/components/menu/account/account-config"
 import { accountLabels } from "@/components/menu/account/account-menu.i18n"
 import { topMenuUi } from "@/components/menu/top/top-menu.i18n"
 import { footerLabels, widthLabels } from "@/components/menu/footer/footer-menu.i18n"
-import type { ShellData } from "@/components/shell/shell-types"
+import type { ShellData, ShellGroup } from "@/components/shell/shell-types"
 
 // ДАННЫЕ ОБОЛОЧКИ ПРОЕКТА ИЗ НАСТРОЕК САЙТА (шаг 285-3).
 //
@@ -22,7 +22,12 @@ import type { ShellData } from "@/components/shell/shell-types"
 //
 // 🔒 АДРЕСА — ОТНОСИТЕЛЬНЫЕ САЙТУ (`/m2m`, `/ru/architect`): служба, рисующая оболочку у себя, делает их
 // абсолютными на адрес сайта (`absolutize` в её клиенте двери).
-export function siteShellData(lang: string): ShellData {
+// Step 1-1 of root (the architect, 2026-12-07: «В шапке я хочу убрать нативные и кастомные элементы»): `own` — the header of
+// root's OWN site. It drops the node's element catalogue and puts root's own groups (the blog, the starters) first. The door
+// `/api/shell/<lang>` keeps calling without options, so every other element's header stays as it was.
+export type SiteShellOptions = { own?: boolean; ownGroups?: ShellGroup[] }
+
+export function siteShellData(lang: string, opts: SiteShellOptions = {}): ShellData {
   const cfg = getAppConfig()
   const side = appShellAuthSide()
   const acc = accountLabels(lang)
@@ -39,7 +44,7 @@ export function siteShellData(lang: string): ShellData {
     : []
 
   // 553: «Все проекты» — первая вкладка; меню выключено — она остаётся одна («как минимум одна»).
-  const catalog = catalogGroups(lang)
+  const catalog = opts.own ? (opts.ownGroups ?? []) : catalogGroups(lang)
 
   return {
     lang,

@@ -1,0 +1,52 @@
+{
+  "title": "隐私政策",
+  "description": "本站处理哪些个人数据、为什么处理、还有谁会收到，以及如何要求删除。",
+  "keywords": "privacy policy, personal data, GDPR, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "privacy-h1",
+      "title": "%SITE% 上的隐私",
+      "bid": "wpj2y"
+    },
+    {
+      "kind": "text-lead",
+      "text": "本站运行在其所有者自己的电脑上。你的数据保存在那里，而不是第三方公司的共享云数据库中。",
+      "bid": "kns6w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "处理什么，为什么处理",
+      "bid": "pv2wh"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**每次访问**：你的 IP 地址和页面地址会经过 Cloudflare，它把网站送到互联网上，并保护它免受攻击。",
+        "**登录**：创建账户时，你的电子邮箱和你填写的名字，用于让你进入并显示属于你的内容。保存在所有者的电脑上。",
+        "**帮助台聊天**：你在那里输入或说出的内容会发送给 OpenAI 以生成回答；语音也以同样方式转成文字。每个地址的消息数量有限制，以防止滥用。",
+        "**你的设置**：语言、主题和你的 Cookie 选择；见 [Cookie 政策](/zh/cookies)。"
+      ],
+      "bid": "pv3ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "pv4ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "你的权利",
+      "bid": "pv5rt"
+    },
+    {
+      "kind": "text-p",
+      "text": "你可以询问保存了哪些关于你的数据，要求更正或删除，也可以随时通过页面底部的「Cookie 设置」撤回对分析的同意。请通过本站上的联系方式写信给 %SITE% 的所有者。",
+      "bid": "xne9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "返回 [%SITE%](/zh)。",
+      "bid": "pv6bk"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Informativa sui cookie",
+  "description": "Quali cookie e quali dati del browser usa questo sito, a cosa serve ciascuno e come cambiare la tua scelta.",
+  "keywords": "cookie policy, cookies, consent, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "cookies-h1",
+      "title": "Cookie su %SITE%",
+      "bid": "t4l3z"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Un cookie è un piccolo dato che un sito conserva nel tuo browser. Qui sotto trovi tutti quelli che questo sito imposta, perché e per quanto tempo.",
+      "bid": "kgakq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Necessari al funzionamento del sito",
+      "bid": "ck2nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vengono impostati senza chiedere: senza di essi il sito dimenticherebbe la tua lingua o le tue impostazioni alla pagina successiva. Nessuno di essi serve a seguirti su altri siti.",
+      "bid": "ck3nw"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**NEXT_LOCALE**: la lingua che hai scelto; 1 anno.",
+        "**fractera-theme**, **fractera-app-width**: tema chiaro o scuro e larghezza della pagina; 1 anno. Una copia è conservata anche nella memoria del tuo browser.",
+        "**fractera-ticket**: ti mantiene connesso; solo dopo l'accesso; 30 giorni; non leggibile dagli script della pagina.",
+        "**fractera-cookie-consent**: la tua risposta nel banner dei cookie; conservata nella memoria del tuo browser e non inviata da nessuna parte."
+      ],
+      "bid": "ck4ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "ck5ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Come cambiare la tua scelta",
+      "bid": "ck6hw"
+    },
+    {
+      "kind": "text-p",
+      "text": "Usa «Impostazioni dei cookie» in fondo a qualsiasi pagina per rispondere di nuovo al banner, oppure elimina i cookie di questo sito nelle impostazioni del browser. Eliminare quelli necessari azzera soltanto lingua e tema. Altro sui dati personali: [Informativa sulla privacy](/it/privacy). Torna a [%SITE%](/it).",
+      "bid": "wq0pw"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Datenschutzerklärung",
+  "description": "Welche personenbezogenen Daten diese Website verarbeitet, wozu, wer sie sonst noch erhält und wie du ihre Löschung verlangst.",
+  "keywords": "privacy policy, personal data, GDPR, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "privacy-h1",
+      "title": "Datenschutz auf %SITE%",
+      "bid": "wpj2y"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Diese Website läuft auf dem eigenen Computer ihres Betreibers. Deine Daten werden dort gespeichert, nicht in einer gemeinsamen Cloud-Datenbank eines Drittunternehmens.",
+      "bid": "kns6w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was verarbeitet wird und wozu",
+      "bid": "pv2wh"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**Jeder Besuch**: Deine IP-Adresse und die Seitenadresse laufen über Cloudflare, das die Website ins Internet bringt und vor Angriffen schützt.",
+        "**Anmeldung**: Wenn du ein Konto anlegst, werden deine E-Mail-Adresse und der angegebene Name gespeichert, damit du dich anmelden kannst und siehst, was dir gehört. Sie liegen auf dem Computer des Betreibers.",
+        "**Der Chat des Helpdesks**: Was du dort schreibst oder sagst, wird an OpenAI gesendet, um die Antwort zu erzeugen; Sprache wird auf dieselbe Weise in Text umgewandelt. Die Zahl der Nachrichten pro Adresse ist begrenzt, um Missbrauch zu verhindern.",
+        "**Deine Einstellungen**: Sprache, Design und deine Cookie-Wahl; siehe die [Cookie-Richtlinie](/de/cookies)."
+      ],
+      "bid": "pv3ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "pv4ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Deine Rechte",
+      "bid": "pv5rt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du kannst erfragen, welche Daten über dich gespeichert sind, ihre Berichtigung oder Löschung verlangen und deine Einwilligung in die Analyse jederzeit über «Cookie-Einstellungen» am Seitenende widerrufen. Schreibe dem Betreiber von %SITE% über die Kontaktdaten auf dieser Website.",
+      "bid": "xne9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "Zurück zu [%SITE%](/de).",
+      "bid": "pv6bk"
+    }
+  ]
+}

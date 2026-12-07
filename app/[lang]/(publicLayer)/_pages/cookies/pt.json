@@ -1,0 +1,52 @@
+{
+  "title": "Política de cookies",
+  "description": "Quais cookies e registros do navegador este site usa, para que serve cada um e como mudar a sua escolha.",
+  "keywords": "cookie policy, cookies, consent, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "cookies-h1",
+      "title": "Cookies em %SITE%",
+      "bid": "t4l3z"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Um cookie é um pequeno registro que um site guarda no seu navegador. Abaixo está cada um dos que este site define, por quê e por quanto tempo.",
+      "bid": "kgakq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Necessários para o site funcionar",
+      "bid": "ck2nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "São definidos sem perguntar: sem eles, o site esqueceria o seu idioma ou as suas configurações na página seguinte. Nenhum deles é usado para seguir você por outros sites.",
+      "bid": "ck3nw"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**NEXT_LOCALE**: o idioma que você escolheu; 1 ano.",
+        "**fractera-theme**, **fractera-app-width**: tema claro ou escuro e largura da página; 1 ano. Uma cópia também fica no armazenamento do seu navegador.",
+        "**fractera-ticket**: mantém você conectado; só depois do login; 30 dias; não pode ser lido por scripts da página.",
+        "**fractera-cookie-consent**: a sua resposta no aviso de cookies; guardada no armazenamento do seu navegador e não enviada a lugar nenhum."
+      ],
+      "bid": "ck4ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "ck5ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Como mudar a sua escolha",
+      "bid": "ck6hw"
+    },
+    {
+      "kind": "text-p",
+      "text": "Use «Configurações de cookies» no rodapé de qualquer página para responder de novo ao aviso, ou apague os cookies deste site nas configurações do navegador. Apagar os necessários apenas redefine o idioma e o tema. Mais sobre dados pessoais: [Política de privacidade](/pt/privacy). Voltar para [%SITE%](/pt).",
+      "bid": "wq0pw"
+    }
+  ]
+}

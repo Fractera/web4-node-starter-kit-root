@@ -1,0 +1,52 @@
+{
+  "title": "Informativa sulla privacy",
+  "description": "Quali dati personali tratta questo sito, perché, chi altro li riceve e come chiederne la cancellazione.",
+  "keywords": "privacy policy, personal data, GDPR, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "privacy-h1",
+      "title": "Privacy su %SITE%",
+      "bid": "wpj2y"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Questo sito funziona sul computer del suo proprietario. I tuoi dati restano lì, non in un database cloud condiviso di una terza azienda.",
+      "bid": "kns6w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Cosa viene trattato e perché",
+      "bid": "pv2wh"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**Ogni visita**: il tuo indirizzo IP e l'indirizzo della pagina passano attraverso Cloudflare, che porta il sito su internet e lo protegge dagli attacchi.",
+        "**Accesso**: quando crei un account, la tua e-mail e il nome che indichi, per farti entrare e mostrarti ciò che è tuo. Conservati sul computer del proprietario.",
+        "**La chat dell'assistenza**: ciò che scrivi o dici lì viene inviato a OpenAI per produrre la risposta; la voce è trasformata in testo allo stesso modo. Il numero di messaggi per indirizzo è limitato per evitare abusi.",
+        "**Le tue impostazioni**: lingua, tema e la tua scelta sui cookie; vedi l'[Informativa sui cookie](/it/cookies)."
+      ],
+      "bid": "pv3ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "pv4ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "I tuoi diritti",
+      "bid": "pv5rt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Puoi chiedere quali dati su di te sono conservati, chiederne la correzione o la cancellazione e revocare in qualsiasi momento il consenso all'analisi con «Impostazioni dei cookie» in fondo alla pagina. Scrivi al proprietario di %SITE% tramite i contatti presenti su questo sito.",
+      "bid": "xne9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "Torna a [%SITE%](/it).",
+      "bid": "pv6bk"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Politique de confidentialité",
+  "description": "Quelles données personnelles ce site traite, pourquoi, qui d'autre les reçoit et comment demander leur suppression.",
+  "keywords": "privacy policy, personal data, GDPR, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "privacy-h1",
+      "title": "Confidentialité sur %SITE%",
+      "bid": "wpj2y"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Ce site fonctionne sur l'ordinateur de son propriétaire. Vos données y sont conservées, et non dans une base de données cloud partagée d'une entreprise tierce.",
+      "bid": "kns6w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qui est traité et pourquoi",
+      "bid": "pv2wh"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**Chaque visite** : votre adresse IP et l'adresse de la page transitent par Cloudflare, qui met le site sur internet et le protège des attaques.",
+        "**Connexion** : quand vous créez un compte, votre e-mail et le nom que vous indiquez, pour vous laisser entrer et vous montrer ce qui est à vous. Conservés sur l'ordinateur du propriétaire.",
+        "**Le chat du support** : ce que vous y écrivez ou dites est envoyé à OpenAI pour produire la réponse ; la voix est transformée en texte de la même façon. Le nombre de messages par adresse est limité pour éviter les abus.",
+        "**Vos réglages** : langue, thème et votre choix sur les cookies ; voir la [Politique relative aux cookies](/fr/cookies)."
+      ],
+      "bid": "pv3ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "pv4ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vos droits",
+      "bid": "pv5rt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous pouvez demander quelles données vous concernant sont conservées, demander à les corriger ou à les supprimer, et retirer à tout moment votre consentement à l'analyse via « Paramètres des cookies » en bas de la page. Écrivez au propriétaire de %SITE% via les coordonnées de ce site.",
+      "bid": "xne9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "Retour à [%SITE%](/fr).",
+      "bid": "pv6bk"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Política de privacidade",
+  "description": "Quais dados pessoais este site trata, por quê, quem mais os recebe e como pedir a exclusão.",
+  "keywords": "privacy policy, personal data, GDPR, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "privacy-h1",
+      "title": "Privacidade em %SITE%",
+      "bid": "wpj2y"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Este site funciona no próprio computador do seu proprietário. Seus dados ficam lá, e não em um banco de dados em nuvem compartilhado de uma terceira empresa.",
+      "bid": "kns6w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "O que é tratado e por quê",
+      "bid": "pv2wh"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**Cada visita**: o seu endereço IP e o endereço da página passam pelo Cloudflare, que leva o site à internet e o protege de ataques.",
+        "**Login**: quando você cria uma conta, o seu e-mail e o nome que informar, para deixar você entrar e mostrar o que é seu. Guardados no computador do proprietário.",
+        "**O chat do suporte**: o que você escreve ou diz ali é enviado à OpenAI para gerar a resposta; a voz é transformada em texto do mesmo jeito. O número de mensagens por endereço é limitado para evitar abusos.",
+        "**Suas configurações**: idioma, tema e a sua escolha sobre cookies; veja a [Política de cookies](/pt/cookies)."
+      ],
+      "bid": "pv3ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "pv4ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Seus direitos",
+      "bid": "pv5rt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Você pode perguntar quais dados sobre você são guardados, pedir que sejam corrigidos ou excluídos e retirar a qualquer momento o seu consentimento para a análise em «Configurações de cookies», no rodapé da página. Escreva ao proprietário de %SITE% pelos contatos deste site.",
+      "bid": "xne9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "Voltar para [%SITE%](/pt).",
+      "bid": "pv6bk"
+    }
+  ]
+}

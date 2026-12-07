@@ -1,0 +1,133 @@
+{
+  "title": "Espace de travail IA auto-hébergé pour développeurs solo avec Claude Code",
+  "description": "Un agent qui construit et fait tourner d'énormes applications, des usines d'applications et du contenu pour l'ère Web4 + A2A. Il prend en charge le développement de jusqu'à 980 domaines sur votre PC ou VPS, y compris des agents IA dotés d'une fenêtre de contexte de plus de 1 000 000 000 de jetons, sans perdre le cap. Gérez tout via Telegram, directement depuis votre téléphone.",
+  "keywords": "",
+  "body": [
+    {
+      "kind": "widget-static-hello-agentic",
+      "bid": "hla00"
+    }
+  ],
+  "hello": {
+    "wordmark": "hello, agentic world",
+    "accent": "agentic",
+    "lead": "Prenez votre téléphone, ouvrez Telegram et parlez à votre agent comme si toutes les technologies du monde vous obéissaient.",
+    "points": [
+      "Écrivez, ou dites-le simplement à voix haute.",
+      "L'agent le construit, puis continue de travailler avec vous chaque jour.",
+      "Des tâches de la maison à la direction d'une entreprise.",
+      "La seule limite est votre imagination."
+    ],
+    "cta": {
+      "label": "Installer Fractera : gratuit et open source",
+      "hint": "Votre agent Claude Code installe le nœud sur votre ordinateur ou votre serveur.",
+      "href": "https://github.com/Fractera/web4-node-starter-kit",
+      "starters": "Voir les starters prêts à l'emploi"
+    },
+    "typewriter": {
+      "intro": [
+        [
+          "Prenez votre téléphone,",
+          1000
+        ],
+        [
+          " ouvrez Telegram",
+          1000
+        ],
+        [
+          " et parlez à votre agent",
+          1000
+        ],
+        [
+          " comme si",
+          1000
+        ],
+        [
+          " toutes les technologies du monde vous obéissaient.",
+          1000
+        ]
+      ],
+      "phrases": [
+        "Open source.",
+        "Fractera est vraiment gratuite : votre agent Claude Code installe le nœud, et ensuite vous travaillez depuis Telegram.",
+        "Plus de 5 000 skills de la communauté vérifiés : avant de construire, l'agent regarde comment les meilleurs s'y sont pris.",
+        "Vos données restent sur votre propre serveur ou ordinateur.",
+        "Jusqu'à 1 000 serveurs Next.js 16+ sous le capot, chacun avec son propre agent Claude Code.",
+        "Rappels proactifs : lancez une affaire et n'oubliez plus jamais son étape suivante.",
+        "Rappels par lieu : approchez de l'endroit où vous avez laissé une note, et elle vous le rappelle.",
+        "L'agent vous rappelle une affaire à l'heure dite, et aussi quand vous êtes près du bon endroit.",
+        "La fenêtre de contexte cumulée de vos agents : jusqu'à 1 000 000 000 de jetons.",
+        "Jusqu'à 82 langues d'interface.",
+        "Infrastructure prête dès le départ : connexion, base de données, stockage de fichiers, vecteurs, graphe LightRAG et mémoire Redis rapide.",
+        "Connexion et 14 rôles d'accès dès le premier jour ; Google et jusqu'à 80 autres fournisseurs de connexion rapide à la demande.",
+        "La mémoire profonde réunit toutes les couches de mémoire en une seule et répond avec la date et la source.",
+        "Les paiements Stripe sont déjà en place.",
+        "La place de marché choisit des starters prêts à l'emploi, pour que vous n'ayez pas à les construire.",
+        "Un quiz produit sous le capot : l'agent étudie la tâche, écrit un plan de dizaines à des milliers d'étapes, découpe le produit en versions, commence par la plus petite et le mène jusqu'au produit fini.",
+        "Rétro-ingénierie : montrez le produit d'un concurrent, et l'agent le démonte et construit votre propre équivalent.",
+        "Vous avez construit votre application ou votre service ? Mettez-le sur la place de marché, il sera proposé à d'autres.",
+        "Votre projet évolue : terminez un cycle, dites « review », et l'architecture optimise le chemin parcouru.",
+        "Vous avez trouvé un nouveau skill ou une nouvelle technologie ? Envoyez le lien : l'agent le vérifie et l'intègre à votre architecture.",
+        "Les tâches répétitives passent de l'IA à de simples scripts : rapides et gratuits.",
+        "Vos idées : ce qui compte pour vous dans une conversation, l'agent le garde sur une liste à part et vous le rappelle avec délicatesse.",
+        "Des centaines de serveurs Next.js dorment jusqu'à l'arrivée d'une tâche : vidéo, montage, un coach personnel, votre propre trader.",
+        "Parlez à voix haute : dictez dans Telegram, et l'agent comprend et s'exécute.",
+        "Téléphone dans le sac, oreillette dans l'oreille : répondez à l'agent par des messages vocaux, en marchant.",
+        "Besoin de votre propre bureau en ligne ? Dites-le à voix haute, et l'agent construit lui-même le site ou l'application.",
+        "Les agents s'accordent entre eux, puis travaillent sans modèle, via leurs propres API.",
+        "Une tâche qui a besoin de sa propre vie devient un produit à part, avec son propre agent sur son propre serveur.",
+        "Pour une équipe, plus de 900 sous-domaines gratuits, un pour chaque membre.",
+        "Votre propre télécommande dans Telegram : projets, calendrier et fiche de chaque affaire à portée de main.",
+        "Pas besoin de terminal : chaque commande que l'agent demande, vous l'exécutez depuis Telegram, dans une fenêtre dédiée.",
+        "Achats via l'extension du navigateur : vous commandez dans Telegram, l'agent remplit la commande, et vous appuyez sur « Acheter » dans le navigateur.",
+        "L'extension Claude pour Chrome : vous parlez à votre téléphone, et votre ordinateur, avec le même abonnement Claude et où qu'il se trouve, ouvre des pages, cherche et agit pour vous.",
+        "Gérez vos réseaux sociaux en parlant : dites à l'agent ce que vous voulez, et il prépare des publications avec votre voix et vous montre les chiffres.",
+        "Mettez en place des éclaireurs : ils surveillent vos concurrents et les tendances et vous écrivent aussitôt dans Telegram.",
+        "L'agent agit en votre nom : il trouve, écrit, commande et rappelle.",
+        "Chaque affaire est un fichier d'étapes, de la première idée jusqu'à « terminé » : rien ne se perd.",
+        "Une conversation avec l'agent devient des affaires avec des rappels, et les affaires grandissent en projets à part entière.",
+        "Il retrouve par le sens, dans n'importe quelle langue : écrivez comme vous vous en souvenez, et l'agent ouvre la bonne affaire.",
+        "Recherche via vos abonnements : vous vous connectez à un site dans le navigateur, et l'agent lit les contenus et les chaînes auxquels vous êtes abonné pendant que vous lui parlez au téléphone.",
+        "La mémoire profonde conserve photos, documents et messages vocaux et les retrouve par le sens.",
+        "Votre propre domaine en quelques étapes ; quand votre ordinateur est éteint, le site répond depuis une copie Cloudflare.",
+        "Votre site est conçu dès le départ pour les moteurs de recherche et les agents IA : SEO et AIO font partie de son architecture.",
+        "Les pages sont construites à l'avance, elles s'ouvrent donc instantanément et chargent à peine le serveur.",
+        "Votre site est aussi une application : installez-la depuis l'écran d'accueil du téléphone, et elle s'ouvre même hors ligne.",
+        "Votre propre serveur, et le nœud tourne jour et nuit, même ordinateur portable fermé.",
+        "Faites-le tourner gratuitement sur un ordinateur personnel, ou jour et nuit sur votre propre VPS.",
+        "Connectez GitHub, et l'agent y enregistre chaque modification ; tout le nœud peut être restauré depuis votre fork.",
+        "Chaque agent a sa propre fenêtre d'un million de jetons et, si vous le souhaitez, son propre abonnement Claude.",
+        "Du design à partir des skills d'autres auteurs : choisissez un style, et l'agent construit le site dans ce style.",
+        "Une usine à sites, comme votre propre Vercel : jusqu'à 900 partenaires sur un serveur, chacun avec son propre domaine.",
+        "Votre propre domaine avec certificat de sécurité : le site s'ouvre en HTTPS, avec le cadenas dans la barre d'adresse.",
+        "Des boutons directement dans le chat : l'agent envoie un bouton, et il vous mène droit au bon onglet de gestion ou à une ressource externe.",
+        "Une Mini App Telegram comme télécommande de tout le projet : chaque élément, son chat et ses chiffres dans une seule fenêtre pratique.",
+        "Écrivez comme les meilleurs : mélangez les styles de plusieurs auteurs et publiez sur tous les réseaux sociaux à la fois.",
+        "Veille sur la concurrence : vous ne ratez aucune de ses nouvelles fonctionnalités et savez toujours ce qu'elle a trouvé.",
+        "Votre double numérique : l'agent étudie vos publications d'expert et en écrit de nouvelles dans le même style.",
+        "Construisez une liaison avec des lunettes connectées : vous regardez une personne, et l'historique de vos rencontres est sous vos yeux.",
+        "Construisez votre propre robot de trading et expérimentez avec différentes technologies.",
+        "Un produit ou un service rare ? L'agent le trouve par une recherche web dans le monde entier.",
+        "Construisez un répondeur IA avec votre propre voix, et le spam ne vous atteindra plus jamais.",
+        "Une tâche difficile, comme chercher des vols, l'agent la résout en arrière-plan : il écrit ou connecte un serveur conçu exactement pour cela.",
+        "En conférence : les fiches de contact se créent toutes seules, et chaque rencontre reçoit un court résumé.",
+        "Vous travaillez sur un salon ? Photographiez les stands et les cartes de visite, et l'agent rédige un rapport sur le salon et sur vos partenaires potentiels.",
+        "Construisez un audioguide pour les réseaux sociaux : la photo d'un monument devient un récit, et le récit une vidéo pour vos chaînes.",
+        "Meuble, électricité ou machine en panne ? Quelques photos, et l'agent vous dit comment réparer, de l'achat des pièces à l'appel d'un professionnel.",
+        "Cherchez sur Google Maps les magasins, restaurants, hôtels et fournisseurs les plus proches, et avec votre accord l'agent leur écrit en votre nom et règle les détails.",
+        "Donnez votre CRM à l'agent : il analyse vos ventes et propose une stratégie pour les faire croître.",
+        "L'agent comme professeur : il établit un programme, donne des leçons et vérifie ce que vous avez retenu.",
+        "Transformez n'importe quel livre en cours : l'agent vous guide leçon après leçon et vérifie vos connaissances.",
+        "Les clés et les mots de passe passent uniquement par un formulaire sécurisé, en dehors du chat et du modèle.",
+        "Uniquement des voies légales : l'agent ne contourne jamais les restrictions. Bloqué par un CAPTCHA, il vous écrit dans Telegram avec un lien, et vous passez le CAPTCHA vous-même.",
+        "Tout ce qui est important (payer, publier, se connecter) ne se fait qu'avec votre participation, de sorte que votre argent et la loi restent sous votre contrôle.",
+        "Vous possédez tout : si Fractera disparaissait demain, rien chez vous ne casserait.",
+        "Le code source est entièrement à vous, sans aucune dépendance envers le créateur de l'architecture."
+      ],
+      "pause": "Pause",
+      "play": "Lecture",
+      "back": "Retour",
+      "forward": "Avance"
+    }
+  }
+}

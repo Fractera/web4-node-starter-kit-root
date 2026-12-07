@@ -1,0 +1,52 @@
+{
+  "title": "Política de cookies",
+  "description": "Qué cookies y registros del navegador usa este sitio, para qué sirve cada uno y cómo cambiar tu elección.",
+  "keywords": "cookie policy, cookies, consent, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "cookies-h1",
+      "title": "Cookies en %SITE%",
+      "bid": "t4l3z"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Una cookie es un pequeño registro que un sitio guarda en tu navegador. A continuación está cada una de las que este sitio establece, por qué y por cuánto tiempo.",
+      "bid": "kgakq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Necesarias para que el sitio funcione",
+      "bid": "ck2nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Se establecen sin preguntar: sin ellas, el sitio olvidaría tu idioma o tus ajustes en la página siguiente. Ninguna se usa para seguirte por otros sitios.",
+      "bid": "ck3nw"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**NEXT_LOCALE**: el idioma que elegiste; 1 año.",
+        "**fractera-theme**, **fractera-app-width**: tema claro u oscuro y ancho de la página; 1 año. También se guarda una copia en el almacenamiento de tu navegador.",
+        "**fractera-ticket**: te mantiene con la sesión iniciada; solo después de iniciar sesión; 30 días; los scripts de la página no pueden leerla.",
+        "**fractera-cookie-consent**: tu respuesta en el aviso de cookies; se guarda en el almacenamiento de tu navegador y no se envía a ninguna parte."
+      ],
+      "bid": "ck4ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "ck5ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Cómo cambiar tu elección",
+      "bid": "ck6hw"
+    },
+    {
+      "kind": "text-p",
+      "text": "Usa «Configuración de cookies» al final de cualquier página para responder de nuevo al aviso, o elimina las cookies de este sitio en los ajustes de tu navegador. Eliminar las necesarias solo restablece tu idioma y tu tema. Más sobre datos personales: [Política de privacidad](/es/privacy). Volver a [%SITE%](/es).",
+      "bid": "wq0pw"
+    }
+  ]
+}

@@ -13,7 +13,4 @@ Format, one line per debt, address first:
 
 ## Open debts
 
-- `app/[lang]/(publicLayer)/_data/` (the home: the first screen's words, the typewriter's phrases) — en and ru only · owes: it de fr es pt tr zh · Roma 1171: translate now, after the humanizer — the texts pass of step 1-6
-- `APP-CONFIG/legal/` (legal pages) and the footer pages — en and ru · owes: it de fr es pt tr zh · the texts pass of step 1-6
-- `app/[lang]/(publicLayer)/blog/` — both posts and the index · owes: zh · the archive has no Chinese; the texts pass of step 1-6
 - blog posts and the blog index — `keywords` stays English in every language, as in ru · owes: nothing visible (meta only) · the archive has no translated keywords

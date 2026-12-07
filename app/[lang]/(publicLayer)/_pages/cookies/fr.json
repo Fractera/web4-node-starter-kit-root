@@ -1,0 +1,52 @@
+{
+  "title": "Politique relative aux cookies",
+  "description": "Quels cookies et enregistrements du navigateur ce site utilise, à quoi sert chacun et comment modifier votre choix.",
+  "keywords": "cookie policy, cookies, consent, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "cookies-h1",
+      "title": "Les cookies sur %SITE%",
+      "bid": "t4l3z"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Un cookie est un petit enregistrement qu'un site conserve dans votre navigateur. Voici chacun de ceux que ce site dépose, pourquoi et pour combien de temps.",
+      "bid": "kgakq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nécessaires au fonctionnement du site",
+      "bid": "ck2nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ils sont déposés sans demande : sans eux, le site oublierait votre langue ou vos réglages à la page suivante. Aucun n'est utilisé pour vous suivre sur d'autres sites.",
+      "bid": "ck3nw"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**NEXT_LOCALE** : la langue que vous avez choisie ; 1 an.",
+        "**fractera-theme**, **fractera-app-width** : thème clair ou sombre et largeur de la page ; 1 an. Une copie est aussi conservée dans le stockage de votre navigateur.",
+        "**fractera-ticket** : vous garde connecté ; uniquement après la connexion ; 30 jours ; illisible par les scripts de la page.",
+        "**fractera-cookie-consent** : votre réponse dans le bandeau de cookies ; conservée dans le stockage de votre navigateur, envoyée nulle part."
+      ],
+      "bid": "ck4ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "ck5ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comment modifier votre choix",
+      "bid": "ck6hw"
+    },
+    {
+      "kind": "text-p",
+      "text": "Utilisez « Paramètres des cookies » en bas de n'importe quelle page pour répondre de nouveau au bandeau, ou supprimez les cookies de ce site dans les paramètres de votre navigateur. Supprimer les cookies nécessaires ne réinitialise que la langue et le thème. En savoir plus sur les données personnelles : [Politique de confidentialité](/fr/privacy). Retour à [%SITE%](/fr).",
+      "bid": "wq0pw"
+    }
+  ]
+}

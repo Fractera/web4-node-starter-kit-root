@@ -1,0 +1,133 @@
+{
+  "title": "Claude Code kullanan bireysel geliştiriciler için kendi sunucunuzda çalışan yapay zekâ çalışma alanı",
+  "description": "Web4 + A2A çağı için devasa uygulamalar, uygulama fabrikaları ve içerik üreten ve çalıştıran bir ajan. Bilgisayarınızda veya VPS'inizde 980 alan adına kadar geliştirmeyi destekler; bağlam penceresi 1.000.000.000'dan fazla token olan yapay zekâ ajanları da buna dahildir ve odağını kaybetmez. Her şeyi Telegram üzerinden, doğrudan telefonunuzdan yönetin.",
+  "keywords": "",
+  "body": [
+    {
+      "kind": "widget-static-hello-agentic",
+      "bid": "hla00"
+    }
+  ],
+  "hello": {
+    "wordmark": "hello, agentic world",
+    "accent": "agentic",
+    "lead": "Telefonunuzu alın, Telegram'ı açın ve ajanınızla dünyadaki her teknoloji size boyun eğiyormuş gibi konuşun.",
+    "points": [
+      "Yazın ya da sadece sesinizle söyleyin.",
+      "Ajan bunu kurar, sonra her gün sizinle çalışmaya devam eder.",
+      "Ev işlerinden bir şirketi yönetmeye kadar.",
+      "Tek sınır hayal gücünüz."
+    ],
+    "cta": {
+      "label": "Fractera'yı kurun: ücretsiz ve açık kaynak",
+      "hint": "Claude Code ajanınız düğümü bilgisayarınıza veya sunucunuza kurar.",
+      "href": "https://github.com/Fractera/web4-node-starter-kit",
+      "starters": "Hazır starter'lara göz atın"
+    },
+    "typewriter": {
+      "intro": [
+        [
+          "Telefonunuzu alın,",
+          1000
+        ],
+        [
+          " Telegram'ı açın",
+          1000
+        ],
+        [
+          " ve ajanınızla konuşun",
+          1000
+        ],
+        [
+          " sanki",
+          1000
+        ],
+        [
+          " dünyadaki her teknoloji size boyun eğiyormuş gibi.",
+          1000
+        ]
+      ],
+      "phrases": [
+        "Açık kaynak.",
+        "Fractera gerçekten ücretsiz: Claude Code ajanınız düğümü kurar, sonrasında Telegram'dan çalışırsınız.",
+        "5.000'den fazla doğrulanmış topluluk becerisi: ajan inşa etmeden önce en iyilerin bunu nasıl yaptığına bakar.",
+        "Verileriniz kendi sunucunuzda veya bilgisayarınızda kalır.",
+        "Kaputun altında 1.000'e kadar Next.js 16+ sunucusu, her birinin kendi Claude Code ajanı var.",
+        "Proaktif hatırlatmalar: bir işe başlayın, sonraki adımını bir daha asla unutmayın.",
+        "Yere göre hatırlatmalar: not bıraktığınız yere yaklaşın, size hatırlatır.",
+        "Ajan size bir işi saatine göre hatırlatır, doğru yerin yakınında olduğunuzda da.",
+        "Ajanlarınızın toplam bağlam penceresi: 1.000.000.000 tokena kadar.",
+        "82 arayüz diline kadar.",
+        "Baştan hazır altyapı: giriş, veritabanı, dosya depolama, vektörler, bir LightRAG grafı ve hızlı Redis belleği.",
+        "İlk günden giriş ve 14 erişim rolü; istenirse Google ve 80'e kadar başka hızlı giriş sağlayıcısı.",
+        "Derin bellek tüm bellek katmanlarını tek bir belleğe bağlar ve tarih ile kaynakla yanıt verir.",
+        "Stripe ödemeleri hazır.",
+        "Pazar yeri hazır starter'ları seçer, siz kendiniz yapmak zorunda kalmazsınız.",
+        "Kaputun altında bir ürün testi: ajan görevi araştırır, onlarca ila binlerce adımlık bir plan yazar, ürünü sürümlere böler, en küçüğüyle başlar ve bitmiş ürüne kadar götürür.",
+        "Tersine mühendislik: bir rakibin ürününü gösterin, ajan onu parçalarına ayırır ve size kendi benzerinizi kurar.",
+        "Kendi uygulamanızı veya hizmetinizi mi yaptınız? Pazar yerine koyun, başkalarına önerilsin.",
+        "Projeniz gelişir: bir döngüyü bitirin, «gözden geçirme» deyin, mimari kat ettiğiniz yolu optimize etsin.",
+        "Yeni bir beceri ya da teknoloji mi buldunuz? Bağlantıyı gönderin: ajan kontrol eder ve mimarinize ekler.",
+        "Tekrarlanan görevler yapay zekâdan sade betiklere geçer: hızlı ve ücretsiz.",
+        "Fikirleriniz: bir sohbette sizin için önemli olanı ajan ayrı bir listede tutar ve özenle hatırlatır.",
+        "Yüzlerce Next.js sunucusu bir görev gelene kadar uyur: video, kurgu, kişisel antrenör, kendi trader'ınız.",
+        "Sesinizle konuşun: Telegram'a dikte edin, ajan anlar ve yapar.",
+        "Telefon çantada, kulaklık kulakta: ajana yürürken sesli mesajlarla yanıt verin.",
+        "Kendi çevrimiçi ofisinize mi ihtiyacınız var? Sesinizle söyleyin, ajan siteyi ya da uygulamayı kendisi kurar.",
+        "Ajanlar kendi aralarında anlaşır, sonra model olmadan kendi API'leri üzerinden çalışır.",
+        "Kendi hayatına ihtiyaç duyan görev ayrı bir ürüne dönüşür: kendi ajanı ve kendi sunucusuyla.",
+        "Bir ekip için 900'den fazla ücretsiz alt alan adı, her üyeye bir tane.",
+        "Telegram'da kendi kumandanız: projeler, takvim ve her işin kartı elinizin altında.",
+        "Terminale gerek yok: ajanın istediği her komutu Telegram'dan, özel bir pencerede çalıştırırsınız.",
+        "Tarayıcı eklentisiyle alışveriş: Telegram'da sipariş verirsiniz, ajan siparişi doldurur, siz tarayıcıda «Satın al» düğmesine basarsınız.",
+        "Chrome için Claude eklentisi: siz telefonunuzla konuşursunuz, bilgisayarınız aynı Claude aboneliğiyle, nerede olursa olsun, sayfaları açar, arar ve sizin adınıza hareket eder.",
+        "Sosyal medyanızı konuşarak yönetin: ajana ne istediğinizi söyleyin, sizin sesinizle gönderiler hazırlar ve rakamları gösterir.",
+        "Gözcüler kurun: rakipleri ve trendleri izler, hemen Telegram'dan size yazarlar.",
+        "Ajan sizin adınıza hareket eder: bulur, yazar, sipariş verir ve hatırlatır.",
+        "Her iş, ilk düşünceden «bitti»ye kadar adımlardan oluşan bir dosyadır: hiçbir şey kaybolmaz.",
+        "Ajanla bir sohbet hatırlatmalı işlere dönüşür, işler de kendi başına projelere büyür.",
+        "Her dilde anlamına göre bulur: hatırladığınız gibi yazın, ajan doğru işi açar.",
+        "Aboneliklerinizle araştırma: tarayıcıda bir siteye girersiniz, siz ajanla telefonda konuşurken o, abone olduğunuz içerikleri ve kanalları okur.",
+        "Derin bellek fotoğrafları, belgeleri ve sesli notları saklar ve anlamına göre bulur.",
+        "Birkaç adımda kendi alan adınız; bilgisayarınız kapalıyken site bir Cloudflare kopyasından yanıt verir.",
+        "Siteniz baştan arama motorları ve yapay zekâ ajanları için kurulur: SEO ve AIO mimarisinin parçasıdır.",
+        "Sayfalar önceden inşa edilir, bu yüzden anında açılır ve sunucuyu neredeyse hiç yormaz.",
+        "Siteniz aynı zamanda bir uygulamadır: telefonun ana ekranından kurun, çevrimdışıyken bile açılır.",
+        "Kendi sunucunuz ve düğüm, dizüstü kapalıyken bile gece gündüz çalışır.",
+        "Evdeki bilgisayarda ücretsiz ya da kendi VPS'inizde gece gündüz çalıştırın.",
+        "GitHub'ı bağlayın, ajan her değişikliği oraya kaydeder; tüm düğüm fork'unuzdan geri yüklenebilir.",
+        "Her ajanın kendi bir milyon tokenlık penceresi ve isterseniz kendi Claude aboneliği vardır.",
+        "Başka yazarların becerilerinden tasarım: bir stil seçin, ajan siteyi o stilde kursun.",
+        "Kendi Vercel'iniz gibi bir site fabrikası: tek sunucuda 900'e kadar ortak, her birinin kendi alan adıyla.",
+        "Güvenlik sertifikalı kendi alan adınız: site HTTPS ile açılır, adres çubuğunda kilit simgesiyle.",
+        "Düğmeler doğrudan sohbette: ajan bir düğme gönderir, o sizi doğru yönetim sekmesine ya da dış bir kaynağa götürür.",
+        "Tüm projenin kumandası olarak bir Telegram Mini App: her öğe, sohbeti ve rakamları tek bir kullanışlı pencerede.",
+        "Liderler gibi yazın: birkaç yazarın stilini karıştırın ve tüm sosyal ağlarda aynı anda yayınlayın.",
+        "Rakip izleme: onların yeni bir özelliğini kaçırmazsınız ve neler bulduklarını her zaman bilirsiniz.",
+        "Dijital ikiziniz: ajan uzmanlık yazılarınızı inceler ve aynı üslupla yenilerini yazar.",
+        "Akıllı gözlüklerle bir bağlantı kurun: bir kişiye bakarsınız, görüşmelerinizin geçmişi gözünüzün önüne gelir.",
+        "Kendi alım satım botunuzu kurun ve farklı teknolojilerle denemeler yapın.",
+        "Nadir bir ürün ya da hizmet mi? Ajan onu dünya çapında bir web aramasıyla bulur.",
+        "Kendi sesinizle bir yapay zekâ telesekreteri kurun, istenmeyen mesajlar size bir daha ulaşmasın.",
+        "Uçuş aramak gibi zor bir görevi ajan arka planda çözer: tam bunun için yapılmış bir sunucuyu yazar ya da bağlar.",
+        "Bir konferansta: kişi kartları kendiliğinden oluşur, her görüşme kısa bir özet alır.",
+        "Bir fuarda mı çalışıyorsunuz? Sergilenenleri ve kartvizitleri fotoğraflayın, ajan fuar ve olası ortaklarınız hakkında bir rapor yazar.",
+        "Sosyal medya için bir sesli rehber kurun: bir turistik yerin fotoğrafı bir hikâyeye, hikâye de kanallarınız için bir videoya dönüşür.",
+        "Mobilya, elektrik tesisatı ya da makine mi bozuldu? Birkaç fotoğraf yeter, ajan parçaları almaktan ustayı çağırmaya kadar nasıl onarılacağını söyler.",
+        "Google Haritalar'da en yakın mağazaları, restoranları, otelleri ve tedarikçileri arayın; izninizle ajan onlara sizin adınıza yazar ve ayrıntıları kararlaştırır.",
+        "Ajana CRM'inizi verin: satışlarınızı inceler ve büyütmek için bir strateji önerir.",
+        "Ajan öğretmeniniz olarak: bir program hazırlar, ders verir ve öğrendiklerinizi kontrol eder.",
+        "Her kitabı bir kursa dönüştürün: ajan sizi ders ders ilerletir ve bildiklerinizi kontrol eder.",
+        "Anahtarlar ve parolalar yalnızca güvenli bir form üzerinden geçer; sohbetin ve modelin dışında kalır.",
+        "Yalnızca yasal yollar: ajan kısıtlamaları asla aşmaz. Bir CAPTCHA'ya takılırsa Telegram'dan bağlantıyla size yazar, CAPTCHA'yı siz geçersiniz.",
+        "Önemli olan her şey (ödeme, yayın, giriş) yalnızca sizin katılımınızla olur; böylece paranız ve yasa sizin denetiminizde kalır.",
+        "Her şey sizin: Fractera yarın ortadan kalksa, sizin hiçbir şeyiniz bozulmaz.",
+        "Kaynak kod tamamen sizin; mimarinin yaratıcısına hiçbir bağımlılık yok."
+      ],
+      "pause": "Duraklat",
+      "play": "Oynat",
+      "back": "Geri",
+      "forward": "İleri"
+    }
+  }
+}

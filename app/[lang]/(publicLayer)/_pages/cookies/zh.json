@@ -1,0 +1,52 @@
+{
+  "title": "Cookie 政策",
+  "description": "本站使用哪些 Cookie 和浏览器记录，各自的用途，以及如何更改你的选择。",
+  "keywords": "cookie policy, cookies, consent, Google Analytics",
+  "body": [
+    {
+      "kind": "section-head",
+      "id": "cookies-h1",
+      "title": "%SITE% 上的 Cookie",
+      "bid": "t4l3z"
+    },
+    {
+      "kind": "text-lead",
+      "text": "Cookie 是网站保存在你浏览器里的一条小记录。下面列出本站设置的每一个 Cookie、用途和保存时长。",
+      "bid": "kgakq"
+    },
+    {
+      "kind": "text-h2",
+      "text": "网站运行所必需的",
+      "bid": "ck2nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "它们无需询问即会设置：没有它们，网站到下一页就会忘记你的语言或设置。它们都不会用来在其他网站上追踪你。",
+      "bid": "ck3nw"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**NEXT_LOCALE**：你选择的语言；1 年。",
+        "**fractera-theme**、**fractera-app-width**：浅色或深色主题和页面宽度；1 年。浏览器存储里也保留一份副本。",
+        "**fractera-ticket**：保持你的登录状态；仅在登录后设置；30 天；页面上的脚本无法读取。",
+        "**fractera-cookie-consent**：你在 Cookie 横幅中的回答；保存在浏览器存储里，不会发送到任何地方。"
+      ],
+      "bid": "ck4ls"
+    },
+    {
+      "kind": "widget-static-policy-analytics",
+      "bid": "ck5ga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "如何更改你的选择",
+      "bid": "ck6hw"
+    },
+    {
+      "kind": "text-p",
+      "text": "在任何页面底部点击「Cookie 设置」即可重新回答横幅，也可以在浏览器设置里删除本站的 Cookie。删除必需的 Cookie 只会重置你的语言和主题。更多关于个人数据的内容：[隐私政策](/zh/privacy)。返回 [%SITE%](/zh)。",
+      "bid": "wq0pw"
+    }
+  ]
+}

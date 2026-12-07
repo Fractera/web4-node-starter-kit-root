@@ -1,0 +1,28 @@
+{
+  "_": "Cards of the media parts of components/media (root step 1-3).",
+  "parts": [
+    {
+      "id": "media-static-image",
+      "kind": "composite",
+      "path": "components/media/static-image.server.tsx",
+      "export": "StaticImage",
+      "what": {
+        "en": "A picture from public/ with its blurred preview and responsive sizes.",
+        "ru": "Картинка из public/ с размытым превью и размерами под экран."
+      },
+      "how": "import { StaticImage } from \"@/components/media/static-image.server\"",
+      "words": {
+        "en": [
+          "image",
+          "picture",
+          "optimized image"
+        ],
+        "ru": [
+          "картинка",
+          "изображение",
+          "фото"
+        ]
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { author, authorSameAs } from '@/lib/author'
 import { brand } from '@/lib/brand'
 import { StandardContentPage, type Breadcrumb } from '@/components/content-page/standard-content-page'
 import { featureOn } from '@/config/platform-config'
+import type { WidgetSet } from '@/components/content-page/post-body'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // createContentPost — the POST factory (sibling of createContentPage). One
@@ -97,6 +98,8 @@ export type ContentPostConfig = {
   minLabel?: (lang: string) => string
   /** 458-5: разметка после тела поста (оглавление документов на корне /docs) — слот `afterBody` шаблона страницы. */
   afterBody?: (lang: string) => ReactNode
+  /** Root step 1-3: the widgets a post's body may name (`widget-*` items), drawn in their place by the page template. */
+  widgets?: WidgetSet
 }
 
 function abs(path: string): string {
@@ -252,6 +255,7 @@ export function createContentPost(config: ContentPostConfig) {
           backLabel={backLabel}
           next={next}
           afterBody={config.afterBody?.(lang)}
+          widgets={config.widgets}
         />
       </>
     )

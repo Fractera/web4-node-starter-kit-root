@@ -3,6 +3,8 @@ import { urlFor, mdUrlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { branchChildren, branchRoot, wordsIn } from '@/lib/page-tree'
 import { WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/_widgets/markdown'
+import { WIDGET_MARKDOWN as BLOG_WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/blog/_widgets/markdown'
+import { allPosts, postWords } from '@/app/[lang]/(publicLayer)/blog/_libs/posts'
 
 // ПЕРЕЧЕНЬ ПУБЛИЧНЫХ ПОВЕРХНОСТЕЙ — ОДИН НА ВЕСЬ AIO (шаг 505).
 //
@@ -78,6 +80,32 @@ export function publicSurfaces(lang: string): Surface[] {
       body: () =>
         [`# ${page.title.split("%SITE%").join(home.siteName)}`, "", `> ${page.description.split("%SITE%").join(home.siteName)}`, '', pageToMarkdown(page.body, home.siteName, widgetText(lang))].join('\n').trim(),
     })
+  }
+
+  // Root step 1-3: the blog — its list and every post, each with its Markdown twin.
+  const blog = branchRoot('(publicLayer)', 'blog')
+  if (blog) {
+    const w = wordsIn(blog, lang)
+    surfaces.push({
+      subPath: '/blog',
+      title: w.title,
+      description: w.description,
+      section: 'articles',
+      body: () => [`# ${w.title}`, '', `> ${w.description}`, '', pageToMarkdown(w.body, home.siteName, (k) => BLOG_WIDGET_MARKDOWN[k]?.(lang) ?? '')].join('\n').trim(),
+    })
+    for (const post of allPosts()) {
+      const p = postWords(post, lang)
+      surfaces.push({
+        subPath: `/blog/${post.slug}`,
+        title: p.title,
+        description: p.description,
+        section: 'articles',
+        body: () =>
+          [`# ${p.title}`, '', `> ${p.description}`, '', `${post.meta.date}`, '', pageToMarkdown(p.body, home.siteName, () => ''), p.faq.length ? faqToMarkdown(p.faq) : '']
+            .join('\n')
+            .trim(),
+      })
+    }
   }
 
   return surfaces

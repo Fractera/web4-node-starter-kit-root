@@ -1,0 +1,49 @@
+{
+  "_": "Cards of the page frame of components/content-page — shared by the content pages, the blog and the starters (root step 1-3, 1-4).",
+  "parts": [
+    {
+      "id": "content-page-shell",
+      "kind": "composite",
+      "path": "components/content-page/page-shell.tsx",
+      "export": "PageShell",
+      "what": {
+        "en": "The page frame: <main>, the column of the content and its air; hero slots outside the column.",
+        "ru": "Рамка страницы: <main>, колонка содержимого и её воздух; слоты первого экрана вне колонки."
+      },
+      "how": "import { PageShell } from \"@/components/content-page/page-shell\"",
+      "words": {
+        "en": [
+          "page frame",
+          "main column",
+          "layout shell"
+        ],
+        "ru": [
+          "рамка страницы",
+          "колонка",
+          "оболочка страницы"
+        ]
+      }
+    },
+    {
+      "id": "content-post-body",
+      "kind": "composite",
+      "path": "components/content-page/post-body.tsx",
+      "export": "PostBody, WidgetSet",
+      "what": {
+        "en": "Draws a page's body sequence (sections, text, widgets) in order.",
+        "ru": "Рисует последовательность тела страницы (секции, текст, виджеты) по порядку."
+      },
+      "how": "import { PostBody } from \"@/components/content-page/post-body\"",
+      "words": {
+        "en": [
+          "page body",
+          "content sequence"
+        ],
+        "ru": [
+          "тело страницы",
+          "последовательность"
+        ]
+      }
+    }
+  ]
+}

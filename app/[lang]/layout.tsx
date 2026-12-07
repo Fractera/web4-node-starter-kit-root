@@ -112,7 +112,7 @@ export default async function LangLayout({
   const { css: designCss, fontLinks: designFontLinks } = buildDesignCss();
 
   return (
-    <html lang={lang} suppressHydrationWarning className="scroll-smooth">
+    <html lang={lang} suppressHydrationWarning className="scroll-smooth dark">
       <head>
         <meta name="generator" content="Fractera" />
 

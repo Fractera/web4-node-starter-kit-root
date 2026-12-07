@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { buildAlternates, urlFor } from '@/lib/seo/alternates'
-import { indexableLanguages, isIndexable } from '@/lib/seo/translation-state'
+import { alternatesLanguages, isIndexable } from '@/lib/seo/translation-state'
 import { brand } from '@/lib/brand'
 import { branchRoot, wordsIn } from '@/lib/page-tree'
 import { PageHeader } from '@/components/content-page/page-header.server'
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: w.title,
     description: w.description,
-    alternates: buildAlternates(lang, '/blog', indexableLanguages(page)),
+    alternates: buildAlternates(lang, '/blog', alternatesLanguages(lang, page)),
     robots: { index: isIndexable(lang, page), follow: true },
     openGraph: { title: w.title, description: w.description, siteName: brand().name, locale: lang, url: urlFor(lang, '/blog') },
   }

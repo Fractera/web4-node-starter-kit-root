@@ -35,6 +35,14 @@ export type AccountLabels = {
 const ACCOUNT: Record<string, AccountLabels> = {
   en: { signIn: "Sign in", account: "My account", signOut: "Sign out", groupAccount: "Personal", groupStaff: "Staff", groupFinance: "Finance", groupAdmin: "Administration", groupEmpty: "No sections yet" },
   ru: { signIn: "Войти", account: "Личный кабинет", signOut: "Выйти", groupAccount: "Личное", groupStaff: "Персонал", groupFinance: "Финансы", groupAdmin: "Администрирование", groupEmpty: "Разделов пока нет" },
+  de: { signIn: "Anmelden", account: "Mein Konto", signOut: "Abmelden", groupAccount: "Persönlich", groupStaff: "Mitarbeiter", groupFinance: "Finanzen", groupAdmin: "Verwaltung", groupEmpty: "Noch keine Bereiche" },
+  es: { signIn: "Iniciar sesión", account: "Mi cuenta", signOut: "Cerrar sesión", groupAccount: "Personal", groupStaff: "Equipo", groupFinance: "Finanzas", groupAdmin: "Administración", groupEmpty: "Aún no hay secciones" },
+  fr: { signIn: "Se connecter", account: "Mon compte", signOut: "Se déconnecter", groupAccount: "Personnel", groupStaff: "Équipe", groupFinance: "Finances", groupAdmin: "Administration", groupEmpty: "Aucune section pour l’instant" },
+  it: { signIn: "Accedi", account: "Il mio account", signOut: "Esci", groupAccount: "Personale", groupStaff: "Staff", groupFinance: "Finanza", groupAdmin: "Amministrazione", groupEmpty: "Ancora nessuna sezione" },
+  nl: { signIn: "Inloggen", account: "Mijn account", signOut: "Uitloggen", groupAccount: "Persoonlijk", groupStaff: "Medewerkers", groupFinance: "Financiën", groupAdmin: "Beheer", groupEmpty: "Nog geen secties" },
+  pl: { signIn: "Zaloguj się", account: "Moje konto", signOut: "Wyloguj się", groupAccount: "Osobiste", groupStaff: "Personel", groupFinance: "Finanse", groupAdmin: "Administracja", groupEmpty: "Brak sekcji" },
+  pt: { signIn: "Entrar", account: "A minha conta", signOut: "Sair", groupAccount: "Pessoal", groupStaff: "Equipa", groupFinance: "Finanças", groupAdmin: "Administração", groupEmpty: "Ainda sem secções" },
+  tr: { signIn: "Giriş yap", account: "Hesabım", signOut: "Çıkış yap", groupAccount: "Kişisel", groupStaff: "Personel", groupFinance: "Finans", groupAdmin: "Yönetim", groupEmpty: "Henüz bölüm yok" },
 };
 
 export function accountLabels(lang: string): AccountLabels {

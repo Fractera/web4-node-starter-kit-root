@@ -8,6 +8,14 @@ export type PostBodyUi = {
 const UI: Record<string, PostBodyUi> = {
   en: { faqTitle: 'Frequently asked questions' },
   ru: { faqTitle: 'Частые вопросы' },
+  de: { faqTitle: 'Häufig gestellte Fragen' },
+  es: { faqTitle: 'Preguntas frecuentes' },
+  fr: { faqTitle: 'Questions fréquentes' },
+  it: { faqTitle: 'Domande frequenti' },
+  nl: { faqTitle: 'Veelgestelde vragen' },
+  pl: { faqTitle: 'Najczęściej zadawane pytania' },
+  pt: { faqTitle: 'Perguntas frequentes' },
+  tr: { faqTitle: 'Sıkça sorulan sorular' },
 }
 
 export function getPostBodyUi(lang: string): PostBodyUi {

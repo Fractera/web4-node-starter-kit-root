@@ -13,4 +13,6 @@ Format, one line per debt, address first:
 
 ## Open debts
 
-(none recorded yet)
+- `app/[lang]/(publicLayer)/_data/` (the home: the first screen's words, the typewriter's phrases) — en and ru only · owes: de es fr it nl pl pt tr · the archive (c3885c84) has no such texts; Roma 1176 keeps these languages out of search, so they are served in English until translated (root step 1-5)
+- `APP-CONFIG/legal/` (legal pages) and the footer pages — en (ru where present) · owes: de es fr it nl pl pt tr · same reason (root step 1-5)
+- blog posts and the blog index — `keywords` stays English in every language, as in ru · owes: nothing visible (meta only) · the archive has no translated keywords

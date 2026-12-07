@@ -30,6 +30,14 @@ export type AppDialogUi = {
 const UI: Record<string, AppDialogUi> = {
   en: { close: 'Close' },
   ru: { close: 'Закрыть' },
+  de: { close: 'Schließen' },
+  es: { close: 'Cerrar' },
+  fr: { close: 'Fermer' },
+  it: { close: 'Chiudi' },
+  nl: { close: 'Sluiten' },
+  pl: { close: 'Zamknij' },
+  pt: { close: 'Fechar' },
+  tr: { close: 'Kapat' },
 }
 
 export function appDialogUi(lang: string): AppDialogUi {

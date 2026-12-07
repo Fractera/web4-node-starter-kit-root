@@ -82,3 +82,10 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 2. ANSWERED — sections are the store's. Asked back to the store: section titles in en and ru (and their one-line description for the
    section page), the starter's texts in ru as well as en (or a `lang=` parameter), and `listedAt` as ISO time for «newest first».
 3. The logo: is CONFIG's `logo` set already, and should the shipped `public/icons/` fallback change too?
+
+### 1-5 Languages: root's own ten, English alone open to search · Pass: main
+- Roma, Telegram 1176 (via the core): «индекс сейчас он должен быть открыт только для английского языка. Все остальные языки пока должны быть закрыты для индексации… А вот переводы должны показываться и автоматическое переключение сайта на нужный язык в зависимости от устройства тоже должно работать».
+- Root's own set in `APP-CONFIG/app-config.json` `languages`: en + the archive's nine (ru de es fr it nl pl pt tr), `indexed: []`; CONFIG's set untouched; `.env.local` mirrors it (the preview bakes `NEXT_PUBLIC_SUPPORTED_LANGUAGES`).
+- Search: only English is indexable (`INDEXED_LANGUAGES` = en); every other language is served with `noindex`, left out of the sitemap and of hreflang; the blog index printed hreflang on its closed versions — now `alternatesLanguages` like posts.
+- `proxy.ts`: crawlers (user agent) get English; a first visit (no `NEXT_LOCALE`) to an `/en/…` document opens in the device's language when it is one of the ten (307 + cookie); the cookie keeps every later visit and a manual choice.
+- Translations: both posts and the blog index in the 8 archive languages (converted from c3885c84 by matching the English leaves — the method reproduced the published ru.json byte for byte); the shell's 9 dictionaries, the starters' chrome and the header groups in all ten. Debt: the home's words and legal pages (`translation-debt.md`).

@@ -21,6 +21,14 @@ export type PageUi = {
 const UI: Record<string, PageUi> = {
   en: { tocHeading: 'On this page', faqHeading: 'Frequently asked questions' },
   ru: { tocHeading: 'На этой странице', faqHeading: 'Частые вопросы' },
+  de: { tocHeading: 'Auf dieser Seite', faqHeading: 'Häufig gestellte Fragen' },
+  es: { tocHeading: 'En esta página', faqHeading: 'Preguntas frecuentes' },
+  fr: { tocHeading: 'Sur cette page', faqHeading: 'Questions fréquentes' },
+  it: { tocHeading: 'In questa pagina', faqHeading: 'Domande frequenti' },
+  nl: { tocHeading: 'Op deze pagina', faqHeading: 'Veelgestelde vragen' },
+  pl: { tocHeading: 'Na tej stronie', faqHeading: 'Najczęściej zadawane pytania' },
+  pt: { tocHeading: 'Nesta página', faqHeading: 'Perguntas frequentes' },
+  tr: { tocHeading: 'Bu sayfada', faqHeading: 'Sıkça sorulan sorular' },
 }
 
 export function getPageUi(lang: string): PageUi {

@@ -10,6 +10,14 @@ import { allPosts, postWords } from "@/app/[lang]/(publicLayer)/blog/_libs/posts
 const WORDS: Record<string, { blog: string; blogAll: string; starters: string; all: string }> = {
   en: { blog: "Blog", blogAll: "Every article, newest first", starters: "Starters", all: "Every starter, newest first" },
   ru: { blog: "Блог", blogAll: "Все статьи, новые сверху", starters: "Стартеры", all: "Все стартеры, новые сверху" },
+  de: { blog: "Blog", blogAll: "Alle Artikel, neueste zuerst", starters: "Starter", all: "Alle Starter, neueste zuerst" },
+  es: { blog: "Blog", blogAll: "Todos los artículos, los más nuevos primero", starters: "Starters", all: "Todos los starters, los más nuevos primero" },
+  fr: { blog: "Blog", blogAll: "Tous les articles, les plus récents d’abord", starters: "Starters", all: "Tous les starters, les plus récents d’abord" },
+  it: { blog: "Blog", blogAll: "Tutti gli articoli, i più recenti prima", starters: "Starter", all: "Tutti gli starter, i più recenti prima" },
+  nl: { blog: "Blog", blogAll: "Alle artikelen, nieuwste eerst", starters: "Starters", all: "Alle starters, nieuwste eerst" },
+  pl: { blog: "Blog", blogAll: "Wszystkie artykuły, najnowsze na górze", starters: "Startery", all: "Wszystkie startery, najnowsze na górze" },
+  pt: { blog: "Blog", blogAll: "Todos os artigos, os mais recentes primeiro", starters: "Starters", all: "Todos os starters, os mais recentes primeiro" },
+  tr: { blog: "Blog", blogAll: "Tüm yazılar, en yeniler önce", starters: "Başlangıç paketleri", all: "Tüm başlangıç paketleri, en yeniler önce" },
 }
 
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {

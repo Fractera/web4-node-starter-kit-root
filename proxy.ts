@@ -140,12 +140,15 @@ function withLangCookie(response: NextResponse, lang: string, request: NextReque
   return response;
 }
 
-function detectLang(request: NextRequest): string {
-  // Priority 1: cookie
-  const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
-  if (cookie && SUPPORTED_LANGUAGES.includes(cookie)) return cookie;
+// Root step 1-5 (Roma, Telegram 1176): crawlers always get the default language — it is the one open to search;
+// the other languages are served to people but marked noindex.
+const CRAWLER_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|whatsapp|telegram|lighthouse|headless|curl|wget|python-requests/i;
+function isCrawler(request: NextRequest): boolean {
+  return CRAWLER_UA.test(request.headers.get("user-agent") ?? "");
+}
 
-  // Priority 2: Accept-Language header
+/** The visitor's device language (Accept-Language, best q first) when it is one of the enabled set; null otherwise. */
+function deviceLang(request: NextRequest): string | null {
   const acceptLang = request.headers.get("accept-language") ?? "";
   const matched = acceptLang
     .split(",")
@@ -155,8 +158,34 @@ function detectLang(request: NextRequest): string {
     }))
     .sort((a, b) => b.q - a.q)
     .find((l) => SUPPORTED_LANGUAGES.includes(l.code));
+  return matched?.code ?? null;
+}
 
-  return matched?.code ?? DEFAULT_LANGUAGE;
+// Root step 1-5: a person's FIRST visit (no language cookie yet) that lands on a default-language page — the only
+// pages search engines show — opens in their device's language when the site has it. Only a document navigation:
+// never a crawler, a prefetch, an RSC fetch or a file (`index.md`, `snippet.png`, `llms.txt`). The cookie set on the
+// answer makes every later visit, and a manual choice in the language switch, stick.
+function firstVisitLang(request: NextRequest, firstSegment: string): string | null {
+  if (firstSegment !== DEFAULT_LANGUAGE || request.method !== "GET") return null;
+  if (request.cookies.get(LOCALE_COOKIE)?.value) return null;
+  if (isCrawler(request)) return null;
+  if (request.headers.get("rsc") || request.headers.get("next-router-prefetch") || request.headers.get("purpose") === "prefetch") return null;
+  const last = request.nextUrl.pathname.split("/").pop() ?? "";
+  if (last.includes(".")) return null;
+  const lang = deviceLang(request);
+  return lang && lang !== DEFAULT_LANGUAGE ? lang : null;
+}
+
+function detectLang(request: NextRequest): string {
+  // Priority 1: cookie
+  const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
+  if (cookie && SUPPORTED_LANGUAGES.includes(cookie)) return cookie;
+
+  // Crawlers: the default language (root step 1-5).
+  if (isCrawler(request)) return DEFAULT_LANGUAGE;
+
+  // Priority 2: the device's language (Accept-Language)
+  return deviceLang(request) ?? DEFAULT_LANGUAGE;
 }
 
 // ── Job 1: API auth gate (unchanged behavior) ──────────────────────────────
@@ -299,6 +328,14 @@ function languageRouter(request: NextRequest): NextResponse {
 
   // Multi-language mode: language already present in the URL → pass through.
   if (SUPPORTED_LANGUAGES.includes(firstSegment)) {
+    const device = firstVisitLang(request, firstSegment);
+    if (device) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${device}${pathname.slice(firstSegment.length + 1)}`;
+      const res = NextResponse.redirect(url, 307);
+      res.headers.set("Vary", "Cookie, Accept-Language");
+      return withLangCookie(res, device, request);
+    }
     const res = NextResponse.next();
     res.headers.set("x-lang", firstSegment);
     return withLangCookie(res, firstSegment, request);

@@ -71,6 +71,14 @@ export function postWords(post: Post, lang: string): PostWords {
 export const BLOG_UI: Record<string, { indexTitle: string; featured: string; minRead: string; read: string; back: string; watch: string; crumb: string; suffix: string }> = {
   en: { indexTitle: 'Building in loops', featured: 'Featured', minRead: 'min read', read: 'Read', back: 'Back to all articles', watch: 'Watch the video', crumb: 'Blog', suffix: 'Blog' },
   ru: { indexTitle: 'Разработка циклами', featured: 'Избранное', minRead: 'мин чтения', read: 'Читать', back: 'Ко всем статьям', watch: 'Смотреть видео', crumb: 'Блог', suffix: 'Блог' },
+  de: { indexTitle: 'In Loops bauen', featured: 'Empfohlen', minRead: 'Min. Lesezeit', read: 'Lesen', back: 'Zurück zu allen Artikeln', watch: 'Video ansehen', crumb: 'Blog', suffix: 'Blog' },
+  es: { indexTitle: 'Construyendo en bucles', featured: 'Destacado', minRead: 'min de lectura', read: 'Leer', back: 'Volver a todos los artículos', watch: 'Ver el vídeo', crumb: 'Blog', suffix: 'Blog' },
+  fr: { indexTitle: 'Construire en boucles', featured: 'À la une', minRead: 'min de lecture', read: 'Lire', back: 'Retour à tous les articles', watch: 'Regarder la vidéo', crumb: 'Blog', suffix: 'Blog' },
+  it: { indexTitle: 'Costruire in loop', featured: 'In evidenza', minRead: 'min di lettura', read: 'Leggi', back: 'Torna a tutti gli articoli', watch: 'Guarda il video', crumb: 'Blog', suffix: 'Blog' },
+  nl: { indexTitle: 'Bouwen in loops', featured: 'Uitgelicht', minRead: 'min. leestijd', read: 'Lees', back: 'Terug naar alle artikelen', watch: 'Bekijk de video', crumb: 'Blog', suffix: 'Blog' },
+  pl: { indexTitle: 'Budowanie w pętlach', featured: 'Wyróżnione', minRead: 'min czytania', read: 'Czytaj', back: 'Powrót do wszystkich artykułów', watch: 'Obejrzyj wideo', crumb: 'Blog', suffix: 'Blog' },
+  pt: { indexTitle: 'A construir em ciclos', featured: 'Destaque', minRead: 'min de leitura', read: 'Ler', back: 'Voltar a todos os artigos', watch: 'Ver o vídeo', crumb: 'Blog', suffix: 'Blog' },
+  tr: { indexTitle: 'Döngülerle inşa etmek', featured: 'Öne çıkan', minRead: 'dk okuma', read: 'Oku', back: 'Tüm yazılara dön', watch: 'Videoyu izle', crumb: 'Blog', suffix: 'Blog' },
 }
 
 export const blogUi = (lang: string) => BLOG_UI[lang] ?? BLOG_UI.en

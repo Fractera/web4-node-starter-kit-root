@@ -32,10 +32,9 @@ const UI: Record<string, BannerStrings> = {
   es: { message: 'Usamos cookies para el funcionamiento de este sitio y, con tu consentimiento, para medir el tráfico. Consulta nuestra {policy}.', policyLinkLabel: 'Política de cookies', accept: 'Aceptar', reject: 'Rechazar' },
   fr: { message: 'Nous utilisons des cookies pour faire fonctionner ce site et, avec votre accord, pour mesurer l’audience. Voir notre {policy}.', policyLinkLabel: 'Politique relative aux cookies', accept: 'Accepter', reject: 'Refuser' },
   it: { message: 'Usiamo i cookie per far funzionare questo sito e, con il tuo consenso, per misurare il traffico. Consulta la nostra {policy}.', policyLinkLabel: 'Cookie Policy', accept: 'Accetta', reject: 'Rifiuta' },
-  nl: { message: 'We gebruiken cookies om deze site te laten werken en, met je toestemming, om het verkeer te meten. Zie ons {policy}.', policyLinkLabel: 'cookiebeleid', accept: 'Accepteren', reject: 'Weigeren' },
-  pl: { message: 'Używamy plików cookie, aby ta strona działała, a za Twoją zgodą — do pomiaru ruchu. Zobacz naszą {policy}.', policyLinkLabel: 'Politykę plików cookie', accept: 'Akceptuję', reject: 'Odrzucam' },
   pt: { message: 'Usamos cookies para o funcionamento deste site e, com o seu consentimento, para medir o tráfego. Consulte a nossa {policy}.', policyLinkLabel: 'Política de cookies', accept: 'Aceitar', reject: 'Rejeitar' },
   tr: { message: 'Bu siteyi çalıştırmak ve izninizle trafiği ölçmek için çerezler kullanıyoruz. {policy} sayfamıza bakın.', policyLinkLabel: 'Çerez Politikası', accept: 'Kabul et', reject: 'Reddet' },
+  zh: { message: '我们使用 Cookie 来维持本网站运行，并在您同意后用于统计访问量。请参阅我们的{policy}。', policyLinkLabel: 'Cookie 政策', accept: '接受', reject: '拒绝' },
 }
 
 export function bannerUi(lang: string): BannerStrings {

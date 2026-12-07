@@ -12,10 +12,9 @@ const UI: Record<string, PostBodyUi> = {
   es: { faqTitle: 'Preguntas frecuentes' },
   fr: { faqTitle: 'Questions fréquentes' },
   it: { faqTitle: 'Domande frequenti' },
-  nl: { faqTitle: 'Veelgestelde vragen' },
-  pl: { faqTitle: 'Najczęściej zadawane pytania' },
   pt: { faqTitle: 'Perguntas frequentes' },
   tr: { faqTitle: 'Sıkça sorulan sorular' },
+  zh: { faqTitle: '常见问题' },
 }
 
 export function getPostBodyUi(lang: string): PostBodyUi {

@@ -28,10 +28,9 @@ const UI: Record<string, CookieButtonUi> = {
   es: { settings: 'Configuración de cookies' },
   fr: { settings: 'Paramètres des cookies' },
   it: { settings: 'Impostazioni cookie' },
-  nl: { settings: 'Cookie-instellingen' },
-  pl: { settings: 'Ustawienia plików cookie' },
   pt: { settings: 'Definições de cookies' },
   tr: { settings: 'Çerez ayarları' },
+  zh: { settings: 'Cookie 设置' },
 }
 
 export function cookieButtonUi(lang: string): CookieButtonUi {

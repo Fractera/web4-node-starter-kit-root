@@ -85,7 +85,14 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 
 ### 1-5 Languages: root's own ten, English alone open to search · Pass: main
 - Roma, Telegram 1176 (via the core): «индекс сейчас он должен быть открыт только для английского языка. Все остальные языки пока должны быть закрыты для индексации… А вот переводы должны показываться и автоматическое переключение сайта на нужный язык в зависимости от устройства тоже должно работать».
-- Root's own set in `APP-CONFIG/app-config.json` `languages`: en + the archive's nine (ru de es fr it nl pl pt tr), `indexed: []`; CONFIG's set untouched; `.env.local` mirrors it (the preview bakes `NEXT_PUBLIC_SUPPORTED_LANGUAGES`).
+- Root's own set in `APP-CONFIG/app-config.json` `languages`: en ru it de fr es pt tr zh — Roma's list (Telegram 1169, via the core): «Итальянский, немецкий, французский, испанский, португальский, Турецкий, китайский»; nl and pl (first taken from the archive) removed, `indexed: []`; CONFIG's set untouched; `.env.local` mirrors it (the preview bakes `NEXT_PUBLIC_SUPPORTED_LANGUAGES`).
 - Search: only English is indexable (`INDEXED_LANGUAGES` = en); every other language is served with `noindex`, left out of the sitemap and of hreflang; the blog index printed hreflang on its closed versions — now `alternatesLanguages` like posts.
 - `proxy.ts`: crawlers (user agent) get English; a first visit (no `NEXT_LOCALE`) to an `/en/…` document opens in the device's language when it is one of the ten (307 + cookie); the cookie keeps every later visit and a manual choice.
-- Translations: both posts and the blog index in the 8 archive languages (converted from c3885c84 by matching the English leaves — the method reproduced the published ru.json byte for byte); the shell's 9 dictionaries, the starters' chrome and the header groups in all ten. Debt: the home's words and legal pages (`translation-debt.md`).
+- Translations: both posts and the blog index in the archive's languages of the set (de es fr it pt tr) (converted from c3885c84 by matching the English leaves — the method reproduced the published ru.json byte for byte); the shell's 9 dictionaries, the starters' chrome and the header groups in all ten. Debt: the home's words and legal pages (`translation-debt.md`).
+
+### 1-6 Corrections before the preview (the core, 2026-12-07) · Pass: main, then texts
+- The guest's console «Failed to load resource: 401» on the home: the header's `/api/me` was cut by the `/api/*` gate before its
+  handler, which answers a guest `{ guest: true }` itself — `/api/me` is now a public door (proven: the built proxy answers 200).
+- Roma 1172: the home's buttons are visible and do nothing — `Button type="button"`, no link; `cta.href` stays in the data.
+- Pass texts (Roma 1171): the home's en and ru words through `humanizer` (title and description byte for byte), then the home
+  (lead, four points, the button, 75 phrases) and the four legal pages into it de fr es pt tr zh; both posts and the blog index into zh.

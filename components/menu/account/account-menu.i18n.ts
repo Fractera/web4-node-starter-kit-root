@@ -39,10 +39,9 @@ const ACCOUNT: Record<string, AccountLabels> = {
   es: { signIn: "Iniciar sesión", account: "Mi cuenta", signOut: "Cerrar sesión", groupAccount: "Personal", groupStaff: "Equipo", groupFinance: "Finanzas", groupAdmin: "Administración", groupEmpty: "Aún no hay secciones" },
   fr: { signIn: "Se connecter", account: "Mon compte", signOut: "Se déconnecter", groupAccount: "Personnel", groupStaff: "Équipe", groupFinance: "Finances", groupAdmin: "Administration", groupEmpty: "Aucune section pour l’instant" },
   it: { signIn: "Accedi", account: "Il mio account", signOut: "Esci", groupAccount: "Personale", groupStaff: "Staff", groupFinance: "Finanza", groupAdmin: "Amministrazione", groupEmpty: "Ancora nessuna sezione" },
-  nl: { signIn: "Inloggen", account: "Mijn account", signOut: "Uitloggen", groupAccount: "Persoonlijk", groupStaff: "Medewerkers", groupFinance: "Financiën", groupAdmin: "Beheer", groupEmpty: "Nog geen secties" },
-  pl: { signIn: "Zaloguj się", account: "Moje konto", signOut: "Wyloguj się", groupAccount: "Osobiste", groupStaff: "Personel", groupFinance: "Finanse", groupAdmin: "Administracja", groupEmpty: "Brak sekcji" },
   pt: { signIn: "Entrar", account: "A minha conta", signOut: "Sair", groupAccount: "Pessoal", groupStaff: "Equipa", groupFinance: "Finanças", groupAdmin: "Administração", groupEmpty: "Ainda sem secções" },
   tr: { signIn: "Giriş yap", account: "Hesabım", signOut: "Çıkış yap", groupAccount: "Kişisel", groupStaff: "Personel", groupFinance: "Finans", groupAdmin: "Yönetim", groupEmpty: "Henüz bölüm yok" },
+  zh: { signIn: "登录", account: "我的账户", signOut: "退出登录", groupAccount: "个人", groupStaff: "员工", groupFinance: "财务", groupAdmin: "管理", groupEmpty: "暂无栏目" },
 };
 
 export function accountLabels(lang: string): AccountLabels {

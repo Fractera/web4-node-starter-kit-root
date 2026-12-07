@@ -14,10 +14,9 @@ const WORDS: Record<string, { blog: string; blogAll: string; starters: string; a
   es: { blog: "Blog", blogAll: "Todos los artículos, los más nuevos primero", starters: "Starters", all: "Todos los starters, los más nuevos primero" },
   fr: { blog: "Blog", blogAll: "Tous les articles, les plus récents d’abord", starters: "Starters", all: "Tous les starters, les plus récents d’abord" },
   it: { blog: "Blog", blogAll: "Tutti gli articoli, i più recenti prima", starters: "Starter", all: "Tutti gli starter, i più recenti prima" },
-  nl: { blog: "Blog", blogAll: "Alle artikelen, nieuwste eerst", starters: "Starters", all: "Alle starters, nieuwste eerst" },
-  pl: { blog: "Blog", blogAll: "Wszystkie artykuły, najnowsze na górze", starters: "Startery", all: "Wszystkie startery, najnowsze na górze" },
   pt: { blog: "Blog", blogAll: "Todos os artigos, os mais recentes primeiro", starters: "Starters", all: "Todos os starters, os mais recentes primeiro" },
   tr: { blog: "Blog", blogAll: "Tüm yazılar, en yeniler önce", starters: "Başlangıç paketleri", all: "Tüm başlangıç paketleri, en yeniler önce" },
+  zh: { blog: "博客", blogAll: "全部文章，最新在前", starters: "启动包", all: "全部启动包，最新在前" },
 }
 
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {

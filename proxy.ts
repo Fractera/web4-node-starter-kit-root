@@ -62,6 +62,10 @@ const ADMIN_API_PREFIXES: string[] = [];
 // возможность работает у разработчика и падает у покупателя.
 const PUBLIC_API_PREFIXES = [
   "/api/health",
+  // Root 1-6 (the core, 2026-12-07: «Failed to load resource: 401» on the home for a guest): the header asks «who is
+  // here?» on every page; the handler answers a guest `{ guest: true }` itself and gives a session only to its owner —
+  // the gate's 401 before it was a console error for every visitor, not a protection.
+  "/api/me",
   // Дверь настроек сайта (280-6): приходит ядро узла, у него нет сессии посетителя. Стережёт
   // общий ключ SETTINGS_SECRET внутри обработчика, а не роль.
   "/api/settings",

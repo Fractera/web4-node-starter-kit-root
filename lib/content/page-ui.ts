@@ -25,10 +25,9 @@ const UI: Record<string, PageUi> = {
   es: { tocHeading: 'En esta página', faqHeading: 'Preguntas frecuentes' },
   fr: { tocHeading: 'Sur cette page', faqHeading: 'Questions fréquentes' },
   it: { tocHeading: 'In questa pagina', faqHeading: 'Domande frequenti' },
-  nl: { tocHeading: 'Op deze pagina', faqHeading: 'Veelgestelde vragen' },
-  pl: { tocHeading: 'Na tej stronie', faqHeading: 'Najczęściej zadawane pytania' },
   pt: { tocHeading: 'Nesta página', faqHeading: 'Perguntas frequentes' },
   tr: { tocHeading: 'Bu sayfada', faqHeading: 'Sıkça sorulan sorular' },
+  zh: { tocHeading: '本页内容', faqHeading: '常见问题' },
 }
 
 export function getPageUi(lang: string): PageUi {

@@ -34,10 +34,9 @@ const UI: Record<string, AppDialogUi> = {
   es: { close: 'Cerrar' },
   fr: { close: 'Fermer' },
   it: { close: 'Chiudi' },
-  nl: { close: 'Sluiten' },
-  pl: { close: 'Zamknij' },
   pt: { close: 'Fechar' },
   tr: { close: 'Kapat' },
+  zh: { close: '关闭' },
 }
 
 export function appDialogUi(lang: string): AppDialogUi {

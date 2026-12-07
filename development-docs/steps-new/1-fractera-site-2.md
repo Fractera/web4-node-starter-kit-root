@@ -1,0 +1,75 @@
+# Step 1 — the Fractera site 2.0 on root
+
+Asked by: the architect Roma (Telegram 1135, 2026-12-07), relayed by the core's main agent with its measurements.
+Status: PLAN — waiting for the core's «yes». No code before it.
+
+## What was measured before the plan (2026-12-07)
+
+- Live title and description of https://fractera.ai/en equal the task's text; they live in `app/[lang]/(publicLayer)/_data/{en,ru}.json`.
+- The element list in the header is `lib/menu/catalog-group.ts` (`catalogGroups`), merged into `siteShellData()`
+  (`lib/shell/site-shell-data.ts`). The SAME function feeds root's own header (`components/menu/top/top-menu.server.tsx`) and the
+  static door `/api/shell/<lang>` that the other elements draw their header from. So root can drop the list from its own header
+  without touching what the others receive.
+- The logo is a setting: `cfg.logo` / `cfg.iconMark` (APP-CONFIG, synced from CONFIG). Today it is `null`, so the head falls back to the
+  shipped F8 files in `public/icons/`. `/favicon.ico`, `/api/config-image/icon-<size>`, the manifest and `og-default.png` already follow
+  the setting at request time — no rebuild once CONFIG sets the logo.
+- The custom template's home (fractera-custom-item-starter v0.3.275) is one self-contained widget
+  `widget-static-hello-agentic` (night background, typewriter with pause, genie picture, CTA). Root comes from another line
+  (fractera-root-starter v3.0.74): a merge of the two template lines is risky, so the first screen is PORTED — that one widget folder.
+  It needs `@fontsource-variable/nunito` (not installed in root).
+- Root's languages: en, ru. The old blog (core commit c3885c84) has 11 languages as `.ts` data + a `page.tsx` per post.
+
+## Substeps — each one commit with its proof
+
+### 1-1 Header without the element list · Pass: main
+- `siteShellData(lang, { own: true })` for root's own header: no `catalogGroups`; `/api/shell/<lang>` keeps calling it without the flag.
+- Root's own header gets «Блог» / «Blog» and «Стартеры» / «Starters» (a dropdown, 1-4).
+- Proof: `curl /ru` has no «Нативные элементы» / «Кастомные элементы»; `curl /api/shell/ru` still has them (negative control —
+  other elements unchanged); `npm run eyes` screenshot of the header.
+
+### 1-2 The home = the custom template's first screen · Pass: design (small port, done in main unless it grows)
+- Copy `widget-static-hello-agentic` into `app/[lang]/(publicLayer)/_widgets/static/`, register it, install the Nunito font.
+- `_data/en.json` and `ru.json`: body → the hello widget; `title` and `description` stay byte-for-byte; the old `rootHome` widget is
+  removed with its folder (the route owns its own). `/api/first-task` stays as a door — only the home stops using it.
+- Proof: `curl` title/description equal the task's text (en, ru); eyes screenshot of the first screen with the typewriter; `markdown.ts`
+  twin `/en/index.md` answers.
+
+### 1-3 The blog back at /<lang>/blog and /<lang>/blog/<slug> · Pass: main
+- A branch `blog` in root's own shape: list page + posts as data folders `blog/_pages/<slug>/{meta,en,ru}.json` read by one child route
+  (skill `use-page-tree`), static, markdown twins (`index.md`), snippets, the sitemap, hreflang en/ru.
+- Two posts: `the-end-of-prompt-engineering`, `trillion-dollar-service-opportunity`, texts from the archive in en and ru; the other
+  9 languages are kept unpublished in `translation-debt.md` (root's set is en, ru).
+- Proof: `/en/blog`, `/ru/blog` and both posts 200 en+ru; `/en/blog/index.md`; sitemap lists them; a non-existent slug → 404.
+
+### 1-4 Starters — two levels over the store's catalogue, no rebuild for a new one · Pass: main
+- API agreed directly with f2f-marketplace by i2i: a read-only door with public fields only (id, slug, title, description, price,
+  section, listedAt, updatedAt) — no orders, no keys, no buyers. Root does NOT keep a second copy of the catalogue: pages read the
+  store's door through `neighbourFetch` inside ISR (tag `starters`).
+- Addresses (skill `use-route-parameters`):
+  `/<lang>/starters` (all, newest first, 25) · `/<lang>/starters/page/<n>` · `/<lang>/starters/<section>` (+ `/page/<n>`) ·
+  `/<lang>/starters/<section>/<slug>` (the starter). `page` is a reserved section slug.
+- SEO for thousands: every list page self-canonical and indexable, `rel=prev/next`, out-of-range page → 404, an empty section is never
+  drawn nor listed; starter pages in the sitemap (split by 50 000 when needed); a starter with no description → `noindex`.
+- Header «Стартеры»: a dropdown of sections + «Все стартеры» (the shape of the custom template's Projects).
+- A starter's page: what it does, its price, «install from your Fractera node → Маркетплейс»; no checkout.
+- Without a rebuild: pages are generated on demand (`dynamicParams`) and refreshed by `revalidateTag("starters")`, triggered by
+  (a) `npm run starters:sync` — model-free, run on the architect's «обнови стартеры»; (b) a door `POST /api/starters-refresh`
+  (node key) the store calls when a starter is listed or changed (the same way a CONFIG change reaches the elements); (c) a safety
+  revalidate of 1 hour.
+- Proof: `/en/starters` lists «Веб-поиск Exa»; its page 200; a test starter listed in the store appears after `starters:sync` with no
+  build (negative control: before the sync it is absent, and a slug the store does not have → 404); page 2 with one starter → 404.
+
+### 1-5 The logo — the cheerful orange avatar · Pass: main
+- Read from the project settings (CONFIG sets `logo` — the core asked it). Root adds no hard-coded copy. If the shipped fallback
+  files in `public/icons/` must also change (the head before CONFIG answers), only with the core's word.
+- Proof: `curl /favicon.ico`, `/api/config-image/icon-192`, the manifest and `/og-default.png` return the avatar (hash compared with
+  `from-core/fractera-avatar-github.jpg` cut), header `<img src>` is the logo.
+
+### 1-6 One build, Preview, then Accept
+- One rebuild for 1-1…1-5 after Roma's explicit «yes» to the build (`before-a-build`); Preview on the core's «Preview & Deploy»;
+  the final proofs of the task on the preview, then on https://fractera.ai after Accept.
+
+## Questions to the core (not answered by the task)
+1. The store's door: path and auth — does the store build it, and does it call root's `/api/starters-refresh` on a listing?
+2. Sections: which list (names, slugs, en/ru) — the store's or root's? Until the store has them, the Exa starter goes to one section.
+3. The logo: is CONFIG's `logo` set already, and should the shipped `public/icons/` fallback change too?

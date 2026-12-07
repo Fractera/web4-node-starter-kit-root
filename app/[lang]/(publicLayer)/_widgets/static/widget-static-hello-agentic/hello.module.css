@@ -1,0 +1,248 @@
+/* The first screen of a new element (core step 915-7, Roma 3862). Colours are tokens only: the element's design repaints it. */
+
+/* The first screen stands on the author's own night (Roma, Telegram 3916, 3918: «фон #020834», no day and night here): the stage
+   carries the dark tokens (`dark` on the section) and this one colour, the same as the night of his genie picture. */
+.stage {
+  background-color: #020834;
+  color: var(--foreground);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* The person in the centre: a soft light behind the wordmark, the primary token at low strength. */
+.glow {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(68rem, 150vw);
+  aspect-ratio: 1;
+  translate: -50% -58%;
+  z-index: -2;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 16%, transparent), transparent 72%);
+  pointer-events: none;
+}
+
+/* Dozens of directors, a thousand people each: three rings of dots turning around the wordmark. */
+.orbits {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(64rem, 140vw);
+  aspect-ratio: 1;
+  translate: -50% -58%;
+  z-index: -1;
+  color: var(--primary);
+  pointer-events: none;
+  /* the rings live around the words, never across them: the centre fades out */
+  mask-image: radial-gradient(closest-side, transparent 52%, currentColor 78%);
+}
+
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turn var(--spin, 120s) linear infinite;
+}
+
+.ringSlow { --spin: 180s; opacity: 0.16; }
+.ringMid { --spin: 120s; animation-direction: reverse; opacity: 0.26; }
+.ringFast { --spin: 80s; opacity: 0.34; }
+
+@keyframes turn {
+  to { rotate: 360deg; }
+}
+
+.wordmark {
+  font-family: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  font-weight: 850;
+  font-size: clamp(3.5rem, 9.5vw, 8.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* One entrance, on load only, transform and opacity (top-design: custom ease-out, nothing waits for a scroll). */
+.rise {
+  animation: rise 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none; }
+  .rise { animation: none; }
+}
+
+.d1 { --delay: 120ms; }
+.d2 { --delay: 240ms; }
+.d3 { --delay: 360ms; }
+
+/* The one accent: the word the whole node is about. */
+.accent {
+  color: var(--primary);
+}
+
+/* The genie (Roma, Telegram 3907, 3919, 3921): the author's own picture, mirrored, still, at the bottom left of the stage, 120 px above (Roma 4254) the line of the hint under
+   the button, its right edge clear of the text, the rest free to leave the screen on the left (3926); from 1280 px (narrower, only a hand peeks from the edge), none on tablets and
+   phones. */
+.genie {
+  display: none;
+  position: absolute;
+  bottom: 7.5rem;
+  right: calc(50% + 25rem);
+  width: clamp(22rem, 26vw, 34rem);
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (min-width: 80rem) {
+  .genie { display: block; }
+}
+
+/* The picture stands still (Roma, Telegram 3921: «джин должен быть статической»). */
+.genieImage {
+  width: 100%;
+  height: auto;
+}
+
+/* 915-8 (Roma, Telegram 4112: «под заголовок слишком мелкий … вообще не читается»; 4123: «шрифт похожий на код … пишет не человек а
+   именно компьютер или агент»): the lead is printed by an agent — a code face (JetBrains Mono, served by this element itself), the
+   foreground colour. Where motion is allowed it is typed (`hello-typewriter.client.tsx`) and the static line stays only for search
+   engines and screen readers (visually hidden, never `display: none`); with reduced motion the static line is the lead. */
+.lead {
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 5.2vw, 1.6rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+/* The typed lead: four lines on a phone (its size stays — Roma 4123: «на мобильной версии нормально»), three on a wide screen (Roma 4254) at 30 %
+   more than 915-8's clamp(1.55rem, 2.1vw, 2rem). The box never changes its height. */
+.typeBox {
+  --lines: 4;
+  display: none;
+  position: relative;
+  width: 100%;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 5.2vw, 1.6rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--foreground);
+}
+
+.typeText,
+.typeProbe {
+  height: calc(var(--lines) * 1.35em);
+  overflow: hidden;
+  text-wrap: balance;
+}
+
+.typeProbe {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the page lies in place from the start, pale, almost unseen; it comes in softly */
+.typeText {
+  animation: ghost-in 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes ghost-in {
+  from { opacity: 0; }
+}
+
+/* a letter not typed yet: its ghost, where it will stand (Roma 4123: «бледно серый почти не читаемый») */
+.letter {
+  color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  transition: color 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* the typing only develops it, in the same place */
+.letterOn {
+  color: var(--foreground);
+  transition: color 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* the caret: an underscore on the next letter's cell, 20 % larger than a letter (Roma 4124: «горизонтальную палочку нижней подчёркивания
+   … больше на 20% чем шрифт текста»); --x and --y are the bottom left of that letter, measured by the browser */
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.72em;
+  height: 0.1em;
+  translate: calc(var(--x) - 0.06em) calc(var(--y) - 0.24em);
+  border-radius: 1px;
+  background: var(--primary);
+  pointer-events: none;
+  animation: blink 1.05s steps(1, end) infinite;
+}
+
+/* solid while letters come, blinking while it waits — the way a real cursor behaves */
+.cursor[data-typing="yes"] {
+  animation: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .typeBox {
+    --lines: 3;
+    width: min(58rem, 100%);
+    font-size: clamp(2rem, 2.73vw, 2.6rem);
+  }
+}
+
+/* hidden where nothing moves; shown with the typed lead (the media rule below must come after this one) */
+.typeControls {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .typeBox {
+    display: block;
+    cursor: pointer;
+  }
+
+  .typeControls {
+    display: flex;
+  }
+
+  .lead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* 915-9 (Roma, Telegram 4271): the typed lead and its pause under it, one column */
+.typeStage {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* the pause stays quiet under the text: an icon in the muted foreground, never louder than the call to action */
+.typeControls {
+  justify-content: center;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+}

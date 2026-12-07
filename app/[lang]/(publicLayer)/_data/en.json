@@ -4,69 +4,108 @@
   "keywords": "",
   "body": [
     {
-      "kind": "widget-static-root-home",
-      "bid": "rh001"
+      "kind": "widget-static-hello-agentic",
+      "bid": "hla00"
     }
   ],
-  "rootHome": {
-    "pill": "Runs on your Claude subscription",
-    "heading": "Fractera — Self‑hosted AI workspace for solo developers using Claude Code",
-    "sub": "An agent that builds and runs huge apps, app factories and content for the Web4 + A2A era. Supports development of up to 980 domains on your PC or VPS, including AI agents with a context window of 1,000,000,000+ tokens, without losing focus. Manage everything through Telegram, right from your phone.",
-    "placeholder": "Describe what to build…",
-    "send": "Send",
-    "chosen": "Chosen task",
-    "clear": "Remove the chosen task",
-    "prev": "Previous card",
-    "next": "Next card",
-    "cards": [
-      {
-        "id": "swarm",
-        "title": "Create a Web4 swarm of A2A agents",
-        "text": "The agents of your elements find each other and agents of other nodes, agree on the work and are paid through Lagrix.",
-        "task": "I want to create a Web4 swarm of A2A agents.",
-        "more": "Choose this to work more efficiently and get paid for your expertise without hunting for clients. Create an agent by voice: a driver if you have a car, a cook if you sell your dishes. On the free Web4 internet every person has agents for any task. They find other agents and agree on the work on your behalf, with no platform in between."
-      },
-      {
-        "id": "fullstack",
-        "title": "Create a large full-stack app",
-        "text": "From idea to money 99% faster. Sign-in, data, design and sections are already in the node, so the agent builds only your product.",
-        "task": "I want to create a large full-stack app.",
-        "more": "A real app built with Claude Code needs many services: sign-in, a database, access roles, design and much more. The hard part is putting them together in the right order. That is already done here. You get a ready architecture and add only your own ideas to this solid core. Choose this to grow a reliable product that holds high load, on a server or on your own computer."
-      },
-      {
-        "id": "factory",
-        "title": "Create an app factory",
-        "text": "Make your own versions of popular products: the node studies how they work with reverse engineering and builds yours on their ideas.",
-        "task": "I want to create an app factory with my own versions of popular products.",
-        "more": "It may seem everything has been invented already: teams worked on many products for years, and we are grateful for their ideas. Ideas and principles are not protected by copyright, so building your own on them is legal. The node studies how a popular product works, and in a few hours you assemble your own solution with your own code and design. Choose this to create ten or a hundred such products on a server or a home computer."
-      },
-      {
-        "id": "integrator",
-        "title": "Create agents for a family or a team",
-        "text": "One architect gives everyone an element of their own. A person creates a Telegram bot and simply talks to the agent, never opening the computer.",
-        "task": "I want to create agents for my family or my team.",
-        "more": "Many people have heard what AI can do but never let it into their lives: even ChatGPT feels hard to them, and they cannot build an agent of their own on the usual platforms. Here one architect is enough. They set up an element for each person; the person signs in as its administrator, creates a Telegram bot and from then on simply talks to it. The agent becomes a deep memory, a personal coach, a household budget or a teacher of a foreign language, programming and AI. It can also sell the person's services: rides, help around the house, home cooking to order. Everyone works on their own Claude subscription. Choose this to make the life of a family or a team more efficient, with no central servers living at your expense."
-      },
-      {
-        "id": "content",
-        "title": "Create a content factory",
-        "text": "A channel for every platform, author portraits and posts in their voices. The node reads the response to every publication and catches hot topics first.",
-        "task": "I want to create a content factory for my channels.",
-        "more": "People run their social networks from a chat window, and it works. A node does more: every channel gets its own agent, an element of author portraits writes in the voices you admire, the numbers of every post come back and show what works on each platform, and a scout watches social networks, Telegram channels, YouTube and the news to catch a topic while it rises. Every publication waits for your yes."
-      },
-      {
-        "id": "personal",
-        "title": "Create your own agents",
-        "text": "A coach, a dietitian, an economist, an investor, a keeper of important dates. Say in Telegram what you need, and the agent finds the best way.",
-        "task": "I want my own agents to help me with my goals.",
-        "more": "Your own agents work for you alone: a coach for your training, a dietitian for your meals, an economist for your budget, an investor for your savings, a keeper of the dates you must not miss, like a tax return or a car service. Each remembers everything you tell it, keeps your photos and documents and talks to you from your phone. Say what you need: the agent looks for the best method, proposes it, and then works in the chat or on a page of its own."
-      }
+  "hello": {
+    "wordmark": "hello, agentic world",
+    "accent": "agentic",
+    "lead": "Pick up your phone, open Telegram and talk to your agent as if every technology in the world answered to you.",
+    "points": [
+      "Write in text, or simply say it by voice.",
+      "The agent builds it, then keeps working with you every day.",
+      "From chores at home to running a corporation.",
+      "The only limit is your imagination."
     ],
-    "reply": {
-      "text": "Your request will be sent to development as soon as you finish signing in to Claude Code. You will now be taken to a page where you can sign in. Below you will find a button to continue the conversation in the terminal or in Telegram (recommended).",
-      "continue": "Continue"
+    "cta": {
+      "label": "Install Fractera — free, open source",
+      "hint": "Your Claude Code agent installs the node on your computer or server.",
+      "href": "https://github.com/Fractera/web4-node-starter-kit",
+      "starters": "Browse ready starters"
     },
-    "notArchitect": "Only the architect of this node can hand a task to its agent. Sign in with the architect account.",
-    "failed": "The node did not take the task. Try again."
+    "typewriter": {
+      "intro": [
+        [
+          "Pick up your phone,",
+          1000
+        ],
+        [
+          " open Telegram",
+          1000
+        ],
+        [
+          " and talk to your agent",
+          1000
+        ],
+        [
+          " as if",
+          1000
+        ],
+        [
+          " every technology in the world answered to you.",
+          1000
+        ]
+      ],
+      "phrases": [
+        "Open source.",
+        "Fractera is truly free: your Claude Code agent installs the node, and from then on you work from Telegram.",
+        "Over 5,000 checked community skills: before building, the agent looks at how the best already did it.",
+        "Full privacy: every piece of data stays on your server or your computer.",
+        "Up to 1,000 Next.js 16+ servers under the hood, each with its own Claude Code agent.",
+        "Proactive reminders: start a matter and never forget its next step again.",
+        "Reminders by place: come near the place where you left a note, and it reminds you.",
+        "Proactive to the full: the agent reminds you of a matter by time, and when you are near the right place.",
+        "Your agents' combined context window — up to 1,000,000,000 tokens.",
+        "Up to 82 interface languages.",
+        "Ready infrastructure from the start: sign-in, a database, file storage, vectors, a LightRAG graph and fast Redis memory.",
+        "Sign-in and 14 access roles from day one; Google and up to 80 more quick sign-in providers on request.",
+        "Deep memory joins every layer of memory into one and answers with the date and the source.",
+        "Stripe payments are already in place.",
+        "The marketplace picks ready starters, so you never build them yourself.",
+        "A product quiz under the hood: the agent researches the task, writes a plan of tens to thousands of steps, splits the product into versions, starts with the smallest one and leads it to a finished product.",
+        "Reverse engineering: show a competitor's product, and the agent takes it apart and builds your own analogue.",
+        "Built your own app or service? Put it on the marketplace, and it is offered to others.",
+        "Your project evolves: finish a cycle, say «review», and the architecture optimises the road behind you.",
+        "Found a new skill or technology? Send the link: the agent checks it and builds it into your architecture.",
+        "Repeated tasks move from AI to plain scripts — fast and free.",
+        "Your ideas: what matters to you in a conversation, the agent keeps on a list of its own and reminds you with care.",
+        "Hundreds of Next.js servers sleep until a task comes: video, editing, a personal trainer, your own trader.",
+        "Speak by voice: dictate in Telegram, and the agent understands and does it.",
+        "Phone in your bag, earphone in your ear: answer the agent with voice notes on the go.",
+        "Need your own online office? Say so by voice, and the agent builds the site or app itself.",
+        "Agents agree among themselves, then work without a model — over their own APIs.",
+        "A task that needs a life of its own becomes a separate product, with its own agent on its own server.",
+        "For a team, over 900 free subdomains, one for each member.",
+        "Your own remote in Telegram: projects, the calendar and every matter's card at hand.",
+        "No terminal needed: every command the agent asks for, you run from Telegram, in a special window.",
+        "Shopping through the browser extension: you order in Telegram, the agent fills in the order, and you press «Buy» in the browser.",
+        "The Claude extension for Chrome: you talk to your phone, and your computer in the same Claude subscription, wherever it is, opens pages, searches and acts on your behalf.",
+        "Run your social media by talking: tell the agent what you want, and it drafts posts in your voice and shows the numbers.",
+        "Set up scouts: they watch your competitors and trends and write to you in Telegram right away.",
+        "The agent acts on your behalf: it finds, writes, orders and reminds.",
+        "Every matter is a file of steps, from the first thought to «done»: nothing gets lost.",
+        "A talk with the agent becomes matters with reminders, and matters grow into projects of their own.",
+        "Finds by meaning in any language: write it as you remember it, and the agent opens the right matter.",
+        "Research through your subscriptions: you sign in to a site in the browser, and the agent reads the materials and channels you subscribe to while you talk to it by phone.",
+        "Deep memory keeps photos, documents and voice notes and finds them by meaning.",
+        "Your own domain in a couple of steps; while your computer is off, the site answers from a Cloudflare copy.",
+        "Your site is built for search engines and AI agents from the start: SEO and AIO are part of its architecture.",
+        "Pages are built ahead of time, so they open instantly and barely load the server.",
+        "Your site is an app too: install it from a phone's home screen, and it opens even offline.",
+        "Your own server, and the node works around the clock, even with the laptop closed.",
+        "Two ways to run it: on a home computer for free, on your own VPS steadily, around the clock.",
+        "Connect GitHub, and the agent saves every change there; the whole node can be restored from your fork.",
+        "Every agent has its own million-token window and, if you wish, its own Claude subscription.",
+        "Design from other authors' skills: pick a style, and the agent builds the site in it.",
+        "Keys and passwords go only through a secure form, past the chat and past the model.",
+        "Only lawful ways: the agent never gets around restrictions. Stuck at a CAPTCHA, it writes to you in Telegram with a link, and you pass the CAPTCHA yourself.",
+        "Everything important (paying, publishing, signing in) happens only with you taking part, so your money and the law stay under your control.",
+        "You own everything: if Fractera disappeared tomorrow, nothing of yours would break.",
+        "The source code is wholly yours, with no dependence on the architecture's creator."
+      ],
+      "pause": "Pause",
+      "play": "Play"
+    }
   }
 }

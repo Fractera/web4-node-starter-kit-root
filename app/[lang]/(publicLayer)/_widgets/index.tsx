@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
+import { HelloAgentic } from './static/widget-static-hello-agentic'
 import { PolicyAnalytics } from './static/widget-static-policy-analytics'
 import { ReferenceTitle } from './static/widget-static-reference-title'
-import { RootHome } from './static/widget-static-root-home'
 
 // ВИДЖЕТЫ ЭТОЙ ВЕТКИ (владелец 2026-10-07: «удалили маршрут — проект чистый»). Страница ветки называет виджет в `meta.json` →
 // `"widget"`; ищется он только здесь. Удалили ветку — список ушёл вместе с ней.
@@ -11,6 +11,6 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   'widget-static-policy-analytics': (lang) => <PolicyAnalytics lang={lang} />,
   // Главная эталонного стартового шаблона — одна надпись по центру (узел, шаг 542).
   'widget-static-reference-title': (lang) => <ReferenceTitle lang={lang} />,
-  // Главная root — первый экран ИИ-агента с четырьмя карточками (узел, шаги 587-3 и 649-2).
-  'widget-static-root-home': (lang) => <RootHome lang={lang} />,
+  // Root step 1-2 (the architect, 2026-12-07): the home is the custom template's first screen (915-7), ported.
+  'widget-static-hello-agentic': (lang) => <HelloAgentic lang={lang} />,
 }

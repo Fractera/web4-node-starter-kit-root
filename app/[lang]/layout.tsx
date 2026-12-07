@@ -9,8 +9,6 @@ import { buildDesignCss } from "@/lib/design-css";
 import { DrawerProvider } from "@/providers/drawer-provider.client";
 import { TopMenu } from "@/components/menu/top/top-menu.server";
 import { FooterMenu } from "@/components/menu/footer/footer-menu.server";
-import { StarterBanner } from "@/components/shell/starter-banner.client";
-import { starterBannerStrings } from "@/components/shell/starter-banner.i18n";
 import { QuickNav } from "@/components/shell/quick-nav.client";
 import { quickNavWords } from "@/components/shell/quick-nav.i18n";
 import { ownId } from "@/lib/own-id";
@@ -181,11 +179,8 @@ export default async function LangLayout({
 
                 🔒 СТАТИКУ НЕ ЛОМАЕТ: это островок, слушатель прокрутки живёт
                 внутри него, а макет остаётся серверным и ничего не спрашивает. */}
-            {/* 542 (владелец 2026-10-19): жёлтая вывеска стартера — та же, что у root («единственное что мы оставляем это выпадающее
-                жёлтая вывеска»); выезжает сразу, ссылка ведёт на «Подписку Claude Code» этого элемента в ядре. 🪦 314-2 её снимал. */}
-            {/* 587-2 (владелец 2026-10-24, только у root): «update link to : https://architect.throughsongs.com/ru/passport/how-it-works | add
-                [v] Don't show again-> fix in localstorage». Адрес ядра — `ARCHITECT_URL` узла, без рукописного домена. */}
-            <StarterBanner strings={starterBannerStrings(lang)} lang={lang} dropOnLoad dismissible href={process.env.ARCHITECT_URL ? `${process.env.ARCHITECT_URL.replace(/\/+$/, "")}/${lang}/passport/how-it-works` : undefined} />
+            {/* Root step 1-2 (core, 2026-12-07): the yellow starter strip «You are looking at your starter template…» is removed —
+                this is the real Fractera site. The component stays in `components/shell/` (a byte copy shared with the services). */}
             {/* 706-3 (владелец 2026-11-09): полоса быстрой навигации вместо жёлтой вывески стартера — видна только владельцу (эта машина или
                 вошедший архитектор на своём домене), стоит в потоке под шапкой; ведёт к брифу, настройкам сайта и подписке. */}
             <QuickNav

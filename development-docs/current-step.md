@@ -2,7 +2,7 @@
 
 **Active step:** 1 — the Fractera site 2.0 on root (plan: `steps-new/1-fractera-site-2.md`).
 
-**Substep 1-5 (languages, Roma Telegram 1176 via the core) — DONE, committed (hash below), not promoted by me:** root's own set en + the archive's nine (ru de es fr it nl pl pt tr) in APP-CONFIG `languages` (CONFIG's set untouched); indexed: English only (others served, noindex, out of the sitemap, no hreflang); first visit by Accept-Language, a manual choice sticks (cookie), crawlers get English; the blog's archive translations published. Commit, prebuild green, report; no promotion.
+**Substep 1-5 (languages, Roma Telegram 1176 via the core) — DONE, commit 152d9db; the core builds the preview and promotes it (Roma 1179):** root's own set en + the archive's nine (ru de es fr it nl pl pt tr) in APP-CONFIG `languages` (CONFIG's set untouched); indexed: English only (others served, noindex, out of the sitemap, no hreflang); first visit by Accept-Language, a manual choice sticks (cookie), crawlers get English; the blog's archive translations published. Commit, prebuild green, report; no promotion.
 
 **Where it stopped (before 1-5):** resumed (Roma, Telegram 1157): the first screen took the custom template v0.3.276 — its phrases and the rewind / pause / forward controls of the typewriter, nothing else; committed, prebuild green, reported to the core. NOT promoted: Roma decides after the multilingual talk. Do not touch the home's data on disk further.
 

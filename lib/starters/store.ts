@@ -1,4 +1,6 @@
 import "server-only"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
 
 // THE STARTERS OF THE FRACTERA STORE — read from its PUBLIC door, never copied (root step 1-4).
 //
@@ -84,14 +86,76 @@ function toStarter(raw: Record<string, unknown>, lang: string): Starter | null {
   }
 }
 
-async function door(path: string): Promise<Record<string, unknown> | null> {
+// 🔒 A STORE ERROR IS NEVER «NOT FOUND» (root step 1-9, the core's preview of 833608f): the door answered 429 while nine languages
+// rendered at once, `null` became notFound() and the 404 page was cached. Now only the store's own 404 means missing; a 429, a 5xx, a
+// timeout or bad JSON serves the last good answer root holds (`SERVICE_DATA_DIR/starters-cache/`), and with none it throws
+// `StarterStoreDown` — an error page is never cached, the next visit asks again. Calls are fewer: the store gives every language's
+// texts in one answer (`texts`; measured — the same bytes with and without `lang`), so no address carries `lang`, and one process asks
+// one address once a minute however many pages render at the same time.
+export class StarterStoreDown extends Error {
+  constructor(what: string) {
+    super(`the starters store is unavailable: ${what}`)
+    this.name = "StarterStoreDown"
+  }
+}
+
+const MISSING = Symbol("missing")
+type Answer = Record<string, unknown> | typeof MISSING
+
+const lastGoodDir = () => join(process.env.SERVICE_DATA_DIR?.trim() || join(process.cwd(), "data"), "starters-cache")
+const lastGoodFile = (path: string) => join(lastGoodDir(), path.replace(/[^a-z0-9]+/gi, "_").slice(0, 180) + ".json")
+
+function keepGood(path: string, body: Record<string, unknown>) {
   try {
-    const res = await fetch(`${API}${path}`, { cache: "force-cache", next: { tags: [STARTERS_TAG] }, signal: AbortSignal.timeout(8000) })
-    if (!res.ok) return null
-    return (await res.json()) as Record<string, unknown>
+    mkdirSync(lastGoodDir(), { recursive: true })
+    writeFileSync(lastGoodFile(path), JSON.stringify(body))
+  } catch {
+    /* a read-only disk only loses the fallback */
+  }
+}
+
+function lastGood(path: string): Record<string, unknown> | null {
+  try {
+    return JSON.parse(readFileSync(lastGoodFile(path), "utf8")) as Record<string, unknown>
   } catch {
     return null
   }
+}
+
+async function ask(path: string): Promise<Answer> {
+  let why: string
+  try {
+    const res = await fetch(`${API}${path}`, { cache: "force-cache", next: { tags: [STARTERS_TAG] }, signal: AbortSignal.timeout(8000) })
+    if (res.status === 404) return MISSING
+    if (res.ok) {
+      const body = (await res.json()) as unknown
+      if (body && typeof body === "object") {
+        keepGood(path, body as Record<string, unknown>)
+        return body as Record<string, unknown>
+      }
+      why = "not JSON"
+    } else why = `HTTP ${res.status}`
+  } catch (e) {
+    why = e instanceof Error ? e.message : String(e)
+  }
+  const held = lastGood(path)
+  if (held) return held
+  throw new StarterStoreDown(`${path} — ${why}`)
+}
+
+const inFlight = new Map<string, { at: number; p: Promise<Answer> }>()
+
+/** The store's answer: a body, or `null` only for its own 404. Throws `StarterStoreDown` when it fails and nothing good is held. */
+async function door(path: string): Promise<Record<string, unknown> | null> {
+  const now = Date.now()
+  let hit = inFlight.get(path)
+  if (!hit || now - hit.at > 60_000) {
+    hit = { at: now, p: ask(path) }
+    inFlight.set(path, hit)
+    hit.p.catch(() => inFlight.delete(path))
+  }
+  const got = await hit.p
+  return got === MISSING ? null : got
 }
 
 const rowsOf = (body: Record<string, unknown> | null, lang: string): Starter[] =>
@@ -99,18 +163,22 @@ const rowsOf = (body: Record<string, unknown> | null, lang: string): Starter[] =
     .map((r) => (r && typeof r === "object" ? toStarter(r as Record<string, unknown>, lang) : null))
     .filter((s): s is Starter => s !== null)
 
-/** One page of 25, newest first — the store counts and slices; `null` when the page is past the last one. */
+/** One page of 25, newest first — the store counts and slices; `null` when the page is past the last one (the store's 404). */
 export async function starterPage(lang: string, page: number, section?: string): Promise<{ starters: Starter[]; total: number } | null> {
-  const q = new URLSearchParams({ limit: String(STARTERS_PER_PAGE), page: String(page), lang, ...(section ? { section } : {}) })
+  const q = new URLSearchParams({ limit: String(STARTERS_PER_PAGE), page: String(page), ...(section ? { section } : {}) })
   const body = await door(`/starters?${q}`)
   if (!body) return null
   return { starters: rowsOf(body, lang), total: typeof body.total === "number" ? body.total : 0 }
 }
 
-/** One starter; `null` for an archived or unknown one. */
+/** One starter; `null` for an archived or unknown one. Read from the first list page root already holds; only a starter past it asks
+ *  its own door. */
 export async function starterBySlug(lang: string, slug: string): Promise<Starter | null> {
   if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(slug)) return null
-  const body = await door(`/starters/${slug}?lang=${encodeURIComponent(lang)}`)
+  const first = await starterPage(lang, 1)
+  const held = first?.starters.find((s) => s.slug === slug)
+  if (held) return held
+  const body = await door(`/starters/${slug}`)
   const item = body?.item
   return item && typeof item === "object" ? toStarter(item as Record<string, unknown>, lang) : null
 }
@@ -128,7 +196,7 @@ export async function starterSections(lang: string): Promise<StarterSection[]> {
     out.push({ slug, title: pick(o.title, lang) || slug, description: pick(o.description, lang), order: typeof o.order === "number" ? o.order : 999, count: 0 })
   }
   const counted = await Promise.all(
-    out.map(async (s) => ({ ...s, count: (await door(`/starters?${new URLSearchParams({ limit: "1", page: "1", section: s.slug, lang })}`))?.total as number ?? 0 })),
+    out.map(async (s) => ({ ...s, count: (await door(`/starters?${new URLSearchParams({ limit: "1", page: "1", section: s.slug })}`))?.total as number ?? 0 })),
   )
   return counted.sort((a, b) => a.order - b.order)
 }

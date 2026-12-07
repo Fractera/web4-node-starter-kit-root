@@ -21,7 +21,8 @@ const WORDS: Record<string, { blog: string; blogAll: string; starters: string; a
 
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = WORDS[lang] ?? WORDS.en
-  const sections = await liveSections(lang)
+  // The store down with nothing held (root step 1-9): the header still draws, the starters dropdown is empty for this render.
+  const sections = await liveSections(lang).catch(() => [])
   return [
     // The blog's navigation as the core's blog had it (`blog/_data/group.ts`, c3885c84): «Blog» opens a dropdown of its posts.
     {

@@ -3,7 +3,7 @@
 // 1. Asks the store's public door what changed since the last sync (`since=`), and what is archived.
 // 2. Expires the store's answers kept under the tag `starters` and the pages (`POST /api/revalidate` with `{ "tag": "starters" }`,
 //    the key in the header, never in the address) — the next visit reads the store again; no rebuild.
-// 3. Visits the lists and every changed starter once, so the first visitor gets a drawn page, and prints what it saw.
+// 3. Visits the lists, every changed starter and the newest page's starters once in every language, so the first visitor gets a drawn page, and prints what it saw.
 // The time of this sync is kept in SERVICE_DATA_DIR/starters-sync.json. No timer, no push door (the core's amendment b, 2026-12-07).
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,7 +23,15 @@ const PORT = env('PORT') || '3000'
 const SITE = `http://127.0.0.1:${PORT}`
 const DATA = env('SERVICE_DATA_DIR') || join(ROOT, 'data')
 const STATE = join(DATA, 'starters-sync.json')
-const LANGS = ['en', 'ru']
+// Every language of the site (APP-CONFIG `languages.supported`), so no language keeps a page drawn before the fix (root step 1-9).
+const LANGS = (() => {
+  try {
+    const l = JSON.parse(readFileSync(join(ROOT, 'APP-CONFIG/app-config.json'), 'utf8')).languages?.supported
+    return Array.isArray(l) && l.length ? l : ['en', 'ru']
+  } catch {
+    return ['en', 'ru']
+  }
+})()
 
 const last = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')).at ?? null : null
 const startedAt = new Date().toISOString()
@@ -35,9 +43,9 @@ async function json(url) {
 }
 
 try {
-  const q = new URLSearchParams({ limit: '25', page: '1', lang: 'en', ...(last ? { since: last } : {}) })
+  const q = new URLSearchParams({ limit: '25', page: '1', ...(last ? { since: last } : {}) })
   const changed = await json(`${STORE}/starters?${q}`).catch((e) => (String(e).includes('→ 404') ? { starters: [], total: 0, archived: [] } : Promise.reject(e)))
-  const all = await json(`${STORE}/starters?limit=1&page=1&lang=en`)
+  const all = await json(`${STORE}/starters?limit=25&page=1`)
   const rows = changed.starters ?? []
 
   const secret = env('REVALIDATE_SECRET')
@@ -48,7 +56,9 @@ try {
   })
   if (!rv.ok) throw new Error(`/api/revalidate → ${rv.status} ${(await rv.text()).slice(0, 120)}`)
 
-  const visits = LANGS.flatMap((l) => [`/${l}/starters`, ...rows.map((s) => `/${l}/starters/${s.section}/${s.slug}`)])
+  // The changed starters and the newest page's starters in every language: a page cached during a store failure is drawn again now.
+  const toVisit = [...new Map([...rows, ...(all.starters ?? [])].map((s) => [s.slug, s])).values()]
+  const visits = LANGS.flatMap((l) => [`/${l}/starters`, ...toVisit.map((s) => `/${l}/starters/${s.section}/${s.slug}`)])
   const seen = []
   for (const path of visits) {
     const r = await fetch(`${SITE}${path}`, { signal: AbortSignal.timeout(30000) }).catch(() => null)

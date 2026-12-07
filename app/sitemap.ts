@@ -94,8 +94,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Root step 1-4: the starters — every list page, every section's pages and every starter in the languages the store wrote it in.
-  const starters = await allStarters("en")
-  const sections = await liveSections("en")
+  // The store down with nothing held (root step 1-9): the sitemap and the build go on without the starters, never fail.
+  const starters = await allStarters("en").catch(() => [])
+  const sections = await liveSections("en").catch(() => [])
   for (const lang of INDEXED_LANGUAGES) {
     for (let n = 1; n <= (starters.length ? pageCount(starters.length) : 0); n++) {
       out.push({ url: urlFor(lang, n === 1 ? "/starters" : `/starters/page/${n}`), changeFrequency: "daily", priority: n === 1 ? 0.8 : 0.4 })

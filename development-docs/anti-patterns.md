@@ -6,3 +6,5 @@ precaution: the template hands every new element this table empty.
 
 | Symptom | Cause | Cure |
 |---|---|---|
+
+- **An outside door's error read as «not found» (root 1-9, 2026-12-07).** `door()` returned `null` for a 429 and the page called notFound(); ISR cached the 404. Only the other side's own 404 means missing; any other failure serves the last good answer or errors uncached.

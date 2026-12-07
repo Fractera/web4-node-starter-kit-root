@@ -6,6 +6,7 @@ import { startersLanguages, startersMetadata } from './meta'
 import { startersMarkdown } from './markdown'
 import { resolveStarters } from './resolve'
 import { canFrame } from './frame'
+import { StarterStoreDown } from '@/lib/starters/store'
 
 // ONE TEMPLATE FOR EVERY STARTERS ADDRESS (root step 1-4). The five route files (`starters/`, `page/[n]`, `[section]`,
 // `[section]/page/[n]`, `[section]/[slug]`) only turn their parameters into a path; `resolve.ts` says what the path is. Separate files
@@ -34,7 +35,12 @@ export async function StartersRoute(p: StartersParams) {
 }
 
 export async function startersMarkdownResponse(p: StartersParams): Promise<Response> {
-  const view = await resolveStarters(p.lang, pathOf(p))
+  // The store down with nothing held (root step 1-9): 503 that nobody caches, never a 404.
+  const view = await resolveStarters(p.lang, pathOf(p)).catch((e: unknown) => {
+    if (e instanceof StarterStoreDown) return 'down' as const
+    throw e
+  })
+  if (view === 'down') return new Response('The starters store is unavailable, try again in a minute', { status: 503, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } })
   if (!view) return new Response('Not found', { status: 404 })
   return new Response(startersMarkdown(p.lang, view), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } })
 }

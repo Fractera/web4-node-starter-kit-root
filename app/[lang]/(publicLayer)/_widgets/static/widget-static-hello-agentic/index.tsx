@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono/wght.css"
 import { Check } from "lucide-react"
 import { H1, Lead, P } from "@/components/ui/typography"
 import { Genie } from "./genie"
+import { Phone } from "./phone.client"
 import { HelloCta } from "./hello-cta"
 import { HelloTypewriter } from "./hello-typewriter.client"
 import { helloWords } from "./words"
@@ -60,8 +61,10 @@ export function HelloAgentic({ lang }: { lang: string }) {
         <div data-block="hla10" className={`${s.rise} ${s.d3} mt-14 flex flex-col items-center gap-3`}>
           <HelloCta lang={lang} words={w.cta} />
         </div>
-        <Genie />
       </div>
+      {/* 915-11 (Roma 4343): the genie and the phone hang on the middle of the first screen, not on the column's bottom */}
+      <Genie />
+      <Phone words={w.phone} />
     </section>
   )
 }

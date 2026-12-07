@@ -5,7 +5,10 @@ import { branchRoot } from "@/lib/page-tree"
 export type HelloCtaWords = { label: string; hint: string; href: string; starters: string }
 // 915-8 (Roma 4112): the lead typed on a wide screen — the intro in its parts with their pauses (ms), then the cycle of phrases
 export type HelloTypewriterWords = { intro: [string, number][]; phrases: string[]; pause: string; play: string; back: string; forward: string }
-export type HelloWords = { wordmark: string; accent: string; lead: string; points: string[]; cta: HelloCtaWords; typewriter: HelloTypewriterWords }
+// 915-11 (Roma 4320: «пусть все будет на английском»): the iPhone's drawn words — Telegram's bar and the clock; English in every language
+export type HelloPhoneApp = { title: string; label: string }
+export type HelloPhoneWords = { time: string; subtitle: string; choose: string; core: HelloPhoneApp; project: HelloPhoneApp }
+export type HelloWords = { wordmark: string; accent: string; lead: string; points: string[]; cta: HelloCtaWords; typewriter: HelloTypewriterWords; phone: HelloPhoneWords }
 
 const NO_CTA: HelloCtaWords = { label: "", hint: "", href: "", starters: "" }
 
@@ -20,5 +23,6 @@ export function helloWords(lang: string): HelloWords {
     points: own?.points ?? en?.points ?? [],
     cta: { ...NO_CTA, ...en?.cta, ...own?.cta },
     typewriter: { intro: [], phrases: [], pause: "", play: "", back: "", forward: "", ...en?.typewriter, ...own?.typewriter },
+    phone: { time: "9:41", subtitle: "", choose: "", core: { title: "", label: "" }, project: { title: "", label: "" }, ...en?.phone },
   }
 }

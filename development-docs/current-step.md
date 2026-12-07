@@ -2,7 +2,7 @@
 
 **Active step:** 1 — the Fractera site 2.0 on root (plan: `steps-new/1-fractera-site-2.md`).
 
-**Where it stopped:** the plan is written and sent to the core (reply-core); WAITING for the core's «yes». No code yet.
+**Where it stopped:** the plan is sent; the store answered (public door, its sections, no push in v1) — folded into 1-4 (commit below). WAITING for the «yes» to the plan. No code yet.
 
 **Next action:** on «yes» — substep 1-1 (header without the element list), then 1-2 … 1-6 in order; ask Roma before the build.
 

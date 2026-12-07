@@ -42,9 +42,12 @@ Status: PLAN — waiting for the core's «yes». No code before it.
 - Proof: `/en/blog`, `/ru/blog` and both posts 200 en+ru; `/en/blog/index.md`; sitemap lists them; a non-existent slug → 404.
 
 ### 1-4 Starters — two levels over the store's catalogue, no rebuild for a new one · Pass: main
-- API agreed directly with f2f-marketplace by i2i: a read-only door with public fields only (id, slug, title, description, price,
-  section, listedAt, updatedAt) — no orders, no keys, no buyers. Root does NOT keep a second copy of the catalogue: pages read the
-  store's door through `neighbourFetch` inside ISR (tag `starters`).
+- The store's answer (via the core, 2026-12-07; the store is walled and holds no node key, so no a2a): a PUBLIC read-only door,
+  no key — `GET https://f2f-marketplace.fractera.ai/api/starters?limit=&cursor=&section=&since=` and `GET /api/starters/<slug>`, plus
+  its list of sections. Whitelisted fields: slug, title, summary, section, listedAt, changedAt, price, what it gives, how to install.
+  Sections are the store's data, the first ten: search-research (Exa), ai-media, texts-content, messaging, payments-commerce,
+  data-memory, auth-access, automation, analytics, dev-tools. An archived starter disappears from the door (its page → 404).
+  Root does NOT keep a second copy of the catalogue: pages read the public door with `fetch` inside ISR (tag `starters`).
 - Addresses (skill `use-route-parameters`):
   `/<lang>/starters` (all, newest first, 25) · `/<lang>/starters/page/<n>` · `/<lang>/starters/<section>` (+ `/page/<n>`) ·
   `/<lang>/starters/<section>/<slug>` (the starter). `page` is a reserved section slug.
@@ -53,9 +56,9 @@ Status: PLAN — waiting for the core's «yes». No code before it.
 - Header «Стартеры»: a dropdown of sections + «Все стартеры» (the shape of the custom template's Projects).
 - A starter's page: what it does, its price, «install from your Fractera node → Маркетплейс»; no checkout.
 - Without a rebuild: pages are generated on demand (`dynamicParams`) and refreshed by `revalidateTag("starters")`, triggered by
-  (a) `npm run starters:sync` — model-free, run on the architect's «обнови стартеры»; (b) a door `POST /api/starters-refresh`
-  (node key) the store calls when a starter is listed or changed (the same way a CONFIG change reaches the elements); (c) a safety
-  revalidate of 1 hour.
+  (a) `npm run starters:sync` — model-free, run on the architect's «обнови стартеры»: it pulls `since=<last sync>` (kept in
+  `SERVICE_DATA_DIR`) and revalidates the lists, the changed sections and starters; (b) a safety revalidate of 1 hour.
+  No push signal in v1 (the store has none); a door for one is NOT built until the store offers the signal.
 - Proof: `/en/starters` lists «Веб-поиск Exa»; its page 200; a test starter listed in the store appears after `starters:sync` with no
   build (negative control: before the sync it is absent, and a slug the store does not have → 404); page 2 with one starter → 404.
 
@@ -70,6 +73,7 @@ Status: PLAN — waiting for the core's «yes». No code before it.
   the final proofs of the task on the preview, then on https://fractera.ai after Accept.
 
 ## Questions to the core (not answered by the task)
-1. The store's door: path and auth — does the store build it, and does it call root's `/api/starters-refresh` on a listing?
-2. Sections: which list (names, slugs, en/ru) — the store's or root's? Until the store has them, the Exa starter goes to one section.
+1. ANSWERED 2026-12-07 — the public door above; no push in v1.
+2. ANSWERED — sections are the store's. Asked back to the store: section titles in en and ru (and their one-line description for the
+   section page), the starter's texts in ru as well as en (or a `lang=` parameter), and `listedAt` as ISO time for «newest first».
 3. The logo: is CONFIG's `logo` set already, and should the shipped `public/icons/` fallback change too?

@@ -2,6 +2,7 @@ import { publicSurfaces, mdUrlFor, type Surface } from './surfaces'
 import { urlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
+import { homeThemes } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/markdown'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
@@ -60,6 +61,24 @@ export function buildLlmsTxt(lang: string): string {
       .map(l => `${urlFor(l, '').replace(/\/$/, '')}/llms.txt`)
       .join(', ')
     if (others) out.push(`This site also exists in other languages: ${others}`, '')
+  }
+
+  // Root step 1-13 (English): what the node does, by theme — each phrase of the first screen as a list item under its theme.
+  if (lang === 'en') {
+    out.push('## What the node does', '')
+    for (const t of homeThemes(lang)) {
+      out.push(`### ${t.title}`, '', ...t.items.map(i => `- ${i.phrase}`), '')
+    }
+    const base = urlFor(lang, '').replace(/\/$/, '')
+    out.push(
+      '## Read more',
+      '',
+      `- [Home page, Markdown copy](${mdUrlFor(lang, '')}): the first screen with every phrase explained`,
+      `- [llms-full.txt](${full}): the full text of every page in one file`,
+      `- [Blog](${mdUrlFor(lang, '/blog')}): articles about the node`,
+      `- [Starters](${base}/starters): ready starters of the Fractera marketplace`,
+      '',
+    )
   }
 
   for (const section of ['main', 'articles', 'legal'] as const) {

@@ -32,8 +32,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const envDefault = (process.env.NEXT_PUBLIC_DEFAULT_THEME as ThemeMode | undefined) ?? 'dark';
-    const saved = readPref(THEME_KEY) as ThemeMode | null;
-    const active = saved ?? envDefault;
+    // Root 1-10: only a real choice overrides the default — an unknown or empty value would fall into «system» (light in most browsers).
+    const raw = readPref(THEME_KEY);
+    const active: ThemeMode = raw === 'dark' || raw === 'light' || raw === 'system' ? raw : envDefault;
     setMode(active);
     applyTheme(active);
   }, []);

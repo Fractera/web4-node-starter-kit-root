@@ -17,15 +17,15 @@ const themeScript = `
   // null: без try/catch этот скрипт валится до отрисовки, в самом head.
   var saved = null;
   saved = (${READ_PREF_JS})('fractera-theme'); // 285-2: cookie проекта, иначе память адреса
-  var theme = saved || '${defaultTheme}';
+  // Root 1-10: only a real choice overrides the default — an unknown or empty value would fall into «system» (light in most browsers).
+  var theme = (saved === 'dark' || saved === 'light' || saved === 'system') ? saved : '${defaultTheme}';
   if (theme === 'dark') {
     document.documentElement.classList.add('dark');
   } else if (theme === 'light') {
     document.documentElement.classList.remove('dark');
   } else {
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
+    // «system»: both ways — the static HTML already carries «dark» (root 1-8), a light system must take it off.
+    document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
 })();
 `;

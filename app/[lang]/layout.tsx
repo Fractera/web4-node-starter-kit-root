@@ -66,10 +66,9 @@ export async function generateMetadata(
 export function generateViewport(): Viewport {
   const cfg = getAppConfig();
   return {
-    themeColor: [
-      { media: "(prefers-color-scheme: light)", color: cfg.themeColors.light },
-      { media: "(prefers-color-scheme: dark)", color: cfg.themeColors.dark },
-    ],
+    // Root 1-10 (Roma 1182: dark by default): the browser bar takes the dark colour for everyone — a light-first #ffffff fought the
+    // dark page on a light system.
+    themeColor: cfg.themeColors.dark,
   };
 }
 

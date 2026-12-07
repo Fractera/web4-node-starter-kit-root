@@ -4,7 +4,7 @@
 
 **Substep 1-5 (languages) — DONE, commit 152d9db.** Corrected by 1-6: the set is en ru it de fr es pt tr zh (Roma 1169).
 
-**Substep 1-6 — main part DONE (commit below); NEXT: the texts pass** (`npm run pass -- texts`), the request verbatim from the core:
+**Substep 1-6 — main part DONE (commit afe5be8); NEXT: the texts pass** (`npm run pass -- texts`), the request verbatim from the core:
 «(2) The home is NOT a debt: translate the home (the typewriter's 75 phrases, the four points, the button) into all nine now — first pass the en and ru sources through the humanizer skill (Roma 1171), then translate from them; title/description en and ru stay byte for byte. Legal pages: translate them too.» Plus: both blog posts and the blog index into zh (the archive has none) — the same shape as `en.json` (bid, kind), `keywords` English.
 Files: `app/[lang]/(publicLayer)/_data/{en,ru}.json` → new `{it,de,fr,es,pt,tr,zh}.json` (the same cards, sections, id, bid, kind — `check:data-langs`); `_pages/{accessibility,cookies,privacy,terms}/` → the same seven; `blog/_data/zh.json`, `blog/_pages/*/zh.json`. The live server (c16c017) reads these files from disk: keep the shape. Then prebuild, commit, delete the lines in `translation-debt.md`, `npm run reply-core` to the core (it builds the preview, checks /it /de /fr /es /pt /tr /zh and that the languages were not reset to en,ru, promotes at once).
 

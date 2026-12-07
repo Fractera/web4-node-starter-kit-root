@@ -9,8 +9,8 @@ import "server-only"
 //
 // The door (the core, 2026-12-07): GET /api/marketplace/starters?limit=&page=|cursor=&section=&since=&lang= → { starters, nextCursor,
 // total, archived } (a page out of range → 404); GET /api/marketplace/starters/<slug>?lang= → { item } (404 archived or unknown);
-// GET /api/marketplace/sections → { sections: [{ slug, title{en,ru}, description{en,ru}, order }] }. A starter's `page` field is NOT
-// linked: it may point to a temporary address — root's own starter page is the canonical one.
+// GET /api/marketplace/sections → { sections: [{ slug, title{en,ru}, description{en,ru}, order }] }. A starter's `page` field is shown
+// framed under root's own header (step 1-7), never as the canonical: it may point to a temporary address — root's own page is canonical.
 
 export const STARTERS_TAG = "starters"
 export const STARTERS_PER_PAGE = 25
@@ -34,7 +34,13 @@ export type Starter = {
   author: string
   /** Languages the store holds this starter's own texts in (`texts`): a page in another language is not indexed. */
   langs: string[]
+  /** The author's own page (the store field `page`, https only) — shown framed under root's own header, never as the canonical. */
+  page: string
+  /** The store's cover (https only); empty — root draws its own placeholder. */
+  cover: string
 }
+
+const httpsOnly = (v: string): string => (/^https:\/\/[^\s"'<>]+$/.test(v) ? v : "")
 
 /** A text the store gives as one string or as `{ en, ru }`: the page language, then English. */
 export function pick(v: unknown, lang: string): string {
@@ -71,6 +77,8 @@ function toStarter(raw: Record<string, unknown>, lang: string): Starter | null {
     gives: strings(raw.gives, lang),
     needs: strings(install.needs, lang),
     install: pick(install.how, lang),
+    page: httpsOnly(pick(raw.page, lang)),
+    cover: httpsOnly(pick(raw.cover, lang)),
     author: pick((raw.author as { name?: unknown } | undefined)?.name, lang),
     langs: Object.keys(texts).length ? Object.keys(texts) : typeof raw.lang === "string" ? [raw.lang] : ["en"],
   }

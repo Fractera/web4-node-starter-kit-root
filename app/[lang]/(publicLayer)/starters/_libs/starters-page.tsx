@@ -5,6 +5,7 @@ import { StarterPage, StartersList } from '../_components/starters-view'
 import { startersLanguages, startersMetadata } from './meta'
 import { startersMarkdown } from './markdown'
 import { resolveStarters } from './resolve'
+import { canFrame } from './frame'
 
 // ONE TEMPLATE FOR EVERY STARTERS ADDRESS (root step 1-4). The five route files (`starters/`, `page/[n]`, `[section]`,
 // `[section]/page/[n]`, `[section]/[slug]`) only turn their parameters into a path; `resolve.ts` says what the path is. Separate files
@@ -28,7 +29,8 @@ export async function startersPageMeta(p: StartersParams): Promise<{ metadata: M
 export async function StartersRoute(p: StartersParams) {
   const view = await resolveStarters(p.lang, pathOf(p))
   if (!view) notFound()
-  return view.kind === 'starter' ? <StarterPage view={view} lang={p.lang} /> : <StartersList view={view} lang={p.lang} />
+  if (view.kind === 'starter') return <StarterPage view={view} lang={p.lang} framed={await canFrame(view.starter.page)} />
+  return <StartersList view={view} lang={p.lang} />
 }
 
 export async function startersMarkdownResponse(p: StartersParams): Promise<Response> {

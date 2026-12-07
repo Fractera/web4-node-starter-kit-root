@@ -11,6 +11,7 @@ export function startersMarkdown(lang: string, view: View): string {
       `# ${s.title}`, '', `> ${s.summary}`, '',
       `- ${w.price}: ${priceText(s.price, w.free)}`, `- ${w.listed}: ${s.listedAt.slice(0, 10)}`, `- ${view.section.title}: /${lang}/starters/${view.section.slug}`, '',
       ...(s.gives.length ? [`## ${w.gives}`, '', ...s.gives.map((g) => `- ${g}`), ''] : []),
+      ...(s.page ? [`[${w.openAuthor}](${s.page})`, ''] : []),
       `## ${w.install}`, '', ...s.needs.map((n) => `- ${n}`), '', `**${w.marketplace}.** ${s.install || w.installDefault}`, '',
     ].join('\n')
   }

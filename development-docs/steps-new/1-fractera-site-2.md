@@ -96,3 +96,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma 1172: the home's buttons are visible and do nothing — `Button type="button"`, no link; `cta.href` stays in the data.
 - Pass texts (Roma 1171): the home's en and ru words through `humanizer` (title and description byte for byte), then the home
   (lead, four points, the button, 75 phrases) and the four legal pages into it de fr es pt tr zh; both posts and the blog index into zh.
+
+### 1-7 The starters mirror the blog · Pass: design
+- Roma 1181: the list is the blog's list (a featured card, then 4:3 cards), covers drawn by root (a constellation from the slug, tokens only) until the store gives `cover`; sections in the header dropdown, 25 per page. A starter's page: header with crumbs, title, summary, price; then the store field `page` full width in a sandboxed iframe (no top navigation, popups to a new tab), a plain link always under it and alone when framing is refused.
+- Proof: prebuild green; the dev render shows the shared cards on /ru/starters and /en/blog, the iframe with its sandbox on the Exa starter page, the link text; the framing check true for the Exa page, false for github.com and a dead host.

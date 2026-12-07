@@ -1,9 +1,10 @@
-// @local — the starters' list and a starter's page (root step 1-4): one route's parts, built from shadcn and the page frame
-import Link from 'next/link'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+// @local — the starters' list and a starter's page (root step 1-4; redrawn in 1-7, Roma 1181: «the starters mirror the blog»). The list is
+// the blog's list (`blog/_widgets/static/widget-static-blog-list`): a featured card with its cover, then cards with a 4:3 cover. A starter's
+// page is root's own short header (crumbs, title, summary, price — the text search reads) and under it the author's own page, full width.
+import { ExternalLink } from 'lucide-react'
+import { CoverRowCard, FeaturedCoverCard } from '@/components/content-page/cover-cards'
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
-import { H2, P, Small } from '@/components/ui/typography'
+import { P } from '@/components/ui/typography'
 import { buttonVariants } from '@/components/ui/button'
 import { PageShell } from '@/components/content-page/page-shell'
 import { PageHeader } from '@/components/content-page/page-header.server'
@@ -11,30 +12,22 @@ import { cn } from '@/lib/utils'
 import { priceText, type Starter } from '@/lib/starters/store'
 import type { ListView, StarterView } from '../_libs/resolve'
 import { fill, startersWords } from '../_libs/words'
+import { StarterCover } from './starter-cover'
 
 const day = (iso: string, lang: string) =>
-  iso ? new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : ''
+  iso ? new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''
 
 const href = (lang: string, sub: string) => `/${lang}${sub}`
 const pageHref = (lang: string, base: string, n: number) => href(lang, n === 1 ? base : `${base}/page/${n}`)
+const starterHref = (lang: string, s: Starter) => href(lang, `/starters/${s.section}/${s.slug}`)
 
-function StarterCard({ s, lang }: { s: Starter; lang: string }) {
-  const w = startersWords(lang)
+function Meta({ s, lang }: { s: Starter; lang: string }) {
   return (
-    <li data-block="stc01">
-      <Link data-block="stc02" href={href(lang, `/starters/${s.section}/${s.slug}`)} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <Card data-block="stc03" className="h-full transition-colors hover:bg-accent/40">
-          <CardHeader data-block="stc04">
-            <Small data-block="stc05" className="text-muted-foreground">{day(s.listedAt, lang)}</Small>
-            <CardTitle data-block="stc06" className="text-lg text-balance">{s.title}</CardTitle>
-            <CardDescription data-block="stc07" className="text-pretty">{s.summary}</CardDescription>
-          </CardHeader>
-          <CardFooter data-block="stc08" className="mt-auto">
-            <Badge data-block="stc09" variant="secondary" className="tabular-nums">{priceText(s.price, w.free)}</Badge>
-          </CardFooter>
-        </Card>
-      </Link>
-    </li>
+    <>
+      <time dateTime={s.listedAt}>{day(s.listedAt, lang)}</time>
+      <span aria-hidden>·</span>
+      <span className="tabular-nums">{priceText(s.price, startersWords(lang).free)}</span>
+    </>
   )
 }
 
@@ -42,33 +35,57 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
   const w = startersWords(lang)
   const title = view.section ? view.section.title : w.all
   const crumbs = [{ label: w.crumb, href: href(lang, '/starters') }, ...(view.section ? [{ label: view.section.title }] : [])]
+  const sectionTitle = (slug: string) => view.sections.find((x) => x.slug === slug)?.title ?? ''
+  // Only the first page leads with a featured card, as the blog does; later pages are plain rows.
+  const [featured, ...rest] = view.page === 1 ? view.starters : [undefined, ...view.starters]
   return (
-    <PageShell>
-      <PageHeader
-        lang={lang}
-        breadcrumbs={crumbs}
-        title={view.page > 1 ? `${title} — ${fill(w.page, { n: view.page })}` : title}
-        subtitle={view.section?.description || (view.section ? fill(w.sectionDescription, { section: view.section.title }) : w.description)}
-      />
-      {view.sections.length > 0 ? (
-        <nav data-block="stl01" aria-label={w.sections} className="mt-6 flex flex-wrap gap-2">
-          <Link data-block="stl02" href={href(lang, '/starters')} className={cn(buttonVariants({ variant: view.section ? 'outline' : 'default', size: 'sm' }))}>{w.all}</Link>
-          {view.sections.map((s) => (
-            <Link data-block="stl03" key={s.slug} href={href(lang, `/starters/${s.slug}`)} className={cn(buttonVariants({ variant: view.section?.slug === s.slug ? 'default' : 'outline', size: 'sm' }))}>
-              {s.title} <span data-block="stl04" className="tabular-nums opacity-60">{s.count}</span>
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+    <PageShell className="flex flex-col gap-12">
+      <div data-block="stl01">
+        <PageHeader
+          lang={lang}
+          breadcrumbs={crumbs}
+          title={view.page > 1 ? `${title} — ${fill(w.page, { n: view.page })}` : title}
+          subtitle={view.section?.description || (view.section ? fill(w.sectionDescription, { section: view.section.title }) : w.description)}
+        />
+      </div>
       {view.starters.length === 0 ? (
-        <P data-block="stl05" className="mt-10 text-muted-foreground">{w.empty}</P>
+        <P data-block="stl05" className="text-muted-foreground">{w.empty}</P>
       ) : (
-        <ul data-block="stl06" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {view.starters.map((s) => <StarterCard key={s.slug} s={s} lang={lang} />)}
-        </ul>
+        <div data-block="stl06" className="flex flex-col gap-12">
+          {featured ? (
+            <FeaturedCoverCard
+              data-block="stl12"
+              href={starterHref(lang, featured)}
+              cover={<StarterCover slug={featured.slug} cover={featured.cover} alt={featured.title} priority sizes="(max-width: 768px) 100vw, 50vw" />}
+              badge={w.featured}
+              tags={sectionTitle(featured.section) ? [sectionTitle(featured.section)] : []}
+              title={featured.title}
+              excerpt={featured.summary}
+              meta={<Meta s={featured} lang={lang} />}
+              cta={w.more}
+            />
+          ) : null}
+          {rest.length > 0 ? (
+            <div data-block="stl22" className="flex flex-col gap-5">
+              {rest.map((s) =>
+                s ? (
+                  <CoverRowCard
+                    data-block="stc01"
+                    key={s.slug}
+                    href={starterHref(lang, s)}
+                    cover={<StarterCover slug={s.slug} cover={s.cover} alt={s.title} sizes="(max-width: 640px) 6rem, 12rem" />}
+                    title={s.title}
+                    excerpt={s.summary}
+                    meta={<Meta s={s} lang={lang} />}
+                  />
+                ) : null,
+              )}
+            </div>
+          ) : null}
+        </div>
       )}
       {view.pages > 1 ? (
-        <Pagination data-block="stl07" className="mt-10">
+        <Pagination data-block="stl07">
           <PaginationContent data-block="stl08">
             {view.page > 1 ? <PaginationItem data-block="stl09"><PaginationPrevious href={pageHref(lang, view.base, view.page - 1)} label={w.prev} rel="prev" /></PaginationItem> : null}
             {Array.from({ length: view.pages }, (_, i) => i + 1)
@@ -86,37 +103,57 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
   )
 }
 
-export function StarterPage({ view, lang }: { view: StarterView; lang: string }) {
+/** The author's own page under root's block: full width, sandboxed — scripts and forms run, the top window is never navigated, popups
+ *  open only in a new tab. When the page forbids framing (or is unreachable) only the link stays. */
+function AuthorPage({ s, lang, framed }: { s: Starter; lang: string; framed: boolean }) {
+  const w = startersWords(lang)
+  if (!s.page) return null
+  const link = (
+    <a data-block="stp20" href={s.page} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: 'link' }), 'h-auto gap-1.5 px-0')}>
+      {w.openAuthor}
+      <ExternalLink className="size-3.5" />
+    </a>
+  )
+  return (
+    <section data-block="stp21" className="border-t border-border">
+      {framed ? (
+        <iframe
+          data-block="stp22"
+          src={s.page}
+          title={`${w.authorFrame}: ${s.title}`}
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          referrerPolicy="strict-origin-when-cross-origin"
+          loading="lazy"
+          className="block h-[85svh] min-h-[32rem] w-full bg-background"
+        />
+      ) : (
+        <div data-app-column data-block="stp23" className="px-6 pt-8">
+          <P data-block="stp24" className="text-muted-foreground">{w.noFrame}</P>
+        </div>
+      )}
+      <div data-app-column data-block="stp25" className="px-6 py-6">{link}</div>
+    </section>
+  )
+}
+
+export function StarterPage({ view, lang, framed }: { view: StarterView; lang: string; framed: boolean }) {
   const w = startersWords(lang)
   const s = view.starter
   return (
-    <PageShell columnAs="article">
-      <PageHeader
-        lang={lang}
-        breadcrumbs={[{ label: w.crumb, href: href(lang, '/starters') }, { label: view.section.title, href: href(lang, `/starters/${view.section.slug}`) }, { label: s.title }]}
-        title={s.title}
-        subtitle={s.summary}
-        metaItems={[<span key="p" className="tabular-nums">{w.price}: {priceText(s.price, w.free)}</span>, <span key="d">{w.listed} {day(s.listedAt, lang)}</span>, ...(s.author ? [<span key="a">{s.author}</span>] : [])]}
-      />
-      {s.gives.length > 0 ? (
-        <section data-block="stp01" className="mt-10">
-          <H2 data-block="stp02">{w.gives}</H2>
-          <ul data-block="stp03" className="mt-4 list-disc pl-6">{s.gives.map((g) => <li data-block="stp04" key={g}><P data-block="stp05" className="m-0">{g}</P></li>)}</ul>
-        </section>
-      ) : null}
-      <section data-block="stp06" className="mt-10">
-        <H2 data-block="stp07">{w.install}</H2>
-        {s.needs.length > 0 ? <ul data-block="stp08" className="mt-4 list-disc pl-6">{s.needs.map((n) => <li data-block="stp09" key={n}><P data-block="stp10" className="m-0">{n}</P></li>)}</ul> : null}
-        <Card data-block="stp11" className="mt-6">
-          <CardHeader data-block="stp12">
-            <CardTitle data-block="stp13" className="text-lg">{w.marketplace}</CardTitle>
-          </CardHeader>
-          <CardContent data-block="stp14">
-            <P data-block="stp15" className="m-0 text-pretty">{s.install || w.installDefault}</P>
-          </CardContent>
-        </Card>
-      </section>
-      <Link data-block="stp16" href={href(lang, '/starters')} className={cn(buttonVariants({ variant: 'link' }), 'mt-10 px-0')}>← {w.back}</Link>
+    <PageShell
+      columnAs="article"
+      className="pb-10"
+      outro={<AuthorPage s={s} lang={lang} framed={framed} />}
+    >
+      <div data-block="stp01">
+        <PageHeader
+          lang={lang}
+          breadcrumbs={[{ label: w.crumb, href: href(lang, '/starters') }, { label: view.section.title, href: href(lang, `/starters/${view.section.slug}`) }, { label: s.title }]}
+          title={s.title}
+          subtitle={s.summary}
+          metaItems={[<span key="p" className="tabular-nums">{w.price}: {priceText(s.price, w.free)}</span>, ...(s.author ? [<span key="a">{s.author}</span>] : [])]}
+        />
+      </div>
     </PageShell>
   )
 }

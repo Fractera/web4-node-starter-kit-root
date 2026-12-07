@@ -67,6 +67,31 @@
           "заголовок страницы"
         ]
       }
+    },
+    {
+      "id": "content-cover-cards",
+      "kind": "composite",
+      "path": "components/content-page/cover-cards.tsx",
+      "export": "FeaturedCoverCard, CoverRowCard",
+      "what": {
+        "en": "The cards of a list with covers: a featured card with a big cover and a row card with a 4:3 cover; the blog and the starters draw them.",
+        "ru": "Карточки списка с обложками: избранная с большой обложкой и строка с обложкой 4:3; ими рисуются блог и стартеры."
+      },
+      "how": "import { FeaturedCoverCard, CoverRowCard } from \"@/components/content-page/cover-cards\"",
+      "words": {
+        "en": [
+          "featured card",
+          "cover card",
+          "post list",
+          "list with covers"
+        ],
+        "ru": [
+          "избранная карточка",
+          "карточка с обложкой",
+          "список постов",
+          "список с обложками"
+        ]
+      }
     }
   ]
 }

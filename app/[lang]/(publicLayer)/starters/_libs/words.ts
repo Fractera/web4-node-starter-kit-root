@@ -18,6 +18,15 @@ export type StartersWords = {
   listed: string
   empty: string
   back: string
+  /** The plain link under the framed author's page — and the only way to it when the page cannot be framed (step 1-7). */
+  openAuthor: string
+  /** The frame's accessible name. */
+  authorFrame: string
+  /** Shown instead of the frame when the author's page forbids framing. */
+  noFrame: string
+  featured: string
+  /** The featured card's call to look closer. */
+  more: string
 }
 
 const WORDS: Record<string, StartersWords> = {
@@ -40,6 +49,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: 'Listed',
     empty: 'No starters here yet.',
     back: 'All starters',
+    openAuthor: "Open the author's page",
+    authorFrame: "The author's page",
+    noFrame: "The author's page does not allow being shown here — open it on its own site.",
+    featured: "Featured",
+    more: "View",
   },
   ru: {
     title: 'Стартеры',
@@ -60,6 +74,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: 'В каталоге с',
     empty: 'Здесь пока нет стартеров.',
     back: 'Все стартеры',
+    openAuthor: "Открыть страницу автора",
+    authorFrame: "Страница автора",
+    noFrame: "Страница автора не разрешает показывать себя здесь — откройте её на её сайте.",
+    featured: "Новое",
+    more: "Подробнее",
   },
   de: {
     title: "Starter",
@@ -80,6 +99,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "Im Katalog seit",
     empty: "Hier gibt es noch keine Starter.",
     back: "Alle Starter",
+    openAuthor: "Seite des Autors öffnen",
+    authorFrame: "Seite des Autors",
+    noFrame: "Die Seite des Autors lässt sich hier nicht anzeigen — öffnen Sie sie auf ihrer eigenen Website.",
+    featured: "Neu",
+    more: "Ansehen",
   },
   es: {
     title: "Starters",
@@ -100,6 +124,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "En el catálogo desde",
     empty: "Todavía no hay starters aquí.",
     back: "Todos los starters",
+    openAuthor: "Abrir la página del autor",
+    authorFrame: "Página del autor",
+    noFrame: "La página del autor no permite mostrarse aquí: ábrela en su propio sitio.",
+    featured: "Nuevo",
+    more: "Ver",
   },
   fr: {
     title: "Starters",
@@ -120,6 +149,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "Au catalogue depuis",
     empty: "Pas encore de starters ici.",
     back: "Tous les starters",
+    openAuthor: "Ouvrir la page de l’auteur",
+    authorFrame: "Page de l’auteur",
+    noFrame: "La page de l’auteur ne peut pas s’afficher ici — ouvrez-la sur son propre site.",
+    featured: "Nouveau",
+    more: "Voir",
   },
   it: {
     title: "Starter",
@@ -140,6 +174,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "In catalogo dal",
     empty: "Qui non ci sono ancora starter.",
     back: "Tutti gli starter",
+    openAuthor: "Apri la pagina dell’autore",
+    authorFrame: "Pagina dell’autore",
+    noFrame: "La pagina dell’autore non può essere mostrata qui: aprila sul suo sito.",
+    featured: "Novità",
+    more: "Vedi",
   },
   pt: {
     title: "Starters",
@@ -160,6 +199,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "No catálogo desde",
     empty: "Ainda não há starters aqui.",
     back: "Todos os starters",
+    openAuthor: "Abrir a página do autor",
+    authorFrame: "Página do autor",
+    noFrame: "A página do autor não pode ser mostrada aqui — abra-a no seu próprio site.",
+    featured: "Novo",
+    more: "Ver",
   },
   tr: {
     title: "Başlangıç paketleri",
@@ -180,6 +224,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "Katalogda",
     empty: "Burada henüz başlangıç paketi yok.",
     back: "Tüm başlangıç paketleri",
+    openAuthor: "Yazarın sayfasını aç",
+    authorFrame: "Yazarın sayfası",
+    noFrame: "Yazarın sayfası burada gösterilmeye izin vermiyor — kendi sitesinde açın.",
+    featured: "Yeni",
+    more: "İncele",
   },
   zh: {
     title: "启动包",
@@ -200,6 +249,11 @@ const WORDS: Record<string, StartersWords> = {
     listed: "上架于",
     empty: "这里还没有启动包。",
     back: "全部启动包",
+    openAuthor: "打开作者页面",
+    authorFrame: "作者页面",
+    noFrame: "作者页面不允许在此显示——请在其网站上打开。",
+    featured: "最新",
+    more: "查看",
   },
 }
 

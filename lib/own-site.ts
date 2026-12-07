@@ -48,9 +48,17 @@ function subdomainUrl(dir: string): string | null {
   const file = process.env.NODE_DOMAIN_FILE?.trim()
   if (!file) return null
   let zone: unknown
-  try { zone = (JSON.parse(readFileSync(file, "utf8")) as { zone?: unknown }).zone } catch { return null }
+  let apex: { hostname?: unknown; service?: unknown } = {}
+  try {
+    apex = JSON.parse(readFileSync(file, "utf8")) as { zone?: unknown; hostname?: unknown; service?: unknown }
+    zone = (apex as { zone?: unknown }).zone
+  } catch { return null }
   if (typeof zone !== "string" || !/^[a-z0-9.-]+$/.test(zone)) return null
-  let address: unknown = basename(dir.replace(/[\\/]+$/, ""))
+  // Root 1-11: the element the node routes the zone's own hostname to (`service`) lives THERE, not on `<id>.<zone>` — without this
+  // root on fractera.ai announced https://root.fractera.ai (a host that does not exist) as canonical, og:url and in the sitemap.
+  const id = basename(dir.replace(/[\\/]+$/, ""))
+  if (apex.service === id && typeof apex.hostname === "string" && /^[a-z0-9.-]+$/.test(apex.hostname)) return `https://${apex.hostname}`
+  let address: unknown = id
   try {
     const a = (JSON.parse(readFileSync(join(dir, "address.json"), "utf8")) as { address?: unknown }).address
     if (typeof a === "string") address = a

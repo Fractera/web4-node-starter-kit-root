@@ -2,6 +2,13 @@
 
 **Active step:** 1 — the Fractera site 2.0 on root (plan: `steps-new/1-fractera-site-2.md`).
 
+**Also changed 2026-12-08 by the core's main agent** (this element's own Claude subscription was at 99 % of its weekly limit until
+2026-12-10; Roma, Telegram 1394): the first screen's «install» button is now a link opened in a new tab to the Telegram channel of the
+page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.me/hello_agentic_world`, en `…_en`, de es fr it pt tr zh
+`…_<code>`; any other language falls back to the English link through `words.ts`. `hello-cta.tsx` draws it with `buttonVariants` on an
+`<a>` (the repo's pattern); the starters button stays inert. The channels other than ru may not open yet — Roma creates them; the links
+were set anyway at his word. This repository (Fractera/web4-node-starter-kit-root, private) was created the same day at Roma's yes.
+
 **Substep 1-5 (languages) — DONE, commit 152d9db.** Corrected by 1-6: the set is en ru it de fr es pt tr zh (Roma 1169).
 
 **Substep 1-6 — DONE: main part afe5be8, texts part committed next.** The home's en/ru words passed the humanizer (title and description untouched), the home, the four legal pages translated into it de fr es pt tr zh, both blog posts and the blog index into zh; prebuild green; translation-debt lines cleared. NEXT (new commit, main/design pass): the starters mirror the blog (Roma 1181), request in the core's message; reported to the core.

@@ -4,7 +4,9 @@ import { branchRoot } from "@/lib/page-tree"
 // root step 1-2: on the public Fractera site the action is «install Fractera» (`href`) and «the starters» (`starters`)
 export type HelloCtaWords = { label: string; hint: string; href: string; starters: string }
 // 915-8 (Roma 4112): the lead typed on a wide screen — the intro in its parts with their pauses (ms), then the cycle of phrases
-export type HelloTypewriterWords = { intro: [string, number][]; phrases: string[]; pause: string; play: string; back: string; forward: string }
+export type HelloTypewriterWords = { intro: [string, number][]; phrases: string[]; pause: string; play: string; back: string; forward: string
+  // Roma, Telegram 1420, 1432, 1440: two groups — «description» (the intro, then `simple`) and «specification» (`phrases`); `modes` names the switch
+  simple: string[]; description: string; specification: string; modes: string }
 // 915-11 (Roma 4320: «пусть все будет на английском»): the iPhone's drawn words — Telegram's bar and the clock; English in every language
 export type HelloPhoneApp = { title: string; label: string }
 export type HelloPhoneWords = { time: string; subtitle: string; choose: string; core: HelloPhoneApp; project: HelloPhoneApp }
@@ -22,7 +24,7 @@ export function helloWords(lang: string): HelloWords {
     lead: own?.lead ?? en?.lead ?? "",
     points: own?.points ?? en?.points ?? [],
     cta: { ...NO_CTA, ...en?.cta, ...own?.cta },
-    typewriter: { intro: [], phrases: [], pause: "", play: "", back: "", forward: "", ...en?.typewriter, ...own?.typewriter },
+    typewriter: { intro: [], phrases: [], pause: "", play: "", back: "", forward: "", simple: [], description: "", specification: "", modes: "", ...en?.typewriter, ...own?.typewriter },
     phone: { time: "9:41", subtitle: "", choose: "", core: { title: "", label: "" }, project: { title: "", label: "" }, ...en?.phone },
   }
 }

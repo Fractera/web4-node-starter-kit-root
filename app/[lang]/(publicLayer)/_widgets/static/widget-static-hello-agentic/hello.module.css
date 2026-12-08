@@ -142,7 +142,7 @@
   line-height: 1.35;
   letter-spacing: -0.02em;
   text-align: center;
-  color: var(--foreground);
+  color: var(--type-ink);
 }
 
 .typeText,
@@ -170,13 +170,13 @@
 
 /* a letter not typed yet: its ghost, where it will stand (Roma 4123: «бледно серый почти не читаемый») */
 .letter {
-  color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  color: color-mix(in oklab, var(--type-ink) 9%, transparent);
   transition: color 100ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* the typing only develops it, in the same place */
 .letterOn {
-  color: var(--foreground);
+  color: var(--type-ink);
   transition: color 100ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -190,7 +190,7 @@
   height: 0.1em;
   translate: calc(var(--x) - 0.06em) calc(var(--y) - 0.24em);
   border-radius: 1px;
-  background: var(--primary);
+  background: var(--type-ink);
   pointer-events: none;
   animation: blink 1.05s steps(1, end) infinite;
 }
@@ -250,9 +250,107 @@
 
 /* the pause stays quiet under the text: an icon in the muted foreground, never louder than the call to action */
 .typeControls {
+  align-items: center;
   justify-content: center;
   margin-top: 0.5rem;
   color: var(--muted-foreground);
+}
+
+/* Roma, Telegram 1420, 1432, 1440: two groups of texts, each with its ink — «Описание» the foreground, «Спецификация» a soft orange
+   drawn from the theme's --warning (lighter in chroma, turned 25° towards orange), so a new design repaints both; the caret takes the
+   ink too. A browser without relative colours keeps --warning itself. */
+.typeStage {
+  --type-ink: var(--foreground);
+  --spec-ink: var(--warning);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .typeStage {
+    --spec-ink: oklch(from var(--warning) l calc(c * 0.6) calc(h - 25));
+  }
+}
+
+.typeStage[data-group="spec"] {
+  --type-ink: var(--spec-ink);
+}
+
+/* the switch: two round buttons left of the controls, a quiet rule between; the chosen one is filled with its group's ink */
+.modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.75rem;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--border);
+}
+
+.mode {
+  --mode-ink: var(--foreground);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.875rem 0 0.1875rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mode[data-mode="spec"] {
+  --mode-ink: var(--spec-ink);
+}
+
+.mode[aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--mode-ink) 50%, transparent);
+  background: color-mix(in oklab, var(--mode-ink) 10%, transparent);
+  color: var(--mode-ink);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .mode:hover {
+    color: var(--mode-ink);
+  }
+}
+
+.mode:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.modeDot {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.modeDot svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mode[aria-pressed="true"] .modeDot {
+  background: var(--mode-ink);
+  color: var(--background);
+}
+
+/* a phone: the chosen button keeps its word, the other is its icon alone */
+@media (max-width: 767px) {
+  .mode[aria-pressed="false"] {
+    padding-right: 0.1875rem;
+  }
+
+  .mode[aria-pressed="false"] .modeLabel {
+    display: none;
+  }
 }
 
 /* 915-11 (Roma, Telegram 4318, 4320): the iPhone on the right of a wide stage, mirroring the genie — turned so its right edge is nearer,

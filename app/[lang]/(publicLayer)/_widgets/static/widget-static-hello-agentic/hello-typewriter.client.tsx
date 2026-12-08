@@ -14,7 +14,11 @@
 // 915-10 (Roma, Telegram 4296: «слева и справа добавь значки перемотки вперёд и назад вдруг пользователи не успеют до конца прочитать и
 // захотят откатиться назад»): «Назад» brings the phrase before the one on screen — or the one just leaving, while it is taken back —
 // and «Вперёд» the next; the page clears at once, the phrase is typed again and held, and a pause is let go.
-import { FastForward, Pause, Play, Rewind } from "lucide-react"
+// Roma, Telegram 1420, 1432, 1440 (2026-12-08, built by the core's main agent): two groups of texts — «Описание» (the intro, then the
+// simple texts; the foreground colour) and «Спецификация» (the phrases; a soft orange drawn from the theme's --warning) — switched by two
+// round buttons left of the controls, one always on, «Описание» first. The switch clears the page and goes on with the next text of the
+// chosen group; each group keeps its own place. On a phone only the chosen button shows its word.
+import { BookOpen, FastForward, Feather, Pause, Play, Rewind } from "lucide-react"
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import s from "./hello.module.css"
@@ -75,9 +79,11 @@ function pagesOf(chars: string[], fits: (t: string) => boolean, strong: Set<numb
   return best?.pages ?? greedy
 }
 
-type Labels = { pause: string; play: string; back: string; forward: string }
+type Labels = { pause: string; play: string; back: string; forward: string; description: string; specification: string; modes: string }
+type Group = "simple" | "spec"
+type Item = { chars: string[]; pauses: Map<number, number> }
 
-export function HelloTypewriter({ intro, phrases, labels }: { intro: TypeChunk[]; phrases: string[]; labels: Labels }) {
+export function HelloTypewriter({ intro, simple, phrases, labels }: { intro: TypeChunk[]; simple: string[]; phrases: string[]; labels: Labels }) {
   const [page, setPage] = useState<{ n: number; chars: string[] }>({ n: 0, chars: [] })
   const [shown, setShown] = useState(0)
   const [typing, setTyping] = useState(false)
@@ -91,6 +97,21 @@ export function HelloTypewriter({ intro, phrases, labels }: { intro: TypeChunk[]
   /** Phrases to move by, asked by «Назад» / «Вперёд»; the cycle reads it at its next slice. */
   const skip = useRef<number | null>(null)
   const jump = (by: number) => { skip.current = (skip.current ?? 0) + by; held.current = false; setPaused(false) }
+  /** The group on screen; the cycle reads the ref, the buttons the state. A switch stops the current text like a jump. */
+  const [group, setGroup] = useState<Group>("simple")
+  const groupRef = useRef<Group>("simple")
+  const choose = (g: Group) => {
+    if (groupRef.current === g) return
+    groupRef.current = g
+    setGroup(g)
+    skip.current = skip.current ?? 0
+    held.current = false
+    setPaused(false)
+  }
+  const modes = [
+    { g: "simple" as const, Icon: Feather, label: labels.description },
+    ...(phrases.length ? [{ g: "spec" as const, Icon: BookOpen, label: labels.specification }] : []),
+  ]
 
   // the caret stands on the next letter's own place, or right after the last one when the page is typed; an empty box keeps it where it was
   useLayoutEffect(() => {
@@ -162,14 +183,19 @@ export function HelloTypewriter({ intro, phrases, labels }: { intro: TypeChunk[]
       const pauses = new Map<number, number>()
       let end = 0
       for (const [piece, pause] of intro) { end += [...piece].length; pauses.set(end, pause) }
-      // 0 — the intro, k — the phrase k; the cycle goes round them, «Назад» / «Вперёд» move it
-      const count = phrases.length + 1
-      const wrap = (k: number) => ((k % count) + count) % count
-      let item = 0
+      // «Описание» — the intro, then the simple texts; «Спецификация» — the phrases. The cycle goes round the group on screen,
+      // «Назад» / «Вперёд» move it, and each group remembers where it stopped.
+      const plain = (t: string): Item => ({ chars: [...t], pauses: new Map() })
+      const lists: Record<Group, Item[]> = { simple: [{ chars, pauses }, ...simple.map(plain)], spec: phrases.map(plain) }
+      const place: Record<Group, number> = { simple: 0, spec: 0 }
+      let now: Group = groupRef.current
       let first = true
       while (alive) {
-        if (item === 0) await type(chars, pauses, first)
-        else await type([...phrases[item - 1]], new Map(), false)
+        const list = lists[now]
+        if (!list.length) { now = groupRef.current; await tick(200); continue }
+        const wrap = (k: number) => ((k % list.length) + list.length) % list.length
+        const it = list[place[now]]
+        await type(it.chars, it.pauses, first)
         first = false
         await sleep(HOLD_MS)
         let by = skip.current
@@ -177,15 +203,17 @@ export function HelloTypewriter({ intro, phrases, labels }: { intro: TypeChunk[]
         if (by === null) { await takeBack(); await sleep(450); by = skip.current; if (by !== null && by < 0) by += 1 }
         skip.current = null
         if (by !== null) { setTyping(false); show(0); lay([]); await tick(120) }
-        item = wrap(item + (by ?? 1))
+        // a switch: the text on screen counts as seen, the chosen group goes on from its own next text
+        if (groupRef.current !== now) { place[now] = wrap(place[now] + 1); now = groupRef.current; continue }
+        place[now] = wrap(place[now] + (by ?? 1))
       }
     })()
     return () => { alive = false }
-  }, [intro, phrases])
+  }, [intro, simple, phrases])
 
   const where = caret ? ({ "--x": `${caret.x}px`, "--y": `${caret.y}px` } as CSSProperties) : undefined
   return (
-    <div className={s.typeStage} data-block="hla21">
+    <div className={s.typeStage} data-block="hla21" data-group={group}>
       <div aria-hidden className={s.typeBox} data-block="hla15" ref={box} onClick={toggle}>
         <div className={s.typeProbe} data-block="hla16" ref={probe} />
         <div className={s.typeText} data-block="hla17" key={page.n} ref={text}>
@@ -194,6 +222,15 @@ export function HelloTypewriter({ intro, phrases, labels }: { intro: TypeChunk[]
         {where ? <span className={s.cursor} data-block="hla18" data-typing={typing && !paused ? "yes" : "no"} style={where} /> : null}
       </div>
       <div className={s.typeControls} data-block="hla22">
+        <div className={s.modes} data-block="hla41" role="group" aria-label={labels.modes}>
+          {modes.map(({ g, Icon, label }) => (
+            <Button key={g} type="button" variant="bare" size="bare" className={s.mode} data-block="hla42" data-mode={g}
+              aria-pressed={group === g} aria-label={label} onClick={() => choose(g)}>
+              <span className={s.modeDot} data-block="hla43"><Icon aria-hidden /></span>
+              <span className={s.modeLabel} data-block="hla44">{label}</span>
+            </Button>
+          ))}
+        </div>
         <Button type="button" variant="ghost" size="icon" aria-label={labels.back} onClick={() => jump(-1)}>
           <Rewind aria-hidden />
         </Button>

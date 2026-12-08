@@ -14,8 +14,8 @@
 // 915-10 (Roma, Telegram 4296: «слева и справа добавь значки перемотки вперёд и назад вдруг пользователи не успеют до конца прочитать и
 // захотят откатиться назад»): «Назад» brings the phrase before the one on screen — or the one just leaving, while it is taken back —
 // and «Вперёд» the next; the page clears at once, the phrase is typed again and held, and a pause is let go.
-// Roma, Telegram 1420, 1432, 1440 (2026-12-08, built by the core's main agent): two groups of texts — «Описание» (the intro, then the
-// simple texts; the foreground colour) and «Спецификация» (the phrases; a soft orange drawn from the theme's --warning) — switched by two
+// Roma, Telegram 1420, 1432, 1440, 1450 (2026-12-08, built by the core's main agent): two groups of texts — «Описание» (the simple
+// texts, then the intro typed evenly; the foreground colour) and «Спецификация» (the phrases; a soft orange drawn from the theme's --warning) — switched by two
 // round buttons left of the controls, one always on, «Описание» first. The switch clears the page and goes on with the next text of the
 // chosen group; each group keeps its own place. On a phone only the chosen button shows its word.
 import { BookOpen, FastForward, Feather, Pause, Play, Rewind } from "lucide-react"
@@ -179,14 +179,11 @@ export function HelloTypewriter({ intro, simple, phrases, labels }: { intro: Typ
       }
     }
     void (async () => {
-      const chars = [...intro.map(([piece]) => piece).join("")]
-      const pauses = new Map<number, number>()
-      let end = 0
-      for (const [piece, pause] of intro) { end += [...piece].length; pauses.set(end, pause) }
-      // «Описание» — the intro, then the simple texts; «Спецификация» — the phrases. The cycle goes round the group on screen,
-      // «Назад» / «Вперёд» move it, and each group remembers where it stopped.
+      // «Описание» — the simple texts, then the intro; «Спецификация» — the phrases. The cycle goes round the group on screen,
+      // «Назад» / «Вперёд» move it, and each group remembers where it stopped. Roma, Telegram 1450: the intro is typed evenly like
+      // any text — its parts' pauses in the page data are no longer read — and it comes last.
       const plain = (t: string): Item => ({ chars: [...t], pauses: new Map() })
-      const lists: Record<Group, Item[]> = { simple: [{ chars, pauses }, ...simple.map(plain)], spec: phrases.map(plain) }
+      const lists: Record<Group, Item[]> = { simple: [...simple.map(plain), plain(intro.map(([piece]) => piece).join(""))], spec: phrases.map(plain) }
       const place: Record<Group, number> = { simple: 0, spec: 0 }
       let now: Group = groupRef.current
       let first = true

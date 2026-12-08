@@ -248,11 +248,14 @@
   align-items: center;
 }
 
-/* the pause stays quiet under the text: an icon in the muted foreground, never louder than the call to action */
+/* the pause stays quiet under the text: an icon in the muted foreground, never louder than the call to action. Roma, Telegram 1482
+   (2026-12-08: «карусель слишком близко прилип к чату … нормальный правильный дизайнерский уступ»): 24 px under the text box, not 8 —
+   one step of the page's 8 px scale under the 32 px between the heading and the text, half the 48 px under the controls, so the
+   controls breathe and still stay with the text they drive. */
 .typeControls {
   align-items: center;
   justify-content: center;
-  margin-top: 0.5rem;
+  margin-top: 1.5rem;
   color: var(--muted-foreground);
 }
 

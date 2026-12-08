@@ -10,6 +10,7 @@ page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.
 were set anyway at his word. This repository (Fractera/web4-node-starter-kit-root, private) was created the same day at Roma's yes.
 Later the same day, also by the core's main agent: the install button lost its arrow, its label is centred and a hover brightens it with a soft glow and a 2 px lift (Roma 1430); the typed lead got two groups of texts — «Описание» (intro + `typewriter.simple`, foreground) and «Спецификация» (the phrases, a soft orange from `--warning`) — switched by two round buttons left of its controls (Roma 1420, 1432, 1440); the simple texts are Roma's, in each language's own register, with two privacy claims made true (the model receives what the task needs; nothing «never leaves the device»). Details in the widget's README.
 Then (Roma, Telegram 1471-1476): every language's install link points to the one Russian channel `https://t.me/hello_agentic_world` - Telegram can autotranslate a channel for all readers from boost level 3, so one channel serves every language; a language gets its own link again by its one `hello.cta.href` line.
+Then (Roma, Telegram 1482, an iPhone screenshot: the carousel controls «прилип» to the typed text): `.typeControls` stands 24 px under the text box instead of 8 (`hello.module.css`); measured live before it — heading→text 32, text→controls 8, controls→list 48, list→button 56 px, on 393 and 1440 px alike.
 
 **Substep 1-5 (languages) — DONE, commit 152d9db.** Corrected by 1-6: the set is en ru it de fr es pt tr zh (Roma 1169).
 

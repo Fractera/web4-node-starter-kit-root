@@ -32,3 +32,7 @@ English in every language (Roma 4320). When a Mini App changes, take its picture
 ## Roma, Telegram 80 (2026-12-09)
 
 An «Open Source» badge (shadcn Badge, a soft glow from `--primary`) stands above the wordmark, the same words in every language; the wordmark is title-cased in the page data («Hello, Agentic World», accent «Agentic»), no case transform; the phone is 15 % larger again (`--phone-w`), the «Core app» / «Project app» choice is gone and the two screens alternate every 5 s (reduced motion: the core screen stays). `hello.phone.choose` and the labels stay in the data, unused.
+
+## Roma, Telegram 86, 88, 91 (2026-12-09)
+
+The install row: the QR code of `hello.cta.href` (drawn on the server by `qrcode` as an inline SVG, dark on white, hidden on phones) with «через Telegram» under it, then «Mobile» and «Desktop» (the same words in every language) and a GitHub icon link to the starter kit. «Mobile» opens AppDialog with the channel's pinned install post (`telegram-install-post.jpg`, from the core's intake; Roma may send a cleaner one) and a link to the channel; «Desktop» opens the ten steps with round numbered marks (`install-actions.client.tsx`). The starters link is gone.

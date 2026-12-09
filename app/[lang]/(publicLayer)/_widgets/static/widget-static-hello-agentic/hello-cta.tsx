@@ -1,42 +1,35 @@
-// @local — the first screen's actions on the Fractera site (root step 1-2): install Fractera, or look at the starters
-import { Button, buttonVariants } from "@/components/ui/button"
+// @local — the first screen's actions on the Fractera site (root step 1-2): a QR code of the channel, Mobile, Desktop and GitHub
+import QRCode from "qrcode"
 import { P } from "@/components/ui/typography"
-import { cn } from "@/lib/utils"
+import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
+import { InstallActions } from "./install-actions.client"
 import type { HelloCtaWords } from "./words"
+import s from "./hello.module.css"
 
 // Ported from the custom template (915-7). Root 1-6 (Roma, Telegram 1172): the buttons were visible and did nothing.
-// 2026-12-08 (Roma, Telegram 1394; changed by the core's main agent): «install» is a link to the Telegram channel of the page's
-// language, opened in a new tab — `hello.cta.href` of each `_data/<lang>.json`; a language without its own link takes the English one
-// (`words.ts` merges en first). The starters button still does nothing until Roma names its target.
-// Roma, Telegram 1430: no arrow — only the label, exactly in the middle; a clear hover on a computer: brighter, a soft glow of the
-// primary colour and a 2 px lift (Tailwind's `hover:` answers only where a pointer can hover, so a phone keeps the plain button; no lift
-// under reduced motion). The base `[a]:hover:bg-primary/80` dimmed the fill on the dark page — replaced by the full fill; the border takes
-// the fill's colour, or its transparent pixel shows the page as a dark seam between the fill and the glow (seen live on 8a9c75e).
-// 🛑 `cn` around `buttonVariants`, as `Button` itself does: without twMerge the base `whitespace-nowrap`, `h-9`, `px-2.5`, `text-sm` stay
-// beside our overrides and the stylesheet's order picks — the Russian label stopped wrapping and ran 21 px past a 390 px screen
-// (measured live 2026-12-08, commit 2c11a17).
-export function HelloCta({ words }: { lang: string; words: HelloCtaWords }) {
+// 2026-12-08 (Roma, Telegram 1394): `hello.cta.href` of each `_data/<lang>.json` is the page language's Telegram channel.
+// Roma, Telegram 86 (2026-12-09): «слева от этой кнопки нарисуем QR-код под ним напишем через Telegram … две кнопки: слева установить
+// через Telegram справа установить через pc в обоих случаях открывай модальные окно»; 88: «три кнопки: Mobile, Desktop, иконкой GitHub»; 91: «посмотреть готовые
+// стартеры вообще убирай». The QR code of `href` is drawn here, on the
+// server, as an inline SVG — the page stays static and the code is there without JavaScript; dark on white whatever the theme, because a
+// camera reads a code by its contrast (a picture of a thing, like the phone). Without JavaScript the windows cannot open: the QR code
+// and its caption are a link to the channel, so the install path is still there.
+export async function HelloCta({ lang, words }: { lang: string; words: HelloCtaWords }) {
+  const qr = words.href
+    ? await QRCode.toString(words.href, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#020834ff", light: "#ffffffff" } })
+    : ""
   return (
     <>
-      <a
-        data-block="hla11"
-        href={words.href || undefined}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(buttonVariants({
-          size: "lg",
-          className:
-            "h-auto min-h-14 max-w-full whitespace-normal px-8 py-3 text-center text-base [a]:hover:bg-primary hover:border-primary hover:brightness-110 hover:shadow-lg hover:shadow-primary/40 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
-        }))}
-      >
-        {words.label}
-      </a>
+      <div data-block="hla42" className="flex w-full flex-col items-center gap-6 md:flex-row md:items-center md:justify-center md:gap-8">
+        {qr ? (
+          <a data-block="hla43" href={words.href} target="_blank" rel="noopener noreferrer" className={s.qr} aria-label={words.qrAlt}>
+            <span data-block="hla44" className={s.qrCode} dangerouslySetInnerHTML={{ __html: qr }} />
+            <span data-block="hla45" className={s.qrCaption}>{words.qr}</span>
+          </a>
+        ) : null}
+        <InstallActions words={words} ui={appDialogUi(lang)} />
+      </div>
       <P data-block="hla12" className="m-0 text-center text-sm opacity-60">{words.hint}</P>
-      {words.starters ? (
-        <Button data-block="hla21" type="button" variant="link" className="text-base">
-          {words.starters}
-        </Button>
-      ) : null}
     </>
   )
 }

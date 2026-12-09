@@ -22,7 +22,28 @@
       "label": "Fractera installieren: kostenlos und Open Source",
       "hint": "Dein Claude-Code-Agent installiert den Knoten auf deinem Computer oder Server.",
       "href": "https://t.me/hello_agentic_world",
-      "starters": "Fertige Starter ansehen"
+      "telegram": "Mobile",
+      "pc": "Desktop",
+      "qr": "über Telegram",
+      "qrAlt": "QR-Code des Telegram-Kanals von Fractera",
+      "telegramTitle": "Installation über Telegram",
+      "telegramText": "So sieht der angeheftete Beitrag des Kanals mit den Installationsschritten aus. Öffnen Sie den Kanal, um die Links zu kopieren.",
+      "openChannel": "Kanal öffnen",
+      "pcTitle": "Installation auf dem PC",
+      "pcText": "Zehn Schritte: von Claude für den Desktop bis zu Ihrem Server und Ihrer Telegram Mini App.",
+      "steps": [
+        "Laden Sie Claude für den Desktop herunter und installieren Sie es: https://claude.com/download. Melden Sie sich mit einem Pro-Abo an und wechseln Sie zum Tab Code (</>). Auf einem älteren Computer installieren Sie Claude Code CLI: https://claude.com/product/claude-code",
+        "Legen Sie ein GitHub-Konto an: https://github.com. Dort liegt Ihre Version der App.",
+        "Erstellen Sie einen Fork über diesen Link: https://github.com/Fractera/web4-node-starter-kit/fork",
+        "Kopieren Sie den Link zu Ihrem Fork: grüne Schaltfläche Code, dann der Link, der mit https:// beginnt.",
+        "Fügen Sie diesen Link in Claude für den Desktop ein.",
+        "Nach einigen Sekunden (höchstens 3 Minuten) öffnet sich im Browser ein Eingabefenster.",
+        "Erstellen Sie über den Link einen Telegram-Bot und fügen Sie sein Token (oder die ganze Nachricht von BotFather) in dieses Fenster ein.",
+        "Öffnen Sie Ihren neuen Telegram-Bot über den Link, den Sie erhalten.",
+        "Tippen Sie auf «Start» und bestätigen Sie die Installation.",
+        "Nach wenigen Minuten haben Sie einen installierten Server und betreten Ihre eigene Telegram Mini App, um Ihre Agenten zu steuern."
+      ],
+      "github": "Fractera auf GitHub"
     },
     "typewriter": {
       "intro": [

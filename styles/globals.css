@@ -1134,3 +1134,9 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* Root (Roma, Telegram 91, 2026-12-09): the footer and the cookie banner stand on the first screen's night, #020834 — the same colour
+   as `.stage` of the home's first screen (its genie picture's night). With `dark` beside it the theme's dark tokens draw on it. */
+.night.night {
+  background-color: #020834;
+}

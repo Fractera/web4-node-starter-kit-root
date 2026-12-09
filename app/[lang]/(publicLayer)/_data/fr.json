@@ -22,7 +22,28 @@
       "label": "Installer Fractera : gratuit et open source",
       "hint": "Votre agent Claude Code installe le nœud sur votre ordinateur ou votre serveur.",
       "href": "https://t.me/hello_agentic_world",
-      "starters": "Voir les starters prêts à l'emploi"
+      "telegram": "Mobile",
+      "pc": "Desktop",
+      "qr": "via Telegram",
+      "qrAlt": "QR code de la chaîne Telegram de Fractera",
+      "telegramTitle": "Installation via Telegram",
+      "telegramText": "Voici le message épinglé de la chaîne avec les étapes d'installation. Ouvrez la chaîne pour copier les liens.",
+      "openChannel": "Ouvrir la chaîne",
+      "pcTitle": "Installation sur un PC",
+      "pcText": "Dix étapes : de Claude pour ordinateur jusqu'à votre serveur et votre Telegram Mini App.",
+      "steps": [
+        "Téléchargez et installez Claude pour ordinateur : https://claude.com/download. Connectez-vous avec un abonnement Pro et passez à l'onglet Code (</>). Sur un ordinateur ancien, installez Claude Code CLI : https://claude.com/product/claude-code",
+        "Créez un compte GitHub : https://github.com. Votre version de l’application y sera conservée.",
+        "Créez un fork avec ce lien : https://github.com/Fractera/web4-node-starter-kit/fork",
+        "Copiez le lien de votre fork : bouton vert Code, puis le lien qui commence par https://",
+        "Collez ce lien dans Claude pour ordinateur.",
+        "Au bout de quelques secondes (3 minutes au plus), une fenêtre de saisie s'ouvre dans le navigateur.",
+        "Créez un bot Telegram avec le lien et collez son jeton (ou tout le message de BotFather) dans cette fenêtre.",
+        "Ouvrez votre nouveau bot Telegram avec le lien que vous recevez.",
+        "Appuyez sur «Démarrer» et confirmez l'installation.",
+        "En quelques minutes, vous obtenez un serveur installé et entrez dans votre propre Telegram Mini App pour piloter vos agents."
+      ],
+      "github": "Fractera sur GitHub"
     },
     "typewriter": {
       "intro": [

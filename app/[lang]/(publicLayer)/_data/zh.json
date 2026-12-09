@@ -22,7 +22,28 @@
       "label": "安装 Fractera：免费，开源",
       "hint": "你的 Claude Code 智能体会把节点安装在你的电脑或服务器上。",
       "href": "https://t.me/hello_agentic_world",
-      "starters": "浏览现成的启动模板"
+      "telegram": "Mobile",
+      "pc": "Desktop",
+      "qr": "通过 Telegram",
+      "qrAlt": "Fractera Telegram 频道二维码",
+      "telegramTitle": "通过 Telegram 安装",
+      "telegramText": "这是频道置顶帖中的安装步骤。打开频道即可复制其中的链接。",
+      "openChannel": "打开频道",
+      "pcTitle": "在电脑上安装",
+      "pcText": "十个步骤：从桌面版 Claude 到你自己的服务器和 Telegram Mini App。",
+      "steps": [
+        "下载并安装桌面版 Claude：https://claude.com/download ，用 Pro 订阅登录，并切换到 Code 标签（</>）。电脑较旧时，请安装 Claude Code CLI：https://claude.com/product/claude-code",
+        "注册 GitHub 账号：https://github.com ，你的应用版本将保存在那里。",
+        "通过此链接创建 fork：https://github.com/Fractera/web4-node-starter-kit/fork",
+        "复制你的 fork 链接：点击绿色的 Code 按钮，选择以 https:// 开头的链接。",
+        "把这个链接粘贴到桌面版 Claude 中。",
+        "几秒钟后（最多 3 分钟），浏览器中会出现一个输入窗口。",
+        "通过链接创建一个 Telegram 机器人，把它的令牌（或 BotFather 的整条消息）粘贴到该窗口。",
+        "通过收到的链接进入你的新 Telegram 机器人。",
+        "点击「开始」并确认安装。",
+        "几分钟后，你将拥有一台装好的服务器，并进入自己的 Telegram Mini App 管理你的智能体。"
+      ],
+      "github": "GitHub 上的 Fractera"
     },
     "typewriter": {
       "intro": [

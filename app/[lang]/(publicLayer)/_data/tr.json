@@ -22,7 +22,28 @@
       "label": "Fractera'yı kurun: ücretsiz ve açık kaynak",
       "hint": "Claude Code ajanınız düğümü bilgisayarınıza veya sunucunuza kurar.",
       "href": "https://t.me/hello_agentic_world",
-      "starters": "Hazır starter'lara göz atın"
+      "telegram": "Mobile",
+      "pc": "Desktop",
+      "qr": "Telegram ile",
+      "qrAlt": "Fractera Telegram kanalının QR kodu",
+      "telegramTitle": "Telegram ile kurulum",
+      "telegramText": "Kanalın kurulum adımlarını içeren sabitlenmiş gönderisi böyle görünüyor. Bağlantıları kopyalamak için kanalı açın.",
+      "openChannel": "Kanalı aç",
+      "pcTitle": "Bilgisayara kurulum",
+      "pcText": "On adım: masaüstü Claude'dan kendi sunucunuza ve Telegram Mini App'inize.",
+      "steps": [
+        "Masaüstü için Claude'u indirip kurun: https://claude.com/download. Pro aboneliğinizle giriş yapın ve Code (</>) sekmesine geçin. Bilgisayarınız eskiyse Claude Code CLI kurun: https://claude.com/product/claude-code",
+        "Bir GitHub hesabı açın: https://github.com. Uygulamanın sizin sürümünüz orada duracak.",
+        "Bu bağlantıyla bir fork oluşturun: https://github.com/Fractera/web4-node-starter-kit/fork",
+        "Fork'unuzun bağlantısını kopyalayın: yeşil Code düğmesi, ardından https:// ile başlayan bağlantı.",
+        "Bu bağlantıyı masaüstü Claude'a yapıştırın.",
+        "Birkaç saniye içinde (en fazla 3 dakika) tarayıcıda bir giriş penceresi açılır.",
+        "Bağlantıyla bir Telegram botu oluşturun ve tokenını (ya da BotFather'ın tüm mesajını) o pencereye yapıştırın.",
+        "Alacağınız bağlantıyla yeni Telegram botunuza gidin.",
+        "«Başlat»a basın ve kurulumu onaylayın.",
+        "Birkaç dakika içinde kurulu bir sunucunuz olur ve ajanlarınızı yönetmek için kendi Telegram Mini App'inize girersiniz."
+      ],
+      "github": "GitHub'da Fractera"
     },
     "typewriter": {
       "intro": [

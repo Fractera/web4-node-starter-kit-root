@@ -22,7 +22,28 @@
       "label": "Installa Fractera: gratis e open source",
       "hint": "Il tuo agente Claude Code installa il nodo sul tuo computer o server.",
       "href": "https://t.me/hello_agentic_world",
-      "starters": "Sfoglia gli starter pronti"
+      "telegram": "Mobile",
+      "pc": "Desktop",
+      "qr": "con Telegram",
+      "qrAlt": "Codice QR del canale Telegram di Fractera",
+      "telegramTitle": "Installazione con Telegram",
+      "telegramText": "Ecco il post fissato del canale con i passi d'installazione. Apri il canale per copiare i link.",
+      "openChannel": "Apri il canale",
+      "pcTitle": "Installazione su PC",
+      "pcText": "Dieci passi: da Claude per desktop al tuo server e alla tua Telegram Mini App.",
+      "steps": [
+        "Scarica e installa Claude per desktop: https://claude.com/download. Accedi con un abbonamento Pro e passa alla scheda Code (</>). Su un computer datato installa Claude Code CLI: https://claude.com/product/claude-code",
+        "Crea un account GitHub: https://github.com. Lì vivrà la tua versione dell’app.",
+        "Crea un fork con questo link: https://github.com/Fractera/web4-node-starter-kit/fork",
+        "Copia il link del tuo fork: pulsante verde Code, poi il link che inizia con https://",
+        "Incolla questo link in Claude per desktop.",
+        "Dopo qualche secondo (al massimo 3 minuti) nel browser si apre una finestra d'inserimento.",
+        "Crea un bot Telegram con il link e incolla il suo token (o tutto il messaggio di BotFather) in quella finestra.",
+        "Apri il tuo nuovo bot Telegram con il link che riceverai.",
+        "Premi «Avvia» e conferma l'installazione.",
+        "In pochi minuti hai un server installato ed entri nella tua Telegram Mini App per guidare i tuoi agenti."
+      ],
+      "github": "Fractera su GitHub"
     },
     "typewriter": {
       "intro": [

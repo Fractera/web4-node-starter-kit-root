@@ -5,7 +5,7 @@ import { branchRoot } from "@/lib/page-tree"
 export type HelloCtaWords = { label: string; hint: string; href: string
   // Roma, Telegram 86, 88, 91 (2026-12-09): a QR code of `href` with its caption; «Mobile» and «Desktop» (the same words in every
   // language) open their windows; `github` names the GitHub icon button; the starters link is gone
-  telegram: string; pc: string; qr: string; qrAlt: string; telegramTitle: string; telegramText: string; openChannel: string
+  telegram: string; pc: string; qrAlt: string; telegramTitle: string; telegramText: string; openChannel: string
   pcTitle: string; pcText: string; steps: string[]; github: string }
 // 915-8 (Roma 4112): the lead typed on a wide screen — the intro in its parts with their pauses (ms), then the cycle of phrases
 export type HelloTypewriterWords = { intro: [string, number][]; phrases: string[]; pause: string; play: string; back: string; forward: string
@@ -16,7 +16,7 @@ export type HelloPhoneApp = { title: string; label: string }
 export type HelloPhoneWords = { time: string; subtitle: string; choose: string; core: HelloPhoneApp; project: HelloPhoneApp }
 export type HelloWords = { wordmark: string; accent: string; lead: string; points: string[]; cta: HelloCtaWords; typewriter: HelloTypewriterWords; phone: HelloPhoneWords }
 
-const NO_CTA: HelloCtaWords = { label: "", hint: "", href: "", telegram: "", pc: "", qr: "", qrAlt: "", telegramTitle: "", telegramText: "", openChannel: "", pcTitle: "", pcText: "", steps: [], github: "" }
+const NO_CTA: HelloCtaWords = { label: "", hint: "", href: "", telegram: "", pc: "", qrAlt: "", telegramTitle: "", telegramText: "", openChannel: "", pcTitle: "", pcText: "", steps: [], github: "" }
 
 export function helloWords(lang: string): HelloWords {
   const root = branchRoot("(publicLayer)")

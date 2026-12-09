@@ -36,3 +36,7 @@ An «Open Source» badge (shadcn Badge, a soft glow from `--primary`) stands abo
 ## Roma, Telegram 86, 88, 91 (2026-12-09)
 
 The install row: the QR code of `hello.cta.href` (drawn on the server by `qrcode` as an inline SVG, dark on white, hidden on phones) with «через Telegram» under it, then «Mobile» and «Desktop» (the same words in every language) and a GitHub icon link to the starter kit. «Mobile» opens AppDialog with the channel's pinned install post (`telegram-install-post.jpg`, from the core's intake; Roma may send a cleaner one) and a link to the channel; «Desktop» opens the ten steps with round numbered marks (`install-actions.client.tsx`). The starters link is gone.
+
+## Roma, Telegram 103 (2026-12-09)
+
+The QR code left the page: the row is Mobile, Desktop and the GitHub icon on every width (Mobile and Desktop share it equally, at most 26rem). «Mobile» opens the channel's QR code with a short instruction (subscribe, open the first pinned message) and «open the channel»; the pinned-post screenshot is gone. «Desktop» is unchanged.

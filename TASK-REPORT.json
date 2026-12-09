@@ -1,7 +1,1 @@
-{
-  "task": "",
-  "done": [],
-  "check": [],
-  "path": "",
-  "anchor": ""
-}
+{ "task": "The genie and the iPhone stay on the window's middle while the first screen scrolls; the phone 30% larger; both shrink on a short window", "done": ["genie and phone position: fixed at 50svh, the stage clips them (clip-path: inset(0))", "phone width clamp(16.25rem, 19.5vw, 23.4rem), capped at 27.3svh", "genie width capped at 100svh - 8rem"], "check": ["scroll /ru from 1280 px wide: both stay centred, leave with the first screen", "a short window: both smaller"], "path": "/ru", "anchor": "hla01" }

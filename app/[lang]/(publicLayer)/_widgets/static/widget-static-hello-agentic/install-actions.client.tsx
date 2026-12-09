@@ -42,7 +42,7 @@ export function InstallActions({ words, ui }: { words: HelloCtaWords; ui: AppDia
   const [open, setOpen] = useState<Open>("")
   const close = (o: boolean) => { if (!o) setOpen("") }
   return (
-    <div data-block="hla46" className="flex flex-wrap items-center justify-center gap-3">
+    <div data-block="hla46" className="flex flex-nowrap items-center justify-center gap-3">
       <Button data-block="hla47" type="button" size="lg" className={s.installButton} onClick={() => setOpen("mobile")}>
         {words.telegram}
       </Button>

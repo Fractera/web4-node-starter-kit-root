@@ -640,6 +640,20 @@
   height: 3.5rem;
 }
 
+/* 1-17 (measured live at 393 px: the GitHub icon fell to a second row): on a phone the three stay in one row — Mobile and Desktop
+   lose their minimum width and part of their padding, the icon keeps its square */
+@media (max-width: 639px) {
+  .installButton {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 0 1rem;
+  }
+
+  .installIcon {
+    flex: 0 0 auto;
+  }
+}
+
 .installIcon svg {
   width: 1.5rem;
   height: 1.5rem;

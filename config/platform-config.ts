@@ -79,8 +79,16 @@ export const getPlatformConfig = cache((): PlatformConfig => {
   let parsed: unknown = {};
   try {
     // 299-6: решения владельца — из последней копии элемента «Настройки проекта»; копии нет — свой файл (посев).
+    // Root 1-17 (2026-12-09, measured live: root's own `footerPages` / `cookieBanner` never reached fractera.ai): with the CONFIG link
+    // on, the copy's `platform` patch was taken ALONE — an empty patch («the owner changed nothing») threw this element's own file
+    // away, and the own file is flat while the loader read only its `features`. Now the own file (flat or nested) is the base and
+    // CONFIG's explicit decisions lie over it, key by key — the way the copy is described: «laid over this element's files».
     const fromElement = projectSettingsPatch("platform");
-    parsed = fromElement ? asPlatformFile(fromElement) : JSON.parse(readFileSync(CONFIG_PATH, "utf8"));
+    let ownFile: Record<string, unknown> = {};
+    try { ownFile = JSON.parse(readFileSync(CONFIG_PATH, "utf8")) as Record<string, unknown>; } catch { /* no own file — defaults */ }
+    const { features: ownFeatures, ...ownRest } = ownFile;
+    const ownFlat = { ...ownRest, ...(ownFeatures && typeof ownFeatures === "object" ? (ownFeatures as Record<string, unknown>) : {}) };
+    parsed = asPlatformFile({ ...ownFlat, ...(fromElement ?? {}) });
   } catch {
     parsed = {};
   }

@@ -12,3 +12,6 @@ Format, one line per item:
 ```
 - <date> — <what was cancelled> · the person: «<their words>» · replaced by: <what, or «nothing»> · <commit>
 ```
+
+- 2026-12-09 — a Telegram Mini App for root (Roma, Telegram 18), cancelled by him the same hour (Telegram 24): «Корень для этого не предназначен я ошибочно дал тебе это задание». Nothing was ported.
+- 2026-12-09 — DECISION of the architect (Telegram): «у корня не должно быть мини приложение это не проблема и не баг». root has no Telegram Mini App by design: the missing `tg/` branch, the missing element-admin role and the missing menu button are never raised again as a defect, a debt or a task.

@@ -34,11 +34,13 @@ Then (Roma, Telegram 1482, an iPhone screenshot: the carousel controls «при�
 
 **Where it stopped (before 1-5):** resumed (Roma, Telegram 1157): the first screen took the custom template v0.3.276 — its phrases and the rewind / pause / forward controls of the typewriter, nothing else; committed, prebuild green, reported to the core. NOT promoted: Roma decides after the multilingual talk. Do not touch the home's data on disk further.
 
+**Standing decision (architect, 2026-12-09):** root has no Telegram Mini App by design — «у корня не должно быть мини приложение это не проблема и не баг»; never raise `tg/`, the admin role or the menu button again (`cancelled.md`).
+
 **Next action:** the core re-stages the preview; wait for Roma's decision on promotion and the multilingual talk; after Accept — the live proofs.
 
 **Substep 1-14 (Roma, Telegram 12, 15, 2026-12-09) — DONE, prebuild green, not built:** the genie and the iPhone are `position: fixed` on the window's middle (50svh) and the stage clips them (`clip-path: inset(0)`), so they stay centred while the first screen scrolls and leave with it; both shrink on a short window (genie width capped at 100svh - 8rem, phone at 27.3svh); the phone is 30 % larger (clamp 16.25rem / 19.5vw / 23.4rem), its left edge and centre kept, so it grows up, down and right (at 1280 px its right edge is clipped by about 40 px). Not seen with eyes: a CSS change needs a build; the preview is the check.
 
-**Mini App (Roma, Telegram 18, 21, 2026-12-09):** root has no `tg/`; its upstream fractera-root-starter v3.0.74 (newest) has none; the custom starter v0.3.285 differs by 467 new and 147 changed files (291 in tg/ alone, proxy, auth ticket, roles, db). Decided: not a hand port into the live root (it would drift from its starter and conflict on «Update»); the upstream fix via Roma's Mac (for-mac file sent in Telegram) and the core told (`tell-core`). 1-14 build: Roma gave a general yes (Telegram 21).
+**Next action:** the core builds the preview of 1-14 (asked, Roma's yes in Telegram 21); Roma accepts or rejects.
 
 **Queue:** empty.
 

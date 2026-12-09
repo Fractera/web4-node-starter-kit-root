@@ -694,6 +694,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/clamped-chips.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/index.tsx",
         "components/ai-elements/chain-of-thought.tsx",
         "components/ai-elements/tool.tsx",
         "components/content-page/cover-cards.tsx",
@@ -870,7 +871,6 @@
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
-        "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/phone.client.tsx",
         "components/shell/starter-banner.client.tsx"
       ]
     },
@@ -1148,7 +1148,6 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
-        "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/phone.client.tsx",
         "components/auth/google-setup.client.tsx",
         "components/auth/resend-setup.client.tsx",
         "components/auth/setup-ladder.client.tsx",

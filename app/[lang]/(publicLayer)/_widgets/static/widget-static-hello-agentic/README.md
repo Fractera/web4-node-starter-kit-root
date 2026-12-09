@@ -28,3 +28,7 @@ glass — CSS only. Under it a choice of two screens, one at a time, «Core app�
   unfolded, the red, orange and green counts of sample matters added on the stand and removed after.
 Both 390×844 at 3×, resized to 780 px wide. Telegram's bar, the status bar and the choice's labels are `hello.phone` of the page data —
 English in every language (Roma 4320). When a Mini App changes, take its picture again the same way — never from someone's data.
+
+## Roma, Telegram 80 (2026-12-09)
+
+An «Open Source» badge (shadcn Badge, a soft glow from `--primary`) stands above the wordmark, the same words in every language; the wordmark is title-cased in the page data («Hello, Agentic World», accent «Agentic»), no case transform; the phone is 15 % larger again (`--phone-w`), the «Core app» / «Project app» choice is gone and the two screens alternate every 5 s (reduced motion: the core screen stays). `hello.phone.choose` and the labels stay in the data, unused.

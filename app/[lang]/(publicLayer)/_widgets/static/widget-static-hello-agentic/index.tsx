@@ -2,6 +2,7 @@
 import "@fontsource-variable/nunito/wght.css"
 import "@fontsource-variable/jetbrains-mono/wght.css"
 import { Check } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { H1, Lead, P } from "@/components/ui/typography"
 import { Genie } from "./genie"
 import { Phone } from "./phone.client"
@@ -39,7 +40,10 @@ export function HelloAgentic({ lang }: { lang: string }) {
       </svg>
 
       <div data-block="hla13" data-app-column className="relative flex w-full flex-col items-center">
-        <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center lowercase`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
+        {/* Roma, Telegram 80 (2026-12-09): «бейдж над заголовком … Open Source … с красивым свечением» — the same words in every language */}
+        <Badge data-block="hla41" variant="outline" className={`${s.badge} ${s.rise} mb-8`}>Open Source</Badge>
+        {/* Roma 80: «каждая первая буква слова будет заглавная» — the words come title-cased from the page data, no case transform */}
+        <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
 
         {/* 915-8 (Roma 4112, 4123): the lead is printed by an agent in a code face, typed where motion is allowed (the static line stays for search, readers and reduced motion) */}
         <Lead data-block="hla05" className={`${s.rise} ${s.d1} ${s.lead} mt-8 max-w-2xl text-center text-pretty`}>{w.lead}</Lead>

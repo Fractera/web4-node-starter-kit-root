@@ -8,6 +8,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* Roma, Telegram 12 and 15 (2026-12-09: «картинка слева и картинка справа … должны всегда позиционироваться по центру экрана»): the
+     genie and the phone are fixed on the window's middle; this clip keeps them inside the first screen, so they leave with it */
+  clip-path: inset(0);
 }
 
 /* The person in the centre: a soft light behind the wordmark, the primary token at low strength. */
@@ -91,16 +94,17 @@
    the stage and their centres stand on the middle of the first screen — half the window's height below the stage's top, less the header
    above it — whatever the column's height; the phone's centre on the genie's. */
 .stage {
-  --first-middle: calc(50svh - 3.5rem);
+  --first-middle: 50svh;
 }
 
 .genie {
   display: none;
-  position: absolute;
+  position: fixed;
   top: var(--first-middle);
   translate: 0 -50%;
   right: calc(50% + 25rem);
-  width: clamp(22rem, 26vw, 34rem);
+  /* a short window shrinks it (Roma 15): never taller than the window under the header, with a margin */
+  width: min(clamp(22rem, 26vw, 34rem), calc(100svh - 8rem));
   aspect-ratio: 1;
   z-index: -1;
   pointer-events: none;
@@ -362,10 +366,12 @@
    The device's own colours are the device's, not the theme's: it is a picture of a thing. From 1280 px only. */
 .phoneStage {
   display: none;
-  position: absolute;
+  position: fixed;
   /* Roma 4338: the phone's centre at the genie's height — both on the middle of the first screen (4343); the width also yields to the
      window's height, so a short screen still shows the phone's bottom */
-  --phone-w: min(clamp(12.5rem, 15vw, 18rem), 21vh);
+  /* Roma 15: 30 % larger, the left edge and the vertical centre where they were, so it grows up, down and to the right; a short
+     window still shrinks it */
+  --phone-w: min(clamp(16.25rem, 19.5vw, 23.4rem), 27.3svh);
   top: var(--first-middle);
   translate: 0 -50%;
   left: calc(50% + 27rem);

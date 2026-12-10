@@ -1,13 +1,11 @@
 // @local — the home's first screen, ported from the custom template (915-7) to the Fractera site (root step 1-2); shadcn primitives
 import "@fontsource-variable/nunito/wght.css"
-import "@fontsource-variable/jetbrains-mono/wght.css"
-import { Check } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { H1, Lead, P } from "@/components/ui/typography"
+import { H1 } from "@/components/ui/typography"
 import { Genie } from "./genie"
 import { Phone } from "./phone.client"
 import { HelloCta } from "./hello-cta"
-import { HelloTypewriter } from "./hello-typewriter.client"
+import { HelloAboutText, HelloReadMore } from "./hello-about"
 import { helloWords } from "./words"
 import s from "./hello.module.css"
 
@@ -45,25 +43,18 @@ export function HelloAgentic({ lang }: { lang: string }) {
         {/* Roma 80: «каждая первая буква слова будет заглавная» — the words come title-cased from the page data, no case transform */}
         <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
 
-        {/* 915-8 (Roma 4112, 4123): the lead is printed by an agent in a code face, typed where motion is allowed (the static line stays for search, readers and reduced motion) */}
-        <Lead data-block="hla05" className={`${s.rise} ${s.d1} ${s.lead} mt-8 max-w-2xl text-center text-pretty`}>{w.lead}</Lead>
-        {w.typewriter.intro.length ? <div data-block="hla19" className={`${s.rise} ${s.d1} mt-8 flex w-full justify-center`}><HelloTypewriter intro={w.typewriter.intro} simple={w.typewriter.simple} phrases={w.typewriter.phrases} labels={{ pause: w.typewriter.pause, play: w.typewriter.play, back: w.typewriter.back, forward: w.typewriter.forward, description: w.typewriter.description, specification: w.typewriter.specification, modes: w.typewriter.modes }} /></div> : null}
-        {/* without JavaScript nothing is typed: the static lead is the lead, the empty box goes (the page reads without JavaScript) */}
-        {w.typewriter.intro.length ? <noscript><style>{`.${s.typeBox},.${s.typeControls}{display:none}.${s.lead}{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}`}</style></noscript> : null}
-
-        <ul data-block="hla06" className={`${s.rise} ${s.d2} mt-12 grid w-full max-w-3xl gap-x-10 gap-y-4 sm:grid-cols-2`}>
-          {w.points.map((point) => (
-            <li data-block="hla07" key={point} className="flex items-start gap-3">
-              <span data-block="hla08" aria-hidden className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Check className="size-3.5" strokeWidth={3} />
-              </span>
-              <P data-block="hla09" className="m-0 text-pretty">{point}</P>
-            </li>
-          ))}
-        </ul>
+        {/* Roma, Telegram 31, 33 (2026-12-10): the typed lead, its switch and the four checked points gave way to one static text */}
+        <div data-block="hla19" className={`${s.rise} ${s.d1} mt-10 flex w-full justify-center`}>
+          <HelloAboutText about={w.about} />
+        </div>
 
         <div data-block="hla10" className={`${s.rise} ${s.d3} mt-14 flex flex-col items-center gap-3`}>
           <HelloCta lang={lang} words={w.cta} />
+        </div>
+
+        {/* «Читать больше» under the install row (its text ends «Установка — ниже»): the former texts as H2 with descriptions */}
+        <div data-block="hla67" className={`${s.rise} ${s.d3} mt-10 flex w-full justify-center`}>
+          <HelloReadMore more={w.more} titles={[...w.typewriter.simple, ...w.typewriter.phrases]} />
         </div>
       </div>
       {/* 915-11 (Roma 4343): the genie and the phone hang on the middle of the first screen, not on the column's bottom */}

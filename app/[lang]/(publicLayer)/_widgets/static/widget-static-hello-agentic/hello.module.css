@@ -644,6 +644,10 @@
   letter-spacing: -0.01em;
 }
 
+/* 1-26, Roma, Telegram 218: «Пожалуйста первый абзац увеличь текст примерно на шесть пикселей» — only the first paragraph of the box
+   (ru: the wordmark h1's description, hlh18) is the description size + 6 px; weight, colour, width and gaps stay */
+.headed > .headLead:first-child { font-size: calc(var(--size-text) + 6px); }
+
 .headed .blockText {
   color: color-mix(in oklab, var(--foreground) 78%, transparent);
 }

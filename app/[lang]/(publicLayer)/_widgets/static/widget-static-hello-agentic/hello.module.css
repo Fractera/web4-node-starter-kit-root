@@ -631,6 +631,8 @@
 }
 
 .headed .headTitle { font-size: var(--size-h1); }
+/* 1-24: the h1's accent («Claude-агенты») never breaks at its hyphen; the text keeps the plain hyphen for search */
+.headed .headTitle .accent { white-space: nowrap; }
 .headed .blockTitle { font-size: var(--size-h2); }
 .headed .itemTitle { font-size: var(--size-text); line-height: 1.35; }
 

@@ -131,6 +131,12 @@ export function H1({ scale = "page", className, ...props }: ComponentProps<"h1">
   return <h1 className={cn(scale === "hero" ? H1_HERO_STYLE : H1_STYLE, "text-foreground", className)} {...props} />
 }
 
+/** The hero's look on a line that is no heading (root, Roma 188: «Hello, Agentic World» stays as it looks, the page's one h1 is the
+ *  sentence under it). Same scale as `H1 scale="hero"`, a `<p>` for every reader and search engine. */
+export function HeroMark({ className, ...props }: ComponentProps<"p">) {
+  return <p className={cn(H1_HERO_STYLE, "text-foreground", className)} {...props} />
+}
+
 export function H2({ variant = "content", className, ...props }: HeadingProps) {
   return <h2 className={cn(H2_STYLES[variant], "text-foreground", className)} {...props} />
 }

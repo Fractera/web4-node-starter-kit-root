@@ -3,6 +3,8 @@ import { urlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
 import { homeThemes } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/markdown'
+import { moreThemes } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/heads'
+import { helloWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/words'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
@@ -64,6 +66,22 @@ export function buildLlmsTxt(lang: string): string {
   }
 
   // Root step 1-13 (English): what the node does, by theme — each phrase of the first screen as a list item under its theme.
+  // Roma, Telegram 188: a language with its own themes of «read more» (ru first) lists them the same way, in its own words.
+  const own = lang !== 'en' && moreThemes(helloWords(lang).more.texts) !== null
+  if (own) {
+    out.push('## Что умеет узел', '')
+    for (const t of homeThemes(lang)) out.push(`### ${t.title}`, '', ...t.items.map(i => `- ${i.phrase}`), '')
+    const base = urlFor(lang, '').replace(/\/$/, '')
+    out.push(
+      '## Подробнее',
+      '',
+      `- [Главная, Markdown-копия](${mdUrlFor(lang, '')}): первый экран и каждый пункт с объяснением`,
+      `- [llms-full.txt](${full}): полный текст всех страниц одним файлом`,
+      `- [Блог](${mdUrlFor(lang, '/blog')}): статьи об узле`,
+      `- [Стартеры](${base}/starters): готовые стартеры маркетплейса Fractera`,
+      '',
+    )
+  }
   if (lang === 'en') {
     out.push('## What the node does', '')
     for (const t of homeThemes(lang)) {

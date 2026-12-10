@@ -1,12 +1,13 @@
 // @local — the home's first screen, ported from the custom template (915-7) to the Fractera site (root step 1-2); shadcn primitives
 import "@fontsource-variable/nunito/wght.css"
 import { Badge } from "@/components/ui/badge"
-import { H1 } from "@/components/ui/typography"
+import { H1, HeroMark } from "@/components/ui/typography"
 import { Genie } from "./genie"
 import { Phone } from "./phone.client"
 import { HelloCta } from "./hello-cta"
 import { HelloAboutText, HelloReadMore } from "./hello-about"
 import { helloWords } from "./words"
+import { aboutHeads } from "./heads"
 import s from "./hello.module.css"
 
 // The first screen of every element born from the custom template (core step 915-7; Roma, Telegram 3862: «на старте у любого шаблона в
@@ -41,7 +42,12 @@ export function HelloAgentic({ lang }: { lang: string }) {
         {/* Roma, Telegram 80 (2026-12-09): «бейдж над заголовком … Open Source … с красивым свечением» — the same words in every language */}
         <Badge data-block="hla41" variant="outline" className={`${s.badge} ${s.rise} mb-8`}>Open Source</Badge>
         {/* Roma 80: «каждая первая буква слова будет заглавная» — the words come title-cased from the page data, no case transform */}
-        <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
+        {/* Roma, Telegram 188: where the text below carries its own h1 (`heads.ts`), the wordmark keeps its look and is no heading */}
+        {aboutHeads(w.about) ? (
+          <HeroMark data-block="hla68" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></HeroMark>
+        ) : (
+          <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
+        )}
 
         {/* Roma, Telegram 31, 33 (2026-12-10): the typed lead, its switch and the four checked points gave way to one static text */}
         <div data-block="hla19" className={`${s.rise} ${s.d1} mt-10 flex w-full justify-center`}>

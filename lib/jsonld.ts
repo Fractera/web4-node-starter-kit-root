@@ -15,7 +15,11 @@ function absUrl(path: string, base: string): string {
   }
 }
 
-export function buildOrganizationSchema(cfg: AppConfig): Schema {
+// Roma, Telegram 188 (2026-12-10): the site's name and its present meaning per language may be given by the caller; the config's
+// `name` / `description` stay the fallback (the panel's values, one language).
+export type SiteFacts = { name?: string; description?: string };
+
+export function buildOrganizationSchema(cfg: AppConfig, facts: SiteFacts = {}): Schema {
   // 🔒 ПЕРЕДАЁТСЯ `cfg.seo`, А НЕ `cfg.seo.social` (шаг 523, найдено замером).
   // Здесь стояло `socialUrls(cfg.seo.social)` — то есть ОДНО наследство из
   // четырёх ключей. У `socialUrls` есть путь совместимости для такого вызова, и
@@ -28,10 +32,10 @@ export function buildOrganizationSchema(cfg: AppConfig): Schema {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: cfg.name,
+    name: facts.name || cfg.name,
     url: cfg.url,
     ...(cfg.logo ? { logo: absUrl(cfg.logo, cfg.url) } : {}),
-    description: cfg.description,
+    description: facts.description || cfg.description,
     ...(cfg.mailSupport ? { email: cfg.mailSupport } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
     contactPoint: {
@@ -42,14 +46,14 @@ export function buildOrganizationSchema(cfg: AppConfig): Schema {
   };
 }
 
-export function buildWebSiteSchema(cfg: AppConfig): Schema {
+export function buildWebSiteSchema(cfg: AppConfig, facts: SiteFacts & { lang?: string } = {}): Schema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: cfg.name,
+    name: facts.name || cfg.name,
     url: cfg.url,
-    description: cfg.description,
-    inLanguage: cfg.lang,
+    description: facts.description || cfg.description,
+    inLanguage: facts.lang || cfg.lang,
   };
 }
 

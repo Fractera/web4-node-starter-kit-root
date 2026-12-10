@@ -596,3 +596,66 @@
 .more ~ * {
   overflow-anchor: none;
 }
+
+/* Roma, Telegram 188 (2026-12-10): «Сделай пожалуйста красиво» — a language whose text carries heading marks (`heads.ts`). Three sizes
+   from the box's one `--type-size` (the former typed box's clamp, above): the h1 at it, an h2 2 px smaller, every description and an
+   item's h3 4 px smaller. Headings bold, descriptions 400; a block's description slightly muted, the h1's own in the foreground. The h2
+   and its description stand 12 px apart; the 50x2 line keeps its air between blocks. The selectors carry two classes so the box's
+   `.about p` rule above (size inherit) does not win over them. */
+.headed {
+  --size-h1: var(--type-size);
+  --size-h2: calc(var(--type-size) - 2px);
+  --size-text: calc(var(--type-size) - 4px);
+}
+
+.headed .headBlock,
+.headed .item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.headed .headTitle,
+.headed .blockTitle,
+.headed .itemTitle {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--type-ink);
+  text-wrap: balance;
+}
+
+.headed .headTitle { font-size: var(--size-h1); }
+.headed .blockTitle { font-size: var(--size-h2); }
+.headed .itemTitle { font-size: var(--size-text); line-height: 1.35; }
+
+.headed .headLead,
+.headed .blockText {
+  font-size: var(--size-text);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.headed .blockText {
+  color: color-mix(in oklab, var(--foreground) 78%, transparent);
+}
+
+.headed .themeList {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.headed .theme {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.headed .item + .item {
+  margin-top: 0;
+}

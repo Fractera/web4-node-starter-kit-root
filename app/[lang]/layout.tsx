@@ -13,6 +13,8 @@ import { DrawerMenu } from "@/components/menu/drawer/drawer-menu.server";
 import { bodyFontClass } from "@/lib/fonts";
 import { getAppConfig } from "@/config/app-config";
 import { constructMetadata } from "@/lib/construct-metadata";
+import { branchRoot, wordsIn } from "@/lib/page-tree";
+import { brand } from "@/lib/brand";
 import { buildOrganizationSchema, buildWebSiteSchema, buildLocalBusinessSchema } from "@/lib/jsonld";
 import { SUPPORTED_LANGUAGES } from "@/config/translations/translations.config";
 import { readBannerConfig } from "./_components/cookie-banner/banner-config";
@@ -98,8 +100,12 @@ export default async function LangLayout({
   const offlineOn = featureOn("offlineCache");
   const bannerStrings = { ...bannerUi(lang), ...(banner.languages[lang] ?? {}) };
   const ld: Record<string, unknown>[] = [];
-  if (cfg.jsonLd.website) ld.push(buildWebSiteSchema(cfg));
-  if (cfg.jsonLd.organization) ld.push(buildOrganizationSchema(cfg));
+  // Roma, Telegram 188: the site is «Fractera» (the brand, not the panel's long name) and it means what its home page says now, in
+  // the page's language — the home's own description from `(publicLayer)/_data/<lang>.json`.
+  const homeRoot = branchRoot("(publicLayer)");
+  const site = { name: brand().name, description: homeRoot ? wordsIn(homeRoot, lang).description : undefined, lang };
+  if (cfg.jsonLd.website) ld.push(buildWebSiteSchema(cfg, site));
+  if (cfg.jsonLd.organization) ld.push(buildOrganizationSchema(cfg, site));
   if (cfg.jsonLd.localBusiness) {
     const lb = buildLocalBusinessSchema(cfg);
     if (lb) ld.push(lb);

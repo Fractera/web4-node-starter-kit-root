@@ -169,7 +169,8 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
       // содержимого пока нет вовсе. Прежняя склейка давала при этом `<title> |
       // Fractera</title>` — вид испорченной разметки, по которому поисковик судит
       // о качестве сайта. Пусто → остаётся одно имя сайта.
-      title: { absolute: seoTitle ? `${seoTitle} | ${brand().name}` : brand().name },
+      // Roma, Telegram 188: the home's title already names the brand («Fractera: …») — it stands alone in every language, no « | Fractera»
+      title: { absolute: seoTitle ? (meta.subPath === '' ? seoTitle : `${seoTitle} | ${brand().name}`) : brand().name },
       description: c.description,
       keywords: c.keywords,
       alternates: buildAlternates(lang, meta.subPath, config.noindex || config.closedBranch ? [] : alternatesLanguages(lang, config.data)),

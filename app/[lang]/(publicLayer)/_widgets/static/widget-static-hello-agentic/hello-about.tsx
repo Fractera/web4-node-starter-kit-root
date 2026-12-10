@@ -1,5 +1,7 @@
 // @local — the first screen's text and its «read more» (Roma, Telegram 31, 33, 34, 2026-12-10), one route's widget
+import { Fragment } from "react"
 import { H2, P } from "@/components/ui/typography"
+import { Separator } from "@/components/ui/separator"
 import type { HelloAbout, HelloMore } from "./words"
 import s from "./hello.module.css"
 
@@ -14,17 +16,22 @@ import s from "./hello.module.css"
 export function HelloAboutText({ about }: { about: HelloAbout }) {
   return (
     <div data-block="hla57" className={s.about}>
-      {about.map((part, i) =>
-        typeof part === "string" ? (
-          <P data-block="hla58" key={i} className="m-0 text-pretty">{part}</P>
-        ) : (
-          <ul data-block="hla59" key={i} className={s.aboutList}>
-            {part.list.map((item) => (
-              <li data-block="hla60" key={item}>{item}</li>
-            ))}
-          </ul>
-        ),
-      )}
+      {about.map((part, i) => (
+        <Fragment key={i}>
+          {/* Roma, Telegram 182: more air between paragraphs and a small muted line in its middle; a list stays one unit with the
+              line that introduces it, so no line before a list, none before the first paragraph and none after the last */}
+          {i > 0 && typeof part === "string" ? <Separator data-block="hlas1" aria-hidden className={s.aboutSep} /> : null}
+          {typeof part === "string" ? (
+            <P data-block="hla58" className="m-0 text-pretty">{part}</P>
+          ) : (
+            <ul data-block="hla59" className={s.aboutList}>
+              {part.list.map((item) => (
+                <li data-block="hla60" key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </Fragment>
+      ))}
     </div>
   )
 }

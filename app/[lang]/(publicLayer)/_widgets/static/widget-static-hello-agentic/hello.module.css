@@ -472,10 +472,32 @@
   }
 }
 
+/* Roma, Telegram 182 (2026-12-10): «Между абзацами по центру поставь больше воздуха и небольшой сепаратор приглушённые линия шириной
+   50 пикселей высотой два». The paragraphs stand apart by the separator's own margins (28 px a side on a phone, 40 px from 768 px);
+   a list keeps 0.75em under the line that introduces it — they are one unit. */
 .about {
   display: flex;
   flex-direction: column;
-  gap: 0.75em;
+  gap: 0;
+}
+
+.about > .aboutList {
+  margin-top: 0.75em;
+}
+
+.aboutSep.aboutSep {
+  align-self: center;
+  width: 50px;
+  height: 2px;
+  margin-block: 28px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+}
+
+@media (min-width: 768px) {
+  .aboutSep.aboutSep {
+    margin-block: 40px;
+  }
 }
 
 .aboutList {

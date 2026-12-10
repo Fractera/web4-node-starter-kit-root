@@ -20,9 +20,13 @@
     }
   },
   "fonts": {
-    "display": {
-      "family": "Unbounded",
-      "import": "/fonts/unbounded.css"
+    "heading": {
+      "family": "JetBrains Mono",
+      "import": "/fonts/jetbrains-mono.css"
+    },
+    "body": {
+      "family": "JetBrains Mono",
+      "import": "/fonts/jetbrains-mono.css"
     }
   }
 }

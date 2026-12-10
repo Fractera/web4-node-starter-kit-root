@@ -13,6 +13,10 @@
 // (`""` или `null`), может отсутствовать на другой: переводить в нём нечего (у пяти страниц шаблона `keywords: ""` есть только в en —
 // измерено 2026-11-06 во всех элементах узла).
 //
+// ✋ СВОЯ ФОРМА ЯЗЫКА (root, шаг 1-20, Roma 2026-12-10: «Языки позже хочу увидеть на русском сначала»). Файл языка может назвать
+// в верхнем ключе `"$ownShape": [".hello.about", …]` пути, где его форма своя: текст, одобренный для одного языка раньше перевода.
+// Эти пути не сравниваются и печатаются строкой «СВОЯ ФОРМА» — долг виден в каждой сборке; всё остальное сравнивается как прежде.
+//
 // 🛑 ЧТО НЕ ПРОВЕРЯЕТСЯ, НАМЕРЕННО. Сколько языков у папки и включены ли они: лишний или недостающий язык — не беда (слово владельца
 // 2026-09-21 в шапке check-lang-delivery; язык без файла получает английский). Файл не на двухбуквенный код (`meta.json`) — не язык:
 // все 82 кода узла двухбуквенные (`config/translations/language-metadata.ts`).
@@ -50,7 +54,8 @@ const nameOf = (item) =>
 /** Пустое значение: в нём нечего переводить. */
 const blank = (v) => v === null || (typeof v === "string" && !v.trim())
 
-function compare(base, other, where, out) {
+function compare(base, other, where, out, own = []) {
+  if (own.includes(where)) return
   const kb = kindOf(base)
   const ko = kindOf(other)
   if (kb !== ko) { out.push(`${where || "(весь файл)"}: в en ${kb}, здесь ${ko}`); return }
@@ -68,19 +73,20 @@ function compare(base, other, where, out) {
       out.push(line)
       return
     }
-    base.forEach((b, i) => compare(b, other[i], `${where}[${nameOf(b) ?? i}]`, out))
+    base.forEach((b, i) => compare(b, other[i], `${where}[${nameOf(b) ?? i}]`, out, own))
     return
   }
   if (kb === "объект") {
     for (const k of Object.keys(base)) {
+      if (own.includes(`${where}.${k}`)) continue
       if (!(k in other)) { if (!blank(base[k])) out.push(`${where}.${k}: нет здесь`); continue }
       if (NAMES.includes(k) && typeof base[k] === "string" && base[k] !== other[k]) {
         out.push(`${where}.${k}: в en «${base[k]}», здесь «${other[k]}»`)
         continue
       }
-      compare(base[k], other[k], `${where}.${k}`, out)
+      compare(base[k], other[k], `${where}.${k}`, out, own)
     }
-    for (const k of Object.keys(other)) if (!(k in base) && !blank(other[k])) out.push(`${where}.${k}: лишний ключ, в en его нет`)
+    for (const k of Object.keys(other)) if (!(k in base) && !blank(other[k]) && !own.includes(`${where}.${k}`) && !(where === "" && k === "$ownShape")) out.push(`${where}.${k}: лишний ключ, в en его нет`)
     return
   }
   if (kb === "строка" && base.trim() && !other.trim()) out.push(`${where}: пусто, в en «${base.slice(0, 40)}»`)
@@ -108,7 +114,9 @@ for (const dir of dataFolders(path.join(ROOT, "app"))) {
     const other = read(path.join(dir, `${lang}.json`))
     if (other.error) { console.log(`  БЕДА  ${rel}/${lang}.json — не JSON: ${other.error}`); bad++; continue }
     const out = []
-    compare(base.json, other.json, "", out)
+    const own = Array.isArray(other.json?.$ownShape) ? other.json.$ownShape.filter((x) => typeof x === "string") : []
+    if (own.length) console.log(`  СВОЯ ФОРМА  ${rel}/${lang}.json: ${own.join(", ")} — не сравнивается с en, ждёт перевода`)
+    compare(base.json, other.json, "", out, own)
     if (!out.length) continue
     bad++
     console.log(`  БЕДА  ${rel}/${lang}.json против en.json:`)

@@ -35,6 +35,7 @@ export function HelloReadMore({ more, titles }: { more: HelloMore; titles: strin
     <details data-block="hla61" className={s.more}> {/* @no-js «read more» must open without JavaScript and stay in the HTML for search */}
       <summary data-block="hla62" className={s.moreToggle}>{more.label}</summary>
       <div data-block="hla63" className={s.moreList}>
+        {more.lead?.length ? <HelloAboutText about={more.lead} /> : null}
         {titles.map((title, i) => (
           <section data-block="hla64" key={i} className={s.moreItem}>
             <H2 data-block="hla65" className={s.moreTitle}>{title}</H2>

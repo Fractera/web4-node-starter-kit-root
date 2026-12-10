@@ -17,7 +17,8 @@ export type HelloPhoneWords = { time: string; subtitle: string; choose: string; 
 // Roma, Telegram 31, 33 (2026-12-10): the static text of the first screen — paragraphs and lists — and «read more»: its label and the
 // descriptions of its items by index (the items are `typewriter.simple` then `typewriter.phrases`)
 export type HelloAbout = (string | { list: string[] })[]
-export type HelloMore = { label: string; texts: string[] }
+// `lead` (root 1-20, ru first): paragraphs and lists at the top of «read more», before its first heading — a language's own
+export type HelloMore = { label: string; texts: string[]; lead?: HelloAbout }
 export type HelloWords = { wordmark: string; accent: string; lead: string; points: string[]; cta: HelloCtaWords; typewriter: HelloTypewriterWords; phone: HelloPhoneWords; about: HelloAbout; more: HelloMore }
 
 const NO_CTA: HelloCtaWords = { label: "", hint: "", href: "", telegram: "", pc: "", qrAlt: "", telegramTitle: "", telegramText: "", openChannel: "", pcTitle: "", pcText: "", steps: [], github: "" }
@@ -35,7 +36,7 @@ export function helloWords(lang: string): HelloWords {
     typewriter: { intro: [], phrases: [], pause: "", play: "", back: "", forward: "", simple: [], description: "", specification: "", modes: "", ...en?.typewriter, ...own?.typewriter },
     about: own?.about ?? en?.about ?? [],
     // descriptions are a language's own: a language without them shows the titles alone (Roma 31: ru first, the rest after approval)
-    more: { label: own?.more?.label ?? en?.more?.label ?? "", texts: (lang === "en" ? en?.more?.texts : own?.more?.texts) ?? [] },
+    more: { label: own?.more?.label ?? en?.more?.label ?? "", texts: (lang === "en" ? en?.more?.texts : own?.more?.texts) ?? [], lead: (lang === "en" ? en?.more?.lead : own?.more?.lead) ?? [] },
     phone: { time: "9:41", subtitle: "", choose: "", core: { title: "", label: "" }, project: { title: "", label: "" }, ...en?.phone },
   }
 }

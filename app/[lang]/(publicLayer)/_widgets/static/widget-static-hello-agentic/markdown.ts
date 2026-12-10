@@ -15,17 +15,25 @@ export function homeThemes(lang: string): { title: string; items: { phrase: stri
   }))
 }
 
+/** The first screen's static text (`hello.about`) as Markdown: paragraphs, the list as bullets. */
+function aboutLines(about: ReturnType<typeof helloWords>["about"]): string[] {
+  return about.flatMap((part) => (typeof part === "string" ? [part, ""] : [...part.list.map((x) => `- ${x}`), ""]))
+}
+
 export function markdown(lang: string): string {
   const w = helloWords(lang)
   if (lang !== "en") {
-    return [`# ${w.wordmark}`, "", w.lead, "", ...w.points.map((p) => `- ${p}`), "", w.cta.label, ""].join("\n")
+    const t = w.typewriter
+    const titles = [...t.simple, ...t.phrases]
+    const more = titles.flatMap((title, i) => [`## ${title}`, "", ...(w.more.texts[i] ? [w.more.texts[i], ""] : [])])
+    return [`# ${w.wordmark}`, "", ...aboutLines(w.about), `[${w.cta.label}](${w.cta.href})`, "", ...more].join("\n")
   }
   const root = branchRoot("(publicLayer)")
   const page = root ? wordsIn(root, lang) : null
   const out: string[] = []
   if (page?.title) out.push(`# ${page.title}`, "")
   if (page?.description) out.push(page.description, "")
-  out.push(w.lead, "", ...w.points.map((p) => `- ${p}`), "", `[${w.cta.label}](${w.cta.href})`, "")
+  out.push(...aboutLines(w.about), `[${w.cta.label}](${w.cta.href})`, "")
   for (const t of homeThemes(lang)) {
     out.push(`## ${t.title}`, "")
     for (const i of t.items) out.push(`### ${i.phrase}`, "", i.text, "")

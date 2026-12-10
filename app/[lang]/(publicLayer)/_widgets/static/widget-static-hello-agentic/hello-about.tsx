@@ -36,7 +36,10 @@ export function HelloAboutText({ about }: { about: HelloAbout }) {
         {heads.map((b, i) => (
           <Fragment key={i}>
             {i > 0 ? <Sep /> : null}
-            {b.kind === "h1" ? (
+            {b.kind === "h1" && !b.text ? (
+              // Roma 205: the wordmark above is the h1; its description stands here at the description's size
+              b.lead ? <P data-block="hlh18" className={`m-0 text-pretty ${s.headLead}`}>{b.lead}</P> : null
+            ) : b.kind === "h1" ? (
               <div data-block="hlh03" className={s.headBlock}>
                 <H1 data-block="hlh04" className={s.headTitle}><Accented text={b.text} /></H1>
                 {b.lead ? <P data-block="hlh05" className={`m-0 text-pretty ${s.headLead}`}>{b.lead}</P> : null}

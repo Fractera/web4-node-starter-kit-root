@@ -12,9 +12,15 @@ export type AboutHead =
   | { kind: "h2"; text: string; body: string; list: string[] }
   | { kind: "p"; text: string }
 
-/** The first screen's heads, or null for a language whose text has no «# » line (it keeps the plain paragraphs). */
+// Roma, Telegram 205 (2026-12-10): «Вместо hello agentic world делаем Claude ai агенты в телеграм. Это станет заголовок h1 … а старый
+// заголовок h1 убираем вообще». A bare «#» (no words) says: the page's h1 is the wordmark itself (`hello.wordmark`); the string after it
+// is the wordmark's description. The bare mark keeps the list as long as en.json's (check-data-langs).
+
+const isH1 = (part: HelloAbout[number]) => typeof part === "string" && (part === "#" || part.startsWith("# "))
+
+/** The first screen's heads, or null for a language whose text has no «#» line (it keeps the plain paragraphs). */
 export function aboutHeads(about: HelloAbout): AboutHead[] | null {
-  if (!about.some((part) => typeof part === "string" && part.startsWith("# "))) return null
+  if (!about.some(isH1)) return null
   const out: AboutHead[] = []
   for (const part of about) {
     const last = out[out.length - 1]
@@ -22,7 +28,7 @@ export function aboutHeads(about: HelloAbout): AboutHead[] | null {
       if (last?.kind === "h2") last.list.push(...part.list)
       continue
     }
-    if (part.startsWith("# ")) out.push({ kind: "h1", text: part.slice(2).trim(), lead: "" })
+    if (isH1(part)) out.push({ kind: "h1", text: part.slice(1).trim(), lead: "" })
     else if (part.startsWith("## ")) {
       const [title, ...rest] = part.slice(3).split(/\n\s*\n/)
       out.push({ kind: "h2", text: title.trim(), body: rest.join("\n\n").trim(), list: [] })
@@ -30,6 +36,11 @@ export function aboutHeads(about: HelloAbout): AboutHead[] | null {
     else out.push({ kind: "p", text: part })
   }
   return out
+}
+
+/** True when the text carries an h1 with its own words — then the wordmark is no heading; a bare «#» leaves the h1 to the wordmark. */
+export function aboutOwnsH1(about: HelloAbout): boolean {
+  return (aboutHeads(about) ?? []).some((b) => b.kind === "h1" && b.text !== "")
 }
 
 export type MoreTheme = { title: string; items: { title: string; paras: string[] }[] }

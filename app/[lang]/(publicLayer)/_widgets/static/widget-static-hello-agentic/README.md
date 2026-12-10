@@ -40,3 +40,5 @@ The install row: the QR code of `hello.cta.href` (drawn on the server by `qrcode
 ## Roma, Telegram 103 (2026-12-09)
 
 The QR code left the page: the row is Mobile, Desktop and the GitHub icon on every width (Mobile and Desktop share it equally, at most 26rem). «Mobile» opens the channel's QR code with a short instruction (subscribe, open the first pinned message) and «open the channel»; the pinned-post screenshot is gone. «Desktop» is unchanged.
+
+Roma, Telegram 205 (2026-12-10), /ru only: the wordmark reads «Claude AI-агенты в Telegram» (accent «AI-агенты», never broken at its hyphen) and is the page's only h1 again — the ru text's first string is a bare «#» (`heads.ts`: the h1 is the wordmark, the string after it is its description, drawn at the description's size where the old h1 stood); the old h1 «Fractera — это Claude-агенты…» is gone. A language follows by its own `hello.wordmark`, `hello.accent` and a bare «#». The ru wordmark keeps to a 50rem band (`.wordmarkBand`) so its three lines stay between the genie and the phone at 1280-1920 px; the font size is unchanged.

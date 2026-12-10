@@ -32,7 +32,7 @@ export function markdown(lang: string): string {
   if (lang !== "en" && heads) {
     const out: string[] = []
     for (const b of heads) {
-      if (b.kind === "h1") out.push(`# ${plain(b.text)}`, "", ...(b.lead ? [b.lead, ""] : []))
+      if (b.kind === "h1") out.push(`# ${b.text ? plain(b.text) : w.wordmark}`, "", ...(b.lead ? [b.lead, ""] : []))
       else if (b.kind === "h2") out.push(`## ${b.text}`, "", ...(b.body ? [b.body, ""] : []), ...(b.list.length ? [...b.list.map((x) => `- ${x}`), ""] : []))
       else out.push(b.text, "")
     }

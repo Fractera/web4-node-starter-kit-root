@@ -7,7 +7,7 @@ import { Phone } from "./phone.client"
 import { HelloCta } from "./hello-cta"
 import { HelloAboutText, HelloReadMore } from "./hello-about"
 import { helloWords } from "./words"
-import { aboutHeads } from "./heads"
+import { aboutHeads, aboutOwnsH1 } from "./heads"
 import s from "./hello.module.css"
 
 // The first screen of every element born from the custom template (core step 915-7; Roma, Telegram 3862: «на старте у любого шаблона в
@@ -43,10 +43,11 @@ export function HelloAgentic({ lang }: { lang: string }) {
         <Badge data-block="hla41" variant="outline" className={`${s.badge} ${s.rise} mb-8`}>Open Source</Badge>
         {/* Roma 80: «каждая первая буква слова будет заглавная» — the words come title-cased from the page data, no case transform */}
         {/* Roma, Telegram 188: where the text below carries its own h1 (`heads.ts`), the wordmark keeps its look and is no heading */}
-        {aboutHeads(w.about) ? (
+        {/* Roma, Telegram 205: a bare «#» in the text gives the h1 back to the wordmark (its words from `hello.wordmark`) */}
+        {aboutOwnsH1(w.about) ? (
           <HeroMark data-block="hla68" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></HeroMark>
         ) : (
-          <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
+          <H1 data-block="hla04" scale="hero" className={`${s.wordmark} ${s.rise} ${aboutHeads(w.about) ? s.wordmarkBand : ""} max-w-5xl text-center`}><Wordmark text={w.wordmark} accent={w.accent} /></H1>
         )}
 
         {/* Roma, Telegram 31, 33 (2026-12-10): the typed lead, its switch and the four checked points gave way to one static text */}

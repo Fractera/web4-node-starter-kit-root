@@ -663,3 +663,10 @@
 .headed .item + .item {
   margin-top: 0;
 }
+
+/* Roma, Telegram 205 (2026-12-10): on /ru the wordmark reads «Claude AI-агенты в Telegram»; its accent never breaks at its hyphen. */
+.wordmark .accent { white-space: nowrap; }
+/* The longer line stays in the 800 px band between the genie (its right edge 25rem left of the centre) and the phone (27rem right of
+   it): measured with Nunito 850 at -0.045em, «Claude AI-агенты» is 7.99 em (971 px at 1280), so the line goes to three lines of at most
+   4.92 em — 598 px at 1280, 672 at 1440, 688 at 1920; at 360 and 393 px the widest piece «в Telegram» is 275 px. No size change. */
+.wordmark.wordmarkBand { max-width: 50rem; }

@@ -44,11 +44,9 @@ Then (Roma, Telegram 1482, an iPhone screenshot: the carousel controls «при�
 
 **Substep 1-18 (Roma, Telegram 103, via the core) — DONE, prebuild green:** the QR code left the page; the row Mobile · Desktop · GitHub is the phone's on every width (equal halves, at most 26rem, never wraps); «Mobile» shows the channel's QR code, a short instruction (subscribe, open the first pinned message; 9 languages) and «open the channel»; the pinned-post screenshot removed from the widget; «Desktop» unchanged.
 
-**Next action:** the core re-stages the preview; wait for Roma's decision on promotion and the multilingual talk; after Accept — the live proofs.
-
 **Substep 1-14 (Roma, Telegram 12, 15, 2026-12-09) — DONE, prebuild green, not built:** the genie and the iPhone are `position: fixed` on the window's middle (50svh) and the stage clips them (`clip-path: inset(0)`), so they stay centred while the first screen scrolls and leave with it; both shrink on a short window (genie width capped at 100svh - 8rem, phone at 27.3svh); the phone is 30 % larger (clamp 16.25rem / 19.5vw / 23.4rem), its left edge and centre kept, so it grows up, down and right (at 1280 px its right edge is clipped by about 40 px). Not seen with eyes: a CSS change needs a build; the preview is the check.
 
-**Next action:** the core builds the preview of 1-14 (asked, Roma's yes in Telegram 21); Roma accepts or rejects.
+**Next action:** 1-14 … 1-18 are committed and pushed (HEAD 761aa9c); the core deploys 1-18 and sends Roma screenshots. Nothing open here.
 
 **Queue:** empty.
 

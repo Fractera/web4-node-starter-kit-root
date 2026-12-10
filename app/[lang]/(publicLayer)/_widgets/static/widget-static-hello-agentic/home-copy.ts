@@ -64,8 +64,8 @@ export const HOME_THEMES: HomeTheme[] = [
     title: "Reminders, matters and memory",
     items: [
       [6, "A matter you start becomes a file with steps, and the agent puts a first check on the calendar. A matter that is not closed comes back to you, so its next step does not get lost."],
-      [7, "A note can be tied to a place. The place-based reminder is planned, and today the node reminds you by time."],
-      [8, "Reminders by time work now, as entries in the node's calendar. Reminders by place are planned for the same mechanism."],
+      [7, "Tie a note to a place with a circle around it, from 150 m to 10 km. When you open the element's Mini App in Telegram inside that circle, its bot sends you the reminder with a button into the note, once per visit, and it does not expire with time. The location is read only with your permission, and only when you open the Mini App, so nothing tracks you in the background."],
+      [8, "Reminders by time are entries in the calendar, and each one comes at its minute. A matter's next step can also be tied to a place: open the Mini App inside its circle and the bot reminds you, with a button into the matter. The Mini App's «Geo» screen lists your place reminders by distance."],
       [22, "The agent notes the topics you care about and keeps them in a list of its own. When a later message touches one of them, it adds a short, careful reminder, and you can tell it to stop."],
       [37, "Each matter is a file with steps marked planned, in progress or done. The agent leads it from the first thought to done or cancelled."],
       [38, "A conversation turns into matters with reminders, and a matter can grow into a project with its own tree of files and its own artifacts."],

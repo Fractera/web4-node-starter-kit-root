@@ -564,3 +564,13 @@
 .moreList p {
   font-weight: 400;
 }
+
+/* Root 1-21 (the core, 2026-12-10): on /ru a press on «Читать больше» threw the page down (live: 1085 -> 24882 at 1440x900, 630 ->
+   14704 at 393x852; /en stayed). The browser's scroll anchoring held a node below the details (the footer) while ~20 000 px opened
+   above it. A page that holds «read more» turns scroll anchoring off, so the pressed link stays in place and the text opens under it
+   in every language; CSS only, no scroll script. */
+:global(html):has(.more),
+.more,
+.more ~ * {
+  overflow-anchor: none;
+}

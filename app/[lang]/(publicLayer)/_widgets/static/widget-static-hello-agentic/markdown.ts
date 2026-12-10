@@ -26,7 +26,7 @@ export function markdown(lang: string): string {
     const t = w.typewriter
     const titles = [...t.simple, ...t.phrases]
     const more = titles.flatMap((title, i) => [`## ${title}`, "", ...(w.more.texts[i] ? [w.more.texts[i], ""] : [])])
-    return [`# ${w.wordmark}`, "", ...aboutLines(w.about), `[${w.cta.label}](${w.cta.href})`, "", ...aboutLines(w.more.lead ?? []), ...more].join("\n")
+    return [`# ${w.wordmark}`, "", ...aboutLines(w.about), `[${w.cta.label}](${w.cta.href})`, "", ...more].join("\n")
   }
   const root = branchRoot("(publicLayer)")
   const page = root ? wordsIn(root, lang) : null

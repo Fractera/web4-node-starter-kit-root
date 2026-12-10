@@ -601,9 +601,11 @@
    from the box's one `--type-size` (the former typed box's clamp, above): the h1 at it, an h2 2 px smaller, every description and an
    item's h3 4 px smaller. Headings bold, descriptions 400; a block's description slightly muted, the h1's own in the foreground. The h2
    and its description stand 12 px apart; the 50x2 line keeps its air between blocks. The selectors carry two classes so the box's
-   `.about p` rule above (size inherit) does not win over them. */
+   `.about p` rule above (size inherit) does not win over them.
+   Roma, Telegram 200 (2026-12-10): «Давай заголовок первого уровня на четыре Pixel увеличим» — the h1 alone is base + 4 px; the h2,
+   descriptions and h3 keep their sizes from the same base. */
 .headed {
-  --size-h1: var(--type-size);
+  --size-h1: calc(var(--type-size) + 4px); /* Roma, Telegram 200: the h1 alone 4 px larger */
   --size-h2: calc(var(--type-size) - 2px);
   --size-text: calc(var(--type-size) - 4px);
 }

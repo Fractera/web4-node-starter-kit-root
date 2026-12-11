@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
     const fs = `precision highp float;uniform vec2 R;uniform float T,B,W;uniform vec2 M,O;
     mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
     float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
-    vec3 loc(vec3 p){p.xz=rot(-.42+M.x*.28+sin(T*.5)*.05)*p.xz;return p;}
+    vec3 loc(vec3 p){p.xz=rot(.36-M.x*.44+sin(T*.5)*.05)*p.xz;return p;}
     float map(vec3 p){float g=p.y+1.1;vec3 q=loc(p);
       float b=bx(q-vec3(0.,.16,-.12),vec3(.92,.78,.66),.2);
       b=max(b,-bx(q-vec3(0.,.2,.58),vec3(.7,.53,.2),.16));
@@ -237,7 +237,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
         if(p.y<-1.095){al=.5;float f=exp(-max(length(p.xz)-.9,0.)*.95);v=(d*al*.62+.05)*f+halo*(1.-f);}
         else{v=d*al+.1+.12*max(n.y,0.);v+=pow(max(dot(reflect(rd,n),l),0.),18.)*.25;
           vec2 f=q.xy-vec2(0.,.2);
-          if(q.z>.3&&q.z<.46&&abs(f.x)<.62&&abs(f.y)<.46&&n.z*.9+n.x*.4>.3){
+          if(q.z>.3&&q.z<.46&&abs(f.x)<.62&&abs(f.y)<.46&&loc(n+vec3(0.)).z>.5){
             vec2 g=vec2(M.x*.13,M.y*.07);vec2 a=f-g;a.x=abs(a.x)-.2;a.y-=.07;float hh=.115*(1.-B)+.004;a.y-=clamp(a.y,-hh,hh);
             float eye=smoothstep(.055,.04,length(a));vec2 m=f-g-vec2(0.,-.02);float mo=abs(length(m)-.2)-.021;float sm=(m.y<-.095)?smoothstep(.012,-.004,mo):0.;
             v=.05+.07*smoothstep(.7,.0,length(f))+.95*max(eye,sm);}}}

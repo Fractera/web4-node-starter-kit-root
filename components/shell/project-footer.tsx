@@ -11,8 +11,8 @@ import { LanguageSwitcher } from "./language-switcher.client"
 // их в панели — страницы публичные, закон к ним тот же, что к обычному сайту), имя проекта ссылкой в корень
 // проекта, адрес, соцсети, ширина, тема, язык. Переключатели пишут выбор в cookie проекта — на все страницы.
 //
-// Root (Roma, Telegram 91, 2026-12-09: «пусть они будут того же самого цвета»): the footer stands on the first screen's night —
-// `dark` tokens and the `.night` colour of `styles/globals.css`, whatever theme the visitor picked.
+// Root 1-27 (Roma, Telegram 913 and 915, 2026-12-17: «ровно такой же подвал во всех трёх»): the footer follows the visitor's
+// theme like projects.fractera.ai's; Roma 91's night footer is gone.
 //
 // 🔒 ПОДВАЛ ПЕРЕКЛЮЧАТЕЛЮ ШИРИНЫ НЕ ПОДЧИНЯЕТСЯ (2026-08-15): он мебель и занимает всю ширину, как шапка.
 export function ProjectFooter({ data, surface = {} }: { data: ShellData; surface?: ShellSurface }) {
@@ -27,7 +27,7 @@ export function ProjectFooter({ data, surface = {} }: { data: ShellData; surface
   )
 
   return (
-    <footer className="night dark border-t border-border bg-background text-foreground mt-auto" data-project-footer>
+    <footer className="border-t border-border bg-background text-foreground mt-auto" data-project-footer>
       <div className="px-6 py-6 flex flex-col gap-6">
         {data.footer.length > 0 && (
           <div className="flex flex-col gap-3">

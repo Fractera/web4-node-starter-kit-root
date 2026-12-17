@@ -18,7 +18,8 @@ export async function TopMenu({ lang }: { lang: string }) {
   return (
     <div data-block="rch01" className={`contents ${CHROME_FONT}`}>
     <ProjectHeader
-      data={siteShellData(lang, { own: true, ownGroups })}
+      // 1-27: no sign-in button in the header, as on projects.fractera.ai; sign-in stays at its own address
+      data={{ ...siteShellData(lang, { own: true, ownGroups }), account: null }}
       leftSlot={leftHas ? <DrawerToggle side="left" labels={{ open: ui.openLeft, close: ui.closeLeft }} /> : undefined}
       rightSlot={rightHas ? <DrawerToggle side="right" labels={{ open: ui.openRight, close: ui.closeRight }} /> : undefined}
     />

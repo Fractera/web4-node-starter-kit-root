@@ -30,9 +30,11 @@ const WORDS: Record<string, Words> = {
   zh: { start: "开始", home: "首页", projects: "项目", design: "设计", privacy: "隐私", terms: "条款", cookies: "Cookie", accessibility: "无障碍" },
 }
 
-/** The font of the header and the footer on the three sites: projects.fractera.ai draws them in Geist sans; root's own body
- *  font (DESIGN-CONFIG, JetBrains Mono) stays for its pages. */
-export const CHROME_FONT = "[font-family:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]"
+/** The font of the header and the footer on the three sites: projects.fractera.ai computes the system sans stack for them
+ *  (measured live by the core after 6a0a700, which drew Geist); root's own body font (DESIGN-CONFIG, JetBrains Mono) stays
+ *  for its pages. */
+export const CHROME_FONT =
+  "[font-family:ui-sans-serif,system-ui,sans-serif,'Apple_Color_Emoji','Segoe_UI_Emoji','Segoe_UI_Symbol','Noto_Color_Emoji']"
 
 const words = (lang: string) => WORDS[lang] ?? WORDS.en
 

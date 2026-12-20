@@ -30,6 +30,7 @@ export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
           <div data-block="hm018" className={s.btns}>
             <GetFractera label={H.get} words={installWords(lang)} ui={appDialogUi(lang)} />
             <a data-block="hm019" href="#how-it-works" className={cn(bare, s.btn, s.btnG)}>{H.how}<ArrowDown aria-hidden /></a>
+            <a data-block="hm022" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={H.github} className={cn(bare, s.btn, s.btnG, s.btnGit)}><Github aria-hidden /><span className={s.btnGitText}>{H.github}</span></a>
           </div>
           <ul data-block="hm020" className={s.facts}>
             {H.facts.map((f) => <li data-block="hm021" key={f}><Check aria-hidden />{f}</li>)}

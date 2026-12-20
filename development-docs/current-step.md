@@ -12,6 +12,8 @@
 
 **Also changed 2026-12-21 by the core's main agent — substep 1-32, the words of screen 2 (Roma, Telegram 1126 and his card answer):** «What a matter is made of» read as technical; its words are now a story that follows the hero — «Just ask»: one request in Telegram becomes a project with tasks and agents, a few minutes later a trip card with options to choose, then the agent leads the trip (Barcelona for Christmas). `home.matter` in nine languages; the animation is untouched (his word: «анимацию трогать не будем»).
 
+**Also changed 2026-12-21 by the core's main agent — substep 1-33, the first screen's GitHub button and the home's own snippet (Roma, Telegram 1133, 1134):** a GitHub button beside the two actions, Projects' own look (a square with the mark on a computer, the words «Source code on GitHub» on a phone; `home.hero.github` in nine languages); the hero's words stand 150 px higher on a computer (`translate` on `.heroCopy`); the home's `snippet.png` route serves `public/home/snippet/<lang>.png` when it exists — the first screen itself shot from the live page (`data/main-agent/eyes-scripts/home-snippets.mjs` on the core), else the drawn snippet.
+
 **Also changed 2026-12-08 by the core's main agent** (this element's own Claude subscription was at 99 % of its weekly limit until
 2026-12-10; Roma, Telegram 1394): the first screen's «install» button is now a link opened in a new tab to the Telegram channel of the
 page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.me/hello_agentic_world`, en `…_en`, de es fr it pt tr zh

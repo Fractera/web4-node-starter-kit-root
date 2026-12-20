@@ -35,6 +35,8 @@ core's main agent through this repository while root's Claude account was at its
 - `words.ts` — the words from `_data/<lang>.json` → `home` (en is Roma's text word for word, ru its translation; other languages get
   English until their translation pass — `development-docs/translation-debt.md`).
 - `markdown.ts` — the machine copy (`/<lang>/index.md`, `llms-full.txt`): the same sections, words and order.
+- The home's snippet (`/<lang>/snippet.png`, its route beside the page data) is the first screen itself: `public/home/snippet/<lang>.png`,
+  1200×630, shot from the live page while the film plays (Roma, Telegram 1133); a language without its picture gets the drawn snippet.
 
 ## Cost
 

@@ -68,6 +68,8 @@
   .hero .btns { flex-wrap: nowrap; }
   .heroGrid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
   .heroCopy { max-width: 38.5rem; }
+  /* the headline keeps its own measure, three lines as before: never broken at «ИИ-» */
+  .heroCopy .h1 { max-width: 34rem; }
 }
 .btnGit svg { width: 23px; height: 23px; flex: none; opacity: 1; }
 .btnGitText { display: none; }

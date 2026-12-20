@@ -1,0 +1,77 @@
+/* The step screens of the home (Roma, Telegram 1106–1110): Projects' screen as it is (Fractera/fractera-projects d64508e,
+   landing.module.css) — the words beside the picture, the sides alternating, the kicker with its gold tile, the heading, «how it works»
+   and «what you gain», the recipe card in a hand font, the scene at the width of its column with a small caption. Only the band behind
+   it is the home's own (night or violet, home.module.css), so the page keeps its rhythm. */
+.screen { --hd: #ffffff; --tx: #dcd8f3; --gold: #ffd9a4; --red: #b3122f; }
+
+.inner {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: min(1180px, var(--app-w, 80rem));
+  display: grid;
+  align-items: center;
+  column-gap: clamp(28px, 4.5vw, 72px);
+  row-gap: 1.5rem;
+}
+.sr .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.sl .inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+
+/* a step's scene, or the picture standing in for it: alone at the width of its column */
+.sceneStage { min-width: 0; width: 100%; }
+.sceneRoom { width: 100%; }
+.cap { margin: 1.25rem 0 0; text-align: center; font-size: 0.82rem; color: var(--tx); opacity: 0.85; }
+
+/* ───────── type ───────── */
+.copy { max-width: 32.5rem; }
+.h3 {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  font-weight: 740;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+  color: var(--hd);
+  margin: 1rem 0 1.5rem;
+  text-wrap: balance;
+}
+.h4 { font-size: 1.03rem; font-weight: 640; line-height: 1.3; color: var(--hd); margin: 1.25rem 0 0.4rem; letter-spacing: 0; }
+.body { font-size: 1.0938rem; line-height: 1.62; font-weight: 350; letter-spacing: -0.003em; color: var(--tx); margin: 0; text-wrap: pretty; }
+.kicker { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.97rem; font-weight: 560; color: var(--tx); }
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--gold);
+  flex: none;
+}
+.tile svg { width: 1.1rem; height: 1.1rem; }
+
+/* ───────── the recipe card: «For example, you…» in a hand font ───────── */
+.recipe {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.25rem 0.9rem;
+  border-radius: 14px;
+  color: #3a2418;
+  background: repeating-linear-gradient(#fffaf0 0 26px, rgb(190 150 120 / 0.4) 26px 27px, #fffaf0 27px 28px);
+  background-origin: content-box;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+  font-family: "Shantell Sans Variable", "Geologica Variable", system-ui, sans-serif;
+  rotate: -0.4deg;
+  max-width: 34rem;
+}
+.recipeLabel { margin: 0; font-size: 1.12rem; font-weight: 700; line-height: 28px; color: var(--red); }
+.recipeText { margin: 0; font-size: 1.02rem; font-weight: 420; line-height: 28px; text-wrap: pretty; }
+
+@media (hover: none), (max-width: 68rem) {
+  .sr .inner, .sl .inner { grid-template-columns: minmax(0, 1fr); }
+  .inner { row-gap: 2rem; }
+  .copy { order: 1; max-width: 36rem; }
+  .sceneStage { order: 2; }
+}
+@media (max-width: 44rem) {
+  .h3 { font-size: clamp(1.875rem, 8.6vw, 2.375rem); }
+  .body { font-size: 1.0625rem; }
+  .recipe { rotate: 0deg; }
+}

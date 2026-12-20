@@ -44,8 +44,50 @@
       ],
       "deeds": [
         "Telegram Mini App",
-        "Matters: what’s on right now"
+        "Matters: what’s on now"
       ]
+    },
+    "screens": {
+      "how": "How it works",
+      "gain": "What you gain",
+      "example": "For example,"
+    },
+    "matter": {
+      "kicker": "Step 4 · A matter",
+      "title": "What a matter is made of",
+      "how": "A matter comes to you as a card: where it lives, how many steps it has taken, which model runs it and what is important now. Under the picture there are two buttons. One opens the finished results, a page or a PDF, the other opens this matter’s own chat.",
+      "gain": "Write into one common chat, about everything at once. The agent carries each part of the message to the chat it belongs to, even when a trip, an interview and a website are mixed in it.",
+      "recipe": "the Barcelona matter keeps the options for flights, hotels and tours, and the talk about it does not mix with the rest.",
+      "caption": "The cards are as in your Telegram, the matters are examples."
+    },
+    "site": {
+      "kicker": "Your own product",
+      "title": "Build your own website or Telegram app for your business",
+      "how": "Tell the agent in Telegram what you need. It sets up a new element of your node for the project, asks about the product, lets you choose a design and builds the pages, customer sign-in, the database and payments. The element gets its own bot and its own Mini App in Telegram.",
+      "gain": "The site or app runs on your own computer or server and belongs to you. You ask for changes in the same chat and see each new version in a preview before it goes live.",
+      "recipe": "you write: “I need a site for a pottery studio where people can book workshops.” The agent asks a few questions about the studio, shows you several designs to choose from, builds a site with a schedule and a booking form, and sends you the link."
+    },
+    "content": {
+      "kicker": "Generate content",
+      "title": "Create audio and video with AI and publish whenever you like",
+      "how": "Tell the agent what the post, the clip or the podcast episode is about. It writes the text in your voice, orders pictures, voice-over and video from generators and puts the publication on the calendar. Each generator joins your node as an element of its own and works for all your projects.",
+      "gain": "Only what you have approved goes out, at the hour you chose. The agent reminds you of the next post, suggests topics from fresh news and shows which of your published pieces did best.",
+      "recipe": "you run a bakery’s channel. On Monday the agent sends three ideas for the week, you pick one by voice, and on Thursday at 8 a.m. a short video about the new bread comes out in the channel."
+    },
+    "proactive": {
+      "kicker": "Proactive mode",
+      "title": "Let the agent handle your conversations and close deals for you",
+      "how": "The agent remembers every matter and writes first. Through the channels connected to your node it answers customers by your rules, reminds them about payments, agrees on meeting times and carries the conversation through to a deal. It leaves the last step, a signature or a payment, to you and sends you a button for it.",
+      "gain": "No deal gets lost. If a customer goes quiet, the agent writes again after a day, after three days and after a week. In Telegram you see what stage each deal is at, and you step in only when your decision is needed.",
+      "recipe": "you make furniture to order. A customer asked for a price and disappeared. A day later the agent writes to them with a photo of a similar table, three days later it offers a time for measuring, and when the customer agrees, it sends you the invoice to confirm."
+    },
+    "talk": {
+      "kicker": "Models and effort",
+      "title": "Talk the way you like",
+      "how": "Write or dictate everything in one message. The model splits it into matters and hands them to different agents at different effort: quick Haiku reminds you of the meeting, Sonnet writes the letter, and Opus at maximum effort builds the web page.",
+      "gain": "The strong model spends your limit only where it is really needed. Your subscription lasts longer, and your money does not go on simple tasks.",
+      "recipe": "one message went to three models: Haiku keeps the interview, Sonnet the business card, and Opus builds the button on the site.",
+      "caption": "The cards are as in your Telegram, the matters are examples."
     },
     "benefits": {
       "label": "Benefits",

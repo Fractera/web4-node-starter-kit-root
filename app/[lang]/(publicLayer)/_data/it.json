@@ -44,8 +44,50 @@
       ],
       "deeds": [
         "Telegram Mini App",
-        "Faccende: cosa succede adesso"
+        "Faccende: cosa succede ora"
       ]
+    },
+    "screens": {
+      "how": "Come funziona",
+      "gain": "Che cosa ci guadagni",
+      "example": "Per esempio,"
+    },
+    "matter": {
+      "kicker": "Passo 4 · Una faccenda",
+      "title": "Di che cosa è fatta una faccenda",
+      "how": "Una faccenda ti arriva come una scheda: dove si trova, quanti passi ha fatto, quale modello la segue e che cosa conta adesso. Sotto l’immagine ci sono due pulsanti. Uno apre i risultati pronti, una pagina o un PDF, l’altro la chat di quella faccenda.",
+      "gain": "Scrivi in un’unica chat comune, di tutto insieme. L’agente porta da solo ogni parte del messaggio nella chat della sua faccenda, anche quando vi si mescolano un viaggio, un colloquio e un sito.",
+      "recipe": "nella faccenda del viaggio a Barcellona ci sono le opzioni di voli, hotel ed escursioni, e la conversazione su di essa non si mescola con il resto.",
+      "caption": "Le schede sono come nel tuo Telegram, le faccende sono esempi."
+    },
+    "site": {
+      "kicker": "Il tuo prodotto",
+      "title": "Crea il tuo sito o la tua app Telegram per la tua attività",
+      "how": "Racconta all’agente su Telegram che cosa ti serve. Crea per il progetto un nuovo elemento del tuo nodo, ti chiede del prodotto, ti fa scegliere un design e costruisce le pagine, l’accesso dei clienti, il database e i pagamenti. L’elemento ha il suo bot e la sua Mini App su Telegram.",
+      "gain": "Il sito o l’app gira sul tuo computer o server e appartiene a te. Le modifiche le chiedi nella stessa chat e vedi ogni nuova versione in anteprima prima di pubblicarla.",
+      "recipe": "scrivi: «mi serve un sito per uno studio di ceramica con le prenotazioni ai corsi». L’agente fa qualche domanda sullo studio, ti mostra diversi design tra cui scegliere, costruisce un sito con il calendario e il modulo di prenotazione e ti manda il link."
+    },
+    "content": {
+      "kicker": "Genera contenuti",
+      "title": "Crea audio e video con l’IA e pubblica quando vuoi",
+      "how": "Di’ all’agente di che cosa parla il post, il video o la puntata del podcast. Scrive il testo con la tua voce, ordina immagini, voce narrante e video ai generatori e mette la pubblicazione in calendario. Ogni generatore si aggiunge al tuo nodo come elemento a sé e lavora per tutti i tuoi progetti.",
+      "gain": "Esce solo ciò che hai approvato, all’ora che hai scelto. L’agente ti ricorda il prossimo post, propone temi dalle notizie fresche e ti mostra che cosa ha funzionato meglio.",
+      "recipe": "gestisci il canale di un panificio. Il lunedì l’agente ti manda tre idee per la settimana, ne scegli una con un vocale e il giovedì alle otto del mattino nel canale esce un breve video sul pane nuovo."
+    },
+    "proactive": {
+      "kicker": "Modalità proattiva",
+      "title": "Lascia che l’agente gestisca la corrispondenza e chiuda le trattative per te",
+      "how": "L’agente ricorda ogni faccenda e scrive per primo. Attraverso i canali collegati al tuo nodo risponde ai clienti secondo le tue regole, ricorda i pagamenti, fissa gli appuntamenti e porta la conversazione fino all’accordo. L’ultimo passo, una firma o un pagamento, lo lascia a te e ti manda un pulsante per farlo.",
+      "gain": "Nessuna trattativa va persa. Se un cliente smette di rispondere, l’agente gli riscrive dopo un giorno, dopo tre giorni e dopo una settimana. Su Telegram vedi a che punto è ogni trattativa e intervieni solo quando serve una tua decisione.",
+      "recipe": "fai mobili su misura. Un cliente ha chiesto il prezzo ed è sparito. Il giorno dopo l’agente gli scrive con la foto di un tavolo simile, dopo tre giorni propone un orario per le misure e, quando il cliente accetta, ti manda la fattura da confermare."
+    },
+    "talk": {
+      "kicker": "Modelli e impegno",
+      "title": "Parla come preferisci",
+      "how": "Scrivi o detta tutto in un solo messaggio. Il modello lo divide in faccende e le affida ad agenti diversi con impegno diverso: la rapida Haiku ti ricorda la riunione, Sonnet scrive la lettera e Opus, al massimo impegno, costruisce la pagina del sito.",
+      "gain": "Il modello potente consuma il tuo limite solo dove serve davvero. L’abbonamento dura di più e i tuoi soldi non finiscono nei compiti semplici.",
+      "recipe": "un messaggio è andato a tre modelli: Haiku segue il colloquio, Sonnet il biglietto da visita e Opus costruisce il pulsante sul sito.",
+      "caption": "Le schede sono come nel tuo Telegram, le faccende sono esempi."
     },
     "benefits": {
       "label": "Vantaggi",

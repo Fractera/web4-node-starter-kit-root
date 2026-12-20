@@ -1,14 +1,15 @@
 import { markdown as faqMarkdown } from "@/components/sections/section-faq/markdown"
-import { homeWords, installWords } from "./words"
+import { homeWords, installWords, type StepWords } from "./words"
 
-// The home for machines (the page's Markdown copy `/<lang>/index.md`, `llms-full.txt`): the same nine sections in the same order, in
-// the same words; the install steps of «Get Fractera free» as a numbered list, the questions in the words of root's FAQ section.
+// The home for machines (the page's Markdown copy `/<lang>/index.md`, `llms-full.txt`): the same sections in the same order, in the
+// same words; the install steps of «Get Fractera free» as a numbered list, the questions in the words of root's FAQ section.
 const REPO = "https://github.com/Fractera/web4-node-starter-kit"
 
 export function markdown(lang: string): string {
   const w = homeWords(lang)
   const install = installWords(lang)
   const pairs = (items: [string, string][]) => items.flatMap(([t, x]) => [`- **${t}** ${x}`])
+  const screen = (st: StepWords) => [`## ${st.title}`, "", `### ${w.screens.how}`, "", st.how, "", `### ${w.screens.gain}`, "", st.gain, "", `${w.screens.example} ${st.recipe}`, ""]
   const out: string[] = [
     `# ${w.hero.title}`, "",
     w.hero.lead, "",
@@ -17,6 +18,7 @@ export function markdown(lang: string): string {
     install.pcText, "",
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
     `[${install.github}](${REPO})`, "",
+    ...[w.matter, w.site, w.content, w.proactive, w.talk].flatMap(screen),
     `## ${w.benefits.label}`, "",
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),
     `## ${w.rhythm.title}`, "",

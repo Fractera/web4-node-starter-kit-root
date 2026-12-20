@@ -47,6 +47,48 @@
         "İşler: şu anda olanlar"
       ]
     },
+    "screens": {
+      "how": "Nasıl çalışır",
+      "gain": "Ne kazanırsınız",
+      "example": "Örneğin,"
+    },
+    "matter": {
+      "kicker": "Adım 4 · Bir iş",
+      "title": "Bir iş nelerden oluşur",
+      "how": "Bir iş size kart olarak gelir: nerede durduğu, kaç adım atıldığı, hangi modelin yürüttüğü ve şu an neyin önemli olduğu. Resmin altında iki düğme var. Biri hazır sonuçları, bir sayfayı ya da PDF'i açar, diğeri bu işin kendi sohbetini.",
+      "gain": "Tek bir ortak sohbete, her şey hakkında aynı anda yazın. Mesajın içinde bir seyahat, bir iş görüşmesi ve bir site karışık olsa bile ajan her parçayı ait olduğu işin sohbetine kendisi taşır.",
+      "recipe": "Barselona seyahati işinde uçuş, otel ve tur seçenekleri durur, onunla ilgili yazışmalar da diğerlerine karışmaz.",
+      "caption": "Kartlar Telegram'ınızdaki gibi, işler örnektir."
+    },
+    "site": {
+      "kicker": "Kendi ürününüz",
+      "title": "İşiniz için kendi sitenizi ya da Telegram uygulamanızı oluşturun",
+      "how": "Telegram'da ajana neye ihtiyacınız olduğunu anlatın. Proje için düğümünüzde yeni bir öğe açar, ürün hakkında sorular sorar, bir tasarım seçmenize izin verir ve sayfaları, müşteri girişini, veritabanını ve ödemeleri kurar. Öğenin Telegram'da kendi botu ve kendi Mini App'i olur.",
+      "gain": "Site ya da uygulama kendi bilgisayarınızda veya sunucunuzda çalışır ve size aittir. Değişiklikleri aynı sohbette istersiniz, her yeni sürümü yayına almadan önce önizlemede görürsünüz.",
+      "recipe": "şöyle yazarsınız: “atölye derslerine kayıt alınabilen bir seramik stüdyosu sitesi lazım.” Ajan stüdyo hakkında birkaç soru sorar, seçmeniz için birkaç tasarım gösterir, ders programı ve kayıt formu olan bir site kurar ve bağlantıyı size gönderir."
+    },
+    "content": {
+      "kicker": "İçerik üretin",
+      "title": "Yapay zekâyla ses ve video oluşturun, istediğiniz zaman yayınlayın",
+      "how": "Ajana gönderinin, videonun ya da podcast bölümünün konusunu söyleyin. Metni sizin üslubunuzla yazar, görselleri, seslendirmeyi ve videoyu üreticilerden ister ve yayını takvime koyar. Her üretici düğümünüze ayrı bir öğe olarak katılır ve tüm projeleriniz için çalışır.",
+      "gain": "Yalnızca onayladığınız içerik, seçtiğiniz saatte yayınlanır. Ajan bir sonraki gönderiyi hatırlatır, güncel haberlerden konular önerir ve yayınlananlardan hangisinin daha çok tuttuğunu gösterir.",
+      "recipe": "bir fırının kanalını yönetiyorsunuz. Pazartesi ajan hafta için üç fikir gönderir, siz sesli mesajla birini seçersiniz ve perşembe sabah sekizde kanalda yeni ekmek hakkında kısa bir video yayınlanır."
+    },
+    "proactive": {
+      "kicker": "Proaktif mod",
+      "title": "Yazışmaları ajan yürütsün, anlaşmaları sizin yerinize kapatsın",
+      "how": "Ajan her işi hatırlar ve ilk yazan o olur. Düğümünüze bağlı kanallar üzerinden müşterilere sizin kurallarınıza göre yanıt verir, ödemeleri hatırlatır, görüşme saatlerini ayarlar ve konuşmayı anlaşmaya kadar götürür. Son adımı, bir imzayı ya da ödemeyi, size bırakır ve bunun için bir düğme gönderir.",
+      "gain": "Hiçbir anlaşma kaybolmaz. Müşteri sessizleşirse ajan bir gün, üç gün ve bir hafta sonra ona yeniden yazar. Telegram'da her anlaşmanın hangi adımda olduğunu görür, yalnızca kararınız gerektiğinde devreye girersiniz.",
+      "recipe": "siparişe göre mobilya yapıyorsunuz. Bir müşteri fiyat sordu ve ortadan kayboldu. Ertesi gün ajan ona benzer bir masanın fotoğrafıyla yazar, üç gün sonra ölçü almak için bir saat önerir ve müşteri kabul edince faturayı onayınıza gönderir."
+    },
+    "talk": {
+      "kicker": "Modeller ve çaba",
+      "title": "Nasıl isterseniz öyle konuşun",
+      "how": "Her şeyi tek bir mesajda yazın ya da söyleyin. Model onu işlere ayırır ve farklı çabayla farklı ajanlara dağıtır: toplantıyı hızlı Haiku hatırlatır, mektubu Sonnet yazar, site sayfasını en yüksek çabayla Opus kurar.",
+      "gain": "Güçlü model limitinizi yalnızca gerçekten gereken yerde harcar. Aboneliğiniz daha uzun yeter, paranız da basit işlere gitmez.",
+      "recipe": "tek bir mesaj üç modele dağıldı: iş görüşmesini Haiku, kartviziti Sonnet yürütüyor, sitedeki düğmeyi de Opus yapıyor.",
+      "caption": "Kartlar Telegram'ınızdaki gibi, işler örnektir."
+    },
     "benefits": {
       "label": "Avantajlar",
       "items": [

@@ -23,7 +23,7 @@
 .cl .txt { text-align: left; }
 .cr .txt { text-align: right; }
 .txt b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; }
-.txt small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; }
+.txt small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; text-wrap: balance; }
 .c1 { right: calc(50% + 7.75rem); width: 13.5rem; }
 .c2 { left: calc(50% + 7.75rem); width: 11.5rem; }
 
@@ -68,6 +68,11 @@
   .film .duo { --pw: 340px; }
   .film .duo .stage { min-height: 46rem; }
 }
+/* a computer's screen lower than the film: the two phones shrink from their top, so their feet stay above the fold (1440 × 900 cut
+   them by ~60 px at full size) */
+@media (hover: hover) and (min-width: 68.01rem) and (max-height: 61rem) { .film .duo { scale: 0.92; transform-origin: 50% 0; } }
+@media (hover: hover) and (min-width: 68.01rem) and (max-height: 55rem) { .film .duo { scale: 0.86; } }
+@media (hover: hover) and (min-width: 68.01rem) and (max-height: 50rem) { .film .duo { scale: 0.74; } }
 @media (hover: none), (max-width: 68rem) {
   .film { --k1: 0.6709; --k2: 0.5436; }
 }

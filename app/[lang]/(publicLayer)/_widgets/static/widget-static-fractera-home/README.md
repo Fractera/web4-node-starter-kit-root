@@ -1,6 +1,6 @@
 # widget-static-fractera-home — the home of fractera.ai
 
-Roma's home (Telegram 1078, 2026-12-20): nine sections in his order — Hero, Benefits, How we live now, What it does, How it works,
+Roma's home (Telegram 1078, 2026-12-20; his new order 1106–1110): the hero, his screens 2–6, then the sections in his order — Hero, Benefits, How we live now, What it does, How it works,
 Why your data stays yours, Comparison, FAQ, the final call — in the look of the new pages (Design, Projects, Geochron). Built by the
 core's main agent through this repository while root's Claude account was at its weekly limit.
 
@@ -17,7 +17,15 @@ core's main agent through this repository while root's Claude account was at its
   Geochron's board as the Mini App's «Дела» screen — `board-view.tsx` (pure), `board-follow.client.tsx` (follows the clock, the card in
   the centre, a trip's sheet after it). Claire's day: `public/home/film/` (`day`, `scenes`, `snippets`, `ui` in ru and en; every other
   language watches the English film), read by `film-data.ts` on the server and fetched by the browser; its pictures `public/geochron/`.
-- `sections-a.tsx` — sections 2–4; `sections-b.tsx` — sections 5–9. The questions are root's own `section-faq`, whole (its FAQPage
+- `sections-c.tsx` — Roma's screens 2–6 (Telegram 1106, 1108, 1110), right after the hero: «What a matter is made of» (Projects' screen
+  whole, its scene `AnatomyScene`), your own site or Telegram app, content with AI, the proactive mode (these three keep the duo of phones
+  until their own picture: «анимация позже»), «talk the way you like» (Projects' scene «Each matter gets its own model», `ForkScene`).
+  Their parts are Projects' own (`screens.tsx`, `screens.module.css`: Copy, Recipe, SceneStage from Fractera/fractera-projects d64508e);
+  the scenes are the tool `_tools/phone-film` taken whole from Projects (`source` in its card), fed by `scenes.client.tsx` with their
+  ru/en scenarios and the pictures of `public/film/fractera-anatomy` and `public/film/fractera-routing`. Words: `home.screens`,
+  `home.matter`, `home.site`, `home.content`, `home.proactive`, `home.talk` in all nine languages.
+- `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
+  Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage
   JSON-LD is the machine copy of the visible words); the comparison is shadcn's `Table`.
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.
@@ -36,5 +44,7 @@ core's main agent through this repository while root's Claude account was at its
   (IntersectionObserver). Phones, touch screens and reduced motion: no film, no observers — the server's still picture.
 - Pictures: four webp screenshots (63–129 KB), blurred previews in the HTML (`StaticImage`), the hero's pair eager, the rest lazy; the
   same two files repeat in every section, so the browser loads each once.
-- Fonts: Geologica (variable, local `@fontsource-variable/geologica`), Share Tech Mono for the board's clock (local `@fontsource`); the
-  headline is Georgia (system).
+- The step screens' scenes play wherever they are seen, on a phone too, as on Projects (the tool starts a scene when it comes before the
+  eyes, stands still off screen, shows one clear moment under reduced motion); their scenario words ride in the page's script (ru and en).
+- Fonts: Geologica (variable, local `@fontsource-variable/geologica`), Share Tech Mono for the board's clock and Shantell Sans for the
+  recipe cards (local `@fontsource`); the headline is Georgia (system).

@@ -1,0 +1,56 @@
+// @local — Roma's screens 2–6 of the home (Telegram 1106, 1108, 1110): 2 «What a matter is made of», Projects' screen whole with its
+// scene; 3 your own site or Telegram app, 4 content with AI, 5 the proactive mode — each with the duo of phones until its own picture
+// («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the home's
+// bands: the picture and the words side by side, the sides alternating.
+import { Clapperboard, FileText, Handshake, Route, Store } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Duo } from "./duo"
+import { AnatomyScene, ForkScene } from "./scenes.client"
+import { Copy, SceneStage, StepScreen } from "./screens"
+import type { HomeWords } from "./words"
+import h from "./home.module.css"
+
+export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="matter" addr={["hs200", "hs201"]} band={cn(h.sec, h.bgViolet)} side="l">
+      <SceneStage caption={w.matter.caption}><AnatomyScene lang={lang} /></SceneStage>
+      <Copy labels={w.screens} step={w.matter} icon={<FileText />} />
+    </StepScreen>
+  )
+}
+
+export function Site({ w }: { w: HomeWords }) {
+  return (
+    <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, h.bgNight)} side="r">
+      <Copy labels={w.screens} step={w.site} icon={<Store />} />
+      <SceneStage><Duo words={w.duo} /></SceneStage>
+    </StepScreen>
+  )
+}
+
+export function Content({ w }: { w: HomeWords }) {
+  return (
+    <StepScreen id="content" addr={["hs400", "hs401"]} band={cn(h.sec, h.bgViolet)} side="l">
+      <SceneStage><Duo words={w.duo} /></SceneStage>
+      <Copy labels={w.screens} step={w.content} icon={<Clapperboard />} />
+    </StepScreen>
+  )
+}
+
+export function Proactive({ w }: { w: HomeWords }) {
+  return (
+    <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, h.bgNight)} side="r">
+      <Copy labels={w.screens} step={w.proactive} icon={<Handshake />} />
+      <SceneStage><Duo words={w.duo} /></SceneStage>
+    </StepScreen>
+  )
+}
+
+export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgViolet)} side="l">
+      <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
+      <Copy labels={w.screens} step={w.talk} icon={<Route />} />
+    </StepScreen>
+  )
+}

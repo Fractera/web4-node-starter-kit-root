@@ -47,6 +47,48 @@
         "Aufgaben: was gerade läuft"
       ]
     },
+    "screens": {
+      "how": "So funktioniert es",
+      "gain": "Was du davon hast",
+      "example": "Zum Beispiel:"
+    },
+    "matter": {
+      "kicker": "Schritt 4 · Ein Vorgang",
+      "title": "Woraus ein Vorgang besteht",
+      "how": "Ein Vorgang kommt als Karte zu dir: wo er liegt, wie viele Schritte geschafft sind, welches Modell ihn führt und was gerade wichtig ist. Unter dem Bild sind zwei Knöpfe. Der eine öffnet die fertigen Ergebnisse, eine Seite oder ein PDF, der andere den eigenen Chat dieses Vorgangs.",
+      "gain": "Schreib in einen gemeinsamen Chat, über alles auf einmal. Der Agent verteilt die Nachricht selbst auf die Chats der Vorgänge, auch wenn darin Reise, Vorstellungsgespräch und Website durcheinandergehen.",
+      "recipe": "Im Vorgang zur Reise nach Barcelona liegen die Optionen für Flüge, Hotels und Ausflüge, und das Gespräch darüber vermischt sich nicht mit dem Rest.",
+      "caption": "Die Karten sehen aus wie in deinem Telegram, die Vorgänge sind Beispiele."
+    },
+    "site": {
+      "kicker": "Dein eigenes Produkt",
+      "title": "Bau deine eigene Website oder Telegram-App für dein Geschäft",
+      "how": "Erzähl dem Agenten in Telegram, was du brauchst. Er legt für das Projekt ein neues Element deines Knotens an, fragt nach dem Produkt, lässt dich ein Design wählen und baut die Seiten, die Anmeldung für Kunden, die Datenbank und die Zahlungen. Das Element bekommt seinen eigenen Bot und seine eigene Mini-App in Telegram.",
+      "gain": "Die Website oder App läuft auf deinem eigenen Computer oder Server und gehört dir. Änderungen wünschst du dir im selben Chat, und jede neue Version siehst du erst in einer Vorschau, bevor sie online geht.",
+      "recipe": "Du schreibst: „Ich brauche eine Website für ein Töpferstudio, bei dem man Workshops buchen kann.“ Der Agent stellt ein paar Fragen zum Studio, zeigt dir mehrere Designs zur Auswahl, baut eine Website mit Kursplan und Buchungsformular und schickt dir den Link."
+    },
+    "content": {
+      "kicker": "Inhalte erzeugen",
+      "title": "Erstelle Audio und Video mit KI und veröffentliche, wann du willst",
+      "how": "Sag dem Agenten, worum es im Post, im Clip oder in der Podcastfolge geht. Er schreibt den Text in deiner Stimme, bestellt Bilder, Sprachaufnahmen und Videos bei Generatoren und trägt die Veröffentlichung in den Kalender ein. Jeder Generator kommt als eigenes Element zu deinem Knoten und arbeitet für alle deine Projekte.",
+      "gain": "Es erscheint nur, was du freigegeben hast, zu der Stunde, die du gewählt hast. Der Agent erinnert dich an den nächsten Post, schlägt Themen aus frischen Nachrichten vor und zeigt dir, was von deinen Beiträgen am besten ankam.",
+      "recipe": "Du führst den Kanal einer Bäckerei. Am Montag schickt der Agent drei Ideen für die Woche, du wählst eine per Sprachnachricht, und am Donnerstag um acht Uhr morgens erscheint im Kanal ein kurzes Video über das neue Brot."
+    },
+    "proactive": {
+      "kicker": "Proaktiver Modus",
+      "title": "Lass den Agenten deine Korrespondenz führen und Geschäfte für dich abschließen",
+      "how": "Der Agent behält jeden Vorgang im Blick und schreibt zuerst. Über die Kanäle, die an deinen Knoten angeschlossen sind, antwortet er Kunden nach deinen Regeln, erinnert an Zahlungen, vereinbart Termine und führt das Gespräch bis zum Abschluss. Den letzten Schritt, eine Unterschrift oder eine Zahlung, überlässt er dir und schickt dir dafür einen Knopf.",
+      "gain": "Kein Geschäft geht verloren. Meldet sich ein Kunde nicht mehr, schreibt ihm der Agent nach einem Tag, nach drei Tagen und nach einer Woche erneut. In Telegram siehst du, in welchem Schritt jedes Geschäft steht, und greifst nur ein, wenn deine Entscheidung gebraucht wird.",
+      "recipe": "Du baust Möbel auf Bestellung. Ein Kunde hat nach dem Preis gefragt und sich nicht mehr gemeldet. Nach einem Tag schreibt ihm der Agent mit dem Foto eines ähnlichen Tisches, nach drei Tagen schlägt er einen Termin zum Ausmessen vor, und als der Kunde zusagt, schickt er dir die Rechnung zur Bestätigung."
+    },
+    "talk": {
+      "kicker": "Modelle und Aufwand",
+      "title": "Sprich so, wie es dir gefällt",
+      "how": "Schreib oder sprich alles in eine einzige Nachricht. Das Modell zerlegt sie selbst in Vorgänge und verteilt sie an verschiedene Agenten mit unterschiedlichem Aufwand: An das Treffen erinnert das schnelle Haiku, den Brief schreibt Sonnet, die Webseite baut Opus mit maximalem Aufwand.",
+      "gain": "Das starke Modell verbraucht dein Limit nur dort, wo es wirklich gebraucht wird. Dein Abo reicht länger, und dein Geld fließt nicht in einfache Aufgaben.",
+      "recipe": "Eine Nachricht ging an drei Modelle: Das Vorstellungsgespräch führt Haiku, die Visitenkarte Sonnet, und den Knopf auf der Website baut Opus.",
+      "caption": "Die Karten sehen aus wie in deinem Telegram, die Vorgänge sind Beispiele."
+    },
     "benefits": {
       "label": "Vorteile",
       "items": [

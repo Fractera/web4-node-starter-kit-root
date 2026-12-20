@@ -47,6 +47,48 @@
         "Asuntos: lo que pasa ahora"
       ]
     },
+    "screens": {
+      "how": "Cómo funciona",
+      "gain": "Qué ganas",
+      "example": "Por ejemplo,"
+    },
+    "matter": {
+      "kicker": "Paso 4 · Un asunto",
+      "title": "De qué está hecho un asunto",
+      "how": "Un asunto te llega como una tarjeta: dónde está, cuántos pasos lleva, qué modelo lo gestiona y qué importa ahora. Bajo la imagen hay dos botones. Uno abre los resultados listos, una página o un PDF, y el otro abre el chat propio de ese asunto.",
+      "gain": "Escribe en un solo chat común, sobre todo a la vez. El agente lleva cada parte del mensaje al chat de su asunto, aunque en él se mezclen un viaje, una entrevista y una web.",
+      "recipe": "en el asunto del viaje a Barcelona están las opciones de vuelos, hoteles y excursiones, y la conversación sobre él no se mezcla con lo demás.",
+      "caption": "Las tarjetas son como en tu Telegram; los asuntos son ejemplos."
+    },
+    "site": {
+      "kicker": "Tu propio producto",
+      "title": "Crea tu propia web o app de Telegram para tu negocio",
+      "how": "Cuéntale al agente en Telegram lo que necesitas. Crea un nuevo elemento de tu nodo para el proyecto, te pregunta por el producto, te deja elegir un diseño y construye las páginas, el acceso de clientes, la base de datos y los pagos. El elemento tiene su propio bot y su propia Mini App en Telegram.",
+      "gain": "La web o la app funciona en tu propio ordenador o servidor y es tuya. Pides los cambios en el mismo chat y ves cada nueva versión en una vista previa antes de publicarla.",
+      "recipe": "escribes: «necesito una web para un taller de cerámica donde la gente reserve clases». El agente te hace unas preguntas sobre el taller, te muestra varios diseños para elegir, construye una web con horario y formulario de reserva y te envía el enlace."
+    },
+    "content": {
+      "kicker": "Genera contenido",
+      "title": "Crea audio y vídeo con IA y publica cuando quieras",
+      "how": "Dile al agente de qué trata la publicación, el vídeo o el episodio del pódcast. Escribe el texto con tu voz, encarga imágenes, locución y vídeo a los generadores y pone la publicación en el calendario. Cada generador se une a tu nodo como un elemento propio y trabaja para todos tus proyectos.",
+      "gain": "Solo sale lo que has aprobado, a la hora que elegiste. El agente te recuerda la siguiente publicación, propone temas a partir de noticias recientes y te muestra qué funcionó mejor.",
+      "recipe": "llevas el canal de una panadería. El lunes el agente te envía tres ideas para la semana, eliges una con un mensaje de voz y el jueves a las ocho de la mañana sale en el canal un vídeo corto sobre el pan nuevo."
+    },
+    "proactive": {
+      "kicker": "Modo proactivo",
+      "title": "Deja que el agente lleve tus conversaciones y cierre tratos por ti",
+      "how": "El agente recuerda cada asunto y escribe primero. A través de los canales conectados a tu nodo responde a los clientes según tus reglas, recuerda los pagos, acuerda horas de reunión y lleva la conversación hasta el trato. El último paso, una firma o un pago, te lo deja a ti y te envía un botón para darlo.",
+      "gain": "Ningún trato se pierde. Si un cliente deja de responder, el agente vuelve a escribirle al día siguiente, a los tres días y a la semana. En Telegram ves en qué paso está cada trato y solo intervienes cuando hace falta tu decisión.",
+      "recipe": "haces muebles por encargo. Un cliente preguntó el precio y desapareció. Al día siguiente el agente le escribe con la foto de una mesa parecida, a los tres días le propone una hora para tomar medidas y, cuando el cliente acepta, te envía la factura para que la confirmes."
+    },
+    "talk": {
+      "kicker": "Modelos y esfuerzo",
+      "title": "Habla como te guste",
+      "how": "Escribe o dicta todo en un solo mensaje. El modelo lo divide en asuntos y los reparte entre distintos agentes con distinto esfuerzo: la rápida Haiku te recuerda la reunión, Sonnet escribe la carta y Opus, con el máximo esfuerzo, construye la página web.",
+      "gain": "El modelo potente gasta tu límite solo donde de verdad hace falta. Tu suscripción dura más y tu dinero no se va en tareas sencillas.",
+      "recipe": "un mensaje fue a tres modelos: Haiku lleva la entrevista, Sonnet la tarjeta de visita y Opus construye el botón de la web.",
+      "caption": "Las tarjetas son como en tu Telegram; los asuntos son ejemplos."
+    },
     "benefits": {
       "label": "Ventajas",
       "items": [

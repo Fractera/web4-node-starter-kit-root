@@ -5,11 +5,21 @@ import { branchRoot } from "@/lib/page-tree"
 // `development-docs/translation-debt.md`). No words live in the code.
 
 type Pair = [string, string]
+/** A screen of Projects' kind (Roma, Telegram 1106–1110): its kicker, its promise, how it works, what you gain, the recipe card, and a
+ *  caption under its scene. */
+export type StepWords = { kicker: string; title: string; how: string; gain: string; recipe: string; caption?: string }
 export type HomeWords = {
   hero: { brand: string; badge: string; title: string; lead: string; get: string; how: string; facts: string[] }
   duo: { plan: Pair; deeds: Pair; altPlan: string; altDeeds: string; planSrc: string; deedsSrc: string }
   /** the callouts of the first screen's two living phones (Roma, Telegram 1086): the bot's chat on the left, the Mini App on the right */
   film: { bot: Pair; deeds: Pair }
+  /** the labels of every step screen: «How it works», «What you gain», «For example,» */
+  screens: { how: string; gain: string; example: string }
+  matter: StepWords
+  site: StepWords
+  content: StepWords
+  proactive: StepWords
+  talk: StepWords
   benefits: { label: string; items: Pair[] }
   rhythm: { label: string; title: string; lead: string[]; items: Pair[] }
   does: { label: string; items: string[] }
@@ -23,10 +33,17 @@ export type HomeWords = {
 /** The install window's words: the first screen's `hello.cta` of the same page data, kept in all nine languages. */
 export type InstallWords = { pcTitle: string; pcText: string; steps: string[]; github: string }
 
+const STEP: StepWords = { kicker: "", title: "", how: "", gain: "", recipe: "" }
 const EMPTY: HomeWords = {
   hero: { brand: "", badge: "", title: "", lead: "", get: "", how: "", facts: [] },
   duo: { plan: ["", ""], deeds: ["", ""], altPlan: "", altDeeds: "", planSrc: "", deedsSrc: "" },
   film: { bot: ["", ""], deeds: ["", ""] },
+  screens: { how: "", gain: "", example: "" },
+  matter: STEP,
+  site: STEP,
+  content: STEP,
+  proactive: STEP,
+  talk: STEP,
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
   does: { label: "", items: [] },

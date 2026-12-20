@@ -14,7 +14,8 @@
 /* the callout: a dot on the bezel, an angled rise, the turn, the shelf, the words */
 .call { position: absolute; z-index: 5; pointer-events: none; top: 2.5rem; height: calc(5rem + 14px); }
 .callSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.callSvg polyline { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.callSvg polyline { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 1; }
+.up, .shelf { stroke-dashoffset: 0; }
 .dot { position: absolute; bottom: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(255 217 164 / 0.8); }
 .cl .dot { right: -4.5px; }
 .cr .dot { left: -4.5px; }
@@ -57,3 +58,41 @@
   .duo .stage { flex-basis: 10rem; }
   .duo { --pw: 10rem; }
 }
+
+/* The first screen's film (film-duo.tsx; Roma, Telegram 1086): the same duo with living screens. On a computer the phones are Geochron's
+   playing phone, 340 px (day-engine.module.css: its 316 × 696 screen at full size); everywhere the screens are scaled to the glass —
+   --k1 for the chat (316 px wide), --k2 for the Mini App (390 px wide); the glass is --pw − 6 px − 2 × --bp wide. */
+.film { --k1: 1; --k2: 0.8103; }
+.chat { position: absolute; left: 0; top: 0; width: 316px; height: calc(100% / var(--k1)); transform: scale(var(--k1)); transform-origin: 0 0; }
+@media (hover: hover) and (min-width: 68.01rem) {
+  .film .duo { --pw: 340px; }
+  .film .duo .stage { min-height: 46rem; }
+}
+@media (hover: none), (max-width: 68rem) {
+  .film { --k1: 0.6709; --k2: 0.5436; }
+}
+@media (max-width: 44rem) {
+  .film { --k1: 0.5316; --k2: 0.4308; }
+}
+@media (max-width: 23rem) {
+  .film { --k1: 0.4557; --k2: 0.3692; }
+}
+
+/* its callouts draw themselves in, as Geochron's «Сегодня» does: the dot, the rise, the shelf, the words. On a computer with motion the
+   still keeps them hidden until the film starts; a page whose film never comes shows them after 4 s */
+@media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  [data-film="still"] .call { animation: appear 1ms linear 4s both; }
+  [data-film="live"] .c1 .dot { animation: show 250ms ease-out 0.6s both; }
+  [data-film="live"] .c1 .up { animation: draw 340ms ease-in 0.85s both; }
+  [data-film="live"] .c1 .shelf { animation: draw 410ms ease-out 1.19s both; }
+  [data-film="live"] .c1 .txt { animation: wipe 600ms cubic-bezier(0.16, 1, 0.3, 1) 1.6s both; }
+  [data-film="live"] .c2 .dot { animation: show 250ms ease-out 2.9s both; }
+  [data-film="live"] .c2 .up { animation: draw 340ms ease-in 3.15s both; }
+  [data-film="live"] .c2 .shelf { animation: draw 410ms ease-out 3.49s both; }
+  [data-film="live"] .c2 .txt { animation: wipe 600ms cubic-bezier(0.16, 1, 0.3, 1) 3.9s both; }
+}
+@keyframes appear { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+/* the visibility step keeps a not-yet-drawn line from showing its cap (Geochron's today.module.css) */
+@keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

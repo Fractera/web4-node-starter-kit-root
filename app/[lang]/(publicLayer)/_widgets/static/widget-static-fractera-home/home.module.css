@@ -96,6 +96,7 @@
 .tableBox { margin-top: 30px; border-radius: 20px; overflow: hidden; background: rgb(255 255 255 / 0.04); box-shadow: inset 0 0 0 1px var(--line); text-align: left; }
 .table { font-size: 15.5px; }
 .table th, .table td { padding: 16px 20px; color: var(--tx); border-color: var(--line); white-space: normal; vertical-align: middle; }
+.table tr { border-color: var(--line); } /* the rows' own lines, one colour with the cells' */
 .table th { height: auto; font-size: 14px; font-weight: 650; letter-spacing: 0.01em; color: #fff; }
 .table .rowHead { font-weight: 600; color: #fff; }
 .table .ours { font-weight: 600; color: var(--gold); background: rgb(255 217 164 / 0.06); }

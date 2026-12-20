@@ -8,6 +8,8 @@ type Pair = [string, string]
 export type HomeWords = {
   hero: { brand: string; badge: string; title: string; lead: string; get: string; how: string; facts: string[] }
   duo: { plan: Pair; deeds: Pair; altPlan: string; altDeeds: string; planSrc: string; deedsSrc: string }
+  /** the callouts of the first screen's two living phones (Roma, Telegram 1086): the bot's chat on the left, the Mini App on the right */
+  film: { bot: Pair; deeds: Pair }
   benefits: { label: string; items: Pair[] }
   rhythm: { label: string; title: string; lead: string[]; items: Pair[] }
   does: { label: string; items: string[] }
@@ -24,6 +26,7 @@ export type InstallWords = { pcTitle: string; pcText: string; steps: string[]; g
 const EMPTY: HomeWords = {
   hero: { brand: "", badge: "", title: "", lead: "", get: "", how: "", facts: [] },
   duo: { plan: ["", ""], deeds: ["", ""], altPlan: "", altDeeds: "", planSrc: "", deedsSrc: "" },
+  film: { bot: ["", ""], deeds: ["", ""] },
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
   does: { label: "", items: [] },

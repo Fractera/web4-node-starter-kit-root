@@ -58,12 +58,20 @@
 .btnP { background: var(--red); box-shadow: 0 12px 32px -12px rgb(209 32 58 / 0.75); }
 .btnG { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24); }
 /* the GitHub button: Projects' own (landing.module.css .heroGit; Roma, Telegram 1133) — a square with the mark on a computer, the words on a phone */
-.btnGit { min-width: 50px; min-height: 50px; padding: 0 13px; }
-/* a wide computer: the three actions stay in one row, as on Projects; the words take a little more of the screen for it */
-@media (min-width: 80rem) { .hero .btns { flex-wrap: nowrap; } .heroGrid { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); } }
+/* the first screen's three actions are Projects' hero buttons (landing.module.css .heroBtn; Roma, Telegram 1133, 1140): 56 px high,
+   radius 18, 17.5 px / 640; GitHub a 56 × 56 square */
+.hero .btns { gap: 10px; }
+.hero .btn { height: 56px; padding: 0 22px; border-radius: 18px; font-size: 17.5px; font-weight: 640; letter-spacing: -0.0525px; white-space: nowrap; }
+.btnGit { width: 56px; min-width: 56px; padding: 0; }
+/* a wide computer: the three in one row, as on Projects; the words' column takes a little more of the screen for it */
+@media (min-width: 80rem) {
+  .hero .btns { flex-wrap: nowrap; }
+  .heroGrid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .heroCopy { max-width: 38.5rem; }
+}
 .btnGit svg { width: 23px; height: 23px; flex: none; opacity: 1; }
 .btnGitText { display: none; }
-@media (max-width: 479px) { .btnGit { width: 100%; padding: 15px 24px; } .btnGitText { display: inline; } }
+@media (max-width: 479px) { .hero .btns { flex-direction: column; align-items: stretch; } .hero .btn { width: 100%; } .btnGit { width: 100%; padding: 0 24px; } .btnGitText { display: inline; } }
 @media (hover: hover) {
   .badge:hover { background: rgb(52 211 153 / 0.2); }
   .btnP:hover { background: var(--red-hi); }

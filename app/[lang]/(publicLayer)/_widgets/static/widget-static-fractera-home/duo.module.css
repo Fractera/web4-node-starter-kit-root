@@ -1,0 +1,59 @@
+/* The picture slot of a home section: Geochron's today.module.css (Fractera/fractera-geochron 3d7d24c) — its duo, its stage and its
+   callouts 1:1, the phone sizes of its desktop, phone and touch layouts. «section» is the same picture a size smaller on a computer. */
+.duoBox { --gold: #ffd9a4; min-width: 0; }
+
+/* the stage: the phone itself is real-phone.tsx; the duo sets its size and its tilt */
+.stage { --ry: -25deg; --rz: 6deg; min-height: 46rem; }
+.stageL { --ry: 25deg; --rz: -6deg; }
+.shot { position: absolute; left: 0; top: 6.5%; width: 100%; height: 93.5%; object-fit: cover; object-position: top; }
+
+.duo { position: relative; display: flex; justify-content: center; padding-top: 6.25rem; min-width: 0; }
+.duo .stage { flex: 0 0 19rem; min-height: 42rem; }
+.duo .stage + .stage { margin-left: -3.5rem; z-index: 2; }
+
+/* the callout: a dot on the bezel, an angled rise, the turn, the shelf, the words */
+.call { position: absolute; z-index: 5; pointer-events: none; top: 2.5rem; height: calc(5rem + 14px); }
+.callSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.callSvg polyline { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.dot { position: absolute; bottom: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(255 217 164 / 0.8); }
+.cl .dot { right: -4.5px; }
+.cr .dot { left: -4.5px; }
+.txt { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; margin: 0; color: var(--gold); }
+.cl .txt { text-align: left; }
+.cr .txt { text-align: right; }
+.txt b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; }
+.txt small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; }
+.c1 { right: calc(50% + 7.75rem); width: 13.5rem; }
+.c2 { left: calc(50% + 7.75rem); width: 11.5rem; }
+
+/* a section's picture on a computer: the same phones, smaller */
+@media (hover: hover) and (min-width: 68.01rem) {
+  .section .duo { --pw: 15.5rem; --pr: 45px; --br: 42px; --bp: 7px; --gr: 35px; --ih: 20px; --it: 8px; padding-top: 5.25rem; }
+  .section .duo .stage { flex-basis: 15.5rem; min-height: 35rem; }
+  .section .duo .stage + .stage { margin-left: -2.75rem; }
+  .section .call { top: 1.75rem; }
+  .section .c1 { right: calc(50% + 6.3rem); width: 11.5rem; }
+  .section .c2 { left: calc(50% + 6.3rem); width: 10rem; }
+}
+
+/* phones and touch: the phones of Geochron's layout there, still (no pointer tilt) */
+@media (hover: none), (max-width: 68rem) {
+  .duo .stage { flex-basis: 14.5rem; }
+  .stage { min-height: 31rem; --ry: -17deg; --rz: 4deg; }
+  .stageL { --ry: 17deg; --rz: -4deg; }
+  .duo { --pw: 14.5rem; --pr: 42px; --br: 40px; --bp: 7px; --gr: 33px; --ih: 19px; --it: 7px; --edge: inset 0 0 0 1.5px rgb(255 255 255 / 0.5), 3px 3px 0 #4b5064, 0 1.6rem 2.6rem rgb(0 0 0 / 0.45); }
+  .duo { --tilt-move: none; }
+}
+@media (max-width: 44rem) {
+  .duo .stage { flex-basis: 11.5rem; min-height: 27rem; }
+  .duo .stage + .stage { margin-left: -1.5rem; }
+  .duo { --pw: 11.5rem; --pr: 34px; --br: 32px; --bp: 5px; --gr: 27px; --ih: 14px; --it: 6px; --plate: none; }
+  .c1 { right: calc(50% + 4rem); width: calc(50% - 4rem); }
+  .c2 { left: calc(50% + 4rem); width: calc(50% - 4rem); }
+  .txt b { font-size: 16px; }
+  .txt small { font-size: 12.5px; }
+}
+@media (max-width: 23rem) {
+  .duo .stage { flex-basis: 10rem; }
+  .duo { --pw: 10rem; }
+}

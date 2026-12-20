@@ -52,7 +52,7 @@ export function siteShellData(lang: string, opts: SiteShellOptions = {}): ShellD
     logo: cfg.logo || null,
     home: `/${lang}`,
     menuOn: featureOn("topMenu") || catalog.length > 0,
-    // 1-27: root's own header is exactly its three links (Start, Projects, Design), as on projects.fractera.ai
+    // 1-27, 1-28: root's own header is exactly its site links (Start, Projects, Geochron, Design), as on projects.fractera.ai
     top: opts.own ? catalog : [...catalog, ...resolveTopGroups(lang)],
     footer: resolveFooterGroups(lang),
     account: side

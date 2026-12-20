@@ -1,13 +1,220 @@
 {
-  "title": "Fractera: agentes Claude no Telegram que escrevem primeiro",
-  "description": "Dê uma tarefa por voz ou texto: o agente a executa e avisa sozinho do resultado, com lembretes na hora e no lugar certos. Sites, posts, relatórios, projetos. Gratuito e de código aberto.",
+  "title": "Fractera: seu assistente pessoal de IA no Telegram",
+  "description": "A Fractera roda agentes de IA no seu próprio computador ou servidor e guarda os seus segredos. Código aberto, qualquer modelo de IA, grátis.",
   "keywords": "",
   "body": [
     {
-      "kind": "widget-static-hello-agentic",
-      "bid": "hla00"
+      "kind": "widget-static-fractera-home",
+      "bid": "hm000"
     }
   ],
+  "home": {
+    "hero": {
+      "brand": "Fractera",
+      "badge": "Código aberto",
+      "title": "Seu assistente pessoal de IA no Telegram",
+      "lead": "A Fractera roda agentes de IA no seu próprio computador ou servidor e guarda os seus segredos",
+      "get": "Obtenha a Fractera grátis",
+      "how": "Veja como funciona",
+      "facts": [
+        "Código aberto",
+        "Seus dados continuam seus",
+        "Qualquer modelo de IA",
+        "Grátis"
+      ]
+    },
+    "duo": {
+      "plan": [
+        "Plano",
+        "hora a hora"
+      ],
+      "deeds": [
+        "Tarefas",
+        "o que está rolando agora"
+      ],
+      "altPlan": "A seção “Plano” no QG pessoal: a quinta-feira de Claire hora a hora",
+      "altDeeds": "A seção “Tarefas” no QG pessoal: o que Claire tem em andamento agora",
+      "planSrc": "/home/duo/plan-en.webp",
+      "deedsSrc": "/home/duo/deeds-en.webp"
+    },
+    "benefits": {
+      "label": "Vantagens",
+      "items": [
+        [
+          "Seus dados continuam seus.",
+          "Outros assistentes guardam seu e-mail, sua agenda e seus arquivos na nuvem deles. A Fractera roda no seu próprio computador ou servidor."
+        ],
+        [
+          "Memória inteligente. Contas de IA menores.",
+          "A Fractera vem com memória embutida. Ela lembra o que importa, encontra em segundos e entrega à IA só o que ela precisa. Respostas melhores, menos tokens, com a assinatura do ChatGPT ou do Claude que você já paga."
+        ],
+        [
+          "Vive no Telegram.",
+          "Mande uma mensagem ou um áudio. Cada assunto ganha sua própria seção num mini app do Telegram que o agente da Fractera cria assim que você instala. Arquivos, tarefas e notas a um toque."
+        ],
+        [
+          "Conhece você. Age por você.",
+          "Aprende seus hábitos, suas pessoas e suas prioridades, mantém o contexto certo para cada tarefa e resolve as coisas antes de você pedir."
+        ]
+      ]
+    },
+    "rhythm": {
+      "label": "Como vivemos hoje",
+      "title": "Suas melhores ideias não têm horário comercial.",
+      "lead": [
+        "Vida e trabalho viraram um fluxo só. Uma ideia surge numa caminhada. Um negócio avança no jantar. As compras ficam bem ao lado do seu próximo lançamento.",
+        "A Fractera foi feita para esse ritmo: você troca de assunto em um segundo e nunca perde o fio."
+      ],
+      "items": [
+        [
+          "Pense em qualquer lugar.",
+          "Desenvolva uma ideia falando durante uma caminhada. Quando você se sentar, ela estará esperando, organizada."
+        ],
+        [
+          "Troque sem atrito.",
+          "Cada assunto mantém o próprio contexto. Entre, saia e continue exatamente de onde parou."
+        ],
+        [
+          "Carregue menos na cabeça.",
+          "Ele lembra, para você se concentrar em criar."
+        ],
+        [
+          "Gaste melhor.",
+          "Contexto focado significa menos tokens e respostas mais certeiras."
+        ]
+      ]
+    },
+    "does": {
+      "label": "O que ele faz",
+      "items": [
+        "Lembra você na hora e no lugar certos",
+        "Cria sites e lojas no seu domínio",
+        "Escreve posts, acompanha concorrentes, analisa dados",
+        "Cuida dos seus projetos e tarefas",
+        "Transforma livros em cursos",
+        "Faz compras por você e só paga quando você diz sim"
+      ]
+    },
+    "steps": {
+      "label": "Como funciona",
+      "title": "Pronto em 3 passos.",
+      "items": [
+        [
+          "Instale.",
+          "Um comando no seu computador ou servidor."
+        ],
+        [
+          "Conecte sua IA.",
+          "Qualquer modelo que você já usa."
+        ],
+        [
+          "Converse no Telegram.",
+          "É só isso."
+        ]
+      ]
+    },
+    "yours": {
+      "label": "Por que seus dados continuam seus",
+      "title": "Seu assistente mora com você.",
+      "lead": "A maioria dos assistentes de IA roda na nuvem da própria empresa. A Fractera roda na sua casa: no computador de casa ou num servidor que você aluga.",
+      "items": [
+        [
+          "Código aberto.",
+          "Qualquer pessoa pode conferir o que ele faz."
+        ],
+        [
+          "Pergunta antes.",
+          "Nada é pago, publicado ou enviado sem o seu sim."
+        ],
+        [
+          "Suas chaves.",
+          "Contas de IA e senhas ficam com você."
+        ],
+        [
+          "Sua memória.",
+          "Veja o que ele lembra. Edite ou apague quando quiser."
+        ]
+      ]
+    },
+    "compare": {
+      "label": "Comparação",
+      "title": "Por que não um assistente hospedado?",
+      "cols": [
+        "",
+        "Fractera",
+        "Assistentes hospedados"
+      ],
+      "rows": [
+        [
+          "Seus dados",
+          "Ficam com você",
+          "Na nuvem deles"
+        ],
+        [
+          "Código",
+          "Aberto",
+          "Fechado"
+        ],
+        [
+          "Modelo de IA",
+          "Você escolhe",
+          "Eles escolhem"
+        ],
+        [
+          "Preço",
+          "Grátis",
+          "Mensalidade"
+        ],
+        [
+          "Seus assuntos",
+          "Cada um no seu espaço",
+          "Um chat sem fim"
+        ],
+        [
+          "Acesso",
+          "Instale hoje",
+          "Lista de espera"
+        ]
+      ]
+    },
+    "faq": {
+      "label": "Perguntas frequentes",
+      "items": [
+        [
+          "Preciso de um servidor?",
+          "Não. Um computador de casa serve. Use um servidor se quiser ele ligado 24 horas."
+        ],
+        [
+          "Preciso saber programar?",
+          "Não. Um comando para instalar, depois só o Telegram."
+        ],
+        [
+          "Quais modelos de IA funcionam?",
+          "Claude Opus, Sonnet e Haiku com a sua assinatura do Claude, e modelos da OpenAI com a sua própria chave para voz, tradução e memória. Escolha um diferente para cada tipo de tarefa."
+        ],
+        [
+          "De que computador eu preciso?",
+          "8 GB de RAM. 16 GB é melhor."
+        ],
+        [
+          "Minha equipe pode usar?",
+          "Sim. Espaços de trabalho compartilhados com papéis."
+        ],
+        [
+          "É grátis mesmo?",
+          "Sim. Você paga só pelo seu modelo de IA, e por um servidor se alugar um."
+        ],
+        [
+          "O que o Telegram vê?",
+          "Suas mensagens do chat. Arquivos e memória ficam com você."
+        ]
+      ]
+    },
+    "final": {
+      "title": "Seu assistente. Finalmente seu.",
+      "get": "Obtenha a Fractera grátis"
+    }
+  },
   "hello": {
     "wordmark": "Hello, Agentic World",
     "accent": "Agentic",

@@ -1,0 +1,41 @@
+// @local — the first screen of the home (Roma, Telegram 1078, section 1 «Hero»): his words, the look of Geochron's and Projects' first
+// screens (the serif headline, the golden line under it, the red action, the green «open source» pill on the night with its crimson
+// glow), and the two phones of Geochron's second screen as the picture. A finished screen without JavaScript.
+import { ArrowDown, Check, Github, Send } from "lucide-react"
+import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
+import { buttonVariants } from "@/components/ui/button"
+import { H1 } from "@/components/ui/typography"
+import { cn } from "@/lib/utils"
+import { Duo } from "./duo"
+import { GetFractera } from "./get-fractera.client"
+import { installWords, type HomeWords } from "./words"
+import s from "./home.module.css"
+
+const REPO = "https://github.com/Fractera/web4-node-starter-kit"
+
+export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
+  const H = w.hero
+  const bare = buttonVariants({ variant: "bare", size: "bare" })
+  return (
+    <section data-block="hm010" id="top" className={cn(s.sec, s.bgHero, s.hero)}>
+      <div data-block="hm011" className={cn(s.inner, s.heroGrid)}>
+        <div data-block="hm012" className={s.heroCopy}>
+          <div data-block="hm013" className={s.brandRow}>
+            <span data-block="hm014" className={s.brand}><i aria-hidden><Send /></i>{H.brand}</span>
+            <a data-block="hm015" href={REPO} target="_blank" rel="noopener noreferrer" className={s.badge}><Github aria-hidden />{H.badge}</a>
+          </div>
+          <H1 data-block="hm016" className={s.h1}>{H.title}</H1>
+          <p data-block="hm017" className={s.sub}>{H.lead}</p>
+          <div data-block="hm018" className={s.btns}>
+            <GetFractera label={H.get} words={installWords(lang)} ui={appDialogUi(lang)} />
+            <a data-block="hm019" href="#how-it-works" className={cn(bare, s.btn, s.btnG)}>{H.how}<ArrowDown aria-hidden /></a>
+          </div>
+          <ul data-block="hm020" className={s.facts}>
+            {H.facts.map((f) => <li data-block="hm021" key={f}><Check aria-hidden />{f}</li>)}
+          </ul>
+        </div>
+        <Duo words={w.duo} size="hero" priority className={s.heroArt} />
+      </div>
+    </section>
+  )
+}

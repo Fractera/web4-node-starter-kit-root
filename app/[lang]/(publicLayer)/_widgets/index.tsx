@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { HelloAgentic } from './static/widget-static-hello-agentic'
 import { PolicyAnalytics } from './static/widget-static-policy-analytics'
 import { ReferenceTitle } from './static/widget-static-reference-title'
+import { FracteraHome } from './static/widget-static-fractera-home'
 
 // ВИДЖЕТЫ ЭТОЙ ВЕТКИ (владелец 2026-10-07: «удалили маршрут — проект чистый»). Страница ветки называет виджет в `meta.json` →
 // `"widget"`; ищется он только здесь. Удалили ветку — список ушёл вместе с ней.
@@ -13,4 +14,6 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   'widget-static-reference-title': (lang) => <ReferenceTitle lang={lang} />,
   // Root step 1-2 (the architect, 2026-12-07): the home is the custom template's first screen (915-7), ported.
   'widget-static-hello-agentic': (lang) => <HelloAgentic lang={lang} />,
+  // Roma, Telegram 1078 (2026-12-20): the home of fractera.ai — his nine sections in the look of Design, Projects and Geochron.
+  'widget-static-fractera-home': (lang) => <FracteraHome lang={lang} />,
 }

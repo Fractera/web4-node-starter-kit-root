@@ -1,13 +1,220 @@
 {
-  "title": "Fractera: Claude agents in Telegram that write first",
-  "description": "Give a task by voice or text: the agent does it and reports back on its own, reminding you at the right time and place. Sites, posts, reports, projects. Free and open source.",
+  "title": "Fractera: your personal AI assistant in Telegram",
+  "description": "Fractera runs AI agents on your own computer or server, keeping your confidence. Open source, any AI model, free. Your data stays yours.",
   "keywords": "",
   "body": [
     {
-      "kind": "widget-static-hello-agentic",
-      "bid": "hla00"
+      "kind": "widget-static-fractera-home",
+      "bid": "hm000"
     }
   ],
+  "home": {
+    "hero": {
+      "brand": "Fractera",
+      "badge": "Open source",
+      "title": "Your personal AI assistant in Telegram",
+      "lead": "Fractera runs AI agents on your own computer or server, keeping your confidence",
+      "get": "Get Fractera free",
+      "how": "See how it works",
+      "facts": [
+        "Open source",
+        "Your data stays yours",
+        "Any AI model",
+        "Free"
+      ]
+    },
+    "duo": {
+      "plan": [
+        "Plan",
+        "hour by hour"
+      ],
+      "deeds": [
+        "Matters",
+        "what’s happening now"
+      ],
+      "altPlan": "The “Plan” section in Personal HQ: Claire’s Thursday hour by hour",
+      "altDeeds": "The “Matters” section in Personal HQ: what Claire has on right now",
+      "planSrc": "/home/duo/plan-en.webp",
+      "deedsSrc": "/home/duo/deeds-en.webp"
+    },
+    "benefits": {
+      "label": "Benefits",
+      "items": [
+        [
+          "Your data stays yours.",
+          "Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server."
+        ],
+        [
+          "Smart memory. Smaller AI bills.",
+          "Fractera comes with a built-in memory. It remembers what matters, finds it in seconds and gives the AI only what it needs. Better answers, fewer tokens, with the ChatGPT or Claude subscription you already pay for."
+        ],
+        [
+          "Lives in Telegram.",
+          "Text it or send a voice note. Each topic gets its own section in a Telegram mini app created by the Fractera agent once you install it. Files, tasks and notes — one tap away."
+        ],
+        [
+          "Knows you. Acts for you.",
+          "It learns your habits, people and priorities, keeps the right context for every task, and gets things done before you ask."
+        ]
+      ]
+    },
+    "rhythm": {
+      "label": "How we live now",
+      "title": "Your best ideas don't keep office hours.",
+      "lead": [
+        "Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.",
+        "Fractera is built for that rhythm — so you can switch in a second and never lose the thread."
+      ],
+      "items": [
+        [
+          "Think anywhere.",
+          "Talk an idea through on a walk. It's waiting, organised, when you sit down."
+        ],
+        [
+          "Switch without friction.",
+          "Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off."
+        ],
+        [
+          "Carry less in your head.",
+          "It remembers, so you can focus on creating."
+        ],
+        [
+          "Spend smarter.",
+          "Focused context means fewer tokens and sharper answers."
+        ]
+      ]
+    },
+    "does": {
+      "label": "What it does",
+      "items": [
+        "Reminds you at the right time and place",
+        "Builds sites and shops on your domain",
+        "Writes posts, tracks competitors, crunches data",
+        "Runs your projects and to-dos",
+        "Turns books into courses",
+        "Shops for you — pays only when you say yes"
+      ]
+    },
+    "steps": {
+      "label": "How it works",
+      "title": "Ready in 3 steps.",
+      "items": [
+        [
+          "Install.",
+          "One command on your computer or server."
+        ],
+        [
+          "Connect your AI.",
+          "Any model you already use."
+        ],
+        [
+          "Chat in Telegram.",
+          "That's it."
+        ]
+      ]
+    },
+    "yours": {
+      "label": "Why your data stays yours",
+      "title": "Your assistant lives with you.",
+      "lead": "Most AI assistants run in their company's cloud. Fractera runs on yours — your home computer, or a server you rent.",
+      "items": [
+        [
+          "Open code.",
+          "Anyone can check what it does."
+        ],
+        [
+          "Asks first.",
+          "Nothing is paid, posted or sent without your yes."
+        ],
+        [
+          "Your keys.",
+          "AI accounts and passwords stay with you."
+        ],
+        [
+          "Your memory.",
+          "See what it remembers. Edit or delete anytime."
+        ]
+      ]
+    },
+    "compare": {
+      "label": "Comparison",
+      "title": "Why not a hosted assistant?",
+      "cols": [
+        "",
+        "Fractera",
+        "Hosted assistants"
+      ],
+      "rows": [
+        [
+          "Your data",
+          "Stays with you",
+          "In their cloud"
+        ],
+        [
+          "Code",
+          "Open",
+          "Closed"
+        ],
+        [
+          "AI model",
+          "You pick",
+          "They pick"
+        ],
+        [
+          "Price",
+          "Free",
+          "Monthly fee"
+        ],
+        [
+          "Your topics",
+          "Each in its own space",
+          "One endless chat"
+        ],
+        [
+          "Access",
+          "Install today",
+          "Waitlist"
+        ]
+      ]
+    },
+    "faq": {
+      "label": "FAQ",
+      "items": [
+        [
+          "Do I need a server?",
+          "No. A home computer works. Use a server if you want it on 24/7."
+        ],
+        [
+          "Do I need to code?",
+          "No. One command to install, then just Telegram."
+        ],
+        [
+          "Which AI models work?",
+          "Claude Opus, Sonnet and Haiku with your Claude subscription, and OpenAI models with your own key for voice, translation and memory. Pick a different one for each kind of task."
+        ],
+        [
+          "What computer do I need?",
+          "8 GB RAM. 16 GB is better."
+        ],
+        [
+          "Can my team use it?",
+          "Yes. Shared work spaces with roles."
+        ],
+        [
+          "Is it really free?",
+          "Yes. You pay only for your AI model, and a server if you rent one."
+        ],
+        [
+          "What does Telegram see?",
+          "Your chat messages. Files and memory stay with you."
+        ]
+      ]
+    },
+    "final": {
+      "title": "Your assistant. Finally yours.",
+      "get": "Get Fractera free"
+    }
+  },
   "hello": {
     "wordmark": "Hello, Agentic World",
     "accent": "Agentic",

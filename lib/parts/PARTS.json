@@ -161,6 +161,7 @@
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/batch-bar.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/get-fractera.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/install-actions.client.tsx",
         "components/auth/access-gate.client.tsx",
         "components/request/pre-step-request.client.tsx",
@@ -325,6 +326,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/duo.tsx",
         "app/[lang]/(publicLayer)/blog/_components/post-hero.tsx",
         "app/[lang]/(publicLayer)/blog/_widgets/static/widget-static-blog-list/index.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starter-cover.tsx",
@@ -746,6 +748,8 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/get-fractera.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/hero.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/install-actions.client.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starters-view.tsx",
         "app/[lang]/_components/cookie-banner/cookie-banner.client.tsx",
@@ -1492,6 +1496,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/skeleton.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/sections-b.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-policy-analytics/index.tsx",
         "lib/content/text-set.tsx"
       ]
@@ -1589,6 +1594,10 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/get-fractera.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/hero.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/sections-a.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/sections-b.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-about.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/hello-cta.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/index.tsx",

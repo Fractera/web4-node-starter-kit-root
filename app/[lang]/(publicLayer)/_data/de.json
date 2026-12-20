@@ -1,13 +1,220 @@
 {
-  "title": "Fractera: Claude-Agenten in Telegram, die als Erste schreiben",
-  "description": "Stelle eine Aufgabe per Sprache oder Text: Der Agent erledigt sie und meldet sich selbst mit dem Ergebnis, erinnert dich zur richtigen Zeit am richtigen Ort. Websites, Posts, Berichte, Projekte. Kostenlos, Open Source.",
+  "title": "Fractera: dein persönlicher KI-Assistent in Telegram",
+  "description": "Fractera betreibt KI-Agenten auf deinem eigenen Computer oder Server und behält deine Geheimnisse für sich. Open Source, jedes KI-Modell, kostenlos.",
   "keywords": "",
   "body": [
     {
-      "kind": "widget-static-hello-agentic",
-      "bid": "hla00"
+      "kind": "widget-static-fractera-home",
+      "bid": "hm000"
     }
   ],
+  "home": {
+    "hero": {
+      "brand": "Fractera",
+      "badge": "Open Source",
+      "title": "Dein persönlicher KI-Assistent in Telegram",
+      "lead": "Fractera betreibt KI-Agenten auf deinem eigenen Computer oder Server und behält deine Geheimnisse für sich",
+      "get": "Fractera kostenlos holen",
+      "how": "So funktioniert es",
+      "facts": [
+        "Open Source",
+        "Deine Daten bleiben bei dir",
+        "Jedes KI-Modell",
+        "Kostenlos"
+      ]
+    },
+    "duo": {
+      "plan": [
+        "Plan",
+        "Stunde für Stunde"
+      ],
+      "deeds": [
+        "Aufgaben",
+        "was gerade läuft"
+      ],
+      "altPlan": "Der Bereich „Plan“ im persönlichen Hauptquartier: Claires Donnerstag Stunde für Stunde",
+      "altDeeds": "Der Bereich „Aufgaben“ im persönlichen Hauptquartier: was bei Claire gerade läuft",
+      "planSrc": "/home/duo/plan-en.webp",
+      "deedsSrc": "/home/duo/deeds-en.webp"
+    },
+    "benefits": {
+      "label": "Vorteile",
+      "items": [
+        [
+          "Deine Daten bleiben bei dir.",
+          "Andere Assistenten speichern deine Mails, deinen Kalender und deine Dateien in ihrer Cloud. Fractera läuft auf deinem eigenen Computer oder Server."
+        ],
+        [
+          "Kluges Gedächtnis. Kleinere KI-Rechnungen.",
+          "Fractera bringt ein eingebautes Gedächtnis mit. Es merkt sich, was wichtig ist, findet es in Sekunden und gibt der KI nur, was sie braucht. Bessere Antworten, weniger Tokens, mit dem ChatGPT- oder Claude-Abo, das du schon bezahlst."
+        ],
+        [
+          "Lebt in Telegram.",
+          "Schreib ihm oder schick eine Sprachnachricht. Jedes Thema bekommt einen eigenen Bereich in einer Telegram-Mini-App, die der Fractera-Agent nach der Installation anlegt. Dateien, Aufgaben und Notizen sind einen Tipp entfernt."
+        ],
+        [
+          "Kennt dich. Handelt für dich.",
+          "Er lernt deine Gewohnheiten, Menschen und Prioritäten kennen, hält für jede Aufgabe den richtigen Kontext bereit und erledigt Dinge, bevor du fragst."
+        ]
+      ]
+    },
+    "rhythm": {
+      "label": "Wie wir heute leben",
+      "title": "Deine besten Ideen halten sich an keine Bürozeiten.",
+      "lead": [
+        "Leben und Arbeit sind ein einziger Fluss geworden. Eine Idee kommt beim Spaziergang. Ein Deal kommt beim Abendessen voran. Der Einkauf steht direkt neben deinem nächsten Launch.",
+        "Fractera ist für diesen Rhythmus gebaut: Du wechselst in einer Sekunde und verlierst nie den Faden."
+      ],
+      "items": [
+        [
+          "Denk überall.",
+          "Sprich eine Idee beim Spaziergang durch. Wenn du dich hinsetzt, wartet sie geordnet auf dich."
+        ],
+        [
+          "Wechsle ohne Reibung.",
+          "Jedes Thema behält seinen eigenen Kontext. Rein, raus, und du machst genau dort weiter, wo du aufgehört hast."
+        ],
+        [
+          "Trag weniger im Kopf.",
+          "Er erinnert sich, damit du dich aufs Erschaffen konzentrieren kannst."
+        ],
+        [
+          "Gib klüger aus.",
+          "Fokussierter Kontext heißt weniger Tokens und schärfere Antworten."
+        ]
+      ]
+    },
+    "does": {
+      "label": "Was er kann",
+      "items": [
+        "Erinnert dich zur richtigen Zeit am richtigen Ort",
+        "Baut Websites und Shops auf deiner Domain",
+        "Schreibt Posts, beobachtet Wettbewerber, wertet Daten aus",
+        "Führt deine Projekte und To-dos",
+        "Macht aus Büchern Kurse",
+        "Kauft für dich ein und zahlt erst nach deinem Ja"
+      ]
+    },
+    "steps": {
+      "label": "So funktioniert es",
+      "title": "In 3 Schritten startklar.",
+      "items": [
+        [
+          "Installieren.",
+          "Ein Befehl auf deinem Computer oder Server."
+        ],
+        [
+          "Deine KI verbinden.",
+          "Jedes Modell, das du schon nutzt."
+        ],
+        [
+          "In Telegram schreiben.",
+          "Das war's."
+        ]
+      ]
+    },
+    "yours": {
+      "label": "Warum deine Daten bei dir bleiben",
+      "title": "Dein Assistent wohnt bei dir.",
+      "lead": "Die meisten KI-Assistenten laufen in der Cloud ihres Anbieters. Fractera läuft bei dir: auf deinem Computer zu Hause oder auf einem gemieteten Server.",
+      "items": [
+        [
+          "Offener Code.",
+          "Jeder kann prüfen, was er tut."
+        ],
+        [
+          "Fragt zuerst.",
+          "Nichts wird bezahlt, veröffentlicht oder gesendet ohne dein Ja."
+        ],
+        [
+          "Deine Schlüssel.",
+          "KI-Konten und Passwörter bleiben bei dir."
+        ],
+        [
+          "Dein Gedächtnis.",
+          "Sieh, was er sich merkt. Bearbeite oder lösche es jederzeit."
+        ]
+      ]
+    },
+    "compare": {
+      "label": "Vergleich",
+      "title": "Warum kein gehosteter Assistent?",
+      "cols": [
+        "",
+        "Fractera",
+        "Gehostete Assistenten"
+      ],
+      "rows": [
+        [
+          "Deine Daten",
+          "Bleiben bei dir",
+          "In ihrer Cloud"
+        ],
+        [
+          "Code",
+          "Offen",
+          "Geschlossen"
+        ],
+        [
+          "KI-Modell",
+          "Du wählst",
+          "Sie wählen"
+        ],
+        [
+          "Preis",
+          "Kostenlos",
+          "Monatsgebühr"
+        ],
+        [
+          "Deine Themen",
+          "Jedes in seinem eigenen Raum",
+          "Ein endloser Chat"
+        ],
+        [
+          "Zugang",
+          "Heute installieren",
+          "Warteliste"
+        ]
+      ]
+    },
+    "faq": {
+      "label": "FAQ",
+      "items": [
+        [
+          "Brauche ich einen Server?",
+          "Nein. Ein Computer zu Hause reicht. Nimm einen Server, wenn er rund um die Uhr laufen soll."
+        ],
+        [
+          "Muss ich programmieren können?",
+          "Nein. Ein Befehl zur Installation, danach nur noch Telegram."
+        ],
+        [
+          "Welche KI-Modelle funktionieren?",
+          "Claude Opus, Sonnet und Haiku mit deinem Claude-Abo, dazu Modelle von OpenAI mit deinem eigenen Schlüssel für Sprache, Übersetzung und Gedächtnis. Wähle für jede Art von Aufgabe ein anderes."
+        ],
+        [
+          "Welchen Computer brauche ich?",
+          "8 GB RAM. 16 GB sind besser."
+        ],
+        [
+          "Kann mein Team es nutzen?",
+          "Ja. Gemeinsame Arbeitsbereiche mit Rollen."
+        ],
+        [
+          "Ist es wirklich kostenlos?",
+          "Ja. Du zahlst nur für dein KI-Modell und einen Server, falls du einen mietest."
+        ],
+        [
+          "Was sieht Telegram?",
+          "Deine Chatnachrichten. Dateien und Gedächtnis bleiben bei dir."
+        ]
+      ]
+    },
+    "final": {
+      "title": "Dein Assistent. Endlich deiner.",
+      "get": "Fractera kostenlos holen"
+    }
+  },
   "hello": {
     "wordmark": "Hello, Agentic World",
     "accent": "Agentic",

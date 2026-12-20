@@ -1,13 +1,220 @@
 {
-  "title": "Fractera: Telegram'da size ilk yazan Claude ajanları",
-  "description": "Görevi sesle ya da yazıyla verin: ajan yapar, sonucu kendisi bildirir ve doğru zamanda, doğru yerde hatırlatır. Siteler, paylaşımlar, raporlar, projeler. Ücretsiz ve açık kaynak.",
+  "title": "Fractera: Telegram'da kişisel yapay zekâ asistanınız",
+  "description": "Fractera, yapay zekâ ajanlarını kendi bilgisayarınızda ya da sunucunuzda çalıştırır ve sırlarınızı saklar. Açık kaynak, her yapay zekâ modeli, ücretsiz.",
   "keywords": "",
   "body": [
     {
-      "kind": "widget-static-hello-agentic",
-      "bid": "hla00"
+      "kind": "widget-static-fractera-home",
+      "bid": "hm000"
     }
   ],
+  "home": {
+    "hero": {
+      "brand": "Fractera",
+      "badge": "Açık kaynak",
+      "title": "Telegram'da kişisel yapay zekâ asistanınız",
+      "lead": "Fractera, yapay zekâ ajanlarını kendi bilgisayarınızda ya da sunucunuzda çalıştırır ve sırlarınızı saklar",
+      "get": "Fractera'yı ücretsiz edinin",
+      "how": "Nasıl çalıştığını görün",
+      "facts": [
+        "Açık kaynak",
+        "Verileriniz sizde kalır",
+        "Her yapay zekâ modeli",
+        "Ücretsiz"
+      ]
+    },
+    "duo": {
+      "plan": [
+        "Plan",
+        "saat saat"
+      ],
+      "deeds": [
+        "İşler",
+        "şu anda olanlar"
+      ],
+      "altPlan": "Kişisel Karargâh'taki “Plan” bölümü: Claire'in perşembesi saat saat",
+      "altDeeds": "Kişisel Karargâh'taki “İşler” bölümü: Claire'in şu anda elinde olanlar",
+      "planSrc": "/home/duo/plan-en.webp",
+      "deedsSrc": "/home/duo/deeds-en.webp"
+    },
+    "benefits": {
+      "label": "Avantajlar",
+      "items": [
+        [
+          "Verileriniz sizde kalır.",
+          "Diğer asistanlar e-postanızı, takviminizi ve dosyalarınızı kendi bulutlarında tutar. Fractera kendi bilgisayarınızda ya da sunucunuzda çalışır."
+        ],
+        [
+          "Akıllı hafıza. Daha küçük yapay zekâ faturaları.",
+          "Fractera yerleşik bir hafızayla gelir. Önemli olanı hatırlar, saniyeler içinde bulur ve yapay zekâya yalnızca ihtiyacı olanı verir. Daha iyi yanıtlar, daha az token, zaten ödediğiniz ChatGPT ya da Claude aboneliğiyle."
+        ],
+        [
+          "Telegram'da yaşar.",
+          "Ona yazın ya da sesli mesaj gönderin. Her konu, Fractera ajanının kurulumdan hemen sonra oluşturduğu Telegram mini uygulamasında kendi bölümünü alır. Dosyalar, görevler ve notlar bir dokunuş uzağınızda."
+        ],
+        [
+          "Sizi tanır. Sizin için harekete geçer.",
+          "Alışkanlıklarınızı, insanlarınızı ve önceliklerinizi öğrenir, her görev için doğru bağlamı tutar ve siz istemeden işleri halleder."
+        ]
+      ]
+    },
+    "rhythm": {
+      "label": "Bugün nasıl yaşıyoruz",
+      "title": "En iyi fikirleriniz mesai saati tanımaz.",
+      "lead": [
+        "Hayat ve iş tek bir akışa dönüştü. Bir fikir yürüyüşte gelir. Bir anlaşma akşam yemeğinde ilerler. Market listesi bir sonraki lansmanınızın hemen yanında durur.",
+        "Fractera bu ritim için yapıldı: bir saniyede konu değiştirir, ipin ucunu hiç kaçırmazsınız."
+      ],
+      "items": [
+        [
+          "Her yerde düşünün.",
+          "Bir fikri yürürken sesli konuşarak geliştirin. Masaya oturduğunuzda düzenlenmiş hâlde sizi bekler."
+        ],
+        [
+          "Zahmetsizce geçiş yapın.",
+          "Her konu kendi bağlamını korur. Girin, çıkın, tam kaldığınız yerden devam edin."
+        ],
+        [
+          "Kafanızda daha az taşıyın.",
+          "O hatırlar, siz de üretmeye odaklanırsınız."
+        ],
+        [
+          "Daha akıllıca harcayın.",
+          "Odaklı bağlam, daha az token ve daha isabetli yanıtlar demektir."
+        ]
+      ]
+    },
+    "does": {
+      "label": "Neler yapar",
+      "items": [
+        "Size doğru zamanda ve doğru yerde hatırlatır",
+        "Alan adınızda siteler ve mağazalar kurar",
+        "Gönderi yazar, rakipleri izler, veri analiz eder",
+        "Projelerinizi ve yapılacaklarınızı yürütür",
+        "Kitapları kurslara dönüştürür",
+        "Sizin için alışveriş yapar, yalnızca siz evet dediğinizde öder"
+      ]
+    },
+    "steps": {
+      "label": "Nasıl çalışır",
+      "title": "3 adımda hazır.",
+      "items": [
+        [
+          "Kurun.",
+          "Bilgisayarınızda ya da sunucunuzda tek bir komut."
+        ],
+        [
+          "Yapay zekânızı bağlayın.",
+          "Zaten kullandığınız herhangi bir model."
+        ],
+        [
+          "Telegram'da yazışın.",
+          "Hepsi bu."
+        ]
+      ]
+    },
+    "yours": {
+      "label": "Verileriniz neden sizde kalır",
+      "title": "Asistanınız sizinle yaşar.",
+      "lead": "Çoğu yapay zekâ asistanı kendi şirketinin bulutunda çalışır. Fractera ise sizin tarafınızda çalışır: evdeki bilgisayarınızda ya da kiraladığınız bir sunucuda.",
+      "items": [
+        [
+          "Açık kod.",
+          "Ne yaptığını herkes kontrol edebilir."
+        ],
+        [
+          "Önce sorar.",
+          "Sizin onayınız olmadan hiçbir şey ödenmez, yayınlanmaz ya da gönderilmez."
+        ],
+        [
+          "Anahtarlarınız.",
+          "Yapay zekâ hesapları ve parolalar sizde kalır."
+        ],
+        [
+          "Hafızanız.",
+          "Neyi hatırladığını görün. İstediğiniz zaman düzenleyin ya da silin."
+        ]
+      ]
+    },
+    "compare": {
+      "label": "Karşılaştırma",
+      "title": "Neden barındırılan bir asistan değil?",
+      "cols": [
+        "",
+        "Fractera",
+        "Barındırılan asistanlar"
+      ],
+      "rows": [
+        [
+          "Verileriniz",
+          "Sizde kalır",
+          "Onların bulutunda"
+        ],
+        [
+          "Kod",
+          "Açık",
+          "Kapalı"
+        ],
+        [
+          "Yapay zekâ modeli",
+          "Siz seçersiniz",
+          "Onlar seçer"
+        ],
+        [
+          "Fiyat",
+          "Ücretsiz",
+          "Aylık ücret"
+        ],
+        [
+          "Konularınız",
+          "Her biri kendi alanında",
+          "Bitmeyen tek bir sohbet"
+        ],
+        [
+          "Erişim",
+          "Bugün kurun",
+          "Bekleme listesi"
+        ]
+      ]
+    },
+    "faq": {
+      "label": "Sık sorulan sorular",
+      "items": [
+        [
+          "Sunucuya ihtiyacım var mı?",
+          "Hayır. Evdeki bir bilgisayar yeterli. 7/24 açık kalmasını istiyorsanız bir sunucu kullanın."
+        ],
+        [
+          "Kod yazmayı bilmem gerekir mi?",
+          "Hayır. Kurulum için tek bir komut, sonrası yalnızca Telegram."
+        ],
+        [
+          "Hangi yapay zekâ modelleri çalışır?",
+          "Claude aboneliğinizle Claude Opus, Sonnet ve Haiku; kendi anahtarınızla da ses, çeviri ve hafıza için OpenAI modelleri. Her görev türü için farklı bir model seçin."
+        ],
+        [
+          "Nasıl bir bilgisayar gerekir?",
+          "8 GB RAM. 16 GB daha iyi."
+        ],
+        [
+          "Ekibim kullanabilir mi?",
+          "Evet. Rollerle paylaşılan çalışma alanları."
+        ],
+        [
+          "Gerçekten ücretsiz mi?",
+          "Evet. Yalnızca yapay zekâ modelinize ve kiralarsanız bir sunucuya ödersiniz."
+        ],
+        [
+          "Telegram ne görür?",
+          "Sohbet mesajlarınızı. Dosyalar ve hafıza sizde kalır."
+        ]
+      ]
+    },
+    "final": {
+      "title": "Asistanınız. Sonunda sizin.",
+      "get": "Fractera'yı ücretsiz edinin"
+    }
+  },
   "hello": {
     "wordmark": "Hello, Agentic World",
     "accent": "Agentic",

@@ -1,0 +1,74 @@
+/* The screen «Two apps» as it stands on projects.fractera.ai (Fractera/fractera-projects d64508e, landing.module.css: .sky2, .screen
+   stars, «screen 2: two phones, a small overlap, a callout over each», its phone and touch sizes), moved to the home (Roma, Telegram
+   1228). The phones are the home's RealPhone, itself Projects' Phone 1:1: their sizes go in through its variables. */
+
+/* the band: Projects' second sky with its stars */
+.sky {
+  background:
+    radial-gradient(62rem 40rem at 30% 50%, rgb(110 74 255 / 0.6), transparent 70%),
+    linear-gradient(#0d1140, #171a5c);
+}
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 14%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 21% 71%, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 34% 33%, #ffd9a4, transparent),
+    radial-gradient(1.2px 1.2px at 47% 88%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 58% 9%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 69% 52%, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 81% 24%, #ffd9a4, transparent),
+    radial-gradient(1.2px 1.2px at 92% 79%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 14% 44%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 76% 93%, #fff, transparent);
+}
+
+/* the two phones and their caption, centred under them */
+.duoBox { min-width: 0; }
+.duo { position: relative; display: flex; justify-content: center; padding-top: 6.25rem; min-width: 0; }
+.stage { flex: 0 0 19rem; min-height: 42rem; }
+.stage + .stage { margin-left: -3.5rem; z-index: 2; }
+.left { --ry: 25deg; --rz: -6deg; }
+.right { --ry: -25deg; --rz: 6deg; }
+.calloutL { top: 2.5rem; height: 5rem; right: calc(50% + 7.75rem); width: 13.5rem; }
+.calloutR { top: 2.5rem; height: 5rem; left: calc(50% + 7.75rem); width: 9.5rem; }
+.duoCap { margin: 38px 0 0; text-align: center; font-size: 0.875rem; color: #dcd8f3; opacity: 0.8; }
+
+/* the screens: the node panel under the island (Projects' .shot), the Personal HQ over the whole glass */
+.shot { position: absolute; left: 0; top: 6.5%; width: 100%; height: 93.5%; object-fit: cover; object-position: top; }
+.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* the dots stand on the bezels of the tilted phones (measured at 1440) */
+@media (min-width: 68.01rem) { .calloutL, .calloutR { height: calc(5rem + 36px); } }
+
+/* desktop motion, only when the island switched it on: the phones rise once when the screen comes into the middle of the window */
+@media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .sky[data-motion="on"][data-live] .stage [data-block="hm104"] { animation: phoneIn 1.2s cubic-bezier(0.2, 0.72, 0.2, 1) both; }
+}
+@keyframes phoneIn { from { translate: 0 3rem; scale: 0.94; } to { translate: 0 0; scale: 1; } }
+
+/* mobile and touch: a finished picture */
+@media (hover: none), (max-width: 68rem) {
+  .duoBox { order: 2; }
+  .stage {
+    flex-basis: 14.5rem; min-height: 31rem;
+    --pw: 14.5rem; --pr: 42px; --br: 40px; --bp: 7px; --gr: 33px; --ih: 19px; --it: 7px;
+    --edge: inset 0 0 0 1.5px rgb(255 255 255 / 0.5), 3px 3px 0 #4b5064, 0 1.6rem 2.6rem rgb(0 0 0 / 0.45);
+  }
+  .left { --ry: 17deg; --rz: -4deg; }
+  .right { --ry: -17deg; --rz: 4deg; }
+}
+@media (max-width: 44rem) {
+  .stage { flex-basis: 11.5rem; min-height: 27rem; --pw: 11.5rem; --pr: 34px; --br: 32px; --bp: 5px; --gr: 27px; --ih: 14px; --it: 6px; --plate: none; }
+  .stage + .stage { margin-left: -1.5rem; }
+  .calloutL, .calloutR { height: calc(5rem + 14px); }
+  .calloutL { right: calc(50% + 4rem); width: calc(50% - 4rem); }
+  .calloutR { left: calc(50% + 4rem); width: calc(50% - 4rem); }
+}
+@media (max-width: 23rem) {
+  .stage { flex-basis: 10rem; --pw: 10rem; }
+}

@@ -112,6 +112,18 @@
         ]
       ]
     },
+    "apps": {
+      "kicker": "İki uygulama",
+      "title": "Pult ve Kişisel Karargâh",
+      "how": "Düğümünüzün Telegram'da iki uygulaması var. Kişisel Karargâh projeleri yürütür: işler, siteler ve uygulamalar. Pult sunucuyu yönetir: abonelikler, yük, ajanların soruları. Ayrıca çekirdeğin ajanları Pult üzerinden Kişisel Karargâh'ın çalışmasını dışarıdan izler: işlerin nasıl gittiğini değerlendirir, yapay zekâ isteklerinin nerede daha ucuz ve daha isabetli olabileceğini bulur.",
+      "gain": "Tek bir Pult, farklı kişilerin birkaç Kişisel Karargâh'ını aynı anda göz önünde tutar: her çalışan ve her aile üyesi için bir tane, her birinin kendi hayatı var. Tek bir bilgisayarda bunlardan bine kadar olabilir.",
+      "recipe": "\"Kiraz\" kafenin Kişisel Karargâh'ında satın almaları, vardiyaları ve siparişleri yönetirsiniz; Pult da yapay zekâ isteklerinin nerede daha ucuza gelebileceğini fark eder ve düzeltmeyi önerir.",
+      "caption": "Solda Pult, sağda bir Kişisel Karargâh. Örnek veriler.",
+      "pult": "Sunucunuzun Pult'u",
+      "hq": "Kişisel Karargâh",
+      "altCore": "Telegram mini uygulamasında düğüm paneli",
+      "altHq": "Telegram'da Kişisel Karargâh'ın \"Projeler\" ekranı, örnek veriler"
+    },
     "rhythm": {
       "label": "Bugün nasıl yaşıyoruz",
       "title": "En iyi fikirleriniz mesai saati tanımaz.",

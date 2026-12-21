@@ -23,6 +23,8 @@ export type HomeWords = {
   content: StepWords
   proactive: StepWords
   talk: StepWords
+  /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
+  apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
   benefits: { label: string; items: Pair[] }
   rhythm: { label: string; title: string; lead: string[]; items: Pair[] }
   does: { label: string; items: string[] }
@@ -50,6 +52,7 @@ const EMPTY: HomeWords = {
   content: STEP,
   proactive: STEP,
   talk: STEP,
+  apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
   does: { label: "", items: [] },

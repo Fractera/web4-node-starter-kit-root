@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
 import { Compare, Final, Questions, Steps, Yours } from "./sections-b"
-import { Content, Matter, Proactive, Site, Talk } from "./sections-c"
+import { Apps, Content, Matter, Proactive, Site, Talk } from "./sections-c"
 import { homeWords } from "./words"
 import s from "./home.module.css"
 
@@ -21,6 +21,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Proactive w={w} />
       <Talk lang={lang} w={w} />
       <Benefits w={w} />
+      <Apps lang={lang} w={w} />
       <Rhythm w={w} />
       <Does w={w} />
       <Steps w={w} />

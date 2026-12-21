@@ -112,6 +112,18 @@
         ]
       ]
     },
+    "apps": {
+      "kicker": "Two apps",
+      "title": "The Pult and the Personal HQ",
+      "how": "Your node has two apps in Telegram. The Personal HQ runs projects: matters, sites and apps. The Pult runs the server: subscriptions, load, the agents' questions. Through the Pult the core's agents also watch the Personal HQ at work from the side: they judge how the matters are going and find where AI requests could cost less and hit closer.",
+      "gain": "One Pult keeps several Personal HQs of different people in view at once: one for every employee and family member, each with a life of its own. A single computer can hold up to a thousand of them.",
+      "recipe": "in the Personal HQ of the Cherry café you run its purchasing, shifts and orders, and the Pult notices where its AI requests could cost less and suggests the fix.",
+      "caption": "Left, the Pult; right, a Personal HQ. Sample data.",
+      "pult": "Your server's Pult",
+      "hq": "Personal HQ",
+      "altCore": "The node panel of the Telegram Mini App",
+      "altHq": "The Projects screen of the Personal HQ in Telegram, sample data"
+    },
     "rhythm": {
       "label": "How we live now",
       "title": "Your best ideas don't keep office hours.",

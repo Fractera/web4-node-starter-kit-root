@@ -3,8 +3,11 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, 5 the proactive mode — each with the duo of phones until its own
 // picture («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, Route, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, Route, Smartphone, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { AppsDuo } from "./apps-duo"
+import a from "./apps-duo.module.css"
+import { AppsMotion } from "./apps-motion.client"
 import { Cherry } from "./cherry"
 import { Duo } from "./duo"
 import { AnatomyScene, ForkScene } from "./scenes.client"
@@ -53,6 +56,18 @@ export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
     <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgViolet)} side="l">
       <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
       <Copy labels={w.screens} step={w.talk} icon={<Route />} />
+    </StepScreen>
+  )
+}
+
+/** «Two apps» — Projects' second screen moved whole (Roma, Telegram 1228), after the benefits; its words tell what the Pult does beyond the
+ *  server: it watches the Personal HQs of several people from the side, judges the work and finds cheaper AI requests. */
+export function Apps({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="two-apps" addr={["hs700", "hs701"]} band={cn(h.sec, a.sky)} side="l">
+      <AppsDuo lang={lang} w={w.apps} />
+      <Copy labels={w.screens} step={w.apps} icon={<Smartphone />} />
+      <AppsMotion id="two-apps" />
     </StepScreen>
   )
 }

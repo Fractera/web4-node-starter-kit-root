@@ -21,6 +21,7 @@ export function markdown(lang: string): string {
     ...[w.matter, w.site, w.content, w.proactive, w.talk].flatMap(screen),
     `## ${w.benefits.label}`, "",
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),
+    ...screen(w.apps), w.apps.caption ?? "", "",
     `## ${w.rhythm.title}`, "",
     ...w.rhythm.lead.flatMap((p) => [p, ""]),
     ...pairs(w.rhythm.items), "",

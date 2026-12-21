@@ -112,6 +112,18 @@
         ]
       ]
     },
+    "apps": {
+      "kicker": "Dos aplicaciones",
+      "title": "El Pult y el Cuartel personal",
+      "how": "Su nodo tiene dos aplicaciones en Telegram. El Cuartel personal lleva los proyectos: asuntos, sitios y aplicaciones. El Pult gestiona el servidor: suscripciones, carga, las preguntas de los agentes. Además, a través del Pult los agentes del núcleo observan desde fuera cómo trabaja el Cuartel personal: valoran cómo van los asuntos y encuentran dónde las peticiones a la IA pueden costar menos y acertar más.",
+      "gain": "Un solo Pult vigila a la vez varios Cuarteles personales de distintas personas: uno para cada empleado y cada miembro de la familia, cada uno con su propia vida. Un solo ordenador puede alojar hasta mil.",
+      "recipe": "en el Cuartel personal de la cafetería «Cereza» lleva las compras, los turnos y los pedidos, y el Pult detecta dónde sus peticiones a la IA podrían costar menos y propone el cambio.",
+      "caption": "A la izquierda, el Pult; a la derecha, un Cuartel personal. Datos de ejemplo.",
+      "pult": "El Pult de su servidor",
+      "hq": "Cuartel personal",
+      "altCore": "El panel del nodo en la mini app de Telegram",
+      "altHq": "La pantalla «Proyectos» del Cuartel personal en Telegram, datos de ejemplo"
+    },
     "rhythm": {
       "label": "Cómo vivimos hoy",
       "title": "Tus mejores ideas no tienen horario de oficina.",

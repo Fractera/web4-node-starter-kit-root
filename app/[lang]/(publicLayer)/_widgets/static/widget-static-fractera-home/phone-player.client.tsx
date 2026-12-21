@@ -284,11 +284,12 @@ export function PhonePlayer({ index, words, hold = false, onDone, onClock, shown
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the language's data never changes on a page
   }, [index, calm, hold])
 
-  // off the screen the playing stands still; back on it, it goes on (or starts, if this scene was never seen)
+  // off the screen the playing stands still; back on it, it goes on (or starts, if this scene was never seen). A scene that has not
+  // started yet is never paused: its first wait would stand still for good
   useEffect(() => {
     const slot = playing.current
     if (!slot) return
-    if (!seen) slot.run.pause()
+    if (!seen) { if (slot.started) slot.run.pause() }
     else if (slot.started) slot.run.resume()
     else slot.start()
   }, [seen])

@@ -1,0 +1,72 @@
+"use client"
+// @local — the life of the scene «Вишня» (cherry.tsx), Design's own island for one scene (Fractera/fractera-design 1b2170c,
+// home-island.client.tsx; Roma on Design, 594: «анимация срабатывает только тогда когда курсор мыши попадает на изображение»; 611, 613:
+// what goes with the phone flies in on the first hover and stays). A computer only: while the pointer is over the picture the scene is
+// `live` (the phone leans to it, the button is pressed) and, once and for good, `fly`; while the page scrolls `.dp` carries `roll` and
+// nothing starts. A phone, a calm setting or no script: cherry.css hides nothing and everything simply stands in its place.
+import { useEffect } from "react"
+
+const DESK = "(hover: hover) and (min-width: 68.01rem)"
+
+export function CherryLife() {
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".dp[data-cherry]")
+    const s = root?.querySelector<HTMLElement>(".s")
+    const v = s?.querySelector<HTMLElement>(".v")
+    if (!root || !s || !v) return
+    if (!matchMedia(DESK).matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let rest = 0
+    let scrolling = false
+    let at: [number, number] | null = null
+    const wake = () => s.classList.add("live", "fly")
+    const calmDown = () => { s.classList.remove("live"); s.style.setProperty("--mx", "0"); s.style.setProperty("--my", "0") }
+    // the picture under the last place of the pointer, not `:hover` — it is stale when the page moved under a still pointer
+    const settle = () => {
+      clearTimeout(rest)
+      scrolling = false
+      root.classList.remove("roll")
+      const under = at && document.elementFromPoint(at[0], at[1])?.closest(".v")
+      if (under === v) wake()
+      else calmDown()
+    }
+    const onScroll = () => {
+      if (!scrolling) { root.classList.add("roll"); s.classList.remove("live") }
+      scrolling = true
+      clearTimeout(rest)
+      rest = window.setTimeout(settle, 150)
+    }
+    const onWhere = (e: PointerEvent) => { at = [e.clientX, e.clientY] }
+    const onEnter = () => { if (!scrolling) wake() }
+    const onLeave = () => { if (!scrolling) calmDown() }
+    // The lean is counted as on Design, where this picture stands on the left half of the window: the same angles under the same place
+    // of the pointer over the picture (its middle gives −592 / the window's width, −0.41 at 1440). Counted from the window's middle as
+    // there, the phone on this right-hand side would turn the other way and carry its pages to the window's edge.
+    const onMove = (e: PointerEvent) => {
+      if (scrolling) return
+      wake()
+      const r = v.getBoundingClientRect()
+      s.style.setProperty("--mx", ((2 * (e.clientX - (r.left + r.width / 2)) - 592) / innerWidth).toFixed(3))
+      s.style.setProperty("--my", ((e.clientY / innerHeight - 0.5) * 2).toFixed(3))
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("scrollend", settle)
+    window.addEventListener("pointermove", onWhere, { passive: true })
+    v.addEventListener("pointerenter", onEnter)
+    v.addEventListener("pointerleave", onLeave)
+    v.addEventListener("pointermove", onMove, { passive: true })
+    return () => {
+      clearTimeout(rest)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("scrollend", settle)
+      window.removeEventListener("pointermove", onWhere)
+      v.removeEventListener("pointerenter", onEnter)
+      v.removeEventListener("pointerleave", onLeave)
+      v.removeEventListener("pointermove", onMove)
+      root.classList.remove("roll")
+      s.classList.remove("live")
+      s.style.removeProperty("--mx")
+      s.style.removeProperty("--my")
+    }
+  }, [])
+  return null
+}

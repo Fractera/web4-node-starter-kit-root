@@ -42,13 +42,13 @@ export function SceneStage({ caption, children }: { caption?: string; children: 
   )
 }
 
-/** `addr` — the highlight addresses of the section and of its grid (`data-block`). */
-type Screen = { id: string; addr: [section: string, inner: string]; band: string; side: "l" | "r"; children: ReactNode }
+/** `addr` — the highlight addresses of the section and of its grid (`data-block`); `day` — the words in dark ink for a light band. */
+type Screen = { id: string; addr: [section: string, inner: string]; band: string; side: "l" | "r"; day?: boolean; children: ReactNode }
 
 /** One step screen: a band of the home, Projects' grid inside, the picture on the left («l») or on the right («r»). */
-export function StepScreen({ id, addr, band, side, children }: Screen) {
+export function StepScreen({ id, addr, band, side, day, children }: Screen) {
   return (
-    <section data-block={addr[0]} id={id} className={cn(band, s.screen, side === "l" ? s.sl : s.sr)}>
+    <section data-block={addr[0]} id={id} className={cn(band, s.screen, side === "l" ? s.sl : s.sr, day && s.day)}>
       <div data-block={addr[1]} className={s.inner}>{children}</div>
     </section>
   )

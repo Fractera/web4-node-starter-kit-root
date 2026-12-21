@@ -16,7 +16,7 @@ export function FracteraHome({ lang }: { lang: string }) {
     <div data-block="hm001" className={cn("dark", s.page)}>
       <Hero lang={lang} w={w} />
       <Matter lang={lang} w={w} />
-      <Site w={w} />
+      <Site lang={lang} w={w} />
       <Content w={w} />
       <Proactive w={w} />
       <Talk lang={lang} w={w} />

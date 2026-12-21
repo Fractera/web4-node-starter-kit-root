@@ -18,12 +18,19 @@ core's main agent through this repository while root's Claude account was at its
   the centre, a trip's sheet after it). Claire's day: `public/home/film/` (`day`, `scenes`, `snippets`, `ui` in ru and en; every other
   language watches the English film), read by `film-data.ts` on the server and fetched by the browser; its pictures `public/geochron/`.
 - `sections-c.tsx` — Roma's screens 2–6 (Telegram 1106, 1108, 1110), right after the hero: «What a matter is made of» (Projects' screen
-  whole, its scene `AnatomyScene`), your own site or Telegram app, content with AI, the proactive mode (these three keep the duo of phones
-  until their own picture: «анимация позже»), «talk the way you like» (Projects' scene «Each matter gets its own model», `ForkScene`).
+  whole, its scene `AnatomyScene`), your own site or Telegram app (Design's scene «Вишня», below), content with AI, the proactive mode
+  (these two keep the duo of phones until their own picture: «анимация позже»), «talk the way you like» (Projects' scene «Each matter gets its own model», `ForkScene`).
   Their parts are Projects' own (`screens.tsx`, `screens.module.css`: Copy, Recipe, SceneStage from Fractera/fractera-projects d64508e);
   the scenes are the tool `_tools/phone-film` taken whole from Projects (`source` in its card), fed by `scenes.client.tsx` with their
   ru/en scenarios and the pictures of `public/film/fractera-anatomy` and `public/film/fractera-routing`. Words: `home.screens`,
   `home.matter`, `home.site`, `home.content`, `home.proactive`, `home.talk` in all nine languages.
+- `cherry.tsx`, `cherry.client.tsx`, `cherry.css`, `cherry-html.ts` — the third screen's picture (Roma, Telegram 1136, 1150: «целиком … без
+  изменений»): Design's scene «Вишня» (design.fractera.ai, #dp-approve: the coffee shop's Mini App phone, its approve button, the three
+  pages that fly out of it) taken from the live page as it is — the picture's HTML in ru and en (other languages show en), every rule
+  that touches it in its order with its @media, Design's wrappers `.dp › .s.l.day › .in` so the rules hold unchanged, its fonts and
+  pictures in `public/home/cherry/` (all CC0 or public domain, `img/SOURCE.json`). The screen stands on Design's warm day ground
+  (`.bgDay`) with its words in Design's dark ink (`StepScreen day`). On a computer the pages fly in when the pointer first comes over
+  the picture and stay, the phone leans to it as on Design; a phone, a calm setting or no script — everything simply stands.
 - `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
   Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage
   JSON-LD is the machine copy of the visible words); the comparison is shadcn's `Table`.

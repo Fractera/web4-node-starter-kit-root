@@ -28,6 +28,18 @@
 .bgNight { background: linear-gradient(var(--night-b), var(--night-a)); }
 .bgViolet { background: radial-gradient(90% 80% at 30% 40%, var(--violet-a) 0%, var(--violet-b) 65%); }
 .bgDeep { background: var(--night-a); }
+/* Design's warm day ground (its story's `.s.day`, how.css of Fractera/fractera-design 1b2170c), for the scene «Вишня» of the third screen:
+   the scene was drawn for it — its dark pages need the light behind them, its shadows are warm. The glow stands behind the picture: on
+   the right on a computer, low in the single column; the grain is Design's own. */
+.bgDay {
+  --hx: 72%;
+  --hy: 50%;
+  --hs: 37% 60%;
+  background: radial-gradient(var(--hs) at var(--hx) var(--hy), rgb(255 255 240 / 0.95), transparent), linear-gradient(#ffca86, #ffe4b6);
+}
+.bgDay::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/home/cherry/img/grain.png) 0 0 / 90px auto; opacity: 0.5; pointer-events: none; }
+@media (max-width: 68rem) { .bgDay { --hx: 50%; --hy: 74%; --hs: 80% 24%; } }
+@media (max-width: 44rem) { .bgDay { --hy: 78%; --hs: 92% 20%; } }
 
 /* ───────── the first screen ───────── */
 .hero { padding-top: clamp(48px, 5vw, 80px); }

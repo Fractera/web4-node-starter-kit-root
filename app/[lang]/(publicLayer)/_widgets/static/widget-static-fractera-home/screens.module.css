@@ -50,6 +50,12 @@
 }
 .tile svg { width: 1.1rem; height: 1.1rem; }
 
+/* a light band (the third screen on Design's day ground): the words in Design's own dark ink, as its day scenes write them */
+.day { --hd: #2b0f16; --tx: #4b2a30; }
+.day .kicker { color: var(--hd); }
+.day .tile { background: rgb(43 15 22 / 0.08); color: #b3122f; }
+.day .cap { opacity: 1; }
+
 /* ───────── the recipe card: «For example, you…» in a hand font ───────── */
 .recipe {
   margin-top: 1.75rem;

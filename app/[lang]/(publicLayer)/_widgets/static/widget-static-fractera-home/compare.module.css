@@ -1,0 +1,45 @@
+/* Projects' honest comparison with Claude Duet, as it is (Fractera/fractera-projects d64508e, landing.module.css «7 · comparison»):
+   the kicker and the heading beside two paragraphs, three cream cards fanned a little — Duet, «the same», Fractera — each point with
+   its round sign, the source of the facts under them. Only the band behind it is the home's own (Roma, Telegram 1158: the page keeps
+   its look), so the words take the home's light ink. */
+.cmp { --hd: #ffffff; --tx: #dcd8f3; --gold: #ffd9a4; --red: #b3122f; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 4.5vw, 72px); align-items: start; }
+.kicker { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.97rem; font-weight: 560; color: var(--tx); }
+.tile { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.65rem; background: rgb(255 255 255 / 0.12); color: var(--gold); flex: none; }
+.tile svg { width: 1.1rem; height: 1.1rem; }
+/* the heading takes the page's Geologica, as on Projects: the H2 primitive would bring this element's theme font */
+.h3 { font-family: inherit; font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 740; line-height: 1.04; letter-spacing: -0.038em; color: var(--hd); margin: 1rem 0 0; text-wrap: balance; }
+.text { display: grid; gap: 1rem; }
+.body { font-family: inherit; font-size: 1.0938rem; line-height: 1.62; font-weight: 350; letter-spacing: -0.003em; color: var(--tx); margin: 0; text-wrap: pretty; }
+
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 70rem; margin: 3.5rem auto 0; align-items: start; }
+.card { padding: 1.5rem; border-radius: 26px; color: #2b0f16; background: #fffaf0; box-shadow: 0 1.6rem 3.5rem rgb(0 0 0 / 0.35); }
+.card ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.card li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 0; border-top: 1px solid rgb(43 15 22 / 0.12); }
+.mark { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; }
+.mark svg { width: 16px; height: 16px; stroke-width: 3; }
+.mark[data-sign="+"] { color: #12804a; background: #d9f5e3; }
+.mark[data-sign="-"] { color: #c01f36; background: #fde0de; }
+.mark[data-sign="="] { color: #6a5570; background: #ebe4ee; }
+.point { display: flex; flex-direction: column; gap: 0.2rem; }
+.point b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.point span { font-size: 14.8px; line-height: 1.45; color: #5d4048; }
+.tag { margin: 0; font-size: 0.8rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.name { margin: 0.25rem 0 0; font-size: 26px; font-weight: 740; letter-spacing: -0.03em; }
+.duet { rotate: -1.2deg; }
+.ours { rotate: 1.2deg; }
+.source { margin: 1.75rem 0 0; text-align: center; font-size: 0.86rem; color: var(--tx); opacity: 0.85; }
+.note { margin: 0.5rem auto 0; max-width: 46rem; text-align: center; font-size: 0.86rem; color: var(--tx); opacity: 0.7; text-wrap: balance; }
+
+@media (max-width: 899px) {
+  .fan { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-top: 2rem; }
+  .duet, .ours { rotate: 0deg; }
+}
+@media (hover: none), (max-width: 68rem) {
+  .head { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+@media (max-width: 44rem) {
+  .h3 { font-size: clamp(1.875rem, 8.6vw, 2.375rem); }
+  .body { font-size: 1.0625rem; }
+}

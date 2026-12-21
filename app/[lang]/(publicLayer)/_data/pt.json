@@ -1,7 +1,7 @@
 {
-  "title": "Fractera: seu assistente pessoal de IA no Telegram",
-  "description": "A Fractera roda agentes de IA no seu próprio computador ou servidor e guarda os seus segredos. Código aberto, qualquer modelo de IA, grátis.",
-  "keywords": "",
+  "title": "Agente de IA proativo no Telegram com Claude Code — Fractera",
+  "description": "Como o Claude Duet, mas privado e econômico: um agente de IA com Claude Code vive no seu computador e cuida das suas tarefas pelo Telegram — lembra, planeja, executa e cria apps.",
+  "keywords": "agente de IA no Telegram, agente de IA proativo, Claude Code, alternativa ao Claude Duet, assistente de IA privado, agente de IA auto-hospedado, automação no Telegram, Telegram Mini App, assistente pessoal de IA",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Código aberto",
       "title": "Seu assistente pessoal de IA no Telegram",
-      "lead": "A Fractera roda agentes de IA no seu próprio computador ou servidor e guarda os seus segredos",
+      "lead": "Como o Claude Duet, mas privado e econômico: o agente vive no seu computador e só chama o modelo forte onde não há outro jeito",
       "get": "Obtenha grátis",
-      "how": "Veja como funciona",
+      "compare": "Comparar com o Claude Duet",
       "github": "Código-fonte no GitHub",
       "facts": [
         "Código aberto",
         "Seus dados continuam seus",
-        "Qualquer modelo de IA",
+        "Modelos de IA da Anthropic",
+        "Telegram Mini App",
         "Grátis"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Comparação",
-      "title": "Por que não um assistente hospedado?",
-      "cols": [
-        "",
-        "Fractera",
-        "Assistentes hospedados"
+      "kicker": "Uma comparação honesta",
+      "title": "Claude Duet e os projetos da Fractera",
+      "text": [
+        "Os dois rodam no Claude e os dois escrevem para você primeiro. Com o Duet é mais fácil começar: você abre o app e trabalha. Com a Fractera, mais coisas ficam nas suas mãos: qual modelo cuida de cada tarefa, o que fica ao lado dela e quanto ela gasta.",
+        "Cada um tem prós e contras, e aqui estão lado a lado."
       ],
-      "rows": [
-        [
-          "Seus dados",
-          "Ficam com você",
-          "Na nuvem deles"
-        ],
-        [
-          "Código",
-          "Aberto",
-          "Fechado"
-        ],
-        [
-          "Modelo de IA",
-          "Você escolhe",
-          "Eles escolhem"
-        ],
-        [
-          "Preço",
-          "Grátis",
-          "Mensalidade"
-        ],
-        [
-          "Seus assuntos",
-          "Cada um no seu espaço",
-          "Um chat sem fim"
-        ],
-        [
-          "Acesso",
-          "Instale hoje",
-          "Lista de espera"
+      "source": "Sobre o Duet: claude.com/product/claude-duet, lido em 16/12/2026.",
+      "note": "Claude, Claude Code e Claude Duet são da Anthropic. A Fractera é um projeto independente de código aberto, sem vínculo com a Anthropic.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "Um serviço pronto",
+        "items": [
+          [
+            "+",
+            "Começo fácil",
+            "Abra o app e trabalhe, nada para instalar."
+          ],
+          [
+            "+",
+            "Computador na nuvem",
+            "Sempre ligado, mesmo com o seu notebook fechado."
+          ],
+          [
+            "+",
+            "Marca forte",
+            "Por trás está a Anthropic, que dispensa apresentações."
+          ],
+          [
+            "-",
+            "Controle dos processos",
+            "Eles rodam na nuvem de outra pessoa, com as regras dela."
+          ],
+          [
+            "-",
+            "Custo de uso",
+            "Por padrão trabalha o Opus 5.5, e até o trabalho feito sem você gasta o limite do plano."
+          ],
+          [
+            "-",
+            "Espaço para crescer",
+            "Mais tarefas gastam mais: o próximo passo é um plano maior."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "Igual",
+        "tag": "Os dois",
+        "items": [
+          [
+            "=",
+            "Um agente proativo",
+            "Ele escreve para você primeiro."
+          ],
+          [
+            "=",
+            "Memória e habilidades",
+            "Lembra o que você disse e usa habilidades prontas."
+          ],
+          [
+            "=",
+            "Seu plano do Claude",
+            "Sem pagamento separado pelo modelo."
+          ],
+          [
+            "=",
+            "Tarefas longas",
+            "Andam enquanto você está fora."
+          ],
+          [
+            "=",
+            "Seu Chrome",
+            "Ele o abre quando você permite."
+          ],
+          [
+            "=",
+            "A última palavra é sua",
+            "Pergunta antes de qualquer pagamento."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "Seu próprio nó",
+        "items": [
+          [
+            "+",
+            "Otimização constante",
+            "Cada tarefa ganha o seu próprio modelo, e o que se repete vira script e para de gastar o limite."
+          ],
+          [
+            "+",
+            "Apps pesados integrados",
+            "Uma loja, um banco de dados ou o seu próprio programa vivem ao lado das tarefas."
+          ],
+          [
+            "+",
+            "Economia",
+            "O modelo forte só entra onde nada mais resolve. A própria Fractera é grátis."
+          ],
+          [
+            "-",
+            "Precisa do seu computador ou de um VPS",
+            "Feche o notebook e o nó dorme. Num servidor, ele trabalha o tempo todo."
+          ],
+          [
+            "-",
+            "Precisa do Telegram",
+            "Quase tudo é controlado por ele."
+          ],
+          [
+            "-",
+            "Mais responsabilidade",
+            "O computador, os dados e as chaves são seus, e cuidar deles também."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "Perguntas frequentes",

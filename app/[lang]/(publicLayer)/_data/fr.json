@@ -1,7 +1,7 @@
 {
-  "title": "Fractera : votre assistant IA personnel dans Telegram",
-  "description": "Fractera fait tourner des agents IA sur votre propre ordinateur ou serveur, et vos secrets restent bien gardés. Open source, tout modèle d'IA, gratuit.",
-  "keywords": "",
+  "title": "Agent IA proactif dans Telegram sur Claude Code — Fractera",
+  "description": "Comme Claude Duet, mais privé et économe : un agent IA sur Claude Code vit sur votre ordinateur et mène vos affaires via Telegram — il rappelle, planifie, exécute et crée des apps.",
+  "keywords": "agent IA dans Telegram, agent IA proactif, Claude Code, alternative à Claude Duet, assistant IA privé, agent IA auto-hébergé, automatisation Telegram, Telegram Mini App, assistant IA personnel",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Open source",
       "title": "Votre assistant IA personnel dans Telegram",
-      "lead": "Fractera fait tourner des agents IA sur votre propre ordinateur ou serveur, et vos secrets restent bien gardés",
+      "lead": "Comme Claude Duet, mais privé et économe : l’agent vit sur votre ordinateur et n’appelle le modèle puissant que là où rien d’autre ne suffit",
       "get": "Obtenir gratuitement",
-      "how": "Voir comment ça marche",
+      "compare": "Face à Claude Duet",
       "github": "Code source sur GitHub",
       "facts": [
         "Open source",
         "Vos données restent à vous",
-        "N'importe quel modèle d'IA",
+        "Modèles d’IA d’Anthropic",
+        "Telegram Mini App",
         "Gratuit"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Comparaison",
-      "title": "Pourquoi pas un assistant hébergé ?",
-      "cols": [
-        "",
-        "Fractera",
-        "Assistants hébergés"
+      "kicker": "Une comparaison honnête",
+      "title": "Claude Duet et les projets Fractera",
+      "text": [
+        "Les deux tournent sur Claude et vous écrivent les premiers. Avec Duet, le départ est plus simple : vous ouvrez l’app et vous travaillez. Avec Fractera, vous gardez plus la main : quel modèle mène une affaire, ce qui tourne à côté et combien cela consomme.",
+        "Chacun a ses plus et ses moins, les voici côte à côte."
       ],
-      "rows": [
-        [
-          "Vos données",
-          "Restent chez vous",
-          "Dans leur cloud"
-        ],
-        [
-          "Code",
-          "Ouvert",
-          "Fermé"
-        ],
-        [
-          "Modèle d'IA",
-          "Vous choisissez",
-          "Ils choisissent"
-        ],
-        [
-          "Prix",
-          "Gratuit",
-          "Abonnement mensuel"
-        ],
-        [
-          "Vos sujets",
-          "Chacun dans son espace",
-          "Un chat sans fin"
-        ],
-        [
-          "Accès",
-          "Installez aujourd'hui",
-          "Liste d'attente"
+      "source": "À propos de Duet : claude.com/product/claude-duet, lu le 16/12/2026.",
+      "note": "Claude, Claude Code et Claude Duet appartiennent à Anthropic. Fractera est un projet open source indépendant, sans lien avec Anthropic.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "Un service prêt à l’emploi",
+        "items": [
+          [
+            "+",
+            "Démarrage facile",
+            "Ouvrez l’app et travaillez, rien à installer."
+          ],
+          [
+            "+",
+            "Ordinateur dans le cloud",
+            "Toujours allumé, même quand votre portable est fermé."
+          ],
+          [
+            "+",
+            "Marque forte",
+            "Anthropic est derrière, inutile de la présenter."
+          ],
+          [
+            "-",
+            "Contrôle des processus",
+            "Ils tournent dans le cloud d’un autre, selon ses règles."
+          ],
+          [
+            "-",
+            "Coût d’usage",
+            "Opus 5.5 travaille par défaut, et même le travail fait sans vous consomme la limite de l’abonnement."
+          ],
+          [
+            "-",
+            "Marge pour grandir",
+            "Plus d’affaires consomment plus : l’étape suivante est un abonnement supérieur."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "Pareil",
+        "tag": "Les deux",
+        "items": [
+          [
+            "=",
+            "Un agent proactif",
+            "Il vous écrit le premier."
+          ],
+          [
+            "=",
+            "Mémoire et compétences",
+            "Il se souvient de ce que vous avez dit et prend des compétences toutes faites."
+          ],
+          [
+            "=",
+            "Votre abonnement Claude",
+            "Pas de paiement séparé pour le modèle."
+          ],
+          [
+            "=",
+            "Affaires longues",
+            "Elles avancent pendant votre absence."
+          ],
+          [
+            "=",
+            "Votre Chrome",
+            "Il l’ouvre quand vous l’autorisez."
+          ],
+          [
+            "=",
+            "Le dernier mot vous revient",
+            "Il demande avant tout paiement."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "Votre propre nœud",
+        "items": [
+          [
+            "+",
+            "Optimisation continue",
+            "Chaque affaire reçoit son propre modèle, et ce qui se répète passe dans un script et ne consomme plus la limite."
+          ],
+          [
+            "+",
+            "Applications lourdes intégrées",
+            "Une boutique, une base de données ou votre propre programme vit à côté des affaires."
+          ],
+          [
+            "+",
+            "Économies",
+            "Le modèle puissant n’intervient que là où rien d’autre ne suffit. Fractera elle-même est gratuite."
+          ],
+          [
+            "-",
+            "Il faut votre ordinateur ou un VPS",
+            "Fermez le portable et le nœud dort. Sur un serveur, il travaille en continu."
+          ],
+          [
+            "-",
+            "Il faut Telegram",
+            "Presque tout passe par lui."
+          ],
+          [
+            "-",
+            "Plus de responsabilité",
+            "L’ordinateur, les données et les clés sont à vous, leur entretien aussi."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "FAQ",

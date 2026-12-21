@@ -1,7 +1,7 @@
 {
-  "title": "Fractera: dein persönlicher KI-Assistent in Telegram",
-  "description": "Fractera betreibt KI-Agenten auf deinem eigenen Computer oder Server und behält deine Geheimnisse für sich. Open Source, jedes KI-Modell, kostenlos.",
-  "keywords": "",
+  "title": "Proaktiver KI-Agent in Telegram auf Claude Code — Fractera",
+  "description": "Wie Claude Duet, nur privat und sparsam: Ein KI-Agent auf Claude Code lebt auf deinem Computer und führt deine Aufgaben über Telegram – erinnert, plant, erledigt Aufgaben und baut Apps.",
+  "keywords": "KI-Agent in Telegram, proaktiver KI-Agent, Claude Code, Claude Duet Alternative, privater KI-Assistent, selbst gehosteter KI-Agent, Automatisierung in Telegram, Telegram Mini App, persönlicher KI-Assistent",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Open Source",
       "title": "Dein persönlicher KI-Assistent in Telegram",
-      "lead": "Fractera betreibt KI-Agenten auf deinem eigenen Computer oder Server und behält deine Geheimnisse für sich",
+      "lead": "Wie Claude Duet, nur privat und sparsam: Der Agent lebt auf deinem Computer und holt das starke Modell nur dort, wo es ohne nicht geht",
       "get": "Kostenlos holen",
-      "how": "So funktioniert es",
+      "compare": "Mit Claude Duet vergleichen",
       "github": "Quellcode auf GitHub",
       "facts": [
         "Open Source",
         "Deine Daten bleiben bei dir",
-        "Jedes KI-Modell",
+        "KI-Modelle von Anthropic",
+        "Telegram Mini App",
         "Kostenlos"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Vergleich",
-      "title": "Warum kein gehosteter Assistent?",
-      "cols": [
-        "",
-        "Fractera",
-        "Gehostete Assistenten"
+      "kicker": "Ein ehrlicher Vergleich",
+      "title": "Claude Duet und Fractera-Projekte",
+      "text": [
+        "Beide laufen auf Claude, und beide schreiben dir zuerst. Mit Duet fängst du leichter an: App öffnen und loslegen. Bei Fractera liegt mehr in deiner Hand: welches Modell eine Aufgabe führt, was daneben läuft und wie viel es verbraucht.",
+        "Jedes hat seine Plus- und Minuspunkte, hier stehen sie nebeneinander."
       ],
-      "rows": [
-        [
-          "Deine Daten",
-          "Bleiben bei dir",
-          "In ihrer Cloud"
-        ],
-        [
-          "Code",
-          "Offen",
-          "Geschlossen"
-        ],
-        [
-          "KI-Modell",
-          "Du wählst",
-          "Sie wählen"
-        ],
-        [
-          "Preis",
-          "Kostenlos",
-          "Monatsgebühr"
-        ],
-        [
-          "Deine Themen",
-          "Jedes in seinem eigenen Raum",
-          "Ein endloser Chat"
-        ],
-        [
-          "Zugang",
-          "Heute installieren",
-          "Warteliste"
+      "source": "Zu Duet: claude.com/product/claude-duet, gelesen am 16.12.2026.",
+      "note": "Claude, Claude Code und Claude Duet gehören Anthropic. Fractera ist ein unabhängiges Open-Source-Projekt und nicht mit Anthropic verbunden.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "Fertiger Dienst",
+        "items": [
+          [
+            "+",
+            "Leichter Start",
+            "App öffnen und loslegen, nichts zu installieren."
+          ],
+          [
+            "+",
+            "Computer in der Cloud",
+            "Immer an, auch wenn dein Laptop zu ist."
+          ],
+          [
+            "+",
+            "Starke Marke",
+            "Dahinter steht Anthropic, das braucht keine Vorstellung."
+          ],
+          [
+            "-",
+            "Kontrolle über die Abläufe",
+            "Sie laufen in einer fremden Cloud, nach deren Regeln."
+          ],
+          [
+            "-",
+            "Nutzungskosten",
+            "Standardmäßig arbeitet Opus 5.5, und selbst die Arbeit ohne dich verbraucht das Limit des Tarifs."
+          ],
+          [
+            "-",
+            "Spielraum zum Wachsen",
+            "Mehr Aufgaben verbrauchen mehr: Der nächste Schritt ist ein höherer Tarif."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "Gleich",
+        "tag": "Bei beiden",
+        "items": [
+          [
+            "=",
+            "Ein proaktiver Agent",
+            "Er schreibt dir zuerst."
+          ],
+          [
+            "=",
+            "Gedächtnis und Skills",
+            "Er merkt sich, was du gesagt hast, und nutzt fertige Skills."
+          ],
+          [
+            "=",
+            "Dein Claude-Tarif",
+            "Keine extra Zahlung für das Modell."
+          ],
+          [
+            "=",
+            "Lange Aufgaben",
+            "Sie gehen weiter, während du weg bist."
+          ],
+          [
+            "=",
+            "Dein Chrome",
+            "Er öffnet ihn, wenn du es erlaubst."
+          ],
+          [
+            "=",
+            "Das letzte Wort hast du",
+            "Vor jeder Zahlung fragt er nach."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "Dein eigener Knoten",
+        "items": [
+          [
+            "+",
+            "Ständige Optimierung",
+            "Jede Aufgabe bekommt ihr eigenes Modell, und was sich wiederholt, wandert in ein Skript und verbraucht kein Limit mehr."
+          ],
+          [
+            "+",
+            "Schwere Apps eingebaut",
+            "Ein Shop, eine Datenbank oder dein eigenes Programm lebt neben den Aufgaben."
+          ],
+          [
+            "+",
+            "Ersparnis",
+            "Das starke Modell kommt nur dort zum Einsatz, wo nichts anderes reicht. Fractera selbst ist kostenlos."
+          ],
+          [
+            "-",
+            "Braucht einen eigenen Computer oder VPS",
+            "Klappst du den Laptop zu, schläft der Knoten. Auf einem Server arbeitet er rund um die Uhr."
+          ],
+          [
+            "-",
+            "Braucht Telegram",
+            "Fast alles läuft darüber."
+          ],
+          [
+            "-",
+            "Mehr Verantwortung",
+            "Computer, Daten und Schlüssel gehören dir, und du passt auch auf sie auf."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "FAQ",

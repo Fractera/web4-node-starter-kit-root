@@ -2,9 +2,7 @@ import { publicSurfaces, mdUrlFor, type Surface } from './surfaces'
 import { urlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
-import { homeThemes } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/markdown'
-import { moreThemes } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/heads'
-import { helloWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/words'
+import { homeWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/words'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
@@ -51,7 +49,10 @@ export function buildLlmsTxt(lang: string): string {
   // 🔒 ЗАГОЛОВОК КАРТЫ — ИМЯ САЙТА, А НЕ ЗАГОЛОВОК СТРАНИЦЫ. `metaForLang().title`
   // пропущен через шаблон (`%s | Сайт`), и на живом сайте H1 карты вышел как
   // «Fractera — … | Fractera»: имя дважды. Тот же класс ошибки уже был в манифесте.
-  const out: string[] = [`# ${meta.siteName}`, '', `> ${meta.description}`, '']
+  // The home's own description leads the map (Roma, Telegram 1172, 1175: the new story — «как Claude Duet, только приватно и
+  // экономно»), not the project's shared line of the site settings.
+  const lead = surfaces.find(s => s.subPath === '')?.description || meta.description
+  const out: string[] = [`# ${meta.siteName}`, '', `> ${lead}`, '']
 
   // Абзацы без заголовков — по спецификации здесь можно дать ориентиры, которые
   // не являются ссылками. Даём ровно два факта, которые агенту нужны раньше
@@ -65,39 +66,32 @@ export function buildLlmsTxt(lang: string): string {
     if (others) out.push(`This site also exists in other languages: ${others}`, '')
   }
 
-  // Root step 1-13 (English): what the node does, by theme — each phrase of the first screen as a list item under its theme.
-  // Roma, Telegram 188: a language with its own themes of «read more» (ru first) lists them the same way, in its own words.
-  const own = lang !== 'en' && moreThemes(helloWords(lang).more.texts) !== null
-  if (own) {
-    out.push('## Что умеет узел', '')
-    for (const t of homeThemes(lang)) out.push(`### ${t.title}`, '', ...t.items.map(i => `- ${i.phrase}`), '')
-    const base = urlFor(lang, '').replace(/\/$/, '')
-    out.push(
-      '## Подробнее',
-      '',
-      `- [Главная, Markdown-копия](${mdUrlFor(lang, '')}): первый экран и каждый пункт с объяснением`,
-      `- [llms-full.txt](${full}): полный текст всех страниц одним файлом`,
-      `- [Блог](${mdUrlFor(lang, '/blog')}): статьи об узле`,
-      `- [Стартеры](${base}/starters): готовые стартеры маркетплейса Fractera`,
-      '',
-    )
-  }
-  if (lang === 'en') {
-    out.push('## What the node does', '')
-    for (const t of homeThemes(lang)) {
-      out.push(`### ${t.title}`, '', ...t.items.map(i => `- ${i.phrase}`), '')
+  // What the node does — the new home's own words in every language (Roma, Telegram 1172, 1175): its lead, its step screens and its
+  // honest comparison with Claude Duet, each fact as the page says it; nothing here that the page does not show.
+  const w = homeWords(lang)
+  const ru = lang === 'ru'
+  const base = urlFor(lang, '').replace(/\/$/, '')
+  out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
+  for (const st of [w.matter, w.site, w.content, w.proactive, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
+  out.push('')
+  if (w.compare.title) {
+    out.push(`## ${w.compare.title}`, '', ...w.compare.text.flatMap(p => [p, '']))
+    for (const c of [w.compare.duet, w.compare.both, w.compare.ours]) {
+      out.push(`### ${c.name} · ${c.tag}`, '', ...c.items.map(([sign, point, line]) => `- ${sign === '-' ? '−' : sign} **${point}.** ${line}`), '')
     }
-    const base = urlFor(lang, '').replace(/\/$/, '')
-    out.push(
-      '## Read more',
-      '',
-      `- [Home page, Markdown copy](${mdUrlFor(lang, '')}): the first screen with every phrase explained`,
-      `- [llms-full.txt](${full}): the full text of every page in one file`,
-      `- [Blog](${mdUrlFor(lang, '/blog')}): articles about the node`,
-      `- [Starters](${base}/starters): ready starters of the Fractera marketplace`,
-      '',
-    )
+    out.push(w.compare.source, '', w.compare.note, '')
   }
+  out.push(
+    ru ? '## Подробнее' : '## Read more',
+    '',
+    ru
+      ? `- [Главная, Markdown-копия](${mdUrlFor(lang, '')}): вся страница словами`
+      : `- [Home page, Markdown copy](${mdUrlFor(lang, '')}): the whole page in words`,
+    ru ? `- [llms-full.txt](${full}): полный текст всех страниц одним файлом` : `- [llms-full.txt](${full}): the full text of every page in one file`,
+    ru ? `- [Блог](${mdUrlFor(lang, '/blog')}): статьи об узле` : `- [Blog](${mdUrlFor(lang, '/blog')}): articles about the node`,
+    ru ? `- [Стартеры](${base}/starters): готовые стартеры маркетплейса Fractera` : `- [Starters](${base}/starters): ready starters of the Fractera marketplace`,
+    '',
+  )
 
   for (const section of ['main', 'articles', 'legal'] as const) {
     const rows = surfaces.filter(s => s.section === section)
@@ -119,10 +113,11 @@ export function buildLlmsTxt(lang: string): string {
 export function buildLlmsFullTxt(lang: string): string {
   const meta = metaForLang(lang)
   const surfaces = publicSurfaces(lang)
+  const lead = surfaces.find(s => s.subPath === '')?.description || meta.description
   const out: string[] = [
     `# ${meta.siteName}`,
     '',
-    `> ${meta.description}`,
+    `> ${lead}`,
     '',
     // Происхождение формата названо прямо: `llms-full.txt` — практика, а не
     // спецификация. Мы не имеем права выдавать одно за другое даже умолчанием.

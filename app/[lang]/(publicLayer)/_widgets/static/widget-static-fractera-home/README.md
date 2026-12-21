@@ -35,7 +35,10 @@ core's main agent through this repository while root's Claude account was at its
   fly out of the phone once, when the screen comes before the eyes; a calm setting or no script — everything simply stands.
 - `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
   Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage
-  JSON-LD is the machine copy of the visible words); the comparison is shadcn's `Table`.
+  JSON-LD is the machine copy of the visible words); the comparison is Projects' honest comparison with Claude Duet
+  (Fractera/fractera-projects d64508e, its words in ru/en word for word, `compare.module.css` its look) on the home's own band, with
+  the line on who owns Claude, Claude Code and Claude Duet; the first screen's second button «Compare with Claude Duet» comes down to
+  it (Roma, Telegram 1175, 1176). The home's meta, lead and `llms.txt` say «like Claude Duet, but private and economical» (1172).
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.
   Roma replaces the picture of each section with his own: one `<Duo />` element per section.

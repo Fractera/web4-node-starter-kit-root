@@ -1,7 +1,7 @@
 {
-  "title": "Fractera: your personal AI assistant in Telegram",
-  "description": "Fractera runs AI agents on your own computer or server, keeping your confidence. Open source, any AI model, free. Your data stays yours.",
-  "keywords": "",
+  "title": "Proactive AI Agent in Telegram on Claude Code — Fractera",
+  "description": "Like Claude Duet, but private and economical: an AI agent on Claude Code lives on your computer and runs your matters through Telegram — it reminds, plans, does tasks and builds apps.",
+  "keywords": "AI agent in Telegram, proactive AI agent, Claude Code, Claude Duet alternative, private AI assistant, self-hosted AI agent, AI automation in Telegram, Telegram Mini App, personal AI assistant, AI agent on your computer",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Open source",
       "title": "Your personal AI assistant in Telegram",
-      "lead": "Fractera runs AI agents on your own computer or server, keeping your confidence",
+      "lead": "Like Claude Duet, but private and economical: the agent lives on your computer and calls the strong model only where nothing else will do",
       "get": "Get it free",
-      "how": "See how it works",
+      "compare": "Compare with Claude Duet",
       "github": "Source code on GitHub",
       "facts": [
         "Open source",
         "Your data stays yours",
-        "Any AI model",
+        "Anthropic AI models",
+        "Telegram Mini App",
         "Free"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Comparison",
-      "title": "Why not a hosted assistant?",
-      "cols": [
-        "",
-        "Fractera",
-        "Hosted assistants"
+      "kicker": "An honest comparison",
+      "title": "Claude Duet and Fractera projects",
+      "text": [
+        "Both run on Claude and both write to you first. Duet is easier to start: you open the app and work. With Fractera more is in your hands: which model runs a matter, what stands next to it and how much it spends.",
+        "Each has its pluses and minuses, here they are side by side."
       ],
-      "rows": [
-        [
-          "Your data",
-          "Stays with you",
-          "In their cloud"
-        ],
-        [
-          "Code",
-          "Open",
-          "Closed"
-        ],
-        [
-          "AI model",
-          "You pick",
-          "They pick"
-        ],
-        [
-          "Price",
-          "Free",
-          "Monthly fee"
-        ],
-        [
-          "Your topics",
-          "Each in its own space",
-          "One endless chat"
-        ],
-        [
-          "Access",
-          "Install today",
-          "Waitlist"
+      "source": "About Duet: claude.com/product/claude-duet, read on 2026-12-16.",
+      "note": "Claude, Claude Code and Claude Duet are Anthropic’s. Fractera is an independent open-source project, not affiliated with Anthropic.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "A ready service",
+        "items": [
+          [
+            "+",
+            "Easy start",
+            "Open the app and work, nothing to install."
+          ],
+          [
+            "+",
+            "Cloud computer",
+            "Always on, even when your laptop is closed."
+          ],
+          [
+            "+",
+            "Strong brand",
+            "Anthropic stands behind it and needs no introduction."
+          ],
+          [
+            "-",
+            "Control over the processes",
+            "They run in someone else’s cloud, by its rules."
+          ],
+          [
+            "-",
+            "Cost of use",
+            "Opus 5.5 works by default, and even the work done without you spends the plan’s limit."
+          ],
+          [
+            "-",
+            "Room to scale",
+            "More matters spend more: the next step is a higher plan."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "The same",
+        "tag": "Both",
+        "items": [
+          [
+            "=",
+            "A proactive agent",
+            "It writes to you first."
+          ],
+          [
+            "=",
+            "Memory and skills",
+            "It remembers what you said and takes ready skills."
+          ],
+          [
+            "=",
+            "Your Claude plan",
+            "No separate payment for the model."
+          ],
+          [
+            "=",
+            "Long matters",
+            "They move while you are away."
+          ],
+          [
+            "=",
+            "Your Chrome",
+            "It opens it when you allow."
+          ],
+          [
+            "=",
+            "The last word is yours",
+            "It asks before any payment."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "A node of your own",
+        "items": [
+          [
+            "+",
+            "Constant optimization",
+            "Each matter gets its own model, and what repeats moves into a script and stops spending the limit."
+          ],
+          [
+            "+",
+            "Heavy apps built in",
+            "A shop, a database or your own program lives next to the matters."
+          ],
+          [
+            "+",
+            "Savings",
+            "The strong model comes in only where nothing else will do. Fractera itself is free."
+          ],
+          [
+            "-",
+            "Needs your own computer or a VPS",
+            "Close the laptop and the node sleeps. On a server it works all the time."
+          ],
+          [
+            "-",
+            "Needs Telegram",
+            "Almost everything is run through it."
+          ],
+          [
+            "-",
+            "More responsibility",
+            "The computer, the data and the keys are yours, and so is looking after them."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "FAQ",

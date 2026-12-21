@@ -42,6 +42,10 @@ export { mdUrlFor }
 export function publicSurfaces(lang: string): Surface[] {
   const cfg = getAppConfig()
   const home = metaForLang(lang)
+  // The home page's own description when its page data has one (root step 1-38, Roma 1172/1175: the map and the copies carry the home's
+  // new story), else the project's shared line of the site settings.
+  const homeRoot = branchRoot('(publicLayer)')
+  const homeText = (homeRoot ? wordsIn(homeRoot, lang).description : '') || home.description
 
   const surfaces: Surface[] = [
     {
@@ -49,7 +53,7 @@ export function publicSurfaces(lang: string): Surface[] {
       // Имя сайта, а не заголовок страницы: последний пропущен через шаблон
       // (`%s | Сайт`) и в карте читался бы как имя, повторённое дважды.
       title: home.siteName,
-      description: home.description,
+      description: homeText,
       section: 'main',
       // 428: главная — такая же страница из секций, как остальные; текст её виджета (лендинг) приходит через
       // `WIDGET_MARKDOWN`. 🪦 Здесь было «у главной нет собственного текста в блоках» — отдавалось 159 байт по-английски

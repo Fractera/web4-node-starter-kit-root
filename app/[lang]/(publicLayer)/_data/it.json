@@ -1,7 +1,7 @@
 {
-  "title": "Fractera: il tuo assistente IA personale su Telegram",
-  "description": "Fractera esegue agenti IA sul tuo computer o server e custodisce i tuoi segreti. Open source, qualsiasi modello di IA, gratis.",
-  "keywords": "",
+  "title": "Agente IA proattivo su Telegram con Claude Code — Fractera",
+  "description": "Come Claude Duet, ma privato ed economico: un agente IA su Claude Code vive sul tuo computer e porta avanti le tue faccende via Telegram: ricorda, pianifica, esegue e crea app.",
+  "keywords": "agente IA su Telegram, agente IA proattivo, Claude Code, alternativa a Claude Duet, assistente IA privato, agente IA self-hosted, automazione su Telegram, Telegram Mini App, assistente IA personale",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Open source",
       "title": "Il tuo assistente IA personale su Telegram",
-      "lead": "Fractera esegue agenti IA sul tuo computer o server e custodisce i tuoi segreti",
+      "lead": "Come Claude Duet, ma privato ed economico: l’agente vive sul tuo computer e chiama il modello forte solo dove non se ne può fare a meno",
       "get": "Prendilo gratis",
-      "how": "Guarda come funziona",
+      "compare": "Confronta con Claude Duet",
       "github": "Codice sorgente su GitHub",
       "facts": [
         "Open source",
         "I tuoi dati restano tuoi",
-        "Qualsiasi modello di IA",
+        "Modelli IA di Anthropic",
+        "Telegram Mini App",
         "Gratis"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Confronto",
-      "title": "Perché non un assistente ospitato?",
-      "cols": [
-        "",
-        "Fractera",
-        "Assistenti ospitati"
+      "kicker": "Un confronto onesto",
+      "title": "Claude Duet e i progetti Fractera",
+      "text": [
+        "Entrambi girano su Claude ed entrambi ti scrivono per primi. Con Duet si parte più facilmente: apri l’app e lavori. Con Fractera hai più cose in mano: quale modello segue una faccenda, cosa le sta accanto e quanto consuma.",
+        "Ognuno ha i suoi pro e contro, eccoli fianco a fianco."
       ],
-      "rows": [
-        [
-          "I tuoi dati",
-          "Restano a te",
-          "Nel loro cloud"
-        ],
-        [
-          "Codice",
-          "Aperto",
-          "Chiuso"
-        ],
-        [
-          "Modello di IA",
-          "Scegli tu",
-          "Scelgono loro"
-        ],
-        [
-          "Prezzo",
-          "Gratis",
-          "Canone mensile"
-        ],
-        [
-          "I tuoi argomenti",
-          "Ognuno nel suo spazio",
-          "Una chat infinita"
-        ],
-        [
-          "Accesso",
-          "Installa oggi",
-          "Lista d'attesa"
+      "source": "Su Duet: claude.com/product/claude-duet, letto il 16/12/2026.",
+      "note": "Claude, Claude Code e Claude Duet sono di Anthropic. Fractera è un progetto open source indipendente, non affiliato ad Anthropic.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "Un servizio pronto",
+        "items": [
+          [
+            "+",
+            "Avvio facile",
+            "Apri l’app e lavori, niente da installare."
+          ],
+          [
+            "+",
+            "Computer nel cloud",
+            "Sempre acceso, anche quando il tuo portatile è chiuso."
+          ],
+          [
+            "+",
+            "Marchio forte",
+            "Dietro c’è Anthropic, che non ha bisogno di presentazioni."
+          ],
+          [
+            "-",
+            "Controllo dei processi",
+            "Girano nel cloud di qualcun altro, con le sue regole."
+          ],
+          [
+            "-",
+            "Costo d’uso",
+            "Di default lavora Opus 5.5, e anche il lavoro fatto senza di te consuma il limite del piano."
+          ],
+          [
+            "-",
+            "Margine per crescere",
+            "Più faccende consumano di più: il passo successivo è un piano superiore."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "Uguale",
+        "tag": "Entrambi",
+        "items": [
+          [
+            "=",
+            "Un agente proattivo",
+            "Ti scrive per primo."
+          ],
+          [
+            "=",
+            "Memoria e skill",
+            "Ricorda quello che hai detto e usa skill già pronte."
+          ],
+          [
+            "=",
+            "Il tuo piano Claude",
+            "Nessun pagamento a parte per il modello."
+          ],
+          [
+            "=",
+            "Faccende lunghe",
+            "Vanno avanti mentre sei via."
+          ],
+          [
+            "=",
+            "Il tuo Chrome",
+            "Lo apre quando lo permetti."
+          ],
+          [
+            "=",
+            "L’ultima parola è tua",
+            "Chiede prima di ogni pagamento."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "Il tuo nodo",
+        "items": [
+          [
+            "+",
+            "Ottimizzazione continua",
+            "Ogni faccenda ha il suo modello, e ciò che si ripete passa in uno script e smette di consumare il limite."
+          ],
+          [
+            "+",
+            "App pesanti integrate",
+            "Un negozio, un database o il tuo programma vivono accanto alle faccende."
+          ],
+          [
+            "+",
+            "Risparmio",
+            "Il modello forte entra in gioco solo dove nient’altro basta. Fractera in sé è gratis."
+          ],
+          [
+            "-",
+            "Serve il tuo computer o un VPS",
+            "Chiudi il portatile e il nodo dorme. Su un server lavora sempre."
+          ],
+          [
+            "-",
+            "Serve Telegram",
+            "Quasi tutto passa da lì."
+          ],
+          [
+            "-",
+            "Più responsabilità",
+            "Computer, dati e chiavi sono tuoi, e tocca a te custodirli."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "Domande frequenti",

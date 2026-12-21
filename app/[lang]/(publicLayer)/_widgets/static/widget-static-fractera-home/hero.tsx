@@ -1,7 +1,8 @@
 // @local — the first screen of the home (Roma, Telegram 1078, section 1 «Hero»): his words, the look of Geochron's and Projects' first
 // screens (the serif headline, the golden line under it, the red action, the green «open source» pill on the night with its crimson
 // glow), and the two phones of Roma's 1086 as the picture: the bot's chat playing Claire's day and the Mini App's board following it
-// (hero-phones.tsx). A finished screen without JavaScript; the film plays on a computer.
+// (hero-phones.tsx). A finished screen without JavaScript; the film plays on a computer. The second button is Projects' own «Compare with
+// Claude Duet», down to the comparison (Roma, Telegram 1176).
 import { ArrowDown, Check, Github, Send } from "lucide-react"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
@@ -29,7 +30,7 @@ export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
           <p data-block="hm017" className={s.sub}>{H.lead}</p>
           <div data-block="hm018" className={s.btns}>
             <GetFractera label={H.get} words={installWords(lang)} ui={appDialogUi(lang)} />
-            <a data-block="hm019" href="#how-it-works" className={cn(bare, s.btn, s.btnG)}>{H.how}<ArrowDown aria-hidden /></a>
+            <a data-block="hm019" href="#comparison" className={cn(bare, s.btn, s.btnG)}>{H.compare}<ArrowDown aria-hidden /></a>
             <a data-block="hm022" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={H.github} className={cn(bare, s.btn, s.btnG, s.btnGit)}><Github aria-hidden /><span className={s.btnGitText}>{H.github}</span></a>
           </div>
           <ul data-block="hm020" className={s.facts}>

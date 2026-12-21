@@ -5,11 +5,14 @@ import { branchRoot } from "@/lib/page-tree"
 // `development-docs/translation-debt.md`). No words live in the code.
 
 type Pair = [string, string]
+/** A column of the comparison: its name, its tag and its points — the sign («+», «=», «-»), the point, its line. */
+export type Column = { name: string; tag: string; items: [string, string, string][] }
 /** A screen of Projects' kind (Roma, Telegram 1106–1110): its kicker, its promise, how it works, what you gain, the recipe card, and a
  *  caption under its scene. */
 export type StepWords = { kicker: string; title: string; how: string; gain: string; recipe: string; caption?: string }
 export type HomeWords = {
-  hero: { brand: string; badge: string; title: string; lead: string; get: string; how: string; github: string; facts: string[] }
+  /** `compare` — the second button, «Compare with Claude Duet», down to the comparison (Roma, Telegram 1176) */
+  hero: { brand: string; badge: string; title: string; lead: string; get: string; compare: string; github: string; facts: string[] }
   duo: { plan: Pair; deeds: Pair; altPlan: string; altDeeds: string; planSrc: string; deedsSrc: string }
   /** the callouts of the first screen's two living phones (Roma, Telegram 1086): the bot's chat on the left, the Mini App on the right */
   film: { bot: Pair; deeds: Pair }
@@ -25,7 +28,9 @@ export type HomeWords = {
   does: { label: string; items: string[] }
   steps: { label: string; title: string; items: Pair[] }
   yours: { label: string; title: string; lead: string; items: Pair[] }
-  compare: { label: string; title: string; cols: string[]; rows: string[][] }
+  /** Projects' honest comparison with Claude Duet (Roma, Telegram 1175): two paragraphs, three columns of «+», «=» and «−», the source
+   *  of the facts about Duet and the line on who owns what */
+  compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
   faq: { label: string; items: Pair[] }
   final: { title: string; get: string }
 }
@@ -34,8 +39,9 @@ export type HomeWords = {
 export type InstallWords = { pcTitle: string; pcText: string; steps: string[]; github: string }
 
 const STEP: StepWords = { kicker: "", title: "", how: "", gain: "", recipe: "" }
+const COLUMN: Column = { name: "", tag: "", items: [] }
 const EMPTY: HomeWords = {
-  hero: { brand: "", badge: "", title: "", lead: "", get: "", how: "", github: "", facts: [] },
+  hero: { brand: "", badge: "", title: "", lead: "", get: "", compare: "", github: "", facts: [] },
   duo: { plan: ["", ""], deeds: ["", ""], altPlan: "", altDeeds: "", planSrc: "", deedsSrc: "" },
   film: { bot: ["", ""], deeds: ["", ""] },
   screens: { how: "", gain: "", example: "" },
@@ -49,7 +55,7 @@ const EMPTY: HomeWords = {
   does: { label: "", items: [] },
   steps: { label: "", title: "", items: [] },
   yours: { label: "", title: "", lead: "", items: [] },
-  compare: { label: "", title: "", cols: [], rows: [] },
+  compare: { kicker: "", title: "", text: [], source: "", note: "", duet: COLUMN, both: COLUMN, ours: COLUMN },
   faq: { label: "", items: [] },
   final: { title: "", get: "" },
 }

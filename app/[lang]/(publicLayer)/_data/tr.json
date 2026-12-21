@@ -1,7 +1,7 @@
 {
-  "title": "Fractera: Telegram'da kişisel yapay zekâ asistanınız",
-  "description": "Fractera, yapay zekâ ajanlarını kendi bilgisayarınızda ya da sunucunuzda çalıştırır ve sırlarınızı saklar. Açık kaynak, her yapay zekâ modeli, ücretsiz.",
-  "keywords": "",
+  "title": "Telegram’da Claude Code ile proaktif yapay zekâ ajanı — Fractera",
+  "description": "Claude Duet gibi, ama gizli ve tasarruflu: Claude Code üzerindeki yapay zekâ ajanı bilgisayarınızda yaşar ve işlerinizi Telegram’dan yürütür; hatırlatır, planlar, görev yapar, uygulama kurar.",
+  "keywords": "Telegram'da yapay zekâ ajanı, proaktif yapay zekâ ajanı, Claude Code, Claude Duet alternatifi, gizli yapay zekâ asistanı, kendi sunucunda yapay zekâ ajanı, Telegram otomasyonu, Telegram Mini App, kişisel yapay zekâ asistanı",
   "body": [
     {
       "kind": "widget-static-fractera-home",
@@ -13,14 +13,15 @@
       "brand": "Fractera",
       "badge": "Açık kaynak",
       "title": "Telegram'da kişisel yapay zekâ asistanınız",
-      "lead": "Fractera, yapay zekâ ajanlarını kendi bilgisayarınızda ya da sunucunuzda çalıştırır ve sırlarınızı saklar",
+      "lead": "Claude Duet gibi, ama gizli ve tasarruflu: ajan bilgisayarınızda yaşar ve güçlü modeli yalnızca başka çare olmadığında çağırır",
       "get": "Ücretsiz edinin",
-      "how": "Nasıl çalıştığını görün",
+      "compare": "Claude Duet ile karşılaştır",
       "github": "GitHub'da kaynak kod",
       "facts": [
         "Açık kaynak",
         "Verileriniz sizde kalır",
-        "Her yapay zekâ modeli",
+        "Anthropic yapay zekâ modelleri",
+        "Telegram Mini App",
         "Ücretsiz"
       ]
     },
@@ -190,45 +191,122 @@
       ]
     },
     "compare": {
-      "label": "Karşılaştırma",
-      "title": "Neden barındırılan bir asistan değil?",
-      "cols": [
-        "",
-        "Fractera",
-        "Barındırılan asistanlar"
+      "kicker": "Dürüst bir karşılaştırma",
+      "title": "Claude Duet ve Fractera projeleri",
+      "text": [
+        "İkisi de Claude üzerinde çalışır ve ikisi de size önce yazar. Duet ile başlamak daha kolaydır: uygulamayı açar ve çalışırsınız. Fractera’da daha fazlası sizin elinizdedir: bir işi hangi modelin yürüttüğü, yanında neyin durduğu ve ne kadar harcadığı.",
+        "Her birinin artıları ve eksileri var, işte yan yana."
       ],
-      "rows": [
-        [
-          "Verileriniz",
-          "Sizde kalır",
-          "Onların bulutunda"
-        ],
-        [
-          "Kod",
-          "Açık",
-          "Kapalı"
-        ],
-        [
-          "Yapay zekâ modeli",
-          "Siz seçersiniz",
-          "Onlar seçer"
-        ],
-        [
-          "Fiyat",
-          "Ücretsiz",
-          "Aylık ücret"
-        ],
-        [
-          "Konularınız",
-          "Her biri kendi alanında",
-          "Bitmeyen tek bir sohbet"
-        ],
-        [
-          "Erişim",
-          "Bugün kurun",
-          "Bekleme listesi"
+      "source": "Duet hakkında: claude.com/product/claude-duet, 16.12.2026 tarihinde okundu.",
+      "note": "Claude, Claude Code ve Claude Duet Anthropic’e aittir. Fractera, Anthropic ile bağlantısı olmayan bağımsız bir açık kaynak projesidir.",
+      "duet": {
+        "name": "Claude Duet",
+        "tag": "Hazır bir hizmet",
+        "items": [
+          [
+            "+",
+            "Kolay başlangıç",
+            "Uygulamayı açın ve çalışın, kurulacak bir şey yok."
+          ],
+          [
+            "+",
+            "Bulutta bilgisayar",
+            "Dizüstünüz kapalıyken bile hep açık."
+          ],
+          [
+            "+",
+            "Güçlü marka",
+            "Arkasında Anthropic var, tanıtmaya gerek yok."
+          ],
+          [
+            "-",
+            "Süreçler üzerinde kontrol",
+            "Başkasının bulutunda, onun kurallarıyla çalışırlar."
+          ],
+          [
+            "-",
+            "Kullanım maliyeti",
+            "Varsayılan olarak Opus 5.5 çalışır; siz yokken yapılan iş bile tarifenin limitini harcar."
+          ],
+          [
+            "-",
+            "Büyüme alanı",
+            "Daha çok iş daha çok harcar: sonraki adım daha üst bir tarife."
+          ]
         ]
-      ]
+      },
+      "both": {
+        "name": "Aynı",
+        "tag": "İkisinde de",
+        "items": [
+          [
+            "=",
+            "Proaktif bir ajan",
+            "Size önce o yazar."
+          ],
+          [
+            "=",
+            "Hafıza ve beceriler",
+            "Söylediklerinizi hatırlar, hazır becerileri kullanır."
+          ],
+          [
+            "=",
+            "Claude tarifeniz",
+            "Model için ayrıca ödeme yok."
+          ],
+          [
+            "=",
+            "Uzun işler",
+            "Siz yokken ilerler."
+          ],
+          [
+            "=",
+            "Chrome’unuz",
+            "İzin verdiğinizde açar."
+          ],
+          [
+            "=",
+            "Son söz sizde",
+            "Her ödemeden önce sorar."
+          ]
+        ]
+      },
+      "ours": {
+        "name": "Fractera",
+        "tag": "Kendi düğümünüz",
+        "items": [
+          [
+            "+",
+            "Sürekli optimizasyon",
+            "Her işe kendi modeli verilir; tekrar eden iş bir betiğe geçer ve limit harcamaz."
+          ],
+          [
+            "+",
+            "Ağır uygulamalar içinde",
+            "Bir mağaza, bir veritabanı ya da kendi programınız işlerin yanında yaşar."
+          ],
+          [
+            "+",
+            "Tasarruf",
+            "Güçlü model yalnızca başka hiçbir şeyin yetmediği yerde devreye girer. Fractera’nın kendisi ücretsizdir."
+          ],
+          [
+            "-",
+            "Kendi bilgisayarınız ya da bir VPS gerekir",
+            "Dizüstünü kapatınca düğüm uyur. Sunucuda hep çalışır."
+          ],
+          [
+            "-",
+            "Telegram gerekir",
+            "Neredeyse her şey onunla yönetilir."
+          ],
+          [
+            "-",
+            "Daha çok sorumluluk",
+            "Bilgisayar, veriler ve anahtarlar sizindir; onlara bakmak da size düşer."
+          ]
+        ]
+      }
     },
     "faq": {
       "label": "Sık sorulan sorular",

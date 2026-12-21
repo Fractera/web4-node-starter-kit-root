@@ -1,8 +1,8 @@
 // @local — Roma's screens 2–6 of the home (Telegram 1106, 1108, 1110): 2 «What a matter is made of», Projects' screen whole with its
-// scene; 3 your own site or Telegram app, with Design's scene «Вишня» on Design's own warm day ground (Roma 1136, 1150); 4 content with
-// AI, 5 the proactive mode — each with the duo of phones until its own picture («анимация позже»); 6 «talk the way you like» with
-// Projects' scene «Each matter gets its own model». Projects' pattern on the home's bands: the picture and the words side by side, the
-// sides alternating.
+// scene; 3 your own site or Telegram app, with Design's scene «Вишня» — only the animated phone and its pages, the band and the words
+// stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, 5 the proactive mode — each with the duo of phones until its own
+// picture («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
+// home's bands: the picture and the words side by side, the sides alternating.
 import { Clapperboard, FileText, Handshake, Route, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Cherry } from "./cherry"
@@ -23,7 +23,7 @@ export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
 
 export function Site({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, h.bgDay)} side="r" day>
+    <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, h.bgNight)} side="r">
       <Copy labels={w.screens} step={w.site} icon={<Store />} />
       <SceneStage><Cherry lang={lang} /></SceneStage>
     </StepScreen>

@@ -16,6 +16,8 @@
 
 **Also changed 2026-12-21 by the core's main agent — substep 1-34, the third screen's picture is Design's scene «Вишня» (Roma, Telegram 1136, 1150):** the two phones of «your own site or Telegram app» gave way to Design's scene as it is — the coffee shop's Mini App phone with its approve button and the three pages that fly out of it on the first hover (`cherry.tsx`, `cherry.client.tsx`, `cherry.css`, `cherry-html.ts`, `public/home/cherry/`), on Design's warm day ground with the words in its dark ink; root's words of the screen unchanged. Worked through root's repository: root's weekly limit.
 
+**Also changed 2026-12-21 by the core's main agent — substep 1-35, only the picture is Design's (Roma, Telegram 1158: «Я же попросил только анимацию притащить … надо же было оставить предыдущий background предыдущий текст и добавить только анимированный телефон и экраны»):** the third screen is back on the home's night band with its own white words; Design's scene «Вишня» stays as its picture, unchanged. Worked through root's repository: root's weekly limit.
+
 **Also changed 2026-12-08 by the core's main agent** (this element's own Claude subscription was at 99 % of its weekly limit until
 2026-12-10; Roma, Telegram 1394): the first screen's «install» button is now a link opened in a new tab to the Telegram channel of the
 page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.me/hello_agentic_world`, en `…_en`, de es fr it pt tr zh

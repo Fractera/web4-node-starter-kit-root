@@ -18,6 +18,8 @@
 
 **Also changed 2026-12-21 by the core's main agent — substep 1-35, only the picture is Design's (Roma, Telegram 1158: «Я же попросил только анимацию притащить … надо же было оставить предыдущий background предыдущий текст и добавить только анимированный телефон и экраны»):** the third screen is back on the home's night band with its own white words; Design's scene «Вишня» stays as its picture, unchanged. Worked through root's repository: root's weekly limit.
 
+**Also changed 2026-12-21 by the core's main agent — substep 1-36, the pages fly on a phone too (Roma, Telegram 1164 «Включи анимацию на телефоне…» and his card answer «Да сделать исключение»):** on a phone or a tablet the three pages fly out of «Вишня» once, when the screen comes before the eyes (`cherry.client.tsx` arms them only while the screen is still below; `cherry.css` keyframes `dp-out`, `dp-out-m`); Design keeps its phone still, this is the home's own exception to the rule «на телефоне без анимации». Worked through root's repository: root's weekly limit.
+
 **Also changed 2026-12-08 by the core's main agent** (this element's own Claude subscription was at 99 % of its weekly limit until
 2026-12-10; Roma, Telegram 1394): the first screen's «install» button is now a link opened in a new tab to the Telegram channel of the
 page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.me/hello_agentic_world`, en `…_en`, de es fr it pt tr zh

@@ -1,12 +1,29 @@
 "use client"
 // @local — the life of the scene «Вишня» (cherry.tsx), Design's own island for one scene (Fractera/fractera-design 1b2170c,
 // home-island.client.tsx; Roma on Design, 594: «анимация срабатывает только тогда когда курсор мыши попадает на изображение»; 611, 613:
-// what goes with the phone flies in on the first hover and stays). A computer only: while the pointer is over the picture the scene is
+// what goes with the phone flies in on the first hover and stays). On a computer: while the pointer is over the picture the scene is
 // `live` (the phone leans to it, the button is pressed) and, once and for good, `fly`; while the page scrolls `.dp` carries `roll` and
-// nothing starts. A phone, a calm setting or no script: cherry.css hides nothing and everything simply stands in its place.
+// nothing starts. On a phone or a tablet — the home's own exception, not Design's (Roma, Telegram 1164 and his card's «Да сделать
+// исключение»): the three pages fly out of the phone once, when the screen comes before the eyes. A calm setting or no script: cherry.css
+// hides nothing and everything simply stands in its place.
 import { useEffect } from "react"
 
 const DESK = "(hover: hover) and (min-width: 68.01rem)"
+
+/** A phone or a tablet: the pages wait hidden (`arm`) only while the screen is still below, and fly out once when it comes (`fly`). */
+function flyWhenSeen(s: HTMLElement, v: HTMLElement): () => void {
+  const r = v.getBoundingClientRect()
+  // already before the eyes when the page wakes: it stays as it came, nothing is hidden under a reader
+  if (r.top < innerHeight && r.bottom > 0) return () => {}
+  s.classList.add("arm")
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e?.isIntersecting) return
+    s.classList.add("fly")
+    seen.disconnect()
+  }, { threshold: 0.35 })
+  seen.observe(v)
+  return () => { seen.disconnect(); s.classList.remove("arm", "fly") }
+}
 
 export function CherryLife() {
   useEffect(() => {
@@ -14,7 +31,8 @@ export function CherryLife() {
     const s = root?.querySelector<HTMLElement>(".s")
     const v = s?.querySelector<HTMLElement>(".v")
     if (!root || !s || !v) return
-    if (!matchMedia(DESK).matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!matchMedia(DESK).matches) return flyWhenSeen(s, v)
     let rest = 0
     let scrolling = false
     let at: [number, number] | null = null

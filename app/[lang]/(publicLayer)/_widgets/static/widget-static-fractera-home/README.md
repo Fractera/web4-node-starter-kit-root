@@ -30,7 +30,8 @@ core's main agent through this repository while root's Claude account was at its
   that touches it in its order with its @media, Design's wrappers `.dp › .s.l.day › .in` so the rules hold unchanged, its fonts and
   pictures in `public/home/cherry/` (all CC0 or public domain, `img/SOURCE.json`). Only the picture is Design's: the band and the
   words stay the home's own (Roma, Telegram 1158). On a computer the pages fly in when the pointer first comes over the picture and
-  stay, the phone leans to it as on Design; a phone, a calm setting or no script — everything simply stands.
+  stay, the phone leans to it as on Design; on a phone or a tablet — the home's own exception (Roma 1164 and his card's «да») — they
+  fly out of the phone once, when the screen comes before the eyes; a calm setting or no script — everything simply stands.
 - `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
   Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage
   JSON-LD is the machine copy of the visible words); the comparison is shadcn's `Table`.

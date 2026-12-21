@@ -169,3 +169,28 @@
 @keyframes dp-star { 
   0% { opacity: 0; transform: scale(0.2) rotate(-90deg); }
 }
+
+/* The home's own addition, not Design's (Roma, Telegram 1164 and his card answer «Да сделать исключение», 2026-12-21): on a phone or a
+   tablet the three pages fly out of the phone once, when the screen comes before the eyes; Design keeps its phone still. cherry.client.tsx
+   gives .arm (the pages wait hidden) only while the screen is still below, and .fly when it comes; no script or a calm setting — nothing is
+   hidden and everything simply stands. The flight starts inside the phone, small and clear, and ends where Design puts each page. */
+@media (max-width: 68rem), (hover: none) {
+  .dp .s.arm:not(.fly) .f { opacity: 0; }
+  .dp .s.fly .f { animation: dp-out 1.15s cubic-bezier(.2,.72,.2,1) var(--t,0s) backwards !important; }
+  .dp .s.fly .f:nth-of-type(3) { --t: .18s; }
+  .dp .s.fly .f:nth-of-type(4) { --t: .36s; }
+}
+@media (max-width: 44rem) {
+  .dp .s.fly .f { animation-name: dp-out-m !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp .s.fly .f { animation: none !important; }
+}
+@keyframes dp-out {
+  0% { opacity: 0; transform: translate3d(calc(var(--x) - 170px), calc(var(--y) + 24px), var(--z)) rotateZ(0deg); scale: .6; }
+  45% { opacity: 1; }
+}
+@keyframes dp-out-m {
+  0% { opacity: 0; transform: translate3d(calc(var(--xm) - 150px), calc(var(--ym) + 24px), var(--z)) rotateZ(0deg) scale(var(--sm,1)); scale: .6; }
+  45% { opacity: 1; }
+}

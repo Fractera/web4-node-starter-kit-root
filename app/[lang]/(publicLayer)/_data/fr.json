@@ -312,32 +312,44 @@
       "label": "FAQ",
       "items": [
         [
-          "Faut-il un serveur ?",
-          "Non. Un ordinateur à la maison suffit. Prenez un serveur si vous le voulez actif 24 h/24."
+          "Ai-je besoin d’un serveur ?",
+          "Non. Fractera fonctionne sur un ordinateur personnel ordinaire sous Windows, macOS ou Linux. Tant que l’ordinateur est allumé et connecté, l’agent vous répond dans Telegram. Un serveur vaut le coup si vous voulez que l’agent travaille jour et nuit, même ordinateur portable fermé. Vous pourrez le lancer plus tard sans rien changer sur votre ordinateur."
         ],
         [
-          "Faut-il savoir coder ?",
-          "Non. Une commande pour installer, puis uniquement Telegram."
+          "Ai-je besoin d’un nom de domaine ?",
+          "Pas pour commencer. À l’installation, le projet reçoit tout de suite une adresse temporaire de Cloudflare et fonctionne dès la première minute. Pour piloter le projet depuis Telegram, cela suffit toujours : le bot se connecte lui-même à Telegram, et le bouton de menu du bot passe à la nouvelle adresse quand Cloudflare la change. Les ennuis commencent quand vous voulez partager un lien public. L’adresse temporaire change de temps en temps, et un lien envoyé à quelqu’un cessera de s’ouvrir. De plus, à l’adresse temporaire, le panneau est en lecture seule, et la connexion comme l’inscription sont fermées. C’est le moment de connecter votre propre domaine, par exemple myproject.com, acheté chez n’importe quel registraire. Chaque élément du projet y reçoit son propre sous-domaine. Vous pouvez relier votre domaine à votre ordinateur, et si vous lancez plus tard un serveur dédié, le même domaine passe sur le serveur dès que vous modifiez ses enregistrements chez le registraire."
         ],
         [
-          "Quels modèles d'IA fonctionnent ?",
-          "Claude Opus, Sonnet et Haiku avec votre abonnement Claude, et des modèles OpenAI avec votre propre clé pour la voix, la traduction et la mémoire. Choisissez-en un différent pour chaque type de tâche."
+          "Dois-je savoir programmer ?",
+          "Non. L’installation commence par une seule commande, puis la fenêtre d’installation vous guide étape par étape. Ensuite, vous écrivez à l’agent dans Telegram avec vos propres mots : quel site construire, quoi corriger, quoi retenir. L’agent écrit le code ; vous regardez le résultat et dites quoi changer."
         ],
         [
-          "Quel ordinateur faut-il ?",
-          "8 Go de RAM. 16 Go, c'est mieux."
+          "Quels modèles d’IA fonctionnent ?",
+          "Claude Opus, Sonnet et Haiku avec votre abonnement Claude. Opus prend le travail difficile sur le code, Sonnet écrit les textes, Haiku fait les actions simples et rapides, ce qui revient moins cher. Ajoutez votre propre clé OpenAI, et ses modèles s’occupent de la transcription des messages vocaux, des traductions et de la mémoire profonde. Le modèle se change d’une phrase dans le chat."
         ],
         [
-          "Mon équipe peut-elle l'utiliser ?",
-          "Oui. Des espaces de travail partagés avec des rôles."
+          "De quel ordinateur ai-je besoin ?",
+          "8 Go de RAM suffisent, et avec 16 Go on travaille nettement plus à l’aise. Si la mémoire manque, le nœud met en veille les éléments inutiles pour le moment et vous le dit aussitôt. Et quand l’ordinateur ne suit plus, l’agent vous suggère vers quoi passer."
         ],
         [
-          "C'est vraiment gratuit ?",
-          "Oui. Vous ne payez que votre modèle d'IA, et un serveur si vous en louez un."
+          "Mon équipe peut-elle l’utiliser ?",
+          "Oui. Le projet est commun, et chaque personne a son propre agent dans son propre Telegram et son propre abonnement Claude. L’accès est réparti en 14 rôles plus un accès invité : certains voient tout, d’autres seulement leur partie du travail. Les droits se règlent séparément pour chaque page."
         ],
         [
-          "Que voit Telegram ?",
-          "Vos messages de chat. Les fichiers et la mémoire restent chez vous."
+          "Et la base de données, les sauvegardes ?",
+          "Toutes les données du projet sont sur votre ordinateur : la base de données, les fichiers, les vecteurs, le graphe de connaissances et la mémoire de l’agent. Vous pouvez les exporter sur un disque à tout moment, il suffit de le demander à l’agent dans Telegram. À partir de cette copie, vous pourrez plus tard restaurer votre projet Fractera, sur le même ordinateur ou sur un nouveau serveur. Si vous voulez des sauvegardes automatiques selon un calendrier, demandez aux agents de créer cet outil, et Claude Code vous aidera à le faire."
+        ],
+        [
+          "Est-ce vraiment gratuit ?",
+          "Oui. Fractera est gratuit et son code est ouvert sur GitHub. Vous ne payez que les services que vous choisissez : votre abonnement Claude, une clé OpenAI si vous en avez besoin, un serveur et un domaine si vous décidez d’en prendre. Fractera ne sert pas d’intermédiaire entre vous et ces services."
+        ],
+        [
+          "Que voit Telegram ?",
+          "Seulement la conversation avec le bot. Dans Telegram, les chats avec des bots sont des chats cloud : les messages sont chiffrés entre le téléphone et les serveurs de Telegram et y sont stockés chiffrés, avec les clés gardées dans des centres de données d’autres pays. Telegram indique ne pas utiliser le contenu des chats pour la publicité et ne pas vendre de données. Les bots n’ont pas de chiffrement de bout en bout comme les chats secrets, il ne faut donc jamais écrire de mots de passe ni de clés dans le chat. Pour cela, le nœud envoie un formulaire protégé. Il s’ouvre dans Telegram, mais c’est une page de votre propre nœud, et la clé part en HTTPS directement vers votre ordinateur, sans passer par le chat ni par Telegram. Les projets, le code et la mémoire de l’agent restent chez vous ; seule la conversation arrive chez Telegram."
+        ],
+        [
+          "Comment l’agent agit-il sur les sites et dans les applications ?",
+          "Par votre navigateur. Telegram sert de télécommande : vous écrivez la tâche, et l’agent Claude Code travaille dans votre Chrome avec l’extension Claude, sur votre abonnement. Il déplace le curseur, ouvre des onglets, remplit des formulaires et clique sur des boutons en votre nom, par exemple pour saisir les enregistrements d’un domaine chez le registraire ou rassembler des informations sur plusieurs pages. La dernière étape reste la vôtre : l’agent ne saisit pas vos mots de passe et ne clique pas sur « Acheter », « Payer » ou « Publier ». Ces boutons, c’est vous qui les cliquez."
         ]
       ]
     },

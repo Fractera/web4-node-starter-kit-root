@@ -313,31 +313,43 @@
       "items": [
         [
           "Preciso de um servidor?",
-          "Não. Um computador de casa serve. Use um servidor se quiser ele ligado 24 horas."
+          "Não. A Fractera funciona num computador doméstico comum com Windows, macOS ou Linux. Enquanto o computador estiver ligado e com internet, o agente responde a você no Telegram. Um servidor vale a pena se você quer o agente trabalhando dia e noite, mesmo com o notebook fechado. Você pode iniciá-lo mais tarde sem mudar nada no seu computador."
+        ],
+        [
+          "Preciso de um domínio?",
+          "Para começar, não. Na instalação o projeto recebe na hora um endereço temporário da Cloudflare e funciona desde o primeiro minuto. Para gerenciar o projeto pelo Telegram isso sempre basta: o bot se conecta ao Telegram sozinho, e o botão de menu do bot passa para o novo endereço quando a Cloudflare o troca. O incômodo começa quando você quer compartilhar um link público. O endereço temporário muda de vez em quando, e um link que você enviou a alguém deixa de abrir. Além disso, no endereço temporário o painel é só de leitura, e o login e o cadastro ficam fechados. Aí é hora de conectar seu próprio domínio, como myproject.com, comprado em qualquer registrador. Cada elemento do projeto recebe nele seu próprio subdomínio. Você pode ligar seu domínio ao computador de casa e, se mais tarde iniciar um servidor dedicado, o mesmo domínio passa para o servidor quando você altera os registros dele no registrador."
         ],
         [
           "Preciso saber programar?",
-          "Não. Um comando para instalar, depois só o Telegram."
+          "Não. A instalação começa com um único comando, e depois a janela de instalação guia você passo a passo. Em seguida você escreve ao agente no Telegram com suas próprias palavras: que site criar, o que corrigir, o que lembrar. O agente escreve o código; você olha o resultado e diz o que mudar."
         ],
         [
           "Quais modelos de IA funcionam?",
-          "Claude Opus, Sonnet e Haiku com a sua assinatura do Claude, e modelos da OpenAI com a sua própria chave para voz, tradução e memória. Escolha um diferente para cada tipo de tarefa."
+          "Claude Opus, Sonnet e Haiku com a sua assinatura do Claude. O Opus pega o trabalho pesado com código, o Sonnet escreve textos, o Haiku faz ações simples e rápidas, e assim sai mais barato. Se você adicionar sua própria chave da OpenAI, os modelos dela cuidam da transcrição de áudios, das traduções e da memória profunda. O modelo se troca com uma frase no chat."
         ],
         [
-          "De que computador eu preciso?",
-          "8 GB de RAM. 16 GB é melhor."
+          "De que computador preciso?",
+          "8 GB de RAM bastam, e com 16 GB dá para trabalhar com bem mais folga. Se a memória ficar curta, o nó põe para dormir os elementos que não estão em uso e avisa você na hora. E quando o computador não der mais conta, o agente sugere para onde migrar."
         ],
         [
           "Minha equipe pode usar?",
-          "Sim. Espaços de trabalho compartilhados com papéis."
+          "Sim. O projeto é compartilhado, e cada pessoa tem seu próprio agente no próprio Telegram e sua própria assinatura do Claude. O acesso é dividido em 14 funções mais o acesso de convidado: alguns veem tudo, outros só a sua parte do trabalho. As permissões são definidas separadamente para cada página."
         ],
         [
-          "É grátis mesmo?",
-          "Sim. Você paga só pelo seu modelo de IA, e por um servidor se alugar um."
+          "E o banco de dados e os backups?",
+          "Todos os dados do projeto ficam no seu computador: o banco de dados, os arquivos, os vetores, o grafo de conhecimento e a memória do agente. Você pode exportá-los para um disco a qualquer momento, basta pedir ao agente no Telegram. A partir dessa cópia você pode restaurar depois o seu projeto Fractera, no mesmo computador ou num servidor novo. Se quiser que os backups rodem sozinhos num horário, peça aos agentes para criar essa ferramenta, e o Claude Code ajuda você a fazê-la."
+        ],
+        [
+          "É mesmo grátis?",
+          "Sim. A Fractera é gratuita e o código dela é aberto no GitHub. Você paga só os serviços que escolhe: sua assinatura do Claude, uma chave da OpenAI se precisar, e um servidor e um domínio se decidir tê-los. A Fractera não fica de intermediária entre você e esses serviços."
         ],
         [
           "O que o Telegram vê?",
-          "Suas mensagens do chat. Arquivos e memória ficam com você."
+          "Só a conversa com o bot. No Telegram, chats com bots são chats na nuvem: as mensagens são criptografadas no caminho entre o celular e os servidores do Telegram e ficam guardadas lá criptografadas, com as chaves em data centers de outros países. O Telegram diz que não usa o conteúdo dos chats para anúncios e não vende dados. Bots não têm criptografia de ponta a ponta como os chats secretos, por isso senhas e chaves nunca devem ir para o chat. Para elas o nó envia um formulário protegido. Ele abre dentro do Telegram, mas é uma página do seu próprio nó, e a chave vai por HTTPS direto para o seu computador, sem passar pelo chat nem pelo Telegram. Projetos, código e a memória do agente ficam com você; ao Telegram chega só a conversa."
+        ],
+        [
+          "Como o agente age em sites e aplicativos?",
+          "Pelo seu navegador. O Telegram é o controle remoto: você escreve a tarefa, e o agente Claude Code trabalha no seu Chrome com a extensão do Claude, na sua assinatura. Ele move o cursor, abre abas, preenche formulários e clica em botões em seu nome, por exemplo cadastra os registros de um domínio no registrador ou reúne informações de várias páginas. O último passo fica com você: o agente não digita suas senhas e não clica em \"Comprar\", \"Pagar\" ou \"Publicar\". Esses botões você clica."
         ]
       ]
     },

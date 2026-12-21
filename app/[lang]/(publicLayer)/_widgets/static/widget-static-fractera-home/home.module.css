@@ -112,6 +112,9 @@
 
 /* ───────── the questions: root's own section, whole — only its heading takes the page's type ───────── */
 .faqBox h2 { font-family: inherit; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 750; line-height: 1.07; letter-spacing: -0.03em; color: #fff; }
+/* Roma, Telegram 2026-12-21: questions bold and 2px larger than the answers; answers thin italic */
+.faqBox dt { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.faqBox dd { font-size: 16px; font-weight: 300; font-style: italic; line-height: 1.65; }
 
 /* ───────── the final call ───────── */
 .final { padding-top: clamp(80px, 9vw, 136px); padding-bottom: clamp(80px, 9vw, 136px); }

@@ -313,31 +313,43 @@
       "items": [
         [
           "Sunucuya ihtiyacım var mı?",
-          "Hayır. Evdeki bir bilgisayar yeterli. 7/24 açık kalmasını istiyorsanız bir sunucu kullanın."
+          "Hayır. Fractera, Windows, macOS veya Linux çalışan sıradan bir ev bilgisayarında çalışır. Bilgisayar açık ve internete bağlı olduğu sürece ajan size Telegram'da yanıt verir. Ajanın dizüstü kapalıyken bile gece gündüz çalışmasını istiyorsanız bir sunucu almaya değer. Sunucuyu daha sonra başlatabilirsiniz, bilgisayarınızda hiçbir şeyi değiştirmeniz gerekmez."
         ],
         [
-          "Kod yazmayı bilmem gerekir mi?",
-          "Hayır. Kurulum için tek bir komut, sonrası yalnızca Telegram."
+          "Alan adına ihtiyacım var mı?",
+          "Başlangıç için hayır. Kurulumda proje hemen Cloudflare'den geçici bir adres alır ve ilk dakikadan itibaren çalışır. Projeyi Telegram'dan yönetmek için bu her zaman yeterlidir: bot Telegram'a kendisi bağlanır, Cloudflare adresi değiştirdiğinde botun menü düğmesi de yeni adrese geçer. Sorun, herkese açık bir bağlantı paylaşmak istediğinizde başlar. Geçici adres zaman zaman değişir ve birine gönderdiğiniz bağlantı artık açılmaz. Ayrıca geçici adreste panel yalnızca okunabilir, giriş ve kayıt kapalıdır. O zaman kendi alan adınızı bağlamanın vakti gelmiştir, örneğin herhangi bir kayıt şirketinden aldığınız myproject.com. Projenin her öğesi bu alan adında kendi alt alan adını alır. Alan adınızı ev bilgisayarınıza bağlayabilirsiniz; daha sonra özel bir sunucu başlatırsanız, kayıt şirketindeki kayıtlarını değiştirdiğinizde aynı alan adı sunucuya taşınır."
+        ],
+        [
+          "Programlama bilmem gerekiyor mu?",
+          "Hayır. Kurulum tek bir komutla başlar, ardından kurulum penceresi sizi adım adım yönlendirir. Sonra ajana Telegram'da kendi sözlerinizle yazarsınız: hangi siteyi kuracağını, neyi düzelteceğini, neyi hatırlayacağını. Kodu ajan yazar; siz sonuca bakar ve neyin değişeceğini söylersiniz."
         ],
         [
           "Hangi yapay zekâ modelleri çalışır?",
-          "Claude aboneliğinizle Claude Opus, Sonnet ve Haiku; kendi anahtarınızla da ses, çeviri ve hafıza için OpenAI modelleri. Her görev türü için farklı bir model seçin."
+          "Claude aboneliğinizle Claude Opus, Sonnet ve Haiku. Opus kodla ilgili zor işleri üstlenir, Sonnet metin yazar, Haiku basit ve hızlı işleri yapar; böylece daha ekonomik olur. Kendi OpenAI anahtarınızı eklerseniz, onun modelleri sesli mesajların yazıya dökülmesi, çeviriler ve derin hafıza ile ilgilenir. Modeli sohbette tek bir cümleyle değiştirebilirsiniz."
         ],
         [
-          "Nasıl bir bilgisayar gerekir?",
-          "8 GB RAM. 16 GB daha iyi."
+          "Nasıl bir bilgisayar gerekiyor?",
+          "8 GB RAM yeterlidir, 16 GB ile çok daha rahat çalışırsınız. Bellek azalırsa düğüm o an gerekmeyen öğeleri uyutur ve size hemen haber verir. Bilgisayarın gücü yetmemeye başladığında ise ajan neye geçebileceğinizi önerir."
         ],
         [
           "Ekibim kullanabilir mi?",
-          "Evet. Rollerle paylaşılan çalışma alanları."
+          "Evet. Proje ortaktır, ancak her kişinin kendi Telegram'ında kendi ajanı ve kendi Claude aboneliği vardır. Projeye erişim 14 role ve misafir erişimine ayrılmıştır: kimi her şeyi görür, kimi yalnızca kendi iş alanını. İzinler her sayfa için ayrı ayrı ayarlanır."
+        ],
+        [
+          "Veritabanı ve yedekler ne olacak?",
+          "Projenin tüm verileri bilgisayarınızda durur: veritabanı, dosyalar, vektörler, bilgi grafiği ve ajanın hafızası. Bunları istediğiniz an diske aktarabilirsiniz, Telegram'da ajandan istemeniz yeterli. Bu kopyadan Fractera projenizi daha sonra aynı bilgisayarda veya yeni bir sunucuda geri yükleyebilirsiniz. Yedeklerin bir takvime göre kendiliğinden alınmasını istiyorsanız ajanlardan böyle bir araç kurmalarını isteyin, Claude Code bunu yapmanıza yardım eder."
         ],
         [
           "Gerçekten ücretsiz mi?",
-          "Evet. Yalnızca yapay zekâ modelinize ve kiralarsanız bir sunucuya ödersiniz."
+          "Evet. Fractera'nın kendisi ücretsizdir ve kodu GitHub'da açıktır. Yalnızca kendi seçtiğiniz hizmetlere ödeme yaparsınız: Claude aboneliğiniz, ihtiyaç duyarsanız bir OpenAI anahtarı, almaya karar verirseniz bir sunucu ve alan adı. Fractera sizinle bu hizmetler arasında aracı olmaz."
         ],
         [
           "Telegram ne görür?",
-          "Sohbet mesajlarınızı. Dosyalar ve hafıza sizde kalır."
+          "Yalnızca botla yazışmanızı. Telegram'da botlarla sohbetler bulut sohbetleridir: mesajlar telefon ile Telegram sunucuları arasındaki yolda şifrelenir ve orada şifreli olarak saklanır, anahtarlar ise başka ülkelerdeki veri merkezlerinde tutulur. Telegram, sohbet içeriğini reklam için kullanmadığını ve veri satmadığını belirtir. Botlarda gizli sohbetlerdeki gibi uçtan uca şifreleme yoktur, bu yüzden parolalar ve anahtarlar sohbete yazılmamalıdır. Bunlar için düğüm korumalı bir form gönderir. Form Telegram'ın içinde açılır, ama kendi düğümünüzün bir sayfasıdır ve anahtar HTTPS üzerinden doğrudan bilgisayarınıza gider, sohbete ve Telegram'a uğramadan. Projeler, kod ve ajanın hafızası sizde kalır; Telegram'a yalnızca konuşmanın kendisi ulaşır."
+        ],
+        [
+          "Ajan sitelerde ve uygulamalarda nasıl çalışır?",
+          "Tarayıcınız üzerinden. Telegram burada bir kumandadır: görevi siz yazarsınız, Claude Code ajanı da aboneliğinizle Chrome'unuzda Claude uzantısıyla çalışır. İmleci hareket ettirir, sekmeler açar, formları doldurur ve sizin adınıza düğmelere basar; örneğin kayıt şirketinde alan adı kayıtlarını girer ya da birkaç sayfadan bilgi toplar. Son adım size aittir: ajan parolalarınızı girmez ve \"Satın al\", \"Öde\" veya \"Yayınla\" düğmelerine basmaz. Bu düğmelere siz kendiniz basarsınız."
         ]
       ]
     },

@@ -313,31 +313,43 @@
       "items": [
         [
           "Do I need a server?",
-          "No. A home computer works. Use a server if you want it on 24/7."
+          "No. Fractera runs on an ordinary home computer with Windows, macOS or Linux. While the computer is on and online, the agent answers you in Telegram. Get a server if you want the agent working around the clock, even with the laptop closed. You can launch one later, and nothing on your computer has to change."
+        ],
+        [
+          "Do I need a domain?",
+          "Not to start. At install the project gets a temporary Cloudflare address and works from the first minute. That is always enough to run the project from Telegram: the bot talks to Telegram on its own, and the bot's menu button moves to the new address whenever Cloudflare changes it. The trouble starts when you want to share a public link. The temporary address changes from time to time, and a link you sent someone stops opening. On a temporary address the panel is also read-only, and sign-in and registration are closed. That is the moment to connect your own domain, such as myproject.com, bought from any registrar. Each element of the project gets its own subdomain on it. You can point your domain at your home computer, and if you launch a dedicated server later, the same domain moves to the server when you change its records at the registrar."
         ],
         [
           "Do I need to code?",
-          "No. One command to install, then just Telegram."
+          "No. Installing starts with one command, and then the install window walks you through the steps. After that you write to the agent in Telegram in your own words: which site to build, what to fix, what to remember. The agent writes the code, and you look at the result and say what to change."
         ],
         [
           "Which AI models work?",
-          "Claude Opus, Sonnet and Haiku with your Claude subscription, and OpenAI models with your own key for voice, translation and memory. Pick a different one for each kind of task."
+          "Claude Opus, Sonnet and Haiku with your Claude subscription. Opus takes the hard coding work, Sonnet writes text, Haiku handles quick simple actions, which keeps costs down. Add your own OpenAI key and its models handle voice transcription, translation and deep memory. You can switch the model with one phrase in the chat."
         ],
         [
           "What computer do I need?",
-          "8 GB RAM. 16 GB is better."
+          "8 GB of RAM is enough, and 16 GB gives noticeably more room. If memory runs low, the node puts the elements you don't need right now to sleep and tells you at once. When the computer can no longer keep up, the agent will suggest what to move to."
         ],
         [
           "Can my team use it?",
-          "Yes. Shared work spaces with roles."
+          "Yes. You share one project, and each person has their own agent in their own Telegram and their own Claude subscription. Access to the project is split into 14 roles plus guest access, so some people see everything and others only their part of the work. Permissions are set separately for every page."
+        ],
+        [
+          "What about the database and backups?",
+          "All project data lives on your computer: the database, files, vectors, the knowledge graph and the agent's memory. You can export it to disk at any time by asking the agent in Telegram. Later you can restore your Fractera project from that copy, on the same computer or on a new server. If you want backups to run on a schedule by themselves, ask the agents to build that tool, and Claude Code will help you make it."
         ],
         [
           "Is it really free?",
-          "Yes. You pay only for your AI model, and a server if you rent one."
+          "Yes. Fractera itself is free and its code is open on GitHub. You pay only the services you choose yourself: your Claude subscription, an OpenAI key if you want one, and a server and a domain if you decide to get them. Fractera does not stand between you and those services."
         ],
         [
           "What does Telegram see?",
-          "Your chat messages. Files and memory stay with you."
+          "Only your chat with the bot. Chats with bots in Telegram are cloud chats: messages are encrypted on the way between your phone and Telegram's servers and stored there encrypted, with the keys kept in data centers in other countries. Telegram says it does not use chat content for ads and does not sell data. Bots have no end-to-end encryption like secret chats do, so passwords and keys should never go into the chat. For those the node sends a secure form. It opens inside Telegram, but it is a page of your own node, and the key travels over HTTPS straight to your computer, past the chat and past Telegram. Projects, code and the agent's memory stay with you; only the conversation itself reaches Telegram."
+        ],
+        [
+          "How does the agent act on websites and in apps?",
+          "Through your browser. Telegram is the remote: you write the task, and the Claude Code agent works in your Chrome with the Claude extension on your subscription. It moves the cursor, opens tabs, fills in forms and presses buttons on your behalf, for example adding domain records at a registrar or gathering details from several pages. The last step stays with you: the agent does not type your passwords and does not press \"Buy\", \"Pay\" or \"Publish\". You press those buttons yourself."
         ]
       ]
     },

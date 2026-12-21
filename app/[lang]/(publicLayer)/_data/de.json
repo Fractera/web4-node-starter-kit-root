@@ -95,6 +95,10 @@
       "label": "Vorteile",
       "items": [
         [
+          "Warum es sparsam ist.",
+          "Anfragen, die sich wiederholen, macht das Modell zu Skripten, und ab dann laufen sie ohne KI-Anfrage. Die eigene Vektor-Engine arbeitet auf deinem Computer, und alles, was du erzählst, wird als Baum und Graph abgelegt: Das Nötige ist sofort da, ganz ohne Sprachmodell."
+        ],
+        [
           "Deine Daten bleiben bei dir.",
           "Andere Assistenten speichern deine Mails, deinen Kalender und deine Dateien in ihrer Cloud. Fractera läuft auf deinem eigenen Computer oder Server."
         ],
@@ -105,10 +109,6 @@
         [
           "Lebt in Telegram.",
           "Schreib ihm oder schick eine Sprachnachricht. Jedes Thema bekommt einen eigenen Bereich in einer Telegram-Mini-App, die der Fractera-Agent nach der Installation anlegt. Dateien, Aufgaben und Notizen sind einen Tipp entfernt."
-        ],
-        [
-          "Kennt dich. Handelt für dich.",
-          "Er lernt deine Gewohnheiten, Menschen und Prioritäten kennen, hält für jede Aufgabe den richtigen Kontext bereit und erledigt Dinge, bevor du fragst."
         ]
       ]
     },

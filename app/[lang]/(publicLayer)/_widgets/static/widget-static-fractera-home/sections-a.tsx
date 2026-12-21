@@ -1,13 +1,14 @@
 // @local — sections 2–4 of the home (Roma, Telegram 1078): «Benefits», «How we live now», «What it does». His words, Geochron's look;
 // each section keeps its picture slot (`Duo`) as one element, so his own picture replaces it without touching the words.
-import { Bell, BookOpen, Brain, FolderKanban, Globe, LineChart, MessageCircle, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react"
+import { Bell, BookOpen, Brain, FolderKanban, Globe, LineChart, MessageCircle, PiggyBank, ShieldCheck, ShoppingCart } from "lucide-react"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { Duo } from "./duo"
 import type { HomeWords } from "./words"
 import s from "./home.module.css"
 
-const BENEFIT_ICONS = [ShieldCheck, Brain, MessageCircle, Sparkles]
+// «Why it is economical» comes first (Roma, Telegram 1183: «заменить последний блок и сделать его первым»); «Knows you. Acts for you.» left.
+const BENEFIT_ICONS = [PiggyBank, ShieldCheck, Brain, MessageCircle]
 const DOES_ICONS = [Bell, Globe, LineChart, FolderKanban, BookOpen, ShoppingCart]
 
 export function Benefits({ w }: { w: HomeWords }) {

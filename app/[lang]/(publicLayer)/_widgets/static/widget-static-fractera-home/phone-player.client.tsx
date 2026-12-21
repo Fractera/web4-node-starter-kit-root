@@ -1,6 +1,7 @@
 "use client"
-// @local — the home's copy of Geochron's player (Fractera/fractera-geochron 3d7d24c, phone-player.client.tsx), whole; one addition for the
-// home's first screen (Roma, Telegram 1086): `onClock` tells the screen the phone's time, so the board beside it follows it minute by minute.
+// @local — the home's copy of Geochron's player (Fractera/fractera-geochron 3d7d24c, phone-player.client.tsx), whole; two additions for the
+// home's first screen: `onClock` tells the screen the phone's time, so the board beside it follows it minute by minute (Roma, Telegram 1086);
+// a scene that leaves the screen stands still and goes on from the same moment when it comes back, never from its start (Roma, 1167).
 // Geochron's own words: the phone of screen two PLAYS Claire's day (round 3; the architect). The event that is current plays its scene:
 // a reminder slides up; a card rises; «📄 В артефакты» glows orange for 1 s and the Mini App's sheet slides up in 0.7 s with the artifact drawn by
 // the kit's tool «Артефакт Markdown»; the document reads itself (a pause by the words in view, a scroll of ~60 % of the sheet, 10–15 s for a long
@@ -30,37 +31,56 @@ type Live = { feed: Msg[]; bump: number; clock: string; glow: string | null; doc
 const reset = (SCENES: Scene[], SLIDE: Slide, i: number): Live => ({ feed: history(SCENES, i, SLIDE), bump: 0, clock: SCENES[i].start, glow: null, doc: null, open: false, closing: false, kbd: false, input: null, typing: false, phase: "idle" })
 const ended = (SCENES: Scene[], SLIDE: Slide, i: number): Live => ({ ...reset(SCENES, SLIDE, i), feed: history(SCENES, i + 1, SLIDE), clock: SCENES[i].steps.at(-1)?.at ?? SCENES[i].t, phase: "done" })
 
-/** One playing of a scene: every wait and every scroll of it dies with it. */
+/**
+ * One playing of a scene: every wait and every scroll of it dies with it. The home's change (Roma, Telegram 1167: «когда экран уходит из
+ * фокуса просто ставите анимацию на паузу … должна продолжаться с того же момента»): a playing can also stand still — `pause` keeps what
+ * is left of each wait and each scroll, `resume` goes on from there.
+ */
 function makeRun() {
   const stops = new Set<() => void>()
+  const holds = new Set<{ pause: () => void; resume: () => void }>()
   let dead = false
+  let paused = false
   return {
     get dead() { return dead },
     wait(ms: number) {
       return new Promise<void>((res, rej) => {
         if (dead) return rej(CUT)
-        const stop = () => { clearTimeout(id); rej(CUT) }
-        const id = setTimeout(() => { stops.delete(stop); res() }, ms)
+        let left = ms
+        let t0 = 0
+        let id = 0
+        const arm = () => { t0 = performance.now(); id = window.setTimeout(end, left) }
+        const end = () => { stops.delete(stop); holds.delete(hold); res() }
+        const hold = { pause: () => { clearTimeout(id); left = Math.max(0, left - (performance.now() - t0)) }, resume: arm }
+        const stop = () => { clearTimeout(id); holds.delete(hold); rej(CUT) }
         stops.add(stop)
+        holds.add(hold)
+        if (!paused) arm()
       })
     },
     tween(ms: number, from: number, to: number, apply: (v: number) => void) {
       return new Promise<void>((res, rej) => {
         if (dead) return rej(CUT)
-        const t0 = performance.now()
+        let spent = 0
+        let t0 = 0
         let raf = 0
-        const stop = () => { cancelAnimationFrame(raf); rej(CUT) }
         const step = (now: number) => {
-          const p = Math.min(1, (now - t0) / ms)
+          const p = Math.min(1, (spent + now - t0) / ms)
           apply(from + (to - from) * ease(p))
           if (p < 1) raf = requestAnimationFrame(step)
-          else { stops.delete(stop); res() }
+          else { stops.delete(stop); holds.delete(hold); res() }
         }
-        raf = requestAnimationFrame(step)
+        const go = () => { t0 = performance.now(); raf = requestAnimationFrame(step) }
+        const hold = { pause: () => { cancelAnimationFrame(raf); spent += Math.max(0, performance.now() - t0) }, resume: go }
+        const stop = () => { cancelAnimationFrame(raf); holds.delete(hold); rej(CUT) }
         stops.add(stop)
+        holds.add(hold)
+        if (!paused) go()
       })
     },
-    kill() { dead = true; for (const f of [...stops]) f(); stops.clear() },
+    pause() { if (dead || paused) return; paused = true; for (const h of holds) h.pause() },
+    resume() { if (dead || !paused) return; paused = false; for (const h of holds) h.resume() },
+    kill() { dead = true; for (const f of [...stops]) f(); stops.clear(); holds.clear() },
   }
 }
 type Run = ReturnType<typeof makeRun>
@@ -129,21 +149,18 @@ export function PhonePlayer({ index, words, hold = false, onDone, onClock, shown
   // the event changed: the feed stands at once, before the screen is painted, at the history of the new event (or at its end, for less motion)
   useLayoutEffect(() => { setLive(calm ? ended(SCENES, SLIDE, index) : reset(SCENES, SLIDE, index)) }, [index, calm, SCENES, SLIDE])
 
-  // its scene plays while the phone is on the screen — always from its history: it may come back into view half played
+  // its scene plays from its history the first time the phone is on the screen. The home's change (Roma, Telegram 1167): when the phone
+  // leaves the screen the playing stands still, and it goes on from the same moment when the phone comes back; a new scene, less motion
+  // or `hold` start it again from its history.
+  const seenNow = useRef(seen)
+  seenNow.current = seen
+  const playing = useRef<{ run: Run; started: boolean; start: () => void } | null>(null)
   useEffect(() => {
-    if (calm || !seen || hold) return
-    setLive(reset(SCENES, SLIDE, index))
+    if (calm || hold) return
     const run = makeRun()
     const set = (p: Partial<Live>) => setLive((l) => ({ ...l, ...p }))
     const add = (m: Msg) => setLive((l) => ({ ...l, feed: put(l.feed, m), bump: l.bump + 1 }))
     const sc = SCENES[index]
-    // the pictures of this scene are fetched while its first message rises
-    for (const st of sc.steps) {
-      const c = st.kind === "session" ? st.card : st.kind === "card" ? st.card : undefined
-      const snip = c && snippetOf(c.matter)
-      if (snip) new Image().src = snip
-      if (st.kind === "card" && st.artifact) for (const b of st.artifact.parts) if (b.type === "map") new Image().src = MAP(b)
-    }
 
     async function read(art: Artifact) {
       const doc = docRef.current
@@ -244,10 +261,37 @@ export function PhonePlayer({ index, words, hold = false, onDone, onClock, shown
       set({ phase: "done" })
       done.current?.(index)
     }
-    play().catch((e) => { if (e !== CUT) throw e })
-    return () => run.kill()
+    const slot = {
+      run,
+      started: false,
+      start() {
+        if (slot.started) return
+        slot.started = true
+        setLive(reset(SCENES, SLIDE, index))
+        // the pictures of this scene are fetched while its first message rises
+        for (const st of sc.steps) {
+          const c = st.kind === "session" ? st.card : st.kind === "card" ? st.card : undefined
+          const snip = c && snippetOf(c.matter)
+          if (snip) new Image().src = snip
+          if (st.kind === "card" && st.artifact) for (const b of st.artifact.parts) if (b.type === "map") new Image().src = MAP(b)
+        }
+        play().catch((e) => { if (e !== CUT) throw e })
+      },
+    }
+    playing.current = slot
+    if (seenNow.current) slot.start()
+    return () => { run.kill(); if (playing.current === slot) playing.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the language's data never changes on a page
-  }, [index, seen, calm, hold])
+  }, [index, calm, hold])
+
+  // off the screen the playing stands still; back on it, it goes on (or starts, if this scene was never seen)
+  useEffect(() => {
+    const slot = playing.current
+    if (!slot) return
+    if (!seen) slot.run.pause()
+    else if (slot.started) slot.run.resume()
+    else slot.start()
+  }, [seen])
 
   // the document is drawn once per opening: nothing of the player redraws it while it is read
   const doc = live.doc

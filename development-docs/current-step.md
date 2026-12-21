@@ -20,6 +20,8 @@
 
 **Also changed 2026-12-21 by the core's main agent — substep 1-36, the pages fly on a phone too (Roma, Telegram 1164 «Включи анимацию на телефоне…» and his card answer «Да сделать исключение»):** on a phone or a tablet the three pages fly out of «Вишня» once, when the screen comes before the eyes (`cherry.client.tsx` arms them only while the screen is still below; `cherry.css` keyframes `dp-out`, `dp-out-m`); Design keeps its phone still, this is the home's own exception to the rule «на телефоне без анимации». Worked through root's repository: root's weekly limit.
 
+**Also changed 2026-12-21 by the core's main agent — substep 1-37, the first screen's film stands still off the screen (Roma, Telegram 1167: «когда экран уходит из фокуса просто ставите анимацию на паузу когда пользователь возвращается … анимация должна продолжаться с того же момента … в противном случае пользователь не сможет посмотреть всю историю целиком»):** the player's run can pause and resume (every wait and scroll keeps what is left), the scene starts once and goes on from the same moment; the 5 s before the next scene and the board's card follow the same rule; a hidden tab counts as off the screen. Proven live by `hero-pause` (before: the scene replayed from its start). Worked through root's repository: root's weekly limit.
+
 **Also changed 2026-12-08 by the core's main agent** (this element's own Claude subscription was at 99 % of its weekly limit until
 2026-12-10; Roma, Telegram 1394): the first screen's «install» button is now a link opened in a new tab to the Telegram channel of the
 page's language — `hello.cta.href` in each `_data/<lang>.json`: ru `https://t.me/hello_agentic_world`, en `…_en`, de es fr it pt tr zh

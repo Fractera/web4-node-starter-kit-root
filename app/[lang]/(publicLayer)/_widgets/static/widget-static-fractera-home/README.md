@@ -11,8 +11,9 @@ core's main agent through this repository while root's Claude account was at its
   facts, the two living phones (Roma, Telegram 1086, 1090, 1094).
 - The first screen's film: `hero-phones.tsx` (server: the still of the first moment) → `film-duo.tsx` (the two phones, the callouts
   «Telegram bot» / «Telegram Mini App», words `home.film`) → `hero-film.client.tsx` (the gate: a computer with motion fetches the film
-  after paint) → `hero-live.client.tsx` (the scenes one after another, the board following the chat's clock). The left screen is
-  Geochron's player copied whole from Fractera/fractera-geochron 3d7d24c — `phone-player.client.tsx` (+ `onClock`), `phone.tsx`,
+  after paint) → `hero-live.client.tsx` (the scenes one after another, the board following the chat's clock; off the screen or in a
+  hidden tab the whole film stands still and goes on from the same moment when it comes back — Roma, Telegram 1167). The left screen is
+  Geochron's player copied whole from Fractera/fractera-geochron 3d7d24c — `phone-player.client.tsx` (+ `onClock`, + a pausable run), `phone.tsx`,
   `phone.module.css`, `feed.ts`, `feed-card.mjs`, `typeset.mjs`, `widths.mjs`, `choice.mjs`, `day.ts`, `geo.client.tsx`; the right one is
   Geochron's board as the Mini App's «Дела» screen — `board-view.tsx` (pure), `board-follow.client.tsx` (follows the clock, the card in
   the centre, a trip's sheet after it). Claire's day: `public/home/film/` (`day`, `scenes`, `snippets`, `ui` in ru and en; every other

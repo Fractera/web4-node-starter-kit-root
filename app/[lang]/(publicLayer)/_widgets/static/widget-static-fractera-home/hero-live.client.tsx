@@ -3,7 +3,9 @@
 // последовательно тот фильм … четверг Клэр час за часом … Правый телефон … должен синхронизироваться с левым телефоном»; 1090, 1094).
 // The left phone plays Geochron's film whole (phone-player.client.tsx): scene after scene, the next 5 s after one ends, the first again after
 // the last. The right phone is Geochron's board: its «now» follows the left phone's clock, and the card of the scene's event flashes in its
-// centre when the scene's reminder comes into the chat. It plays only while it is on the screen. Loaded by hero-film.client.tsx.
+// centre when the scene's reminder comes into the chat. It plays only while it is on the screen and its tab is open; off the screen the
+// whole film stands still — the scene, the 5 s before the next one, the board — and goes on from the same moment when it comes back
+// (Roma, Telegram 1167: «иначе пользователь не сможет посмотреть всю историю целиком»). Loaded by hero-film.client.tsx.
 import { useEffect, useRef, useState } from "react"
 import { BoardFollow } from "./board-follow.client"
 import { tm } from "./day"
@@ -32,33 +34,42 @@ function Film({ words, ui, className }: Omit<Props, "files">) {
   const { DAY, SCENES } = useGeo()
   const n = SCENES.length
   const boxRef = useRef<HTMLDivElement>(null)
-  const [seen, setSeen] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [tabOpen, setTabOpen] = useState(true)
+  const seen = inView && tabOpen
   const [idx, setIdx] = useState(0)
   const [doneAt, setDoneAt] = useState<number | null>(null)
   const [clock, setClock] = useState(SCENES[0].start)
   const [event, setEvent] = useState<{ i: number; at: number } | null>(null)
+  const left = useRef(AUTO_NEXT)
+  const shownFor = useRef(-1)
 
-  // the film plays while the phones are on the screen (the player's own rule: in at 35 %, out below 2 %)
+  // the film plays while the phones are on the screen (the player's own rule: in at 35 %, out below 2 %) and the tab is the one looked at
   useEffect(() => {
     const el = boxRef.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setSeen((v) => (v ? e.intersectionRatio > 0.02 : e.intersectionRatio >= 0.35)), { threshold: [0, 0.02, 0.35, 0.6] })
+    const io = new IntersectionObserver(([e]) => setInView((v) => (v ? e.intersectionRatio > 0.02 : e.intersectionRatio >= 0.35)), { threshold: [0, 0.02, 0.35, 0.6] })
     io.observe(el)
-    return () => io.disconnect()
+    const tab = () => setTabOpen(document.visibilityState !== "hidden")
+    tab()
+    document.addEventListener("visibilitychange", tab)
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", tab) }
   }, [])
 
-  // the next scene 5 s after this one has ended; after the last, the day starts again
-  useEffect(() => setDoneAt(null), [idx])
+  // the next scene 5 s after this one has ended; after the last, the day starts again. Off the screen the 5 s stand still too: what was
+  // left of them is kept and runs on when the film comes back
+  useEffect(() => { left.current = AUTO_NEXT; setDoneAt(null) }, [idx])
   useEffect(() => {
     if (!seen || doneAt !== idx) return
-    const id = window.setTimeout(() => setIdx((i) => (i + 1) % n), AUTO_NEXT)
-    return () => clearTimeout(id)
+    const t0 = performance.now()
+    const id = window.setTimeout(() => setIdx((i) => (i + 1) % n), left.current)
+    return () => { clearTimeout(id); left.current = Math.max(0, left.current - (performance.now() - t0)) }
   }, [seen, doneAt, idx, n])
 
-  // the scene's event on the board: its card with the scene's first message
+  // the scene's event on the board: its card with the scene's first message — once a scene, so a film that comes back goes on without it
   useEffect(() => {
-    if (!seen) return
-    const id = window.setTimeout(() => setEvent({ i: idx, at: performance.now() }), START)
+    if (!seen || shownFor.current === idx) return
+    const id = window.setTimeout(() => { shownFor.current = idx; setEvent({ i: idx, at: performance.now() }) }, START)
     return () => clearTimeout(id)
   }, [idx, seen])
 

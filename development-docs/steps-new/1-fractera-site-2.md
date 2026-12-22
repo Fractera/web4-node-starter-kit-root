@@ -100,3 +100,8 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 ### 1-7 The starters mirror the blog · Pass: design
 - Roma 1181: the list is the blog's list (a featured card, then 4:3 cards), covers drawn by root (a constellation from the slug, tokens only) until the store gives `cover`; sections in the header dropdown, 25 per page. A starter's page: header with crumbs, title, summary, price; then the store field `page` full width in a sandboxed iframe (no top navigation, popups to a new tab), a plain link always under it and alone when framing is refused.
 - Proof: prebuild green; the dev render shows the shared cards on /ru/starters and /en/blog, the iframe with its sandbox on the Exa starter page, the link text; the framing check true for the Exa page, false for github.com and a dead host.
+
+### 1-40 The home's headings from search data · Pass: main, then texts
+- Roma 1338 (the core's handover 2026-12-22, skill `lead-the-home`): «ИИ-агент» in the H1 and in one H2 at most; every other heading a phrase of its own from another family (assistant, helper, artificial intelligence, AI architecture), taken from data — Search Console of fractera.ai first (card faa5bfdb); without it every phrase is an estimate, no invented numbers.
+- The list «было → стало» in Russian with the source of each phrase → his yes → en written for real queries, the other seven say the same well (noindex), `whole.tsx` `KEY`, the gold lines stay unless a heading asks.
+- Proof: `npm run widgets:ids` + `npm run prebuild` green; eyes at 390 and 1440, de/fr/tr at 360 — no heading cut; the live https://fractera.ai shows the new headings in nine languages; the core shoots the nine snippets, `ogImage ?v=` changed; the chosen phrases sent to the core.

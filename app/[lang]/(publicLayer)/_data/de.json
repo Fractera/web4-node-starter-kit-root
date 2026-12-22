@@ -114,12 +114,12 @@
     },
     "apps": {
       "kicker": "Zwei Apps",
-      "title": "Der Pult und das persönliche Hauptquartier",
-      "how": "Ihr Knoten hat in Telegram zwei Apps. Das persönliche Hauptquartier führt Projekte: Aufgaben, Websites und Apps. Der Pult steuert den Server: Abos, Auslastung, die Fragen der Agenten. Über den Pult sehen die Agenten des Kerns außerdem von außen zu, wie das Hauptquartier arbeitet: Sie bewerten, wie die Aufgaben laufen, und finden, wo KI-Anfragen günstiger und treffsicherer werden können.",
+      "title": "Das Pult und das persönliche Hauptquartier",
+      "how": "Dein Knoten hat in Telegram zwei Apps. Das persönliche Hauptquartier führt Projekte: Aufgaben, Websites und Apps. Das Pult steuert den Server: Abos, Auslastung, die Fragen der Agenten. Über das Pult sehen die Agenten des Kerns außerdem von außen zu, wie das Hauptquartier arbeitet: Sie bewerten, wie die Aufgaben laufen, und finden, wo KI-Anfragen günstiger und treffsicherer werden können.",
       "gain": "Ein Pult behält mehrere persönliche Hauptquartiere verschiedener Menschen zugleich im Blick: eines für jeden Mitarbeiter und jedes Familienmitglied, jedes mit eigenem Leben. Auf einem Computer können bis zu tausend davon laufen.",
-      "recipe": "im persönlichen Hauptquartier des Cafés „Kirsche“ führen Sie Einkauf, Schichten und Bestellungen, und der Pult bemerkt, wo seine KI-Anfragen günstiger sein könnten, und schlägt die Korrektur vor.",
-      "caption": "Links der Pult, rechts ein persönliches Hauptquartier. Beispieldaten.",
-      "pult": "Der Pult Ihres Servers",
+      "recipe": "im persönlichen Hauptquartier des Cafés Cherry führst du Einkauf, Schichten und Bestellungen, und das Pult bemerkt, wo seine KI-Anfragen günstiger sein könnten, und schlägt die Korrektur vor.",
+      "caption": "Links das Pult, rechts ein persönliches Hauptquartier. Beispieldaten.",
+      "pult": "Das Pult deines Servers",
       "hq": "Persönliches Hauptquartier",
       "altCore": "Das Knoten-Panel der Telegram-Mini-App",
       "altHq": "Der Projekte-Bildschirm des persönlichen Hauptquartiers in Telegram, Beispieldaten"
@@ -325,23 +325,23 @@
       "items": [
         [
           "Brauche ich einen Server?",
-          "Nein. Fractera läuft auf einem normalen Heimcomputer mit Windows, macOS oder Linux. Solange der Computer an ist und Internet hat, antwortet Ihnen der Agent in Telegram. Ein Server lohnt sich, wenn der Agent rund um die Uhr arbeiten soll, auch bei zugeklapptem Laptop. Sie können ihn später starten, und an Ihrem Computer müssen Sie dafür nichts ändern."
+          "Nein. Fractera läuft auf einem normalen Heimcomputer mit Windows, macOS oder Linux. Solange der Computer an ist und Internet hat, antwortet dir der Agent in Telegram. Ein Server lohnt sich, wenn der Agent rund um die Uhr arbeiten soll, auch bei zugeklapptem Laptop. Du kannst ihn später starten, und an deinem Computer musst du dafür nichts ändern."
         ],
         [
           "Brauche ich eine Domain?",
-          "Für den Anfang nicht. Bei der Installation bekommt das Projekt sofort eine temporäre Adresse von Cloudflare und funktioniert ab der ersten Minute. Um das Projekt über Telegram zu steuern, reicht das immer: Der Bot verbindet sich selbst mit Telegram, und der Menü-Button des Bots wechselt auf die neue Adresse, wenn Cloudflare sie ändert. Unbequem wird es, wenn Sie einen öffentlichen Link teilen möchten. Die temporäre Adresse ändert sich von Zeit zu Zeit, und ein Link, den Sie jemandem geschickt haben, öffnet sich dann nicht mehr. Außerdem ist das Panel unter der temporären Adresse nur lesbar, Anmeldung und Registrierung sind geschlossen. Dann ist es Zeit für eine eigene Domain, etwa myproject.com, gekauft bei einem beliebigen Registrar. Jedes Element des Projekts bekommt darauf eine eigene Subdomain. Ihre Domain können Sie mit dem Heimcomputer verbinden, und wenn Sie später einen eigenen Server starten, zieht dieselbe Domain auf den Server um, sobald Sie ihre Einträge beim Registrar ändern."
+          "Für den Anfang nicht. Bei der Installation bekommt das Projekt sofort eine temporäre Adresse von Cloudflare und funktioniert ab der ersten Minute. Um das Projekt über Telegram zu steuern, reicht das immer: Der Bot verbindet sich selbst mit Telegram, und der Menü-Button des Bots wechselt auf die neue Adresse, wenn Cloudflare sie ändert. Unbequem wird es, wenn du einen öffentlichen Link teilen möchtest. Die temporäre Adresse ändert sich von Zeit zu Zeit, und ein Link, den du jemandem geschickt hast, öffnet sich dann nicht mehr. Außerdem ist das Panel unter der temporären Adresse nur lesbar, Anmeldung und Registrierung sind geschlossen. Dann ist es Zeit für eine eigene Domain, etwa myproject.com, gekauft bei einem beliebigen Registrar. Jedes Element des Projekts bekommt darauf eine eigene Subdomain. Deine Domain kannst du mit dem Heimcomputer verbinden, und wenn du später einen eigenen Server startest, zieht dieselbe Domain auf den Server um, sobald du ihre Einträge beim Registrar änderst."
         ],
         [
           "Muss ich programmieren können?",
-          "Nein. Die Installation beginnt mit einem Befehl, danach führt Sie das Installationsfenster Schritt für Schritt. Anschließend schreiben Sie dem Agenten in Telegram mit eigenen Worten: welche Website er bauen soll, was zu korrigieren ist, was er sich merken soll. Den Code schreibt der Agent, Sie sehen sich das Ergebnis an und sagen, was geändert werden soll."
+          "Nein. Die Installation beginnt mit einem Befehl, danach führt dich das Installationsfenster Schritt für Schritt. Anschließend schreibst du dem Agenten in Telegram mit eigenen Worten: welche Website er bauen soll, was zu korrigieren ist, was er sich merken soll. Den Code schreibt der Agent, du siehst dir das Ergebnis an und sagst, was geändert werden soll."
         ],
         [
           "Welche KI-Modelle funktionieren?",
-          "Claude Opus, Sonnet und Haiku mit Ihrem Claude-Abo. Opus übernimmt die schwere Arbeit am Code, Sonnet schreibt Texte, Haiku erledigt einfache schnelle Aufgaben, und so wird es günstiger. Mit Ihrem eigenen OpenAI-Schlüssel kümmern sich dessen Modelle um Sprachnachrichten, Übersetzungen und das Tiefengedächtnis. Das Modell wechseln Sie mit einem Satz im Chat."
+          "Claude Opus, Sonnet und Haiku mit deinem Claude-Abo. Opus übernimmt die schwere Arbeit am Code, Sonnet schreibt Texte, Haiku erledigt einfache schnelle Aufgaben, und so wird es günstiger. Mit deinem eigenen OpenAI-Schlüssel kümmern sich dessen Modelle um Sprachnachrichten, Übersetzungen und das Tiefengedächtnis. Das Modell wechselst du mit einem Satz im Chat."
         ],
         [
           "Welchen Computer brauche ich?",
-          "8 GB Arbeitsspeicher reichen, mit 16 GB arbeitet es sich spürbar freier. Wird der Speicher knapp, legt der Knoten Elemente, die gerade nicht gebraucht werden, schlafen und sagt es Ihnen sofort. Und wenn die Leistung des Computers nicht mehr reicht, schlägt der Agent vor, worauf Sie umsteigen können."
+          "8 GB Arbeitsspeicher reichen, mit 16 GB arbeitet es sich spürbar freier. Wird der Speicher knapp, legt der Knoten Elemente, die gerade nicht gebraucht werden, schlafen und sagt es dir sofort. Und wenn die Leistung des Computers nicht mehr reicht, schlägt der Agent vor, worauf du umsteigen kannst."
         ],
         [
           "Kann mein Team es nutzen?",
@@ -349,19 +349,19 @@
         ],
         [
           "Was ist mit der Datenbank und Backups?",
-          "Alle Daten des Projekts liegen auf Ihrem Computer: Datenbank, Dateien, Vektoren, Wissensgraph und das Gedächtnis des Agenten. Sie können sie jederzeit auf eine Festplatte exportieren, es genügt eine Bitte an den Agenten in Telegram. Aus dieser Kopie lässt sich Ihr Fractera-Projekt später wiederherstellen, auf demselben Computer oder auf einem neuen Server. Wenn Backups von selbst nach Zeitplan laufen sollen, bitten Sie die Agenten, so ein Werkzeug zu bauen, und Claude Code hilft Ihnen dabei."
+          "Alle Daten des Projekts liegen auf deinem Computer: Datenbank, Dateien, Vektoren, Wissensgraph und das Gedächtnis des Agenten. Du kannst sie jederzeit auf eine Festplatte exportieren, es genügt eine Bitte an den Agenten in Telegram. Aus dieser Kopie lässt sich dein Fractera-Projekt später wiederherstellen, auf demselben Computer oder auf einem neuen Server. Wenn Backups von selbst nach Zeitplan laufen sollen, bitte die Agenten, so ein Werkzeug zu bauen, und Claude Code hilft dir dabei."
         ],
         [
           "Ist es wirklich kostenlos?",
-          "Ja. Fractera selbst ist kostenlos, der Code ist offen auf GitHub. Sie bezahlen nur die Dienste, die Sie selbst wählen: Ihr Claude-Abo, einen OpenAI-Schlüssel, wenn Sie einen brauchen, und Server und Domain, wenn Sie sich dafür entscheiden. Fractera steht nicht als Vermittler zwischen Ihnen und diesen Diensten."
+          "Ja. Fractera selbst ist kostenlos, der Code ist offen auf GitHub. Du bezahlst nur die Dienste, die du selbst wählst: dein Claude-Abo, einen OpenAI-Schlüssel, wenn du einen brauchst, und Server und Domain, wenn du dich dafür entscheidest. Fractera steht nicht als Vermittler zwischen dir und diesen Diensten."
         ],
         [
           "Was sieht Telegram?",
-          "Nur den Chat mit dem Bot. Chats mit Bots sind in Telegram Cloud-Chats: Nachrichten werden auf dem Weg zwischen Telefon und Telegram-Servern verschlüsselt und dort verschlüsselt gespeichert, die Schlüssel liegen in Rechenzentren anderer Länder. Telegram schreibt, dass es Chatinhalte nicht für Werbung nutzt und keine Daten verkauft. Ende-zu-Ende-Verschlüsselung wie in geheimen Chats gibt es bei Bots nicht, deshalb gehören Passwörter und Schlüssel nicht in den Chat. Dafür schickt der Knoten ein geschütztes Formular. Es öffnet sich in Telegram, ist aber eine Seite Ihres eigenen Knotens, und der Schlüssel geht per HTTPS direkt an Ihren Computer, am Chat und an Telegram vorbei. Projekte, Code und das Gedächtnis des Agenten bleiben bei Ihnen, nach Telegram gelangt nur das Gespräch selbst."
+          "Nur den Chat mit dem Bot. Chats mit Bots sind in Telegram Cloud-Chats: Nachrichten werden auf dem Weg zwischen Telefon und Telegram-Servern verschlüsselt und dort verschlüsselt gespeichert, die Schlüssel liegen in Rechenzentren anderer Länder. Telegram schreibt, dass es Chatinhalte nicht für Werbung nutzt und keine Daten verkauft. Ende-zu-Ende-Verschlüsselung wie in geheimen Chats gibt es bei Bots nicht, deshalb gehören Passwörter und Schlüssel nicht in den Chat. Dafür schickt der Knoten ein geschütztes Formular. Es öffnet sich in Telegram, ist aber eine Seite deines eigenen Knotens, und der Schlüssel geht per HTTPS direkt an deinen Computer, am Chat und an Telegram vorbei. Projekte, Code und das Gedächtnis des Agenten bleiben bei dir, nach Telegram gelangt nur das Gespräch selbst."
         ],
         [
           "Wie handelt der Agent auf Websites und in Apps?",
-          "Über Ihren Browser. Telegram ist hier die Fernbedienung: Sie schreiben die Aufgabe, und der Claude-Code-Agent arbeitet in Ihrem Chrome mit der Claude-Erweiterung über Ihr Abo. Er bewegt den Cursor, öffnet Tabs, füllt Formulare aus und klickt Buttons in Ihrem Namen, zum Beispiel trägt er Domain-Einträge beim Registrar ein oder sammelt Angaben von mehreren Seiten. Der letzte Schritt bleibt bei Ihnen: Der Agent gibt Ihre Passwörter nicht ein und klickt nicht auf „Kaufen“, „Bezahlen“ oder „Veröffentlichen“. Diese Buttons klicken Sie selbst."
+          "Über deinen Browser. Telegram ist hier die Fernbedienung: Du schreibst die Aufgabe, und der Claude-Code-Agent arbeitet in deinem Chrome mit der Claude-Erweiterung über dein Abo. Er bewegt den Cursor, öffnet Tabs, füllt Formulare aus und klickt Buttons in deinem Namen, zum Beispiel trägt er Domain-Einträge beim Registrar ein oder sammelt Angaben von mehreren Seiten. Der letzte Schritt bleibt bei dir: Der Agent gibt deine Passwörter nicht ein und klickt nicht auf „Kaufen“, „Bezahlen“ oder „Veröffentlichen“. Diese Buttons klickst du selbst."
         ]
       ]
     },

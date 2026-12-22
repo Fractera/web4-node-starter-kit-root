@@ -5,7 +5,7 @@
 // hold here unchanged; only the life of the one scene is ours (cherry.client.tsx).
 import "./cherry.css"
 import { CHERRY } from "./cherry-html"
-import { CherryLife } from "./cherry.client"
+import { SceneLife } from "./cherry.client"
 
 export function Cherry({ lang }: { lang: string }) {
   return (
@@ -13,7 +13,7 @@ export function Cherry({ lang }: { lang: string }) {
       <div data-block="hs311" id="dp-approve" className="s l day">
         <div data-block="hs312" className="in" dangerouslySetInnerHTML={{ __html: lang === "ru" ? CHERRY.ru : CHERRY.en }} />
       </div>
-      <CherryLife />
+      <SceneLife root=".dp[data-cherry]" />
     </div>
   )
 }

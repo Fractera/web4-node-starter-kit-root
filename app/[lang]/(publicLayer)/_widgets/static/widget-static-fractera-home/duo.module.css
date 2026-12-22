@@ -101,3 +101,11 @@
 /* the visibility step keeps a not-yet-drawn line from showing its cap (Geochron's today.module.css) */
 @keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* The two stills of the first screen (hero-phones.tsx): the film's first moment only where the film plays (the gate of
+   hero-film.client.tsx), the snippet's 11:45 everywhere else. */
+.film.atStart { display: none; }
+@media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .film.atStart { display: block; }
+  .film.atNoon { display: none; }
+}

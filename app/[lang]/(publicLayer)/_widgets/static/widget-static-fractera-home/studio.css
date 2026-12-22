@@ -1,0 +1,131 @@
+/* @local — the scene «Студия ролика» of the home's screen «Create audio and video» (Roma, Telegram 1261): a phone with a video page made of
+   white-and-red placeholders, four layers in which one clip is put together (the photo, the photo comes alive, the voice, the whole clip) and
+   the editor's tape running under them. The pattern is Design's own «a page in layers» (design.fractera.ai, #dp-proto, how.css): the angles,
+   the glass and the flight are taken from there. The phone itself is .g .ph of cherry.css (same .dp scope, same page). On a computer it moves
+   while the pointer is over it; a phone, a calm setting or no script: everything simply stands in its place. */
+.dp .vs { height: 878px; }
+.dp .vs .g { --gx: -128px; --gy: -104px; --gz: -40px; --ry: 27deg; }
+
+/* ───────── the phone: a video page, every word a placeholder ───────── */
+.dp .vs .ps { background: #fff; color: #0f0f12; }
+.dp .vs .ps .st { background: #fff; }
+.dp .vs .ps i:not(.isl) { display: block; border-radius: 99px; background: #d9d9e0; }
+.dp .vs .ps i.k { background: #26262c; }
+.dp .vs .ps i.r { background: #f5122d; }
+.dp .vs-hd { position: absolute; left: 0; right: 0; top: 38px; height: 42px; padding: 0 14px; display: flex; align-items: center; gap: 7px; }
+.dp .vs-hd svg { flex: none; }
+.dp .vs-hd span { margin-left: auto; display: flex; align-items: center; gap: 15px; }
+.dp .vs-hd span b { position: relative; display: block; }
+.dp .vs-hd span b i { position: absolute; right: -1px; top: -1px; width: 8px; height: 8px; border: 1.5px solid #fff; box-sizing: content-box; }
+.dp .vs-pl { position: absolute; left: 0; right: 0; top: 80px; height: 159px; background: linear-gradient(155deg, #f3f3f7, #dcdce4 58%, #c9c9d4); overflow: hidden; }
+.dp .vs-pl::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34px; height: 108px; background: radial-gradient(44% 100% at 28% 100%, #bdbdca 99%, transparent), radial-gradient(38% 78% at 70% 100%, #aeaebd 99%, transparent); }
+.dp .vs-pl::after { content: ""; position: absolute; left: 41px; top: 25px; width: 25px; height: 25px; border-radius: 50%; background: #fff; }
+.dp .vs-go { position: absolute; z-index: 1; left: 50%; top: 50%; width: 58px; height: 58px; margin: -31px 0 0 -29px; border-radius: 50%; display: grid; place-items: center; background: #f5122d; box-shadow: 0 10px 22px -6px rgb(180 0 30 / .6); color: #fff; }
+.dp .vs-go svg { margin-left: 3px; }
+.dp .vs .vs-ln { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 0; background: rgb(255 255 255 / .8); }
+.dp .vs .vs-ln i { position: absolute; inset: 0; border-radius: 0; background: #f5122d; transform: scaleX(.44); transform-origin: 0 0; }
+.dp .vs .vs-ln u { position: absolute; left: 44%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #f5122d; }
+.dp .vs-pl .d { position: absolute; z-index: 1; right: 10px; bottom: 13px; width: 32px; height: 14px; border-radius: 4px; background: rgb(15 15 18 / .82); }
+.dp .vs-bd { position: absolute; left: 14px; right: 14px; top: 252px; }
+.dp .vs-ti { display: grid; gap: 7px; }
+.dp .vs-me { display: flex; gap: 7px; margin-top: 10px; }
+.dp .vs-2 { display: grid; gap: 6px; }
+.dp .vs-ch { display: flex; align-items: center; gap: 9px; margin-top: 14px; }
+.dp .vs-ch em { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(140deg, #ff5b6d, #c8001f); color: #fff; }
+.dp .vs-sb { margin-left: auto; display: grid; place-items: center; width: 88px; height: 33px; border-radius: 99px; background: #f5122d; }
+.dp .vs .vs-sb i { width: 52px; height: 8px; background: #fff; }
+.dp .vs-ac { display: flex; gap: 8px; margin: 13px -14px 0 0; overflow: hidden; }
+.dp .vs-ac span { flex: none; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 99px; background: #f1f1f4; }
+.dp .vs-ac span + span i { width: 34px; }
+.dp .vs-ac s { width: 1px; height: 17px; background: #cfcfd7; }
+.dp .vs-cm { margin-top: 13px; padding: 11px 12px 12px; border-radius: 13px; background: #f4f4f7; }
+.dp .vs-cm p { display: flex; align-items: center; gap: 8px; margin: 9px 0 0; }
+.dp .vs-cm p:first-child { margin: 0; }
+.dp .vs-nx { position: absolute; left: 0; right: 0; top: 492px; height: 132px; background: linear-gradient(150deg, #ffe3e6, #ffb9c1 60%, #ff94a1); }
+.dp .vs-nx::before { content: ""; position: absolute; left: 50%; top: 21px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: rgb(255 255 255 / .9); }
+.dp .vs-nx::after { content: ""; position: absolute; left: 50%; top: 33px; margin-left: -4px; border: 8px solid transparent; border-left: 13px solid #f5122d; border-right: 0; }
+.dp .vs-nv { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; padding: 9px 16px 0; display: flex; justify-content: space-between; background: #fff; border-top: 1px solid #ececf0; }
+.dp .vs-nv span { display: grid; justify-items: center; align-content: start; gap: 5px; width: 34px; }
+.dp .vs-nv svg { display: block; }
+.dp .vs-nv .on { color: #f5122d; }
+.dp .vs-nv .on svg { fill: #f5122d; }
+.dp .vs .vs-nv i { width: 24px; height: 4px; }
+.dp .vs .vs-nv em { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(140deg, #ff5b6d, #c8001f); }
+
+/* ───────── four layers, one clip ───────── */
+.dp .vs-ex { position: absolute; left: 50%; top: 50%; width: 236px; height: 520px; margin: -260px 0 0 -118px; transform-style: preserve-3d; transform: translate3d(58px, -16px, 60px) scale(.9) rotateX(calc(55deg + var(--my, 0) * -5deg)) rotateZ(calc(-42deg + var(--mx, 0) * 8deg)); transition: transform .5s var(--out); }
+.dp .vs-py { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; transform: translateZ(calc(var(--n) * var(--gap, 98px) - 130px)); border: 2px solid rgb(255 255 255 / .72); color: #fff; font-family: "Geologica Variable", Geologica, system-ui, sans-serif; }
+.dp .vs-py svg { display: block; }
+.dp .vs-py > svg { position: absolute; left: -2px; top: -2px; width: 236px; height: 520px; }
+.dp .vs-p0 { background: #2a0c14; border-color: rgb(255 255 255 / .5); box-shadow: -50px 50px 60px rgb(8 2 40 / .62); }
+.dp .vs-p0 img { position: absolute; left: -2px; top: -2px; width: 236px; height: 520px; object-fit: cover; }
+.dp .vs-p1 { background: linear-gradient(160deg, rgb(142 108 255 / .16), rgb(94 52 240 / .34)); }
+.dp .vs-p2 { background: linear-gradient(160deg, rgb(70 235 220 / .12), rgb(0 150 160 / .44)); }
+.dp .vs-p3 { background: linear-gradient(165deg, rgb(64 12 44 / .93), rgb(30 8 34 / .96)); border-color: rgb(255 255 255 / .85); }
+.dp .vs-tg { position: absolute; left: 13px; bottom: 13px; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 10px; border-radius: 99px; font-size: 16px; font-weight: 620; line-height: 1; letter-spacing: -.01em; white-space: nowrap; background: rgb(12 6 34 / .74); }
+.dp .vs-tg svg { flex: none; }
+.dp .vs-p1 .vs-tg { background: #6a3df5; } .dp .vs-p2 .vs-tg { background: #00828c; } .dp .vs-p3 .vs-tg { background: #f5122d; }
+/* the photo comes alive: where the runner was a moment ago, and the joints the movement is counted by */
+.dp .vs-gh { fill: #b9a2ff; stroke: none; }
+.dp .vs-se { fill: rgb(255 255 255 / .10); stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.dp .vs-bn { fill: none; stroke: rgb(255 255 255 / .92); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dp .vs-jt { fill: #ffd84d; stroke: #40208f; stroke-width: 1.4; }
+/* the voice */
+.dp .vs-wv { position: absolute; left: 0; right: 0; top: 366px; height: 100px; overflow: hidden; }
+.dp .vs-wv svg { width: 472px; height: 106px; }
+.dp .vs-mc { position: absolute; left: 15px; top: 296px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fff; color: #007983; box-shadow: 0 0 0 7px rgb(255 255 255 / .2); }
+/* the whole clip */
+.dp .vs-p3 > div { position: absolute; left: 14px; right: 9px; top: 20px; }
+.dp .vs-p3 .vs-t { margin: 0; padding: 0 0 0 3px; font: 860 28px/1.01 "Geologica Variable", Geologica, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+.dp .vs-p3 .vs-s { margin: 8px 0 0; font: 520 15.5px/1.18 "Geologica Variable", Geologica, sans-serif; letter-spacing: -.015em; color: #ffc9d2; padding: 0 0 0 3px; }
+.dp .vs-fm { position: relative; margin-top: 11px; height: 117px; border-radius: 13px; overflow: hidden; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
+.dp .vs-fm img { width: 100%; height: 100%; object-fit: cover; }
+.dp .vs-ps { position: absolute; left: 11px; bottom: 13px; width: 13px; height: 15px; border: solid #fff; border-width: 0 4.5px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .55)); }
+.dp .vs-p3 .vs-x { margin: 11px 0 0; padding: 0 0 0 3px; font-size: 14.5px; font-weight: 420; line-height: 1.24; letter-spacing: -.012em; color: #f7e6ee; text-wrap: pretty; }
+.dp .vs-bt { display: flex; gap: 8px; margin-top: 14px; }
+.dp .vs-bt b { flex: 1; display: grid; place-items: center; height: 48px; border-radius: 99px; background: #f5122d; font-size: 17px; font-weight: 680; letter-spacing: -.02em; box-shadow: 0 12px 26px -8px rgb(245 18 45 / .8); }
+.dp .vs-bt span { flex: none; display: grid; place-items: center; width: 54px; height: 48px; border-radius: 99px; background: rgb(255 255 255 / .17); }
+
+/* ───────── the editor's tape under them ───────── */
+.dp .vs-tl { position: absolute; left: -64px; bottom: 0; width: 690px; height: 168px; border-radius: 20px; overflow: hidden; transform: rotateX(calc(14deg + var(--my, 0) * -3deg)) rotateY(calc(13deg + var(--mx, 0) * 4deg)) rotateZ(-3.2deg); background: linear-gradient(180deg, rgb(20 14 52 / .94), rgb(9 7 30 / .97)); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .22), 0 34px 60px -16px rgb(4 2 24 / .8); transition: transform .5s var(--out); }
+.dp .vs-run { position: absolute; left: -96px; top: 0; bottom: 0; display: flex; width: max-content; }
+.dp .vs-lp { position: relative; flex: none; width: 1305px; height: 168px; }
+.dp .vs-rl { position: absolute; left: 0; right: 0; top: 0; height: 24px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 1px, transparent 1px 87px) 0 12px / auto 12px no-repeat, repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 1px, transparent 1px 17.4px) 0 17px / auto 7px no-repeat; }
+.dp .vs-rl b { position: absolute; top: 4px; font: 520 9.5px/1 "DP Inter", system-ui, sans-serif; color: rgb(226 220 255 / .8); letter-spacing: 0; }
+.dp .vs-fr { position: absolute; top: 29px; height: 58px; display: flex; gap: 2px; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .34); }
+.dp .vs-fr i { flex: none; width: 85px; height: 58px; background: url(/home/studio/strip.webp) calc(var(--f) * 100% / 11) 0 / 1200% 100%; }
+.dp .vs-fr.b { left: 262px; }
+.dp .vs-fr.a { left: 0; box-shadow: 0 0 0 2px #ffd84d; }
+.dp .vs-cl { position: absolute; display: flex; align-items: center; gap: 6px; height: 21px; padding: 0 9px; border-radius: 7px; color: #fff; overflow: hidden; }
+.dp .vs-cl i { flex: none; height: 5px; border-radius: 9px; background: rgb(255 255 255 / .72); }
+.dp .vs-cl.e { top: 93px; background: linear-gradient(180deg, #8a63ff, #6a3df5); }
+.dp .vs-cl.t { top: 144px; height: 17px; background: linear-gradient(180deg, #ff4059, #d90a26); }
+.dp .vs-cl.w { top: 118px; height: 23px; padding: 0; background: linear-gradient(180deg, #0c97a1, #00727b); }
+.dp .vs-hdl { position: absolute; left: 43%; top: 0; bottom: 0; width: 2.5px; margin-left: -1px; background: #ff2a43; box-shadow: 0 0 14px rgb(255 42 67 / .9); }
+.dp .vs-hdl::before { content: ""; position: absolute; left: 50%; top: 0; width: 17px; height: 15px; margin-left: -8.5px; background: #ff2a43; clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+.dp .vs-tl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 8 36 / .92), transparent 9%, transparent 91%, rgb(12 8 36 / .92)); }
+
+/* ───────── motion: a computer with a pointer only ───────── */
+@media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .dp .s:not(.fly) .vs-py { opacity: 0; }
+  .dp .fly .vs-py { animation: vs-layer 1.35s var(--air) calc(var(--n) * .17s) backwards; }
+  .dp .fly .vs-run { animation: vs-run 34s linear infinite; }
+  .dp .fly .vs-wv svg { animation: vs-wave 5.5s linear infinite; }
+  .dp .fly .vs-gh { animation: vs-ghost 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * -.32s); }
+  .dp .fly .vs-ln i { animation: vs-play 9s linear infinite; }
+  .dp .fly .vs-ln u { animation: vs-knob 9s linear infinite; }
+  .dp .s.rest :is(.vs-run, .vs-wv svg, .vs-gh, .vs-ln i, .vs-ln u) { animation-play-state: paused; }
+}
+@keyframes vs-layer { 0% { opacity: 0; transform: translate3d(-120px, 160px, calc(var(--n) * 20px - 190px)) scale(.7); } 45% { opacity: 1; } }
+@keyframes vs-run { to { transform: translateX(-1305px); } }
+@keyframes vs-wave { to { transform: translateX(-236px); } }
+@keyframes vs-ghost { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes vs-play { 0% { transform: scaleX(.12); } 100% { transform: scaleX(1); } }
+@keyframes vs-knob { 0% { left: 12%; } 100% { left: 100%; } }
+
+@media (max-width: 44rem) {
+  .dp .vs { height: 850px; }
+  .dp .vs .g { --gx: -44px; --gy: -112px; --ry: 17deg; }
+  .dp .vs-ex { transform: translate3d(30px, 14px, 60px) scale(.68) rotateX(54deg) rotateZ(-42deg); }
+  .dp .vs-tl { left: -40px; width: 480px; transform: rotateX(12deg) rotateY(9deg) rotateZ(-3deg); }
+}

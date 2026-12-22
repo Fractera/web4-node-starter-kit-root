@@ -1,6 +1,6 @@
 // @local — Roma's screens 2–6 of the home (Telegram 1106, 1108, 1110): 2 «What a matter is made of», Projects' screen whole with its
 // scene; 3 your own site or Telegram app, with Design's scene «Вишня» — only the animated phone and its pages, the band and the words
-// stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, 5 the proactive mode — each with the duo of phones until its own
+// stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 the proactive mode — the duo of phones until its own
 // picture («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
 import { Clapperboard, FileText, Handshake, Route, Smartphone, Store } from "lucide-react"
@@ -11,6 +11,7 @@ import { AppsMotion } from "./apps-motion.client"
 import { Cherry } from "./cherry"
 import { Duo } from "./duo"
 import { AnatomyScene, ForkScene } from "./scenes.client"
+import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import h from "./home.module.css"
@@ -36,7 +37,7 @@ export function Site({ lang, w }: { lang: string; w: HomeWords }) {
 export function Content({ w }: { w: HomeWords }) {
   return (
     <StepScreen id="content" addr={["hs400", "hs401"]} band={cn(h.sec, h.bgViolet)} side="l">
-      <SceneStage><Duo words={w.duo} /></SceneStage>
+      <SceneStage><Studio w={w.studio} /></SceneStage>
       <Copy labels={w.screens} step={w.content} icon={<Clapperboard />} />
     </StepScreen>
   )

@@ -33,9 +33,16 @@ function Meta({ at, out = false }: { at: string; out?: boolean }) {
   )
 }
 
-function CardView({ id, at, card, art, glow }: { id: string; at: string; card: Card; art: boolean; glow: boolean }) {
+/** What a card needs when the server draws the phone still, outside the film's context: the language, a matter's picture and its blur. */
+export type StillGeo = { lang: string; snippetOf: (matter: string) => string | null; blurOf: (src: string) => string | undefined }
+type CardProps = { id: string; at: string; card: Card; art: boolean; glow: boolean }
+
+function CardView(p: CardProps) {
   const { snippetOf, lang } = useGeo()
-  const src = snippetOf(card.matter)
+  return <CardBody {...p} lang={lang} src={snippetOf(p.card.matter)} />
+}
+
+function CardBody({ id, at, card, art, glow, lang, src, blur }: CardProps & { lang: string; src: string | null; blur?: string }) {
   const { toChat: TO_CHAT, toArtifacts: TO_ARTIFACTS, created: CREATED, steps: STEPS } = cardWords(lang)
   return (
     <div data-block="gp040" data-gc-msg="card" data-id={id} data-matter={card.matter} className={`${s.msg} ${s.card}`}>
@@ -47,7 +54,7 @@ function CardView({ id, at, card, art, glow }: { id: string; at: string; card: C
         </div>
         <div data-block="gp046" className={s.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a 6 KB snippet of the page's own static folder, drawn inside a drawing of a phone */}
-          {src && <img src={src} alt="" width={720} height={378} loading="lazy" decoding="async" />}
+          {src && <img src={src} alt="" width={720} height={378} loading="lazy" decoding="async" style={blur ? { background: `url(${blur}) 50% / cover` } : undefined} />}
           <span className={s.stamp}>{at}</span>
         </div>
       </div>
@@ -59,7 +66,11 @@ function CardView({ id, at, card, art, glow }: { id: string; at: string; card: C
   )
 }
 
-export const MsgView = memo(function MsgView({ m, glow = false }: { m: Msg; glow?: boolean }) {
+export const MsgView = memo(function MsgView({ m, glow = false, still }: { m: Msg; glow?: boolean; still?: StillGeo }) {
+  if (m.kind === "card" && still) {
+    const src = still.snippetOf(m.card.matter)
+    return <CardBody id={m.id} at={m.at} card={m.card} art={m.art} glow={false} lang={still.lang} src={src} blur={src ? still.blurOf(src) : undefined} />
+  }
   if (m.kind === "card") return <CardView id={m.id} at={m.at} card={m.card} art={m.art} glow={glow} />
   if (m.kind === "out" || m.kind === "in") {
     return (
@@ -103,7 +114,7 @@ function Keyboard({ w }: { w: PhoneWords }) {
 }
 
 /** The whole screen. `feedRef` — the feed's column, which the player moves (a new message rises from under the input bar). */
-export function Screen({ st, w, feedRef, docRef }: { st: ScreenState; w: PhoneWords; feedRef?: Ref<HTMLDivElement>; docRef?: Ref<HTMLDivElement> }) {
+export function Screen({ st, w, still, feedRef, docRef }: { st: ScreenState; w: PhoneWords; still?: StillGeo; feedRef?: Ref<HTMLDivElement>; docRef?: Ref<HTMLDivElement> }) {
   const shown = tail(st.feed)
   return (
     <div
@@ -122,7 +133,7 @@ export function Screen({ st, w, feedRef, docRef }: { st: ScreenState; w: PhoneWo
       <div data-block="gp010" className={s.lift}>
         <div data-block="gp011" ref={feedRef} className={s.feed}>
           {shown[0]?.kind === "morning" && <div data-block="gp012" className={s.day}>{w.day}</div>}
-          {shown.map((m) => <MsgView key={m.id} m={m} glow={st.glow === m.id} />)}
+          {shown.map((m) => <MsgView key={m.id} m={m} glow={st.glow === m.id} still={still} />)}
         </div>
         <div data-block="gp050" className={s.bar}>
           <Paperclip aria-hidden />

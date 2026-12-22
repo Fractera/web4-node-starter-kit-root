@@ -9,7 +9,8 @@ core's main agent through this repository while root's Claude account was at its
 - `index.tsx` — the page: the nine sections; the `dark` class gives the shadcn parts inside (Table, the FAQ section) their night tokens.
 - `hero.tsx` — section 1: the serif headline, the golden line, «Get Fractera free» and «See how it works» (→ `#how-it-works`), the four
   facts, the two living phones (Roma, Telegram 1086, 1090, 1094).
-- The first screen's film: `hero-phones.tsx` (server: the still of the first moment) → `film-duo.tsx` (the two phones, the callouts
+- The first screen's film: `hero-phones.tsx` (server: two stills, one painted — the film's first moment where the film plays, the
+  snippet's 11:45 everywhere else, a phone first of all; Roma, Telegram 1266) → `film-duo.tsx` (the two phones, the callouts
   «Telegram bot» / «Telegram Mini App», words `home.film`) → `hero-film.client.tsx` (the gate: a computer with motion fetches the film
   after paint) → `hero-live.client.tsx` (the scenes one after another, the board following the chat's clock; off the screen or in a
   hidden tab the whole film stands still and goes on from the same moment when it comes back — Roma, Telegram 1167). The left screen is
@@ -20,7 +21,7 @@ core's main agent through this repository while root's Claude account was at its
   language watches the English film), read by `film-data.ts` on the server and fetched by the browser; its pictures `public/geochron/`.
 - `sections-c.tsx` — Roma's screens 2–6 (Telegram 1106, 1108, 1110), right after the hero: «What a matter is made of» (Projects' screen
   whole, its scene `AnatomyScene`), your own site or Telegram app (Design's scene «Вишня», below), content with AI, the proactive mode
-  (these two keep the duo of phones until their own picture: «анимация позже»), «talk the way you like» (Projects' scene «Each matter gets its own model», `ForkScene`).
+  (the first has its own scene, `studio.tsx`; the second keeps the duo of phones until its picture: «анимация позже»), «talk the way you like» (Projects' scene «Each matter gets its own model», `ForkScene`).
   Their parts are Projects' own (`screens.tsx`, `screens.module.css`: Copy, Recipe, SceneStage from Fractera/fractera-projects d64508e);
   the scenes are the tool `_tools/phone-film` taken whole from Projects (`source` in its card), fed by `scenes.client.tsx` with their
   ru/en scenarios and the pictures of `public/film/fractera-anatomy` and `public/film/fractera-routing`. Words: `home.screens`,
@@ -33,6 +34,14 @@ core's main agent through this repository while root's Claude account was at its
   words stay the home's own (Roma, Telegram 1158). On a computer the pages fly in when the pointer first comes over the picture and
   stay, the phone leans to it as on Design; on a phone or a tablet — the home's own exception (Roma 1164 and his card's «да») — they
   fly out of the phone once, when the screen comes before the eyes; a calm setting or no script — everything simply stands.
+- `studio.tsx`, `studio-phone.tsx`, `studio-layers.tsx`, `studio-tape.tsx`, `studio-parts.tsx`, `studio.css`, `studio-pose.json` — the picture
+  of the screen «Create audio and video» (Roma, Telegram 1261): a phone with a video page of white-and-red placeholders (no words, no
+  logo), four layers in which one clip is put together (photo, motion, voice, the whole clip) and an editor's tape under them; the
+  pattern is Design's «a page in layers» (#dp-proto), the phone is cherry.css's. The runner is Roma's photo (Telegram 1295, made in Nano
+  Banana to our prompt): `public/home/studio/photo.webp`, the player's frame and the twelve frames of the tape are cut from it, its
+  outline and joints are traced on it by hand (`studio-pose.json`) — a new photo needs a new trace. Words: `home.studio` in nine
+  languages. A phone gets the finished picture, nothing moves; on a computer the layers fly out on the first hover and the tape, the
+  voice and the trail run while the scene is on the screen and the page does not scroll (`SceneLife` in `cherry.client.tsx`).
 - `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
   Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage
   JSON-LD is the machine copy of the visible words); the comparison is Projects' honest comparison with Claude Duet

@@ -1,5 +1,5 @@
 "use client"
-// @local — the life of the scene «Вишня» (cherry.tsx), Design's own island for one scene (Fractera/fractera-design 1b2170c,
+// @local — the life of the scenes «Вишня» (cherry.tsx) and «Студия ролика» (studio.tsx), Design's own island for one scene (Fractera/fractera-design 1b2170c,
 // home-island.client.tsx; Roma on Design, 594: «анимация срабатывает только тогда когда курсор мыши попадает на изображение»; 611, 613:
 // what goes with the phone flies in on the first hover and stays). On a computer: while the pointer is over the picture the scene is
 // `live` (the phone leans to it, the button is pressed) and, once and for good, `fly`; while the page scrolls `.dp` carries `roll` and
@@ -25,14 +25,18 @@ function flyWhenSeen(s: HTMLElement, v: HTMLElement): () => void {
   return () => { seen.disconnect(); s.classList.remove("arm", "fly") }
 }
 
-export function CherryLife() {
+/** `root` — the scene's own wrapper; `still` — a phone and a tablet get the finished picture and nothing moves there (Roma, 2026-12-12), and
+ *  on a computer whatever runs without an end stands while the scene is off the screen (`rest`). */
+export function SceneLife({ root: selector, still = false }: { root: string; still?: boolean }) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".dp[data-cherry]")
+    const root = document.querySelector<HTMLElement>(selector)
     const s = root?.querySelector<HTMLElement>(".s")
     const v = s?.querySelector<HTMLElement>(".v")
     if (!root || !s || !v) return
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    if (!matchMedia(DESK).matches) return flyWhenSeen(s, v)
+    if (!matchMedia(DESK).matches) return still ? undefined : flyWhenSeen(s, v)
+    const seen = still ? new IntersectionObserver(([e]) => s.classList.toggle("rest", !e?.isIntersecting)) : null
+    seen?.observe(v)
     let rest = 0
     let scrolling = false
     let at: [number, number] | null = null
@@ -74,6 +78,7 @@ export function CherryLife() {
     v.addEventListener("pointermove", onMove, { passive: true })
     return () => {
       clearTimeout(rest)
+      seen?.disconnect()
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("scrollend", settle)
       window.removeEventListener("pointermove", onWhere)
@@ -85,6 +90,6 @@ export function CherryLife() {
       s.style.removeProperty("--mx")
       s.style.removeProperty("--my")
     }
-  }, [])
+  }, [selector, still])
   return null
 }

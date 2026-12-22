@@ -5,6 +5,8 @@ import "@fontsource-variable/shantell-sans/wght.css"
 import type { ReactNode } from "react"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { GoldLine } from "./gold-line"
+import { Whole } from "./whole"
 import type { HomeWords, StepWords } from "./words"
 import s from "./screens.module.css"
 
@@ -13,7 +15,8 @@ export function Copy({ labels, step, icon }: { labels: HomeWords["screens"]; ste
   return (
     <div data-block="fp120" className={s.copy}>
       <p data-block="fp121" className={s.kicker}><span data-block="fp122" aria-hidden className={s.tile}>{icon}</span>{step.kicker}</p>
-      <H2 data-block="fp123" className={cn("font-sans", s.h3)}>{step.title}</H2>
+      <H2 data-block="fp123" className={cn("font-sans", s.h3)}><Whole text={step.title} /></H2>
+      <GoldLine text={step.sub} />
       <H3 data-block="fp124" className={s.h4}>{labels.how}</H3>
       <P data-block="fp125" className={s.body}>{step.how}</P>
       <H3 data-block="fp126" className={s.h4}>{labels.gain}</H3>

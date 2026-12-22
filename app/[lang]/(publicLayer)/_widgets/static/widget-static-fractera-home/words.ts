@@ -9,7 +9,8 @@ type Pair = [string, string]
 export type Column = { name: string; tag: string; items: [string, string, string][] }
 /** A screen of Projects' kind (Roma, Telegram 1106–1110): its kicker, its promise, how it works, what you gain, the recipe card, and a
  *  caption under its scene. */
-export type StepWords = { kicker: string; title: string; how: string; gain: string; recipe: string; caption?: string }
+/** `sub` — the human line under a heading that carries the search phrase (Roma, Telegram 1322). */
+export type StepWords = { kicker: string; title: string; sub?: string; how: string; gain: string; recipe: string; caption?: string }
 export type HomeWords = {
   /** `compare` — the second button, «Compare with Claude Duet», down to the comparison (Roma, Telegram 1176) */
   hero: { brand: string; badge: string; title: string; lead: string; get: string; compare: string; github: string; facts: string[] }
@@ -27,16 +28,16 @@ export type HomeWords = {
   talk: StepWords
   /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
-  benefits: { label: string; items: Pair[] }
-  rhythm: { label: string; title: string; lead: string[]; items: Pair[] }
-  does: { label: string; items: string[] }
-  steps: { label: string; title: string; items: Pair[] }
-  yours: { label: string; title: string; lead: string; items: Pair[] }
+  benefits: { label: string; sub?: string; items: Pair[] }
+  rhythm: { label: string; title: string; sub?: string; lead: string[]; items: Pair[] }
+  does: { label: string; sub?: string; items: string[] }
+  steps: { label: string; title: string; sub?: string; items: Pair[] }
+  yours: { label: string; title: string; sub?: string; lead: string; items: Pair[] }
   /** Projects' honest comparison with Claude Duet (Roma, Telegram 1175): two paragraphs, three columns of «+», «=» and «−», the source
    *  of the facts about Duet and the line on who owns what */
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
-  faq: { label: string; items: Pair[] }
-  final: { title: string; get: string }
+  faq: { label: string; sub?: string; items: Pair[] }
+  final: { title: string; sub?: string; get: string }
 }
 
 /** The install window's words: the first screen's `hello.cta` of the same page data, kept in all nine languages. */

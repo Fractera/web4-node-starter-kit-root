@@ -12,7 +12,7 @@
     "hero": {
       "brand": "Fractera",
       "badge": "Açık kaynak",
-      "title": "Telegram'da kişisel yapay zekâ asistanınız",
+      "title": "Telegram'da proaktif yapay zekâ ajanınız",
       "lead": "Claude Duet gibi, ama gizli ve tasarruflu: ajan bilgisayarınızda yaşar ve güçlü modeli yalnızca başka çare olmadığında çağırır",
       "get": "Ücretsiz edinin",
       "compare": "Claude Duet ile karşılaştır",
@@ -56,7 +56,8 @@
     },
     "matter": {
       "kicker": "Her şey nereden başlar",
-      "title": "İstemeniz yeterli",
+      "title": "İşlerinizi ve projelerinizi yürüten yapay zekâ ajanı",
+      "sub": "İstemeniz yeterli.",
       "how": "Telegram'da ajana bir asistana yazar gibi yazın: “Noel'de Barselona'ya gitmek istiyorum, üç kişiyiz, çok pahalı olmasın.” Ajan isteği kendisi bir projeye dönüştürür: görevler açar, tarihler koyar ve ajanları bilet ve otel aramaya gönderir.",
       "gain": "Birkaç dakika sonra seçeneklerle dolu bir seyahat kartı gelir, size yalnızca seçmek kalır. Bundan sonra seyahati ajan kendisi yürütür: rezervasyon zamanı geldiğinde hatırlatır, daha iyi bir seçenek bulursa ilk o yazar.",
       "recipe": "sabah kahvenizi içerken Barselona'dan bahsedersiniz. Kahveniz daha soğumadan projede üç uçuş, deniz kenarında üç otel ve Sagrada Familia biletleri hazır olur. Beğendiklerinizi işaretlersiniz, ajan rezervasyonu hazırlar, ödemeyi ise size bırakır: tek bir düğme.",
@@ -64,14 +65,16 @@
     },
     "site": {
       "kicker": "Kendi ürününüz",
-      "title": "İşiniz için kendi sitenizi ya da Telegram uygulamanızı oluşturun",
+      "title": "Yapay zekâ ajanıyla web sitesi ya da Telegram uygulaması oluşturun",
+      "sub": "İşinizi sohbette anlatın, önizlemeye bakın, beğenince yayınlayın.",
       "how": "Telegram'da ajana neye ihtiyacınız olduğunu anlatın. Proje için düğümünüzde yeni bir öğe açar, ürün hakkında sorular sorar, bir tasarım seçmenize izin verir ve sayfaları, müşteri girişini, veritabanını ve ödemeleri kurar. Öğenin Telegram'da kendi botu ve kendi Mini App'i olur.",
       "gain": "Site ya da uygulama kendi bilgisayarınızda veya sunucunuzda çalışır ve size aittir. Değişiklikleri aynı sohbette istersiniz, her yeni sürümü yayına almadan önce önizlemede görürsünüz.",
       "recipe": "şöyle yazarsınız: “Cherry adlı kafem için bir site lazım: siparişe pasta ve kutlamalara teslimat.” Ajan Telegram'da size birkaç tasarım gösterir, birini onaylarsınız, o da dolgu seçimi, teslimat ve misafir yorumları olan bir site kurar ve bağlantıyı gönderir."
     },
     "content": {
       "kicker": "İçerik üretin",
-      "title": "Yapay zekâyla ses ve video oluşturun, istediğiniz zaman yayınlayın",
+      "title": "Telegram'da yapay zekâ ajanıyla içerik oluşturun: metin, ses ve video",
+      "sub": "Sosyal ağlarınızda takvime göre ya da istediğiniz zaman yayınlayın.",
       "how": "Ajana gönderinin, videonun ya da podcast bölümünün konusunu söyleyin. Metni sizin üslubunuzla yazar, görselleri, seslendirmeyi ve videoyu üreticilerden ister ve yayını takvime koyar. Her üretici düğümünüze ayrı bir öğe olarak katılır ve tüm projeleriniz için çalışır.",
       "gain": "Yalnızca onayladığınız içerik, seçtiğiniz saatte yayınlanır. Ajan bir sonraki gönderiyi hatırlatır, güncel haberlerden konular önerir ve yayınlananlardan hangisinin daha çok tuttuğunu gösterir.",
       "recipe": "bir fırının kanalını yönetiyorsunuz. Pazartesi ajan hafta için üç fikir gönderir, siz sesli mesajla birini seçersiniz ve perşembe sabah sekizde kanalda yeni ekmek hakkında kısa bir video yayınlanır."
@@ -90,21 +93,24 @@
     },
     "proactive": {
       "kicker": "Proaktif mod",
-      "title": "Yazışmaları ajan yürütsün, anlaşmaları sizin yerinize kapatsın",
+      "title": "Satış ve müşteri yazışmaları için yapay zekâ ajanı",
+      "sub": "Önce o yazar ve görüşmeyi anlaşmaya kadar götürür. İmza ve ödeme sizde kalır.",
       "how": "Ajan her işi hatırlar ve ilk yazan o olur. Düğümünüze bağlı kanallar üzerinden müşterilere sizin kurallarınıza göre yanıt verir, ödemeleri hatırlatır, görüşme saatlerini ayarlar ve konuşmayı anlaşmaya kadar götürür. Son adımı, bir imzayı ya da ödemeyi, size bırakır ve bunun için bir düğme gönderir.",
       "gain": "Hiçbir anlaşma kaybolmaz. Müşteri sessizleşirse ajan bir gün, üç gün ve bir hafta sonra ona yeniden yazar. Telegram'da her anlaşmanın hangi adımda olduğunu görür, yalnızca kararınız gerektiğinde devreye girersiniz.",
       "recipe": "siparişe göre mobilya yapıyorsunuz. Bir müşteri fiyat sordu ve ortadan kayboldu. Ertesi gün ajan ona benzer bir masanın fotoğrafıyla yazar, üç gün sonra ölçü almak için bir saat önerir ve müşteri kabul edince faturayı onayınıza gönderir."
     },
     "talk": {
       "kicker": "Modeller ve çaba",
-      "title": "Nasıl isterseniz öyle konuşun",
+      "title": "Claude üzerinde yapay zekâ ajanları: her işe uygun model",
+      "sub": "Nasıl isterseniz öyle konuşun: yazarak ya da sesle, hepsi bir arada.",
       "how": "Her şeyi tek bir mesajda yazın ya da söyleyin. Model onu işlere ayırır ve farklı çabayla farklı ajanlara dağıtır: toplantıyı hızlı Haiku hatırlatır, mektubu Sonnet yazar, site sayfasını en yüksek çabayla Opus kurar.",
       "gain": "Güçlü model limitinizi yalnızca gerçekten gereken yerde harcar. Aboneliğiniz daha uzun yeter, paranız da basit işlere gitmez.",
       "recipe": "tek bir mesaj üç modele dağıldı: iş görüşmesini Haiku, kartviziti Sonnet yürütüyor, sitedeki düğmeyi de Opus yapıyor.",
       "caption": "Kartlar Telegram'ınızdaki gibi, işler örnektir."
     },
     "benefits": {
-      "label": "Avantajlar",
+      "label": "Akıllı hafızalı, tasarruflu yapay zekâ ajanı",
+      "sub": "Güçlü model yalnızca gerçekten gereken yerde çalışır.",
       "items": [
         [
           "Neden tasarruflu.",
@@ -126,7 +132,8 @@
     },
     "apps": {
       "kicker": "İki uygulama",
-      "title": "Pult ve Kişisel Karargâh",
+      "title": "Yapay zekâ ajanlarınızı yönetmek için iki Telegram uygulaması",
+      "sub": "Kişisel Karargâh projeleri yürütür, Pult sunucuyu yönetir.",
       "how": "Düğümünüzün Telegram'da iki uygulaması var. Kişisel Karargâh projeleri yürütür: işler, siteler ve uygulamalar. Pult sunucuyu yönetir: abonelikler, yük, ajanların soruları. Ayrıca çekirdeğin ajanları Pult üzerinden Kişisel Karargâh'ın çalışmasını dışarıdan izler: işlerin nasıl gittiğini değerlendirir, yapay zekâ isteklerinin nerede daha ucuz ve daha isabetli olabileceğini bulur.",
       "gain": "Tek bir Pult, farklı kişilerin birkaç Kişisel Karargâh'ını aynı anda göz önünde tutar: her çalışan ve her aile üyesi için bir tane, her birinin kendi hayatı var. Tek bir bilgisayarda bunlardan bine kadar olabilir.",
       "recipe": "Cherry kafenin Kişisel Karargâh'ında satın almaları, vardiyaları ve siparişleri yönetirsiniz; Pult da yapay zekâ isteklerinin nerede daha ucuza gelebileceğini fark eder ve düzeltmeyi önerir.",
@@ -138,7 +145,8 @@
     },
     "rhythm": {
       "label": "Bugün nasıl yaşıyoruz",
-      "title": "En iyi fikirleriniz mesai saati tanımaz.",
+      "title": "İş ve özel hayat için yapay zekâ ajanı",
+      "sub": "En iyi fikirleriniz mesai saati tanımaz.",
       "lead": [
         "Hayat ve iş tek bir akışa dönüştü. Bir fikir yürüyüşte gelir. Bir anlaşma akşam yemeğinde ilerler. Market listesi bir sonraki lansmanınızın hemen yanında durur.",
         "Fractera bu ritim için yapıldı: bir saniyede konu değiştirir, ipin ucunu hiç kaçırmazsınız."
@@ -163,7 +171,8 @@
       ]
     },
     "does": {
-      "label": "Neler yapar",
+      "label": "Telegram'daki yapay zekâ ajanı neler yapabilir",
+      "sub": "Bir hatırlatmadan kendi alan adınızdaki mağazaya kadar.",
       "items": [
         "Size doğru zamanda ve doğru yerde hatırlatır",
         "Alan adınızda siteler ve mağazalar kurar",
@@ -175,7 +184,8 @@
     },
     "steps": {
       "label": "Nasıl çalışır",
-      "title": "3 adımda hazır.",
+      "title": "Yapay zekâ ajanı 3 adımda nasıl kurulur",
+      "sub": "Programlama bilmeniz gerekmez.",
       "items": [
         [
           "Kurun.",
@@ -193,7 +203,8 @@
     },
     "yours": {
       "label": "Verileriniz neden sizde kalır",
-      "title": "Asistanınız sizinle yaşar.",
+      "title": "Kendi bilgisayarınızda ya da sunucunuzda size özel yapay zekâ ajanı",
+      "sub": "Ajanınız sizinle yaşar.",
       "lead": "Çoğu yapay zekâ asistanı kendi şirketinin bulutunda çalışır. Fractera ise sizin tarafınızda çalışır: evdeki bilgisayarınızda ya da kiraladığınız bir sunucuda.",
       "items": [
         [
@@ -216,7 +227,7 @@
     },
     "compare": {
       "kicker": "Dürüst bir karşılaştırma",
-      "title": "Claude Duet ve Fractera projeleri",
+      "title": "Fractera yapay zekâ ajanı mı, Claude Duet mi: karşılaştırma",
       "text": [
         "İkisi de Claude üzerinde çalışır ve ikisi de size önce yazar. Duet ile başlamak daha kolaydır: uygulamayı açar ve çalışırsınız. Fractera’da daha fazlası sizin elinizdedir: bir işi hangi modelin yürüttüğü, yanında neyin durduğu ve ne kadar harcadığı.",
         "Her birinin artıları ve eksileri var, işte yan yana."
@@ -333,7 +344,8 @@
       }
     },
     "faq": {
-      "label": "Sık sorulan sorular",
+      "label": "Fractera yapay zekâ ajanı hakkında sık sorulan sorular",
+      "sub": "Sunucu, alan adı, fiyat ve Telegram'ın gördükleri.",
       "items": [
         [
           "Sunucuya ihtiyacım var mı?",
@@ -378,7 +390,8 @@
       ]
     },
     "final": {
-      "title": "Asistanınız. Sonunda sizin.",
+      "title": "Telegram'da kendi yapay zekâ ajanınızı edinin",
+      "sub": "Asistanınız. Sonunda sizin.",
       "get": "Fractera'yı ücretsiz edinin"
     }
   },

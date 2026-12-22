@@ -7,7 +7,9 @@ import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { Duo } from "./duo"
+import { GoldLine } from "./gold-line"
 import { GetFractera } from "./get-fractera.client"
+import { Whole } from "./whole"
 import { installWords, type HomeWords } from "./words"
 import c from "./compare.module.css"
 import s from "./home.module.css"
@@ -22,7 +24,8 @@ export function Steps({ w }: { w: HomeWords }) {
         <Duo words={w.duo} />
         <div data-block="hm502" className={s.copy}>
           <p data-block="hm503" className={s.kick}>{S.label}</p>
-          <H2 data-block="hm504" className={s.h2}>{S.title}</H2>
+          <H2 data-block="hm504" className={s.h2}><Whole text={S.title} /></H2>
+          <GoldLine text={S.sub} />
           <ol data-block="hm505" className={s.stepsList}>
             {S.items.map(([title, text], i) => (
               <li data-block="hm506" key={title} className={s.stepRow}>
@@ -48,7 +51,8 @@ export function Yours({ w }: { w: HomeWords }) {
         <Duo words={w.duo} />
         <div data-block="hm602" className={s.copy}>
           <p data-block="hm603" className={s.kick}>{Y.label}</p>
-          <H2 data-block="hm604" className={s.h2}>{Y.title}</H2>
+          <H2 data-block="hm604" className={s.h2}><Whole text={Y.title} /></H2>
+          <GoldLine text={Y.sub} />
           <P data-block="hm605" className={s.lead}>{Y.lead}</P>
           <div data-block="hm606" className={s.grid2}>
             {Y.items.map(([title, text], i) => {
@@ -79,7 +83,7 @@ export function Compare({ w }: { w: HomeWords }) {
         <div data-block="hm702" className={c.head}>
           <div data-block="hm703">
             <p data-block="hm704" className={c.kicker}><span data-block="hm705" aria-hidden className={c.tile}><Scale /></span>{C.kicker}</p>
-            <H2 data-block="hm706" className={c.h3}>{C.title}</H2>
+            <H2 data-block="hm706" className={c.h3}><Whole text={C.title} /></H2>
           </div>
           <div data-block="hm707" className={c.text}>
             {C.text.map((p) => <P data-block="hm708" key={p} className={c.body}>{p}</P>)}
@@ -115,7 +119,7 @@ export function Questions({ w }: { w: HomeWords }) {
   return (
     <section data-block="hm800" id="faq" className={cn(s.sec, s.bgNight)}>
       <div data-block="hm801" className={cn(s.inner, s.narrow, s.faqBox)}>
-        <Faq itemKey="home-faq" title={w.faq.label} items={w.faq.items.map(([q, a]) => ({ q, a }))} />
+        <Faq itemKey="home-faq" title={<Whole text={w.faq.label} />} sub={<GoldLine text={w.faq.sub} />} items={w.faq.items.map(([q, a]) => ({ q, a }))} />
       </div>
     </section>
   )
@@ -125,7 +129,8 @@ export function Final({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <section data-block="hm900" id="get" className={cn(s.sec, s.bgHero, s.final)}>
       <div data-block="hm901" className={cn(s.inner, s.narrow, s.center)}>
-        <H2 data-block="hm902" className={s.finalH}>{w.final.title}</H2>
+        <H2 data-block="hm902" className={s.finalH}><Whole text={w.final.title} /></H2>
+        <GoldLine text={w.final.sub} />
         <div data-block="hm903" className={cn(s.btns, s.btnsCenter)}>
           <GetFractera label={w.final.get} words={installWords(lang)} ui={appDialogUi(lang)} />
         </div>

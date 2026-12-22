@@ -10,6 +10,7 @@ import { H1 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { HeroPhones } from "./hero-phones"
 import { GetFractera } from "./get-fractera.client"
+import { Whole } from "./whole"
 import { installWords, type HomeWords } from "./words"
 import s from "./home.module.css"
 
@@ -26,7 +27,7 @@ export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
             <span data-block="hm014" className={s.brand}><i aria-hidden><Send /></i>{H.brand}</span>
             <a data-block="hm015" href={REPO} target="_blank" rel="noopener noreferrer" className={s.badge}><Github aria-hidden />{H.badge}</a>
           </div>
-          <H1 data-block="hm016" className={s.h1}>{H.title}</H1>
+          <H1 data-block="hm016" className={s.h1}><Whole text={H.title} /></H1>
           <p data-block="hm017" className={s.sub}>{H.lead}</p>
           <div data-block="hm018" className={s.btns}>
             <GetFractera label={H.get} words={installWords(lang)} ui={appDialogUi(lang)} />

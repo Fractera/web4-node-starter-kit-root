@@ -4,6 +4,8 @@ import { Bell, BookOpen, Brain, FolderKanban, Globe, LineChart, MessageCircle, P
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { Duo } from "./duo"
+import { GoldLine } from "./gold-line"
+import { Whole } from "./whole"
 import type { HomeWords } from "./words"
 import s from "./home.module.css"
 
@@ -18,7 +20,8 @@ export function Benefits({ w }: { w: HomeWords }) {
       <div data-block="hm201" className={cn(s.inner, s.split)}>
         <Duo words={w.duo} />
         <div data-block="hm202" className={s.copy}>
-          <H2 data-block="hm203" className={s.labelH}>{B.label}</H2>
+          <H2 data-block="hm203" className={s.h2}><Whole text={B.label} /></H2>
+          <GoldLine text={B.sub} />
           <ul data-block="hm204" className={s.list}>
             {B.items.map(([title, text], i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length]
@@ -47,7 +50,8 @@ export function Rhythm({ w }: { w: HomeWords }) {
         <Duo words={w.duo} />
         <div data-block="hm302" className={s.copy}>
           <p data-block="hm303" className={s.kick}>{R.label}</p>
-          <H2 data-block="hm304" className={s.h2}>{R.title}</H2>
+          <H2 data-block="hm304" className={s.h2}><Whole text={R.title} /></H2>
+          <GoldLine text={R.sub} />
           {R.lead.map((p) => <P data-block="hm305" key={p} className={s.lead}>{p}</P>)}
           <div data-block="hm306" className={s.grid2}>
             {R.items.map(([title, text]) => (
@@ -70,7 +74,8 @@ export function Does({ w }: { w: HomeWords }) {
       <div data-block="hm401" className={cn(s.inner, s.split)}>
         <Duo words={w.duo} />
         <div data-block="hm402" className={s.copy}>
-          <H2 data-block="hm403" className={s.h2}>{D.label}</H2>
+          <H2 data-block="hm403" className={s.h2}><Whole text={D.label} /></H2>
+          <GoldLine text={D.sub} />
           <ul data-block="hm404" className={s.does}>
             {D.items.map((line, i) => {
               const Icon = DOES_ICONS[i % DOES_ICONS.length]

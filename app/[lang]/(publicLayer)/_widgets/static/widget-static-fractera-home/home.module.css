@@ -83,11 +83,13 @@
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); row-gap: 2.5rem; }
 .flip > :first-child { order: 2; }
 .copy { max-width: 34rem; }
-.kick, .labelH { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; color: var(--gold); }
-.kick::before, .labelH::before { content: ""; flex: 0 0 22px; height: 2px; border-radius: 2px; background: currentColor; }
-.labelH { margin-bottom: 26px; }
+.kick { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; color: var(--gold); }
+.kick::before { content: ""; flex: 0 0 22px; height: 2px; border-radius: 2px; background: currentColor; }
 .center.kick { justify-content: center; }
 .h2 { margin: 0 0 20px; font-family: inherit; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 750; line-height: 1.07; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+/* the human line under a heading: the first screen's gold lead, a size smaller (Roma, Telegram 1326) */
+.goldLine { margin: -0.35rem 0 1.5rem; font-family: inherit; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; color: #ffd9a4; text-wrap: balance; }
+.faqBox .goldLine, .final .goldLine { margin: 1rem 0 0; }
 .lead { margin: 0 0 14px; font-size: 17px; line-height: 1.62; color: var(--tx); text-wrap: pretty; }
 .h3 { margin: 0 0 6px; font-family: inherit; font-size: 18.5px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; color: #fff; }
 .text { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--tx); text-wrap: pretty; }

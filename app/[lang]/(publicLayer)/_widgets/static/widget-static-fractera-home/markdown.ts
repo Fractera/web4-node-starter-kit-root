@@ -9,7 +9,8 @@ export function markdown(lang: string): string {
   const w = homeWords(lang)
   const install = installWords(lang)
   const pairs = (items: [string, string][]) => items.flatMap(([t, x]) => [`- **${t}** ${x}`])
-  const screen = (st: StepWords) => [`## ${st.title}`, "", `### ${w.screens.how}`, "", st.how, "", `### ${w.screens.gain}`, "", st.gain, "", `${w.screens.example} ${st.recipe}`, ""]
+  const under = (sub?: string) => (sub ? [sub, ""] : [])
+  const screen = (st: StepWords) => [`## ${st.title}`, "", ...under(st.sub), `### ${w.screens.how}`, "", st.how, "", `### ${w.screens.gain}`, "", st.gain, "", `${w.screens.example} ${st.recipe}`, ""]
   const out: string[] = [
     `# ${w.hero.title}`, "",
     w.hero.lead, "",
@@ -19,17 +20,17 @@ export function markdown(lang: string): string {
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
     `[${install.github}](${REPO})`, "",
     ...[w.matter, w.site, w.content, w.proactive, w.talk].flatMap(screen),
-    `## ${w.benefits.label}`, "",
+    `## ${w.benefits.label}`, "", ...under(w.benefits.sub),
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),
     ...screen(w.apps), w.apps.caption ?? "", "",
-    `## ${w.rhythm.title}`, "",
+    `## ${w.rhythm.title}`, "", ...under(w.rhythm.sub),
     ...w.rhythm.lead.flatMap((p) => [p, ""]),
     ...pairs(w.rhythm.items), "",
-    `## ${w.does.label}`, "",
+    `## ${w.does.label}`, "", ...under(w.does.sub),
     ...w.does.items.map((x) => `- ${x}`), "",
-    `## ${w.steps.title}`, "",
+    `## ${w.steps.title}`, "", ...under(w.steps.sub),
     ...w.steps.items.map(([t, x], i) => `${i + 1}. **${t}** ${x}`), "",
-    `## ${w.yours.title}`, "",
+    `## ${w.yours.title}`, "", ...under(w.yours.sub),
     w.yours.lead, "",
     ...pairs(w.yours.items), "",
     `## ${w.compare.title}`, "",
@@ -41,7 +42,7 @@ export function markdown(lang: string): string {
     w.compare.source, "",
     w.compare.note, "",
     ...faqMarkdown({ title: w.faq.label, items: w.faq.items.map(([q, a]) => ({ q, a })) }), "",
-    `## ${w.final.title}`, "",
+    `## ${w.final.title}`, "", ...under(w.final.sub),
     `[${w.final.get}](${REPO})`, "",
   ]
   return out.join("\n")

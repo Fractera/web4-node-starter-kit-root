@@ -12,7 +12,7 @@
     "hero": {
       "brand": "Fractera",
       "badge": "Open source",
-      "title": "Your personal AI assistant in Telegram",
+      "title": "Your proactive AI agent in Telegram",
       "lead": "Like Claude Duet, but private and economical: the agent lives on your computer and calls the strong model only where nothing else will do",
       "get": "Get it free",
       "compare": "Compare with Claude Duet",
@@ -56,7 +56,8 @@
     },
     "matter": {
       "kicker": "Where it all starts",
-      "title": "Just ask",
+      "title": "An AI agent that runs your tasks and projects",
+      "sub": "Just ask.",
       "how": "Write to the agent in Telegram the way you would write to an assistant: “I want to go to Barcelona for Christmas, the three of us, on a budget.” The agent turns the request into a project on its own: it sets up tasks, sets deadlines and sends agents to look for tickets and hotels.",
       "gain": "A few minutes later a trip card arrives with a selection of options, and all that is left is to choose. From then on the agent runs the trip itself: it reminds you when it is time to book and writes first if it finds a better option.",
       "recipe": "over morning coffee you write about Barcelona. Before your coffee gets cold, the project already holds three flights, three hotels by the sea and tickets to the Sagrada Família. You mark what you like, the agent prepares the booking and leaves the payment to you: one button.",
@@ -64,14 +65,16 @@
     },
     "site": {
       "kicker": "Your own product",
-      "title": "Build your own website or Telegram app for your business",
+      "title": "Build a website or Telegram app with an AI agent",
+      "sub": "Describe your business in the chat, look at the preview and publish when you like it.",
       "how": "Tell the agent in Telegram what you need. It sets up a new element of your node for the project, asks about the product, lets you choose a design and builds the pages, customer sign-in, the database and payments. The element gets its own bot and its own Mini App in Telegram.",
       "gain": "The site or app runs on your own computer or server and belongs to you. You ask for changes in the same chat and see each new version in a preview before it goes live.",
       "recipe": "you write: “I need a site for my coffee shop, Cherry: cakes to order and delivery for celebrations.” The agent shows you a few designs in Telegram, you approve one, and it builds a site with a choice of fillings, delivery and guest reviews, then sends you the link."
     },
     "content": {
       "kicker": "Generate content",
-      "title": "Create audio and video with AI and publish whenever you like",
+      "title": "Create content with an AI agent in Telegram: text, audio and video",
+      "sub": "Post to your social media on a schedule or whenever you like.",
       "how": "Tell the agent what the post, the clip or the podcast episode is about. It writes the text in your voice, orders pictures, voice-over and video from generators and puts the publication on the calendar. Each generator joins your node as an element of its own and works for all your projects.",
       "gain": "Only what you have approved goes out, at the hour you chose. The agent reminds you of the next post, suggests topics from fresh news and shows which of your published pieces did best.",
       "recipe": "you run a bakery’s channel. On Monday the agent sends three ideas for the week, you pick one by voice, and on Thursday at 8 a.m. a short video about the new bread comes out in the channel."
@@ -90,21 +93,24 @@
     },
     "proactive": {
       "kicker": "Proactive mode",
-      "title": "Let the agent handle your conversations and close deals for you",
+      "title": "AI agent for sales and customer messages",
+      "sub": "It writes first and carries the conversation to the deal. The signature and the payment stay with you.",
       "how": "The agent remembers every matter and writes first. Through the channels connected to your node it answers customers by your rules, reminds them about payments, agrees on meeting times and carries the conversation through to a deal. It leaves the last step, a signature or a payment, to you and sends you a button for it.",
       "gain": "No deal gets lost. If a customer goes quiet, the agent writes again after a day, after three days and after a week. In Telegram you see what stage each deal is at, and you step in only when your decision is needed.",
       "recipe": "you make furniture to order. A customer asked for a price and disappeared. A day later the agent writes to them with a photo of a similar table, three days later it offers a time for measuring, and when the customer agrees, it sends you the invoice to confirm."
     },
     "talk": {
       "kicker": "Models and effort",
-      "title": "Talk the way you like",
+      "title": "Claude AI agents: the right model for every task",
+      "sub": "Talk the way you like: type or speak, everything in one go.",
       "how": "Write or dictate everything in one message. The model splits it into matters and hands them to different agents at different effort: quick Haiku reminds you of the meeting, Sonnet writes the letter, and Opus at maximum effort builds the web page.",
       "gain": "The strong model spends your limit only where it is really needed. Your subscription lasts longer, and your money does not go on simple tasks.",
       "recipe": "one message went to three models: Haiku keeps the interview, Sonnet the business card, and Opus builds the button on the site.",
       "caption": "The cards are as in your Telegram, the matters are examples."
     },
     "benefits": {
-      "label": "Benefits",
+      "label": "A cost-saving AI agent with smart memory",
+      "sub": "The strong model works only where nothing else will do.",
       "items": [
         [
           "Why it is economical.",
@@ -126,7 +132,8 @@
     },
     "apps": {
       "kicker": "Two apps",
-      "title": "The Pult and the Personal HQ",
+      "title": "Two Telegram apps to manage your AI agents",
+      "sub": "The Personal HQ runs the projects, the Pult manages the server.",
       "how": "Your node has two apps in Telegram. The Personal HQ runs projects: matters, sites and apps. The Pult runs the server: subscriptions, load, the agents' questions. Through the Pult the core's agents also watch the Personal HQ at work from the side: they judge how the matters are going and find where AI requests could cost less and hit closer.",
       "gain": "One Pult keeps several Personal HQs of different people in view at once: one for every employee and family member, each with a life of its own. A single computer can hold up to a thousand of them.",
       "recipe": "in the Personal HQ of the Cherry café you run its purchasing, shifts and orders, and the Pult notices where its AI requests could cost less and suggests the fix.",
@@ -138,7 +145,8 @@
     },
     "rhythm": {
       "label": "How we live now",
-      "title": "Your best ideas don't keep office hours.",
+      "title": "An AI agent for work and personal life",
+      "sub": "Your best ideas don't keep office hours.",
       "lead": [
         "Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.",
         "Fractera is built for that rhythm — so you can switch in a second and never lose the thread."
@@ -163,7 +171,8 @@
       ]
     },
     "does": {
-      "label": "What it does",
+      "label": "What an AI agent in Telegram can do",
+      "sub": "From a reminder to a store on your own domain.",
       "items": [
         "Reminds you at the right time and place",
         "Builds sites and shops on your domain",
@@ -175,7 +184,8 @@
     },
     "steps": {
       "label": "How it works",
-      "title": "Ready in 3 steps.",
+      "title": "How to set up an AI agent in 3 steps",
+      "sub": "No coding needed.",
       "items": [
         [
           "Install.",
@@ -193,7 +203,8 @@
     },
     "yours": {
       "label": "Why your data stays yours",
-      "title": "Your assistant lives with you.",
+      "title": "A private, self-hosted AI agent on your computer or server",
+      "sub": "Your agent lives with you.",
       "lead": "Most AI assistants run in their company's cloud. Fractera runs on yours — your home computer, or a server you rent.",
       "items": [
         [
@@ -216,7 +227,7 @@
     },
     "compare": {
       "kicker": "An honest comparison",
-      "title": "Claude Duet and Fractera projects",
+      "title": "Fractera AI agent vs Claude Duet",
       "text": [
         "Both run on Claude and both write to you first. Duet is easier to start: you open the app and work. With Fractera more is in your hands: which model runs a matter, what stands next to it and how much it spends.",
         "Each has its pluses and minuses, here they are side by side."
@@ -333,7 +344,8 @@
       }
     },
     "faq": {
-      "label": "FAQ",
+      "label": "Questions about the Fractera AI agent",
+      "sub": "Server, domain, price and what Telegram sees.",
       "items": [
         [
           "Do I need a server?",
@@ -378,7 +390,8 @@
       ]
     },
     "final": {
-      "title": "Your assistant. Finally yours.",
+      "title": "Get your own AI agent in Telegram",
+      "sub": "Your assistant. Finally yours.",
       "get": "Get Fractera free"
     }
   },

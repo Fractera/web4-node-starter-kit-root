@@ -1,9 +1,7 @@
 ---
 name: lead-the-home
 description: >
-  Builder skill. The home of fractera.ai is yours: its texts, its search phrases, its sections and their animations. Load it before any
-  work on the home — «перепиши заголовки», «поисковая оптимизация», «семантическое ядро», «новая секция», «анимация», «картинка для
-  экрана» — and before you show or publish it. Handed over by the core on 2026-12-22 with Roma's words.
+  Builder skill. The home of fractera.ai: its texts, search phrases, sections, animations. Load it before any work on the home — «перепиши заголовки», «поисковая оптимизация», «новая секция», «анимация».
 ---
 
 # lead-the-home

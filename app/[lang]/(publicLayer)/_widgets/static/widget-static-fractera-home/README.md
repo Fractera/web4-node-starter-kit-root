@@ -7,9 +7,13 @@ core's main agent through this repository while root's Claude account was at its
 ## Parts
 
 - `index.tsx` — the page: the nine sections; the `dark` class gives the shadcn parts inside (Table, the FAQ section) their night tokens.
-- Headings (Roma, Telegram 1317, 1322, 1326): every H2 carries a search phrase of its own with the word «agent», and the line under it says the same to
-  a person (`sub` in the page data, drawn by `gold-line.tsx` in the gold of the first screen's lead). One phrase is never repeated in all of them:
-  Google counts that as keyword stuffing. English is the language search reads, so its phrases are written for real queries, not translated.
+- Headings (Roma, Telegram 1317, 1322, 1326; his verdict 1338 and root's substep 1-40): «AI agent» stands in the H1 and in one H2 (the three
+  steps); every other H2 carries a search phrase of its own from another family — personal AI assistant, AI website builder, AI content
+  creation, sales automation, Claude model, zero-token architecture, Telegram Mini Apps, AI helper, artificial intelligence, self-hosted AI,
+  private AI, the brand, free AI assistant — and the line under it says the same to a person (`sub` in the page data, drawn by `gold-line.tsx`
+  in the gold of the first screen's lead). One phrase is never repeated in all of them: Google counts that as keyword stuffing. English is the
+  language search reads, so its phrases are written for real queries, not translated; the sources of each phrase —
+  `development-docs/home-seo/2026-12-22-search-console.md`. `whole.tsx` keeps a key phrase on one line while it fits the narrowest phone.
 - `hero.tsx` — section 1: the serif headline, the golden line, «Get Fractera free» and «See how it works» (→ `#how-it-works`), the four
   facts, the two living phones (Roma, Telegram 1086, 1090, 1094).
 - The first screen's film: `hero-phones.tsx` (server: two stills, one painted — the film's first moment where the film plays, the

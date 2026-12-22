@@ -56,7 +56,7 @@
     },
     "matter": {
       "kicker": "Por onde tudo começa",
-      "title": "Um agente de IA que cuida das suas tarefas e projetos",
+      "title": "Um assistente pessoal de IA que cuida das suas tarefas e projetos",
       "sub": "Basta pedir.",
       "how": "Escreva para o agente no Telegram como escreveria para um assistente: “Quero ir a Barcelona no Natal, nós três, gastando pouco.” O agente transforma o pedido em um projeto por conta própria: cria tarefas, define prazos e manda agentes procurarem passagens e hotéis.",
       "gain": "Poucos minutos depois chega o cartão da viagem com uma seleção de opções, e só resta escolher. Daí em diante o agente cuida da viagem sozinho: lembra você da hora de reservar e escreve primeiro se encontrar algo melhor.",
@@ -65,7 +65,7 @@
     },
     "site": {
       "kicker": "Seu próprio produto",
-      "title": "Crie um site ou app do Telegram com um agente de IA",
+      "title": "Criador de sites com IA: um site ou app do Telegram para o seu negócio",
       "sub": "Conte sobre o seu negócio no chat, veja a prévia e publique quando gostar.",
       "how": "Conte ao agente no Telegram do que você precisa. Ele cria para o projeto um novo elemento do seu nó, pergunta sobre o produto, deixa você escolher um design e monta as páginas, o login dos clientes, o banco de dados e os pagamentos. O elemento ganha o próprio bot e o próprio Mini App no Telegram.",
       "gain": "O site ou o app roda no seu próprio computador ou servidor e pertence a você. Você pede as mudanças no mesmo chat e vê cada nova versão numa prévia antes de publicar.",
@@ -73,7 +73,7 @@
     },
     "content": {
       "kicker": "Gere conteúdo",
-      "title": "Crie conteúdo com um agente de IA no Telegram: texto, áudio e vídeo",
+      "title": "Criação de conteúdo com IA: texto, áudio e vídeo",
       "sub": "Publique nas suas redes sociais por agenda ou quando quiser.",
       "how": "Diga ao agente sobre o que é o post, o vídeo ou o episódio do podcast. Ele escreve o texto com a sua voz, encomenda imagens, narração e vídeo aos geradores e coloca a publicação no calendário. Cada gerador entra no seu nó como um elemento próprio e trabalha para todos os seus projetos.",
       "gain": "Só sai o que você aprovou, na hora que você escolheu. O agente lembra você do próximo post, sugere temas a partir de notícias recentes e mostra o que funcionou melhor.",
@@ -93,7 +93,7 @@
     },
     "proactive": {
       "kicker": "Modo proativo",
-      "title": "Agente de IA para vendas e mensagens com clientes",
+      "title": "Automação de vendas para as conversas com clientes",
       "sub": "Ele escreve primeiro e leva a conversa até o acordo. A assinatura e o pagamento ficam com você.",
       "how": "O agente lembra de cada assunto e escreve primeiro. Pelos canais conectados ao seu nó, ele responde aos clientes segundo as suas regras, lembra dos pagamentos, combina horários de reunião e leva a conversa até o negócio. O último passo, uma assinatura ou um pagamento, ele deixa para você e manda um botão para isso.",
       "gain": "Nenhum negócio se perde. Se um cliente some, o agente escreve de novo depois de um dia, de três dias e de uma semana. No Telegram você vê em que passo está cada negócio e só entra quando a sua decisão é necessária.",
@@ -101,7 +101,7 @@
     },
     "talk": {
       "kicker": "Modelos e esforço",
-      "title": "Agentes de IA com Claude: o modelo certo para cada tarefa",
+      "title": "Opus, Sonnet ou Haiku: o modelo Claude certo para cada tarefa",
       "sub": "Fale do jeito que você gosta: por texto ou por voz, tudo de uma vez.",
       "how": "Escreva ou dite tudo numa só mensagem. O modelo divide tudo em assuntos e distribui entre agentes diferentes, com esforço diferente: a rápida Haiku lembra você da reunião, o Sonnet escreve a carta e o Opus, no esforço máximo, monta a página do site.",
       "gain": "O modelo forte gasta o seu limite só onde ele é realmente necessário. A assinatura dura mais e o seu dinheiro não vai para tarefas simples.",
@@ -109,7 +109,7 @@
       "caption": "Os cartões são como no seu Telegram; os assuntos são exemplos."
     },
     "benefits": {
-      "label": "Um agente de IA econômico com memória inteligente",
+      "label": "Arquitetura zero-token: tarefas repetidas rodam sem chamar a IA",
       "sub": "O modelo forte só trabalha onde é realmente necessário.",
       "items": [
         [
@@ -132,7 +132,7 @@
     },
     "apps": {
       "kicker": "Dois aplicativos",
-      "title": "Dois apps do Telegram para gerenciar seus agentes de IA",
+      "title": "Dois Mini Apps do Telegram para comandar sua equipe de IA",
       "sub": "O QG pessoal cuida dos projetos, o Pult cuida do servidor.",
       "how": "Seu nó tem dois aplicativos no Telegram. O QG pessoal toca os projetos: tarefas, sites e aplicativos. O Pult cuida do servidor: assinaturas, carga, as perguntas dos agentes. Pelo Pult, os agentes do núcleo também observam de fora o trabalho do QG pessoal: avaliam como as tarefas andam e encontram onde as solicitações à IA podem custar menos e acertar mais.",
       "gain": "Um único Pult acompanha ao mesmo tempo vários QGs pessoais de pessoas diferentes: um para cada funcionário e cada membro da família, cada um com sua própria vida. Um único computador pode ter até mil deles.",
@@ -145,7 +145,7 @@
     },
     "rhythm": {
       "label": "Como vivemos hoje",
-      "title": "Um agente de IA para o trabalho e a vida pessoal",
+      "title": "Um ajudante de IA para o trabalho e a vida pessoal",
       "sub": "Suas melhores ideias não têm horário comercial.",
       "lead": [
         "Vida e trabalho viraram um fluxo só. Uma ideia surge numa caminhada. Um negócio avança no jantar. As compras ficam bem ao lado do seu próximo lançamento.",
@@ -171,7 +171,7 @@
       ]
     },
     "does": {
-      "label": "O que um agente de IA no Telegram pode fazer",
+      "label": "O que a inteligência artificial pode fazer por você",
       "sub": "De um lembrete a uma loja no seu próprio domínio.",
       "items": [
         "Lembra você na hora e no lugar certos",
@@ -203,7 +203,7 @@
     },
     "yours": {
       "label": "Por que seus dados continuam seus",
-      "title": "Agente de IA privado no seu computador ou servidor",
+      "title": "IA auto-hospedada no seu próprio computador ou servidor",
       "sub": "Seu agente mora com você.",
       "lead": "A maioria dos assistentes de IA roda na nuvem da própria empresa. A Fractera roda na sua casa: no computador de casa ou num servidor que você aluga.",
       "items": [
@@ -227,7 +227,7 @@
     },
     "compare": {
       "kicker": "Uma comparação honesta",
-      "title": "Agente de IA da Fractera ou Claude Duet: comparação",
+      "title": "IA privada ou na nuvem: as diferenças",
       "text": [
         "Os dois rodam no Claude e os dois escrevem para você primeiro. Com o Duet é mais fácil começar: você abre o app e trabalha. Com a Fractera, mais coisas ficam nas suas mãos: qual modelo cuida de cada tarefa, o que fica ao lado dela e quanto ela gasta.",
         "Cada um tem prós e contras, e aqui estão lado a lado."
@@ -344,7 +344,7 @@
       }
     },
     "faq": {
-      "label": "Perguntas frequentes sobre o agente de IA da Fractera",
+      "label": "Fractera AI: perguntas e respostas",
       "sub": "Servidor, domínio, preço e o que o Telegram vê.",
       "items": [
         [
@@ -390,7 +390,7 @@
       ]
     },
     "final": {
-      "title": "Tenha seu próprio agente de IA no Telegram",
+      "title": "Tenha seu próprio assistente de IA de graça",
       "sub": "Seu assistente. Finalmente seu.",
       "get": "Obtenha a Fractera grátis"
     }

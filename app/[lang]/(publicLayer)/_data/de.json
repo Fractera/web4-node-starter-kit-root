@@ -56,7 +56,7 @@
     },
     "matter": {
       "kicker": "Wo alles anfängt",
-      "title": "Ein KI-Agent, der deine Aufgaben und Projekte führt",
+      "title": "Ein persönlicher KI-Assistent, der deine Aufgaben und Projekte führt",
       "sub": "Frag einfach.",
       "how": "Schreib dem Agenten in Telegram so, wie du einem Assistenten schreiben würdest: „Ich will über Weihnachten nach Barcelona, zu dritt, nicht zu teuer.“ Der Agent macht aus der Bitte selbst ein Projekt: Er legt Aufgaben an, setzt Fristen und schickt Agenten los, die Flüge und Hotels suchen.",
       "gain": "Ein paar Minuten später kommt die Karte der Reise mit einer Auswahl an Optionen, und du musst nur noch wählen. Danach führt der Agent die Reise selbst: Er erinnert dich, wann es Zeit zum Buchen ist, und schreibt zuerst, wenn er etwas Besseres findet.",
@@ -65,7 +65,7 @@
     },
     "site": {
       "kicker": "Dein eigenes Produkt",
-      "title": "Website oder Telegram-App mit einem KI-Agenten erstellen",
+      "title": "KI-Website-Baukasten: Website oder Telegram-App für dein Geschäft",
       "sub": "Beschreib im Chat dein Geschäft, sieh dir die Vorschau an und veröffentliche, wenn sie dir gefällt.",
       "how": "Erzähl dem Agenten in Telegram, was du brauchst. Er legt für das Projekt ein neues Element deines Knotens an, fragt nach dem Produkt, lässt dich ein Design wählen und baut die Seiten, die Anmeldung für Kunden, die Datenbank und die Zahlungen. Das Element bekommt seinen eigenen Bot und seine eigene Mini-App in Telegram.",
       "gain": "Die Website oder App läuft auf deinem eigenen Computer oder Server und gehört dir. Änderungen wünschst du dir im selben Chat, und jede neue Version siehst du erst in einer Vorschau, bevor sie online geht.",
@@ -73,7 +73,7 @@
     },
     "content": {
       "kicker": "Inhalte erzeugen",
-      "title": "Inhalte mit einem KI-Agenten in Telegram erstellen: Text, Audio und Video",
+      "title": "Content-Erstellung mit KI: Text, Audio und Video",
       "sub": "Veröffentliche in deinen sozialen Netzwerken nach Plan oder wann du willst.",
       "how": "Sag dem Agenten, worum es im Post, im Clip oder in der Podcastfolge geht. Er schreibt den Text in deiner Stimme, bestellt Bilder, Sprachaufnahmen und Videos bei Generatoren und trägt die Veröffentlichung in den Kalender ein. Jeder Generator kommt als eigenes Element zu deinem Knoten und arbeitet für alle deine Projekte.",
       "gain": "Es erscheint nur, was du freigegeben hast, zu der Stunde, die du gewählt hast. Der Agent erinnert dich an den nächsten Post, schlägt Themen aus frischen Nachrichten vor und zeigt dir, was von deinen Beiträgen am besten ankam.",
@@ -93,7 +93,7 @@
     },
     "proactive": {
       "kicker": "Proaktiver Modus",
-      "title": "KI-Agent für Vertrieb und Kundenchats",
+      "title": "Automatisierter Vertrieb für Kundengespräche",
       "sub": "Er schreibt zuerst und führt das Gespräch bis zum Abschluss. Unterschrift und Zahlung bleiben bei dir.",
       "how": "Der Agent behält jeden Vorgang im Blick und schreibt zuerst. Über die Kanäle, die an deinen Knoten angeschlossen sind, antwortet er Kunden nach deinen Regeln, erinnert an Zahlungen, vereinbart Termine und führt das Gespräch bis zum Abschluss. Den letzten Schritt, eine Unterschrift oder eine Zahlung, überlässt er dir und schickt dir dafür einen Knopf.",
       "gain": "Kein Geschäft geht verloren. Meldet sich ein Kunde nicht mehr, schreibt ihm der Agent nach einem Tag, nach drei Tagen und nach einer Woche erneut. In Telegram siehst du, in welchem Schritt jedes Geschäft steht, und greifst nur ein, wenn deine Entscheidung gebraucht wird.",
@@ -101,7 +101,7 @@
     },
     "talk": {
       "kicker": "Modelle und Aufwand",
-      "title": "KI-Agenten auf Claude: für jede Aufgabe das passende Modell",
+      "title": "Opus, Sonnet oder Haiku: das passende Claude-Modell für jede Aufgabe",
       "sub": "Sprich so, wie es dir gefällt: getippt oder gesprochen, alles auf einmal.",
       "how": "Schreib oder sprich alles in eine einzige Nachricht. Das Modell zerlegt sie selbst in Vorgänge und verteilt sie an verschiedene Agenten mit unterschiedlichem Aufwand: An das Treffen erinnert das schnelle Haiku, den Brief schreibt Sonnet, die Webseite baut Opus mit maximalem Aufwand.",
       "gain": "Das starke Modell verbraucht dein Limit nur dort, wo es wirklich gebraucht wird. Dein Abo reicht länger, und dein Geld fließt nicht in einfache Aufgaben.",
@@ -109,7 +109,7 @@
       "caption": "Die Karten sehen aus wie in deinem Telegram, die Vorgänge sind Beispiele."
     },
     "benefits": {
-      "label": "Ein sparsamer KI-Agent mit klugem Gedächtnis",
+      "label": "Zero-Token-Architektur: wiederkehrende Aufgaben laufen ohne KI-Aufrufe",
       "sub": "Das starke Modell arbeitet nur dort, wo es wirklich nötig ist.",
       "items": [
         [
@@ -132,7 +132,7 @@
     },
     "apps": {
       "kicker": "Zwei Apps",
-      "title": "Zwei Telegram-Apps zur Steuerung deiner KI-Agenten",
+      "title": "Zwei Telegram Mini Apps für dein KI-Team",
       "sub": "Das persönliche Hauptquartier führt die Projekte, das Pult steuert den Server.",
       "how": "Dein Knoten hat in Telegram zwei Apps. Das persönliche Hauptquartier führt Projekte: Aufgaben, Websites und Apps. Das Pult steuert den Server: Abos, Auslastung, die Fragen der Agenten. Über das Pult sehen die Agenten des Kerns außerdem von außen zu, wie das Hauptquartier arbeitet: Sie bewerten, wie die Aufgaben laufen, und finden, wo KI-Anfragen günstiger und treffsicherer werden können.",
       "gain": "Ein Pult behält mehrere persönliche Hauptquartiere verschiedener Menschen zugleich im Blick: eines für jeden Mitarbeiter und jedes Familienmitglied, jedes mit eigenem Leben. Auf einem Computer können bis zu tausend davon laufen.",
@@ -145,7 +145,7 @@
     },
     "rhythm": {
       "label": "Wie wir heute leben",
-      "title": "Ein KI-Agent für Arbeit und Privatleben",
+      "title": "Ein KI-Helfer für Arbeit und Privatleben",
       "sub": "Deine besten Ideen halten sich an keine Bürozeiten.",
       "lead": [
         "Leben und Arbeit sind ein einziger Fluss geworden. Eine Idee kommt beim Spaziergang. Ein Deal kommt beim Abendessen voran. Der Einkauf steht direkt neben deinem nächsten Launch.",
@@ -171,7 +171,7 @@
       ]
     },
     "does": {
-      "label": "Was ein KI-Agent in Telegram kann",
+      "label": "Was künstliche Intelligenz für dich tun kann",
       "sub": "Von der Erinnerung bis zum Shop auf deiner eigenen Domain.",
       "items": [
         "Erinnert dich zur richtigen Zeit am richtigen Ort",
@@ -203,7 +203,7 @@
     },
     "yours": {
       "label": "Warum deine Daten bei dir bleiben",
-      "title": "Privater KI-Agent auf deinem eigenen Computer oder Server",
+      "title": "Selbst gehostete KI auf deinem eigenen Computer oder Server",
       "sub": "Dein Agent wohnt bei dir.",
       "lead": "Die meisten KI-Assistenten laufen in der Cloud ihres Anbieters. Fractera läuft bei dir: auf deinem Computer zu Hause oder auf einem gemieteten Server.",
       "items": [
@@ -227,7 +227,7 @@
     },
     "compare": {
       "kicker": "Ein ehrlicher Vergleich",
-      "title": "KI-Agent von Fractera oder Claude Duet: der Vergleich",
+      "title": "Private oder Cloud-KI: der Unterschied",
       "text": [
         "Beide laufen auf Claude, und beide schreiben dir zuerst. Mit Duet fängst du leichter an: App öffnen und loslegen. Bei Fractera liegt mehr in deiner Hand: welches Modell eine Aufgabe führt, was daneben läuft und wie viel es verbraucht.",
         "Jedes hat seine Plus- und Minuspunkte, hier stehen sie nebeneinander."
@@ -344,7 +344,7 @@
       }
     },
     "faq": {
-      "label": "Häufige Fragen zum KI-Agenten von Fractera",
+      "label": "Fractera AI: Fragen und Antworten",
       "sub": "Server, Domain, Preis und was Telegram sieht.",
       "items": [
         [
@@ -390,7 +390,7 @@
       ]
     },
     "final": {
-      "title": "Hol dir deinen KI-Agenten in Telegram",
+      "title": "Hol dir deinen eigenen KI-Assistenten kostenlos",
       "sub": "Dein Assistent. Endlich deiner.",
       "get": "Fractera kostenlos holen"
     }

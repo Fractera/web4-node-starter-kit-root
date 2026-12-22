@@ -22,12 +22,12 @@ const at = (n: number) => ({ "--n": n }) as CSSProperties
 export function StudioLayers({ w }: { w: HomeWords["studio"] }) {
   const [photo, alive, voice, clip] = w.tags
   return (
-    <div className="vs-ex">
-      <div className="vs-py vs-p0" style={at(0)}>
+    <div data-block="yg667" className="vs-ex">
+      <div data-block="sqkxf" className="vs-py vs-p0" style={at(0)}>
         <StaticImage src="/home/studio/photo.webp" alt="" sizes="236px" />
         <span className="vs-tg"><ImageIcon size={17} />{photo}</span>
       </div>
-      <div className="vs-py vs-p1" style={at(1)}>
+      <div data-block="q8gfm" className="vs-py vs-p1" style={at(1)}>
         <svg viewBox="0 0 236 520">
           <defs><path id="vs-self" d={pose.self} /></defs>
           {PAST.map((o, i) => (
@@ -39,22 +39,22 @@ export function StudioLayers({ w }: { w: HomeWords["studio"] }) {
         </svg>
         <span className="vs-tg"><Sparkles size={17} />{alive}</span>
       </div>
-      <div className="vs-py vs-p2" style={at(2)}>
+      <div data-block="vdk23" className="vs-py vs-p2" style={at(2)}>
         <span className="vs-mc"><Mic size={26} /></span>
-        <div className="vs-wv">
+        <div data-block="d2drm" className="vs-wv">
           <svg viewBox="0 0 472 106" fill="none" stroke="#eafffd" strokeWidth="4" strokeLinecap="round">
             <g transform="translate(0 5)"><path d={VOICE} /><path transform="translate(236)" d={VOICE} /></g>
           </svg>
         </div>
         <span className="vs-tg"><AudioLines size={17} />{voice}</span>
       </div>
-      <div className="vs-py vs-p3" style={at(3)}>
-        <div>
-          <p className="vs-t">{w.title}</p>
-          <p className="vs-s">{w.sub}</p>
-          <div className="vs-fm"><StaticImage src="/home/studio/player.webp" alt="" sizes="213px" /><span className="vs-ps" /><span className="vs-ln"><i /><u /></span></div>
-          <p className="vs-x">{w.text}</p>
-          <div className="vs-bt"><b>{w.subscribe}</b><span><ThumbsUp size={24} /></span></div>
+      <div data-block="maiag" className="vs-py vs-p3" style={at(3)}>
+        <div data-block="r4fs0">
+          <p data-block="z3sbr" className="vs-t">{w.title}</p>
+          <p data-block="uld3u" className="vs-s">{w.sub}</p>
+          <div data-block="bvixy" className="vs-fm"><StaticImage src="/home/studio/player.webp" alt="" sizes="213px" /><span className="vs-ps" /><span className="vs-ln"><i /><u /></span></div>
+          <p data-block="fgdmd" className="vs-x">{w.text}</p>
+          <div data-block="gtaef" className="vs-bt"><b>{w.subscribe}</b><span><ThumbsUp size={24} /></span></div>
         </div>
         <span className="vs-tg"><Clapperboard size={17} />{clip}</span>
       </div>

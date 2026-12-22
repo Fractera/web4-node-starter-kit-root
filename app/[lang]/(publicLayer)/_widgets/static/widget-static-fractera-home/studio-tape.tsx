@@ -14,25 +14,25 @@ const frame = (f: number) => ({ "--f": f }) as CSSProperties
 
 function Loop() {
   return (
-    <div className="vs-lp">
-      <div className="vs-rl">{Array.from({ length: 15 }, (_, i) => <b key={i} style={{ left: i * 87 + 5 }}>{`0:${String(i * 2).padStart(2, "0")}`}</b>)}</div>
-      <div className="vs-fr a">{FINISH.map((f, i) => <i key={i} style={frame(f)} />)}</div>
-      <div className="vs-fr b">{RUN.map((f) => <i key={f} style={frame(f)} />)}</div>
-      {MOVES.map(([left, width, bars]) => <div key={left} className="vs-cl e" style={{ left, width }}><Sparkles size={12} />{bars.map((b) => <i key={b} style={{ width: b }} />)}</div>)}
+    <div data-block="m2m7b" className="vs-lp">
+      <div data-block="nqgmw" className="vs-rl">{Array.from({ length: 15 }, (_, i) => <b key={i} style={{ left: i * 87 + 5 }}>{`0:${String(i * 2).padStart(2, "0")}`}</b>)}</div>
+      <div data-block="o2o1c" className="vs-fr a">{FINISH.map((f, i) => <i key={i} style={frame(f)} />)}</div>
+      <div data-block="x66cl" className="vs-fr b">{RUN.map((f) => <i key={f} style={frame(f)} />)}</div>
+      {MOVES.map(([left, width, bars]) => <div data-block="fem66" key={left} className="vs-cl e" style={{ left, width }}><Sparkles size={12} />{bars.map((b) => <i key={b} style={{ width: b }} />)}</div>)}
       {VOICES.map(([left, width]) => (
-        <div key={left} className="vs-cl w" style={{ left, width }}>
+        <div data-block="yo5md" key={left} className="vs-cl w" style={{ left, width }}>
           <svg width={width} height="23" fill="none" stroke="rgb(226 255 253 / .92)" strokeWidth="2.4" strokeLinecap="round"><path transform="translate(4 2)" d={VOICE} /></svg>
         </div>
       ))}
-      {TITLES.map(([left, width, bars]) => <div key={left} className="vs-cl t" style={{ left, width }}><Type size={11} />{bars.map((b) => <i key={b} style={{ width: b }} />)}</div>)}
+      {TITLES.map(([left, width, bars]) => <div data-block="b6r3z" key={left} className="vs-cl t" style={{ left, width }}><Type size={11} />{bars.map((b) => <i key={b} style={{ width: b }} />)}</div>)}
     </div>
   )
 }
 
 export function StudioTape() {
   return (
-    <div className="vs-tl">
-      <div className="vs-run"><Loop /><Loop /></div>
+    <div data-block="fbd5d" className="vs-tl">
+      <div data-block="yqi03" className="vs-run"><Loop /><Loop /></div>
       <span className="vs-hdl" />
     </div>
   )

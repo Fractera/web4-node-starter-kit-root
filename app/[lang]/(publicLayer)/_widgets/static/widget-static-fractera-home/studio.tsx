@@ -13,10 +13,10 @@ import type { HomeWords } from "./words"
 
 export function Studio({ w }: { w: HomeWords["studio"] }) {
   return (
-    <div className="dp" data-studio="">
-      <div id="dp-studio" className="s l">
-        <div className="in">
-          <div className="v vs" aria-hidden="true">
+    <div data-block="dxthb" className="dp" data-studio="">
+      <div data-block="lcawe" id="dp-studio" className="s l">
+        <div data-block="bb9mp" className="in">
+          <div data-block="bj3ji" className="v vs" aria-hidden="true">
             <StudioPhone />
             <StudioLayers w={w} />
             <StudioTape />

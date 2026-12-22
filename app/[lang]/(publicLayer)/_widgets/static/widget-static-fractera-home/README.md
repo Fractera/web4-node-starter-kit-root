@@ -38,9 +38,10 @@ core's main agent through this repository while root's Claude account was at its
   of the screen «Create audio and video» (Roma, Telegram 1261): a phone with a video page of white-and-red placeholders (no words, no
   logo), four layers in which one clip is put together (photo, motion, voice, the whole clip) and an editor's tape under them; the
   pattern is Design's «a page in layers» (#dp-proto), the phone is cherry.css's. The runner is Roma's photo (Telegram 1295, made in Nano
-  Banana to our prompt): `public/home/studio/photo.webp`, the player's frame and the twelve frames of the tape are cut from it, its
+  Banana to our prompt): `public/home/studio/photo.webp` and the player's frame are cut from it; his three squares (1302–1304: the start,
+  the water, the fortieth kilometre) are the row on the top layer (`more-1..3.webp`) and, with the finish, the twelve frames of the tape; its
   outline and joints are traced on it by hand (`studio-pose.json`) — a new photo needs a new trace. Words: `home.studio` in nine
-  languages. A phone gets the finished picture, nothing moves; on a computer the layers fly out on the first hover and the tape, the
+  languages. A phone gets the finished picture, nothing moves; on a computer the layers fly out on the first hover, then the row lands square by square (1305), and the tape, the
   voice and the trail run while the scene is on the screen and the page does not scroll (`SceneLife` in `cherry.client.tsx`).
 - `sections-a.tsx` — the sections built before (1078): Benefits, How we live now, What it does; `sections-b.tsx` — How it works,
   Why your data stays yours, Comparison, FAQ, the final call. The questions are root's own `section-faq`, whole (its FAQPage

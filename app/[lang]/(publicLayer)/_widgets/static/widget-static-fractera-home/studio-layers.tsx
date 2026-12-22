@@ -16,6 +16,9 @@ const BONES = [line("neck", "rs", "re", "rw", "rf"), line("neck", "ls", "le", "l
 const HIDDEN: Joint[] = ["neck", "chest", "rf", "lf", "rt", "lt", "rh", "lh"]
 const SHOWN = (Object.keys(J) as Joint[]).filter((k) => !HIDDEN.includes(k))
 const PAST = [0.4, 0.26, 0.14]
+/** The channel's other clips on the top layer, in the order they land, each at its last place in the row, px (Roma, Telegram 1300, 1305):
+ *  the start goes half behind the edge, the water stands in the middle, the fortieth kilometre is the last to come. */
+const MORE = [191, 104, 17]
 const VOICE = wave(32, 96, 236 / 32)
 const at = (n: number) => ({ "--n": n }) as CSSProperties
 
@@ -57,6 +60,9 @@ export function StudioLayers({ w }: { w: HomeWords["studio"] }) {
           <div data-block="gtaef" className="vs-bt"><b>{w.subscribe}</b><span><ThumbsUp size={24} /></span></div>
         </div>
         <span className="vs-tg"><Clapperboard size={17} />{clip}</span>
+      </div>
+      <div data-block="lkt31" className="vs-cr">
+        {MORE.map((x, i) => <span key={x} className={`m${i + 1}`} style={{ "--x": `${x}px` } as CSSProperties}><StaticImage src={`/home/studio/more-${i + 1}.webp`} alt="" sizes="80px" /></span>)}
       </div>
     </div>
   )

@@ -58,11 +58,22 @@ A technical screen may run to 650 characters in one part, as Geochron's does, wh
 ## 4. The scene
 
 - **It shows the sentence beside it.** The visitor who reads nothing must get the point from it. Test: cover the words — what does the picture say?
-- A real screen in a drawn phone when the screen exists; otherwise a drawn scheme that says it is one. The page's own object, seen changing.
+- A real screen in a drawn phone when the screen exists; otherwise one of the four kinds below, with a caption that says it is a sample. The page's own
+  object, seen changing.
 - One scene a screen, large: about half the width, 600 px high and more. A small picture in a big card is the mark of a cheap page.
 - Phones lean: `perspective 1650px`, `rotateY ±25deg`, `rotateZ ±6deg`, a metal edge, a glass plate behind, one glare. The tilt mirrors the side.
-- Kinds that worked: a phone with a living chat; two phones with gold callouts; a board on a time ruler with a moving «now»; threads between places; three versions of
-  one page in one phone; a laptop at the end; paper on a beach.
+- **LAW — the closed list.** Four kinds and no fifth (Roma, 2026-12-22, `SKILL.md`, Laws). Look at the picture, take the code, change the words and the data:
+
+| Kind | Take it when | Pictures in `ref/kinds/` | Where the code lives |
+|---|---|---|---|
+| **1. A living phone** — a chat that looks real, one phone or several in turn, pieces of a message lit in colours, a line from each to its name | people write to each other; one thing becomes several; three clients get three letters | `1-…` | Geochron: `artifacts*.ts(x)`, `real-phone.tsx`, `secretary*.ts(x)`, `today*.tsx` · Projects: `Phone` in `index.tsx`, `callout.client.tsx` |
+| **2. A flat panel** — cream cards, orange and striped bars, statuses in pills, one line of result, all in one dark frame | things are sorted, compared, counted; who gets what and why | `2-…` | Geochron: `how.tsx` (`Groups`, `Road`), `how.module.css`, `how-data.ts` |
+| **3. A diagram** — tracks under a ruler of hours, threads between places, a card taken apart with callouts, one message on three roads | time, a road, the parts of one thing | `3-…` | Geochron: `board.client.tsx`, `flow-*.ts(x)` · Projects: `scenes.client.tsx` (`AnatomyScene`, `ForkScene`, `PlanScene`, `RoutingScene`) |
+| **4. A picture with flat screens** — a phone and the pages that fly out of it, layers over a phone, an editing strip, a laptop at the end | something is made: a site, a video, a letter | `4-…` | Design: `widget-static-showcase-home/`, `public/home/` · the home of fractera.ai, `#your-product` and `#content`: ask the core |
+
+  Geochron — github.com/Fractera/fractera-geochron, `app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/`; Projects — Fractera/fractera-projects,
+  `…/widget-static-fractera-projects/`; Design — Fractera/fractera-design. All three are public, MIT.
+- Two kinds may stand on one screen when one leads to the other: a phone on the left, the panel with what came of it on the right.
 - Motion explains: a message splits, a matter finds its place. Transform and opacity only, once, after the page has come to rest; the finished state is
   what the server sends. Anything that runs longer than five seconds has a pause button.
 - Weight: a phone is a flat device with CSS shadows, never a stack of 3D slices — one page of slices closed an iPhone (about 1.46 GB).
@@ -89,6 +100,8 @@ On a phone: one column, words first, then the scene; buttons across the full wid
 
 - «полный отстой» — six screenshots with captions as an explanation (451). A person must see the way from the idea to the result.
 - «позор» — a picture sent unseen (2026-12-14). Open every picture.
+- «просто жуткий позор», «отвратительно» — a town of forty isometric cafés with cups on the roofs, letters А, Б, В on poles and a van (2026-12-22,
+  `ref/kinds/REFUSED-…`). A toy, a new kind of drawing, and nobody could tell from it what the agent does. The core had accepted it: its look is no excuse.
 - An animation brought together with its ground and its words when only the animation was asked for (1158).
 - Animation on a phone (544–551).
 - Text in the language of technology: «Никто не будет это читать» (1317).

@@ -140,3 +140,9 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Done: `home.browser` in nine languages (through humanizer; his thoughts, his order), `Browser` in `sections-c.tsx` (`#browser-use`, hs550, hs551) between `#proactive` and `#talk`, the machine copy and `llms.txt`.
 - The place of the scene is EMPTY ON PURPOSE. Never fill it with the duo of phones or anything of our own.
 - The sides and bands go on alternating: the new screen is violet with the picture at the left, so `#talk` took the night and its words stand at the left now. Its words and its scene are the same.
+
+### 1-46 The column of the home is 80 % of the window · Pass: main · by the core's main agent
+- Roma to the core, 1566 (2026-12-23, 15:06 UTC): «основную ленту десктоп сайта сделать 80% от ширины экрана но не более 1800 пикселей сейчас у нас слишком длинный текст».
+- Done, styles only: `--home-w` and `--home-copy` on `.page` (`home.module.css`), read by `.inner` of the home and of the step screens, by `.words` of «Architecture» and by the fan of the comparison. On a computer
+  `max(1180px, min(80vw, 1800px))`: up to a window of 1475 px the column stays the 1180 px it was (80 % would be narrower than today). The words' column may grow to 46rem. The FAQ and the final call keep their 54rem.
+- Seen on the live page with these rules at 1366, 1920 and 2560: the step screens are 90 to 200 px lower at 1920. A phone and a tablet (up to 68rem) are untouched; the narrow width of the header's switch still wins.

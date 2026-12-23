@@ -20,7 +20,14 @@
   overflow-x: clip;
 }
 .sec { position: relative; isolation: isolate; overflow: hidden; scroll-margin-top: 4rem; padding: clamp(64px, 7vw, 112px) clamp(20px, 5vw, 72px); }
-.inner { position: relative; margin: 0 auto; max-width: min(1180px, var(--app-w)); }
+/* the column of the home (Roma, Telegram 1566): on a computer 80 % of the window, never more than 1800 px and never less than the 1180 px it was;
+   the narrow width of the switch in the header stays the person's own choice */
+.page { --home-w: min(1180px, var(--app-w)); }
+@media (min-width: 68.01rem) {
+  .page { --home-w: max(1180px, min(80vw, 1800px)); --home-copy: 46rem; }
+  :global(html[data-app-width="narrow"]) .page { --home-w: min(1180px, var(--app-w)); }
+}
+.inner { position: relative; margin: 0 auto; max-width: var(--home-w); }
 .narrow { max-width: min(54rem, var(--app-w)); }
 .center { text-align: center; }
 
@@ -82,7 +89,7 @@
 /* ───────── a section: the picture slot beside the words ───────── */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); row-gap: 2.5rem; }
 .flip > :first-child { order: 2; }
-.copy { max-width: 34rem; }
+.copy { max-width: var(--home-copy, 34rem); }
 .kick { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; color: var(--gold); }
 .kick::before { content: ""; flex: 0 0 22px; height: 2px; border-radius: 2px; background: currentColor; }
 .center.kick { justify-content: center; }

@@ -13,6 +13,8 @@ reads it. TAKE IT OUT with the eight films, after this release is live. The rele
 scene is empty ON PURPOSE, he sends the task for the animation to the core. `#talk` turned its sides, nothing else in it changed. The animation of the clients' section (`#proactive`) is drawn by the core and accepted by Roma
 (1525), its files come to you as a task. The release is the newest commit that holds 1-43, 1-44 and 1-45.
 
+**Also by the core, substep 1-46 (2026-12-23), Roma 1566:** the column of the home is 80 % of the window on a computer, 1180 to 1800 px (`--home-w`, `--home-copy` in `home.module.css`). 1-43 to 1-46 are LIVE: the core published them.
+
 **From 2026-12-23, 14:20 CET, you work on Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
 
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player

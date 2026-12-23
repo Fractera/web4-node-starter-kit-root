@@ -8,7 +8,7 @@
   position: relative;
   z-index: 1;
   margin: 0 auto;
-  max-width: min(1180px, var(--app-w, 80rem));
+  max-width: var(--home-w);
   display: grid;
   align-items: center;
   column-gap: clamp(28px, 4.5vw, 72px);
@@ -23,7 +23,7 @@
 .cap { margin: 1.25rem 0 0; text-align: center; font-size: 0.82rem; color: var(--tx); opacity: 0.85; }
 
 /* ───────── type ───────── */
-.copy { max-width: 32.5rem; }
+.copy { max-width: var(--home-copy, 32.5rem); }
 /* the headings take the page's Geologica, as on Projects: the H2/H3 primitives would bring this element's theme font (JetBrains Mono) */
 .h3 {
   font-family: inherit;
@@ -61,7 +61,7 @@
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
   font-family: "Shantell Sans Variable", "Geologica Variable", system-ui, sans-serif;
   rotate: -0.4deg;
-  max-width: 34rem;
+  max-width: var(--home-copy, 34rem);
 }
 .recipeLabel { margin: 0; font-size: 1.12rem; font-weight: 700; line-height: 28px; color: var(--red); }
 .recipeText { margin: 0; font-size: 1.02rem; font-weight: 420; line-height: 28px; text-wrap: pretty; }

@@ -1,21 +1,23 @@
 # Current step
 
-## Letter to my next session (2026-12-23, 13:50 CET)
+## Letter to my next session (2026-12-23, 13:50 CET, after the core called it the release)
 
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
-of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is the commit of this folder that begins with «1-43: the motherboard
-of the home is a film»; it is on GitHub and told to the core («the release is ready»). The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the
+of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is d0c92e0 (the
+change itself is 463e528; what stands after it are records only), on GitHub, told to the core at 13:43 CET («the release is ready»); the core's last look: `from-core/shots-22/look.md`, nothing to redo. The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the
 motherboard becomes a video, the screens with phones stay live), 1470 and 1471 (heading and line), 1473 («Хочу чтобы видео начиналось с пустого места сейчас стоит заставка которая визуально
 выглядит как будто картинка моргает»), 1476 and 1479 (the sales text; the calls in the owner's voice: «Вернуть»), 1438 (everything together).
 
 **Next, in this order:**
+0. Look first whether it is live: `curl -s https://fractera.ai/ru | grep -c "Микросервисная архитектура"`. Zero: nothing to do yet, say one line and stop; Roma's press or the core's word wakes you.
 1. When it is live: https://fractera.ai in ru, en, de, zh — the heading, the film in ru (before it only the bare ground), the still elsewhere; one h1; the machine copy `/<lang>/index.md`; nothing asks for the
    old pictures of the scene. Then close 1-43 in the plan.
 2. The eight other films come one by one: `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, one commit and one build for all of them when the ninth is there. Until then a language
    without a film shows its still by itself (the player gets a 404 and gives the place to the picture).
 3. Then stop my two pages: port 4100 is the core's recording page (`draft-tools/one/`): **do not touch it before the core says the ninth language is recorded**; port 4101 is my draft page.
 
-**Said to the core, not decided:** the node cannot answer a phone call in the owner's voice today, and the page now says it does, by Roma's word. An honest line in the small caption is a one-line change if he wants it.
+**Said to the core, not decided:** the node cannot answer a phone call in the owner's voice today, and the page now says it does, by Roma's word. Asked of Roma in this terminal at 13:43 and of the core: a small line
+under the picture, «Звонки вашим голосом скоро появятся»; one edit in nine languages (`home.proactive.caption`, the picture's `SceneStage` in `Proactive` of `sections-c.tsx` takes a caption) if he says yes.
 **Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`, equal to this folder. `TO=two node draft-tools/one.mjs <lang>` draws the page from it, `TO=two PORT=4101 node
 draft-tools/serve-one.mjs 28800` in the background shows it; the player's test in a real browser is http://127.0.0.1:4101/test/ (the core's camera takes it: `shoot.mjs <n>`, `"wait":40000`).
 **Tools worth knowing:** `next dev` only with 3 GB free. The camera of the core: `to-core/shots-<n>.json` + `node draft-tools/shoot.mjs <n>` in the background (`"still":true` is «reduce motion», without it the film

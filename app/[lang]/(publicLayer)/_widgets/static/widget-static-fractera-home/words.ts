@@ -27,6 +27,8 @@ export type HomeWords = {
   proactive: StepWords
   /** the agent in the browser (Roma, Telegram 1529), between the sales screen and «talk the way you like» */
   browser: StepWords
+  /** what is written inside the film of that screen (Roma to the core, Telegram 1540, 1571); `alt` — its still picture in words */
+  browserFilm: BrowserFilmWords
   talk: StepWords
   /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
@@ -47,6 +49,16 @@ export type HomeWords = {
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
   faq: { label: string; sub?: string; items: Pair[] }
   final: { title: string; sub?: string; get: string }
+}
+
+/** The words inside the film «the agent in the browser». `rule` — the card under the laptop: the agent holds the browser, the agent let it go; `parts` — a name,
+ *  its maker and number, how many; `money` — how a sum is written, `decimal` — its decimal sign. Brands, numbers and prices are invented. */
+export type BrowserFilmWords = {
+  alt: string
+  video: string; views: string; site: string; shop: string; tabV: string; tabS: string; group: string; drives: string; rule: Pair; stop: string
+  bot: string; botSub: string; hint: string; ask: string; link: string; card: [string, string, string, string]; pic: string; open: string
+  project: string; close: string; steps: Pair[]; need: string; parts: [string, string, string][]; body: Pair; mode: Pair
+  buy: string; order: string; cardNo: string; pay: string; paid: string; act: Pair; ok: Pair; money: string; decimal: string
 }
 
 /** The round button of the motherboard's film; `label` and `steps` belong to the scene the film is recorded from (`steps.board` begins the picture's alt). */
@@ -80,6 +92,7 @@ const EMPTY: HomeWords = {
   studio: { title: "", sub: "", text: "", subscribe: "", tags: ["", "", "", ""] },
   proactive: STEP,
   browser: STEP,
+  browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   talk: STEP,
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },

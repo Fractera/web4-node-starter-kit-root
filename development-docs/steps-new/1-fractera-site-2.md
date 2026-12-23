@@ -146,3 +146,11 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Done, styles only: `--home-w` and `--home-copy` on `.page` (`home.module.css`), read by `.inner` of the home and of the step screens, by `.words` of «Architecture» and by the fan of the comparison. On a computer
   `max(1180px, min(80vw, 1800px))`: up to a window of 1475 px the column stays the 1180 px it was (80 % would be narrower than today). The words' column may grow to 46rem. The FAQ and the final call keep their 54rem.
 - Seen on the live page with these rules at 1366, 1920 and 2560: the step screens are 90 to 200 px lower at 1920. A phone and a tablet (up to 68rem) are untouched; the narrow width of the header's switch still wins.
+
+### 1-47 The film of the screen «the agent in the browser» · Pass: main · by the core's main agent
+- Roma to the core, 1540 (2026-12-23, 14:21 UTC): the whole story of the picture, from the video to the paid order; 1559 «Да так уже хорошо», 1563 (the phone is always seen whole, it goes away to the right), 1571 (the card under the laptop:
+  the control of the browser is on, then off). Never a video: live HTML (1469).
+- Done: `browser/` of the home's widget (its README says how), `public/home/browser/` (our own renders and two still pictures in each language), `home.browserFilm` and `home.browser.caption` in nine languages.
+- A computer with a mouse and motion plays it only before the eyes; a phone, a touch screen and «reduce motion» get one still picture of 1245 × 1440, 135 KB before the optimiser, and none of the film's code.
+- Seen before the release in a build of the section alone at 1366, 1440, 1920, 2560 and 390: plays, pauses, stands out of the eyes, no sideways scroll, no errors; about 6 ms of the main thread a frame on this server without a graphics card.
+- A change of the film: the core's `data/main-agent/browser-section/film.mjs`, `css.mjs`, `site/words.json`, then `site/port.mjs` and `site/stills.mjs stills`.

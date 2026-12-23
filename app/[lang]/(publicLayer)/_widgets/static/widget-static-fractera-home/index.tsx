@@ -20,7 +20,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Site lang={lang} w={w} />
       <Content w={w} />
       <Proactive w={w} />
-      <Browser w={w} />
+      <Browser lang={lang} w={w} />
       <Talk lang={lang} w={w} />
       <Benefits w={w} />
       <Apps lang={lang} w={w} />

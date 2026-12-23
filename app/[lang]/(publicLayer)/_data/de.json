@@ -105,7 +105,95 @@
       "sub": "Der Agent lebt auf einem Server, du steuerst ihn über Telegram, und er arbeitet im Browser.",
       "how": "Ein geplanter Termin steht an, oder du bittest im Chat um den besten Flug, ein Hotel oder einen Ausflug. Der Agent öffnet den Browser unter deinem Konto, mit deinem Claude-Code-Abo: Er besucht Websites und soziale Netzwerke, bewegt die Maus, vergleicht Angebote, füllt Formulare aus, bucht und verschickt E-Mails und Nachrichten in deinem Namen. Wichtige Schritte lässt er dich in Telegram in einem eigenen Formular bestätigen.",
       "gain": "Es ist, als hättest du einen Freund gebeten. Deine Idee geht von Telegram auf den Server, wird zu einer Reihe von Befehlen und im Browser ausgeführt, und du bekommst das fertige Ergebnis. Die Angebote vergleicht dein Freund Fractera für dich.",
-      "recipe": "du hast auf YouTube gesehen, wie man einen Heimroboter mit KI baut. Erzähl dem Agenten davon: Er findet das Video in deinem Verlauf, sieht es sich genau an, stellt eine Teileliste zusammen, bereitet die Bestellung vor und schickt dir den Link zum Bezahlen. Danach verfolgt er die Lieferung und hilft dir, denselben Roboter zu bauen."
+      "recipe": "du hast auf YouTube gesehen, wie man einen Heimroboter mit KI baut. Erzähl dem Agenten davon: Er findet das Video in deinem Verlauf, sieht es sich genau an, stellt eine Teileliste zusammen, bereitet die Bestellung vor und schickt dir den Link zum Bezahlen. Danach verfolgt er die Lieferung und hilft dir, denselben Roboter zu bauen.",
+      "caption": "Shop, Marken und Preise sind für dieses Beispiel erfunden."
+    },
+    "browserFilm": {
+      "alt": "Ein Laptop mit einem Video über einen Rover auf Rädern und ein Handy mit dem Projekt: Der Agent hat das Video gefunden, den Text ausgelesen und die Teileliste erstellt",
+      "video": "Rover auf vier Rädern zum Selberbauen",
+      "views": "1,2 Mio. Aufrufe · vor 3 Wochen",
+      "site": "video.example/rover-bauen",
+      "shop": "teile.example",
+      "tabV": "Rover-Bau",
+      "tabS": "Roboterteile",
+      "group": "Claude",
+      "drives": "Claude steuert den Browser",
+      "rule": [
+        "Browsersteuerung ist aktiv",
+        "Browsersteuerung ist aus"
+      ],
+      "stop": "Stopp",
+      "bot": "Fractera",
+      "botSub": "KI-Agent",
+      "hint": "Nachricht",
+      "ask": "Bestell die Teile, um den gleichen Roboter wie in diesem Video zu bauen",
+      "link": "video.example/rover-bauen",
+      "card": [
+        "❤️ Hobby › Robotik",
+        "📅 Erstellt 23.12.26 · Schritte 1",
+        "✨ Opus · high",
+        "Ich lege das Projekt „Heimroboter auf Rädern“ an. Ab hier übernehme ich."
+      ],
+      "pic": "Heimroboter\nauf Rädern",
+      "open": "💬 Zu Projekten",
+      "project": "Heimroboter auf Rädern",
+      "close": "Schließen",
+      "steps": [
+        [
+          "Suche das Video…",
+          "Video gefunden"
+        ],
+        [
+          "Transkribiere das Video…",
+          "Text ausgelesen"
+        ]
+      ],
+      "need": "Diese Teile brauchen wir:",
+      "parts": [
+        [
+          "Räder",
+          "RoverGrip 65 · Nr. RG‑6504",
+          "4 Stk."
+        ],
+        [
+          "Servomotoren",
+          "TorqOne S20 · Nr. TQ‑S20",
+          "4 Stk."
+        ],
+        [
+          "Controller",
+          "MiniCore V3 · Nr. MC‑0300",
+          "1 Stk."
+        ],
+        [
+          "Akku",
+          "VoltCell 7,4 V · Nr. VC‑7422",
+          "1 Stk."
+        ]
+      ],
+      "body": [
+        "Gehäuse",
+        "drucken wir in 3D, die Zeichnungen kommen in einem eigenen Schritt"
+      ],
+      "mode": [
+        "Ich schalte die Browsersteuerung ein",
+        "auf deinem Laptop"
+      ],
+      "buy": "Kaufen",
+      "order": "Bestellung",
+      "cardNo": "Kartennummer",
+      "pay": "Bezahlen:",
+      "paid": "Bezahlt",
+      "act": [
+        "Du bist dran",
+        "Gib deine Karte ein und bezahle auf der Seite"
+      ],
+      "ok": [
+        "Bestellt und bezahlt",
+        "Ich verfolge die Lieferung und melde mich, wenn sie da ist"
+      ],
+      "money": "{n} $",
+      "decimal": ","
     },
     "talk": {
       "kicker": "Modelle und Aufwand",

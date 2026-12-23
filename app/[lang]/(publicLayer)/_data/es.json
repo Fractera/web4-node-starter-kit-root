@@ -105,7 +105,95 @@
       "sub": "El agente vive en un servidor, lo manejas desde Telegram y trabaja en un navegador.",
       "how": "Llega la hora programada o pides en el chat el mejor vuelo, un hotel o una excursión. El agente abre el navegador con tu cuenta y tu suscripción de Claude Code: recorre webs y redes sociales, mueve el ratón, compara opciones, rellena formularios, reserva y envía correos y mensajes en tu nombre. Los pasos importantes te los pide confirmar en Telegram, en un formulario especial.",
       "gain": "Es como si se lo hubieras pedido a un amigo. Tu idea pasa de Telegram al servidor, se convierte en una serie de órdenes que se ejecutan en el navegador, y tú recibes el resultado terminado. Quien compara las opciones por ti es tu amigo Fractera.",
-      "recipe": "viste en YouTube cómo montar un robot doméstico con IA. Cuéntaselo al agente: encuentra el vídeo en tu historial, lo estudia, hace la lista de piezas, prepara el pedido y te envía el enlace de pago. Después sigue la entrega y te ayuda a montar el mismo robot."
+      "recipe": "viste en YouTube cómo montar un robot doméstico con IA. Cuéntaselo al agente: encuentra el vídeo en tu historial, lo estudia, hace la lista de piezas, prepara el pedido y te envía el enlace de pago. Después sigue la entrega y te ayuda a montar el mismo robot.",
+      "caption": "La tienda, las marcas y los precios son inventados para el ejemplo."
+    },
+    "browserFilm": {
+      "alt": "Un portátil con un vídeo sobre un robot con ruedas y un teléfono con el proyecto: el agente ha encontrado el vídeo, ha extraído el texto y ha hecho la lista de piezas",
+      "video": "Robot todoterreno de cuatro ruedas hecho en casa",
+      "views": "1,2 M de visualizaciones · hace 3 semanas",
+      "site": "video.example/robot-con-ruedas",
+      "shop": "piezas.example",
+      "tabV": "Robot con ruedas",
+      "tabS": "Piezas de robot",
+      "group": "Claude",
+      "drives": "Claude controla el navegador",
+      "rule": [
+        "Control del navegador activado",
+        "Control del navegador desactivado"
+      ],
+      "stop": "Parar",
+      "bot": "Fractera",
+      "botSub": "Agente de IA",
+      "hint": "Mensaje",
+      "ask": "Pide las piezas para montar el mismo robot que en este vídeo",
+      "link": "video.example/robot-con-ruedas",
+      "card": [
+        "❤️ Aficiones › Robótica",
+        "📅 Creado 23.12.26 · pasos 1",
+        "✨ Opus · high",
+        "Creo el proyecto «Robot doméstico con ruedas». Yo me encargo del resto."
+      ],
+      "pic": "Robot\ndoméstico\ncon ruedas",
+      "open": "💬 A Proyectos",
+      "project": "Robot doméstico con ruedas",
+      "close": "Cerrar",
+      "steps": [
+        [
+          "Buscando el vídeo…",
+          "Vídeo encontrado"
+        ],
+        [
+          "Transcribiendo el vídeo…",
+          "Texto extraído"
+        ]
+      ],
+      "need": "Necesitamos estas piezas:",
+      "parts": [
+        [
+          "Ruedas",
+          "RoverGrip 65 · ref. RG‑6504",
+          "4 uds."
+        ],
+        [
+          "Servomotores",
+          "TorqOne S20 · ref. TQ‑S20",
+          "4 uds."
+        ],
+        [
+          "Controlador",
+          "MiniCore V3 · ref. MC‑0300",
+          "1 ud."
+        ],
+        [
+          "Batería",
+          "VoltCell 7,4 V · ref. VC‑7422",
+          "1 ud."
+        ]
+      ],
+      "body": [
+        "Chasis",
+        "lo imprimiremos en 3D, los planos irán en un paso aparte"
+      ],
+      "mode": [
+        "Activo el control del navegador",
+        "en tu portátil"
+      ],
+      "buy": "Comprar",
+      "order": "Tu pedido",
+      "cardNo": "Número de tarjeta",
+      "pay": "Pagar",
+      "paid": "Pagado",
+      "act": [
+        "Te toca a ti",
+        "Introduce tu tarjeta y paga en la web"
+      ],
+      "ok": [
+        "Pedido hecho y pagado",
+        "Sigo la entrega y te aviso cuando llegue"
+      ],
+      "money": "{n} $",
+      "decimal": ","
     },
     "talk": {
       "kicker": "Modelos y esfuerzo",

@@ -15,6 +15,8 @@ scene is empty ON PURPOSE, he sends the task for the animation to the core. `#ta
 
 **Also by the core, substep 1-46 (2026-12-23), Roma 1566:** the column of the home is 80 % of the window on a computer, 1180 to 1800 px (`--home-w`, `--home-copy` in `home.module.css`). 1-43 to 1-46 are LIVE: the core published them.
 
+**Also by the core, substep 1-47 (2026-12-23), Roma 1540, 1571:** `#browser-use` has its film, live HTML (`browser/` of the home's widget, its README says how), `home.browserFilm` and `home.browser.caption` in nine languages. Published by the core.
+
 **From 2026-12-23, 14:20 CET, you work on Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
 
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player

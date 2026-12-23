@@ -105,7 +105,95 @@
       "sub": "L’agent vit sur un serveur, vous le pilotez depuis Telegram, et il travaille dans un navigateur.",
       "how": "L’heure prévue arrive, ou vous demandez dans le chat le meilleur vol, un hôtel ou une excursion. L’agent ouvre le navigateur sous votre compte, avec votre abonnement Claude Code : il parcourt les sites et les réseaux sociaux, déplace la souris, compare les options, remplit les formulaires, réserve et envoie des e-mails et des messages en votre nom. Il vous demande de confirmer les étapes importantes dans Telegram, dans un formulaire dédié.",
       "gain": "C’est comme si vous aviez demandé à un ami. Votre idée passe de Telegram au serveur, devient une suite de commandes exécutées dans le navigateur, et vous recevez le résultat fini. C’est votre ami Fractera qui compare les options à votre place.",
-      "recipe": "vous avez vu sur YouTube comment construire un robot domestique avec l’IA. Parlez-en à l’agent : il retrouve la vidéo dans votre historique, l’étudie, dresse la liste des pièces, prépare la commande et vous envoie le lien de paiement. Ensuite, il suit la livraison et vous aide à construire le même robot."
+      "recipe": "vous avez vu sur YouTube comment construire un robot domestique avec l’IA. Parlez-en à l’agent : il retrouve la vidéo dans votre historique, l’étudie, dresse la liste des pièces, prépare la commande et vous envoie le lien de paiement. Ensuite, il suit la livraison et vous aide à construire le même robot.",
+      "caption": "La boutique, les marques et les prix sont inventés pour l’exemple."
+    },
+    "browserFilm": {
+      "alt": "Un ordinateur portable avec une vidéo sur un robot à roues et un téléphone avec le projet : l’agent a trouvé la vidéo, extrait le texte et dressé la liste des pièces",
+      "video": "Un robot tout-terrain à quatre roues à faire soi-même",
+      "views": "1,2 M de vues · il y a 3 semaines",
+      "site": "video.example/robot-a-roues",
+      "shop": "pieces.example",
+      "tabV": "Robot à roues",
+      "tabS": "Pièces de robot",
+      "group": "Claude",
+      "drives": "Claude pilote le navigateur",
+      "rule": [
+        "Pilotage du navigateur activé",
+        "Pilotage du navigateur désactivé"
+      ],
+      "stop": "Stop",
+      "bot": "Fractera",
+      "botSub": "Agent IA",
+      "hint": "Message",
+      "ask": "Commande les pièces pour construire le même robot que dans cette vidéo",
+      "link": "video.example/robot-a-roues",
+      "card": [
+        "❤️ Loisirs › Robotique",
+        "📅 Créé le 23.12.26 · étapes 1",
+        "✨ Opus · high",
+        "Je crée le projet « Robot domestique à roues ». Je m’occupe de la suite."
+      ],
+      "pic": "Robot\ndomestique\nà roues",
+      "open": "💬 Vers Projets",
+      "project": "Robot domestique à roues",
+      "close": "Fermer",
+      "steps": [
+        [
+          "Je cherche la vidéo…",
+          "Vidéo trouvée"
+        ],
+        [
+          "Transcription de la vidéo…",
+          "Texte extrait"
+        ]
+      ],
+      "need": "Il nous faut ces pièces :",
+      "parts": [
+        [
+          "Roues",
+          "RoverGrip 65 · réf. RG‑6504",
+          "4 pcs"
+        ],
+        [
+          "Servomoteurs",
+          "TorqOne S20 · réf. TQ‑S20",
+          "4 pcs"
+        ],
+        [
+          "Contrôleur",
+          "MiniCore V3 · réf. MC‑0300",
+          "1 pc"
+        ],
+        [
+          "Batterie",
+          "VoltCell 7,4 V · réf. VC‑7422",
+          "1 pc"
+        ]
+      ],
+      "body": [
+        "Châssis",
+        "imprimé en 3D, les plans feront l’objet d’une étape à part"
+      ],
+      "mode": [
+        "J’active le pilotage du navigateur",
+        "sur votre ordinateur"
+      ],
+      "buy": "Acheter",
+      "order": "Votre commande",
+      "cardNo": "Numéro de carte",
+      "pay": "Payer",
+      "paid": "Payé",
+      "act": [
+        "À vous de jouer",
+        "Saisissez votre carte et payez sur le site"
+      ],
+      "ok": [
+        "Commande passée et payée",
+        "Je suis la livraison et je vous préviens dès qu’elle arrive"
+      ],
+      "money": "{n} $",
+      "decimal": ","
     },
     "talk": {
       "kicker": "Modèles et effort",

@@ -105,7 +105,95 @@
       "sub": "Ajan bir sunucuda yaşar, siz onu Telegram'dan yönetirsiniz, o da işi tarayıcıda yapar.",
       "how": "Planlanan saat gelir ya da sohbette en iyi uçuşu, oteli veya turu bulmasını istersiniz. Ajan, tarayıcıyı sizin hesabınızla ve Claude Code aboneliğinizle açar: sitelerde ve sosyal ağlarda gezer, fareyi hareket ettirir, seçenekleri karşılaştırır, form doldurur, rezervasyon yapar, sizin adınıza e-posta ve mesaj gönderir. Önemli adımları Telegram'da özel bir formla onaylamanızı ister.",
       "gain": "Bir arkadaşınızdan rica etmişsiniz gibi olur. Fikriniz Telegram'dan sunucuya gider, bir dizi komuta dönüşür ve tarayıcıda uygulanır, size de hazır sonuç gelir. Seçenekleri sizin yerinize arkadaşınız Fractera karşılaştırır.",
-      "recipe": "YouTube'da yapay zekâlı bir ev robotunun nasıl yapıldığını izlediniz. Bunu ajana anlatın: videoyu izleme geçmişinizde bulur, inceler, parça listesini çıkarır, siparişi hazırlar ve ödeme bağlantısını size gönderir. Sonra teslimatı takip eder ve aynı robotu yapmanıza yardım eder."
+      "recipe": "YouTube'da yapay zekâlı bir ev robotunun nasıl yapıldığını izlediniz. Bunu ajana anlatın: videoyu izleme geçmişinizde bulur, inceler, parça listesini çıkarır, siparişi hazırlar ve ödeme bağlantısını size gönderir. Sonra teslimatı takip eder ve aynı robotu yapmanıza yardım eder.",
+      "caption": "Mağaza, markalar ve fiyatlar bu örnek için uydurulmuştur."
+    },
+    "browserFilm": {
+      "alt": "Tekerlekli robot videosu açık bir dizüstü bilgisayar ve projenin açık olduğu bir telefon: ajan videoyu buldu, metni çıkardı ve parça listesini hazırladı",
+      "video": "Kendin yap: dört tekerlekli arazi robotu",
+      "views": "1,2 Mn görüntüleme · 3 hafta önce",
+      "site": "video.example/tekerlekli-robot",
+      "shop": "parca.example",
+      "tabV": "Tekerlekli robot",
+      "tabS": "Robot parçaları",
+      "group": "Claude",
+      "drives": "Claude tarayıcıyı kullanıyor",
+      "rule": [
+        "Tarayıcı kontrolü etkin",
+        "Tarayıcı kontrolü kapalı"
+      ],
+      "stop": "Durdur",
+      "bot": "Fractera",
+      "botSub": "Yapay zekâ ajanı",
+      "hint": "Mesaj",
+      "ask": "Bu videodaki robotun aynısını yapmak için gereken parçaları sipariş et",
+      "link": "video.example/tekerlekli-robot",
+      "card": [
+        "❤️ Hobiler › Robotik",
+        "📅 Oluşturuldu 23.12.26 · adım 1",
+        "✨ Opus · high",
+        "“Tekerlekli ev robotu” projesini oluşturuyorum. Gerisi bende."
+      ],
+      "pic": "Tekerlekli\nev robotu",
+      "open": "💬 Projelere",
+      "project": "Tekerlekli ev robotu",
+      "close": "Kapat",
+      "steps": [
+        [
+          "Video aranıyor…",
+          "Video bulundu"
+        ],
+        [
+          "Video yazıya dökülüyor…",
+          "Metin çıkarıldı"
+        ]
+      ],
+      "need": "Bize gereken parçalar:",
+      "parts": [
+        [
+          "Tekerlekler",
+          "RoverGrip 65 · no. RG‑6504",
+          "4 adet"
+        ],
+        [
+          "Servo motorlar",
+          "TorqOne S20 · no. TQ‑S20",
+          "4 adet"
+        ],
+        [
+          "Kontrol kartı",
+          "MiniCore V3 · no. MC‑0300",
+          "1 adet"
+        ],
+        [
+          "Batarya",
+          "VoltCell 7,4 V · no. VC‑7422",
+          "1 adet"
+        ]
+      ],
+      "body": [
+        "Gövde",
+        "3D yazıcıda basacağız, çizimler ayrı bir adımda"
+      ],
+      "mode": [
+        "Tarayıcı kontrolünü açıyorum",
+        "dizüstü bilgisayarınızda"
+      ],
+      "buy": "Satın al",
+      "order": "Sipariş",
+      "cardNo": "Kart numarası",
+      "pay": "Öde:",
+      "paid": "Ödendi",
+      "act": [
+        "Sıra sizde",
+        "Kart bilgilerinizi girip sitede ödeyin"
+      ],
+      "ok": [
+        "Sipariş verildi ve ödendi",
+        "Teslimatı takip ediyorum, gelince haber vereceğim"
+      ],
+      "money": "{n} $",
+      "decimal": ","
     },
     "talk": {
       "kicker": "Modeller ve çaba",

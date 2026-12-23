@@ -1,0 +1,21 @@
+/* The stage of the film «the agent in the browser»: 750 × 880, as wide as its column and never higher than the window, so it is always seen whole. No ground
+   of its own: the band of the section is behind it. The still pictures and the film lie in the same place. */
+.stage { position: relative; width: min(100%, max(30rem, calc((100svh - 6rem) * 0.8523))); max-width: 100%; margin: 0 auto; aspect-ratio: 750 / 880; }
+/* the still pictures are 830 × 960: 40 units around the stage for the shadows, or they would end in a line */
+.picture { position: absolute; left: -5.3333%; top: -4.5455%; display: block; width: 110.6667%; height: 109.0909%; max-width: none; }
+.first, .whole { position: absolute; inset: 0; }
+.first { display: none; }
+.film { position: absolute; left: 0; top: 0; width: 750px; height: 880px; transform-origin: 0 0; pointer-events: none; user-select: none; }
+
+/* the same line as in player.client.tsx */
+@media (hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .first { display: block; }
+  .whole { display: none; }
+  .stage[data-on] .first { visibility: hidden; }
+}
+
+/* the one hand of the film: pause and go on */
+.key { position: absolute; left: 0; bottom: 0; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.34); background: rgb(255 255 255 / 0.12); color: #fff; cursor: pointer; transition: background 0.15s ease; }
+.key:hover { background: rgb(255 255 255 / 0.24); }
+.key:focus-visible { outline: 2px solid #ffd9a4; outline-offset: 2px; }
+.key svg { width: 1.05rem; height: 1.05rem; }

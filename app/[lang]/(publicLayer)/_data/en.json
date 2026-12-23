@@ -105,7 +105,95 @@
       "sub": "The agent lives on a server, you run it from Telegram, and it does the work in a browser.",
       "how": "A scheduled time comes, or you ask in the chat for the best flight, hotel or tour. The agent opens the browser under your account, on your Claude Code subscription. This is called browser use: it visits sites and social networks, moves the mouse, compares options, fills in forms, books, and sends emails and messages on your behalf. It asks you to confirm the important steps in Telegram, in a special form.",
       "gain": "It works as if you had asked a friend. Your idea goes from Telegram to the server, becomes a set of commands and is carried out in the browser, and you get the finished result. Your friend Fractera goes through the options for you.",
-      "recipe": "you watched a YouTube video on how to build a home robot with AI. Tell the agent about it: it finds the video in your watch history, studies it, makes a list of parts, puts the order together and sends you the payment link. Then it tracks the delivery and helps you build the same robot."
+      "recipe": "you watched a YouTube video on how to build a home robot with AI. Tell the agent about it: it finds the video in your watch history, studies it, makes a list of parts, puts the order together and sends you the payment link. Then it tracks the delivery and helps you build the same robot.",
+      "caption": "The shop, brands and prices are made up for this example."
+    },
+    "browserFilm": {
+      "alt": "A laptop with a video about a four-wheeled rover and a phone with the project: the agent has found the video, extracted the text and made the list of parts",
+      "video": "DIY four-wheeled rover you can build at home",
+      "views": "1.2M views · 3 weeks ago",
+      "site": "video.example/diy-rover",
+      "shop": "parts.example",
+      "tabV": "DIY rover",
+      "tabS": "Robot parts",
+      "group": "Claude",
+      "drives": "Claude is using the browser",
+      "rule": [
+        "Browser control activated",
+        "Browser control turned off"
+      ],
+      "stop": "Stop",
+      "bot": "Fractera",
+      "botSub": "AI agent",
+      "hint": "Message",
+      "ask": "Order the parts to build the same robot as in this video",
+      "link": "video.example/diy-rover",
+      "card": [
+        "❤️ Hobbies › Robotics",
+        "📅 Created 23.12.26 · steps 1",
+        "✨ Opus · high",
+        "Creating the project “Home wheeled robot”. I’ll take it from here."
+      ],
+      "pic": "Home\nwheeled\nrobot",
+      "open": "💬 To Projects",
+      "project": "Home wheeled robot",
+      "close": "Close",
+      "steps": [
+        [
+          "Finding the video…",
+          "Video found"
+        ],
+        [
+          "Transcribing the video…",
+          "Text extracted"
+        ]
+      ],
+      "need": "Here are the parts we need:",
+      "parts": [
+        [
+          "Wheels",
+          "RoverGrip 65 · No. RG‑6504",
+          "4 pcs"
+        ],
+        [
+          "Servo motors",
+          "TorqOne S20 · No. TQ‑S20",
+          "4 pcs"
+        ],
+        [
+          "Controller",
+          "MiniCore V3 · No. MC‑0300",
+          "1 pc"
+        ],
+        [
+          "Battery pack",
+          "VoltCell 7.4 V · No. VC‑7422",
+          "1 pc"
+        ]
+      ],
+      "body": [
+        "Body",
+        "we’ll 3D-print it, the drawings come in a separate step"
+      ],
+      "mode": [
+        "Turning on browser control",
+        "on your laptop"
+      ],
+      "buy": "Buy",
+      "order": "Checkout",
+      "cardNo": "Card number",
+      "pay": "Pay",
+      "paid": "Paid",
+      "act": [
+        "Your turn",
+        "Enter your card and pay on the site"
+      ],
+      "ok": [
+        "Order placed and paid",
+        "I’m tracking the delivery and will tell you when it arrives"
+      ],
+      "money": "${n}",
+      "decimal": "."
     },
     "talk": {
       "kicker": "Models and effort",

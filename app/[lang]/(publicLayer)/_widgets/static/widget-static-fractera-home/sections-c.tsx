@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
 import { AppsMotion } from "./apps-motion.client"
+import { BrowserScene } from "./browser/scene"
 import { Cherry } from "./cherry"
 import { Duo } from "./duo"
 import { AnatomyScene, ForkScene } from "./scenes.client"
@@ -52,11 +53,11 @@ export function Proactive({ w }: { w: HomeWords }) {
   )
 }
 
-/** The agent in the browser (Roma, Telegram 1529, 2026-12-23). The place of its scene is empty on purpose: he sends the task for it next. */
-export function Browser({ w }: { w: HomeWords }) {
+/** The agent in the browser (Roma to the core, Telegram 1529) with its film (1540, 1571): `browser/`. */
+export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, h.bgViolet)} side="l">
-      <SceneStage>{null}</SceneStage>
+      <SceneStage caption={w.browser.caption}><BrowserScene lang={lang} words={w.browserFilm} control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
     </StepScreen>
   )

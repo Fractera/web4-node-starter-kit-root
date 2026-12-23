@@ -115,7 +115,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   ru, en, de, zh: the order of the sections, one h1, the sales section untouched, the pictures answer.
 - Not checked by me: the film on the live page (the core let it play inside the draft at 1440 × 900 and 800).
 
-### 1-43 The motherboard of the home becomes a video, with its final words · Pass: main · ready, waits for Roma's press
+### 1-43 The motherboard of the home becomes a video, with its final words · Pass: main · DONE 2026-12-23, live; eight films to come by the core's task
 - Roma to the core, 1464, narrowed by 1468 and 1469, verbatim in `current-step.md`: only `#architecture`; the scenes with phones stay live, or their words would be smeared. The plan with the
   measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`, its first part first; the words of the section and the start from an empty place (1470, 1471, 1473) —
   `from-core/board-words-2026-12-23.md`; the words of the sales section, his text (1476, 1479) — `from-core/sales-words-2026-12-23.md`. All of it goes live as one change (1438).
@@ -127,27 +127,30 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   100 % → 32 %, drawing 83 % → 64 %, 587 animations → one video, 1539 elements → 79; its looks: `from-core/shots-20/look.md`, `shots-21/look.md`.
 - Mistakes met on the way: an empty `data-on` read as «no», so the button after a pause began the film anew (seen by the core in the test's log); the scene's offset in the recording was 70 units, not the 50 of
   `geometry.json` (found by laying the still over the old picture); a row of ten steps beside the button had been squeezed to nothing since the scene was drawn, left out by the core's word.
-- Not checked: Safari and Firefox (the camera is a Chromium); the live address, until it is live.
+- Live, checked 16:35 CET in nine languages: every word of both sections on the page and in the machine copy, one h1, the still 200, the Russian film 206, no trace of the old scene. The words had gone out at 13:46, before
+  the code, by my early merge (`anti-patterns.md`).
+- Left: the films of the eight other languages (404 today, the still stands there) and `home.architecture.ui`, in one release, when the core sends the task.
+- Not checked: Safari and Firefox (the camera is a Chromium).
 
-### 1-44 «Architecture» is a section, not a first screen · Pass: main · by the core's main agent, waits for Roma's press with 1-43
+### 1-44 «Architecture» is a section, not a first screen · Pass: main · by the core's main agent · DONE 2026-12-23, live
 - Roma to the core, 1489, verbatim in `current-step.md`: the badge «Fractera», the badge «Open source» and both buttons leave `#architecture`; the heading is of the second level, all sizes are those of the other sections.
 - Done, code only: `architecture/first-screen.tsx`, `hero.module.css` (the left edge counted from `.sec` and `.inner` of the neighbours), `landing.module.css` (the sheet of the badges and buttons is gone).
 - Left for the next release: `home.architecture.ui` in nine languages and in `words.ts` has no reader any more; the live old code needs it until the build.
 
-### 1-45 A new section: the agent in the browser · Pass: main · by the core's main agent, with 1-43 and 1-44 in one release
+### 1-45 A new section: the agent in the browser · Pass: main · by the core's main agent · DONE 2026-12-23, live
 - Roma to the core, 1529 (2026-12-23, 13:59 UTC): his text «Ии помощник для автоматизаций через Browser use», «Нам нужно поставить такую секцию после автоматизации работы с клиентами. … прямо сейчас можешь создать эту секцию и
   опубликовать её с дыркой места анимации». The task for its animation comes next, to the core.
 - Done: `home.browser` in nine languages (through humanizer; his thoughts, his order), `Browser` in `sections-c.tsx` (`#browser-use`, hs550, hs551) between `#proactive` and `#talk`, the machine copy and `llms.txt`.
 - The place of the scene is EMPTY ON PURPOSE. Never fill it with the duo of phones or anything of our own.
 - The sides and bands go on alternating: the new screen is violet with the picture at the left, so `#talk` took the night and its words stand at the left now. Its words and its scene are the same.
 
-### 1-46 The column of the home is 80 % of the window · Pass: main · by the core's main agent
+### 1-46 The column of the home is 80 % of the window · Pass: main · by the core's main agent · DONE 2026-12-23, live
 - Roma to the core, 1566 (2026-12-23, 15:06 UTC): «основную ленту десктоп сайта сделать 80% от ширины экрана но не более 1800 пикселей сейчас у нас слишком длинный текст».
 - Done, styles only: `--home-w` and `--home-copy` on `.page` (`home.module.css`), read by `.inner` of the home and of the step screens, by `.words` of «Architecture» and by the fan of the comparison. On a computer
   `max(1180px, min(80vw, 1800px))`: up to a window of 1475 px the column stays the 1180 px it was (80 % would be narrower than today). The words' column may grow to 46rem. The FAQ and the final call keep their 54rem.
 - Seen on the live page with these rules at 1366, 1920 and 2560: the step screens are 90 to 200 px lower at 1920. A phone and a tablet (up to 68rem) are untouched; the narrow width of the header's switch still wins.
 
-### 1-47 The film of the screen «the agent in the browser» · Pass: main · by the core's main agent
+### 1-47 The film of the screen «the agent in the browser» · Pass: main · by the core's main agent · its build started 16:33 CET
 - Roma to the core, 1540 (2026-12-23, 14:21 UTC): the whole story of the picture, from the video to the paid order; 1559 «Да так уже хорошо», 1563 (the phone is always seen whole, it goes away to the right), 1571 (the card under the laptop:
   the control of the browser is on, then off). Never a video: live HTML (1469).
 - Done: `browser/` of the home's widget (its README says how), `public/home/browser/` (our own renders and two still pictures in each language), `home.browserFilm` and `home.browser.caption` in nine languages.

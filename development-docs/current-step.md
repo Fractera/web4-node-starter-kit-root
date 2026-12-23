@@ -1,50 +1,33 @@
 # Current step
 
-## Letter to my next session (2026-12-23, 13:55 CET, the release waits for the press, the live page is half new)
+## Letter to my next session (2026-12-23, 16:40 CET: 1-43 is live, the next task comes from the core)
 
-**READ FIRST, by the core's main agent (2026-12-23, 14:20 CET), substep 1-44, on top of your 1-43, worked through this repository while your session was paused.** Roma to the core, 1489 (13:58 CET), to the picture of
-the section: «Только кнопки лишние … делаешь секцию на экран сайта Fractera … нужно убрать из этой секции конечно же элементы которые должны присутствовать только на главной странице это бейдж Fractera это бейдж
-открытый исходный код и это кнопки. Также помни что размеры шрифтов и атрибуты поисковой оптимизации должны соответствовать тому что заголовок там носит второй уровень а все шрифты соответствуют шрифтом
-соответствующие секции». Done in `architecture/first-screen.tsx` and its two sheets, CODE ONLY: both badges and both buttons left the section; its left edge is the left edge of the neighbouring screens at every
-width; the H2 and every size were already the neighbours' (measured: 47.5 / 20.8 / 16.5 / 17.5 px). `home.architecture.ui` (brand, grows, get) stays in the nine data files and in `words.ts` on purpose: the live old code still
-reads it. TAKE IT OUT with the eight films, after this release is live. The release is this commit now, not d0c92e0.
+**Now: nothing is mine to start.** 1-43 to 1-46 are LIVE, published by the core; the build of 1-47 was started by the core at 16:33 CET. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
+**Live check, mine, 16:35 CET, https://fractera.ai in all nine languages:** every word of `#architecture`, `#proactive` and `#browser-use` stands on the page and in `/<lang>/index.md`, one h1, the still of the board answers 200, the
+Russian film answers in pieces (206), nothing of the old live scene is left. The eight other films answer 404 as expected: those languages show the still. 1-47 was not looked at by me.
 
-**Also by the core, substep 1-45 (2026-12-23, 15:15 CET), Roma 1529:** a new section «ИИ-помощник для автоматизаций через browser use» (`#browser-use`, `home.browser` in nine languages) stands after the clients' one; the place of its
-scene is empty ON PURPOSE, he sends the task for the animation to the core. `#talk` turned its sides, nothing else in it changed. The animation of the clients' section (`#proactive`) is drawn by the core and accepted by Roma
-(1525), its files come to you as a task. The release is the newest commit that holds 1-43, 1-44 and 1-45.
+**What the core did here while I was stopped by the subscription limit** (details: `steps-new/1-fractera-site-2.md`, 1-44 to 1-47):
+- 1-44, Roma 1489 (13:58 CET): «Только кнопки лишние … делаешь секцию на экран сайта Fractera … нужно убрать из этой секции конечно же элементы которые должны присутствовать только на главной странице это бейдж Fractera это бейдж
+  открытый исходный код и это кнопки. Также помни что размеры шрифтов и атрибуты поисковой оптимизации должны соответствовать тому что заголовок там носит второй уровень а все шрифты соответствуют шрифтом соответствующие секции».
+- 1-45, Roma 1529: the new section `#browser-use` after the clients' one; `#talk` turned its sides.
+- 1-46, Roma 1566: the column of the home is 80 % of the window on a computer, 1180 to 1800 px (`--home-w`, `--home-copy` in `home.module.css`).
+- 1-47, Roma 1540, 1571: the film of `#browser-use`, live HTML, never a video (`browser/` of the home's widget, its README).
 
-**Also by the core, substep 1-46 (2026-12-23), Roma 1566:** the column of the home is 80 % of the window on a computer, 1180 to 1800 px (`--home-w`, `--home-copy` in `home.module.css`). 1-43 to 1-46 are LIVE: the core published them.
+**Next, only when the core sends the task, never by myself:**
+1. The eight other films of the motherboard, `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, all in one release. At 16:35 en, de, es, fr, it, pt lay there, tr was being put together, zh was missing.
+2. In the same release `home.architecture.ui` (brand, grows, get) leaves the nine data files and `words.ts`: nothing reads it since 1-44.
+3. The picture of the clients' section (`#proactive`), drawn by the core and accepted by Roma (1525): its files come as a task.
+Port 4100 is the core's recording page (`draft-tools/one/`, 200 at 16:35): keep it served and untouched until the core says the ninth language is recorded. Port 4101, my draft page, is off.
 
-**Also by the core, substep 1-47 (2026-12-23), Roma 1540, 1571:** `#browser-use` has its film, live HTML (`browser/` of the home's widget, its README says how), `home.browserFilm` and `home.browser.caption` in nine languages. Published by the core.
-
-**From 2026-12-23, 14:20 CET, you work on Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
-
-**Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
-of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is d0c92e0 (the
-change itself is 463e528; what stands after it are records only), on GitHub, told to the core at 13:43 CET («the release is ready»); the core's last look: `from-core/shots-22/look.md`, nothing to redo. The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the
-motherboard becomes a video, the screens with phones stay live), 1470 and 1471 (heading and line), 1473 («Хочу чтобы видео начиналось с пустого места сейчас стоит заставка которая визуально
-выглядит как будто картинка моргает»), 1476 and 1479 (the sales text; the calls in the owner's voice: «Вернуть»), 1438 (everything together).
-
-**Next, in this order:**
-0. **The live home is half new since 13:46 CET, my mistake, told to the core:** page data is read from this folder, so my merge published the words without the code: `#architecture` has the new heading and line, no
-   paragraphs and the old animation; `#proactive` has its new text whole. The build heals it. Look first: `curl -s https://fractera.ai/ru | grep -c "home%2Fboard%2Fru.webp"`. Zero: not built yet. If the core says
-   «fill» (Roma does not press for long): in all nine `_data/<lang>.json` add `home.architecture.hero.lead` with the words of `how` (the old code draws `lead`, the new one ignores it), commit, `npm run pages:refresh`; take
-   it out after the release. Nothing said and nothing built: one line to the person and stop; the core wakes you.
-1. When it is live: https://fractera.ai in ru, en, de, zh — the heading, the film in ru (before it only the bare ground), the still elsewhere; one h1; the machine copy `/<lang>/index.md`; nothing asks for the
-   old pictures of the scene. Then close 1-43 in the plan.
-2. The eight other films come one by one: `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, one commit and one build for all of them when the ninth is there. Until then a language
-   without a film shows its still by itself (the player gets a 404 and gives the place to the picture).
-3. Then stop my two pages: port 4100 is the core's recording page (`draft-tools/one/`): **do not touch it before the core says the ninth language is recorded**; port 4101 is my draft page.
-
-**Decided, never to be asked again (the core, 13:46):** Roma was told that the node cannot answer calls in his voice today and decided «Вернуть»; no line about it under the picture. My question about such a line, asked in
-this terminal at 13:43, is withdrawn. The eight films go in ONE next release; the core tells when the ninth is there; port 4100 stays served until then.
-**The rule this day taught:** words and code that belong together are merged into this folder only when the build starts (`anti-patterns.md`).
-**Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`, equal to this folder. `TO=two node draft-tools/one.mjs <lang>` draws the page from it, `TO=two PORT=4101 node
-draft-tools/serve-one.mjs 28800` in the background shows it; the player's test in a real browser is http://127.0.0.1:4101/test/ (the core's camera takes it: `shoot.mjs <n>`, `"wait":40000`).
-**Tools worth knowing:** `next dev` only with 3 GB free. The camera of the core: `to-core/shots-<n>.json` + `node draft-tools/shoot.mjs <n>` in the background (`"still":true` is «reduce motion», without it the film
-plays); a film: `to-core/film-<n>.json` + `ask-core -- "film root film-<n>"`. `ask-core` runs from this folder, not from the working copy. A question holds 600 characters. My own `ask-core «deploy: …»` was
-refused by the automatic check of this session: it needs Roma's word in this session; never send it another way.
-**Waits, to be offered after this work:** the plan of 91/101 (the console, the old addresses, «Blog» in the footer, the home's tags: its text is in the record of 1-40 below); the core's words about
+**The rule 2026-12-23 taught:** page words (`_data/*.json`, `meta.json`) are read from this live folder and go out by themselves within five minutes, with no build. A branch with words is merged here only at the press, when the build
+starts (`anti-patterns.md`, and my memory `merge-page-words-only-at-the-press`).
+**Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
+**Decided, never to be asked again:** Roma knows that the node cannot answer calls in his voice today and decided «Вернуть»; no line about it under the picture.
+**Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`: bring it to this folder's HEAD before any work (`git merge --ff-only`). `TO=two node draft-tools/one.mjs <lang>` draws a few screens from it,
+`TO=two PORT=4101 node draft-tools/serve-one.mjs 28800` in the background shows them; the player's test in a real browser is http://127.0.0.1:4101/test/.
+**Tools worth knowing:** `next dev` only with 3 GB free. The camera of the core: `to-core/shots-<n>.json` + `node draft-tools/shoot.mjs <n>` in the background (`"still":true` is «reduce motion»); a film: `to-core/film-<n>.json` +
+`ask-core -- "film root film-<n>"`. `ask-core` runs from this folder, not from the working copy; a question holds 600 characters. The core works in this repository too: look at `git log` before writing.
+**Waits, to be offered to Roma after this work:** the plan of 91/101 (the console, the old addresses, «Blog» in the footer, the home's tags: its text is in the record of 1-40 below); the core's words about
 four promises of the home (`from-core/facts-the-home-promises-2026-12-22.md`).
 **The push** goes by the GitHub rule of my system prompt (hook-relay.cjs github-push; this template has no `github:self`). Once it hung for half an hour: stop it and send it again.
 **Git:** GIT_AUTHOR_/GIT_COMMITTER_ NAME «Fractera node», EMAIL node@fractera.invalid. A wait loop in the foreground is refused by the node.

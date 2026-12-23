@@ -1,7 +1,7 @@
 # The tea story — the home's sales screen and `/customer-retention` (2026-12-23)
 
 Replaces the roaster and his cafés (`sales-screen.md`, `customer-retention.md`: their places, phrases and facts stay, their examples go).
-Roma's words — the letter in `current-step.md`. **State: the home's story is with Roma (Telegram 178, card 968d6db7); nothing is drawn before his yes.**
+Roma's words — the letter in `current-step.md`. **State: Roma said yes to the home's story, «Делай» (Telegram 182, 2026-12-23); the home's screen is drawn in the draft, the page waits for his yes to that picture.**
 
 ## The home, the talk word for word (as sent, 178)
 
@@ -12,6 +12,8 @@ A shop of fine tea. Svetlana ordered milk oolong every month and is silent since
 - 21:31, the agent: «Собрал под вас. Вы берёте молочный улун, поэтому в наборе три улуна: Да Хун Пао, Те Гуань Инь и новинка „Восточная красавица“. Ещё красный Дянь Хун, белый Бай Му Дань и вторая новинка, пуэр „Золотые иглы“. Каждого хватит на две заварки»
 - 21:36, Svetlana: «Как вкусно звучит! Завтра после семи я дома. И мой молочный улун положите, 100 граммов»
 - 21:36, the agent: «Записал. Завтра с 19 до 21 курьер привезёт подарок и молочный улун, 100 г. Со скидкой выходит 1 020 ₽ вместо 1 200 ₽. Хорошего вечера!»
+
+**Changed after his yes, for the truth (the core's look at shots-13):** the second novelty is the palace pu-erh Gong Ting, «вторая новинка, дворцовый пуэр Гун Тин», not «Золотые иглы»: most shops call a red tea so (Dian Hong Jin Zhen), and a red Dian Hong stands in the set already; one shop does sell a shu pu-erh «Большие золотые иглы» (https://moychay.ru, the pu-erh catalogue). Gong Ting is a name nobody doubts (https://vkusvill.ru/goods/chay-chernyy-shu-puer-dvortsovyy-97928.html). The words beside the scene no longer say «Основную прибыль приносят постоянные клиенты», a claim without a source: «Постоянный покупатель приходит снова и снова, и вы сразу видите, когда он начинает уходить».
 
 The board: her orders of the year, ten months orange, November and December striped; the six tastes of the gift; in the morning «подарок вернул
 четверых покупателей из шести, одна скидка вернула одного из шести», the agent goes on with the gift. Behind it — his picture of six open boxes of tea.

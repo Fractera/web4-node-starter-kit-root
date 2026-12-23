@@ -53,6 +53,8 @@
 @keyframes phoneIn { from { translate: 0 3rem; scale: 0.94; } to { translate: 0 0; scale: 1; } }
 
 /* mobile and touch: a finished picture */
+/* one column: one flat colour, no stars (Roma, 1709) */
+@media (max-width: 68rem) { .sky::before { display: none; } }
 @media (hover: none), (max-width: 68rem) {
   .duoBox { order: 2; }
   .stage {

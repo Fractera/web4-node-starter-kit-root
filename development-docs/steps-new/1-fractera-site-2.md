@@ -221,3 +221,8 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - 1694, 1703: New York behind `#benefits`, «zero-token». In the first picture the statue was lost behind the words and the phones; the second is laid smaller than the screen, the statue stands in the gap.
 - 1705: the screens with his pictures stand one after another, those without go below: the table «computer or server» moved up under `#benefits`. The film with the motherboards: ru, en, de, fr now (`FILMED` in `architecture/first-screen.tsx`), es, it, pt, tr, zh in 1-59.
 - 1-59: the films of es, it, pt, tr, zh carry the motherboards too; `FILMED` is gone.
+
+### 1-60 One flat colour behind the home on a phone · Pass: main · by the core's main agent
+
+- Roma 1709 (2026-12-23): on the mobile version take the backgrounds we made away from every screen, everything stays one plain colour.
+- Done: up to 68rem `.page` and every `.sec` are the flat `--violet-b`, `#architecture` too; `.back`, `.ground` and the stars of `#two-apps` are not shown, and the source for a phone is an empty picture, so nothing is downloaded. The thirteen `*-phone.avif` are deleted (git keeps them). A computer is unchanged.

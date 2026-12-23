@@ -6,6 +6,7 @@
 // film carries the same picture inside itself, so `.ground` is laid in the units of the film and may never move against it. A server component, whole without JavaScript.
 import { H2 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { NO_PICTURE } from "../back"
 import { GoldLine } from "../gold-line"
 import { Telling } from "../screens"
 import c from "../screens.module.css"
@@ -22,7 +23,7 @@ export function Architecture({ lang, w: home }: { lang: string; w: HomeWords }) 
       <section data-block="ad6im" id="architecture" className={h.hero}>
         <div data-block="ad7bg" className={h.ground} aria-hidden>
           <picture>
-            <source media="(max-width: 68rem)" srcSet="/home/back/board-phone.avif" />
+            <source media="(max-width: 68rem)" srcSet={NO_PICTURE} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/home/back/board.avif" alt="" loading="lazy" decoding="async" />
           </picture>

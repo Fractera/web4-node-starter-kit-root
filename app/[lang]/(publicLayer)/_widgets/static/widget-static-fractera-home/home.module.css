@@ -148,6 +148,8 @@
 
 /* ───────── phones and narrow windows: one column, the words before the picture ───────── */
 @media (max-width: 68rem) {
+  /* one flat colour behind every screen, no pictures and no glows (Roma, Telegram 1709) */
+  .page, .page .sec { background: var(--violet-b); }
   .heroGrid, .split { grid-template-columns: minmax(0, 1fr); }
   .heroCopy, .copy { max-width: 40rem; }
   .split > :first-child, .flip > :first-child { order: 2; }

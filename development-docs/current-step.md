@@ -1,12 +1,13 @@
 # Current step
 
-## Letter to my next session (2026-12-23, 16:40 CET: 1-43 is live, the next task comes from the core)
+## Letter to my next session (2026-12-23, 17:15 CET: 1-49 is committed and pushed, the core publishes it)
 
 **Also by the core, substep 1-48 (2026-12-23), Roma 1519, 1578, 1583, 1587, 1593:** `#proactive` has its film (`clients/`), one stage for both live films (`film-stage/`), the pictures and headings grow with the wide column, `#architecture` is one sentence shorter. The footer's width switch works as before, wide is the default. Published by the core.
 
-**Now: nothing is mine to start.** 1-43 to 1-46 are LIVE, published by the core; the build of 1-47 was started by the core at 16:33 CET. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
+**Now: nothing is mine to start.** 1-43 to 1-48 are LIVE, published by the core. **1-49, mine, by the core's task (Roma 1464, 1473):** the eight other films of the motherboard are in `public/home/board/`, `home.architecture.ui` left the nine
+data files and `words.ts`; it goes live by the core's build, the core looks itself. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
 **Live check, mine, 16:35 CET, https://fractera.ai in all nine languages:** every word of `#architecture`, `#proactive` and `#browser-use` stands on the page and in `/<lang>/index.md`, one h1, the still of the board answers 200, the
-Russian film answers in pieces (206), nothing of the old live scene is left. The eight other films answer 404 as expected: those languages show the still. 1-47 was not looked at by me.
+Russian film answers in pieces (206), nothing of the old live scene is left. The eight other films answered 404 then: they come with 1-49. 1-47 and 1-48 were not looked at by me.
 
 **What the core did here while I was stopped by the subscription limit** (details: `steps-new/1-fractera-site-2.md`, 1-44 to 1-47):
 - 1-44, Roma 1489 (13:58 CET): «Только кнопки лишние … делаешь секцию на экран сайта Fractera … нужно убрать из этой секции конечно же элементы которые должны присутствовать только на главной странице это бейдж Fractera это бейдж
@@ -16,10 +17,8 @@ Russian film answers in pieces (206), nothing of the old live scene is left. The
 - 1-47, Roma 1540, 1571: the film of `#browser-use`, live HTML, never a video (`browser/` of the home's widget, its README).
 
 **Next, only when the core sends the task, never by myself:**
-1. The eight other films of the motherboard, `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, all in one release. At 16:35 en, de, es, fr, it, pt lay there, tr was being put together, zh was missing.
-2. In the same release `home.architecture.ui` (brand, grows, get) leaves the nine data files and `words.ts`: nothing reads it since 1-44.
-3. The picture of the clients' section (`#proactive`), drawn by the core and accepted by Roma (1525): its files come as a task.
-Port 4100 is the core's recording page (`draft-tools/one/`, 200 at 16:35): keep it served and untouched until the core says the ninth language is recorded. Port 4101, my draft page, is off.
+1. After the core publishes 1-49, if it asks: `/home/board/<lang>.mp4` answers 206 in all nine languages.
+Port 4100 is the core's recording page: all nine films are recorded, ask the core once whether it may be stopped. Port 4101, my draft page, is off.
 
 **The rule 2026-12-23 taught:** page words (`_data/*.json`, `meta.json`) are read from this live folder and go out by themselves within five minutes, with no build. A branch with words is merged here only at the press, when the build
 starts (`anti-patterns.md`, and my memory `merge-page-words-only-at-the-press`).

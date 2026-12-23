@@ -115,7 +115,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   ru, en, de, zh: the order of the sections, one h1, the sales section untouched, the pictures answer.
 - Not checked by me: the film on the live page (the core let it play inside the draft at 1440 × 900 and 800).
 
-### 1-43 The motherboard of the home becomes a video, with its final words · Pass: main · DONE 2026-12-23, live; eight films to come by the core's task
+### 1-43 The motherboard of the home becomes a video, with its final words · Pass: main · DONE 2026-12-23, live; the eight other films — 1-49
 - Roma to the core, 1464, narrowed by 1468 and 1469, verbatim in `current-step.md`: only `#architecture`; the scenes with phones stay live, or their words would be smeared. The plan with the
   measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`, its first part first; the words of the section and the start from an empty place (1470, 1471, 1473) —
   `from-core/board-words-2026-12-23.md`; the words of the sales section, his text (1476, 1479) — `from-core/sales-words-2026-12-23.md`. All of it goes live as one change (1438).
@@ -129,7 +129,6 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   `geometry.json` (found by laying the still over the old picture); a row of ten steps beside the button had been squeezed to nothing since the scene was drawn, left out by the core's word.
 - Live, checked 16:35 CET in nine languages: every word of both sections on the page and in the machine copy, one h1, the still 200, the Russian film 206, no trace of the old scene. The words had gone out at 13:46, before
   the code, by my early merge (`anti-patterns.md`).
-- Left: the films of the eight other languages (404 today, the still stands there) and `home.architecture.ui`, in one release, when the core sends the task.
 - Not checked: Safari and Firefox (the camera is a Chromium).
 
 ### 1-44 «Architecture» is a section, not a first screen · Pass: main · by the core's main agent · DONE 2026-12-23, live
@@ -165,3 +164,10 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - What stands inside grows with the column (`--home-pic`: the pairs of phones and the scenes by 6 to 36 %), the headings and the gold lines run the whole width.
 - 1578: `home.architecture.hero.how` lost its last sentence (the sandbox) in nine languages.
 - The still pictures of a film have no blurred preview: next/image drew a grey stain in the place of a transparent picture.
+
+### 1-49 The film of the motherboard in the eight other languages · Pass: main · committed, the core publishes
+- The core's task of 2026-12-23, 17:05 CET, by Roma's 1464 and 1473: en, de, fr, es, it, pt, tr, zh get the film that begins from the empty ground, in one release.
+- Done: `public/home/board/<lang>.mp4` for eight languages, byte for byte the core's files; `ru.mp4` and the nine stills untouched (the core's stills are byte for byte the same); `home.architecture.ui` (brand, grows, get) out of
+  nine `_data/<lang>.json` and `words.ts`: no reader in `app`, `components`, `lib`, `scripts` since 1-44.
+- Proof: `prebuild` exit 0, `tsc` exit 0; each film H.264, 1124 × 1500, 24 frames a second, 1433 frames, 59.7 s, bt709; frames of every film looked at: the empty ground first, the words of its own language, the finished board last.
+- Not checked: the player on the page with these eight files and the live address: the core looks after the release.

@@ -39,7 +39,6 @@ export type HomeWords = {
   /** «Architecture» (Roma, Telegram 195, 205; its words 1470, 1471 to the core): the screen of the motherboard. `board.notes[…].name` are its gold
    *  names, their `text` and `board.caption` — for the machine copy only */
   architecture: {
-    ui: { brand: string; grows: string; get: string }
     hero: { h1: string; gold: string; how: string; gain: string; recipe: string; caption: string }
     board: BoardWords & { caption: string }
   }
@@ -112,7 +111,7 @@ const EMPTY: HomeWords = {
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
   architecture: {
-    ui: { brand: "", grows: "", get: "" }, hero: { h1: "", gold: "", how: "", gain: "", recipe: "", caption: "" },
+    hero: { h1: "", gold: "", how: "", gain: "", recipe: "", caption: "" },
     board: { signin: "", telegram: "", core: "", chips: {}, notes: {}, era: "", desktop: { agent: "", me: "", reply: "", card: "", cardText: "", hello: ["", ""] }, control: { pause: "", play: "", again: "", label: "", steps: {} }, caption: "" },
   },
   does: { label: "", items: [] },

@@ -105,3 +105,19 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma 1338 (the core's handover 2026-12-22, skill `lead-the-home`): «ИИ-агент» in the H1 and in one H2 at most; every other heading a phrase of its own from another family (assistant, helper, artificial intelligence, AI architecture), taken from data — Search Console of fractera.ai first (card faa5bfdb); without it every phrase is an estimate, no invented numbers.
 - The list «было → стало» in Russian with the source of each phrase → his yes → en written for real queries, the other seven say the same well (noindex), `whole.tsx` `KEY`, the gold lines stay unless a heading asks.
 - Proof: `npm run widgets:ids` + `npm run prebuild` green; eyes at 390 and 1440, de/fr/tr at 360 — no heading cut; the live https://fractera.ai shows the new headings in nine languages; the core shoots the nine snippets, `ogImage ?v=` changed; the chosen phrases sent to the core.
+
+### 1-42 The screen «Architecture» on the home · Pass: main · DONE 2026-12-23, live as 0112250
+- Roma, Telegram 195, 205, 206: the first screen of the element Architecture, as it is, before «Что искусственный интеллект может сделать для вас»; copied, nothing created anew. Its
+  yes to publishing — to the core, 1438.
+- Done (fd91bd6): that element's files byte for byte in `widget-static-fractera-home/architecture/`, its ru and en words, seven languages translated, the section in the machine copy, the sources of its
+  pictures in `development-docs/home-board/`.
+- Proof: every guard of `prebuild` green; `shelves.check.mjs` — no line crosses a gold name in nine languages; thirteen pictures equal the original (`from-core/shots-16`); live on https://fractera.ai in
+  ru, en, de, zh: the order of the sections, one h1, the sales section untouched, the pictures answer.
+- Not checked by me: the film on the live page (the core let it play inside the draft at 1440 × 900 and 800).
+
+### 1-43 Every animation of the home becomes a video, the motherboard first · Pass: main · open
+- Roma to the core, 1464, verbatim in `current-step.md`; the plan with the measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`.
+- Parts, one result each: (1) one player for all scenes, the board on it with the Russian video; (2) the eight other languages; (3) the old scene out of the page and the bundle, its source kept;
+  (4) the next screens by weight: `talk`, `matter`, `top`, `two-apps`; (5) a screen outside the window spends nothing.
+- Proof for each: the core's `page-cost.mjs` before and after, the page without a script and on a phone shows the still, pictures at 1440, 800 high and 390, the guards; live only after Roma's word.
+

@@ -115,9 +115,9 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   ru, en, de, zh: the order of the sections, one h1, the sales section untouched, the pictures answer.
 - Not checked by me: the film on the live page (the core let it play inside the draft at 1440 × 900 and 800).
 
-### 1-43 Every animation of the home becomes a video, the motherboard first · Pass: main · open
-- Roma to the core, 1464, verbatim in `current-step.md`; the plan with the measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`.
-- Parts, one result each: (1) one player for all scenes, the board on it with the Russian video; (2) the eight other languages; (3) the old scene out of the page and the bundle, its source kept;
-  (4) the next screens by weight: `talk`, `matter`, `top`, `two-apps`; (5) a screen outside the window spends nothing.
-- Proof for each: the core's `page-cost.mjs` before and after, the page without a script and on a phone shows the still, pictures at 1440, 800 high and 390, the guards; live only after Roma's word.
-
+### 1-43 The motherboard of the home becomes a video · Pass: main · open
+- Roma to the core, 1464, narrowed by 1468 and 1469, verbatim in `current-step.md`: only `#architecture`; the scenes with phones stay live, or their words would be smeared. The plan with the
+  measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`, its first part first.
+- Parts, one result each: (1) the player of this one scene with the Russian video, a light still for a phone, «reduce motion» and a page without a script; (2) the eight other languages; (3) the old
+  scene out of the page and the bundle, its source kept in the element; (4) the new words of the section when Roma has chosen them.
+- Proof: the core's `page-cost.mjs` before and after, the words of the video as sharp as the page's at 2x (the core compares), pictures at 1440, 800 high and 390, the guards; live only after his word.

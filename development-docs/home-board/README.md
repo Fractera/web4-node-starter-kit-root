@@ -23,7 +23,10 @@ section: `architecture/hero.module.css` draws the same ground around the film as
    - `<lang>-first.webp`: that first frame, taken out of the film of the same language (English and Chinese were recorded two pixels aside); the page shows it until
      the film moves. The cut itself — the core's `data/main-agent/eyes-scripts/board-cut.sh`, without encoding the film anew.
    - `<lang>.webp`: the finished board, 1125 × 1500, a transparent ground, without the gold names: the page draws the three names over it in HTML.
-3. The files go to `public/home/board/`.
+3. Roma's picture of motherboards (1673, 1675) lies behind the scene, and the film carries the same picture inside itself: `.ground` of `architecture/hero.module.css` lays it in the units of the film (2000 × 1125, its middle on the middle of
+   the section, its top at the top). The core's `board-finish.mjs --ground <the bare ground> --photo <the same place with the picture>` puts it where a frame shows the bare ground. Another picture, another place or another strength of it: the films
+   and `<lang>-first.webp` are made again from the kept frames (about 40 minutes for nine languages), the scene is not recorded again.
+4. The files go to `public/home/board/`.
 
 What the home changed in the scene when it came from the element «Architecture» (which had no repository and is deleted by Roma): the heading is an h2; «grows» goes down to
 `#what-it-does`; «get» opens the home's install window; the id `top` became `architecture`. Seven languages were translated here, Russian and English are that element's words.

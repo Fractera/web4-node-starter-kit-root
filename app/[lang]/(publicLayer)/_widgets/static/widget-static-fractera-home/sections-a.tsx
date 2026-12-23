@@ -3,6 +3,7 @@
 import { Bell, BookOpen, Brain, FolderKanban, Globe, LineChart, MessageCircle, PiggyBank, ShieldCheck, ShoppingCart } from "lucide-react"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { Back, backBand } from "./back"
 import { Duo } from "./duo"
 import { GoldLine } from "./gold-line"
 import { Whole } from "./whole"
@@ -16,7 +17,8 @@ const DOES_ICONS = [Bell, Globe, LineChart, FolderKanban, BookOpen, ShoppingCart
 export function Benefits({ w }: { w: HomeWords }) {
   const B = w.benefits
   return (
-    <section data-block="hm200" id="benefits" className={cn(s.sec, s.bgNight)}>
+    <section data-block="hm200" id="benefits" className={cn(s.sec, backBand("r"))}>
+      <Back name="liberty" />
       <div data-block="hm201" className={cn(s.inner, s.split, s.flip)}>
         <Duo words={w.duo} />
         <div data-block="hm202" className={s.copy}>

@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils"
 import s from "./back.module.css"
 
-export type BackName = "mall" | "line" | "flow" | "studio" | "crawl" | "street" | "city" | "start" | "sales" | "servers"
+export type BackName = "mall" | "line" | "flow" | "studio" | "crawl" | "street" | "city" | "start" | "sales" | "servers" | "banks" | "liberty"
 
 /** The band of the screen: `side` — where its picture stands. */
 export const backBand = (side: "l" | "r") => (side === "l" ? s.left : s.right)

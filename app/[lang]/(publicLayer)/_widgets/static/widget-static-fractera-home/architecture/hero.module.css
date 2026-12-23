@@ -6,6 +6,10 @@
    screens.module.css), counted here from this half of the section */
 .words { margin-left: max(clamp(20px, 5vw, 72px), calc(100% - var(--home-w) / 2)); margin-right: calc(44 * var(--u)); padding: calc(36 * var(--u)) 0; max-width: var(--home-copy, none); }
 .caption { margin: calc(18 * var(--u)) 0 0; max-width: calc(560 * var(--u)); font-size: max(12px, calc(12.5 * var(--u))); line-height: 1.45; color: #dcd8f3; opacity: 0.78; }
+/* Roma's motherboards (1673, 1675), 2000 × 1125 units from the top of the section, its middle on the middle: the film holds the very same picture in the same place, a change here asks for the film again (development-docs/home-board/) */
+.ground { position: absolute; z-index: -1; top: 0; left: 50%; width: calc(2000 * var(--u)); height: calc(1125 * var(--u)); translate: -50% 0; pointer-events: none; }
+.ground picture { display: contents; }
+.ground img { display: block; width: 100%; height: 100%; max-width: none; }
 /* the recording begins at the very corner of the section, 70 units above the stage: the scene keeps its place whatever the words are */
 .scene { align-self: start; justify-self: start; padding-top: calc(70 * var(--u)); }
 /* the names as a plain list: only where the picture is too small to carry them */
@@ -17,6 +21,8 @@
   .hero { background: radial-gradient(calc(832 * var(--u)) calc(640 * var(--u)) at calc(50% + 345.6 * var(--u)) calc(540.8 * var(--u)), rgb(96 60 220 / 0.52), transparent 70%), radial-gradient(calc(608 * var(--u)) calc(416 * var(--u)) at calc(50% - 489.6 * var(--u)) 0, rgb(190 30 86 / 0.26), transparent 70%), linear-gradient(#050716, #0d1140 calc(540.8 * var(--u)), #1d1660 calc(1040 * var(--u))); }
 }
 @media (max-width: 68rem) {
+  .ground { inset: auto 0 min(16vw, 10rem); width: auto; height: min(128vw, 60rem); translate: none; -webkit-mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); }
+  .ground img { object-fit: cover; }
   .hero { --u: min(0.138888vw, 1.05px); }
   .halves { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .words { justify-self: start; max-width: 37.5rem; margin: 0 clamp(20px, 5vw, 72px); padding: 4rem 0 0; }

@@ -28,11 +28,11 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Architecture lang={lang} w={w} />
       <Talk lang={lang} w={w} />
       <Benefits w={w} />
+      <HomeOrServer w={w} />
       <Apps lang={lang} w={w} />
       <Rhythm w={w} />
       <Does w={w} />
       <Steps w={w} />
-      <HomeOrServer w={w} />
       <Compare w={w} />
       <Questions w={w} />
       <Final lang={lang} w={w} />

@@ -16,6 +16,7 @@
   .back { --up: 0vw; inset: auto 0 min(var(--up), 40rem); height: min(128vw, 60rem); -webkit-mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); }
   .back[data-back="start"] { --up: 62vw; }
   .back[data-back="studio"] { --up: 92vw; }
+  .back[data-back="liberty"] { --up: 64vw; }
   .back[data-back="line"], .back[data-back="mall"] { --up: 26vw; }
   .back[data-back="crawl"] { --up: 16vw; }
   .back[data-back="city"], .back[data-back="sales"], .back[data-back="flow"] { inset: 42% 0 0; height: auto; -webkit-mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); }

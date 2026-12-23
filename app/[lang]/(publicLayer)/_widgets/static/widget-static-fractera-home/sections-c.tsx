@@ -76,7 +76,7 @@ export function Market({ lang, w }: { lang: string; w: HomeWords }) {
 
 export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgViolet)} side="l">
+    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, backBand("l"))} side="l" back="banks">
       <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
       <Copy labels={w.screens} step={w.talk} icon={<Route />} />
     </StepScreen>

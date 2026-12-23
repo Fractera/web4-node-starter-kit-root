@@ -213,3 +213,10 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 ### 1-57 The backgrounds on a phone · Pass: main · by the core's main agent
 - Roma to the core, 1678, 1680 (2026-12-23), from his phone: the pictures are monstrously big and take all the attention, of Barcelona only a car is seen; the first screen 35 % quieter, the factory, the train and Barcelona 20 %; the night city and the scheme of documents have the ideal contrast and size.
 - Done: `back.module.css` (one column), the phone's cuts of `public/home/back/` 1016 of 2311 points wide instead of 780 and shown 128 vw high instead of 58 % of the screen; `data-back` names the picture for its own lift.
+
+### 1-58 The motherboards behind the laptop · Pass: main · by the core's main agent
+- Roma to the core, 1673, 1675 (2026-12-23): his picture of motherboards is the background of «our laptop», the film of `#architecture`; 1676: every background in a recognisable style and about one brightness.
+- Done: `.ground` in `architecture/`, `public/home/back/board.avif`; the nine films and their first frames were made anew from the kept frames with the picture in the place of the bare ground, so no rectangle is seen round the film.
+- 1690: a store of piggy banks behind `#talk`, «its own Claude model for every task»: `banks`, its pink calmed down to the violet of the others.
+- 1694, 1703: New York behind `#benefits`, «zero-token». In the first picture the statue was lost behind the words and the phones; the second is laid smaller than the screen, the statue stands in the gap.
+- 1705: the screens with his pictures stand one after another, those without go below: the table «computer or server» moved up under `#benefits`. The film with the motherboards: ru, en, de, fr now (`FILMED` in `architecture/first-screen.tsx`), es, it, pt, tr, zh in 1-59.

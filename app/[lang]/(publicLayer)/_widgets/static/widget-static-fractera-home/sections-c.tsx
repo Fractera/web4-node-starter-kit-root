@@ -47,7 +47,7 @@ export function Content({ w }: { w: HomeWords }) {
 /** Sales and the talk with clients (Roma to the core, Telegram 1476) with its film (1495, 1519): `clients/`. */
 export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, backBand("r"))} side="r" back="flow">
+    <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, backBand("r"))} side="r" back={lang === "ru" ? "sales" : "flow"}>
       <Copy labels={w.screens} step={w.proactive} icon={<Handshake />} />
       <SceneStage fills caption={w.proactive.caption}><FilmScene film="clients" lang={lang} words={w.clientsFilm} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>

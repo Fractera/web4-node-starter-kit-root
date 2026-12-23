@@ -1,5 +1,5 @@
-/* What stands behind the picture of a screen (Roma, Telegram 1609, 1628, 1629, 1633, 1635): a drawing in navy with alpha over the violet light of the band, in the manner of the streets of London behind «planning the day». Sharp on the side of the
-   picture, softer and softer under the words; the softness is in the file. Drawn by the core's data/main-agent/market-section/. */
+/* What stands behind the picture of a screen (Roma, Telegram 1656: his own pictures under a dark gradient, the two drawn ones in the same colours). Sharp on the side of the picture, soft and dark under the words: the
+   gradient, the softness and the violet night are in the files, made by the core's data/main-agent/market-section/ (photo.mjs, crawl.mjs, flow.mjs, night.mjs). */
 .left { background: radial-gradient(80% 85% at 32% 46%, #2c1d78 0%, #1b1150 66%); }
 .right { background: radial-gradient(80% 85% at 68% 46%, #2c1d78 0%, #1b1150 66%); }
 .back { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); }
@@ -8,10 +8,10 @@
 .back picture { display: contents; }
 .back img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 56%; }
 .right .back img { object-position: 100% 56%; }
-/* what is told at the top stays whole on a wide window: the towers, the far end of the line */
+/* what is told at the top stays whole on a wide window: the towers */
 .back.top img { object-position: 0 6%; }
 @media (max-width: 68rem) {
   .back { inset: 42% 0 0; }
   .left .back, .right .back { background: radial-gradient(70% 60% at 50% 50%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%); }
-  .left .back img, .right .back img { object-position: 50% 50%; }
+  .back img, .left .back img, .right .back img { object-position: 50% 50%; }
 }

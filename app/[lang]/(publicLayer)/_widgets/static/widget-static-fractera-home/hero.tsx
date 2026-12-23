@@ -2,12 +2,13 @@
 // screens (the serif headline, the golden line under it, the red action, the green «open source» pill on the night with its crimson
 // glow), and the two phones of Roma's 1086 as the picture: the bot's chat playing Claire's day and the Mini App's board following it
 // (hero-phones.tsx). A finished screen without JavaScript; the film plays on a computer. The second button is Projects' own «Compare with
-// Claude Duet», down to the comparison (Roma, Telegram 1176).
+// Claude Duet», down to the comparison (Roma, Telegram 1176). Behind it, quiet, his rockets (to the core, 1662, 1665).
 import { ArrowDown, Check, Github, Send } from "lucide-react"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
 import { H1 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { Back } from "./back"
 import { HeroPhones } from "./hero-phones"
 import { GetFractera } from "./get-fractera.client"
 import { Whole } from "./whole"
@@ -21,6 +22,7 @@ export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
   const bare = buttonVariants({ variant: "bare", size: "bare" })
   return (
     <section data-block="hm010" id="top" className={cn(s.sec, s.bgHero, s.hero)}>
+      <Back name="start" first />
       <div data-block="hm011" className={cn(s.inner, s.heroGrid)}>
         <div data-block="hm012" className={s.heroCopy}>
           <div data-block="hm013" className={s.brandRow}>

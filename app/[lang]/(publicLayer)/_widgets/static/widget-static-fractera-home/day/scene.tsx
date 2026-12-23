@@ -3,6 +3,7 @@
 import { CalendarClock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { Back, backBand } from "../back"
 import { Copy } from "../screens"
 import type { HomeWords } from "../words"
 import { DayTour } from "./tour.client"
@@ -17,14 +18,8 @@ export function DayPlan({ lang, w }: { lang: string; w: HomeWords }) {
   const words = dayWords(lang)
   if (!words) return null
   return (
-    <section data-block="dy100" id="day-plan" className={cn(h.sec, s.screen, d.band)}>
-      <div data-block="dy101" className={d.city} aria-hidden>
-        <picture>
-          <source media="(max-width: 68rem)" srcSet="/home/day/city-phone.avif" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/day/city.avif" alt="" loading="lazy" decoding="async" />
-        </picture>
-      </div>
+    <section data-block="dy100" id="day-plan" className={cn(h.sec, s.screen, backBand("r"))}>
+      <Back name="city" />
       <DayTour className={d.inner} sideClass={d.side} stageClass={d.stage} keyClass={d.key} control={w.architecture.board.control} words={
         <Copy labels={w.screens} step={words} icon={<CalendarClock />} />
       } keys={
@@ -32,7 +27,7 @@ export function DayPlan({ lang, w }: { lang: string; w: HomeWords }) {
           <div data-block="dy103" className={d.chapters}>
             {tour.chapters.map((c) => <Button key={c.id} variant="bare" size="bare" data-chapter={c.id} aria-pressed={false} className={d.chapter}>{c.name}<i /></Button>)}
           </div>
-          <p data-block="dy104" className={d.note}>{words.example}<br />{words.ground}</p>
+          <p data-block="dy104" className={d.note}>{words.example}</p>
         </div>
       }>
         <div data-block="dy105" className="dt-tilt" aria-hidden>

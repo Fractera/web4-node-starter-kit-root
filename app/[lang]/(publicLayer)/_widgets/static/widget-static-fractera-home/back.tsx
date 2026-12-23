@@ -1,19 +1,20 @@
-// @local — the drawing behind the picture of a screen of the home (Roma to the core, Telegram 1609, 1628, 1629, 1633, 1635, 1638): a decoration, `public/home/back/<name>.avif` on a computer and `<name>-phone.avif`, its middle, in one column.
+// @local — what stands behind the picture of a screen of the home: Roma's own pictures; `flow`, a drawing in their colours, stands for `sales` where the page is not Russian: the words in that picture are (to the core, Telegram 1609, 1629, 1635, 1648, 1651–1658): a decoration, `public/home/back/<name>.avif` on a computer and `<name>-phone.avif`, its middle, in one column.
 import { cn } from "@/lib/utils"
 import s from "./back.module.css"
 
-export type BackName = "mall" | "line" | "flow" | "studio" | "crawl" | "street"
+export type BackName = "mall" | "line" | "flow" | "studio" | "crawl" | "street" | "city" | "start" | "sales"
 
 /** The band of the screen: `side` — where its picture stands. */
 export const backBand = (side: "l" | "r") => (side === "l" ? s.left : s.right)
 
-export function Back({ name }: { name: BackName }) {
+/** `first` — on the first screen: asked for at once, but after everything the headline needs. */
+export function Back({ name, first = false }: { name: BackName; first?: boolean }) {
   return (
-    <div data-block="bk001" className={cn(s.back, (name === "street" || name === "line") && s.top)} aria-hidden>
+    <div data-block="bk001" className={cn(s.back, name === "street" && s.top)} aria-hidden>
       <picture>
         <source media="(max-width: 68rem)" srcSet={`/home/back/${name}-phone.avif`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/home/back/${name}.avif`} alt="" loading="lazy" decoding="async" />
+        <img src={`/home/back/${name}.avif`} alt="" loading={first ? "eager" : "lazy"} fetchPriority="low" decoding="async" />
       </picture>
     </div>
   )

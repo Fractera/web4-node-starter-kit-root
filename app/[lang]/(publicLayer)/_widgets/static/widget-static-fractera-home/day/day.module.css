@@ -1,10 +1,5 @@
-/* The screen «planning the day»: the builder's violet band with the streets of London behind the phone (day-three-buttons f1404e9), the words at the left as on every step screen, his row of three buttons
+/* The screen «planning the day»: the night city with its routes behind the phone (`../back.tsx`, Roma 1665), the words at the left as on every step screen, his row of three buttons
    by the phone they turn: under it on a computer, over it in one column. The scene itself — tour.css. The stage is drawn on 759 px of height and grows with the wide column of the home (--home-pic) by a transform, so its own arithmetic stays the builder's. */
-.band { background: radial-gradient(80% 85% at 68% 46%, #2c1d78 0%, #1b1150 66%); }
-.city { position: absolute; inset: 0 0 0 33%; z-index: -1; pointer-events: none; background: radial-gradient(62% 62% at 52% 48%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%);
-  -webkit-mask: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.city img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.city picture { display: contents; }
 .inner { position: relative; margin: 0 auto; max-width: var(--home-w); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); }
 .side { min-width: 0; display: flex; flex-direction: column; }
 .keys { position: relative; z-index: 1; margin: -4px 0 0 calc(46px * var(--home-pic, 1)); }
@@ -22,7 +17,6 @@
 .key svg { width: 17px; height: 17px; }
 
 @media (hover: none), (max-width: 68rem) {
-  .city { inset: 44% 0 0; -webkit-mask: linear-gradient(transparent 0, #000 16%, #000 90%, transparent); mask-composite: add; }
   .inner { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
   .keys { order: -1; margin: 0 0 1rem; }
   .side { order: 2; width: 100%; max-width: 30rem; margin: 0 auto; }

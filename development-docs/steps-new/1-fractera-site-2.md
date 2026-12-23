@@ -197,3 +197,10 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma to the core, 1645 (2026-12-23): cut the laptop's film so that it begins with the motherboard already lying in its place, no empty screen; the light of the scene with the train 5 % down, the spotlights stay.
 - Done: `public/home/board/<lang>.mp4` begin at second 2.9 of the old ones after half a second of the standing board (57.3 s; from second 4 on the old film is copied, not encoded again); `<lang>-first.webp`, the same first frame, stands under the film from the first byte (`board-film.tsx`, `.first`), so nothing is empty while the film loads. `public/home/back/studio.avif` and its phone twin: the brightest tenth of the picture is 6 % darker.
 - A phone, a touch screen and «reduce motion» get the finished board as before.
+
+### 1-55 Roma's own pictures behind the screens · Pass: main · by the core's main agent
+- Roma to the core, 1656 (2026-12-23): no more drawings from me for these; his pictures (the train in the studio, the street at the Sagrada Familia, the robot line, the shopping centre) go behind the screens under a dark gradient, every other background follows their colours. 1662, 1665: the rockets behind the first screen with as little contrast as needed; the night city and the field of forms, «think how to use them»; 1669: the scheme of deals behind the sales screen.
+- Done: `start` behind the first screen, `city` behind `#day-plan` instead of the drawn streets of London, `crawl` behind `#your-product` instead of my field (his 1648 about its turn is answered by his own picture). `public/home/back/`, 15 to 110 KB each. The first screen asks for its picture with a low priority: the headline never waits for it.
+- `sales` behind `#proactive` on the Russian home; its papers carry Russian words, so the other eight languages keep the wordless `flow`, recoloured.
+- A car maker's sign on two stands of the robot line and a payment sign on a form are painted over.
+- The sources are 1280 × 720, the size Telegram keeps for a photo; bigger ones replace them without a change in the code.

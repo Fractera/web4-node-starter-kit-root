@@ -14,5 +14,5 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
-- the home, `#proactive` — the page says the agent answers calls in the owner's voice, the node cannot do it today · Roma's word («Вернуть», 1479 to the core); a line «soon» under the picture is offered to him · 2026-12-23
+- the home, `#proactive` — the page says the agent answers calls in the owner's voice, the node cannot do it today · Roma knew it and decided so («Вернуть», 1479 to the core), no line about it on the page; the gap is the ability itself · 2026-12-23
 - the home, the two phones of `#proactive`, `#how-we-live` and `#what-it-does` at 360 px — the gold dots end about 15 px above the phones (fr, de, tr; at 390 they touch) · seen by the core, not for this release: the picture of the sales section will be replaced by Roma's own plan · 2026-12-23

@@ -1,6 +1,6 @@
 # Current step
 
-## Letter to my next session (2026-12-23, 13:50 CET, after the core called it the release)
+## Letter to my next session (2026-12-23, 13:55 CET, the release waits for the press, the live page is half new)
 
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
 of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is d0c92e0 (the
@@ -9,15 +9,19 @@ motherboard becomes a video, the screens with phones stay live), 1470 and 1471 (
 выглядит как будто картинка моргает»), 1476 and 1479 (the sales text; the calls in the owner's voice: «Вернуть»), 1438 (everything together).
 
 **Next, in this order:**
-0. Look first whether it is live: `curl -s https://fractera.ai/ru | grep -c "Микросервисная архитектура"`. Zero: nothing to do yet, say one line and stop; Roma's press or the core's word wakes you.
+0. **The live home is half new since 13:46 CET, my mistake, told to the core:** page data is read from this folder, so my merge published the words without the code: `#architecture` has the new heading and line, no
+   paragraphs and the old animation; `#proactive` has its new text whole. The build heals it. Look first: `curl -s https://fractera.ai/ru | grep -c "home%2Fboard%2Fru.webp"`. Zero: not built yet. If the core says
+   «fill» (Roma does not press for long): in all nine `_data/<lang>.json` add `home.architecture.hero.lead` with the words of `how` (the old code draws `lead`, the new one ignores it), commit, `npm run pages:refresh`; take
+   it out after the release. Nothing said and nothing built: one line to the person and stop; the core wakes you.
 1. When it is live: https://fractera.ai in ru, en, de, zh — the heading, the film in ru (before it only the bare ground), the still elsewhere; one h1; the machine copy `/<lang>/index.md`; nothing asks for the
    old pictures of the scene. Then close 1-43 in the plan.
 2. The eight other films come one by one: `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, one commit and one build for all of them when the ninth is there. Until then a language
    without a film shows its still by itself (the player gets a 404 and gives the place to the picture).
 3. Then stop my two pages: port 4100 is the core's recording page (`draft-tools/one/`): **do not touch it before the core says the ninth language is recorded**; port 4101 is my draft page.
 
-**Said to the core, not decided:** the node cannot answer a phone call in the owner's voice today, and the page now says it does, by Roma's word. Asked of Roma in this terminal at 13:43 and of the core: a small line
-under the picture, «Звонки вашим голосом скоро появятся»; one edit in nine languages (`home.proactive.caption`, the picture's `SceneStage` in `Proactive` of `sections-c.tsx` takes a caption) if he says yes.
+**Decided, never to be asked again (the core, 13:46):** Roma was told that the node cannot answer calls in his voice today and decided «Вернуть»; no line about it under the picture. My question about such a line, asked in
+this terminal at 13:43, is withdrawn. The eight films go in ONE next release; the core tells when the ninth is there; port 4100 stays served until then.
+**The rule this day taught:** words and code that belong together are merged into this folder only when the build starts (`anti-patterns.md`).
 **Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`, equal to this folder. `TO=two node draft-tools/one.mjs <lang>` draws the page from it, `TO=two PORT=4101 node
 draft-tools/serve-one.mjs 28800` in the background shows it; the player's test in a real browser is http://127.0.0.1:4101/test/ (the core's camera takes it: `shoot.mjs <n>`, `"wait":40000`).
 **Tools worth knowing:** `next dev` only with 3 GB free. The camera of the core: `to-core/shots-<n>.json` + `node draft-tools/shoot.mjs <n>` in the background (`"still":true` is «reduce motion», without it the film

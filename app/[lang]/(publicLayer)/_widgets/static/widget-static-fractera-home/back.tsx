@@ -10,7 +10,7 @@ export const backBand = (side: "l" | "r") => (side === "l" ? s.left : s.right)
 /** `first` — on the first screen: asked for at once, but after everything the headline needs. */
 export function Back({ name, first = false }: { name: BackName; first?: boolean }) {
   return (
-    <div data-block="bk001" className={cn(s.back, name === "street" && s.top)} aria-hidden>
+    <div data-block="bk001" className={cn(s.back, name === "street" && s.top)} data-back={name} aria-hidden>
       <picture>
         <source media="(max-width: 68rem)" srcSet={`/home/back/${name}-phone.avif`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}

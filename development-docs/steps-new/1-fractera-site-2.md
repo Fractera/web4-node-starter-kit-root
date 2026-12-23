@@ -209,3 +209,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma to the core, 1671 (2026-12-23): his server room behind the section about the computer and the server, no phones, a table of pluses and minuses instead. The home computer: free, memory and disk are easy to add, absolute privacy. The server: around the clock, holds up better against attacks, no expensive computer to buy, a sandbox for every microservice.
 - All ten backgrounds are evened out to one brightness (Roma, 1676: a recognisable style, about the same brightness).
 - Done: `home-or-server.tsx`, `home.yours` in nine languages (the heading and the gold line stay, the four cards left), the same table in the machine copy.
+
+### 1-57 The backgrounds on a phone · Pass: main · by the core's main agent
+- Roma to the core, 1678, 1680 (2026-12-23), from his phone: the pictures are monstrously big and take all the attention, of Barcelona only a car is seen; the first screen 35 % quieter, the factory, the train and Barcelona 20 %; the night city and the scheme of documents have the ideal contrast and size.
+- Done: `back.module.css` (one column), the phone's cuts of `public/home/back/` 1016 of 2311 points wide instead of 780 and shown 128 vw high instead of 58 % of the screen; `data-back` names the picture for its own lift.

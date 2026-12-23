@@ -10,8 +10,15 @@
 .right .back img { object-position: 100% 56%; }
 /* what is told at the top stays whole on a wide window: the towers */
 .back.top img { object-position: 0 6%; }
+/* One column: the picture lies near the foot of the screen, 100 of the width by 128, and is lifted (--up) until its scene looks out over the phone. It was the whole lower half before and showed a fifth of the scene: of Barcelona
+   only a car was left (Roma, 1678, 1680). The night city and the scheme of deals keep the old size, he named them the measure. */
 @media (max-width: 68rem) {
-  .back { inset: 42% 0 0; }
-  .left .back, .right .back { background: radial-gradient(70% 60% at 50% 50%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%); }
-  .back img, .left .back img, .right .back img { object-position: 50% 50%; }
+  .back { --up: 0vw; inset: auto 0 min(var(--up), 40rem); height: min(128vw, 60rem); -webkit-mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); mask: linear-gradient(transparent 0, #000 26%, #000 80%, transparent 100%); }
+  .back[data-back="start"] { --up: 62vw; }
+  .back[data-back="studio"] { --up: 92vw; }
+  .back[data-back="line"], .back[data-back="mall"] { --up: 26vw; }
+  .back[data-back="crawl"] { --up: 16vw; }
+  .back[data-back="city"], .back[data-back="sales"], .back[data-back="flow"] { inset: 42% 0 0; height: auto; -webkit-mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); mask: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); }
+  .left .back, .right .back { background: none; }
+  .back img, .left .back img, .right .back img, .back.top img { object-position: 50% 50%; }
 }

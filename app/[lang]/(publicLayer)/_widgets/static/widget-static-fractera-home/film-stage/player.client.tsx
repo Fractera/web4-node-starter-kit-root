@@ -1,18 +1,21 @@
 "use client"
-// @local — the player of the film «the agent in the browser» (Roma to the core, Telegram 1540). Only a computer with a mouse whose person allows motion: the
+// @local — the player of the home's live films (films.ts; Roma to the core, Telegram 1469, 1519, 1540). Only a computer with a mouse whose person allows motion: the
 // film's code, look and pictures are asked for when the section is one window away; the film takes the place of the still picture at the same moment, plays
 // while it is before the eyes, stands out of them, in a hidden tab and under the visitor's own pause, and goes on from the same second. Everybody else keeps
 // the picture from the server and none of this runs. A film that did not come leaves the picture in its place.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import type { BrowserFilmWords, ControlWords } from "../words"
+import type { ControlWords } from "../words"
+import { FILMS, type Film, type FilmWords } from "./films"
 import p from "./player.module.css"
 
 /** The same line as in the styles. */
 const GATE = "(hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference)"
 
-export function BrowserPlayer({ words, control, children }: { words: BrowserFilmWords; control: ControlWords; children: ReactNode }) {
+type Props<K extends keyof FilmWords> = { film: K; words: FilmWords[K]; control: ControlWords; children: ReactNode }
+
+export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, control, children }: Props<K>) {
   const stage = useRef<HTMLDivElement>(null)
   const place = useRef<HTMLDivElement>(null)
   const press = useRef(() => {})
@@ -34,7 +37,7 @@ export function BrowserPlayer({ words, control, children }: { words: BrowserFilm
     if (!alive || !box || !room) return
     let [gone, focus, stopped, asked] = [false, false, false, false]
     let [frame, was, t] = [0, 0, 0]
-    let film: import("./film").Film | null = null
+    let film: Film | null = null
 
     const tick = (now: number) => {
       if (!film) return
@@ -52,7 +55,7 @@ export function BrowserPlayer({ words, control, children }: { words: BrowserFilm
     const load = async () => {
       if (asked) return
       asked = true
-      const [{ mount }, { PICTURES }] = await Promise.all([import("./film"), import("./markup")])
+      const { mount, PICTURES } = await FILMS[name]()
       await Promise.all([document.fonts.ready, ...PICTURES.map((src) => { const i = new Image(); i.src = src; return i.decode() })])
       if (gone) return
       film = mount(room, words)
@@ -79,7 +82,7 @@ export function BrowserPlayer({ words, control, children }: { words: BrowserFilm
       setReady(false)
       setHeld(false)
     }
-  }, [alive, words])
+  }, [alive, name, words])
 
   return (
     <div data-block="bu010" ref={stage} className={p.stage}>

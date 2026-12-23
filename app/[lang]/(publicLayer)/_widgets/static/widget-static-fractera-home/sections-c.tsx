@@ -1,16 +1,15 @@
 // @local — Roma's screens 2–6 of the home (Telegram 1106, 1108, 1110): 2 «What a matter is made of», Projects' screen whole with its
 // scene; 3 your own site or Telegram app, with Design's scene «Вишня» — only the animated phone and its pages, the band and the words
-// stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 the proactive mode — the duo of phones until its own
-// picture («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
+// stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 sales and the talk with clients, with its own film
+// (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
 import { Clapperboard, FileText, Handshake, MousePointerClick, Route, Smartphone, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
 import { AppsMotion } from "./apps-motion.client"
-import { BrowserScene } from "./browser/scene"
 import { Cherry } from "./cherry"
-import { Duo } from "./duo"
+import { FilmScene } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
@@ -44,11 +43,12 @@ export function Content({ w }: { w: HomeWords }) {
   )
 }
 
-export function Proactive({ w }: { w: HomeWords }) {
+/** Sales and the talk with clients (Roma to the core, Telegram 1476) with its film (1495, 1519): `clients/`. */
+export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, h.bgNight)} side="r">
       <Copy labels={w.screens} step={w.proactive} icon={<Handshake />} />
-      <SceneStage><Duo words={w.duo} /></SceneStage>
+      <SceneStage fills caption={w.proactive.caption}><FilmScene film="clients" lang={lang} words={w.clientsFilm} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>
   )
 }
@@ -57,7 +57,7 @@ export function Proactive({ w }: { w: HomeWords }) {
 export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, h.bgViolet)} side="l">
-      <SceneStage caption={w.browser.caption}><BrowserScene lang={lang} words={w.browserFilm} control={w.architecture.board.control} /></SceneStage>
+      <SceneStage fills caption={w.browser.caption}><FilmScene film="browser" lang={lang} words={w.browserFilm} control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
     </StepScreen>
   )

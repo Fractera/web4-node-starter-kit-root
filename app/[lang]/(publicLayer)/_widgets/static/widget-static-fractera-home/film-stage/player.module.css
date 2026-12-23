@@ -1,4 +1,4 @@
-/* The stage of the film «the agent in the browser»: 750 × 880, as wide as its column and never higher than the window, so it is always seen whole. No ground
+/* The stage of a live film: 750 × 880, as wide as its column and never higher than the window, so it is always seen whole. No ground
    of its own: the band of the section is behind it. The still pictures and the film lie in the same place. */
 .stage { position: relative; width: min(100%, max(30rem, calc((100svh - 6rem) * 0.8523))); max-width: 100%; margin: 0 auto; aspect-ratio: 750 / 880; }
 /* the still pictures are 830 × 960: 40 units around the stage for the shadows, or they would end in a line */

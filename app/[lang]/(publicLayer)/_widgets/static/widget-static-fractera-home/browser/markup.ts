@@ -1,6 +1,6 @@
 // @local — the drawing of the film «the agent in the browser» (Roma to the core, Telegram 1540, 1563, 1571): the laptop with the video page and the
 // shop, the phone with the bot's chat and the project, the widgets and the card under the laptop. The phone's look is the tool phone-film's own. The whole
-// film is one HTML string: a computer builds it when the section is near (player.client.tsx), nobody else pays for it. Ported from the core's
+// film is one HTML string: a computer builds it when the section is near (film-stage/player.client.tsx), nobody else pays for it. Ported from the core's
 // data/main-agent/browser-section/film.mjs by its site/port.mjs.
 import type { BrowserFilmWords } from "../words"
 import { POINTS } from "./places"

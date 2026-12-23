@@ -97,7 +97,158 @@
       "sub": "Der Agent führt seine eigene Kundendatenbank oder dein CRM und kümmert sich persönlich um jeden.",
       "how": "Der Agent behält die Kundendatenbank im Blick, schreibt den Kunden und beantwortet ihre Anrufe mit deiner Stimme. Neuen hilft er behutsam, sich in deinem Produkt zurechtzufinden, Stammkunden erzählt er von neuen Möglichkeiten. Und wenn jemand immer seltener kauft, merkt der Agent das und bereitet ein Angebot genau für ihn vor.",
       "gain": "Ob ein Kunde oder tausend, ob ein Manager oder eine ganze Abteilung: Jeder Kunde bekommt denselben guten Service und bleibt mit dir in Kontakt. So wächst der Lifetime Value, also das, was dir ein Kunde über die ganze Zeit einbringt.",
-      "recipe": "du verkaufst Tee mit Lieferung nach Hause. Peter, einer der ersten Kunden, hat ein ganzes Jahr lang jeden Monat 10 % weniger gekauft. Der Agent hat es bemerkt und ihm nach deinem Ja ein Set mit neuen Sorten und 15 % Rabatt auf die nächste Bestellung geschenkt. Jetzt kauft Peter 25 % mehr als früher."
+      "recipe": "du verkaufst Tee mit Lieferung nach Hause. Peter, einer der ersten Kunden, hat ein ganzes Jahr lang jeden Monat 10 % weniger gekauft. Der Agent hat es bemerkt und ihm nach deinem Ja ein Set mit neuen Sorten und 15 % Rabatt auf die nächste Bestellung geschenkt. Jetzt kauft Peter 25 % mehr als früher.",
+      "caption": "Kunden und Beträge sind für dieses Beispiel erfunden."
+    },
+    "clientsFilm": {
+      "alt": "Ein Filmstreifen mit Kunden aus dem CRM und die Karte eines Kunden: Die Käufe gehen zurück, der Status ist rot",
+      "names": [
+        [
+          "Andreas",
+          "Keller",
+          "seit 2021"
+        ],
+        [
+          "Anna",
+          "Weiß",
+          "seit 2022"
+        ],
+        [
+          "Helene",
+          "Bogner",
+          "seit 2020"
+        ],
+        [
+          "David",
+          "Martens",
+          "seit 2024"
+        ],
+        [
+          "Victor",
+          "Kim",
+          "seit 2021"
+        ],
+        [
+          "Maria",
+          "Lang",
+          "seit 2023"
+        ],
+        [
+          "Peter",
+          "Sander",
+          "seit 2017"
+        ],
+        [
+          "Sophie",
+          "Lee",
+          "seit 2024"
+        ],
+        [
+          "Michael",
+          "Graf",
+          "seit 2019"
+        ],
+        [
+          "Gloria",
+          "Adams",
+          "seit 2018"
+        ],
+        [
+          "Elias",
+          "Winter",
+          "seit 2025"
+        ],
+        [
+          "Klara",
+          "Krell",
+          "seit 2020"
+        ],
+        [
+          "Diana",
+          "Roth",
+          "seit 2021"
+        ],
+        [
+          "Georg",
+          "Falk",
+          "seit 2022"
+        ],
+        [
+          "Amina",
+          "Safi",
+          "seit 2023"
+        ],
+        [
+          "Daniel",
+          "Duval",
+          "seit 2024"
+        ],
+        [
+          "Nina",
+          "Schwan",
+          "seit 2018"
+        ],
+        [
+          "Anita",
+          "Rao",
+          "seit 2025"
+        ],
+        [
+          "Stefan",
+          "Dorn",
+          "seit 2020"
+        ],
+        [
+          "Samuel",
+          "Jones",
+          "seit 2019"
+        ]
+      ],
+      "gifts": {
+        "call": "Neue Tees im Set und 15 % Rabatt",
+        "chat": "Ein Monat kostenlose Lieferung",
+        "mail": "20 % Rabatt auf deinen Lieblingskaffee"
+      },
+      "chart": "Käufe",
+      "good": "Trend: steigend",
+      "even": "Trend: stabil",
+      "bad": "Trend: fallend",
+      "sent": "Angebot gesendet",
+      "ai": "KI: schreibt ein\npersönliches Angebot",
+      "aiSub": "Ein persönliches Angebot entsteht\nfür einen Kunden im roten Bereich",
+      "sheet": "Idee",
+      "busy": "Das Angebot wird geschrieben…",
+      "done": "Das Angebot ist versandbereit",
+      "offer": "Sonderangebot",
+      "offerSub": "Vorschlag der KI",
+      "pick": "Wahl der KI",
+      "call": "Anruf",
+      "chat": "WhatsApp",
+      "mail": "E-Mail",
+      "status": "Status",
+      "info": "Details",
+      "out": {
+        "call": [
+          "Erreicht",
+          "Das persönliche Angebot\nwurde am Telefon erklärt",
+          "Gespräch beendet",
+          "12:00 · 1 Min. 24 s"
+        ],
+        "chat": [
+          "Gesendet",
+          "Das persönliche Angebot\nging über WhatsApp raus",
+          "Status: gesendet",
+          "12:00 · zugestellt"
+        ],
+        "mail": [
+          "Gesendet",
+          "Das persönliche Angebot\nging per E-Mail raus",
+          "E-Mail zugestellt",
+          "12:00 · im Posteingang"
+        ]
+      },
+      "money": "{n} $",
+      "decimal": ","
     },
     "browser": {
       "kicker": "Agent im Browser",
@@ -275,7 +426,7 @@
       "hero": {
         "h1": "Microservice-Architektur für einen KI-Workspace mit mehreren Agenten",
         "gold": "Alles ist schon gebaut und eingerichtet. Weck den Microservice, den deine Aufgabe braucht.",
-        "how": "Fractera besteht aus Microservices. Anmeldung, Datenbank, Dateispeicher, Vektordatenbank und der LightRAG-Graph sind von Anfang an da: Das ist die unterste Schicht. Ein neues Produkt startest du aus einer Vorlage. Es wird ein weiterer Microservice mit eigenem Port, und davon kann es bis zu tausend geben. Auf einem dedizierten Server lebt jeder in seiner eigenen Sandbox, deshalb kannst du daneben auch Dienste anderer Entwickler installieren.",
+        "how": "Fractera besteht aus Microservices. Anmeldung, Datenbank, Dateispeicher, Vektordatenbank und der LightRAG-Graph sind von Anfang an da: Das ist die unterste Schicht. Ein neues Produkt startest du aus einer Vorlage. Es wird ein weiterer Microservice mit eigenem Port, und davon kann es bis zu tausend geben.",
         "gain": "In jedem Microservice arbeitet schon ein eigener Claude-Code-Agent. Verbinde ihn mit einem separaten Abo, und sein Limit hängt nicht mehr vom Limit des Kerns ab. Wird der Speicher knapp, schlafen unbeschäftigte Dienste ein und wachen in wenigen Sekunden von selbst auf, sobald sie gebraucht werden.",
         "recipe": "du willst deine Konkurrenz im Blick behalten. Du startest einen leistungsstarken Microservice, in dem verschiedene KI-Modelle mit eigenen Werkzeugen arbeiten. Nach Zeitplan oder auf deinen Wunsch wacht er auf, prüft die öffentlichen Seiten der Konkurrenz und schickt dir, was sich geändert hat.",
         "caption": "Platine, Laptop und Netzwerk sind gezeichnet. Verbundene Knoten sind unser Ziel, heute arbeitet jeder für sich. Telegram ist ein eigener Dienst, Fractera spricht nicht für ihn."

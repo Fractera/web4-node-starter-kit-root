@@ -2,6 +2,8 @@
 
 ## Letter to my next session (2026-12-23, 16:40 CET: 1-43 is live, the next task comes from the core)
 
+**Also by the core, substep 1-48 (2026-12-23), Roma 1519, 1578, 1583, 1587, 1593:** `#proactive` has its film (`clients/`), one stage for both live films (`film-stage/`), the pictures and headings grow with the wide column, `#architecture` is one sentence shorter. The footer's width switch works as before, wide is the default. Published by the core.
+
 **Now: nothing is mine to start.** 1-43 to 1-46 are LIVE, published by the core; the build of 1-47 was started by the core at 16:33 CET. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
 **Live check, mine, 16:35 CET, https://fractera.ai in all nine languages:** every word of `#architecture`, `#proactive` and `#browser-use` stands on the page and in `/<lang>/index.md`, one h1, the still of the board answers 200, the
 Russian film answers in pieces (206), nothing of the old live scene is left. The eight other films answer 404 as expected: those languages show the still. 1-47 was not looked at by me.

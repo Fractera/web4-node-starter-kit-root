@@ -97,7 +97,158 @@
       "sub": "L’agente gestisce la propria base clienti o il tuo CRM e dedica a ognuno un’attenzione personale.",
       "how": "L’agente tiene d’occhio la base, scrive ai clienti e risponde alle loro chiamate con la tua voce. Aiuta con garbo i nuovi a orientarsi nel tuo prodotto e racconta agli abituali le novità. E se qualcuno compra sempre meno spesso, l’agente se ne accorge e prepara un’offerta fatta apposta per lui.",
       "gain": "Che tu abbia un cliente o mille, un solo addetto o un intero reparto, ogni cliente riceve lo stesso buon servizio e non perde il contatto con te. Così cresce il lifetime value, cioè quanto un cliente ti porta in tutto il tempo che resta con te.",
-      "recipe": "vendi tè con consegna a domicilio. Pietro, uno dei primi clienti, per un anno intero ha comprato ogni mese il 10% in meno. L’agente se n’è accorto e, dopo il tuo sì, gli ha regalato un set di novità e uno sconto del 15% sull’ordine successivo. Ora Pietro compra il 25% in più di prima."
+      "recipe": "vendi tè con consegna a domicilio. Pietro, uno dei primi clienti, per un anno intero ha comprato ogni mese il 10% in meno. L’agente se n’è accorto e, dopo il tuo sì, gli ha regalato un set di novità e uno sconto del 15% sull’ordine successivo. Ora Pietro compra il 25% in più di prima.",
+      "caption": "I clienti e gli importi sono inventati per l’esempio."
+    },
+    "clientsFilm": {
+      "alt": "Una pellicola di clienti dal CRM e la scheda di un cliente: gli acquisti calano, lo stato è rosso",
+      "names": [
+        [
+          "Andrea",
+          "Collina",
+          "dal 2021"
+        ],
+        [
+          "Anna",
+          "Bianchi",
+          "dal 2022"
+        ],
+        [
+          "Elena",
+          "Arcieri",
+          "dal 2020"
+        ],
+        [
+          "Davide",
+          "Martini",
+          "dal 2024"
+        ],
+        [
+          "Victor",
+          "Kim",
+          "dal 2021"
+        ],
+        [
+          "Maria",
+          "Lazzari",
+          "dal 2023"
+        ],
+        [
+          "Pietro",
+          "Sandri",
+          "dal 2017"
+        ],
+        [
+          "Sophie",
+          "Lee",
+          "dal 2024"
+        ],
+        [
+          "Michele",
+          "Granata",
+          "dal 2019"
+        ],
+        [
+          "Gloria",
+          "Adams",
+          "dal 2018"
+        ],
+        [
+          "Elia",
+          "Venturi",
+          "dal 2025"
+        ],
+        [
+          "Olivia",
+          "Crespi",
+          "dal 2020"
+        ],
+        [
+          "Daria",
+          "Rossi",
+          "dal 2021"
+        ],
+        [
+          "Giorgio",
+          "Falcone",
+          "dal 2022"
+        ],
+        [
+          "Amina",
+          "Safi",
+          "dal 2023"
+        ],
+        [
+          "Daniel",
+          "Duval",
+          "dal 2024"
+        ],
+        [
+          "Nina",
+          "Cigni",
+          "dal 2018"
+        ],
+        [
+          "Anita",
+          "Rao",
+          "dal 2025"
+        ],
+        [
+          "Stefano",
+          "Torri",
+          "dal 2020"
+        ],
+        [
+          "Samuel",
+          "Jones",
+          "dal 2019"
+        ]
+      ],
+      "gifts": {
+        "call": "Un set di nuovi tè e il 15% di sconto",
+        "chat": "Un mese di consegna gratuita",
+        "mail": "20% di sconto sul tuo caffè preferito"
+      },
+      "chart": "Acquisti",
+      "good": "Andamento: in crescita",
+      "even": "Andamento: stabile",
+      "bad": "Andamento: in calo",
+      "sent": "Offerta inviata",
+      "ai": "IA: scrive\nun’offerta personale",
+      "aiSub": "Si prepara un’offerta personale\nper un cliente in rosso",
+      "sheet": "Offerta",
+      "busy": "Scrivo l’offerta…",
+      "done": "L’offerta è pronta da inviare",
+      "offer": "Offerta speciale",
+      "offerSub": "Proposta dall’IA",
+      "pick": "Scelta dell’IA",
+      "call": "Chiama",
+      "chat": "WhatsApp",
+      "mail": "E-mail",
+      "status": "Stato",
+      "info": "Dettagli",
+      "out": {
+        "call": [
+          "Chiamato",
+          "L’offerta personale\nè stata spiegata al telefono",
+          "Chiamata conclusa",
+          "12:00 · 1 min 24 s"
+        ],
+        "chat": [
+          "Inviata",
+          "L’offerta personale\nè partita su WhatsApp",
+          "Stato: inviata",
+          "12:00 · consegnato"
+        ],
+        "mail": [
+          "Inviata",
+          "L’offerta personale\nè partita via e-mail",
+          "E-mail consegnata",
+          "12:00 · in arrivo"
+        ]
+      },
+      "money": "{n} $",
+      "decimal": ","
     },
     "browser": {
       "kicker": "L’agente nel browser",
@@ -275,7 +426,7 @@
       "hero": {
         "h1": "Architettura a microservizi per un workspace IA multi-agente",
         "gold": "È già tutto creato e configurato. Sveglia il microservizio che serve al tuo compito.",
-        "how": "Fractera è fatta di microservizi. Accesso, database, archivio dei file, database vettoriale e grafo LightRAG ci sono da subito: sono lo strato di base. Un nuovo prodotto lo avvii da un template. È un microservizio in più, con la sua porta, e in tutto possono essere fino a mille. Su un server dedicato ognuno vive nella propria sandbox, quindi accanto puoi installare anche servizi di altri sviluppatori.",
+        "how": "Fractera è fatta di microservizi. Accesso, database, archivio dei file, database vettoriale e grafo LightRAG ci sono da subito: sono lo strato di base. Un nuovo prodotto lo avvii da un template. È un microservizio in più, con la sua porta, e in tutto possono essere fino a mille.",
         "gain": "Ogni microservizio ha già il suo agente Claude Code. Collegagli un abbonamento separato e il suo limite non dipenderà più da quello del nucleo. Quando la memoria scarseggia, i servizi fermi si addormentano e si svegliano da soli in pochi secondi, appena servono.",
         "recipe": "vuoi tenere d’occhio i concorrenti. Avvii un microservizio potente, dove lavorano diversi modelli di IA con strumenti propri. All’ora stabilita o quando glielo chiedi, si sveglia, controlla le pagine pubbliche dei concorrenti e ti manda ciò che è cambiato.",
         "caption": "La scheda, il portatile e la rete sono disegnati. I nodi collegati sono la nostra meta; oggi ognuno lavora da solo. Telegram è un servizio a parte e Fractera non parla a suo nome."

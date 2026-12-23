@@ -21,11 +21,21 @@
 }
 .sec { position: relative; isolation: isolate; overflow: hidden; scroll-margin-top: 4rem; padding: clamp(64px, 7vw, 112px) clamp(20px, 5vw, 72px); }
 /* the column of the home (Roma, Telegram 1566): on a computer 80 % of the window, never more than 1800 px and never less than the 1180 px it was;
-   the narrow width of the switch in the header stays the person's own choice */
+   wide is the default; the footer's width switch makes it narrow and keeps that choice for a year (1593: the switch stays) */
 .page { --home-w: min(1180px, var(--app-w)); }
 @media (min-width: 68.01rem) {
   .page { --home-w: max(1180px, min(80vw, 1800px)); --home-copy: 46rem; }
   :global(html[data-app-width="narrow"]) .page { --home-w: min(1180px, var(--app-w)); }
+}
+/* what stands inside the column grows with it (Roma, Telegram 1583, 1587): the pictures by --home-pic, the headings and the gold lines run the whole width of their column */
+.page { --home-pic: 1; }
+@media (min-width: 96rem) { .page { --home-pic: 1.06; } }
+@media (min-width: 108rem) { .page { --home-pic: 1.14; } }
+@media (min-width: 118rem) { .page { --home-pic: 1.22; } }
+@media (min-width: 140rem) { .page { --home-pic: 1.36; } }
+:global(html[data-app-width="narrow"]) .page { --home-pic: 1; }
+@media (min-width: 96rem) {
+  :global(html:not([data-app-width="narrow"])) .page :is(h2, .goldLine) { text-wrap: pretty; }
 }
 .inner { position: relative; margin: 0 auto; max-width: var(--home-w); }
 .narrow { max-width: min(54rem, var(--app-w)); }

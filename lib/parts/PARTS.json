@@ -476,7 +476,6 @@
       },
       "usedBy": [
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/board-film.tsx",
-        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/browser/scene.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/duo.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/studio-layers.tsx",
         "app/[lang]/(publicLayer)/blog/_components/post-hero.tsx",
@@ -902,7 +901,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/film-player.client.tsx",
-        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/browser/player.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/film-stage/player.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/get-fractera.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/hero.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/install-actions.client.tsx",

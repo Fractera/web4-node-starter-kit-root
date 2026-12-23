@@ -29,6 +29,7 @@
 
 /* the two phones and their caption, centred under them */
 .duoBox { min-width: 0; }
+@media (hover: hover) and (min-width: 68.01rem) { .duoBox { zoom: var(--home-pic, 1); } }
 .duo { position: relative; display: flex; justify-content: center; padding-top: 6.25rem; min-width: 0; }
 .stage { flex: 0 0 19rem; min-height: 42rem; }
 .stage + .stage { margin-left: -3.5rem; z-index: 2; }

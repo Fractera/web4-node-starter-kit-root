@@ -25,6 +25,8 @@ export type HomeWords = {
   /** the picture of `content` (Roma, Telegram 1261): the words of the clip on the top layer and the tags of the four layers */
   studio: { title: string; sub: string; text: string; subscribe: string; tags: [string, string, string, string] }
   proactive: StepWords
+  /** what is written inside the film of that screen (Roma to the core, Telegram 1495, 1519) */
+  clientsFilm: ClientsFilmWords
   /** the agent in the browser (Roma, Telegram 1529), between the sales screen and «talk the way you like» */
   browser: StepWords
   /** what is written inside the film of that screen (Roma to the core, Telegram 1540, 1571); `alt` — its still picture in words */
@@ -49,6 +51,17 @@ export type HomeWords = {
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
   faq: { label: string; sub?: string; items: Pair[] }
   final: { title: string; sub?: string; get: string }
+}
+
+/** The words inside the film «sales and the talk with clients». `names` — the twenty invented clients, three lines each; `gifts` — the present of the three who are brought back, by the way it
+ *  is sent; `good`, `even`, `bad`, `sent` — the line under the chart; `out` — the card after the sending: what happened, a line about it, the state, the time. */
+export type ClientsFilmWords = {
+  alt: string
+  names: [string, string, string][]; gifts: Record<"call" | "chat" | "mail", string>
+  chart: string; good: string; even: string; bad: string; sent: string
+  ai: string; aiSub: string; sheet: string; busy: string; done: string
+  offer: string; offerSub: string; pick: string; call: string; chat: string; mail: string
+  status: string; info: string; out: Record<"call" | "chat" | "mail", [string, string, string, string]>; money: string; decimal: string
 }
 
 /** The words inside the film «the agent in the browser». `rule` — the card under the laptop: the agent holds the browser, the agent let it go; `parts` — a name,
@@ -91,6 +104,7 @@ const EMPTY: HomeWords = {
   content: STEP,
   studio: { title: "", sub: "", text: "", subscribe: "", tags: ["", "", "", ""] },
   proactive: STEP,
+  clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   talk: STEP,

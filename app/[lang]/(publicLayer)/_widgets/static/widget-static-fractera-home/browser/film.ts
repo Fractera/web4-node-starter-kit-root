@@ -1,12 +1,13 @@
 // @local — the clock of the film «the agent in the browser» (Roma to the core, Telegram 1540): no library, one function `seek` draws any second, so the
 // film stands, goes on and begins again from anywhere. The phone is always seen whole: beside the laptop, or away to the right (1563); the card under the
 // laptop says who holds the browser (1571). A stage of 750 × 880 pixels, scaled as one by the player. Ported from the core's film.mjs by site/port.mjs.
+import type { Film } from "../film-stage/films"
 import type { BrowserFilmWords } from "../words"
 import { CH, CW, GAP, ORDER, PRICE, QTY, WHERE, drawing, money } from "./markup"
 import { CORNERS } from "./places"
 import "./film.css"
 
-export type Film = { seek: (t: number) => void; T: number; LOOP: number; measure: () => void }
+export { PICTURES } from "./markup"
 const T = 45.6
 const K = { phone: 2.2, type: 3.1, send: 6, dots: 6.4, card: 7.2, press: 8.9, sheet: 9.2, s1: 10, s1ok: 11.2, s2: 11.7, s2ok: 13, need: 13.5, part: 14, each: 1.55, body: 20.3, mode: 22.6, tab: 24, shop: 24.4, find: 25.2, step: 2.1, buy: 33.8, order: 35.3, act: 36.2, free: 36.9, field: 37.8, digits: 38.3, pay: 40.2, paid: 41, ok: 41.6, end: 44.7 }
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), part = (t: number, a: number, d: number) => clamp((t - a) / d), soft = (x: number) => x * x * (3 - 2 * x), out = (x: number) => 1 - (1 - x) ** 3, back = (x: number) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2, mix = (a: number, b: number, k: number) => a + (b - a) * k

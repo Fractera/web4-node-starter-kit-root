@@ -20,6 +20,8 @@
 /* a step's scene, or the picture standing in for it: alone at the width of its column */
 .sceneStage { min-width: 0; width: 100%; }
 .sceneRoom { width: 100%; }
+/* a scene of a fixed size grows with the column of the home; a film (film-stage/) fills its column by itself */
+.grows { zoom: var(--home-pic, 1); }
 .cap { margin: 1.25rem 0 0; text-align: center; font-size: 0.82rem; color: var(--tx); opacity: 0.85; }
 
 /* ───────── type ───────── */

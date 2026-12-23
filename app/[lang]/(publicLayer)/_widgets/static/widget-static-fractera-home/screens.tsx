@@ -44,11 +44,11 @@ export function Recipe({ label, text }: { label: string; text: string }) {
   )
 }
 
-/** A scene (or the picture standing in for it) alone at the width of its column, with one small caption under it. */
-export function SceneStage({ caption, children }: { caption?: string; children: ReactNode }) {
+/** A scene (or the picture standing in for it) alone at the width of its column, with one small caption under it. `fills` — it takes the width of the column by itself. */
+export function SceneStage({ caption, fills = false, children }: { caption?: string; fills?: boolean; children: ReactNode }) {
   return (
     <div data-block="fp540" className={s.sceneStage}>
-      <div data-block="fp541" className={s.sceneRoom}>{children}</div>
+      <div data-block="fp541" className={cn(s.sceneRoom, !fills && s.grows)}>{children}</div>
       {caption ? <p data-block="fp542" className={s.cap}>{caption}</p> : null}
     </div>
   )

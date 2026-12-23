@@ -97,7 +97,158 @@
       "sub": "Ajan kendi müşteri tabanını ya da CRM'inizi yönetir ve her müşteriyle tek tek ilgilenir.",
       "how": "Ajan müşteri tabanını izler, müşterilere yazar ve aramalarını sizin sesinizle yanıtlar. Yenilerin ürününüze alışmasına nazikçe yardım eder, düzenli müşterilere yenilikleri anlatır. Biri giderek daha seyrek alışveriş yapıyorsa ajan bunu fark eder ve tam ona göre bir teklif hazırlar.",
       "gain": "İster bir müşteriniz olsun ister bin, ister tek bir yönetici ister koca bir ekip: her müşteri aynı iyi hizmeti alır ve sizinle bağını koparmaz. Yaşam boyu değer (lifetime value), yani bir müşterinin size toplamda kazandırdığı, böyle büyür.",
-      "recipe": "eve teslim çay satıyorsunuz. İlk müşterilerinizden Murat bir yıl boyunca her ay %10 daha az aldı. Ajan bunu fark etti ve sizin onayınızla ona yeni çaylardan bir set ile bir sonraki siparişte %15 indirim hediye etti. Şimdi Murat eskisinden %25 daha fazla alıyor."
+      "recipe": "eve teslim çay satıyorsunuz. İlk müşterilerinizden Murat bir yıl boyunca her ay %10 daha az aldı. Ajan bunu fark etti ve sizin onayınızla ona yeni çaylardan bir set ile bir sonraki siparişte %15 indirim hediye etti. Şimdi Murat eskisinden %25 daha fazla alıyor.",
+      "caption": "Müşteriler ve tutarlar bu örnek için uydurulmuştur."
+    },
+    "clientsFilm": {
+      "alt": "CRM’deki müşterilerden bir film şeridi ve bir müşterinin kartı: alışverişleri azalıyor, durumu kırmızı",
+      "names": [
+        [
+          "Aras",
+          "Kaya",
+          "müşteri: 2021"
+        ],
+        [
+          "Ayla",
+          "Beyaz",
+          "müşteri: 2022"
+        ],
+        [
+          "Elif",
+          "Okçu",
+          "müşteri: 2020"
+        ],
+        [
+          "Davut",
+          "Mert",
+          "müşteri: 2024"
+        ],
+        [
+          "Victor",
+          "Kim",
+          "müşteri: 2021"
+        ],
+        [
+          "Meryem",
+          "Lale",
+          "müşteri: 2023"
+        ],
+        [
+          "Kerem",
+          "Sandal",
+          "müşteri: 2017"
+        ],
+        [
+          "Sophie",
+          "Lee",
+          "müşteri: 2024"
+        ],
+        [
+          "Mikail",
+          "Granit",
+          "müşteri: 2019"
+        ],
+        [
+          "Gloria",
+          "Adams",
+          "müşteri: 2018"
+        ],
+        [
+          "İlyas",
+          "Rüzgâr",
+          "müşteri: 2025"
+        ],
+        [
+          "Oya",
+          "Kural",
+          "müşteri: 2020"
+        ],
+        [
+          "Derya",
+          "Kızıl",
+          "müşteri: 2021"
+        ],
+        [
+          "Yusuf",
+          "Doğan",
+          "müşteri: 2022"
+        ],
+        [
+          "Amina",
+          "Safi",
+          "müşteri: 2023"
+        ],
+        [
+          "Daniel",
+          "Duval",
+          "müşteri: 2024"
+        ],
+        [
+          "Nil",
+          "Kuğu",
+          "müşteri: 2018"
+        ],
+        [
+          "Anita",
+          "Rao",
+          "müşteri: 2025"
+        ],
+        [
+          "Selim",
+          "Gök",
+          "müşteri: 2020"
+        ],
+        [
+          "Samuel",
+          "Jones",
+          "müşteri: 2019"
+        ]
+      ],
+      "gifts": {
+        "call": "Yeni çaylardan set ve %15 indirim",
+        "chat": "Bir ay ücretsiz teslimat",
+        "mail": "Sevdiğiniz kahvede %20 indirim"
+      },
+      "chart": "Alışverişler",
+      "good": "Eğilim: artıyor",
+      "even": "Eğilim: sabit",
+      "bad": "Eğilim: düşüyor",
+      "sent": "Teklif gönderildi",
+      "ai": "Yapay zekâ: kişisel\nteklif yazıyor",
+      "aiSub": "Durumu kırmızı olan müşteri için\nkişisel teklif hazırlanıyor",
+      "sheet": "Teklif",
+      "busy": "Teklif yazılıyor…",
+      "done": "Teklif gönderilmeye hazır",
+      "offer": "Özel teklif",
+      "offerSub": "Yapay zekâ önerisi",
+      "pick": "YZ seçti",
+      "call": "Ara",
+      "chat": "WhatsApp",
+      "mail": "E-posta",
+      "status": "Durum",
+      "info": "Ayrıntılar",
+      "out": {
+        "call": [
+          "Arandı",
+          "Kişisel teklif\ntelefonda anlatıldı",
+          "Görüşme bitti",
+          "12:00 · 1 dk 24 sn"
+        ],
+        "chat": [
+          "Gönderildi",
+          "Kişisel teklif\nWhatsApp’tan gönderildi",
+          "Durum: gönderildi",
+          "12:00 · iletildi"
+        ],
+        "mail": [
+          "Gönderildi",
+          "Kişisel teklif\ne-postayla gönderildi",
+          "E-posta iletildi",
+          "12:00 · gelen kutusunda"
+        ]
+      },
+      "money": "{n} $",
+      "decimal": ","
     },
     "browser": {
       "kicker": "Tarayıcıdaki ajan",
@@ -275,7 +426,7 @@
       "hero": {
         "h1": "Çok ajanlı yapay zekâ çalışma alanı için mikroservis mimarisi",
         "gold": "Her şey hazır ve ayarlı. İşiniz için gereken mikroservisi uyandırmanız yeterli.",
-        "how": "Fractera mikroservislerden oluşur. Giriş, veritabanı, dosya deposu, vektör veritabanı ve LightRAG grafı baştan hazırdır; bu, alt katmandır. Yeni bir ürünü şablondan başlatırsınız: kendi portu olan bir mikroservis daha eklenir, toplam sayıları bine kadar çıkabilir. Size ayrılmış bir sunucuda her biri kendi korumalı alanında yaşar, bu yüzden yanına başka geliştiricilerin servislerini de kurabilirsiniz.",
+        "how": "Fractera mikroservislerden oluşur. Giriş, veritabanı, dosya deposu, vektör veritabanı ve LightRAG grafı baştan hazırdır; bu, alt katmandır. Yeni bir ürünü şablondan başlatırsınız: kendi portu olan bir mikroservis daha eklenir, toplam sayıları bine kadar çıkabilir.",
         "gain": "Her mikroservisin içinde kendi Claude Code ajanı hazırdır. Ona ayrı bir abonelik bağlayın, limiti artık çekirdeğin limitine bağlı kalmaz. Bellek azaldığında işi olmayan servisler uykuya dalar, ihtiyaç duyulur duyulmaz birkaç saniye içinde kendiliğinden uyanır.",
         "recipe": "rakiplerinizi izlemek istiyorsunuz. Farklı yapay zekâ modellerinin kendi araçlarıyla çalıştığı güçlü bir mikroservis başlatıyorsunuz. Takvime göre ya da siz isteyince uyanıyor, rakiplerin herkese açık sayfalarını kontrol ediyor ve değişenleri size gönderiyor.",
         "caption": "Kart, dizüstü bilgisayar ve ağ birer çizimdir. Birbirine bağlı düğümler hedefimizdir; bugün her biri tek başına çalışır. Telegram ayrı bir hizmettir, Fractera onun adına konuşmaz."

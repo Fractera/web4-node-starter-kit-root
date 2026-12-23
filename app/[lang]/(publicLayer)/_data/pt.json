@@ -97,7 +97,158 @@
       "sub": "O agente cuida da própria base de clientes ou do seu CRM e dá atenção pessoal a cada um.",
       "how": "O agente acompanha a base, escreve para os clientes e atende as ligações deles com a sua voz. Ajuda os novos, com jeito, a se acostumar com o seu produto e conta as novidades para quem já é de casa. E, se alguém compra cada vez menos, o agente percebe e prepara uma oferta feita para essa pessoa.",
       "gain": "Um cliente ou mil, um gerente ou um departamento inteiro: cada cliente recebe o mesmo bom atendimento e não perde o contato com você. Assim cresce o lifetime value, ou seja, quanto um cliente traz para você ao longo de todo o tempo.",
-      "recipe": "você vende chá com entrega em casa. Pedro, um dos primeiros clientes, passou um ano comprando 10% menos a cada mês. O agente percebeu e, depois do seu sim, deu a ele um kit de novidades e 15% de desconto no pedido seguinte. Agora Pedro compra 25% mais do que antes."
+      "recipe": "você vende chá com entrega em casa. Pedro, um dos primeiros clientes, passou um ano comprando 10% menos a cada mês. O agente percebeu e, depois do seu sim, deu a ele um kit de novidades e 15% de desconto no pedido seguinte. Agora Pedro compra 25% mais do que antes.",
+      "caption": "Os clientes e os valores foram inventados para o exemplo."
+    },
+    "clientsFilm": {
+      "alt": "Uma fita de clientes do CRM e a ficha de um cliente: as compras estão caindo e o status é vermelho",
+      "names": [
+        [
+          "André",
+          "Colina",
+          "desde 2021"
+        ],
+        [
+          "Ana",
+          "Branco",
+          "desde 2022"
+        ],
+        [
+          "Helena",
+          "Arqueiro",
+          "desde 2020"
+        ],
+        [
+          "Davi",
+          "Martins",
+          "desde 2024"
+        ],
+        [
+          "Victor",
+          "Kim",
+          "desde 2021"
+        ],
+        [
+          "Maria",
+          "Lázaro",
+          "desde 2023"
+        ],
+        [
+          "Pedro",
+          "Sanches",
+          "desde 2017"
+        ],
+        [
+          "Sophie",
+          "Lee",
+          "desde 2024"
+        ],
+        [
+          "Miguel",
+          "Granato",
+          "desde 2019"
+        ],
+        [
+          "Gloria",
+          "Adams",
+          "desde 2018"
+        ],
+        [
+          "Elias",
+          "Ventura",
+          "desde 2025"
+        ],
+        [
+          "Olívia",
+          "Crespo",
+          "desde 2020"
+        ],
+        [
+          "Daria",
+          "Rocha",
+          "desde 2021"
+        ],
+        [
+          "Jorge",
+          "Falcão",
+          "desde 2022"
+        ],
+        [
+          "Amina",
+          "Safi",
+          "desde 2023"
+        ],
+        [
+          "Daniel",
+          "Duval",
+          "desde 2024"
+        ],
+        [
+          "Nina",
+          "Lemos",
+          "desde 2018"
+        ],
+        [
+          "Anita",
+          "Rao",
+          "desde 2025"
+        ],
+        [
+          "Estêvão",
+          "Torres",
+          "desde 2020"
+        ],
+        [
+          "Samuel",
+          "Jones",
+          "desde 2019"
+        ]
+      ],
+      "gifts": {
+        "call": "Um kit de chás novos e 15% de desconto",
+        "chat": "Um mês de entrega grátis",
+        "mail": "20% de desconto no seu café favorito"
+      },
+      "chart": "Compras",
+      "good": "Tendência: em alta",
+      "even": "Tendência: estável",
+      "bad": "Tendência: em queda",
+      "sent": "Oferta enviada",
+      "ai": "IA: escrevendo\numa oferta pessoal",
+      "aiSub": "Uma oferta pessoal é preparada\npara um cliente no vermelho",
+      "sheet": "Oferta",
+      "busy": "Escrevendo a oferta…",
+      "done": "A oferta está pronta para enviar",
+      "offer": "Oferta especial",
+      "offerSub": "Sugestão da IA",
+      "pick": "Escolha da IA",
+      "call": "Ligar",
+      "chat": "WhatsApp",
+      "mail": "E-mail",
+      "status": "Status",
+      "info": "Detalhes",
+      "out": {
+        "call": [
+          "Ligação feita",
+          "A oferta pessoal\nfoi explicada por telefone",
+          "Ligação encerrada",
+          "12:00 · 1 min 24 s"
+        ],
+        "chat": [
+          "Enviada",
+          "A oferta pessoal\nfoi enviada pelo WhatsApp",
+          "Status: enviada",
+          "12:00 · entregue"
+        ],
+        "mail": [
+          "Enviada",
+          "A oferta pessoal\nfoi enviada por e-mail",
+          "E-mail entregue",
+          "12:00 · na caixa de entrada"
+        ]
+      },
+      "money": "{n} $",
+      "decimal": ","
     },
     "browser": {
       "kicker": "O agente no navegador",
@@ -275,7 +426,7 @@
       "hero": {
         "h1": "Arquitetura de microsserviços para um workspace de IA multiagente",
         "gold": "Tudo já está criado e configurado. Acorde o microsserviço de que a sua tarefa precisa.",
-        "how": "A Fractera é feita de microsserviços. Login, banco de dados, armazenamento de arquivos, banco de dados vetorial e o grafo LightRAG já vêm prontos: essa é a camada de baixo. Um produto novo você inicia a partir de um template. É mais um microsserviço, com a própria porta, e ao todo podem ser até mil. Em um servidor dedicado, cada um vive na própria sandbox, por isso dá para instalar ao lado também serviços de outros desenvolvedores.",
+        "how": "A Fractera é feita de microsserviços. Login, banco de dados, armazenamento de arquivos, banco de dados vetorial e o grafo LightRAG já vêm prontos: essa é a camada de baixo. Um produto novo você inicia a partir de um template. É mais um microsserviço, com a própria porta, e ao todo podem ser até mil.",
         "gain": "Cada microsserviço já tem o seu próprio agente Claude Code. Conecte a ele uma assinatura separada, e o limite dele deixa de depender do limite do núcleo. Quando a memória aperta, os serviços sem trabalho adormecem e acordam sozinhos em poucos segundos, assim que são necessários.",
         "recipe": "você quer acompanhar os concorrentes. Inicia um microsserviço potente, em que trabalham vários modelos de IA com ferramentas próprias. No horário marcado ou quando você pede, ele acorda, verifica as páginas públicas dos concorrentes e envia o que mudou.",
         "caption": "A placa, o notebook e a rede são desenhos. Nós conectados são o nosso destino; hoje cada um trabalha sozinho. O Telegram é um serviço à parte, e a Fractera não fala por ele."

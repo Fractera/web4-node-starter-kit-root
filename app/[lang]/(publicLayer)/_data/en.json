@@ -97,7 +97,158 @@
       "sub": "The agent keeps its own customer base or works in your CRM, and gives every customer personal attention.",
       "how": "The agent watches over the customer base, writes to customers and answers their calls in your voice. It gently helps new ones find their way in your product and tells regulars about new features. And when someone buys less and less often, the agent notices and prepares an offer just for them.",
       "gain": "One customer or a thousand, one manager or a whole department: every customer gets the same good service and never loses touch with you. That is how lifetime value grows, the total a customer brings you over the years.",
-      "recipe": "you sell tea with home delivery. Peter, one of your first customers, bought 10% less every month for a whole year. The agent noticed, and after your yes it gave him a set of new teas and 15% off his next order. Now Peter buys 25% more than before."
+      "recipe": "you sell tea with home delivery. Peter, one of your first customers, bought 10% less every month for a whole year. The agent noticed, and after your yes it gave him a set of new teas and 15% off his next order. Now Peter buys 25% more than before.",
+      "caption": "The customers and amounts are made up for this example."
+    },
+    "clientsFilm": {
+      "alt": "A strip of customers from the CRM and one customer’s card: the purchases are falling, the status is red",
+      "names": [
+        [
+          "Andrew",
+          "Collins",
+          "since 2021"
+        ],
+        [
+          "Anna",
+          "Whitmore",
+          "since 2022"
+        ],
+        [
+          "Helen",
+          "Archer",
+          "since 2020"
+        ],
+        [
+          "David",
+          "Martin",
+          "since 2024"
+        ],
+        [
+          "Victor",
+          "Kim",
+          "since 2021"
+        ],
+        [
+          "Maria",
+          "Lazar",
+          "since 2023"
+        ],
+        [
+          "Peter",
+          "Sanders",
+          "since 2017"
+        ],
+        [
+          "Sophie",
+          "Lee",
+          "since 2024"
+        ],
+        [
+          "Michael",
+          "Grant",
+          "since 2019"
+        ],
+        [
+          "Gloria",
+          "Adams",
+          "since 2018"
+        ],
+        [
+          "Elliot",
+          "Winters",
+          "since 2025"
+        ],
+        [
+          "Olivia",
+          "Krell",
+          "since 2020"
+        ],
+        [
+          "Daisy",
+          "Redmond",
+          "since 2021"
+        ],
+        [
+          "George",
+          "Falcon",
+          "since 2022"
+        ],
+        [
+          "Amina",
+          "Safi",
+          "since 2023"
+        ],
+        [
+          "Daniel",
+          "Duval",
+          "since 2024"
+        ],
+        [
+          "Nina",
+          "Swann",
+          "since 2018"
+        ],
+        [
+          "Anita",
+          "Rao",
+          "since 2025"
+        ],
+        [
+          "Stephen",
+          "Thorne",
+          "since 2020"
+        ],
+        [
+          "Samuel",
+          "Jones",
+          "since 2019"
+        ]
+      ],
+      "gifts": {
+        "call": "A set of new teas and 15% off",
+        "chat": "A month of free delivery",
+        "mail": "20% off your favorite coffee"
+      },
+      "chart": "Purchases",
+      "good": "Trend: growing",
+      "even": "Trend: steady",
+      "bad": "Trend: falling",
+      "sent": "Offer sent",
+      "ai": "AI: writing\na personal offer",
+      "aiSub": "A personal offer is being prepared\nfor a customer in the red",
+      "sheet": "Offer",
+      "busy": "Writing the offer…",
+      "done": "The offer is ready to send",
+      "offer": "Special offer",
+      "offerSub": "Suggested by AI",
+      "pick": "AI’s choice",
+      "call": "Call",
+      "chat": "WhatsApp",
+      "mail": "Email",
+      "status": "Status",
+      "info": "Details",
+      "out": {
+        "call": [
+          "Call made",
+          "The personal offer\nwas given by phone",
+          "Call finished",
+          "12:00 · 1 min 24 s"
+        ],
+        "chat": [
+          "Sent",
+          "The personal offer\nwas sent on WhatsApp",
+          "Status: sent",
+          "12:00 · delivered"
+        ],
+        "mail": [
+          "Sent",
+          "The personal offer\nwas sent by email",
+          "Email delivered",
+          "12:00 · in the inbox"
+        ]
+      },
+      "money": "${n}",
+      "decimal": "."
     },
     "browser": {
       "kicker": "Agent in the browser",
@@ -275,7 +426,7 @@
       "hero": {
         "h1": "Microservice architecture for a multi-agent AI workspace",
         "gold": "Everything is already built and set up. Wake the microservice your task needs.",
-        "how": "Fractera is built from microservices. Sign-in, the database, file storage, the vector database and the LightRAG graph are there from day one: this is the bottom layer. You start a new product from a template, and it becomes one more microservice with its own port. There can be up to a thousand of them. On a dedicated server each one lives in its own sandbox, so you can also install services by other developers next to yours.",
+        "how": "Fractera is built from microservices. Sign-in, the database, file storage, the vector database and the LightRAG graph are there from day one: this is the bottom layer. You start a new product from a template, and it becomes one more microservice with its own port. There can be up to a thousand of them.",
         "gain": "Every microservice already has its own Claude Code agent. Connect a separate subscription to it, and its limit no longer depends on the limit of the core. When memory runs low, idle services fall asleep and wake up by themselves within seconds, as soon as they are needed.",
         "recipe": "you want to keep an eye on your competitors. You start a powerful microservice where several AI models work with tools of their own. On a schedule or when you ask, it wakes up, checks your competitors' public pages and sends you what has changed.",
         "caption": "The board, the laptop and the network are drawings. Connected nodes are where we are heading; today each one works on its own. Telegram is a separate service, and Fractera does not speak for it."

@@ -29,6 +29,7 @@
 
 /* a section's picture on a computer: the same phones, smaller */
 @media (hover: hover) and (min-width: 68.01rem) {
+  .section { zoom: var(--home-pic, 1); }
   .section .duo { --pw: 15.5rem; --pr: 45px; --br: 42px; --bp: 7px; --gr: 35px; --ih: 20px; --it: 8px; padding-top: 5.25rem; }
   .section .duo .stage { flex-basis: 15.5rem; min-height: 35rem; }
   .section .duo .stage + .stage { margin-left: -2.75rem; }

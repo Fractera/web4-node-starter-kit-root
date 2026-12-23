@@ -64,12 +64,15 @@ core's main agent through this repository while root's Claude account was at its
   phone, a touch screen, «reduce motion», a page without a script and a film that did not come get the picture; a phone has the names as a list. Files:
   `public/home/board/<lang>.mp4`, `<lang>.webp`. The scene it is recorded from and how to record it again — `development-docs/home-board/`. Words: `home.architecture`
   (`notes[…].name` are the gold names, their `text` is for the machine copy; the rest of `board` is seen in the film: a change asks for a new recording).
-- `browser/` — the film of the screen «the agent in the browser» (`Browser` in `sections-c.tsx`; Roma to the core, Telegram 1540, 1559, 1563, 1571): a laptop where the agent
-  finds a video, gathers the parts and fills the cart, a phone with the bot's chat and the project. Live HTML, never a video, 45.6 seconds, over and over. `scene.tsx` — two still
-  pictures from the server, the browser takes one; `player.client.tsx` — a computer with a mouse and motion loads the film one window away, plays it before the eyes, one round
-  button; `film.ts` (the clock: `seek(t)` draws any second), `markup.ts` (the drawing), `film.css`, `places.ts`. The first three are made by the core's
-  `data/main-agent/browser-section/site/port.mjs`, the still pictures by `site/stills.mjs`: a change of the film goes there, not here by hand. Pictures: `public/home/browser/`
-  (our own renders; the shop, brands and prices are invented). Words: `home.browserFilm` in nine languages; a change of a word asks for new still pictures.
+- `film-stage/` — the stage of the home's live films (Roma to the core, Telegram 1469: never a video): `films.ts` — which films there are; `scene.tsx` — two still pictures from the
+  server, the browser takes one; `player.client.tsx` — a computer with a mouse and motion loads the film one window away, plays it before the eyes, stands elsewhere and goes on from the
+  same second, one round button. A phone, a touch screen and «reduce motion» get the still picture and none of the film's code.
+- `clients/` — the film of `#proactive` (1495, 1513, 1519, 1525): the strip of clients from the CRM, a red one, the offer the AI writes, three ways back: a call, WhatsApp, a letter; 42 seconds, then
+  a circle without a seam. Words: `home.clientsFilm`; the numbers and faces: `people.ts`, `public/home/clients/`. Made by the core's `data/main-agent/client-section/site/port.mjs`.
+- `browser/` — the film of `#browser-use` (1540, 1559, 1563, 1571): a laptop where the agent finds a video, gathers the parts and fills the cart, a phone with the bot's chat and the project;
+  45.6 seconds, over and over. Words: `home.browserFilm`; `public/home/browser/` (our own renders; the shop, brands and prices are invented). Made by `data/main-agent/browser-section/site/port.mjs`.
+  Both films: `film.ts` is the clock (`seek(t)` draws any second), `markup.ts` the drawing. A change goes to the core's files, not here by hand; a change of a word asks for new still
+  pictures (`FILM=clients|browser site/stills.mjs stills`).
 - `apps-duo.tsx`, `apps-duo.module.css`, `apps-callout.client.tsx`, `apps-callout.module.css`, `apps-motion.client.tsx`, `apps-*.webp` — the screen «Two apps» (`Apps` in `sections-c.tsx`, after the benefits; Roma, Telegram 1228): Projects' second screen moved whole — two RealPhones, Projects' drawing callouts, its sky and its desktop motion; the right screen is the Personal HQ photographed from projects.fractera.ai (ru, and en for every other language). Words: `home.apps`.
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.

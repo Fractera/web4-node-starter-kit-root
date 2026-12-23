@@ -353,7 +353,88 @@
       "how": "Cada microsserviço da Fractera roda como um servidor próprio. Em geral ele resolve uma única tarefa, e o próprio agente Claude Code dele acrescenta novas funções. Você escolhe um produto pronto no marketplace, paga, e o núcleo o conecta a todo o sistema.",
       "gain": "Antes de tudo você economiza tempo, depois tokens. E leva uma solução que já existe em código.",
       "recipe": "você quer acompanhar os concorrentes e ver todas as novidades deles. O Claude faz isso no chat, mas gasta tokens demais: é preciso um servidor com vetores próprios. Montar um por conta própria leva cerca de um mês; no marketplace ele custa US$ 10.",
-      "caption": "O serviço e o preço foram inventados para o exemplo."
+      "caption": "Os serviços, as lojas e os preços foram inventados para o exemplo."
+    },
+    "marketFilm": {
+      "alt": "O Personal HQ em um celular: ao pedido de um modelo de loja de pesca, o marketplace mostra dez modelos de 2 a 10 dólares, e ao lado do celular ficam as telas da loja escolhida.",
+      "shots": "en",
+      "hq": "Personal HQ",
+      "hqSub": "Managing the element",
+      "hint": "Find an element or a way…",
+      "find": "Find",
+      "ask": "Template of a fishing shop",
+      "today": "Today",
+      "tiles": [
+        [
+          "Plan",
+          "day by hour"
+        ],
+        [
+          "Tasks",
+          "on now"
+        ],
+        [
+          "Day map",
+          "where to go"
+        ]
+      ],
+      "talk": [
+        "Write freely, as you would to a real assistant: in your own words and in any order.",
+        "The agent sorts it into projects."
+      ],
+      "site": [
+        "Your site • App",
+        "the site and its building"
+      ],
+      "projects": [
+        "Projects",
+        "50 areas · 6 started"
+      ],
+      "found": "Marketplace · 10 templates",
+      "own": "Fractera design",
+      "shops": [
+        [
+          "Alpine Lake",
+          "trips and tackle"
+        ],
+        [
+          "Autumn Bite",
+          "a set for pike"
+        ],
+        [
+          "Ice Hole",
+          "augers, tents, clothes"
+        ],
+        [
+          "Stream",
+          "fly fishing on rivers"
+        ],
+        [
+          "Trophy",
+          "the big catch club"
+        ],
+        [
+          "Tackle 24",
+          "stock and delivery"
+        ],
+        [
+          "Daybreak",
+          "morning trips"
+        ],
+        [
+          "Canoe",
+          "boat rental"
+        ],
+        [
+          "Quiet Shore",
+          "for a long quiet day"
+        ],
+        [
+          "Campfire",
+          "an overnight trip"
+        ]
+      ],
+      "money": "${n}"
     },
     "talk": {
       "kicker": "Modelos e esforço",

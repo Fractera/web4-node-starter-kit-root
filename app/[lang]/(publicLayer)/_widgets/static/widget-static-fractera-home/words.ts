@@ -33,6 +33,8 @@ export type HomeWords = {
   browserFilm: BrowserFilmWords
   /** the marketplace of ready products (Roma to the core, Telegram 1604), before «Architecture» */
   market: StepWords
+  /** what is written inside the film of that screen (Roma to the core, Telegram 1609, 1615) */
+  marketFilm: MarketFilmWords
   talk: StepWords
   /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
@@ -75,6 +77,13 @@ export type BrowserFilmWords = {
   buy: string; order: string; cardNo: string; pay: string; paid: string; act: Pair; ok: Pair; money: string; decimal: string
 }
 
+/** The words inside the film «the marketplace». `shots` — the folder of the shops' screens in this language; what stands on the phone is Russian on the Russian home and English on every other one (Roma to the core, 1625), only `alt` is translated; `own` — the quiet line of Fractera's own templates; `shops` — a template's name and its line; `money` — how a price is written. Shops and prices are invented. */
+export type MarketFilmWords = {
+  alt: string; shots: string
+  hq: string; hqSub: string; hint: string; find: string; ask: string; today: string; tiles: Pair[]; talk: string[]; site: Pair; projects: Pair
+  found: string; own: string; shops: Pair[]; money: string
+}
+
 /** The round button of the motherboard's film; `label` and `steps` belong to the scene the film is recorded from (`steps.board` begins the picture's alt). */
 export type ControlWords = { pause: string; play: string; again: string; label: string; steps: Record<string, string> }
 /** The words of the motherboard. The page itself reads `notes` and `control`; what is engraved on the parts, the words of the laptop and the line of the
@@ -109,6 +118,7 @@ const EMPTY: HomeWords = {
   browser: STEP,
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   market: STEP,
+  marketFilm: { alt: "", shots: "en", hq: "", hqSub: "", hint: "", find: "", ask: "", today: "", tiles: [], talk: [], site: ["", ""], projects: ["", ""], found: "", own: "", shops: [], money: "{n}" },
   talk: STEP,
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },

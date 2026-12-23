@@ -1,4 +1,0 @@
-/* The picture of the marketplace screen until Roma's illustration comes (Telegram 1604): one huge shop icon in the page's gold, in a soft light of the violet band. */
-.shop { display: grid; place-items: center; padding: clamp(8px, 2vw, 32px) 0; background: radial-gradient(50% 50% at 50% 50%, rgb(96 60 220 / 0.55), transparent 100%); }
-.shop svg { display: block; width: min(86%, 620px); height: auto; aspect-ratio: 1; color: #ffd9a4; filter: drop-shadow(0 18px 44px rgb(255 160 90 / 0.28)); }
-@media (hover: none), (max-width: 68rem) { .shop svg { width: min(78%, 420px); } }

@@ -353,7 +353,88 @@
       "how": "Fractera 的每个微服务都是一台独立的服务器，通常只解决一项任务，新功能由它自己的 Claude Code 智能体添加。你在市场里选好现成的产品并付款，核心会把它接入整个系统。",
       "gain": "首先省下时间，其次省下 token。而且你拿到的是已经写成代码的方案。",
       "recipe": "你想跟踪竞争对手，看到他们的所有新品。Claude 在聊天里也能做到，但会消耗大量 token：这需要一台有自己向量库的服务器。自己做大约要一个月，在市场里只要 10 美元。",
-      "caption": "服务和价格均为示例虚构。"
+      "caption": "服务、商店和价格均为示例虚构。"
+    },
+    "marketFilm": {
+      "alt": "手机上的 Personal HQ：输入想要的钓鱼商店模板，市场列出十个模板，价格 2 到 10 美元，所选商店的页面排在手机旁边。",
+      "shots": "en",
+      "hq": "Personal HQ",
+      "hqSub": "Managing the element",
+      "hint": "Find an element or a way…",
+      "find": "Find",
+      "ask": "Template of a fishing shop",
+      "today": "Today",
+      "tiles": [
+        [
+          "Plan",
+          "day by hour"
+        ],
+        [
+          "Tasks",
+          "on now"
+        ],
+        [
+          "Day map",
+          "where to go"
+        ]
+      ],
+      "talk": [
+        "Write freely, as you would to a real assistant: in your own words and in any order.",
+        "The agent sorts it into projects."
+      ],
+      "site": [
+        "Your site • App",
+        "the site and its building"
+      ],
+      "projects": [
+        "Projects",
+        "50 areas · 6 started"
+      ],
+      "found": "Marketplace · 10 templates",
+      "own": "Fractera design",
+      "shops": [
+        [
+          "Alpine Lake",
+          "trips and tackle"
+        ],
+        [
+          "Autumn Bite",
+          "a set for pike"
+        ],
+        [
+          "Ice Hole",
+          "augers, tents, clothes"
+        ],
+        [
+          "Stream",
+          "fly fishing on rivers"
+        ],
+        [
+          "Trophy",
+          "the big catch club"
+        ],
+        [
+          "Tackle 24",
+          "stock and delivery"
+        ],
+        [
+          "Daybreak",
+          "morning trips"
+        ],
+        [
+          "Canoe",
+          "boat rental"
+        ],
+        [
+          "Quiet Shore",
+          "for a long quiet day"
+        ],
+        [
+          "Campfire",
+          "an overnight trip"
+        ]
+      ],
+      "money": "${n}"
     },
     "talk": {
       "kicker": "模型与思考强度",

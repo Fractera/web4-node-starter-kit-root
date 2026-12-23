@@ -15,7 +15,8 @@ import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import h from "./home.module.css"
-import m from "./market.module.css"
+import m from "./market/market.module.css"
+import s from "./screens.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
   return (
@@ -64,15 +65,22 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   )
 }
 
-/** The marketplace of ready products (Roma to the core, Telegram 1604). Its picture is one huge shop icon by his word, until his own illustration comes: replace what stands inside `SceneStage`. */
-export function Market({ w }: { w: HomeWords }) {
+/** The marketplace of ready products (Roma to the core, Telegram 1604) with its film (1609, 1615): `market/`. Behind it a shopping centre of five storeys under a glass vault, drawn as the streets of London behind «planning the day». */
+export function Market({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, h.bgNight)} side="l">
-      <SceneStage fills caption={w.market.caption}>
-        <div data-block="hs572" className={m.shop} aria-hidden><Store strokeWidth={0.9} /></div>
-      </SceneStage>
-      <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
-    </StepScreen>
+    <section data-block="hs570" id="marketplace" className={cn(h.sec, s.screen, s.sl, m.band)}>
+      <div data-block="hs572" className={m.hall} aria-hidden>
+        <picture>
+          <source media="(max-width: 68rem)" srcSet="/home/market/mall-phone.avif" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/market/mall.avif" alt="" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div data-block="hs571" className={s.inner}>
+        <SceneStage fills caption={w.market.caption}><FilmScene film="market" lang={lang} words={w.marketFilm} control={w.architecture.board.control} /></SceneStage>
+        <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
+      </div>
+    </section>
   )
 }
 

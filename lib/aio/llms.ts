@@ -3,6 +3,7 @@ import { urlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
 import { homeWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/words'
+import { dayWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/words'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
@@ -69,10 +70,11 @@ export function buildLlmsTxt(lang: string): string {
   // What the node does — the new home's own words in every language (Roma, Telegram 1172, 1175): its lead, its step screens and its
   // honest comparison with Claude Duet, each fact as the page says it; nothing here that the page does not show.
   const w = homeWords(lang)
+  const day = dayWords(lang)
   const ru = lang === 'ru'
   const base = urlFor(lang, '').replace(/\/$/, '')
   out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
-  for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
+  for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
   out.push('')
   if (w.compare.title) {
     out.push(`## ${w.compare.title}`, '', ...w.compare.text.flatMap(p => [p, '']))

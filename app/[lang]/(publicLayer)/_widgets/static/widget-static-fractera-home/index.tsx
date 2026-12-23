@@ -4,6 +4,7 @@
 import "@fontsource-variable/geologica/wght.css"
 import { cn } from "@/lib/utils"
 import { Architecture } from "./architecture/first-screen"
+import { DayPlan } from "./day/scene"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
 import { Compare, Final, Questions, Steps, Yours } from "./sections-b"
@@ -21,6 +22,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Content w={w} />
       <Proactive lang={lang} w={w} />
       <Browser lang={lang} w={w} />
+      <DayPlan lang={lang} w={w} />
       <Talk lang={lang} w={w} />
       <Benefits w={w} />
       <Apps lang={lang} w={w} />

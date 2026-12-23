@@ -73,6 +73,11 @@ core's main agent through this repository while root's Claude account was at its
   45.6 seconds, over and over. Words: `home.browserFilm`; `public/home/browser/` (our own renders; the shop, brands and prices are invented). Made by `data/main-agent/browser-section/site/port.mjs`.
   Both films: `film.ts` is the clock (`seek(t)` draws any second), `markup.ts` the drawing. A change goes to the core's files, not here by hand; a change of a word asks for new still
   pictures (`FILM=clients|browser site/stills.mjs stills`).
+- `day/` — the screen «planning the day» (`#day-plan`; Roma to the core, Telegram 1599), after `#browser-use`, in Russian only: its photographs of the Personal HQ are Russian; another language needs
+  its own pictures, `tour.<lang>.json` and `day.<lang>.json`, then a line in `words.ts`. The scene «one day, three buttons» is the builder's (github.com/Fractera/day-three-buttons f1404e9), agreed with Roma, not
+  redrawn: a phone, three buttons, fifteen callouts, 53 seconds. `scene.tsx` — the server's markup with the first screen; `tour.client.tsx` — its life (before the eyes, pause, chapters, «reduce motion» stands on
+  a clear moment); `tour.ts`, `tour.css`, `tour.ru.json` — made from his file by the core's `data/main-agent/day-section/port.mjs`; `day.module.css` — the band and the layout. Unlike the two films it lives on a
+  phone too, one callout at a time, as he drew it. The lines «Пример данных» and «Фон: улицы Лондона, © OpenStreetMap» stay. Pictures: `public/home/day/`.
 - `apps-duo.tsx`, `apps-duo.module.css`, `apps-callout.client.tsx`, `apps-callout.module.css`, `apps-motion.client.tsx`, `apps-*.webp` — the screen «Two apps» (`Apps` in `sections-c.tsx`, after the benefits; Roma, Telegram 1228): Projects' second screen moved whole — two RealPhones, Projects' drawing callouts, its sky and its desktop motion; the right screen is the Personal HQ photographed from projects.fractera.ai (ru, and en for every other language). Words: `home.apps`.
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.

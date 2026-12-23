@@ -1,4 +1,5 @@
 import { markdown as faqMarkdown } from "@/components/sections/section-faq/markdown"
+import { dayWords } from "./day/words"
 import { homeWords, installWords, type StepWords } from "./words"
 
 // The home for machines (the page's Markdown copy `/<lang>/index.md`, `llms-full.txt`): the same sections in the same order, in the
@@ -8,6 +9,7 @@ const REPO = "https://github.com/Fractera/web4-node-starter-kit"
 export function markdown(lang: string): string {
   const w = homeWords(lang)
   const install = installWords(lang)
+  const day = dayWords(lang)
   const pairs = (items: [string, string][]) => items.flatMap(([t, x]) => [`- **${t}** ${x}`])
   const under = (sub?: string) => (sub ? [sub, ""] : [])
   const screen = (st: StepWords) => [`## ${st.title}`, "", ...under(st.sub), `### ${w.screens.how}`, "", st.how, "", `### ${w.screens.gain}`, "", st.gain, "", `${w.screens.example} ${st.recipe}`, ""]
@@ -19,7 +21,7 @@ export function markdown(lang: string): string {
     install.pcText, "",
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
     `[${install.github}](${REPO})`, "",
-    ...[w.matter, w.site, w.content, w.proactive, w.browser, w.talk].flatMap(screen),
+    ...[w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.talk].flatMap(screen),
     `## ${w.benefits.label}`, "", ...under(w.benefits.sub),
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),
     ...screen(w.apps), w.apps.caption ?? "", "",

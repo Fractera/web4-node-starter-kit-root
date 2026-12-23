@@ -1,0 +1,34 @@
+/* The screen «planning the day»: the builder's violet band with the streets of London behind the phone (day-three-buttons f1404e9), the words at the left as on every step screen, his row of three buttons
+   by the phone they turn: under it on a computer, over it in one column. The scene itself — tour.css. The stage is drawn on 759 px of height and grows with the wide column of the home (--home-pic) by a transform, so its own arithmetic stays the builder's. */
+.band { background: radial-gradient(80% 85% at 68% 46%, #2c1d78 0%, #1b1150 66%); }
+.city { position: absolute; inset: 0 0 0 33%; z-index: -1; pointer-events: none; background: radial-gradient(62% 62% at 52% 48%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.city img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.city picture { display: contents; }
+.inner { position: relative; margin: 0 auto; max-width: var(--home-w); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); }
+.side { min-width: 0; display: flex; flex-direction: column; }
+.keys { position: relative; z-index: 1; margin: -4px 0 0 calc(46px * var(--home-pic, 1)); }
+.stage { position: relative; min-width: 0; height: calc(759px * var(--home-pic, 1)); }
+.inner .stage > :global(.dt-stage) { width: calc(100% / var(--home-pic, 1)); transform: scale(var(--home-pic, 1)); transform-origin: 0 0; }
+
+.chapters { display: flex; flex-wrap: wrap; gap: 10px; }
+.chapter { position: relative; overflow: hidden; height: 48px; padding: 0 20px; border-radius: 14px; font-family: inherit; font-size: 16px; font-weight: 650; color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); cursor: pointer; }
+.chapter[aria-pressed="true"] { background: #fff; color: #1d1240; }
+.chapter:focus-visible, .key:focus-visible { outline: 2px solid #ffd9a4; outline-offset: 3px; }
+.chapter i { position: absolute; left: 0; bottom: 0; width: 0; height: 4px; background: #ff9a1f; }
+.note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #dcd8f3; opacity: 0.8; }
+
+.key { position: absolute; z-index: 9; right: 0; bottom: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.34); background: rgb(255 255 255 / 0.12); color: #fff; cursor: pointer; }
+.key svg { width: 17px; height: 17px; }
+
+@media (hover: none), (max-width: 68rem) {
+  .city { inset: 44% 0 0; -webkit-mask: linear-gradient(transparent 0, #000 16%, #000 90%, transparent); mask-composite: add; }
+  .inner { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  .keys { order: -1; margin: 0 0 1rem; }
+  .side { order: 2; width: 100%; max-width: 30rem; margin: 0 auto; }
+  .stage { height: auto; }
+  .inner .stage > :global(.dt-stage) { width: 100%; transform: none; margin-top: 8px; }
+  .chapters { flex-wrap: nowrap; }
+  .chapter { flex: 1; padding: 0 6px; font-size: 15px; }
+  .key { right: 4px; bottom: -6px; }
+}

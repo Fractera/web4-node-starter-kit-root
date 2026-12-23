@@ -171,3 +171,9 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   nine `_data/<lang>.json` and `words.ts`: no reader in `app`, `components`, `lib`, `scripts` since 1-44.
 - Proof: `prebuild` exit 0, `tsc` exit 0; each film H.264, 1124 × 1500, 24 frames a second, 1433 frames, 59.7 s, bt709; frames of every film looked at: the empty ground first, the words of its own language, the finished board last.
 - Not checked: the player on the page with these eight files and the live address: the core looks after the release.
+
+### 1-50 A new section: planning the day · Pass: main · by the core's main agent
+- Roma to the core, 1599 (2026-12-23, 16:40 UTC): the builder's section «one day, three buttons» goes into the Russian home after «the agent in the browser»; the heading is his, the words are his thoughts through humanizer.
+- «Теория множеств Уилкинсона» of his dictation is the multiple resource theory of Christopher Wickens: so geochron.fractera.ai says it («по теории Уикенса видит, что можно делать одновременно»).
+- Done: `day/` of the home's widget (its README line says how), `public/home/day/`, the machine copy and `llms.txt` in Russian. The three buttons stand by the phone: under it on a computer, over it on a phone.
+- Seen in a build of the section alone at 1440, 1920, 390 and with «reduce motion»: plays, each button, pause, stands out of the eyes, no sideways scroll, no errors.

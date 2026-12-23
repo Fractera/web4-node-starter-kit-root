@@ -5,6 +5,7 @@ import "@fontsource-variable/shantell-sans/wght.css"
 import type { ReactNode } from "react"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { Back, type BackName } from "./back"
 import { GoldLine } from "./gold-line"
 import { Whole } from "./whole"
 import type { HomeWords, StepWords } from "./words"
@@ -55,12 +56,13 @@ export function SceneStage({ caption, fills = false, children }: { caption?: str
 }
 
 /** `addr` — the highlight addresses of the section and of its grid (`data-block`). */
-type Screen = { id: string; addr: [section: string, inner: string]; band: string; side: "l" | "r"; children: ReactNode }
+type Screen = { id: string; addr: [section: string, inner: string]; band: string; side: "l" | "r"; back?: BackName; children: ReactNode }
 
-/** One step screen: a band of the home, Projects' grid inside, the picture on the left («l») or on the right («r»). */
-export function StepScreen({ id, addr, band, side, children }: Screen) {
+/** One step screen: a band of the home, Projects' grid inside, the picture on the left («l») or on the right («r»), `back` — the drawing behind it. */
+export function StepScreen({ id, addr, band, side, back, children }: Screen) {
   return (
     <section data-block={addr[0]} id={id} className={cn(band, s.screen, side === "l" ? s.sl : s.sr)}>
+      {back ? <Back name={back} /> : null}
       <div data-block={addr[1]} className={s.inner}>{children}</div>
     </section>
   )

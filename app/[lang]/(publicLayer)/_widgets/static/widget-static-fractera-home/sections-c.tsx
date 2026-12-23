@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
 import { AppsMotion } from "./apps-motion.client"
+import { backBand } from "./back"
 import { Cherry } from "./cherry"
 import { FilmScene } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
@@ -15,12 +16,10 @@ import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import h from "./home.module.css"
-import m from "./market/market.module.css"
-import s from "./screens.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="matter" addr={["hs200", "hs201"]} band={cn(h.sec, h.bgViolet)} side="l">
+    <StepScreen id="matter" addr={["hs200", "hs201"]} band={cn(h.sec, backBand("l"))} side="l" back="street">
       <SceneStage caption={w.matter.caption}><AnatomyScene lang={lang} /></SceneStage>
       <Copy labels={w.screens} step={w.matter} icon={<FileText />} />
     </StepScreen>
@@ -29,7 +28,7 @@ export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
 
 export function Site({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, h.bgNight)} side="r">
+    <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, backBand("r"))} side="r" back="crawl">
       <Copy labels={w.screens} step={w.site} icon={<Store />} />
       <SceneStage><Cherry lang={lang} /></SceneStage>
     </StepScreen>
@@ -38,7 +37,7 @@ export function Site({ lang, w }: { lang: string; w: HomeWords }) {
 
 export function Content({ w }: { w: HomeWords }) {
   return (
-    <StepScreen id="content" addr={["hs400", "hs401"]} band={cn(h.sec, h.bgViolet)} side="l">
+    <StepScreen id="content" addr={["hs400", "hs401"]} band={cn(h.sec, backBand("l"))} side="l" back="studio">
       <SceneStage><Studio w={w.studio} /></SceneStage>
       <Copy labels={w.screens} step={w.content} icon={<Clapperboard />} />
     </StepScreen>
@@ -48,7 +47,7 @@ export function Content({ w }: { w: HomeWords }) {
 /** Sales and the talk with clients (Roma to the core, Telegram 1476) with its film (1495, 1519): `clients/`. */
 export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, h.bgNight)} side="r">
+    <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, backBand("r"))} side="r" back="flow">
       <Copy labels={w.screens} step={w.proactive} icon={<Handshake />} />
       <SceneStage fills caption={w.proactive.caption}><FilmScene film="clients" lang={lang} words={w.clientsFilm} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>
@@ -58,7 +57,7 @@ export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
 /** The agent in the browser (Roma to the core, Telegram 1529) with its film (1540, 1571): `browser/`. */
 export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, h.bgViolet)} side="l">
+    <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, backBand("l"))} side="l" back="line">
       <SceneStage fills caption={w.browser.caption}><FilmScene film="browser" lang={lang} words={w.browserFilm} control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
     </StepScreen>
@@ -68,19 +67,10 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
 /** The marketplace of ready products (Roma to the core, Telegram 1604) with its film (1609, 1615): `market/`. Behind it a shopping centre of five storeys under a glass vault, drawn as the streets of London behind «planning the day». */
 export function Market({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <section data-block="hs570" id="marketplace" className={cn(h.sec, s.screen, s.sl, m.band)}>
-      <div data-block="hs572" className={m.hall} aria-hidden>
-        <picture>
-          <source media="(max-width: 68rem)" srcSet="/home/market/mall-phone.avif" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/market/mall.avif" alt="" loading="lazy" decoding="async" />
-        </picture>
-      </div>
-      <div data-block="hs571" className={s.inner}>
-        <SceneStage fills caption={w.market.caption}><FilmScene film="market" lang={lang} words={w.marketFilm} control={w.architecture.board.control} /></SceneStage>
-        <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
-      </div>
-    </section>
+    <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, backBand("l"))} side="l" back="mall">
+      <SceneStage fills caption={w.market.caption}><FilmScene film="market" lang={lang} words={w.marketFilm} control={w.architecture.board.control} /></SceneStage>
+      <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
+    </StepScreen>
   )
 }
 

@@ -19,7 +19,8 @@ function withPictures<T>(scenario: unknown, folder: string): T {
 
 /** «What a matter is made of»: the card turns, opens into its layers, its two buttons open the artifact and the matter's own chat. */
 export function AnatomyScene({ lang }: { lang: string }) {
-  const scenario = useMemo(() => withPictures<AnatomyScenario>(lang === "ru" ? anatomyRu : anatomyEn, "fractera-anatomy"), [lang])
+  // the flat Sagrada behind the cards gave its place to the street behind the whole screen (Roma to the core, 1638: `back="street"`)
+  const scenario = useMemo(() => ({ ...withPictures<AnatomyScenario>(lang === "ru" ? anatomyRu : anatomyEn, "fractera-anatomy"), backdrop: undefined }), [lang])
   return <FilmAnatomy scenario={scenario} />
 }
 

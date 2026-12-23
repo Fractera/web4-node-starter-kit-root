@@ -9,6 +9,8 @@ the section: «Только кнопки лишние … делаешь сек�
 width; the H2 and every size were already the neighbours' (measured: 47.5 / 20.8 / 16.5 / 17.5 px). `home.architecture.ui` (brand, grows, get) stays in the nine data files and in `words.ts` on purpose: the live old code still
 reads it. TAKE IT OUT with the eight films, after this release is live. The release is this commit now, not d0c92e0.
 
+**From 2026-12-23, 14:20 CET, you work on Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
+
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
 of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is d0c92e0 (the
 change itself is 463e528; what stands after it are records only), on GitHub, told to the core at 13:43 CET («the release is ready»); the core's last look: `from-core/shots-22/look.md`, nothing to redo. The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the

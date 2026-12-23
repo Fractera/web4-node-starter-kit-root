@@ -1,7 +1,7 @@
 // @local — the place of the motherboard on the screen «Architecture». Until 2026-12-23 the board was live HTML of 1539 elements, the heaviest thing on
 // the page (Roma to the core, Telegram 1464, 1468: this one scene becomes a video, every other one stays live). Its source and the way to record it
-// again — `development-docs/home-board/`. A computer with a mouse gets the film that begins from the empty ground (1473: no picture that comes, goes
-// and comes again); a phone, a touch screen, «reduce motion», a page without a script and a film that did not load get the finished board as a picture.
+// again — `development-docs/home-board/`. A computer with a mouse gets the film that begins with the bare board lying in its place (1645: no empty screen);
+// `<lang>-first.webp` is that very frame of the film, it stands there from the first byte until the film moves, so nothing is seen to change (1473); a phone, a touch screen, «reduce motion», a page without a script and a film that did not load get the finished board as a picture.
 import { StaticImage } from "@/components/media/static-image.server"
 import type { BoardWords } from "../words"
 import { FilmPlayer } from "./film-player.client"
@@ -23,6 +23,7 @@ export function BoardFilm({ lang, words }: { lang: string; words: BoardWords }) 
   const all = Object.values(words.notes).map((n) => n.name)
   return (
     <FilmPlayer lang={lang} words={words.control}>
+      <StaticImage src={`/home/board/${lang}-first.webp`} alt="" sizes="52vw" className={f.first} />
       <div data-block="bf001" data-board-still className={f.still}>
         <StaticImage src={`/home/board/${lang}.webp`} alt={`${words.control.steps.board}: ${all.join(", ")}`} sizes="(max-width: 40rem) 110vw, (max-width: 68rem) 104vw, 52vw" className={f.picture} />
         <div data-block="bf002" data-names aria-hidden className={f.names}>
@@ -34,7 +35,7 @@ export function BoardFilm({ lang, words }: { lang: string; words: BoardWords }) 
           {NAMES.map(({ at, name }) => <div data-block="bf003" key={at} className={f.name} style={{ left: u(name[0]), top: u(name[1]) }}>{words.notes[at]?.name}</div>)}
         </div>
       </div>
-      <noscript><style dangerouslySetInnerHTML={{ __html: "[data-board-still]{display:block!important}" }} /></noscript>
+      <noscript><style dangerouslySetInnerHTML={{ __html: "[data-board-still]{display:block!important}[src*='-first.webp']{display:none!important}" }} /></noscript>
     </FilmPlayer>
   )
 }

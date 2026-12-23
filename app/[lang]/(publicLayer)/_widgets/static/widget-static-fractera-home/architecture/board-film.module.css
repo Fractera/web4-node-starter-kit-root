@@ -2,7 +2,7 @@
    recording, 750 × 1000 from the corner of the section. What the box shows lies on the section's own ground, drawn there to the pixel by the same rules
    (hero.module.css), so nobody sees a rectangle; the thin fade of its edges takes the last trace of the codec away. */
 .stage { position: relative; width: calc(720 * var(--u)); height: calc(900 * var(--u)); pointer-events: none; }
-.picture, .film { position: absolute; left: calc(-30 * var(--u)); top: calc(-70 * var(--u)); width: calc(750 * var(--u)); height: calc(1000 * var(--u)); max-width: none; object-fit: fill; }
+.picture, .film, .first { position: absolute; left: calc(-30 * var(--u)); top: calc(-70 * var(--u)); width: calc(750 * var(--u)); height: calc(1000 * var(--u)); max-width: none; object-fit: fill; }
 
 /* the finished board */
 .still { position: absolute; inset: 0; transition: opacity 0.4s ease; }
@@ -12,18 +12,24 @@
 .lines circle { fill: #ffd9a4; stroke: rgb(5 7 22 / 0.6); stroke-width: 2.6; }
 .name { position: absolute; translate: 0 -100%; padding: 0 0 calc(5 * var(--u)) calc(14 * var(--u)); border-bottom: calc(2.4 * var(--u)) solid #ffd9a4; font-size: calc(29 * var(--u)); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; white-space: nowrap; color: #ffd9a4; text-shadow: 0 0 calc(12 * var(--u)) rgb(5 7 22 / 0.9); }
 
-/* the film: nothing is seen of it before its first frame, and its first frame is the empty ground. The scene was drawn inside the stage, which begins 30
+/* the film and its first frame as a picture, the bare board: the picture stands there until the film is seen over it, and the film begins with the same frame. The scene was drawn inside the stage, which begins 30
    units from the left edge of the box: the fade begins there, so the field of laptops ends softly and the first letter of a gold name is still whole. */
-.film { opacity: 0; transition: opacity 0.4s ease;
+.film { opacity: 0; transition: opacity 0.4s ease; }
+.first { display: none; }
+.film, .first {
   -webkit-mask-image: linear-gradient(90deg, transparent calc(28 * var(--u)), #000 calc(56 * var(--u)), #000 calc(736 * var(--u)), transparent), linear-gradient(transparent, #000 calc(48 * var(--u)), #000 calc(952 * var(--u)), transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent calc(28 * var(--u)), #000 calc(56 * var(--u)), #000 calc(736 * var(--u)), transparent), linear-gradient(transparent, #000 calc(48 * var(--u)), #000 calc(952 * var(--u)), transparent); mask-composite: intersect; }
 .film[data-on] { opacity: 1; }
-/* «again»: what stands there gives way to the empty ground first, then the film begins */
+/* once the film covers it, the picture goes: the soft edge of the film would show it through */
+.stage:has(.film[data-on]):not([data-leave]) .first { visibility: hidden; transition: visibility 0s 0.45s; }
+/* «again»: what stands there gives way to the bare board first, then the film begins */
 .stage[data-leave] .still, .stage[data-leave] .film { opacity: 0; }
 
 /* A computer with a mouse whose person allows motion: the picture is hidden by the style itself, from the first byte, so the finished board never
    stands there before the film (Roma, 1473). It comes back only by `data-still`: the film did not load, may not play, or has ended far from the eyes. */
 @media (hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .first { display: block; }
+  .stage[data-still]:not([data-leave]) .first { display: none; }
   .still { display: none; }
   .stage[data-still] .still { display: block; }
 }

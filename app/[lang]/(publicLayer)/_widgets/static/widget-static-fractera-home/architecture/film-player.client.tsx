@@ -1,6 +1,6 @@
 "use client"
-// @local — the player of the motherboard's film (Roma to the core, Telegram 1464, 1473). A computer with a mouse whose person allows motion: the place
-// is empty until the film begins on its own empty first frame; it begins when the board is before the eyes and the page rests, stands still out of
+// @local — the player of the motherboard's film (Roma to the core, Telegram 1464, 1473). A computer with a mouse whose person allows motion: the bare
+// board, the first frame of the film as a picture, stands there until the film moves on from it (1645); it begins when the board is before the eyes and the page rests, stands still out of
 // the eyes, in a hidden tab and under the visitor's own pause, goes on from the same second and stops on its last frame, the finished board. Nothing
 // is fetched before the section is one window away; a paused film keeps its file, or it would blink on the way back. Once the film is over and two
 // windows away, the same finished board as a picture takes its place and the file goes. A film that cannot come or play gives its place to the picture.
@@ -63,7 +63,7 @@ export function FilmPlayer({ lang, words, children }: { lang: string; words: Con
       if (!focus || document.hidden || held) { if (!v.paused) v.pause() }
       else if (v.paused && !done && !rolling) play()
     }
-    /** From the empty ground: what stands there gives way softly first. */
+    /** From the bare board: what stands there gives way to it softly first. */
     const begin = () => {
       held = done = false
       window.clearTimeout(leave)
@@ -115,7 +115,7 @@ export function FilmPlayer({ lang, words, children }: { lang: string; words: Con
     let away = false
     const far = new IntersectionObserver(([e]) => {
       away = !e?.isIntersecting
-      const picture = box.querySelector("img")
+      const picture = box.querySelector<HTMLImageElement>("[data-board-still] img")
       if (!away || !done || !picture || !v.getAttribute("src")) return
       picture.loading = "eager"
       picture.decode().then(() => { if (away && done && v.getAttribute("src")) { setStill(true); drop() } }, () => {})

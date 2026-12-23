@@ -18,8 +18,10 @@ section: `architecture/hero.module.css` draws the same ground around the film as
 1. The page for the recorder (this element's own tool, outside the repository): `TO=scene node <SERVICE_DATA_DIR>/draft-tools/one.mjs <lang> --scene`, the pictures from
    `pictures/` beside it in `draft-tools/scene/home/board/`, then `TO=scene PORT=<port> node …/serve-one.mjs 28800`.
 2. The core records it frame by frame (`npm run ask-core`): a window of 1440 × 1060, the box x 690, y 0, 750 × 1000 of `#architecture`, 24 frames a second.
-   - `<lang>.mp4`: H.264, 1124 × 1500, a key frame every second, `faststart`, bt709 converted and tagged. It begins with the bare ground, keeps the seconds of
-     `film.ts` and ends on the finished board with its names, 59.7 s.
+   - `<lang>.mp4`: H.264, 1124 × 1500, a key frame every second, `faststart`, bt709 converted and tagged. It begins with the bare board lying in
+     its place (Roma, 1645: no empty screen), stands half a second, then runs as `film.ts` from second 2.9 and ends on the finished board with its names, 57.3 s.
+   - `<lang>-first.webp`: that first frame, taken out of the film of the same language (English and Chinese were recorded two pixels aside); the page shows it until
+     the film moves. The cut itself — the core's `data/main-agent/eyes-scripts/board-cut.sh`, without encoding the film anew.
    - `<lang>.webp`: the finished board, 1125 × 1500, a transparent ground, without the gold names: the page draws the three names over it in HTML.
 3. The files go to `public/home/board/`.
 

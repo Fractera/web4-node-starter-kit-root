@@ -59,10 +59,10 @@ core's main agent through this repository while root's Claude account was at its
 - `architecture/` — the screen «Architecture» right under the marketplace screen (since 1604) (Roma, Telegram 195, 205, 206; its heading, line and paragraphs of
   2026-12-23, to the core 1470, 1471): the words on the left by the parts of every other screen (`Telling` of `screens.tsx`), the motherboard on the right as a film of one
   minute. `first-screen.tsx` — the entrance; `board-film.tsx` — the place of the board and the finished board as a picture with its three gold names in HTML;
-  `film-player.client.tsx` — the player; `hero.module.css` — the two halves and the ground, the same as inside the film. The film begins from the empty ground, never with a
-  picture before it (1473); it plays while the board is before the eyes, stands still elsewhere and goes on from the same second; one round button under it: pause, go on, again. A
+  `film-player.client.tsx` — the player; `hero.module.css` — the two halves and the ground, the same as inside the film. The film begins with the bare board lying in its
+  place (1645), and the same frame stands there as a picture until the film moves, so the place is never empty and nothing is seen to change (1473); it plays while the board is before the eyes, stands still elsewhere and goes on from the same second; one round button under it: pause, go on, again. A
   phone, a touch screen, «reduce motion», a page without a script and a film that did not come get the picture; a phone has the names as a list. Files:
-  `public/home/board/<lang>.mp4`, `<lang>.webp`. The scene it is recorded from and how to record it again — `development-docs/home-board/`. Words: `home.architecture`
+  `public/home/board/<lang>.mp4`, `<lang>-first.webp`, `<lang>.webp`. The scene it is recorded from and how to record it again — `development-docs/home-board/`. Words: `home.architecture`
   (`notes[…].name` are the gold names, their `text` is for the machine copy; the rest of `board` is seen in the film: a change asks for a new recording).
 - `film-stage/` — the stage of the home's live films (Roma to the core, Telegram 1469: never a video): `films.ts` — which films there are; `scene.tsx` — two still pictures from the
   server, the browser takes one; `player.client.tsx` — a computer with a mouse and motion loads the film one window away, plays it before the eyes, stands elsewhere and goes on from the

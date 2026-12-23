@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Perché i tuoi dati restano tuoi",
+      "label": "Computer o server",
       "title": "IA self-hosted sul tuo computer o server",
       "sub": "Il tuo agente vive con te.",
-      "lead": "La maggior parte degli assistenti IA gira nel cloud della propria azienda. Fractera gira a casa tua: il computer di casa o un server che affitti.",
-      "items": [
+      "lead": "Fractera gira sul computer di casa e su un server in affitto. Ognuno ha i suoi vantaggi, eccoli fianco a fianco.",
+      "places": [
+        "Computer di casa",
+        "Server dedicato"
+      ],
+      "marks": [
+        "più",
+        "meno"
+      ],
+      "rows": [
         [
-          "Codice aperto.",
-          "Chiunque può verificare cosa fa."
+          "Prezzo",
+          "home",
+          "Gratis: il computer ce l'hai già",
+          "Un affitto ogni mese"
         ],
         [
-          "Chiede prima.",
-          "Niente viene pagato, pubblicato o inviato senza il tuo sì."
+          "Memoria",
+          "home",
+          "Facile da aggiungere: compri un altro modulo e via",
+          "Più memoria, piano più caro"
         ],
         [
-          "Le tue chiavi.",
-          "Account IA e password restano a te."
+          "Disco",
+          "home",
+          "Facile da aggiungere: ne colleghi un altro",
+          "Lo spazio dipende dal piano"
         ],
         [
-          "La tua memoria.",
-          "Guarda cosa ricorda. Modifica o cancella quando vuoi."
+          "Privacy",
+          "home",
+          "Assoluta: i tuoi file e la memoria dell'agente restano a casa",
+          "I dati sono su una macchina del provider"
+        ],
+        [
+          "Orario",
+          "server",
+          "Finché il computer è acceso",
+          "Giorno e notte, sette giorni su sette"
+        ],
+        [
+          "Attacchi informatici",
+          "server",
+          "I tuoi file personali sono accanto all'agente",
+          "Un server resiste meglio e non contiene file personali"
+        ],
+        [
+          "Hardware",
+          "server",
+          "I compiti grandi chiedono un computer potente",
+          "Nessun computer costoso da comprare"
+        ],
+        [
+          "Sandbox",
+          "server",
+          "Un solo ambiente per tutti i microservizi",
+          "Ogni microservizio ha la sua"
         ]
-      ]
+      ],
+      "end": "Inizia da casa e avvia un server quando ti serve: sul tuo computer non devi cambiare nulla."
     },
     "compare": {
       "kicker": "Un confronto onesto",

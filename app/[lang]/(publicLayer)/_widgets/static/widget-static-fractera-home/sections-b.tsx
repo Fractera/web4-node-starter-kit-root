@@ -1,7 +1,7 @@
-// @local — sections 5–9 of the home (Roma, Telegram 1078): «How it works», «Why your data stays yours», «Comparison», «FAQ», the final
+// @local — sections of the home (Roma, Telegram 1078): «How it works», «Comparison» («home computer or server» — home-or-server.tsx), «FAQ», the final
 // call. The questions are root's own section «section-faq», whole (its FAQPage markup is the machine's copy of the same words); the
 // comparison is Projects' honest comparison with Claude Duet (Roma, Telegram 1175), in place of the old table.
-import { Brain, Code2, Equal, Hand, KeyRound, Minus, Plus, Scale } from "lucide-react"
+import { Equal, Minus, Plus, Scale } from "lucide-react"
 import { Faq } from "@/components/sections/section-faq"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { H2, H3, P } from "@/components/ui/typography"
@@ -13,8 +13,6 @@ import { Whole } from "./whole"
 import { installWords, type HomeWords } from "./words"
 import c from "./compare.module.css"
 import s from "./home.module.css"
-
-const YOURS_ICONS = [Code2, Hand, KeyRound, Brain]
 
 export function Steps({ w }: { w: HomeWords }) {
   const S = w.steps
@@ -37,35 +35,6 @@ export function Steps({ w }: { w: HomeWords }) {
               </li>
             ))}
           </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function Yours({ w }: { w: HomeWords }) {
-  const Y = w.yours
-  return (
-    <section data-block="hm600" id="your-data" className={cn(s.sec, s.bgNight)}>
-      <div data-block="hm601" className={cn(s.inner, s.split)}>
-        <Duo words={w.duo} />
-        <div data-block="hm602" className={s.copy}>
-          <p data-block="hm603" className={s.kick}>{Y.label}</p>
-          <H2 data-block="hm604" className={s.h2}><Whole text={Y.title} /></H2>
-          <GoldLine text={Y.sub} />
-          <P data-block="hm605" className={s.lead}>{Y.lead}</P>
-          <div data-block="hm606" className={s.grid2}>
-            {Y.items.map(([title, text], i) => {
-              const Icon = YOURS_ICONS[i % YOURS_ICONS.length]
-              return (
-                <div data-block="hm607" key={title} className={s.cell}>
-                  <span data-block="hm608" aria-hidden className={s.icon}><Icon /></span>
-                  <H3 data-block="hm609" className={s.h3}>{title}</H3>
-                  <P data-block="hm610" className={s.text}>{text}</P>
-                </div>
-              )
-            })}
-          </div>
         </div>
       </div>
     </section>

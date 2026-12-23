@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Por que seus dados continuam seus",
+      "label": "Computador ou servidor",
       "title": "IA auto-hospedada no seu próprio computador ou servidor",
       "sub": "Seu agente mora com você.",
-      "lead": "A maioria dos assistentes de IA roda na nuvem da própria empresa. A Fractera roda na sua casa: no computador de casa ou num servidor que você aluga.",
-      "items": [
+      "lead": "A Fractera roda no computador de casa e num servidor alugado. Cada opção tem seus pontos fortes, aqui estão lado a lado.",
+      "places": [
+        "Computador de casa",
+        "Servidor dedicado"
+      ],
+      "marks": [
+        "mais",
+        "menos"
+      ],
+      "rows": [
         [
-          "Código aberto.",
-          "Qualquer pessoa pode conferir o que ele faz."
+          "Preço",
+          "home",
+          "Grátis: o computador você já tem",
+          "Aluguel todo mês"
         ],
         [
-          "Pergunta antes.",
-          "Nada é pago, publicado ou enviado sem o seu sim."
+          "Memória",
+          "home",
+          "Fácil de aumentar: compre mais um pente e pronto",
+          "Mais memória, plano mais caro"
         ],
         [
-          "Suas chaves.",
-          "Contas de IA e senhas ficam com você."
+          "Disco",
+          "home",
+          "Fácil de aumentar: conecte mais um",
+          "O tamanho depende do plano"
         ],
         [
-          "Sua memória.",
-          "Veja o que ele lembra. Edite ou apague quando quiser."
+          "Privacidade",
+          "home",
+          "Absoluta: seus arquivos e a memória do agente ficam em casa",
+          "Os dados ficam numa máquina da hospedagem"
+        ],
+        [
+          "Horário",
+          "server",
+          "Enquanto o computador está ligado",
+          "Dia e noite, sete dias por semana"
+        ],
+        [
+          "Ciberataques",
+          "server",
+          "Seus arquivos pessoais ficam ao lado do agente",
+          "Um servidor resiste melhor e não tem arquivos pessoais"
+        ],
+        [
+          "Equipamento",
+          "server",
+          "Tarefas grandes pedem um computador potente",
+          "Não é preciso comprar um computador caro"
+        ],
+        [
+          "Sandbox",
+          "server",
+          "Um só ambiente para todos os microsserviços",
+          "Cada microsserviço tem o seu"
         ]
-      ]
+      ],
+      "end": "Comece em casa e ligue um servidor quando precisar: nada muda no seu computador."
     },
     "compare": {
       "kicker": "Uma comparação honesta",

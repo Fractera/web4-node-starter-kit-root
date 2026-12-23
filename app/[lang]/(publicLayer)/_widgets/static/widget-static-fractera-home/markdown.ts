@@ -39,7 +39,9 @@ export function markdown(lang: string): string {
     ...w.steps.items.map(([t, x], i) => `${i + 1}. **${t}** ${x}`), "",
     `## ${w.yours.title}`, "", ...under(w.yours.sub),
     w.yours.lead, "",
-    ...pairs(w.yours.items), "",
+    `| | ${w.yours.places.join(" | ")} |`, "|---|---|---|",
+    ...w.yours.rows.map(([what, winner, home, server]) => `| ${what} | ${winner === "home" ? "+" : "−"} ${home} | ${winner === "server" ? "+" : "−"} ${server} |`), "",
+    w.yours.end, "",
     `## ${w.compare.title}`, "",
     ...w.compare.text.flatMap((p) => [p, ""]),
     ...[w.compare.duet, w.compare.both, w.compare.ours].flatMap((c) => [

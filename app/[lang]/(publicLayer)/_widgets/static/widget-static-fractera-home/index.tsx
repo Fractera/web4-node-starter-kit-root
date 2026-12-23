@@ -7,7 +7,8 @@ import { Architecture } from "./architecture/first-screen"
 import { DayPlan } from "./day/scene"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
-import { Compare, Final, Questions, Steps, Yours } from "./sections-b"
+import { HomeOrServer } from "./home-or-server"
+import { Compare, Final, Questions, Steps } from "./sections-b"
 import { Apps, Browser, Content, Market, Matter, Proactive, Site, Talk } from "./sections-c"
 import { homeWords } from "./words"
 import s from "./home.module.css"
@@ -31,7 +32,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Rhythm w={w} />
       <Does w={w} />
       <Steps w={w} />
-      <Yours w={w} />
+      <HomeOrServer w={w} />
       <Compare w={w} />
       <Questions w={w} />
       <Final lang={lang} w={w} />

@@ -204,3 +204,8 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - `sales` behind `#proactive` on the Russian home; its papers carry Russian words, so the other eight languages keep the wordless `flow`, recoloured.
 - A car maker's sign on two stands of the robot line and a payment sign on a form are painted over.
 - The sources are 1280 × 720, the size Telegram keeps for a photo; bigger ones replace them without a change in the code.
+
+### 1-56 Home computer or dedicated server · Pass: main · by the core's main agent
+- Roma to the core, 1671 (2026-12-23): his server room behind the section about the computer and the server, no phones, a table of pluses and minuses instead. The home computer: free, memory and disk are easy to add, absolute privacy. The server: around the clock, holds up better against attacks, no expensive computer to buy, a sandbox for every microservice.
+- All ten backgrounds are evened out to one brightness (Roma, 1676: a recognisable style, about the same brightness).
+- Done: `home-or-server.tsx`, `home.yours` in nine languages (the heading and the gold line stay, the four cards left), the same table in the machine copy.

@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Por qué tus datos siguen siendo tuyos",
+      "label": "Ordenador o servidor",
       "title": "IA autoalojada en tu propio ordenador o servidor",
       "sub": "Tu agente vive contigo.",
-      "lead": "La mayoría de los asistentes de IA funcionan en la nube de su empresa. Fractera funciona en la tuya: tu ordenador de casa o un servidor que alquilas.",
-      "items": [
+      "lead": "Fractera funciona en tu ordenador de casa y en un servidor alquilado. Cada opción tiene sus ventajas, aquí están lado a lado.",
+      "places": [
+        "Ordenador de casa",
+        "Servidor dedicado"
+      ],
+      "marks": [
+        "más",
+        "menos"
+      ],
+      "rows": [
         [
-          "Código abierto.",
-          "Cualquiera puede comprobar lo que hace."
+          "Precio",
+          "home",
+          "Gratis: el ordenador ya lo tienes",
+          "Alquiler cada mes"
         ],
         [
-          "Pregunta primero.",
-          "Nada se paga, se publica ni se envía sin tu sí."
+          "Memoria",
+          "home",
+          "Fácil de ampliar: compras otro módulo y listo",
+          "Más memoria, un plan más caro"
         ],
         [
-          "Tus claves.",
-          "Las cuentas de IA y las contraseñas se quedan contigo."
+          "Disco",
+          "home",
+          "Fácil de ampliar: conectas uno más",
+          "El tamaño depende del plan"
         ],
         [
-          "Tu memoria.",
-          "Mira lo que recuerda. Edítalo o bórralo cuando quieras."
+          "Privacidad",
+          "home",
+          "Absoluta: tus archivos y la memoria del agente se quedan en casa",
+          "Los datos están en una máquina del proveedor"
+        ],
+        [
+          "Horario",
+          "server",
+          "Mientras el ordenador está encendido",
+          "Día y noche, los siete días de la semana"
+        ],
+        [
+          "Ciberataques",
+          "server",
+          "Tus archivos personales están junto al agente",
+          "Un servidor resiste mejor y no guarda archivos personales"
+        ],
+        [
+          "Equipo",
+          "server",
+          "Las tareas grandes piden un ordenador potente",
+          "No hace falta comprar un ordenador caro"
+        ],
+        [
+          "Sandbox",
+          "server",
+          "Un solo entorno para todos los microservicios",
+          "Cada microservicio tiene el suyo"
         ]
-      ]
+      ],
+      "end": "Empieza en casa y lanza un servidor cuando lo necesites: en tu ordenador no hay que cambiar nada."
     },
     "compare": {
       "kicker": "Una comparación honesta",

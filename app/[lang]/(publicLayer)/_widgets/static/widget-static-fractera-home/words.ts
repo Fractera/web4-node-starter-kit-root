@@ -48,7 +48,8 @@ export type HomeWords = {
   }
   does: { label: string; sub?: string; items: string[] }
   steps: { label: string; title: string; sub?: string; items: Pair[] }
-  yours: { label: string; title: string; sub?: string; lead: string; items: Pair[] }
+  /** `rows`: what is compared, who wins the line, the words of the home computer, the words of the server; `marks` — «plus», «minus» for a screen reader. */
+  yours: { label: string; title: string; sub?: string; lead: string; places: string[]; marks: string[]; rows: string[][]; end: string }
   /** Projects' honest comparison with Claude Duet (Roma, Telegram 1175): two paragraphs, three columns of «+», «=» and «−», the source
    *  of the facts about Duet and the line on who owns what */
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
@@ -129,7 +130,7 @@ const EMPTY: HomeWords = {
   },
   does: { label: "", items: [] },
   steps: { label: "", title: "", items: [] },
-  yours: { label: "", title: "", lead: "", items: [] },
+  yours: { label: "", title: "", lead: "", places: [], marks: [], rows: [], end: "" },
   compare: { kicker: "", title: "", text: [], source: "", note: "", duet: COLUMN, both: COLUMN, ours: COLUMN },
   faq: { label: "", items: [] },
   final: { title: "", get: "" },

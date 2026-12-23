@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Why your data stays yours",
+      "label": "Computer or server",
       "title": "Self-hosted AI on your own computer or server",
       "sub": "Your agent lives with you.",
-      "lead": "Most AI assistants run in their company's cloud. Fractera runs on yours — your home computer, or a server you rent.",
-      "items": [
+      "lead": "Fractera runs on your home computer and on a server you rent. Each has its own strengths, here they are side by side.",
+      "places": [
+        "Home computer",
+        "Dedicated server"
+      ],
+      "marks": [
+        "plus",
+        "minus"
+      ],
+      "rows": [
         [
-          "Open code.",
-          "Anyone can check what it does."
+          "Price",
+          "home",
+          "Free: you already have the computer",
+          "Rent every month"
         ],
         [
-          "Asks first.",
-          "Nothing is paid, posted or sent without your yes."
+          "Memory",
+          "home",
+          "Easy to add: buy another stick and you are done",
+          "More memory, a pricier plan"
         ],
         [
-          "Your keys.",
-          "AI accounts and passwords stay with you."
+          "Storage",
+          "home",
+          "Easy to add: plug in one more drive",
+          "The size depends on the plan"
         ],
         [
-          "Your memory.",
-          "See what it remembers. Edit or delete anytime."
+          "Privacy",
+          "home",
+          "Absolute: your files and the agent's memory stay at home",
+          "Your data sits on a hosting machine"
+        ],
+        [
+          "Working hours",
+          "server",
+          "While the computer is on",
+          "Around the clock, seven days a week"
+        ],
+        [
+          "Cyberattacks",
+          "server",
+          "Your personal files sit next to the agent",
+          "A server holds up better, and it has no personal files"
+        ],
+        [
+          "Hardware",
+          "server",
+          "Big tasks need a powerful computer",
+          "No expensive computer to buy"
+        ],
+        [
+          "Sandbox",
+          "server",
+          "One environment for all microservices",
+          "Every microservice has its own"
         ]
-      ]
+      ],
+      "end": "Start at home and launch a server when you need one: nothing has to change on your computer."
     },
     "compare": {
       "kicker": "An honest comparison",

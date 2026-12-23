@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Pourquoi vos données restent à vous",
+      "label": "Ordinateur ou serveur",
       "title": "Une IA auto-hébergée sur votre ordinateur ou votre serveur",
       "sub": "Votre agent vit chez vous.",
-      "lead": "La plupart des assistants IA tournent dans le cloud de leur entreprise. Fractera tourne chez vous : votre ordinateur à la maison ou un serveur que vous louez.",
-      "items": [
+      "lead": "Fractera tourne sur votre ordinateur à la maison comme sur un serveur loué. Chacun a ses atouts, les voici côte à côte.",
+      "places": [
+        "Ordinateur à la maison",
+        "Serveur dédié"
+      ],
+      "marks": [
+        "plus",
+        "moins"
+      ],
+      "rows": [
         [
-          "Code ouvert.",
-          "Tout le monde peut vérifier ce qu'il fait."
+          "Prix",
+          "home",
+          "Gratuit : l'ordinateur, vous l'avez déjà",
+          "Une location chaque mois"
         ],
         [
-          "Il demande d'abord.",
-          "Rien n'est payé, publié ni envoyé sans votre oui."
+          "Mémoire",
+          "home",
+          "Facile à ajouter : une barrette de plus, et c'est fait",
+          "Plus de mémoire, un forfait plus cher"
         ],
         [
-          "Vos clés.",
-          "Les comptes d'IA et les mots de passe restent chez vous."
+          "Disque",
+          "home",
+          "Facile à ajouter : branchez-en un de plus",
+          "La taille dépend du forfait"
         ],
         [
-          "Votre mémoire.",
-          "Voyez ce qu'il retient. Modifiez ou supprimez à tout moment."
+          "Confidentialité",
+          "home",
+          "Absolue : vos fichiers et la mémoire de l'agent restent chez vous",
+          "Les données sont sur une machine de l'hébergeur"
+        ],
+        [
+          "Disponibilité",
+          "server",
+          "Tant que l'ordinateur est allumé",
+          "Jour et nuit, sept jours sur sept"
+        ],
+        [
+          "Cyberattaques",
+          "server",
+          "Vos fichiers personnels sont à côté de l'agent",
+          "Un serveur résiste mieux et n'a aucun fichier personnel"
+        ],
+        [
+          "Matériel",
+          "server",
+          "Les grosses tâches demandent un ordinateur puissant",
+          "Pas d'ordinateur coûteux à acheter"
+        ],
+        [
+          "Bac à sable",
+          "server",
+          "Un seul environnement pour tous les microservices",
+          "Chaque microservice a le sien"
         ]
-      ]
+      ],
+      "end": "Commencez à la maison et lancez un serveur quand vous en aurez besoin : rien ne change sur votre ordinateur."
     },
     "compare": {
       "kicker": "Une comparaison honnête",

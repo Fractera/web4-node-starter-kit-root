@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Warum deine Daten bei dir bleiben",
+      "label": "Computer oder Server",
       "title": "Selbst gehostete KI auf deinem eigenen Computer oder Server",
       "sub": "Dein Agent wohnt bei dir.",
-      "lead": "Die meisten KI-Assistenten laufen in der Cloud ihres Anbieters. Fractera läuft bei dir: auf deinem Computer zu Hause oder auf einem gemieteten Server.",
-      "items": [
+      "lead": "Fractera läuft auf deinem Computer zu Hause und auf einem gemieteten Server. Beide haben ihre Stärken, hier stehen sie nebeneinander.",
+      "places": [
+        "Computer zu Hause",
+        "Dedizierter Server"
+      ],
+      "marks": [
+        "Plus",
+        "Minus"
+      ],
+      "rows": [
         [
-          "Offener Code.",
-          "Jeder kann prüfen, was er tut."
+          "Preis",
+          "home",
+          "Kostenlos: Den Computer hast du schon",
+          "Miete jeden Monat"
         ],
         [
-          "Fragt zuerst.",
-          "Nichts wird bezahlt, veröffentlicht oder gesendet ohne dein Ja."
+          "Arbeitsspeicher",
+          "home",
+          "Leicht erweitert: Riegel kaufen, fertig",
+          "Mehr Speicher, teurerer Tarif"
         ],
         [
-          "Deine Schlüssel.",
-          "KI-Konten und Passwörter bleiben bei dir."
+          "Festplatte",
+          "home",
+          "Leicht erweitert: einfach eine weitere anschließen",
+          "Die Größe hängt vom Tarif ab"
         ],
         [
-          "Dein Gedächtnis.",
-          "Sieh, was er sich merkt. Bearbeite oder lösche es jederzeit."
+          "Privatsphäre",
+          "home",
+          "Absolut: Deine Dateien und das Gedächtnis des Agenten bleiben zu Hause",
+          "Die Daten liegen auf einem Rechner des Hosters"
+        ],
+        [
+          "Laufzeit",
+          "server",
+          "Solange der Computer an ist",
+          "Rund um die Uhr, sieben Tage die Woche"
+        ],
+        [
+          "Cyberangriffe",
+          "server",
+          "Neben dem Agenten liegen deine privaten Dateien",
+          "Ein Server hält mehr aus und hat keine privaten Dateien"
+        ],
+        [
+          "Hardware",
+          "server",
+          "Große Aufgaben brauchen einen starken Computer",
+          "Kein teurer Computer nötig"
+        ],
+        [
+          "Sandbox",
+          "server",
+          "Eine Umgebung für alle Microservices",
+          "Jeder Microservice hat seine eigene"
         ]
-      ]
+      ],
+      "end": "Fang zu Hause an und starte einen Server, wenn du ihn brauchst: An deinem Computer musst du dafür nichts ändern."
     },
     "compare": {
       "kicker": "Ein ehrlicher Vergleich",

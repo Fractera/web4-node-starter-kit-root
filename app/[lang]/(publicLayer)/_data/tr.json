@@ -698,28 +698,69 @@
       ]
     },
     "yours": {
-      "label": "Verileriniz neden sizde kalır",
+      "label": "Bilgisayar mı, sunucu mu",
       "title": "Kendi bilgisayarınızda ya da sunucunuzda barındırılan yapay zekâ",
       "sub": "Ajanınız sizinle yaşar.",
-      "lead": "Çoğu yapay zekâ asistanı kendi şirketinin bulutunda çalışır. Fractera ise sizin tarafınızda çalışır: evdeki bilgisayarınızda ya da kiraladığınız bir sunucuda.",
-      "items": [
+      "lead": "Fractera hem evdeki bilgisayarınızda hem de kiraladığınız bir sunucuda çalışır. İkisinin de güçlü yanları var, işte yan yana.",
+      "places": [
+        "Evdeki bilgisayar",
+        "Özel sunucu"
+      ],
+      "marks": [
+        "artı",
+        "eksi"
+      ],
+      "rows": [
         [
-          "Açık kod.",
-          "Ne yaptığını herkes kontrol edebilir."
+          "Fiyat",
+          "home",
+          "Ücretsiz: bilgisayarınız zaten var",
+          "Her ay kira"
         ],
         [
-          "Önce sorar.",
-          "Sizin onayınız olmadan hiçbir şey ödenmez, yayınlanmaz ya da gönderilmez."
+          "Bellek",
+          "home",
+          "Eklemesi kolay: bir modül daha alırsınız, tamam",
+          "Daha çok bellek, daha pahalı paket"
         ],
         [
-          "Anahtarlarınız.",
-          "Yapay zekâ hesapları ve parolalar sizde kalır."
+          "Disk",
+          "home",
+          "Eklemesi kolay: bir tane daha takarsınız",
+          "Boyut pakete bağlı"
         ],
         [
-          "Hafızanız.",
-          "Neyi hatırladığını görün. İstediğiniz zaman düzenleyin ya da silin."
+          "Gizlilik",
+          "home",
+          "Tam: dosyalarınız ve ajanın belleği evinizde kalır",
+          "Veriler barındırma şirketinin makinesinde durur"
+        ],
+        [
+          "Çalışma süresi",
+          "server",
+          "Bilgisayar açık olduğu sürece",
+          "Gece gündüz, haftanın yedi günü"
+        ],
+        [
+          "Siber saldırılar",
+          "server",
+          "Kişisel dosyalarınız ajanın yanında durur",
+          "Sunucu daha dayanıklıdır, üzerinde kişisel dosya yoktur"
+        ],
+        [
+          "Donanım",
+          "server",
+          "Büyük işler güçlü bir bilgisayar ister",
+          "Pahalı bir bilgisayar almanız gerekmez"
+        ],
+        [
+          "Korumalı alan",
+          "server",
+          "Tüm mikro hizmetler için tek ortam",
+          "Her mikro hizmetin kendi alanı var"
         ]
-      ]
+      ],
+      "end": "Evde başlayın, gerektiğinde sunucuyu çalıştırın: bilgisayarınızda hiçbir şeyi değiştirmeniz gerekmez."
     },
     "compare": {
       "kicker": "Dürüst bir karşılaştırma",

@@ -25,6 +25,8 @@ export type HomeWords = {
   /** the picture of `content` (Roma, Telegram 1261): the words of the clip on the top layer and the tags of the four layers */
   studio: { title: string; sub: string; text: string; subscribe: string; tags: [string, string, string, string] }
   proactive: StepWords
+  /** the agent in the browser (Roma, Telegram 1529), between the sales screen and «talk the way you like» */
+  browser: StepWords
   talk: StepWords
   /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
@@ -77,6 +79,7 @@ const EMPTY: HomeWords = {
   content: STEP,
   studio: { title: "", sub: "", text: "", subscribe: "", tags: ["", "", "", ""] },
   proactive: STEP,
+  browser: STEP,
   talk: STEP,
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },

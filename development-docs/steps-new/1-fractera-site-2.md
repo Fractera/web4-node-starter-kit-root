@@ -133,3 +133,10 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma to the core, 1489, verbatim in `current-step.md`: the badge «Fractera», the badge «Open source» and both buttons leave `#architecture`; the heading is of the second level, all sizes are those of the other sections.
 - Done, code only: `architecture/first-screen.tsx`, `hero.module.css` (the left edge counted from `.sec` and `.inner` of the neighbours), `landing.module.css` (the sheet of the badges and buttons is gone).
 - Left for the next release: `home.architecture.ui` in nine languages and in `words.ts` has no reader any more; the live old code needs it until the build.
+
+### 1-45 A new section: the agent in the browser · Pass: main · by the core's main agent, with 1-43 and 1-44 in one release
+- Roma to the core, 1529 (2026-12-23, 13:59 UTC): his text «Ии помощник для автоматизаций через Browser use», «Нам нужно поставить такую секцию после автоматизации работы с клиентами. … прямо сейчас можешь создать эту секцию и
+  опубликовать её с дыркой места анимации». The task for its animation comes next, to the core.
+- Done: `home.browser` in nine languages (through humanizer; his thoughts, his order), `Browser` in `sections-c.tsx` (`#browser-use`, hs550, hs551) between `#proactive` and `#talk`, the machine copy and `llms.txt`.
+- The place of the scene is EMPTY ON PURPOSE. Never fill it with the duo of phones or anything of our own.
+- The sides and bands go on alternating: the new screen is violet with the picture at the left, so `#talk` took the night and its words stand at the left now. Its words and its scene are the same.

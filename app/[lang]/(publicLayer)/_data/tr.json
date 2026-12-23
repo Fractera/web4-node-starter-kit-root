@@ -99,6 +99,14 @@
       "gain": "İster bir müşteriniz olsun ister bin, ister tek bir yönetici ister koca bir ekip: her müşteri aynı iyi hizmeti alır ve sizinle bağını koparmaz. Yaşam boyu değer (lifetime value), yani bir müşterinin size toplamda kazandırdığı, böyle büyür.",
       "recipe": "eve teslim çay satıyorsunuz. İlk müşterilerinizden Murat bir yıl boyunca her ay %10 daha az aldı. Ajan bunu fark etti ve sizin onayınızla ona yeni çaylardan bir set ile bir sonraki siparişte %15 indirim hediye etti. Şimdi Murat eskisinden %25 daha fazla alıyor."
     },
+    "browser": {
+      "kicker": "Tarayıcıdaki ajan",
+      "title": "Tarayıcı otomasyonu için yapay zekâ asistanı",
+      "sub": "Ajan bir sunucuda yaşar, siz onu Telegram'dan yönetirsiniz, o da işi tarayıcıda yapar.",
+      "how": "Planlanan saat gelir ya da sohbette en iyi uçuşu, oteli veya turu bulmasını istersiniz. Ajan, tarayıcıyı sizin hesabınızla ve Claude Code aboneliğinizle açar: sitelerde ve sosyal ağlarda gezer, fareyi hareket ettirir, seçenekleri karşılaştırır, form doldurur, rezervasyon yapar, sizin adınıza e-posta ve mesaj gönderir. Önemli adımları Telegram'da özel bir formla onaylamanızı ister.",
+      "gain": "Bir arkadaşınızdan rica etmişsiniz gibi olur. Fikriniz Telegram'dan sunucuya gider, bir dizi komuta dönüşür ve tarayıcıda uygulanır, size de hazır sonuç gelir. Seçenekleri sizin yerinize arkadaşınız Fractera karşılaştırır.",
+      "recipe": "YouTube'da yapay zekâlı bir ev robotunun nasıl yapıldığını izlediniz. Bunu ajana anlatın: videoyu izleme geçmişinizde bulur, inceler, parça listesini çıkarır, siparişi hazırlar ve ödeme bağlantısını size gönderir. Sonra teslimatı takip eder ve aynı robotu yapmanıza yardım eder."
+    },
     "talk": {
       "kicker": "Modeller ve çaba",
       "title": "Opus, Sonnet ya da Haiku: her iş için doğru Claude modeli",

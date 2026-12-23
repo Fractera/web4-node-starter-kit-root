@@ -3,7 +3,7 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 the proactive mode — the duo of phones until its own
 // picture («анимация позже»); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, Route, Smartphone, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, MousePointerClick, Route, Smartphone, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
@@ -52,11 +52,21 @@ export function Proactive({ w }: { w: HomeWords }) {
   )
 }
 
+/** The agent in the browser (Roma, Telegram 1529, 2026-12-23). The place of its scene is empty on purpose: he sends the task for it next. */
+export function Browser({ w }: { w: HomeWords }) {
+  return (
+    <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, h.bgViolet)} side="l">
+      <SceneStage>{null}</SceneStage>
+      <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
+    </StepScreen>
+  )
+}
+
 export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgViolet)} side="l">
-      <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
+    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgNight)} side="r">
       <Copy labels={w.screens} step={w.talk} icon={<Route />} />
+      <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
     </StepScreen>
   )
 }

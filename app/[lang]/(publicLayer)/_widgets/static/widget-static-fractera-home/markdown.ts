@@ -19,7 +19,7 @@ export function markdown(lang: string): string {
     install.pcText, "",
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
     `[${install.github}](${REPO})`, "",
-    ...[w.matter, w.site, w.content, w.proactive, w.talk].flatMap(screen),
+    ...[w.matter, w.site, w.content, w.proactive, w.browser, w.talk].flatMap(screen),
     `## ${w.benefits.label}`, "", ...under(w.benefits.sub),
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),
     ...screen(w.apps), w.apps.caption ?? "", "",

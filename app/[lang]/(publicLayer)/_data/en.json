@@ -99,6 +99,14 @@
       "gain": "One customer or a thousand, one manager or a whole department: every customer gets the same good service and never loses touch with you. That is how lifetime value grows, the total a customer brings you over the years.",
       "recipe": "you sell tea with home delivery. Peter, one of your first customers, bought 10% less every month for a whole year. The agent noticed, and after your yes it gave him a set of new teas and 15% off his next order. Now Peter buys 25% more than before."
     },
+    "browser": {
+      "kicker": "Agent in the browser",
+      "title": "AI assistant for browser automation",
+      "sub": "The agent lives on a server, you run it from Telegram, and it does the work in a browser.",
+      "how": "A scheduled time comes, or you ask in the chat for the best flight, hotel or tour. The agent opens the browser under your account, on your Claude Code subscription. This is called browser use: it visits sites and social networks, moves the mouse, compares options, fills in forms, books, and sends emails and messages on your behalf. It asks you to confirm the important steps in Telegram, in a special form.",
+      "gain": "It works as if you had asked a friend. Your idea goes from Telegram to the server, becomes a set of commands and is carried out in the browser, and you get the finished result. Your friend Fractera goes through the options for you.",
+      "recipe": "you watched a YouTube video on how to build a home robot with AI. Tell the agent about it: it finds the video in your watch history, studies it, makes a list of parts, puts the order together and sends you the payment link. Then it tracks the delivery and helps you build the same robot."
+    },
     "talk": {
       "kicker": "Models and effort",
       "title": "Opus, Sonnet or Haiku: the right Claude model for every task",

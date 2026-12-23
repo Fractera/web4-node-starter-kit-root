@@ -9,6 +9,10 @@ the section: «Только кнопки лишние … делаешь сек�
 width; the H2 and every size were already the neighbours' (measured: 47.5 / 20.8 / 16.5 / 17.5 px). `home.architecture.ui` (brand, grows, get) stays in the nine data files and in `words.ts` on purpose: the live old code still
 reads it. TAKE IT OUT with the eight films, after this release is live. The release is this commit now, not d0c92e0.
 
+**Also by the core, substep 1-45 (2026-12-23, 15:15 CET), Roma 1529:** a new section «ИИ-помощник для автоматизаций через browser use» (`#browser-use`, `home.browser` in nine languages) stands after the clients' one; the place of its
+scene is empty ON PURPOSE, he sends the task for the animation to the core. `#talk` turned its sides, nothing else in it changed. The animation of the clients' section (`#proactive`) is drawn by the core and accepted by Roma
+(1525), its files come to you as a task. The release is the newest commit that holds 1-43, 1-44 and 1-45.
+
 **From 2026-12-23, 14:20 CET, you work on Opus at HIGH effort, never max** (Roma to the core, 1504: «Переведи свою работу и работаю элемента корень из максимум в режим high и запомни что впредь мы работаем только в этом режиме»); `.claude/launch-effort.txt` says it.
 
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player

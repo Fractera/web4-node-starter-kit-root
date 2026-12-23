@@ -17,7 +17,7 @@ export function Benefits({ w }: { w: HomeWords }) {
   const B = w.benefits
   return (
     <section data-block="hm200" id="benefits" className={cn(s.sec, s.bgNight)}>
-      <div data-block="hm201" className={cn(s.inner, s.split)}>
+      <div data-block="hm201" className={cn(s.inner, s.split, s.flip)}>
         <Duo words={w.duo} />
         <div data-block="hm202" className={s.copy}>
           <H2 data-block="hm203" className={s.h2}><Whole text={B.label} /></H2>

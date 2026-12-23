@@ -8,7 +8,7 @@ import { DayPlan } from "./day/scene"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
 import { Compare, Final, Questions, Steps, Yours } from "./sections-b"
-import { Apps, Browser, Content, Matter, Proactive, Site, Talk } from "./sections-c"
+import { Apps, Browser, Content, Market, Matter, Proactive, Site, Talk } from "./sections-c"
 import { homeWords } from "./words"
 import s from "./home.module.css"
 
@@ -23,11 +23,12 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Proactive lang={lang} w={w} />
       <Browser lang={lang} w={w} />
       <DayPlan lang={lang} w={w} />
+      <Market w={w} />
+      <Architecture lang={lang} w={w} />
       <Talk lang={lang} w={w} />
       <Benefits w={w} />
       <Apps lang={lang} w={w} />
       <Rhythm w={w} />
-      <Architecture lang={lang} w={w} />
       <Does w={w} />
       <Steps w={w} />
       <Yours w={w} />

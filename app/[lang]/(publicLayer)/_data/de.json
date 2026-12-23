@@ -346,6 +346,15 @@
       "money": "{n} $",
       "decimal": ","
     },
+    "market": {
+      "kicker": "Marktplatz",
+      "title": "KI-Marktplatz für echte Produkte",
+      "sub": "Du hast eine Idee? Fractera kann sie in einer Stunde bauen oder ein fertiges Produkt in wenigen Minuten einbinden.",
+      "how": "Jeder Microservice von Fractera läuft als eigener Server. Meist löst er eine einzige Aufgabe, und neue Funktionen ergänzt sein eigener Claude-Code-Agent. Ein fertiges Produkt suchst du dir im Marktplatz aus und bezahlst es, der Kern bindet es selbst in das ganze System ein.",
+      "gain": "Vor allem sparst du Zeit, dann Tokens. Und du bekommst eine Lösung, die schon als Code existiert.",
+      "recipe": "du willst deine Konkurrenz beobachten und alle Neuheiten sehen. Claude schafft das im Chat, verbraucht dabei aber sehr viele Tokens: Dafür braucht es einen Server mit eigenen Vektoren. Selbst baust du daran etwa einen Monat, im Marktplatz kostet er 10 $.",
+      "caption": "Dienst und Preis sind für dieses Beispiel erfunden."
+    },
     "talk": {
       "kicker": "Modelle und Aufwand",
       "title": "Opus, Sonnet oder Haiku: das passende Claude-Modell für jede Aufgabe",

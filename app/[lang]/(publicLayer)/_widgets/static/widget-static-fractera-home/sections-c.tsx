@@ -3,7 +3,7 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 sales and the talk with clients, with its own film
 // (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, MousePointerClick, Route, Smartphone, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, MousePointerClick, Route, ShoppingBag, Smartphone, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
@@ -15,6 +15,7 @@ import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import h from "./home.module.css"
+import m from "./market.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
   return (
@@ -63,11 +64,23 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   )
 }
 
+/** The marketplace of ready products (Roma to the core, Telegram 1604). Its picture is one huge shop icon by his word, until his own illustration comes: replace what stands inside `SceneStage`. */
+export function Market({ w }: { w: HomeWords }) {
+  return (
+    <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, h.bgNight)} side="l">
+      <SceneStage fills caption={w.market.caption}>
+        <div data-block="hs572" className={m.shop} aria-hidden><Store strokeWidth={0.9} /></div>
+      </SceneStage>
+      <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
+    </StepScreen>
+  )
+}
+
 export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgNight)} side="r">
-      <Copy labels={w.screens} step={w.talk} icon={<Route />} />
+    <StepScreen id="talk" addr={["hs600", "hs601"]} band={cn(h.sec, h.bgViolet)} side="l">
       <SceneStage caption={w.talk.caption}><ForkScene lang={lang} /></SceneStage>
+      <Copy labels={w.screens} step={w.talk} icon={<Route />} />
     </StepScreen>
   )
 }

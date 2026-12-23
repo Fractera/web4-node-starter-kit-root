@@ -31,6 +31,8 @@ export type HomeWords = {
   browser: StepWords
   /** what is written inside the film of that screen (Roma to the core, Telegram 1540, 1571); `alt` — its still picture in words */
   browserFilm: BrowserFilmWords
+  /** the marketplace of ready products (Roma to the core, Telegram 1604), before «Architecture» */
+  market: StepWords
   talk: StepWords
   /** «Two apps» (Roma, Telegram 1228): Projects' second screen — the callouts over the phones and the alt words of the two screens */
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
@@ -106,6 +108,7 @@ const EMPTY: HomeWords = {
   clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
+  market: STEP,
   talk: STEP,
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },

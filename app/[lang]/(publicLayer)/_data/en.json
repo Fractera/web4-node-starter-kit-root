@@ -346,6 +346,15 @@
       "money": "${n}",
       "decimal": "."
     },
+    "market": {
+      "kicker": "Marketplace",
+      "title": "AI marketplace of real products",
+      "sub": "Got an idea? Fractera can build it in an hour, or connect a ready product in a few minutes.",
+      "how": "Every Fractera microservice runs as a server of its own. It usually solves one task, and its own Claude Code agent adds new features. You pick a ready product in the marketplace and pay for it, and the core connects it to the whole system.",
+      "gain": "First of all you save time, then tokens. And you get a solution that already exists as code.",
+      "recipe": "you want to follow your competitors and see everything new they release. Claude can do it in a chat, but it burns a lot of tokens: this job needs a server with its own vectors. Building one yourself takes about a month; in the marketplace it costs $10.",
+      "caption": "The service and its price are made up for this example."
+    },
     "talk": {
       "kicker": "Models and effort",
       "title": "Opus, Sonnet or Haiku: the right Claude model for every task",

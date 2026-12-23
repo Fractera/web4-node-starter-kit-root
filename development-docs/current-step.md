@@ -6,6 +6,8 @@
 
 **Also by the core, substep 1-50 (2026-12-23), Roma 1599:** the Russian home has a new section `#day-plan` after `#browser-use` (`day/`), the builder's scene, not redrawn. Published by the core.
 
+**Also by the core, substep 1-51 (2026-12-23), Roma 1604:** a new section `#marketplace` in nine languages after `#day-plan`, with one huge shop icon until his illustration comes; `#architecture` moved right under it; `#talk` and `#benefits` turned their sides. Published by the core.
+
 **Now: nothing is mine to start.** 1-43 to 1-48 are LIVE, published by the core. **1-49, mine, by the core's task (Roma 1464, 1473):** the eight other films of the motherboard are in `public/home/board/`, `home.architecture.ui` left the nine
 data files and `words.ts`; it goes live by the core's build, the core looks itself. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
 **Live check, mine, 16:35 CET, https://fractera.ai in all nine languages:** every word of `#architecture`, `#proactive` and `#browser-use` stands on the page and in `/<lang>/index.md`, one h1, the still of the board answers 200, the

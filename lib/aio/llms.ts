@@ -74,7 +74,7 @@ export function buildLlmsTxt(lang: string): string {
   const ru = lang === 'ru'
   const base = urlFor(lang, '').replace(/\/$/, '')
   out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
-  for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
+  for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.market, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
   out.push('')
   if (w.compare.title) {
     out.push(`## ${w.compare.title}`, '', ...w.compare.text.flatMap(p => [p, '']))

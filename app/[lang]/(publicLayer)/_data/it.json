@@ -346,6 +346,15 @@
       "money": "{n} $",
       "decimal": ","
     },
+    "market": {
+      "kicker": "Marketplace",
+      "title": "Marketplace IA di prodotti reali",
+      "sub": "Hai un’idea? Fractera può costruirla in un’ora, oppure collegare un prodotto pronto in pochi minuti.",
+      "how": "Ogni microservizio di Fractera gira come un server a sé. Di solito risolve un solo compito, e il suo agente Claude Code gli aggiunge nuove funzioni. Scegli un prodotto pronto nel marketplace, lo paghi, e il nucleo lo collega a tutto il sistema.",
+      "gain": "Prima di tutto risparmi tempo, poi token. E prendi una soluzione che esiste già come codice.",
+      "recipe": "vuoi seguire i concorrenti e vedere tutte le loro novità. Claude può farlo in chat, ma consuma tantissimi token: serve un server con i propri vettori. Costruirlo da solo richiede circa un mese; nel marketplace costa 10 $.",
+      "caption": "Il servizio e il prezzo sono inventati per l’esempio."
+    },
     "talk": {
       "kicker": "Modelli e impegno",
       "title": "Opus, Sonnet o Haiku: il modello Claude giusto per ogni compito",

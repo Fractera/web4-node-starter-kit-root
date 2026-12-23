@@ -56,7 +56,7 @@ core's main agent through this repository while root's Claude account was at its
   (Fractera/fractera-projects d64508e, its words in ru/en word for word, `compare.module.css` its look) on the home's own band, with
   the line on who owns Claude, Claude Code and Claude Duet; the first screen's second button «Compare with Claude Duet» comes down to
   it (Roma, Telegram 1175, 1176). The home's meta, lead and `llms.txt` say «like Claude Duet, but private and economical» (1172).
-- `architecture/` — the screen «Architecture» between «How we live now» and «What it does» (Roma, Telegram 195, 205, 206; its heading, line and paragraphs of
+- `architecture/` — the screen «Architecture» right under the marketplace screen (since 1604) (Roma, Telegram 195, 205, 206; its heading, line and paragraphs of
   2026-12-23, to the core 1470, 1471): the words on the left by the parts of every other screen (`Telling` of `screens.tsx`), the motherboard on the right as a film of one
   minute. `first-screen.tsx` — the entrance; `board-film.tsx` — the place of the board and the finished board as a picture with its three gold names in HTML;
   `film-player.client.tsx` — the player; `hero.module.css` — the two halves and the ground, the same as inside the film. The film begins from the empty ground, never with a
@@ -73,6 +73,7 @@ core's main agent through this repository while root's Claude account was at its
   45.6 seconds, over and over. Words: `home.browserFilm`; `public/home/browser/` (our own renders; the shop, brands and prices are invented). Made by `data/main-agent/browser-section/site/port.mjs`.
   Both films: `film.ts` is the clock (`seek(t)` draws any second), `markup.ts` the drawing. A change goes to the core's files, not here by hand; a change of a word asks for new still
   pictures (`FILM=clients|browser site/stills.mjs stills`).
+- `market.module.css`, `Market` in `sections-c.tsx` — the screen «AI marketplace of real products» (`#marketplace`; Roma to the core, Telegram 1604), after `#day-plan`; its picture is one huge shop icon by his word until his own illustration comes. `Architecture` stands right under it since then. Words: `home.market`.
 - `day/` — the screen «planning the day» (`#day-plan`; Roma to the core, Telegram 1599), after `#browser-use`, in Russian only: its photographs of the Personal HQ are Russian; another language needs
   its own pictures, `tour.<lang>.json` and `day.<lang>.json`, then a line in `words.ts`. The scene «one day, three buttons» is the builder's (github.com/Fractera/day-three-buttons f1404e9), agreed with Roma, not
   redrawn: a phone, three buttons, fifteen callouts, 53 seconds. `scene.tsx` — the server's markup with the first screen; `tour.client.tsx` — its life (before the eyes, pause, chapters, «reduce motion» stands on

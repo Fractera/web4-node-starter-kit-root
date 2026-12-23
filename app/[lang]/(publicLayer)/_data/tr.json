@@ -346,6 +346,15 @@
       "money": "{n} $",
       "decimal": ","
     },
+    "market": {
+      "kicker": "Pazar yeri",
+      "title": "Gerçek ürünlerin yapay zekâ pazar yeri",
+      "sub": "Bir fikriniz mi var? Fractera onu bir saatte kurabilir, hazır bir ürünü ise birkaç dakikada bağlayabilir.",
+      "how": "Her Fractera mikroservisi ayrı bir sunucu olarak çalışır. Genellikle tek bir işi çözer, yeni işlevleri de kendi Claude Code ajanı ekler. Hazır ürünü pazar yerinden seçip ödersiniz, çekirdek de onu bütün sisteme bağlar.",
+      "gain": "Önce zamandan, sonra tokenlardan kazanırsınız. Üstelik zaten koda dökülmüş bir çözüm alırsınız.",
+      "recipe": "rakiplerinizi izlemek ve bütün yeniliklerini görmek istiyorsunuz. Claude bunu sohbette yapabilir ama çok fazla token harcar: bu iş için kendi vektörleri olan bir sunucu gerekir. Kendiniz yaparsanız yaklaşık bir ay sürer, pazar yerinde fiyatı 10 $.",
+      "caption": "Hizmet ve fiyat bu örnek için uydurulmuştur."
+    },
     "talk": {
       "kicker": "Modeller ve çaba",
       "title": "Opus, Sonnet ya da Haiku: her iş için doğru Claude modeli",

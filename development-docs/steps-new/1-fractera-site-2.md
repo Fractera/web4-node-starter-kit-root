@@ -177,3 +177,8 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - «Теория множеств Уилкинсона» of his dictation is the multiple resource theory of Christopher Wickens: so geochron.fractera.ai says it («по теории Уикенса видит, что можно делать одновременно»).
 - Done: `day/` of the home's widget (its README line says how), `public/home/day/`, the machine copy and `llms.txt` in Russian. The three buttons stand by the phone: under it on a computer, over it on a phone.
 - Seen in a build of the section alone at 1440, 1920, 390 and with «reduce motion»: plays, each button, pause, stands out of the eyes, no sideways scroll, no errors.
+
+### 1-51 A new section: the marketplace of ready products · Pass: main · by the core's main agent
+- Roma to the core, 1604 (2026-12-23, 17:22 UTC): the section «ИИ маркетплейс реальных продуктов», his thoughts through humanizer, not longer than the words of «planning the day»; one huge shop icon in the place of the picture until his illustration comes; «Architecture» goes right under it.
+- Done: `home.market` in nine languages, `Market` in `sections-c.tsx`, `market.module.css`, the machine copy and `llms.txt`. The sides go on alternating: `#talk` has its picture at the left on the violet band, `#benefits` at the right.
+- «За минуту» of his line became «за несколько минут», as his own paragraph says. The store has no competitor tracker today (asked live), so the caption says that the service and its price are made up.

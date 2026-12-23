@@ -3,6 +3,7 @@
 // footer. Its words are `_data/<lang>.json` → `home`; its machine copy is `./markdown.ts`.
 import "@fontsource-variable/geologica/wght.css"
 import { cn } from "@/lib/utils"
+import { Architecture } from "./architecture/first-screen"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
 import { Compare, Final, Questions, Steps, Yours } from "./sections-b"
@@ -23,6 +24,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Benefits w={w} />
       <Apps lang={lang} w={w} />
       <Rhythm w={w} />
+      <Architecture lang={lang} w={w} />
       <Does w={w} />
       <Steps w={w} />
       <Yours w={w} />

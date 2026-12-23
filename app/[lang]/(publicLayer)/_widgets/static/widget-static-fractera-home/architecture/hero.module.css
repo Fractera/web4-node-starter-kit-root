@@ -1,0 +1,31 @@
+/* The first screen in two halves: the words on the left, the motherboard and its whole film on the right (Roma, message 84). One unit --u is a pixel at 1440. */
+.hero { --u: clamp(0.72px, 0.0694444vw, 1.3px); position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(52rem 40rem at 74% 52%, rgb(96 60 220 / 0.52), transparent 70%), radial-gradient(38rem 26rem at 16% 0%, rgb(190 30 86 / 0.26), transparent 70%), linear-gradient(#050716, #0d1140 52%, #1d1660); }
+.halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: max(calc(900 * var(--u)), min(100svh, calc(1040 * var(--u)))); }
+.words { justify-self: end; width: calc(604 * var(--u)); margin-right: calc(44 * var(--u)); padding: calc(36 * var(--u)) 0; }
+.words h2 { margin-top: calc(18 * var(--u)); font-family: inherit; font-size: calc(62 * var(--u)); }
+.words .gold { margin-top: calc(16 * var(--u)); font-size: calc(26 * var(--u)); }
+.words .leadText { margin-top: calc(16 * var(--u)); font-size: calc(17.5 * var(--u)); line-height: 1.56; }
+.words .buttons { margin-top: calc(24 * var(--u)); }
+.caption { margin: calc(18 * var(--u)) 0 0; max-width: calc(560 * var(--u)); font-size: calc(12.5 * var(--u)); line-height: 1.45; color: #dcd8f3; opacity: 0.78; }
+.scene { justify-self: start; }
+/* the names as a plain list: only where the picture is too small to carry them */
+.names { display: none; }
+
+@media (max-width: 68rem) {
+  .hero { --u: min(0.138888vw, 1.05px); }
+  .halves { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .words { justify-self: center; width: auto; max-width: 40rem; margin: 0; padding: 4rem 1.25rem 0; }
+  .words h2 { margin-top: 1.25rem; font-size: clamp(2.5rem, 11vw, 3.75rem); }
+  .words .gold { margin-top: 1rem; font-size: 1.375rem; }
+  .words .leadText { margin-top: 1rem; font-size: 1.09rem; }
+  .words .buttons { margin-top: 1.5rem; }
+  .caption { font-size: 0.8125rem; }
+  .scene { justify-self: center; margin: calc(-20 * var(--u)) 0 0; }
+}
+@media (max-width: 40rem) {
+  .hero { --u: 0.146vw; }
+  .scene { margin: calc(-250 * var(--u)) 0 calc(-120 * var(--u)) calc(-13 * var(--u)); }
+  .scene [data-names] { display: none; }
+  .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0 1.25rem 3rem; list-style: none; }
+  .names li { padding: 0.35rem 0.8rem; border: 1px solid rgb(255 217 164 / 0.45); border-radius: 99px; font-size: 0.9375rem; font-weight: 700; color: #ffd9a4; }
+}

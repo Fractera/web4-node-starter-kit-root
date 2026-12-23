@@ -170,6 +170,168 @@
         ]
       ]
     },
+    "architecture": {
+      "ui": {
+        "brand": "Fractera",
+        "grows": "Voir comment ça grandit",
+        "get": "Installer Fractera"
+      },
+      "hero": {
+        "h1": "Architecture d’agents IA sur votre ordinateur",
+        "gold": "Connexion, Telegram, le cœur et tout ce que vous voulez construire, sur une seule carte",
+        "lead": "Vos assistants sont des agents IA. Ils vivent sur votre ordinateur ou votre serveur, et Claude réfléchit pour eux avec votre abonnement. Chaque nouvelle tâche devient une puce de plus sur la carte, et personne ne touche aux anciennes.",
+        "caption": "La carte, le portable et le réseau sont dessinés. Des nœuds reliés, c’est notre but ; aujourd’hui, chacun travaille seul. Telegram est un service distinct, Fractera ne parle pas en son nom."
+      },
+      "board": {
+        "signin": "Fractera · Connexion",
+        "telegram": "Telegram",
+        "core": "cœur",
+        "chips": {
+          "data": [
+            "SQLite"
+          ],
+          "storage": [
+            "Fichiers"
+          ],
+          "vectors": [
+            "Vecteurs"
+          ],
+          "embeddings": [
+            "Vecteurs",
+            "maison"
+          ],
+          "graph": [
+            "Graphe"
+          ],
+          "memory": [
+            "Mémoire"
+          ],
+          "config": [
+            "Réglages"
+          ],
+          "market": [
+            "Marché"
+          ],
+          "payments": [
+            "Paiements",
+            "en attente",
+            "de vos clés"
+          ],
+          "video": [
+            "Vidéo"
+          ],
+          "photo": [
+            "Photo"
+          ],
+          "music": [
+            "Musique"
+          ],
+          "trading": [
+            "Bourse"
+          ],
+          "sales": [
+            "Ventes"
+          ]
+        },
+        "notes": {
+          "signin": {
+            "name": "Fractera Connexion",
+            "text": "qui entre et avec quels rôles, dans chaque application"
+          },
+          "telegram": {
+            "name": "Telegram",
+            "text": "c’est ici que vous parlez à votre agent"
+          },
+          "core": {
+            "name": "Fractera Cœur",
+            "text": "connaît tous les éléments, les relie et en ajoute de nouveaux"
+          },
+          "data": {
+            "name": "Données",
+            "text": "les tables de tous les éléments, sur votre disque"
+          },
+          "storage": {
+            "name": "Stockage de fichiers",
+            "text": "photos, vidéos et documents"
+          },
+          "vectors": {
+            "name": "Base vectorielle",
+            "text": "trouve ce qui a un sens proche"
+          },
+          "embeddings": {
+            "name": "Vecteurs maison",
+            "text": "transforme le texte en nombres, sans clé"
+          },
+          "graph": {
+            "name": "Graphe de connaissances",
+            "text": "retient ce qui est lié à quoi"
+          },
+          "memory": {
+            "name": "Mémoire profonde",
+            "text": "garde ce qui a été dit, avec la date et la source"
+          },
+          "config": {
+            "name": "Réglages",
+            "text": "l’apparence et les menus de vos sites au même endroit"
+          },
+          "market": {
+            "name": "Place de marché",
+            "text": "des éléments prêts à installer"
+          },
+          "video": {
+            "name": "Vidéo",
+            "text": "votre élément : des clips pour une chaîne"
+          },
+          "photo": {
+            "name": "Photo",
+            "text": "votre élément : des photos de produits"
+          },
+          "music": {
+            "name": "Musique",
+            "text": "votre élément : le son des clips"
+          },
+          "trading": {
+            "name": "Bourse",
+            "text": "votre élément : des courbes de prix"
+          },
+          "sales": {
+            "name": "Ventes",
+            "text": "votre élément : le chemin du client jusqu’à l’achat"
+          }
+        },
+        "era": "L’ère du Web4 arrive",
+        "desktop": {
+          "agent": "Mon agent",
+          "me": "Fais une page pour l’assiette bleue",
+          "reply": "C’est prêt, voici le brouillon",
+          "card": "Commandes",
+          "cardText": "3 nouvelles",
+          "hello": [
+            "Welcome to",
+            "Agentic World"
+          ]
+        },
+        "control": {
+          "pause": "Pause",
+          "play": "Reprendre",
+          "again": "Revoir",
+          "label": "Commandes de l’animation",
+          "steps": {
+            "board": "Carte",
+            "signin": "Connexion",
+            "telegram": "Telegram",
+            "core": "Cœur",
+            "native": "Éléments natifs",
+            "alive": "Vos éléments",
+            "case": "Boîtier",
+            "hello": "Écran",
+            "many": "De nombreux nœuds",
+            "globe": "Terre"
+          }
+        },
+        "caption": "La carte est un dessin. Vidéo, photo, musique, bourse et ventes sont des exemples d’éléments que vous ajoutez vous-même."
+      }
+    },
     "does": {
       "label": "Ce que l’intelligence artificielle peut faire pour vous",
       "sub": "D’un simple rappel à une boutique sur votre propre domaine.",

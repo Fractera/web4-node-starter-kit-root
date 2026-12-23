@@ -56,6 +56,12 @@ core's main agent through this repository while root's Claude account was at its
   (Fractera/fractera-projects d64508e, its words in ru/en word for word, `compare.module.css` its look) on the home's own band, with
   the line on who owns Claude, Claude Code and Claude Duet; the first screen's second button «Compare with Claude Duet» comes down to
   it (Roma, Telegram 1175, 1176). The home's meta, lead and `llms.txt` say «like Claude Duet, but private and economical» (1172).
+- `architecture/` — the screen «Architecture» between «How we live now» and «What it does» (Roma, Telegram 195, 205, 206: the first screen of the
+  element Architecture as it is, copied, nothing drawn anew): the words on the left, the motherboard on the right, whole on the server; on a
+  computer with a mouse its film of 58 seconds plays once when the board is in view and the page rests, with a pause and ten steps under it. A phone
+  gets the board as a finished picture and the three gold names as a list. `first-screen.tsx` — the entrance, `board/` — the board, the laptop,
+  the world and the film's clock (`film.ts`), pictures `public/home/board/`; what draws them and the check of the gold names in nine languages —
+  `development-docs/home-board/`. Words: `home.architecture` (`notes[…].name` are the gold names, their `text` is for the machine copy).
 - `apps-duo.tsx`, `apps-duo.module.css`, `apps-callout.client.tsx`, `apps-callout.module.css`, `apps-motion.client.tsx`, `apps-*.webp` — the screen «Two apps» (`Apps` in `sections-c.tsx`, after the benefits; Roma, Telegram 1228): Projects' second screen moved whole — two RealPhones, Projects' drawing callouts, its sky and its desktop motion; the right screen is the Personal HQ photographed from projects.fractera.ai (ru, and en for every other language). Words: `home.apps`.
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.

@@ -170,6 +170,168 @@
         ]
       ]
     },
+    "architecture": {
+      "ui": {
+        "brand": "Fractera",
+        "grows": "See how it grows",
+        "get": "Get Fractera"
+      },
+      "hero": {
+        "h1": "Self-hosted AI agent architecture",
+        "gold": "Sign-in, Telegram, the core and everything you want to build, on one board",
+        "lead": "Your helpers are AI agents. They run on your own computer or server, and Claude does their thinking on your subscription. Every new job is one more chip on the board, and nobody touches the old ones.",
+        "caption": "The board, the laptop and the network are drawings. Connected nodes are where we are heading; today each one works on its own. Telegram is a separate service, and Fractera does not speak for it."
+      },
+      "board": {
+        "signin": "Fractera · Sign-in",
+        "telegram": "Telegram",
+        "core": "core",
+        "chips": {
+          "data": [
+            "SQLite"
+          ],
+          "storage": [
+            "Files"
+          ],
+          "vectors": [
+            "Vectors"
+          ],
+          "embeddings": [
+            "Own",
+            "vectors"
+          ],
+          "graph": [
+            "Graph"
+          ],
+          "memory": [
+            "Memory"
+          ],
+          "config": [
+            "Settings"
+          ],
+          "market": [
+            "Marketplace"
+          ],
+          "payments": [
+            "Payments",
+            "wait for",
+            "your keys"
+          ],
+          "video": [
+            "Video"
+          ],
+          "photo": [
+            "Photo"
+          ],
+          "music": [
+            "Music"
+          ],
+          "trading": [
+            "Trading"
+          ],
+          "sales": [
+            "Sales"
+          ]
+        },
+        "notes": {
+          "signin": {
+            "name": "Fractera Sign-in",
+            "text": "who comes in, with which roles, in every app"
+          },
+          "telegram": {
+            "name": "Telegram",
+            "text": "this is where you talk to your agent"
+          },
+          "core": {
+            "name": "Fractera Core",
+            "text": "knows every element, connects them and adds new ones"
+          },
+          "data": {
+            "name": "Database",
+            "text": "the tables of all elements, on your disk"
+          },
+          "storage": {
+            "name": "File storage",
+            "text": "photos, videos and documents"
+          },
+          "vectors": {
+            "name": "Vector store",
+            "text": "finds what is close in meaning"
+          },
+          "embeddings": {
+            "name": "Own vectors",
+            "text": "turns text into numbers, no key needed"
+          },
+          "graph": {
+            "name": "Knowledge graph",
+            "text": "remembers what is tied to what"
+          },
+          "memory": {
+            "name": "Deep memory",
+            "text": "keeps what was said, with date and source"
+          },
+          "config": {
+            "name": "Settings",
+            "text": "the look and menus of your sites in one place"
+          },
+          "market": {
+            "name": "Marketplace",
+            "text": "ready-made elements you can install"
+          },
+          "video": {
+            "name": "Video",
+            "text": "your element: clips for a channel"
+          },
+          "photo": {
+            "name": "Photo",
+            "text": "your element: pictures of a product"
+          },
+          "music": {
+            "name": "Music",
+            "text": "your element: sound for the clips"
+          },
+          "trading": {
+            "name": "Trading",
+            "text": "your element: price charts"
+          },
+          "sales": {
+            "name": "Sales",
+            "text": "your element: the way of a client to a purchase"
+          }
+        },
+        "era": "The Web4 era is coming",
+        "desktop": {
+          "agent": "My agent",
+          "me": "Make a page for the blue plate",
+          "reply": "Done, have a look at the draft",
+          "card": "Orders",
+          "cardText": "3 new",
+          "hello": [
+            "Welcome to",
+            "Agentic World"
+          ]
+        },
+        "control": {
+          "pause": "Pause",
+          "play": "Keep watching",
+          "again": "Watch again",
+          "label": "Animation controls",
+          "steps": {
+            "board": "Board",
+            "signin": "Sign-in",
+            "telegram": "Telegram",
+            "core": "Core",
+            "native": "Native elements",
+            "alive": "Your elements",
+            "case": "Case",
+            "hello": "Screen",
+            "many": "Many nodes",
+            "globe": "Earth"
+          }
+        },
+        "caption": "The board is a drawing. Video, photo, music, trading and sales are examples of elements you add yourself."
+      }
+    },
     "does": {
       "label": "What artificial intelligence can do for you",
       "sub": "From a reminder to a store on your own domain.",

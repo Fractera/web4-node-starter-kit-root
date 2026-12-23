@@ -170,6 +170,168 @@
         ]
       ]
     },
+    "architecture": {
+      "ui": {
+        "brand": "Fractera",
+        "grows": "看看它如何成长",
+        "get": "安装 Fractera"
+      },
+      "hero": {
+        "h1": "在你的电脑上运行的 AI 智能体架构",
+        "gold": "登录、Telegram、核心，以及你想构建的一切，都在一块主板上",
+        "lead": "你的帮手就是 AI 智能体。它们住在你的电脑或服务器上，由 Claude 用你的订阅替它们思考。每件新工作都作为一枚新芯片装上主板，旧的谁也不会去动。",
+        "caption": "主板、笔记本电脑和网络都是画出来的示意图。节点互联是我们的目标，如今每个节点各自运行。Telegram 是独立的服务，Fractera 不代表它。"
+      },
+      "board": {
+        "signin": "Fractera · 登录",
+        "telegram": "Telegram",
+        "core": "核心",
+        "chips": {
+          "data": [
+            "SQLite"
+          ],
+          "storage": [
+            "文件"
+          ],
+          "vectors": [
+            "向量"
+          ],
+          "embeddings": [
+            "自有",
+            "向量"
+          ],
+          "graph": [
+            "图谱"
+          ],
+          "memory": [
+            "记忆"
+          ],
+          "config": [
+            "设置"
+          ],
+          "market": [
+            "市场"
+          ],
+          "payments": [
+            "支付",
+            "等待",
+            "你的密钥"
+          ],
+          "video": [
+            "视频"
+          ],
+          "photo": [
+            "照片"
+          ],
+          "music": [
+            "音乐"
+          ],
+          "trading": [
+            "交易"
+          ],
+          "sales": [
+            "销售"
+          ]
+        },
+        "notes": {
+          "signin": {
+            "name": "Fractera 登录",
+            "text": "谁能进入、有哪些角色，每个应用都适用"
+          },
+          "telegram": {
+            "name": "Telegram",
+            "text": "你在这里和智能体对话"
+          },
+          "core": {
+            "name": "Fractera 核心",
+            "text": "了解所有元素，把它们连接起来，并安装新的"
+          },
+          "data": {
+            "name": "数据库",
+            "text": "所有元素的数据表，都在你的硬盘上"
+          },
+          "storage": {
+            "name": "文件存储",
+            "text": "照片、视频和文档"
+          },
+          "vectors": {
+            "name": "向量库",
+            "text": "按含义找到相近的内容"
+          },
+          "embeddings": {
+            "name": "自有向量",
+            "text": "把文字变成数字，无需密钥"
+          },
+          "graph": {
+            "name": "知识图谱",
+            "text": "记住什么和什么有关联"
+          },
+          "memory": {
+            "name": "深度记忆",
+            "text": "保存说过的话，附日期和来源"
+          },
+          "config": {
+            "name": "设置",
+            "text": "在一处管理各网站的外观和菜单"
+          },
+          "market": {
+            "name": "市场",
+            "text": "可以直接安装的现成元素"
+          },
+          "video": {
+            "name": "视频",
+            "text": "你的元素：频道短片"
+          },
+          "photo": {
+            "name": "照片",
+            "text": "你的元素：产品图片"
+          },
+          "music": {
+            "name": "音乐",
+            "text": "你的元素：短片配乐"
+          },
+          "trading": {
+            "name": "交易",
+            "text": "你的元素：价格走势图"
+          },
+          "sales": {
+            "name": "销售",
+            "text": "你的元素：客户走向购买的路径"
+          }
+        },
+        "era": "Web4 时代即将到来",
+        "desktop": {
+          "agent": "我的智能体",
+          "me": "给蓝色盘子做一个页面",
+          "reply": "做好了，看看草稿",
+          "card": "订单",
+          "cardText": "3 个新订单",
+          "hello": [
+            "Welcome to",
+            "Agentic World"
+          ]
+        },
+        "control": {
+          "pause": "暂停",
+          "play": "继续观看",
+          "again": "再看一遍",
+          "label": "动画控制",
+          "steps": {
+            "board": "主板",
+            "signin": "登录",
+            "telegram": "Telegram",
+            "core": "核心",
+            "native": "原生元素",
+            "alive": "你的元素",
+            "case": "机身",
+            "hello": "屏幕",
+            "many": "众多节点",
+            "globe": "地球"
+          }
+        },
+        "caption": "主板是一幅画。视频、照片、音乐、交易和销售，都是你可以自己添加的元素示例。"
+      }
+    },
     "does": {
       "label": "人工智能能为你做什么",
       "sub": "从一条提醒，到你自己域名上的商店。",

@@ -1,7 +1,7 @@
 # The tea story — the home's sales screen and `/customer-retention` (2026-12-23)
 
 Replaces the roaster and his cafés (`sales-screen.md`, `customer-retention.md`: their places, phrases and facts stay, their examples go).
-Roma's words — the letter in `current-step.md`. **State: Roma said yes to the home's story, «Делай» (Telegram 182, 2026-12-23); the home's screen is drawn in the draft, the page waits for his yes to that picture.**
+Roma's words — the letter in `current-step.md`. **State: CANCELLED by Roma on 2026-12-23 (Telegram 195, `cancelled.md`): the section and the page behind it are stopped, he makes the plan himself. The drawing lives only in the branch `draft-1-41`.**
 
 ## The home, the talk word for word (as sent, 178)
 
@@ -38,21 +38,3 @@ of pu-erh once a season, and his quiet November says nothing (Andrey, who missed
 
 The words about the law of a voice call and of naming oneself an AI stay with their sources (`facts.md`). The captions name no number of tracks:
 a phone shows ten people, a computer eighteen.
-
-### The message for Roma, ready to send after his yes to the home's screen
-
-«Страница «Подробнее»: одна неделя той же чайной лавки 🍵
-
-Главная мысль: у каждого покупателя свой ритм. Светлана берёт улун раз в месяц, и один пропуск уже о многом говорит. Олег берёт блин пуэра раз в
-сезон, и его тихий ноябрь ничего не значит. Агент сравнивает человека с ним самим.
-
-1. Понедельник, 21:00. Агент пишет хозяину: сто восемь постоянных заказывают как обычно, двенадцать замолчали. Первая Светлана, письмо для неё готово.
-2. Линейка года. Белая точка это заказ. У кого точки кончились, дорожка становится полосатой. Агент видит это сегодня, хозяин заметил бы в феврале.
-3. 21:04. Три письма, все разные: Светлане подарок с улунами, Екатерине с зелёными чаями, Андрею скидка на его пуэр.
-4. Вторник, 22:15, звонок. Екатерина: „А можно в набор побольше зелёных?“ Агент: „Здравствуйте, я ИИ-помощник чайной лавки. Конечно, вместо пуэра
-положу Би Ло Чунь. Когда вам привезти?“ — „В четверг после шести“.
-5. Среда, комментарий под постом о новинке. Анна: „А она сладкая? Я чай без сахара не пью“. Агент: „Сама по себе сладкая: мёд и спелый персик. Хотите
-пробник на две заварки?“ Так появляется покупательница № 121.
-6. Пятница, счёт. Подарок вернул четверых из шести, одна скидка одного.
-7. Как это появится у вас: вы наговариваете „Следи за покупателями и возвращай тех, кто замолчал“, агент задаёт два вопроса и строит.
-8. Честное сравнение с CRM, вопросы и в конце лист с заказами Светланы, где две последние строки пустые.»

@@ -1,0 +1,90 @@
+/* The look of the screen «Architecture» on the home (Roma, Telegram 195, 205): the rules this one screen takes from the sheet of that landing (the kit
+   of `build-a-landing`, Fractera/fractera-projects, MIT), each as it was there. The rest of that sheet, its header and footer in night colours too, stayed behind. */
+
+.root {
+  --gold: #ffd9a4;
+  --red: #b3122f;
+  --night: #060919;
+  --hd: #ffffff;
+  --tx: #dcd8f3;
+  --ink: #2b0f16;
+  font-family: "Geologica Variable", system-ui, sans-serif;
+  color: var(--tx);
+  background: var(--night);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4.125rem);
+  font-weight: 780;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--hd);
+  text-wrap: balance;
+  margin: 1.25rem 0 0;
+}
+.sub {
+  font-size: clamp(1.3125rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+  margin: 1.25rem 0 0;
+  text-wrap: balance;
+}
+.lead {
+  font-size: clamp(1.09rem, 1.45vw, 1.25rem);
+  line-height: 1.55;
+  font-weight: 350;
+  color: var(--tx);
+  max-width: 33em;
+  margin: 1.25rem 0 0;
+  text-wrap: pretty;
+}
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--gold);
+  flex: none;
+}
+.tile svg { width: 1.1rem; height: 1.1rem; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0; }
+.badge { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 620; color: var(--hd); font-size: 1.02rem; }
+.pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 7px 14px 7px 11px; border-radius: 99px;
+  font-size: 14.5px; font-weight: 600; text-decoration: none;
+  color: rgb(215 255 233); background: rgb(52 211 153 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(110 231 183 / 0.45), 0 0 24px rgb(52 211 153 / 0.3);
+  transition: background-color 0.2s;
+}
+.pill:hover { background: rgb(52 211 153 / 0.24); }
+.pill svg { width: 16px; height: 16px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.heroBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 56px; padding: 0 24px; border: 0; border-radius: 18px; color: #fff;
+  font-family: "Geologica Variable", system-ui, sans-serif; font-size: 17.5px; font-weight: 640; letter-spacing: -0.0525px; text-decoration: none; white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+.heroBtn:hover { transform: translateY(-2px); }
+.heroBtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.heroPrimary { background: #d1203a; box-shadow: 0 20px 36px -14px rgb(209 32 58 / 0.7); }
+.heroPrimary:hover { background: #b3122f; }
+.heroGhost { background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.34); }
+.heroGhost:hover { background: rgb(255 255 255 / 0.2); }
+.buttons:has(.heroBtn) { gap: 12px; }
+@media (min-width: 1240px) { .buttons:has(.heroBtn) { flex-wrap: nowrap; width: max-content; max-width: 100%; } }
+@media (max-width: 479px) { .buttons:has(.heroBtn) { flex-direction: column; align-items: stretch; } }
+
+/* ───────── mobile and touch: a finished picture, no animation at all ───────── */
+@media (hover: none), (max-width: 68rem) { .root, .root * { transition: none !important; animation: none !important; } }
+@media (max-width: 44rem) {
+  .h1 { font-size: clamp(2.375rem, 11.2vw, 3.125rem); }
+  .heroBtn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .root, .root * { transition: none !important; } }

@@ -1,0 +1,76 @@
+/* The laptop, in the units of the board. --z is where a part stands, --lw and --lh are its sides. Seconds come from film.ts through --t-… of the stage. */
+.laptop { position: absolute; inset: 0; transform-style: preserve-3d; }
+.film { display: none; }
+.base, .deck, .lid { position: absolute; transform-style: preserve-3d; transform: translateZ(var(--z)); border-radius: calc(34 * var(--u)); }
+.base { background: url("/home/board/alu.webp") center / 100% 100%; }
+/* the inside of the lower case: a darker floor with a rim, seen while the board sinks into it */
+.tray { position: absolute; inset: calc(16 * var(--u)); border-radius: calc(22 * var(--u)); background: linear-gradient(140deg, #8d95a5, #5d6576); box-shadow: inset calc(5 * var(--u)) calc(9 * var(--u)) calc(20 * var(--u)) rgb(10 14 28 / 0.6), 0 0 0 calc(1.5 * var(--u)) rgb(255 255 255 / 0.5); }
+.deck .face { position: absolute; inset: 0; border-radius: inherit; background: url("/home/board/deck.webp") center / 100% 100%; box-shadow: inset 0 0 0 calc(1.6 * var(--u)) rgb(255 255 255 / 0.75); }
+/* the colours of the board seen for a second through the gaps between the keys; the light of the screen that falls on them later */
+.underlight { position: absolute; left: 10.5%; right: 10.5%; top: 8%; height: 41%; border-radius: calc(16 * var(--u)); mix-blend-mode: screen; opacity: 0; background: linear-gradient(100deg, #ff8fd0, #b58cff 32%, #5cc8ff 62%, #58e6b0); mask: repeating-linear-gradient(90deg, #000 0 calc(7 * var(--u)), transparent calc(7 * var(--u)) calc(74 * var(--u))), repeating-linear-gradient(#000 0 calc(7 * var(--u)), transparent calc(7 * var(--u)) calc(71 * var(--u))); }
+.screenlight { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgb(190 170 255 / 0.62), rgb(140 120 255 / 0.12) 46%, transparent 70%); opacity: 1; }
+.film .screenlight { opacity: 0; }
+
+.hinge { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transform: rotateX(var(--open)); }
+.back, .front { position: absolute; inset: 0; border-radius: calc(34 * var(--u)); backface-visibility: hidden; }
+.back { transform: translateZ(calc(13 * var(--u))); display: grid; place-items: center; background: url("/home/board/alu.webp") center / 100% 100%; }
+.back b { font-size: calc(96 * var(--u)); font-weight: 760; letter-spacing: -0.045em; color: #7a8293; text-shadow: 0 calc(2 * var(--u)) 0 rgb(255 255 255 / 0.9); }
+/* the thickness of the lid: plates of its own rounded shape, so the corner stays closed at every angle of the swing */
+.rim { position: absolute; inset: 0; border-radius: calc(34 * var(--u)); background: linear-gradient(135deg, #f6f8fb, #b9c0cc 60%, #99a1b0); }
+/* its four straight sides: seen edge-on, in the middle of the swing, the plates alone let the night through between them */
+.edge { position: absolute; --d: calc(13 * var(--u)); --r: calc(34 * var(--u)); background: linear-gradient(90deg, #f1f4f8, #b4bbc8); }
+.near, .far { left: var(--r); right: var(--r); height: var(--d); transform-origin: 50% 0; transform: rotateX(90deg); }
+.near { top: 100%; }
+.far { top: 0; }
+.west, .east { top: var(--r); bottom: var(--r); width: var(--d); transform-origin: 0 50%; transform: rotateY(-90deg); background: linear-gradient(#f1f4f8, #a9b1bf); }
+.west { left: 0; }
+.east { left: 100%; }
+.front { transform: rotateX(180deg); background: #07080d; box-shadow: inset 0 0 0 calc(3 * var(--u)) #8f97a7; }
+
+.display { position: absolute; inset: calc(22 * var(--u)) calc(22 * var(--u)) calc(44 * var(--u)); overflow: hidden; border-radius: calc(18 * var(--u)); background: radial-gradient(80% 90% at 74% 10%, #ff8fd0 0, transparent 52%), radial-gradient(90% 80% at 12% 90%, #2c6bff 0, transparent 60%), linear-gradient(150deg, #2a1470, #6b2a86 60%, #a83a6b); color: #fff; }
+.desk { position: absolute; inset: 0; }
+.bar { position: absolute; left: 0; right: 0; top: 0; margin: 0; display: flex; justify-content: space-between; padding: calc(12 * var(--u)) calc(26 * var(--u)); font-size: calc(26 * var(--u)); background: rgb(5 7 22 / 0.42); }
+.window { position: absolute; left: 5%; top: 13%; width: 47%; padding: calc(22 * var(--u)); border-radius: calc(26 * var(--u)); background: rgb(249 247 255 / 0.95); color: #1b1636; font-size: calc(34 * var(--u)); line-height: 1.25; box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) rgb(5 7 22 / 0.4); }
+.window p { margin: 0 0 calc(16 * var(--u)); }
+.windowHead { font-weight: 720; }
+.mine, .theirs { width: 86%; padding: calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(22 * var(--u)); }
+.mine { margin-left: auto !important; background: #dff6c8; }
+.theirs { background: #ece8fb; }
+.card { position: absolute; right: 5%; top: 17%; width: 35%; padding: calc(26 * var(--u)); border-radius: calc(26 * var(--u)); background: rgb(13 17 64 / 0.78); font-size: calc(32 * var(--u)); display: grid; gap: calc(12 * var(--u)); }
+.card b { font-size: calc(38 * var(--u)); }
+.card i { height: calc(16 * var(--u)); border-radius: 99px; background: linear-gradient(90deg, #ffb45c 62%, rgb(255 255 255 / 0.18) 62%); }
+.card i:nth-of-type(2) { background: linear-gradient(90deg, #58e6b0 84%, rgb(255 255 255 / 0.18) 84%); }
+.card i:nth-of-type(3) { background: linear-gradient(90deg, #5cc8ff 38%, rgb(255 255 255 / 0.18) 38%); }
+.dock { position: absolute; left: 50%; bottom: 4%; translate: -50% 0; display: flex; gap: calc(14 * var(--u)); padding: calc(16 * var(--u)); border-radius: calc(30 * var(--u)); background: rgb(255 255 255 / 0.2); }
+.dock span { width: calc(98 * var(--u)); height: calc(98 * var(--u)); overflow: hidden; border-radius: calc(22 * var(--u)); }
+.dock svg { display: block; }
+.hello { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: calc(150 * var(--u)); font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; color: #fff; background: radial-gradient(70% 70% at 50% 50%, rgb(13 9 48 / 0.86), rgb(13 9 48 / 0.62)); }
+.hello span:last-child { color: #ffd9a4; }
+.gloss { position: absolute; inset: 0; background: linear-gradient(116deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 26%, transparent 38%); }
+.boot { position: absolute; z-index: 3; inset: 0; background: linear-gradient(90deg, #fff, #ffd9a4) 50% 50% / 24% calc(8 * var(--u)) no-repeat, #05060c; display: none; }
+.film .boot { display: block; }
+
+/* ── the film: seconds of film.ts, set on the stage */
+:global([data-film="on"]) .film { display: block; }
+:global([data-film="on"]) .film .base { animation: rise 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t-base) * 1s) both; }
+:global([data-film="on"]) .film .deck { animation: land 1.4s cubic-bezier(0.3, 0.1, 0.2, 1) calc(var(--t-deck) * 1s) both; }
+:global([data-film="on"]) .film .lid { animation: land 1.2s cubic-bezier(0.3, 0.1, 0.2, 1) calc(var(--t-lid) * 1s) both; }
+:global([data-film="on"]) .film .hinge { animation: swing 1.9s cubic-bezier(0.5, 0, 0.16, 1) calc(var(--t-open) * 1s) both; }
+:global([data-film="on"]) .film .underlight { animation: flash 2.4s ease-in-out calc((var(--t-deck) + 0.5) * 1s) both; }
+:global([data-film="on"]) .film .screenlight { animation: show 1.2s ease-out calc(var(--t-light) * 1s) both; }
+:global([data-film="on"]) .film .boot { animation: hide 0.5s ease-in calc(var(--t-desk) * 1s) both, load 1s ease-out calc(var(--t-light) * 1s) both; }
+:global([data-film="on"]) .film .window { animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc((var(--t-desk) + 0.35) * 1s) both; }
+:global([data-film="on"]) .film .card { animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc((var(--t-desk) + 0.7) * 1s) both; }
+:global([data-film="on"]) .film .hello { animation: show 0.7s ease-out calc(var(--t-hello) * 1s) both; }
+:global([data-film="on"]) .film .hello span { animation: word 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc((var(--t-hello) + 0.15) * 1s) both; }
+:global([data-film="on"]) .film .hello span:last-child { animation-delay: calc((var(--t-hello) + 0.42) * 1s); }
+/* no opacity here: it would flatten the box, see board.module.css */
+@keyframes rise { from { transform: translateZ(calc(var(--z) - 1900 * var(--u))); visibility: hidden; } 1% { visibility: visible; } }
+@keyframes land { from { transform: translateZ(calc(var(--z) + 1500 * var(--u))); visibility: hidden; } 1% { visibility: visible; } }
+@keyframes swing { from { transform: rotateX(0deg); } }
+@keyframes flash { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hide { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@keyframes load { from { background-size: 0% calc(8 * var(--u)), auto; } to { background-size: 24% calc(8 * var(--u)), auto; } }
+@keyframes pop { from { opacity: 0; transform: translateY(calc(40 * var(--u))) scale(0.94); } }
+@keyframes word { from { opacity: 0; transform: translateY(calc(44 * var(--u))); } }

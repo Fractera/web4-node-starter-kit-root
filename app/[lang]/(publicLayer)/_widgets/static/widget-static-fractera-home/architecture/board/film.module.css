@@ -1,0 +1,13 @@
+/* The hands of the film: one round button and a row of its steps under the board; the canvas of the globe over the same half. */
+.globe { position: absolute; z-index: 2; left: calc(40 * var(--u)); top: calc(150 * var(--u)); width: calc(640 * var(--u)); height: calc(640 * var(--u)); pointer-events: none; display: none; }
+:global([data-film="on"]) .globe { display: block; }
+.bar { position: absolute; z-index: 4; left: calc(196 * var(--u)); top: calc(846 * var(--u)); width: calc(328 * var(--u)); display: flex; align-items: center; gap: calc(5 * var(--u)); }
+.main { width: calc(40 * var(--u)); height: calc(40 * var(--u)); flex: none; margin-right: calc(7 * var(--u)); display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.34); background: rgb(255 255 255 / 0.12); color: #fff; cursor: pointer; transition: background 0.15s ease; }
+.main:hover { background: rgb(255 255 255 / 0.24); }
+.main svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.step { flex: 1; height: calc(32 * var(--u)); display: grid; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
+.step span { height: calc(4 * var(--u)); border-radius: 99px; background: rgb(255 255 255 / 0.26); transition: background 0.2s ease; }
+.step[data-on] span { background: #ffd9a4; }
+.step:hover span { background: #fff; }
+.main:focus-visible, .step:focus-visible { outline: 2px solid #ffd9a4; outline-offset: 2px; border-radius: 8px; }
+.main:focus-visible { border-radius: 50%; }

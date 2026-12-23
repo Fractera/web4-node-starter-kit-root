@@ -1,0 +1,170 @@
+/* The motherboard. One lamp from the upper left; every measure is a unit of the board times --u, so the whole scene scales as one thing.
+   The still is the base of every rule; motion lives only under [data-film="on"], which film.client.tsx sets on a computer with a mouse. */
+.stage { position: relative; isolation: isolate; overflow: clip; transition: opacity 0.45s ease; }
+.stage[data-fade] { opacity: 0; }
+/* over the field of the other laptops: nobody stands in front of ours */
+.camera { position: absolute; inset: 0; z-index: 1; }
+.rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.board { position: absolute; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.stack { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+/* the slab: the green face, its thickness (`thick` of geometry.ts), the light it drops on the night below */
+.face { position: absolute; inset: 0; overflow: hidden; border-radius: calc(24 * var(--u)); background: url("/home/board/board.webp") center / 100% 100% no-repeat; }
+.sheen { position: absolute; inset: -20% -60%; opacity: 0; background: linear-gradient(105deg, transparent 42%, rgb(235 255 244 / 0.5) 50%, transparent 58%); }
+.floor { position: absolute; inset: calc(-30 * var(--u)); border-radius: calc(80 * var(--u)); background: radial-gradient(closest-side, rgb(24 214 130 / 0.42), rgb(3 6 20 / 0.72) 62%, transparent); filter: blur(calc(34 * var(--u))); }
+
+/* a part and its three faces; the near corner is the sharp one, so the two sides meet there without a gap */
+.shadow { position: absolute; transform: translateZ(var(--z)); border-radius: calc(12 * var(--u)); background: rgb(0 14 8 / 0.62); filter: blur(calc(7 * var(--u))); }
+.part { position: absolute; transform: translateZ(var(--z)); transform-style: preserve-3d; }
+.top { position: absolute; inset: 0; overflow: hidden; border-radius: calc(7 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u)) calc(1.5 * var(--u)); }
+.near { position: absolute; left: 0; right: calc(4 * var(--u)); top: calc(100% - 0.5 * var(--u)); transform-origin: 50% 0; transform: rotateX(-90deg); display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.left { position: absolute; top: calc(4 * var(--u)); bottom: 0; left: calc(0.5 * var(--u)); transform-origin: 0 50%; transform: rotateY(90deg); }
+
+/* legs of a chip: bright gull wings on four sides, they come down with it */
+.legs { position: absolute; inset: calc(-14 * var(--u));
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(3.4 * var(--u)), #fdfefe calc(3.4 * var(--u)) calc(5 * var(--u)), #9aa3b3 calc(5 * var(--u)) calc(8.6 * var(--u)), transparent calc(8.6 * var(--u)) calc(8.8 * var(--u))) 50% 0 / calc(100% - 40 * var(--u)) calc(15 * var(--u)) no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 calc(3.4 * var(--u)), #fdfefe calc(3.4 * var(--u)) calc(5 * var(--u)), #9aa3b3 calc(5 * var(--u)) calc(8.6 * var(--u)), transparent calc(8.6 * var(--u)) calc(8.8 * var(--u))) 50% 100% / calc(100% - 40 * var(--u)) calc(15 * var(--u)) no-repeat,
+    repeating-linear-gradient(transparent 0 calc(3.4 * var(--u)), #fdfefe calc(3.4 * var(--u)) calc(5 * var(--u)), #9aa3b3 calc(5 * var(--u)) calc(8.6 * var(--u)), transparent calc(8.6 * var(--u)) calc(8.8 * var(--u))) 0 50% / calc(15 * var(--u)) calc(100% - 40 * var(--u)) no-repeat,
+    repeating-linear-gradient(transparent 0 calc(3.4 * var(--u)), #fdfefe calc(3.4 * var(--u)) calc(5 * var(--u)), #9aa3b3 calc(5 * var(--u)) calc(8.6 * var(--u)), transparent calc(8.6 * var(--u)) calc(8.8 * var(--u))) 100% 50% / calc(15 * var(--u)) calc(100% - 40 * var(--u)) no-repeat; }
+
+.chip .top, .alive .top { background: url("/home/board/graphite.webp") center / cover; box-shadow: inset 0 calc(1.4 * var(--u)) 0 rgb(255 255 255 / 0.3), inset calc(1.4 * var(--u)) 0 0 rgb(255 255 255 / 0.16), inset 0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.08); }
+.chip .near { background: linear-gradient(#4a4f60, #1b1e28 34%, #0c0d13); }
+.chip .left { background: linear-gradient(90deg, #646a7d, #282b36 40%, #131520); }
+.alive .top { box-shadow: inset 0 0 0 calc(2.4 * var(--u)) var(--hue), inset 0 0 calc(18 * var(--u)) color-mix(in srgb, var(--hue) 40%, transparent); }
+.alive .near { background: linear-gradient(color-mix(in srgb, var(--hue) 78%, #23262f), color-mix(in srgb, var(--hue) 26%, #12141c) 34%, #0c0d13); }
+.alive .left { background: linear-gradient(90deg, color-mix(in srgb, var(--hue) 80%, #3a3e4c), color-mix(in srgb, var(--hue) 22%, #1b1e28) 42%, #111319); }
+.glass { position: absolute; inset: calc(10 * var(--u)); overflow: hidden; border-radius: calc(6 * var(--u)); box-shadow: 0 0 0 calc(1.6 * var(--u)) #05060c, 0 0 calc(16 * var(--u)) color-mix(in srgb, var(--hue) 62%, transparent); }
+.glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05) 28%, transparent 42%); }
+.glass svg { display: block; }
+.chipName { font-weight: 680; letter-spacing: -0.01em; color: #f6f8fd; text-shadow: 0 calc(-1 * var(--u)) 0 rgb(0 0 0 / 0.8); }
+.empty { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border: calc(2.4 * var(--u)) dashed #ffd9a4; border-radius: calc(10 * var(--u)); background: rgb(3 30 20 / 0.78); font-size: calc(22 * var(--u)); font-weight: 600; line-height: 1.15; text-align: center; color: #ffd9a4; }
+
+/* the two plates and the core */
+.dark .top { background: url("/home/board/metal-dark.webp") center / cover; box-shadow: inset 0 calc(2 * var(--u)) 0 rgb(255 255 255 / 0.42), inset calc(2 * var(--u)) 0 0 rgb(255 255 255 / 0.2); border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u)) calc(2 * var(--u)); }
+.dark .near { background: linear-gradient(#a2a9bb, #565c6d 12%, #333743 66%, #191b23); }
+.dark .left { background: linear-gradient(90deg, #b6bdce, #626879 16%, #323642 80%); }
+.blue .top { background: url("/home/board/metal-blue.webp") center / cover; box-shadow: inset 0 calc(2 * var(--u)) 0 rgb(255 255 255 / 0.8), inset calc(2 * var(--u)) 0 0 rgb(255 255 255 / 0.45), inset 0 0 calc(60 * var(--u)) rgb(10 40 70 / 0.35); border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u)) calc(2 * var(--u)); }
+.blue .near { background: linear-gradient(#e2f2fb, #7fb0d0 22%, #3c7199); }
+.blue .left { background: linear-gradient(90deg, #f1f9fd, #8fbcd8 30%, #3c7199); }
+.substrate .top { background: linear-gradient(135deg, #2f9a63, #0f5a38); box-shadow: inset 0 0 0 calc(5 * var(--u)) rgb(0 0 0 / 0.16), inset 0 0 0 calc(1.4 * var(--u)) rgb(210 255 230 / 0.5); }
+.substrate .top::after { content: ""; position: absolute; inset: calc(3.4 * var(--u)); background: repeating-linear-gradient(90deg, #f3d28e 0 calc(3.4 * var(--u)), transparent calc(3.4 * var(--u)) calc(8 * var(--u))) 0 0 / 100% calc(6 * var(--u)) no-repeat, repeating-linear-gradient(90deg, #f3d28e 0 calc(3.4 * var(--u)), transparent calc(3.4 * var(--u)) calc(8 * var(--u))) 0 100% / 100% calc(6 * var(--u)) no-repeat; }
+.substrate .near { background: linear-gradient(#59c88d, #14633f); }
+.substrate .left { background: linear-gradient(90deg, #7fe0ab, #14633f); }
+.nickel .top { background: url("/home/board/nickel.webp") center / cover; border-radius: calc(18 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)) calc(3 * var(--u)); box-shadow: inset 0 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.85), inset 0 0 0 calc(15 * var(--u)) rgb(255 255 255 / 0.16), inset 0 0 0 calc(16.6 * var(--u)) rgb(60 66 80 / 0.4); }
+.nickel .near { right: calc(12 * var(--u)); background: linear-gradient(#ffffff, #b3bac7 24%, #6a7182); }
+.nickel .left { top: calc(12 * var(--u)); background: linear-gradient(90deg, #ffffff, #c3c9d4 30%, #757c8d); }
+.ring { position: absolute; inset: calc(16 * var(--u)); border-radius: calc(10 * var(--u)); opacity: 0; box-shadow: 0 0 calc(22 * var(--u)) calc(4 * var(--u)) #ffd9a4, inset 0 0 calc(18 * var(--u)) calc(3 * var(--u)) #ffd9a4; }
+
+.stamp, .stampThin, .stampCore { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.stampCore { font-size: calc(19 * var(--u)); color: #2d3340; text-shadow: 0 calc(1.2 * var(--u)) 0 rgb(255 255 255 / 0.75); }
+.stamp { font-size: calc(26 * var(--u)); color: #f3f6fd; text-shadow: 0 calc(-1.2 * var(--u)) 0 rgb(0 0 0 / 0.8); }
+.stampThin { font-size: calc(18.5 * var(--u)); color: #0b2c44; text-shadow: 0 calc(1 * var(--u)) 0 rgb(255 255 255 / 0.55); }
+.plate { position: absolute; left: calc(8 * var(--u)); width: calc(160 * var(--u)); top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: calc(12 * var(--u)); }
+.plane { width: calc(118 * var(--u)); height: calc(118 * var(--u)); filter: drop-shadow(0 calc(3 * var(--u)) calc(4 * var(--u)) rgb(8 34 58 / 0.5)); }
+.plateName { margin: 0; text-align: center; font-size: calc(32 * var(--u)); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: #0d3654; text-shadow: 0 calc(1.4 * var(--u)) 0 rgb(255 255 255 / 0.7); }
+.coreName { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #39404f; text-shadow: 0 calc(1.4 * var(--u)) 0 rgb(255 255 255 / 0.9); }
+.coreName b { font-size: calc(54 * var(--u)); font-weight: 780; letter-spacing: -0.045em; line-height: 1; }
+.coreName span { margin-top: calc(8 * var(--u)); font-size: calc(36 * var(--u)); font-weight: 600; letter-spacing: 0.01em; }
+.screw { position: absolute; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: linear-gradient(48deg, transparent 44%, rgb(20 24 34 / 0.85) 44% 56%, transparent 56%), radial-gradient(circle at 34% 30%, #ffffff, #aab1bf 46%, #5b6272); box-shadow: 0 0 0 calc(3 * var(--u)) rgb(10 14 24 / 0.38), 0 calc(1 * var(--u)) 0 calc(3 * var(--u)) rgb(255 255 255 / 0.35); }
+.tl { left: calc(16 * var(--u)); top: calc(16 * var(--u)); } .tr { right: calc(16 * var(--u)); top: calc(16 * var(--u)); }
+.bl { left: calc(16 * var(--u)); bottom: calc(16 * var(--u)); } .br { right: calc(16 * var(--u)); bottom: calc(16 * var(--u)); }
+
+/* the currents: a wide pale haze, a bright thread in it, a white spark that runs */
+.currents { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.currents path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.haze { stroke-width: 40; opacity: 0.3; }
+.thread { stroke-width: 6; opacity: 0.95; }
+.spark { stroke: #ffffff; stroke-width: 6.4; stroke-dasharray: 26 150; }
+.pool { position: absolute; border-radius: 50%; opacity: 0.62; background: radial-gradient(closest-side, var(--hue) 52%, color-mix(in srgb, var(--hue) 34%, transparent) 74%, transparent); }
+.wave { opacity: 0; }
+.wave path { stroke: #eafff2; stroke-width: 7; }
+
+/* the gold names: a dot on the part, a line, a shelf as long as the word. The word keeps its distance from the line (Roma, message 93). */
+.notes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lines path { fill: none; stroke: #ffd9a4; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; }
+.lines circle { fill: #ffd9a4; stroke: rgb(5 7 22 / 0.6); stroke-width: 2.6; }
+.note { position: absolute; font-size: calc(29 * var(--u)); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; white-space: nowrap; color: #ffd9a4; text-shadow: 0 0 calc(12 * var(--u)) rgb(5 7 22 / 0.9); }
+.stand { translate: 0 -100%; padding-bottom: calc(5 * var(--u)); border-bottom: calc(2.4 * var(--u)) solid #ffd9a4; }
+.hang { translate: 0 calc(-2.4 * var(--u)); padding-top: calc(6 * var(--u)); border-top: calc(2.4 * var(--u)) solid #ffd9a4; }
+.toRight { padding-left: calc(14 * var(--u)); }
+.toLeft { padding-right: calc(14 * var(--u)); }
+.stage:not([data-film="on"]) .extra { display: none; }
+
+/* the last words over the globe exist only while the film plays */
+.era { display: none; position: absolute; z-index: 3; left: calc(10 * var(--u)); right: calc(10 * var(--u)); top: calc(66 * var(--u)); margin: 0; text-align: center; font-size: calc(55 * var(--u)); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #fff; text-shadow: 0 0 calc(40 * var(--u)) rgb(150 120 255 / 0.9); }
+
+/* ───────── the film ───────── */
+.stage[data-film="on"] .era { display: block; }
+.stage[data-film="on"] .camera { animation: camera-away 0.9s ease-in calc((var(--t-far) + 0.4) * 1s) both; }
+.stage[data-film="on"] .board { animation: arrive 2.3s cubic-bezier(0.16, 0.84, 0.24, 1) 0.3s both; }
+.stage[data-film="on"] .stack { animation: press 1s ease-in calc((var(--t-deck) + 0.3) * 1s) both, gone 0.05s linear calc((var(--t-deck) + 1.42) * 1s) both; }
+.stage[data-film="on"] .floor { animation: appear 0.8s ease-out 1.7s both, vanish 0.5s ease-in calc(var(--t-base) * 1s) forwards; }
+.stage[data-film="on"] .sheen { animation: sheen 1.5s ease-out 2.1s both; }
+.stage[data-film="on"] .part { animation: fall var(--fall) cubic-bezier(0.32, 0, 0.2, 1) calc(var(--at) * 1s) both; }
+.stage[data-film="on"] .shadow { animation: settle var(--fall) cubic-bezier(0.32, 0, 0.2, 1) calc(var(--at) * 1s) both; }
+.stage[data-film="on"] .screw { animation: tighten 0.5s cubic-bezier(0.3, 0, 0.2, 1) calc((var(--land) + 0.1 + var(--i) * 0.11) * 1s) both; }
+.stage[data-film="on"] .ring { animation: ring 1.6s ease-out calc(var(--land) * 1s) both; }
+.stage[data-film="on"] .empty { animation: appear 0.6s ease-out 20.4s both; }
+.stage[data-film="on"] .wave { animation: wave 1.5s ease-out 9.5s both; }
+.stage[data-film="on"] .pool { animation: pool 2.2s ease-in-out calc((var(--land) + 0.05) * 1s) infinite both; }
+.stage[data-film="on"] .thread { animation: flicker 1.1s linear calc(var(--n) * -0.23s) infinite; }
+.stage[data-film="on"] .current { animation: appear 0.5s ease-out calc((var(--land) + 0.05) * 1s) both; }
+.stage[data-film="on"] .spark { animation: spark 1.5s linear infinite; }
+.stage[data-film="on"] .current:nth-child(odd) .spark { animation-duration: 1.9s; animation-direction: reverse; }
+.stage[data-film="on"] .notes { animation: vanish 0.5s ease-in calc(var(--t-out) * 1s) both; }
+.stage[data-film="on"] .lines g { animation: vanish 0.3s ease-in calc(var(--out) * 1s) forwards; }
+.stage[data-film="on"] .lines path { animation: draw 0.35s ease-out calc((var(--land) + 0.05) * 1s) both; }
+.stage[data-film="on"] .lines circle { animation: appear 0.2s linear calc(var(--land) * 1s) both; }
+.stage[data-film="on"] .toRight { animation: unroll 0.4s cubic-bezier(0.3, 0, 0.2, 1) calc((var(--land) + 0.38) * 1s) both, vanish 0.3s ease-in calc(var(--out) * 1s) forwards; }
+.stage[data-film="on"] .toLeft { animation: unroll-left 0.4s cubic-bezier(0.3, 0, 0.2, 1) calc((var(--land) + 0.38) * 1s) both, vanish 0.3s ease-in calc(var(--out) * 1s) forwards; }
+.stage[data-film="on"] .era { animation: era 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t-title) * 1s) both; }
+
+/* 🔒 No opacity on .board, .part, the parts of the laptop: Chrome flattens a preserve-3d box for as long as an opacity animation lives on it, even after its end. */
+@keyframes arrive { from { transform: scale3d(0.02, 0.02, 0.02) rotateX(10deg) rotateZ(-196deg); visibility: hidden; } 1% { visibility: visible; } }
+@keyframes fall { from { transform: translateZ(calc(var(--z) + 1560 * var(--u))); visibility: hidden; } 1% { visibility: visible; } 82% { transform: translateZ(calc(var(--z) + 6 * var(--u))); } }
+@keyframes pool { 0% { opacity: 0; } 14% { opacity: 0.95; } 55% { opacity: 0.5; } 100% { opacity: 0.8; } }
+@keyframes flicker { 0%, 100% { opacity: 0.95; } 18% { opacity: 0.45; } 24% { opacity: 1; } 61% { opacity: 0.6; } 66% { opacity: 1; } }
+@keyframes settle { from { transform: translate3d(calc(-150 * var(--u)), calc(90 * var(--u)), var(--z)) scale(1.35); opacity: 0; } 30% { opacity: 0.2; } 100% { opacity: 1; } }
+@keyframes tighten { from { rotate: -250deg; } }
+@keyframes ring { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wave { 0%, 100% { opacity: 0; } 26% { opacity: 0.95; } }
+@keyframes sheen { from { opacity: 1; transform: translateX(-46%); } to { opacity: 0; transform: translateX(46%); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes unroll { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes unroll-left { from { clip-path: inset(-20% 0 -20% 100%); } to { clip-path: inset(-20% 0 -20% -5%); } }
+@keyframes vanish { to { opacity: 0; visibility: hidden; } }
+@keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+@keyframes spark { from { stroke-dashoffset: 176; } to { stroke-dashoffset: 0; } }
+@keyframes press { to { transform: scaleZ(0.28); } }
+@keyframes gone { to { visibility: hidden; } }
+@keyframes camera-away { to { opacity: 0; visibility: hidden; } }
+@keyframes era { from { opacity: 0; transform: translateY(calc(20 * var(--u))) scale(0.94); } }
+
+/* ───────── what lives in the windows, only while the film plays ───────── */
+.stage[data-film="on"] [data-run] { animation: frame 0.62s steps(1) calc(var(--i) * -0.0775s) infinite reverse; }
+.stage[data-film="on"] [data-wind] { animation: wind 0.5s linear infinite; }
+.stage[data-film="on"] [data-eq] { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.7s ease-in-out infinite alternate; }
+.stage[data-film="on"] [data-eq]:nth-of-type(3n) { animation-duration: 0.46s; }
+.stage[data-film="on"] [data-eq]:nth-of-type(4n + 1) { animation-duration: 0.93s; }
+.stage[data-film="on"] [data-flower] { animation: bloom 4.8s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * -1.6s) infinite; }
+.stage[data-film="on"] [data-candle] { animation: candle 4.4s linear calc(var(--i) * 0.3s) infinite both; }
+.stage[data-film="on"] [data-row], .stage[data-film="on"] [data-digits] { animation: tick 2.4s ease-in-out infinite; }
+.stage[data-film="on"] [data-row]:nth-of-type(2n), .stage[data-film="on"] [data-digits]:nth-of-type(2n) { animation-delay: -0.8s; }
+.stage[data-film="on"] [data-digits]:nth-of-type(3n) { animation-delay: -1.5s; }
+.stage[data-film="on"] [data-drop] { animation: drop 1.3s ease-in infinite; }
+.stage[data-film="on"] [data-drop]:nth-of-type(2n) { animation-delay: -0.5s; }
+.stage[data-film="on"] [data-drop]:nth-of-type(3n) { animation-delay: -0.9s; }
+.stage[data-film="on"] [data-knob] { animation: knob 2.2s ease-in-out infinite alternate; }
+.stage[data-film="on"] [data-knob="1"] { animation-direction: alternate-reverse; animation-duration: 1.7s; }
+.stage[data-film="on"] [data-edge] { animation: tick 1.8s ease-in-out infinite; }
+.stage[data-film="on"] [data-edge="1"], .stage[data-film="on"] [data-edge="3"] { animation-delay: -0.9s; }
+@keyframes bloom { 0% { transform: rotate(-80deg) scale(0); } 24%, 84% { transform: rotate(0deg) scale(1); } 100% { transform: rotate(40deg) scale(0); } }
+@keyframes candle { 0% { opacity: 0; transform: translateY(8px); } 5%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes frame { 0% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
+@keyframes wind { from { transform: translateX(40px); } to { transform: translateX(-40px); } }
+@keyframes eq { from { transform: scaleY(0.28); } to { transform: scaleY(1); } }
+@keyframes tick { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes drop { from { transform: translateY(-14px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(12px); opacity: 0; } }
+@keyframes knob { from { transform: translateX(-16px); } to { transform: translateX(18px); } }

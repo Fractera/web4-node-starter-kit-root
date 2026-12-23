@@ -170,6 +170,168 @@
         ]
       ]
     },
+    "architecture": {
+      "ui": {
+        "brand": "Fractera",
+        "grows": "So wächst es",
+        "get": "Fractera installieren"
+      },
+      "hero": {
+        "h1": "KI-Agenten-Architektur auf deinem Computer",
+        "gold": "Anmeldung, Telegram, der Kern und alles, was du bauen willst, auf einer Platine",
+        "lead": "Deine Helfer sind KI-Agenten. Sie leben auf deinem Computer oder Server, und Claude denkt für sie, über dein Abo. Jede neue Aufgabe kommt als eigener Chip auf die Platine, die alten rührt niemand an.",
+        "caption": "Platine, Laptop und Netzwerk sind gezeichnet. Verbundene Knoten sind unser Ziel, heute arbeitet jeder für sich. Telegram ist ein eigener Dienst, Fractera spricht nicht für ihn."
+      },
+      "board": {
+        "signin": "Fractera · Anmeldung",
+        "telegram": "Telegram",
+        "core": "Kern",
+        "chips": {
+          "data": [
+            "SQLite"
+          ],
+          "storage": [
+            "Dateien"
+          ],
+          "vectors": [
+            "Vektoren"
+          ],
+          "embeddings": [
+            "Eigene",
+            "Vektoren"
+          ],
+          "graph": [
+            "Graph"
+          ],
+          "memory": [
+            "Gedächtnis"
+          ],
+          "config": [
+            "Optionen"
+          ],
+          "market": [
+            "Marktplatz"
+          ],
+          "payments": [
+            "Zahlungen",
+            "warten auf",
+            "deine Schlüssel"
+          ],
+          "video": [
+            "Video"
+          ],
+          "photo": [
+            "Foto"
+          ],
+          "music": [
+            "Musik"
+          ],
+          "trading": [
+            "Börse"
+          ],
+          "sales": [
+            "Verkauf"
+          ]
+        },
+        "notes": {
+          "signin": {
+            "name": "Fractera Anmeldung",
+            "text": "wer hereinkommt und mit welchen Rollen, in jeder App"
+          },
+          "telegram": {
+            "name": "Telegram",
+            "text": "hier sprichst du mit deinem Agenten"
+          },
+          "core": {
+            "name": "Fractera Kern",
+            "text": "kennt alle Elemente, verbindet sie und setzt neue ein"
+          },
+          "data": {
+            "name": "Datenbank",
+            "text": "die Tabellen aller Elemente, auf deiner Festplatte"
+          },
+          "storage": {
+            "name": "Dateispeicher",
+            "text": "Fotos, Videos und Dokumente"
+          },
+          "vectors": {
+            "name": "Vektorspeicher",
+            "text": "findet, was ähnlich gemeint ist"
+          },
+          "embeddings": {
+            "name": "Eigene Vektoren",
+            "text": "macht aus Text Zahlen, ohne Schlüssel"
+          },
+          "graph": {
+            "name": "Wissensgraph",
+            "text": "merkt sich, was womit zusammenhängt"
+          },
+          "memory": {
+            "name": "Tiefes Gedächtnis",
+            "text": "bewahrt Gesagtes mit Datum und Quelle"
+          },
+          "config": {
+            "name": "Optionen",
+            "text": "Aussehen und Menüs deiner Seiten an einem Ort"
+          },
+          "market": {
+            "name": "Marktplatz",
+            "text": "fertige Elemente, die du installieren kannst"
+          },
+          "video": {
+            "name": "Video",
+            "text": "dein Element: Clips für einen Kanal"
+          },
+          "photo": {
+            "name": "Foto",
+            "text": "dein Element: Produktbilder"
+          },
+          "music": {
+            "name": "Musik",
+            "text": "dein Element: Ton für die Clips"
+          },
+          "trading": {
+            "name": "Börse",
+            "text": "dein Element: Kurscharts"
+          },
+          "sales": {
+            "name": "Verkauf",
+            "text": "dein Element: der Weg eines Kunden bis zum Kauf"
+          }
+        },
+        "era": "Die Web4-Ära kommt",
+        "desktop": {
+          "agent": "Mein Agent",
+          "me": "Mach eine Seite für den blauen Teller",
+          "reply": "Fertig, schau dir den Entwurf an",
+          "card": "Bestellungen",
+          "cardText": "3 neue",
+          "hello": [
+            "Welcome to",
+            "Agentic World"
+          ]
+        },
+        "control": {
+          "pause": "Pause",
+          "play": "Weiter ansehen",
+          "again": "Noch einmal ansehen",
+          "label": "Steuerung der Animation",
+          "steps": {
+            "board": "Platine",
+            "signin": "Anmeldung",
+            "telegram": "Telegram",
+            "core": "Kern",
+            "native": "Native Elemente",
+            "alive": "Deine Elemente",
+            "case": "Gehäuse",
+            "hello": "Bildschirm",
+            "many": "Viele Knoten",
+            "globe": "Erde"
+          }
+        },
+        "caption": "Die Platine ist gezeichnet. Video, Foto, Musik, Börse und Verkauf sind Beispiele für Elemente, die du selbst hinzufügst."
+      }
+    },
     "does": {
       "label": "Was künstliche Intelligenz für dich tun kann",
       "sub": "Von der Erinnerung bis zum Shop auf deiner eigenen Domain.",

@@ -1,4 +1,5 @@
 import { branchRoot } from "@/lib/page-tree"
+import type { BoardWords } from "./architecture/board/board"
 
 // The words of the home (Roma, Telegram 1078, 2026-12-20): `(publicLayer)/_data/<lang>.json` → `home`. English is his text word for
 // word, Russian its translation; a language without its own `home` gets the English words (its translation is a recorded debt,
@@ -30,6 +31,13 @@ export type HomeWords = {
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
   benefits: { label: string; sub?: string; items: Pair[] }
   rhythm: { label: string; title: string; sub?: string; lead: string[]; items: Pair[] }
+  /** «Architecture» (Roma, Telegram 195, 205): the screen of the motherboard. `board.notes[…].name` are its gold names, their `text` and
+   *  `board.caption` — for the machine copy only */
+  architecture: {
+    ui: { brand: string; grows: string; get: string }
+    hero: { h1: string; gold: string; lead: string; caption: string }
+    board: BoardWords & { caption: string }
+  }
   does: { label: string; sub?: string; items: string[] }
   steps: { label: string; title: string; sub?: string; items: Pair[] }
   yours: { label: string; title: string; sub?: string; lead: string; items: Pair[] }
@@ -59,6 +67,10 @@ const EMPTY: HomeWords = {
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
+  architecture: {
+    ui: { brand: "", grows: "", get: "" }, hero: { h1: "", gold: "", lead: "", caption: "" },
+    board: { signin: "", telegram: "", core: "", chips: {}, notes: {}, era: "", desktop: { agent: "", me: "", reply: "", card: "", cardText: "", hello: ["", ""] }, control: { pause: "", play: "", again: "", label: "", steps: {} }, caption: "" },
+  },
   does: { label: "", items: [] },
   steps: { label: "", title: "", items: [] },
   yours: { label: "", title: "", lead: "", items: [] },

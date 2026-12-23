@@ -29,11 +29,12 @@ function Linked({ text }: { text: string }) {
   )
 }
 
-export function GetFractera({ label, words, ui, className }: { label: string; words: InstallWords; ui: AppDialogUi; className?: string }) {
+/** `look` — the classes of a screen that draws its buttons in its own way, in place of the home's red one. */
+export function GetFractera({ label, words, ui, className, look }: { label: string; words: InstallWords; ui: AppDialogUi; className?: string; look?: string }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button data-block="hm050" type="button" variant="bare" size="bare" className={cn(s.btn, s.btnP, className)} onClick={() => setOpen(true)}>
+      <Button data-block="hm050" type="button" variant="bare" size="bare" className={look ?? cn(s.btn, s.btnP, className)} onClick={() => setOpen(true)}>
         {label}
       </Button>
       <AppDialog

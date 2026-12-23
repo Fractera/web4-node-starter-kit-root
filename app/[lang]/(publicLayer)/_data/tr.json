@@ -170,6 +170,168 @@
         ]
       ]
     },
+    "architecture": {
+      "ui": {
+        "brand": "Fractera",
+        "grows": "Nasıl büyüdüğünü görün",
+        "get": "Fractera’yı kurun"
+      },
+      "hero": {
+        "h1": "Bilgisayarınızda yapay zekâ ajanı mimarisi",
+        "gold": "Giriş, Telegram, çekirdek ve kurmak istediğiniz her şey tek bir kartta",
+        "lead": "Yardımcılarınız birer yapay zekâ ajanıdır. Kendi bilgisayarınızda ya da sunucunuzda yaşarlar, onlar adına aboneliğinizle Claude düşünür. Her yeni iş karta yeni bir çip olarak eklenir, eskilerine kimse dokunmaz.",
+        "caption": "Kart, dizüstü bilgisayar ve ağ birer çizimdir. Birbirine bağlı düğümler hedefimizdir; bugün her biri tek başına çalışır. Telegram ayrı bir hizmettir, Fractera onun adına konuşmaz."
+      },
+      "board": {
+        "signin": "Fractera · Giriş",
+        "telegram": "Telegram",
+        "core": "çekirdek",
+        "chips": {
+          "data": [
+            "SQLite"
+          ],
+          "storage": [
+            "Dosyalar"
+          ],
+          "vectors": [
+            "Vektörler"
+          ],
+          "embeddings": [
+            "Kendi",
+            "vektörleri"
+          ],
+          "graph": [
+            "Graf"
+          ],
+          "memory": [
+            "Bellek"
+          ],
+          "config": [
+            "Ayarlar"
+          ],
+          "market": [
+            "Pazar yeri"
+          ],
+          "payments": [
+            "Ödemeler",
+            "anahtarınızı",
+            "bekliyor"
+          ],
+          "video": [
+            "Video"
+          ],
+          "photo": [
+            "Fotoğraf"
+          ],
+          "music": [
+            "Müzik"
+          ],
+          "trading": [
+            "Borsa"
+          ],
+          "sales": [
+            "Satış"
+          ]
+        },
+        "notes": {
+          "signin": {
+            "name": "Fractera Giriş",
+            "text": "her uygulamada kimin hangi rolle girdiği"
+          },
+          "telegram": {
+            "name": "Telegram",
+            "text": "ajanınızla buradan konuşursunuz"
+          },
+          "core": {
+            "name": "Fractera Çekirdek",
+            "text": "bütün öğeleri tanır, birbirine bağlar ve yenilerini ekler"
+          },
+          "data": {
+            "name": "Veritabanı",
+            "text": "bütün öğelerin tabloları, kendi diskinizde"
+          },
+          "storage": {
+            "name": "Dosya deposu",
+            "text": "fotoğraflar, videolar ve belgeler"
+          },
+          "vectors": {
+            "name": "Vektör deposu",
+            "text": "anlamca yakın olanı bulur"
+          },
+          "embeddings": {
+            "name": "Kendi vektörleri",
+            "text": "metni sayılara çevirir, anahtar gerekmez"
+          },
+          "graph": {
+            "name": "Bilgi grafiği",
+            "text": "neyin neye bağlı olduğunu hatırlar"
+          },
+          "memory": {
+            "name": "Derin bellek",
+            "text": "söylenenleri tarihi ve kaynağıyla saklar"
+          },
+          "config": {
+            "name": "Ayarlar",
+            "text": "sitelerinizin görünümü ve menüleri tek yerde"
+          },
+          "market": {
+            "name": "Pazar yeri",
+            "text": "kurabileceğiniz hazır öğeler"
+          },
+          "video": {
+            "name": "Video",
+            "text": "sizin öğeniz: kanal için klipler"
+          },
+          "photo": {
+            "name": "Foto",
+            "text": "sizin öğeniz: ürün fotoğrafları"
+          },
+          "music": {
+            "name": "Müzik",
+            "text": "sizin öğeniz: klipler için ses"
+          },
+          "trading": {
+            "name": "Borsa",
+            "text": "sizin öğeniz: fiyat grafikleri"
+          },
+          "sales": {
+            "name": "Satış",
+            "text": "sizin öğeniz: müşterinin satın almaya giden yolu"
+          }
+        },
+        "era": "Web4 çağı geliyor",
+        "desktop": {
+          "agent": "Ajanım",
+          "me": "Mavi tabak için bir sayfa yap",
+          "reply": "Hazır, taslağa bakın",
+          "card": "Siparişler",
+          "cardText": "3 yeni",
+          "hello": [
+            "Welcome to",
+            "Agentic World"
+          ]
+        },
+        "control": {
+          "pause": "Duraklat",
+          "play": "İzlemeye devam et",
+          "again": "Yeniden izle",
+          "label": "Animasyon kontrolleri",
+          "steps": {
+            "board": "Kart",
+            "signin": "Giriş",
+            "telegram": "Telegram",
+            "core": "Çekirdek",
+            "native": "Yerleşik öğeler",
+            "alive": "Sizin öğeleriniz",
+            "case": "Kasa",
+            "hello": "Ekran",
+            "many": "Çok sayıda düğüm",
+            "globe": "Dünya"
+          }
+        },
+        "caption": "Kart bir çizimdir. Video, fotoğraf, müzik, borsa ve satış, kendinizin eklediği öğelere örnektir."
+      }
+    },
     "does": {
       "label": "Yapay zekâ sizin için neler yapabilir",
       "sub": "Bir hatırlatmadan kendi alan adınızdaki mağazaya kadar.",

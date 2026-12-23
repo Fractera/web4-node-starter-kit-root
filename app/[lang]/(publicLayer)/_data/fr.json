@@ -94,10 +94,10 @@
     "proactive": {
       "kicker": "Mode proactif",
       "title": "Automatisation des ventes pour vos échanges avec les clients",
-      "sub": "Il écrit en premier et mène la conversation jusqu’à l’accord. La signature et le paiement restent entre vos mains.",
-      "how": "L’agent se souvient de chaque affaire et écrit le premier. Par les canaux reliés à votre nœud, il répond aux clients selon vos règles, rappelle les paiements, fixe les rendez-vous et mène la conversation jusqu’à l’accord. La dernière étape, une signature ou un paiement, il vous la laisse et vous envoie un bouton pour la faire.",
-      "gain": "Aucune affaire ne se perd. Si un client ne répond plus, l’agent lui réécrit au bout d’un jour, de trois jours et d’une semaine. Dans Telegram, vous voyez où en est chaque affaire et n’intervenez que lorsque votre décision est nécessaire.",
-      "recipe": "vous fabriquez des meubles sur mesure. Un client a demandé le prix puis a disparu. Le lendemain, l’agent lui écrit avec la photo d’une table semblable, trois jours plus tard il propose un créneau pour les mesures, et quand le client accepte, il vous envoie la facture à confirmer."
+      "sub": "L’agent tient sa propre base de clients ou votre CRM, et accorde à chacun une attention personnelle.",
+      "how": "L’agent veille sur la base, écrit aux clients et répond à leurs appels avec votre voix. Il aide en douceur les nouveaux à prendre en main votre produit et parle aux fidèles des nouveautés. Et si quelqu’un achète de moins en moins souvent, l’agent le remarque et prépare une offre faite pour lui.",
+      "gain": "Un client ou mille, un seul responsable ou tout un service : chaque client reçoit le même bon service et garde le lien avec vous. C’est ainsi que grandit la lifetime value, c’est-à-dire ce qu’un client vous rapporte sur toute la durée.",
+      "recipe": "vous vendez du thé livré à domicile. Pierre, l’un des premiers clients, a acheté 10 % de moins chaque mois pendant toute une année. L’agent l’a remarqué et, après votre oui, lui a offert un coffret de nouveautés et 15 % de remise sur la commande suivante. Aujourd’hui, Pierre achète 25 % de plus qu’avant."
     },
     "talk": {
       "kicker": "Modèles et effort",
@@ -177,9 +177,11 @@
         "get": "Installer Fractera"
       },
       "hero": {
-        "h1": "Architecture d’agents IA sur votre ordinateur",
-        "gold": "Connexion, Telegram, le cœur et tout ce que vous voulez construire, sur une seule carte",
-        "lead": "Vos assistants sont des agents IA. Ils vivent sur votre ordinateur ou votre serveur, et Claude réfléchit pour eux avec votre abonnement. Chaque nouvelle tâche devient une puce de plus sur la carte, et personne ne touche aux anciennes.",
+        "h1": "Architecture de microservices pour un espace de travail IA multi-agents",
+        "gold": "Tout est déjà créé et réglé. Réveillez le microservice qu’il faut pour votre tâche.",
+        "how": "Fractera est fait de microservices. La connexion, la base de données, le stockage de fichiers, la base vectorielle et le graphe LightRAG sont là dès le départ : c’est la couche du bas. Vous lancez un nouveau produit à partir d’un modèle. C’est un microservice de plus, avec son propre port, et il peut y en avoir jusqu’à mille. Sur un serveur dédié, chacun vit dans son propre bac à sable : vous pouvez donc installer à côté les services d’autres développeurs.",
+        "gain": "Chaque microservice a déjà son propre agent Claude Code. Connectez-lui un abonnement séparé, et sa limite ne dépendra plus de celle du cœur. Quand la mémoire manque, les services inoccupés s’endorment, puis se réveillent seuls en quelques secondes dès qu’on a besoin d’eux.",
+        "recipe": "vous voulez suivre vos concurrents. Vous lancez un microservice puissant où travaillent plusieurs modèles d’IA, avec leurs propres outils. À l’heure prévue ou à votre demande, il se réveille, consulte les pages publiques des concurrents et vous envoie ce qui a changé.",
         "caption": "La carte, le portable et le réseau sont dessinés. Des nœuds reliés, c’est notre but ; aujourd’hui, chacun travaille seul. Telegram est un service distinct, Fractera ne parle pas en son nom."
       },
       "board": {

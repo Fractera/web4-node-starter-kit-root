@@ -4,11 +4,9 @@ import { statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { H, HERO, W, project } from './geometry.ts'
+import { H, HERO, W, project } from './scene/geometry.ts'
 
-let dir = dirname(fileURLToPath(import.meta.url))
-while (!dir.endsWith('/app')) dir = dirname(dir)
-const OUT = join(dirname(dir), 'public', 'home', 'board')
+const OUT = join(dirname(fileURLToPath(import.meta.url)), 'pictures')
 const LAP = { mx: 52, my: 44, base: -20, deck: 36, lid: 38, open: 106 }
 const [TW, TH] = [W + 2 * LAP.mx, H + 2 * LAP.my]
 /** The box of a picture at k = 0.3; the middle of the board stands in it at (330, 420): `world.tsx` puts the picture by these numbers. */

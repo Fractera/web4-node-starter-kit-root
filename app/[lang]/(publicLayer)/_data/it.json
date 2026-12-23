@@ -94,10 +94,10 @@
     "proactive": {
       "kicker": "Modalità proattiva",
       "title": "Automazione delle vendite per le conversazioni con i clienti",
-      "sub": "Scrive per primo e porta la conversazione fino all’accordo. Firma e pagamento restano a te.",
-      "how": "L’agente ricorda ogni faccenda e scrive per primo. Attraverso i canali collegati al tuo nodo risponde ai clienti secondo le tue regole, ricorda i pagamenti, fissa gli appuntamenti e porta la conversazione fino all’accordo. L’ultimo passo, una firma o un pagamento, lo lascia a te e ti manda un pulsante per farlo.",
-      "gain": "Nessuna trattativa va persa. Se un cliente smette di rispondere, l’agente gli riscrive dopo un giorno, dopo tre giorni e dopo una settimana. Su Telegram vedi a che punto è ogni trattativa e intervieni solo quando serve una tua decisione.",
-      "recipe": "fai mobili su misura. Un cliente ha chiesto il prezzo ed è sparito. Il giorno dopo l’agente gli scrive con la foto di un tavolo simile, dopo tre giorni propone un orario per le misure e, quando il cliente accetta, ti manda la fattura da confermare."
+      "sub": "L’agente gestisce la propria base clienti o il tuo CRM e dedica a ognuno un’attenzione personale.",
+      "how": "L’agente tiene d’occhio la base, scrive ai clienti e risponde alle loro chiamate con la tua voce. Aiuta con garbo i nuovi a orientarsi nel tuo prodotto e racconta agli abituali le novità. E se qualcuno compra sempre meno spesso, l’agente se ne accorge e prepara un’offerta fatta apposta per lui.",
+      "gain": "Che tu abbia un cliente o mille, un solo addetto o un intero reparto, ogni cliente riceve lo stesso buon servizio e non perde il contatto con te. Così cresce il lifetime value, cioè quanto un cliente ti porta in tutto il tempo che resta con te.",
+      "recipe": "vendi tè con consegna a domicilio. Pietro, uno dei primi clienti, per un anno intero ha comprato ogni mese il 10% in meno. L’agente se n’è accorto e, dopo il tuo sì, gli ha regalato un set di novità e uno sconto del 15% sull’ordine successivo. Ora Pietro compra il 25% in più di prima."
     },
     "talk": {
       "kicker": "Modelli e impegno",
@@ -177,9 +177,11 @@
         "get": "Installa Fractera"
       },
       "hero": {
-        "h1": "Architettura di agenti IA sul tuo computer",
-        "gold": "Accesso, Telegram, il nucleo e tutto ciò che vuoi costruire, su un’unica scheda",
-        "lead": "I tuoi aiutanti sono agenti IA. Vivono sul tuo computer o server, e Claude pensa per loro con il tuo abbonamento. Ogni nuovo compito diventa un chip in più sulla scheda, e nessuno tocca quelli vecchi.",
+        "h1": "Architettura a microservizi per un workspace IA multi-agente",
+        "gold": "È già tutto creato e configurato. Sveglia il microservizio che serve al tuo compito.",
+        "how": "Fractera è fatta di microservizi. Accesso, database, archivio dei file, database vettoriale e grafo LightRAG ci sono da subito: sono lo strato di base. Un nuovo prodotto lo avvii da un template. È un microservizio in più, con la sua porta, e in tutto possono essere fino a mille. Su un server dedicato ognuno vive nella propria sandbox, quindi accanto puoi installare anche servizi di altri sviluppatori.",
+        "gain": "Ogni microservizio ha già il suo agente Claude Code. Collegagli un abbonamento separato e il suo limite non dipenderà più da quello del nucleo. Quando la memoria scarseggia, i servizi fermi si addormentano e si svegliano da soli in pochi secondi, appena servono.",
+        "recipe": "vuoi tenere d’occhio i concorrenti. Avvii un microservizio potente, dove lavorano diversi modelli di IA con strumenti propri. All’ora stabilita o quando glielo chiedi, si sveglia, controlla le pagine pubbliche dei concorrenti e ti manda ciò che è cambiato.",
         "caption": "La scheda, il portatile e la rete sono disegnati. I nodi collegati sono la nostra meta; oggi ognuno lavora da solo. Telegram è un servizio a parte e Fractera non parla a suo nome."
       },
       "board": {

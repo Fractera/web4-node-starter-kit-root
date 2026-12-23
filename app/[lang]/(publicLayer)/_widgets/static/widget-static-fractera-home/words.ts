@@ -1,5 +1,4 @@
 import { branchRoot } from "@/lib/page-tree"
-import type { BoardWords } from "./architecture/board/board"
 
 // The words of the home (Roma, Telegram 1078, 2026-12-20): `(publicLayer)/_data/<lang>.json` → `home`. English is his text word for
 // word, Russian its translation; a language without its own `home` gets the English words (its translation is a recorded debt,
@@ -31,11 +30,11 @@ export type HomeWords = {
   apps: StepWords & { pult: string; hq: string; altCore: string; altHq: string }
   benefits: { label: string; sub?: string; items: Pair[] }
   rhythm: { label: string; title: string; sub?: string; lead: string[]; items: Pair[] }
-  /** «Architecture» (Roma, Telegram 195, 205): the screen of the motherboard. `board.notes[…].name` are its gold names, their `text` and
-   *  `board.caption` — for the machine copy only */
+  /** «Architecture» (Roma, Telegram 195, 205; its words 1470, 1471 to the core): the screen of the motherboard. `board.notes[…].name` are its gold
+   *  names, their `text` and `board.caption` — for the machine copy only */
   architecture: {
     ui: { brand: string; grows: string; get: string }
-    hero: { h1: string; gold: string; lead: string; caption: string }
+    hero: { h1: string; gold: string; how: string; gain: string; recipe: string; caption: string }
     board: BoardWords & { caption: string }
   }
   does: { label: string; sub?: string; items: string[] }
@@ -46,6 +45,21 @@ export type HomeWords = {
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
   faq: { label: string; sub?: string; items: Pair[] }
   final: { title: string; sub?: string; get: string }
+}
+
+/** The round button of the motherboard's film; `label` and `steps` belong to the scene the film is recorded from (`steps.board` begins the picture's alt). */
+export type ControlWords = { pause: string; play: string; again: string; label: string; steps: Record<string, string> }
+/** The words of the motherboard. The page itself reads `notes` and `control`; what is engraved on the parts, the words of the laptop and the line of the
+ *  last scene are seen in the film: a change of them asks for a new recording (`development-docs/home-board/`). */
+export type BoardWords = {
+  signin: string
+  telegram: string
+  core: string
+  chips: Record<string, string[]>
+  notes: Record<string, { name: string; text: string }>
+  era: string
+  desktop: { agent: string; me: string; reply: string; card: string; cardText: string; hello: [string, string] }
+  control: ControlWords
 }
 
 /** The install window's words: the first screen's `hello.cta` of the same page data, kept in all nine languages. */
@@ -68,7 +82,7 @@ const EMPTY: HomeWords = {
   benefits: { label: "", items: [] },
   rhythm: { label: "", title: "", lead: [], items: [] },
   architecture: {
-    ui: { brand: "", grows: "", get: "" }, hero: { h1: "", gold: "", lead: "", caption: "" },
+    ui: { brand: "", grows: "", get: "" }, hero: { h1: "", gold: "", how: "", gain: "", recipe: "", caption: "" },
     board: { signin: "", telegram: "", core: "", chips: {}, notes: {}, era: "", desktop: { agent: "", me: "", reply: "", card: "", cardText: "", hello: ["", ""] }, control: { pause: "", play: "", again: "", label: "", steps: {} }, caption: "" },
   },
   does: { label: "", items: [] },

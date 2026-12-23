@@ -1,0 +1,4 @@
+/* The ground of #architecture as it was on the first recording: a window of 1440 × 1060, the section 1440 × 1040, one unit --u is a pixel. The home draws
+   the same ground around the film (`architecture/hero.module.css`), so change them together or the edges of the film become visible. */
+.ground { --u: 1px; position: relative; isolation: isolate; overflow: hidden; width: 1440px; height: 1040px; font-family: "Geologica Variable", system-ui, sans-serif; background: radial-gradient(52rem 40rem at 74% 52%, rgb(96 60 220 / 0.52), transparent 70%), radial-gradient(38rem 26rem at 16% 0%, rgb(190 30 86 / 0.26), transparent 70%), linear-gradient(#050716, #0d1140 52%, #1d1660); }
+.place { position: absolute; left: 720px; top: 70px; }

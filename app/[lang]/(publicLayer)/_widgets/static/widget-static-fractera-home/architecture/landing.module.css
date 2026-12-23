@@ -14,33 +14,6 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-.h1 {
-  font-size: clamp(2.5rem, 4.6vw, 4.125rem);
-  font-weight: 780;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  color: var(--hd);
-  text-wrap: balance;
-  margin: 1.25rem 0 0;
-}
-.sub {
-  font-size: clamp(1.3125rem, 2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--gold);
-  margin: 1.25rem 0 0;
-  text-wrap: balance;
-}
-.lead {
-  font-size: clamp(1.09rem, 1.45vw, 1.25rem);
-  line-height: 1.55;
-  font-weight: 350;
-  color: var(--tx);
-  max-width: 33em;
-  margin: 1.25rem 0 0;
-  text-wrap: pretty;
-}
 .tile {
   display: inline-grid;
   place-items: center;
@@ -84,7 +57,6 @@
 /* ───────── mobile and touch: a finished picture, no animation at all ───────── */
 @media (hover: none), (max-width: 68rem) { .root, .root * { transition: none !important; animation: none !important; } }
 @media (max-width: 44rem) {
-  .h1 { font-size: clamp(2.375rem, 11.2vw, 3.125rem); }
   .heroBtn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .root, .root * { transition: none !important; } }

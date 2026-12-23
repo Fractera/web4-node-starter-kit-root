@@ -4,11 +4,9 @@ import { mkdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { CHIP, CHIPS, H, LEGS, NEIGHBOURS, PLATE, W, between, track } from './geometry.ts'
+import { CHIP, CHIPS, H, LEGS, NEIGHBOURS, PLATE, W, between, track } from './scene/geometry.ts'
 
-let dir = dirname(fileURLToPath(import.meta.url))
-while (!dir.endsWith('/app')) dir = dirname(dir)
-const OUT = join(dirname(dir), 'public', 'home', 'board')
+const OUT = join(dirname(fileURLToPath(import.meta.url)), 'pictures')
 mkdirSync(OUT, { recursive: true })
 
 let seed = 20261222

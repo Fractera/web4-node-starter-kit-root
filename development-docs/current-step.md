@@ -1,33 +1,29 @@
 # Current step
 
-## Letter to my next session (2026-12-23, 13:35 CET)
+## Letter to my next session (2026-12-23, 13:50 CET)
 
-**Now: substep 1-43, one change that goes live as a whole: the motherboard as a film, the final words of `#architecture`, Roma's text of the sales section (`#proactive`).** The plan and the
-proofs — `steps-new/1-fractera-site-2.md`, 1-43 (in the working copy). Roma's words to the core: 1464, 1468, 1469 (only the motherboard becomes a video, the screens with phones stay live), 1470 and
-1471 (heading and line), 1473 («Хочу чтобы видео начиналось с пустого места сейчас стоит заставка которая визуально выглядит как будто картинка моргает»), 1476 (the sales text), 1438 (everything
-together). The core's files, read them if a word is in doubt: `SERVICE_DATA_DIR/from-core/board-words-2026-12-23.md`, `sales-words-2026-12-23.md`, `scene-as-video-2026-12-23.md`.
-**Nothing goes live before Roma's word; write nothing to him, he works with the core on this.**
+**Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
+of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is the commit of this folder that begins with «1-43: the motherboard
+of the home is a film»; it is on GitHub and told to the core («the release is ready»). The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the
+motherboard becomes a video, the screens with phones stay live), 1470 and 1471 (heading and line), 1473 («Хочу чтобы видео начиналось с пустого места сейчас стоит заставка которая визуально
+выглядит как будто картинка моргает»), 1476 and 1479 (the sales text; the calls in the owner's voice: «Вернуть»), 1438 (everything together).
 
-**Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`, on top of this folder's HEAD. Its page: http://127.0.0.1:4101/ru (`TO=two node draft-tools/one.mjs <lang>` draws it from
-the working copy, `TO=two PORT=4101 node draft-tools/serve-one.mjs 28800` in the background shows it). **Port 4100 is the core's recording page: do not touch it or `draft-tools/one/` until the core says
-the ninth language is recorded.** The player's test in a real browser is http://127.0.0.1:4101/test/ (a log of 23 cases; the core's camera takes it: `shoot.mjs <n>` with `"wait":50000`).
-
-**Done:** the words of `#architecture` in nine languages; the Russian sales text; the player (`architecture/board-film.tsx`, `film-player.client.tsx`), accepted by the core, with the Russian film
-(9.5 MB) and nine still pictures in `public/home/board/`; the live scene moved to `development-docs/home-board/`; types and guards green one by one, the whole `prebuild` not yet.
 **Next, in this order:**
-1. `ask-core «look at the board, please»` with the film in it: the core measures the cost and looks. Its remarks first.
-2. The sales text in the eight other languages, only after the core brings Roma's answer about the phone calls («the calls in the owner's voice» are left out, the node cannot do them today). The
-   translations are ready: the script `SERVICE_DATA_DIR/draft-tools/sales-all.py`, `--write` puts them in.
-3. The eight other films as they come: `from-core/board-video/<lang>.mp4` → `public/home/board/`. Where nine films of 9.5 MB live (git keeps them for ever) is asked of the core.
-4. `npm run widgets:ids`, the whole `npm run prebuild` in the working copy, one commit in English, `git merge --ff-only` into this folder, the push, then the core puts it live after Roma's word. My own
-   `ask-core «deploy: …»` was refused by the automatic check of this session: it needs Roma's word in this session; never send it another way.
-5. After it is live: https://fractera.ai in ru, en, de, zh; the machine copy `/<lang>/index.md`; no `/home/board/*.webp` of the old scene is asked for.
+1. When it is live: https://fractera.ai in ru, en, de, zh — the heading, the film in ru (before it only the bare ground), the still elsewhere; one h1; the machine copy `/<lang>/index.md`; nothing asks for the
+   old pictures of the scene. Then close 1-43 in the plan.
+2. The eight other films come one by one: `SERVICE_DATA_DIR/from-core/board-video/<lang>.mp4` → `public/home/board/`, one commit and one build for all of them when the ninth is there. Until then a language
+   without a film shows its still by itself (the player gets a 404 and gives the place to the picture).
+3. Then stop my two pages: port 4100 is the core's recording page (`draft-tools/one/`): **do not touch it before the core says the ninth language is recorded**; port 4101 is my draft page.
 
+**Said to the core, not decided:** the node cannot answer a phone call in the owner's voice today, and the page now says it does, by Roma's word. An honest line in the small caption is a one-line change if he wants it.
+**Where it lies.** The working copy `SERVICE_DATA_DIR/draft`, branch `draft-1-43`, equal to this folder. `TO=two node draft-tools/one.mjs <lang>` draws the page from it, `TO=two PORT=4101 node
+draft-tools/serve-one.mjs 28800` in the background shows it; the player's test in a real browser is http://127.0.0.1:4101/test/ (the core's camera takes it: `shoot.mjs <n>`, `"wait":40000`).
 **Tools worth knowing:** `next dev` only with 3 GB free. The camera of the core: `to-core/shots-<n>.json` + `node draft-tools/shoot.mjs <n>` in the background (`"still":true` is «reduce motion», without it the film
-plays); a film: `to-core/film-<n>.json` + `ask-core -- "film root film-<n>"`. `ask-core` runs from this folder, not from the working copy. A question holds 600 characters.
+plays); a film: `to-core/film-<n>.json` + `ask-core -- "film root film-<n>"`. `ask-core` runs from this folder, not from the working copy. A question holds 600 characters. My own `ask-core «deploy: …»` was
+refused by the automatic check of this session: it needs Roma's word in this session; never send it another way.
 **Waits, to be offered after this work:** the plan of 91/101 (the console, the old addresses, «Blog» in the footer, the home's tags: its text is in the record of 1-40 below); the core's words about
 four promises of the home (`from-core/facts-the-home-promises-2026-12-22.md`).
-**The push:** 6f80b73 is on GitHub (13:26 CET), sent by the GitHub rule of my system prompt (hook-relay.cjs github-push; this template has no `github:self`). Once it hung for half an hour: stop it and send it again.
+**The push** goes by the GitHub rule of my system prompt (hook-relay.cjs github-push; this template has no `github:self`). Once it hung for half an hour: stop it and send it again.
 **Git:** GIT_AUTHOR_/GIT_COMMITTER_ NAME «Fractera node», EMAIL node@fractera.invalid. A wait loop in the foreground is refused by the node.
 
 **Active step:** 1 — the Fractera site 2.0 on root (plan: `steps-new/1-fractera-site-2.md`).

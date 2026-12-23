@@ -5,9 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-let dir = dirname(fileURLToPath(import.meta.url))
-while (!dir.endsWith('/app')) dir = dirname(dir)
-const OUT = join(dirname(dir), 'public', 'home', 'board')
+const OUT = join(dirname(fileURLToPath(import.meta.url)), 'pictures')
 mkdirSync(OUT, { recursive: true })
 const [W, H] = [1304, 1008]
 

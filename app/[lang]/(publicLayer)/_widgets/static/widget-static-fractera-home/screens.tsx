@@ -17,12 +17,21 @@ export function Copy({ labels, step, icon }: { labels: HomeWords["screens"]; ste
       <p data-block="fp121" className={s.kicker}><span data-block="fp122" aria-hidden className={s.tile}>{icon}</span>{step.kicker}</p>
       <H2 data-block="fp123" className={cn("font-sans", s.h3)}><Whole text={step.title} /></H2>
       <GoldLine text={step.sub} />
+      <Telling labels={labels} step={step} />
+    </div>
+  )
+}
+
+/** «How it works», «what you gain» and the recipe card: what stands under every heading, on the screen «Architecture» too. */
+export function Telling({ labels, step }: { labels: HomeWords["screens"]; step: Pick<StepWords, "how" | "gain" | "recipe"> }) {
+  return (
+    <>
       <H3 data-block="fp124" className={s.h4}>{labels.how}</H3>
       <P data-block="fp125" className={s.body}>{step.how}</P>
       <H3 data-block="fp126" className={s.h4}>{labels.gain}</H3>
       <P data-block="fp127" className={s.body}>{step.gain}</P>
       <Recipe label={labels.example} text={step.recipe} />
-    </div>
+    </>
   )
 }
 

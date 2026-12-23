@@ -115,9 +115,16 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
   ru, en, de, zh: the order of the sections, one h1, the sales section untouched, the pictures answer.
 - Not checked by me: the film on the live page (the core let it play inside the draft at 1440 × 900 and 800).
 
-### 1-43 The motherboard of the home becomes a video · Pass: main · open
+### 1-43 The motherboard of the home becomes a video, with its final words · Pass: main · ready, waits for Roma's press
 - Roma to the core, 1464, narrowed by 1468 and 1469, verbatim in `current-step.md`: only `#architecture`; the scenes with phones stay live, or their words would be smeared. The plan with the
-  measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`, its first part first.
-- Parts, one result each: (1) the player of this one scene with the Russian video, a light still for a phone, «reduce motion» and a page without a script; (2) the eight other languages; (3) the old
-  scene out of the page and the bundle, its source kept in the element; (4) the new words of the section when Roma has chosen them.
-- Proof: the core's `page-cost.mjs` before and after, the words of the video as sharp as the page's at 2x (the core compares), pictures at 1440, 800 high and 390, the guards; live only after his word.
+  measurements — `SERVICE_DATA_DIR/from-core/scene-as-video-2026-12-23.md`, its first part first; the words of the section and the start from an empty place (1470, 1471, 1473) —
+  `from-core/board-words-2026-12-23.md`; the words of the sales section, his text (1476, 1479) — `from-core/sales-words-2026-12-23.md`. All of it goes live as one change (1438).
+- Done: the live scene left the build for `development-docs/home-board/scene/`; `board-film.tsx` and `film-player.client.tsx` in its place; the heading, the gold line, «how it works», «what you gain» and the
+  recipe card by the parts of the other screens (`Telling`); both sections' words in nine languages; the machine copy the same; the Russian film (6.9 MB) and nine still pictures.
+- Proof: the whole `prebuild` green (exit 0), types green. The player put through 22 cases in a real browser (`from-core/shots-22/player-at-work.png`): the first frame 0.3 s after the page rests, stands away and
+  in a hidden tab and goes on from the same second, the visitor's pause holds, the end stands, far away the picture takes its place, again from the empty ground, no file and a browser that starts nothing give the
+  picture. The ground of the film is within 1.1 of 255 of the page's ground. Pictures looked at: 360, 390, 680, 820, 1100, 1280, 1440, 1920, 2560 and nine languages. The core's measure of the section: the page's process
+  100 % → 32 %, drawing 83 % → 64 %, 587 animations → one video, 1539 elements → 79; its looks: `from-core/shots-20/look.md`, `shots-21/look.md`.
+- Mistakes met on the way: an empty `data-on` read as «no», so the button after a pause began the film anew (seen by the core in the test's log); the scene's offset in the recording was 70 units, not the 50 of
+  `geometry.json` (found by laying the still over the old picture); a row of ten steps beside the button had been squeezed to nothing since the scene was drawn, left out by the core's word.
+- Not checked: Safari and Firefox (the camera is a Chromium); the live address, until it is live.

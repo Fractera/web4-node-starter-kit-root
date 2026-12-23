@@ -10,7 +10,7 @@ core's main agent through this repository while root's Claude account was at its
 - Headings (Roma, Telegram 1317, 1322, 1326; his verdict 1338 and root's substep 1-40): «AI agent» stands in the H1 and in one H2 (the three
   steps); every other H2 carries a search phrase of its own from another family — personal AI assistant, AI website builder, AI content
   creation, sales automation, Claude model, zero-token architecture, Telegram Mini Apps, AI helper, artificial intelligence, self-hosted AI,
-  private AI, the brand, free AI assistant — and the line under it says the same to a person (`sub` in the page data, drawn by `gold-line.tsx`
+  private AI, the brand, free AI assistant, and Roma's own for the motherboard, microservice architecture for a multi-agent AI workspace (1471 to the core) — and the line under it says the same to a person (`sub` in the page data, drawn by `gold-line.tsx`
   in the gold of the first screen's lead). One phrase is never repeated in all of them: Google counts that as keyword stuffing. English is the
   language search reads, so its phrases are written for real queries, not translated; the sources of each phrase —
   `development-docs/home-seo/2026-12-22-search-console.md`. `whole.tsx` keeps a key phrase on one line while it fits the narrowest phone.
@@ -56,12 +56,14 @@ core's main agent through this repository while root's Claude account was at its
   (Fractera/fractera-projects d64508e, its words in ru/en word for word, `compare.module.css` its look) on the home's own band, with
   the line on who owns Claude, Claude Code and Claude Duet; the first screen's second button «Compare with Claude Duet» comes down to
   it (Roma, Telegram 1175, 1176). The home's meta, lead and `llms.txt` say «like Claude Duet, but private and economical» (1172).
-- `architecture/` — the screen «Architecture» between «How we live now» and «What it does» (Roma, Telegram 195, 205, 206: the first screen of the
-  element Architecture as it is, copied, nothing drawn anew): the words on the left, the motherboard on the right, whole on the server; on a
-  computer with a mouse its film of 58 seconds plays once when the board is in view and the page rests, with a pause and ten steps under it. A phone
-  gets the board as a finished picture and the three gold names as a list. `first-screen.tsx` — the entrance, `board/` — the board, the laptop,
-  the world and the film's clock (`film.ts`), pictures `public/home/board/`; what draws them and the check of the gold names in nine languages —
-  `development-docs/home-board/`. Words: `home.architecture` (`notes[…].name` are the gold names, their `text` is for the machine copy).
+- `architecture/` — the screen «Architecture» between «How we live now» and «What it does» (Roma, Telegram 195, 205, 206; its heading, line and paragraphs of
+  2026-12-23, to the core 1470, 1471): the words on the left by the parts of every other screen (`Telling` of `screens.tsx`), the motherboard on the right as a film of one
+  minute. `first-screen.tsx` — the entrance; `board-film.tsx` — the place of the board and the finished board as a picture with its three gold names in HTML;
+  `film-player.client.tsx` — the player; `hero.module.css` — the two halves and the ground, the same as inside the film. The film begins from the empty ground, never with a
+  picture before it (1473); it plays while the board is before the eyes, stands still elsewhere and goes on from the same second; one round button under it: pause, go on, again. A
+  phone, a touch screen, «reduce motion», a page without a script and a film that did not come get the picture; a phone has the names as a list. Files:
+  `public/home/board/<lang>.mp4`, `<lang>.webp`. The scene it is recorded from and how to record it again — `development-docs/home-board/`. Words: `home.architecture`
+  (`notes[…].name` are the gold names, their `text` is for the machine copy; the rest of `board` is seen in the film: a change asks for a new recording).
 - `apps-duo.tsx`, `apps-duo.module.css`, `apps-callout.client.tsx`, `apps-callout.module.css`, `apps-motion.client.tsx`, `apps-*.webp` — the screen «Two apps» (`Apps` in `sections-c.tsx`, after the benefits; Roma, Telegram 1228): Projects' second screen moved whole — two RealPhones, Projects' drawing callouts, its sky and its desktop motion; the right screen is the Personal HQ photographed from projects.fractera.ai (ru, and en for every other language). Words: `home.apps`.
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.
@@ -77,6 +79,8 @@ core's main agent through this repository while root's Claude account was at its
 ## Cost
 
 - Static: rendered at build, `revalidate` of the route (300 s); no request-time data, no cookies.
+- The motherboard: nothing of its film is asked for before the section is one window away, and only on a computer with a mouse and motion; a phone gets one
+  picture (about 120 KB before the optimiser). Out of the eyes it is paused; over and two windows away, the file is let go.
 - JavaScript: the install button's island (AppDialog) and the film's gate. On a computer with motion the film loads after paint: its code
   (the player, react-markdown, remark-gfm) and Claire's day (~190 KB of JSON for ru before compression); it plays only while on screen
   (IntersectionObserver). Phones, touch screens and reduced motion: no film, no observers — the server's still picture.

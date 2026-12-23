@@ -94,10 +94,10 @@
     "proactive": {
       "kicker": "Proaktiver Modus",
       "title": "Automatisierter Vertrieb für Kundengespräche",
-      "sub": "Er schreibt zuerst und führt das Gespräch bis zum Abschluss. Unterschrift und Zahlung bleiben bei dir.",
-      "how": "Der Agent behält jeden Vorgang im Blick und schreibt zuerst. Über die Kanäle, die an deinen Knoten angeschlossen sind, antwortet er Kunden nach deinen Regeln, erinnert an Zahlungen, vereinbart Termine und führt das Gespräch bis zum Abschluss. Den letzten Schritt, eine Unterschrift oder eine Zahlung, überlässt er dir und schickt dir dafür einen Knopf.",
-      "gain": "Kein Geschäft geht verloren. Meldet sich ein Kunde nicht mehr, schreibt ihm der Agent nach einem Tag, nach drei Tagen und nach einer Woche erneut. In Telegram siehst du, in welchem Schritt jedes Geschäft steht, und greifst nur ein, wenn deine Entscheidung gebraucht wird.",
-      "recipe": "Du baust Möbel auf Bestellung. Ein Kunde hat nach dem Preis gefragt und sich nicht mehr gemeldet. Nach einem Tag schreibt ihm der Agent mit dem Foto eines ähnlichen Tisches, nach drei Tagen schlägt er einen Termin zum Ausmessen vor, und als der Kunde zusagt, schickt er dir die Rechnung zur Bestätigung."
+      "sub": "Der Agent führt seine eigene Kundendatenbank oder dein CRM und kümmert sich persönlich um jeden.",
+      "how": "Der Agent behält die Kundendatenbank im Blick, schreibt den Kunden und beantwortet ihre Anrufe mit deiner Stimme. Neuen hilft er behutsam, sich in deinem Produkt zurechtzufinden, Stammkunden erzählt er von neuen Möglichkeiten. Und wenn jemand immer seltener kauft, merkt der Agent das und bereitet ein Angebot genau für ihn vor.",
+      "gain": "Ob ein Kunde oder tausend, ob ein Manager oder eine ganze Abteilung: Jeder Kunde bekommt denselben guten Service und bleibt mit dir in Kontakt. So wächst der Lifetime Value, also das, was dir ein Kunde über die ganze Zeit einbringt.",
+      "recipe": "du verkaufst Tee mit Lieferung nach Hause. Peter, einer der ersten Kunden, hat ein ganzes Jahr lang jeden Monat 10 % weniger gekauft. Der Agent hat es bemerkt und ihm nach deinem Ja ein Set mit neuen Sorten und 15 % Rabatt auf die nächste Bestellung geschenkt. Jetzt kauft Peter 25 % mehr als früher."
     },
     "talk": {
       "kicker": "Modelle und Aufwand",
@@ -177,9 +177,11 @@
         "get": "Fractera installieren"
       },
       "hero": {
-        "h1": "KI-Agenten-Architektur auf deinem Computer",
-        "gold": "Anmeldung, Telegram, der Kern und alles, was du bauen willst, auf einer Platine",
-        "lead": "Deine Helfer sind KI-Agenten. Sie leben auf deinem Computer oder Server, und Claude denkt für sie, über dein Abo. Jede neue Aufgabe kommt als eigener Chip auf die Platine, die alten rührt niemand an.",
+        "h1": "Microservice-Architektur für einen KI-Workspace mit mehreren Agenten",
+        "gold": "Alles ist schon gebaut und eingerichtet. Weck den Microservice, den deine Aufgabe braucht.",
+        "how": "Fractera besteht aus Microservices. Anmeldung, Datenbank, Dateispeicher, Vektordatenbank und der LightRAG-Graph sind von Anfang an da: Das ist die unterste Schicht. Ein neues Produkt startest du aus einer Vorlage. Es wird ein weiterer Microservice mit eigenem Port, und davon kann es bis zu tausend geben. Auf einem dedizierten Server lebt jeder in seiner eigenen Sandbox, deshalb kannst du daneben auch Dienste anderer Entwickler installieren.",
+        "gain": "In jedem Microservice arbeitet schon ein eigener Claude-Code-Agent. Verbinde ihn mit einem separaten Abo, und sein Limit hängt nicht mehr vom Limit des Kerns ab. Wird der Speicher knapp, schlafen unbeschäftigte Dienste ein und wachen in wenigen Sekunden von selbst auf, sobald sie gebraucht werden.",
+        "recipe": "du willst deine Konkurrenz im Blick behalten. Du startest einen leistungsstarken Microservice, in dem verschiedene KI-Modelle mit eigenen Werkzeugen arbeiten. Nach Zeitplan oder auf deinen Wunsch wacht er auf, prüft die öffentlichen Seiten der Konkurrenz und schickt dir, was sich geändert hat.",
         "caption": "Platine, Laptop und Netzwerk sind gezeichnet. Verbundene Knoten sind unser Ziel, heute arbeitet jeder für sich. Telegram ist ein eigener Dienst, Fractera spricht nicht für ihn."
       },
       "board": {

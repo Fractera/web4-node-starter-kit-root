@@ -94,10 +94,10 @@
     "proactive": {
       "kicker": "Proactive mode",
       "title": "Sales automation for customer conversations",
-      "sub": "It writes first and carries the conversation to the deal. The signature and the payment stay with you.",
-      "how": "The agent remembers every matter and writes first. Through the channels connected to your node it answers customers by your rules, reminds them about payments, agrees on meeting times and carries the conversation through to a deal. It leaves the last step, a signature or a payment, to you and sends you a button for it.",
-      "gain": "No deal gets lost. If a customer goes quiet, the agent writes again after a day, after three days and after a week. In Telegram you see what stage each deal is at, and you step in only when your decision is needed.",
-      "recipe": "you make furniture to order. A customer asked for a price and disappeared. A day later the agent writes to them with a photo of a similar table, three days later it offers a time for measuring, and when the customer agrees, it sends you the invoice to confirm."
+      "sub": "The agent keeps its own customer base or works in your CRM, and gives every customer personal attention.",
+      "how": "The agent watches over the customer base, writes to customers and answers their calls in your voice. It gently helps new ones find their way in your product and tells regulars about new features. And when someone buys less and less often, the agent notices and prepares an offer just for them.",
+      "gain": "One customer or a thousand, one manager or a whole department: every customer gets the same good service and never loses touch with you. That is how lifetime value grows, the total a customer brings you over the years.",
+      "recipe": "you sell tea with home delivery. Peter, one of your first customers, bought 10% less every month for a whole year. The agent noticed, and after your yes it gave him a set of new teas and 15% off his next order. Now Peter buys 25% more than before."
     },
     "talk": {
       "kicker": "Models and effort",
@@ -177,9 +177,11 @@
         "get": "Get Fractera"
       },
       "hero": {
-        "h1": "Self-hosted AI agent architecture",
-        "gold": "Sign-in, Telegram, the core and everything you want to build, on one board",
-        "lead": "Your helpers are AI agents. They run on your own computer or server, and Claude does their thinking on your subscription. Every new job is one more chip on the board, and nobody touches the old ones.",
+        "h1": "Microservice architecture for a multi-agent AI workspace",
+        "gold": "Everything is already built and set up. Wake the microservice your task needs.",
+        "how": "Fractera is built from microservices. Sign-in, the database, file storage, the vector database and the LightRAG graph are there from day one: this is the bottom layer. You start a new product from a template, and it becomes one more microservice with its own port. There can be up to a thousand of them. On a dedicated server each one lives in its own sandbox, so you can also install services by other developers next to yours.",
+        "gain": "Every microservice already has its own Claude Code agent. Connect a separate subscription to it, and its limit no longer depends on the limit of the core. When memory runs low, idle services fall asleep and wake up by themselves within seconds, as soon as they are needed.",
+        "recipe": "you want to keep an eye on your competitors. You start a powerful microservice where several AI models work with tools of their own. On a schedule or when you ask, it wakes up, checks your competitors' public pages and sends you what has changed.",
         "caption": "The board, the laptop and the network are drawings. Connected nodes are where we are heading; today each one works on its own. Telegram is a separate service, and Fractera does not speak for it."
       },
       "board": {

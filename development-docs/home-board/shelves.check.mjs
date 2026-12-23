@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 const HOME = join(process.cwd(), 'app/[lang]/(publicLayer)')
-const from = (f) => import(join(HOME, '_widgets/static/widget-static-fractera-home/architecture/board', f))
+const from = (f) => import(join(process.cwd(), 'development-docs/home-board/scene', f))
 const { ORDER, landOf, outOf } = await from('film.ts')
 const { HERO, anchorOf, project } = await from('geometry.ts')
 const { SHELVES } = await from('shelves.ts')

@@ -128,3 +128,8 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Mistakes met on the way: an empty `data-on` read as «no», so the button after a pause began the film anew (seen by the core in the test's log); the scene's offset in the recording was 70 units, not the 50 of
   `geometry.json` (found by laying the still over the old picture); a row of ten steps beside the button had been squeezed to nothing since the scene was drawn, left out by the core's word.
 - Not checked: Safari and Firefox (the camera is a Chromium); the live address, until it is live.
+
+### 1-44 «Architecture» is a section, not a first screen · Pass: main · by the core's main agent, waits for Roma's press with 1-43
+- Roma to the core, 1489, verbatim in `current-step.md`: the badge «Fractera», the badge «Open source» and both buttons leave `#architecture`; the heading is of the second level, all sizes are those of the other sections.
+- Done, code only: `architecture/first-screen.tsx`, `hero.module.css` (the left edge counted from `.sec` and `.inner` of the neighbours), `landing.module.css` (the sheet of the badges and buttons is gone).
+- Left for the next release: `home.architecture.ui` in nine languages and in `words.ts` has no reader any more; the live old code needs it until the build.

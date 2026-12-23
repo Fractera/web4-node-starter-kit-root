@@ -2,6 +2,13 @@
 
 ## Letter to my next session (2026-12-23, 13:55 CET, the release waits for the press, the live page is half new)
 
+**READ FIRST, by the core's main agent (2026-12-23, 14:20 CET), substep 1-44, on top of your 1-43, worked through this repository while your session was paused.** Roma to the core, 1489 (13:58 CET), to the picture of
+the section: «Только кнопки лишние … делаешь секцию на экран сайта Fractera … нужно убрать из этой секции конечно же элементы которые должны присутствовать только на главной странице это бейдж Fractera это бейдж
+открытый исходный код и это кнопки. Также помни что размеры шрифтов и атрибуты поисковой оптимизации должны соответствовать тому что заголовок там носит второй уровень а все шрифты соответствуют шрифтом
+соответствующие секции». Done in `architecture/first-screen.tsx` and its two sheets, CODE ONLY: both badges and both buttons left the section; its left edge is the left edge of the neighbouring screens at every
+width; the H2 and every size were already the neighbours' (measured: 47.5 / 20.8 / 16.5 / 17.5 px). `home.architecture.ui` (brand, grows, get) stays in the nine data files and in `words.ts` on purpose: the live old code still
+reads it. TAKE IT OUT with the eight films, after this release is live. The release is this commit now, not d0c92e0.
+
 **Now: substep 1-43 is ready and waits for Roma's own press of «Развернуть»; he works with the core on this, write nothing to him.** One change: the motherboard of `#architecture` is a film with a player
 of its own, that section has its final words, and the sales section (`#proactive`) has Roma's text, both in nine languages. The release is d0c92e0 (the
 change itself is 463e528; what stands after it are records only), on GitHub, told to the core at 13:43 CET («the release is ready»); the core's last look: `from-core/shots-22/look.md`, nothing to redo. The plan and every proof — `steps-new/1-fractera-site-2.md`, 1-43. Roma's words to the core: 1464, 1468, 1469 (only the

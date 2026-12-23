@@ -2,8 +2,9 @@
    1.1 of it: the words keep the sizes of the other screens, and a film taller than the window is seen by nobody. */
 .hero { --u: clamp(0.72px, 0.0694444vw, 1.1px); position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(52rem 40rem at 74% 52%, rgb(96 60 220 / 0.52), transparent 70%), radial-gradient(38rem 26rem at 16% 0%, rgb(190 30 86 / 0.26), transparent 70%), linear-gradient(#050716, #0d1140 52%, #1d1660); }
 .halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(1000 * var(--u)); }
-.words { justify-self: end; width: min(calc(604 * var(--u)), 40rem); margin-right: calc(44 * var(--u)); padding: calc(36 * var(--u)) 0; }
-.words .buttons { margin-top: 1.75rem; }
+/* the left edge is the left edge of the neighbouring screens at every width: the padding of `.sec` and the 1180 px of `.inner` (home.module.css,
+   screens.module.css), counted here from this half of the section */
+.words { margin-left: max(clamp(20px, 5vw, 72px), calc(100% - min(1180px, var(--app-w, 80rem)) / 2)); margin-right: calc(44 * var(--u)); padding: calc(36 * var(--u)) 0; }
 .caption { margin: calc(18 * var(--u)) 0 0; max-width: calc(560 * var(--u)); font-size: max(12px, calc(12.5 * var(--u))); line-height: 1.45; color: #dcd8f3; opacity: 0.78; }
 /* the recording begins at the very corner of the section, 70 units above the stage: the scene keeps its place whatever the words are */
 .scene { align-self: start; justify-self: start; padding-top: calc(70 * var(--u)); }
@@ -18,7 +19,7 @@
 @media (max-width: 68rem) {
   .hero { --u: min(0.138888vw, 1.05px); }
   .halves { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .words { justify-self: center; width: auto; max-width: 40rem; margin: 0; padding: 4rem 1.25rem 0; }
+  .words { justify-self: start; max-width: 37.5rem; margin: 0 clamp(20px, 5vw, 72px); padding: 4rem 0 0; }
   .caption { font-size: 0.8125rem; }
   .scene { justify-self: center; margin: calc(-20 * var(--u)) 0 0; padding: 0; }
 }

@@ -220,3 +220,4 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - 1690: a store of piggy banks behind `#talk`, «its own Claude model for every task»: `banks`, its pink calmed down to the violet of the others.
 - 1694, 1703: New York behind `#benefits`, «zero-token». In the first picture the statue was lost behind the words and the phones; the second is laid smaller than the screen, the statue stands in the gap.
 - 1705: the screens with his pictures stand one after another, those without go below: the table «computer or server» moved up under `#benefits`. The film with the motherboards: ru, en, de, fr now (`FILMED` in `architecture/first-screen.tsx`), es, it, pt, tr, zh in 1-59.
+- 1-59: the films of es, it, pt, tr, zh carry the motherboards too; `FILMED` is gone.

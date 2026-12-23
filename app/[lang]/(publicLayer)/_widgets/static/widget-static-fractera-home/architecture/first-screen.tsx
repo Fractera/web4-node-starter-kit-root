@@ -15,23 +15,18 @@ import { BoardFilm, mainNames } from "./board-film"
 import h from "./hero.module.css"
 import s from "./landing.module.css"
 
-/** The languages whose film already carries the picture; the others keep the bare ground of their old film until theirs is made (2026-12-23). */
-const FILMED = ["ru", "en", "de", "fr"]
-
 export function Architecture({ lang, w: home }: { lang: string; w: HomeWords }) {
   const w = home.architecture
   return (
     <div data-block="maw85" className={cn(s.root, "dark")}>
       <section data-block="ad6im" id="architecture" className={h.hero}>
-        {FILMED.includes(lang) && (
-          <div data-block="ad7bg" className={h.ground} aria-hidden>
-            <picture>
-              <source media="(max-width: 68rem)" srcSet="/home/back/board-phone.avif" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/home/back/board.avif" alt="" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-        )}
+        <div data-block="ad7bg" className={h.ground} aria-hidden>
+          <picture>
+            <source media="(max-width: 68rem)" srcSet="/home/back/board-phone.avif" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/home/back/board.avif" alt="" loading="lazy" decoding="async" />
+          </picture>
+        </div>
         <div data-block="d3aev" className={h.halves}>
           <div data-block="o4xpv" className={h.words}>
             <H2 data-block="a7m0p" className={cn("font-sans", c.h3)}><Whole text={w.hero.h1} /></H2>

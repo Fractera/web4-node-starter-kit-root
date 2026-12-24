@@ -31,9 +31,9 @@ export function FracteraHome({ lang }: { lang: string }) {
       <HomeOrServer w={w} />
       <Apps lang={lang} w={w} />
       <Rhythm w={w} />
-      <Does w={w} />
+      <Does lang={lang} w={w} />
       <Steps w={w} />
-      <Compare w={w} />
+      <Compare lang={lang} w={w} />
       <Questions w={w} />
       <Final lang={lang} w={w} />
     </div>

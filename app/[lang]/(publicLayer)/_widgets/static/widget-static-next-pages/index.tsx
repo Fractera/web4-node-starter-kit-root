@@ -1,0 +1,37 @@
+// @local — the foot of the pages Projects, Geochron and Design (Roma to the core, Telegram 1715): a card for the home and for each of the other two, and the page's place in the site
+// for search engines (BreadcrumbList). Static, whole without JavaScript.
+import "@fontsource-variable/geologica/wght.css"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { H2, H3, P } from "@/components/ui/typography"
+import { OWN_PAGES, ownPageHref, ownPageLang, type OwnPage } from "@/lib/menu/own-pages"
+import { urlFor } from "@/lib/seo/alternates"
+import { nextWords } from "./words"
+import s from "./next-pages.module.css"
+
+export function NextPages({ lang, current }: { lang: string; current: OwnPage }) {
+  const l = ownPageLang(lang), w = nextWords(l)
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: w.home, item: urlFor(l, "") },
+    { "@type": "ListItem", position: 2, name: w.cards[current].name, item: urlFor(l, `/${current}`) },
+  ] })
+  const cards = (["start", ...OWN_PAGES] as const).filter((x) => x !== current)
+  return (
+    <nav data-block="np001" aria-labelledby="next-pages" className={s.band}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <div data-block="np002" className={s.inner}>
+        <H2 data-block="np003" id="next-pages" className={s.title}>{w.title}</H2>
+        <P data-block="np004" className={s.sub}>{w.sub}</P>
+        <ul data-block="np005" className={s.cards}>
+          {cards.map((x) => (
+            <li data-block="np006" key={x} className={s.card}>
+              <p data-block="np007" className={s.name}>{w.cards[x].name}</p>
+              <H3 data-block="np008" className={s.cardTitle}><Link data-block="np009" href={x === "start" ? `/${lang}` : ownPageHref(x, lang)}>{w.cards[x].title}<ArrowRight aria-hidden /></Link></H3>
+              <P data-block="np010" className={s.text}>{w.cards[x].text}</P>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}

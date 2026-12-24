@@ -3,6 +3,10 @@ import { HelloAgentic } from './static/widget-static-hello-agentic'
 import { PolicyAnalytics } from './static/widget-static-policy-analytics'
 import { ReferenceTitle } from './static/widget-static-reference-title'
 import { FracteraHome } from './static/widget-static-fractera-home'
+import { FracteraProjects } from './static/widget-static-fractera-projects'
+import { Geochron } from './static/widget-static-geochron'
+import { NextPages } from './static/widget-static-next-pages'
+import { ShowcaseHome } from './static/widget-static-showcase-home'
 
 // ВИДЖЕТЫ ЭТОЙ ВЕТКИ (владелец 2026-10-07: «удалили маршрут — проект чистый»). Страница ветки называет виджет в `meta.json` →
 // `"widget"`; ищется он только здесь. Удалили ветку — список ушёл вместе с ней.
@@ -16,4 +20,8 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   'widget-static-hello-agentic': (lang) => <HelloAgentic lang={lang} />,
   // Roma, Telegram 1078 (2026-12-20): the home of fractera.ai — his nine sections in the look of Design, Projects and Geochron.
   'widget-static-fractera-home': (lang) => <FracteraHome lang={lang} />,
+  // 1-61 (Roma to the core, Telegram 1715): the homes of the sites Projects, Geochron and Design as pages of this one, each with its links to the others.
+  'widget-static-fractera-projects': (lang) => <><FracteraProjects lang={lang} /><NextPages lang={lang} current="projects" /></>,
+  'widget-static-geochron': (lang) => <><Geochron lang={lang} /><NextPages lang={lang} current="geochron" /></>,
+  'widget-static-showcase-home': (lang) => <><ShowcaseHome lang={lang} /><NextPages lang={lang} current="design" /></>,
 }

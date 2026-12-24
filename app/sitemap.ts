@@ -78,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const page of branchChildren("(publicLayer)")) {
     for (const lang of indexableLanguages(page)) {
-      out.push({ url: urlFor(lang, `/${page.slug}`), changeFrequency: "weekly", priority: 0.5 })
+      out.push({ url: urlFor(lang, `/${page.slug}`), changeFrequency: "weekly", priority: page.meta.main ? 0.9 : 0.5 })
     }
   }
 

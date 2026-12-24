@@ -8,6 +8,7 @@ import { Duo } from "./duo"
 import { GoldLine } from "./gold-line"
 import { Whole } from "./whole"
 import type { HomeWords } from "./words"
+import { MoreLink } from "../widget-static-next-pages/more-link"
 import s from "./home.module.css"
 
 // «Why it is economical» comes first (Roma, Telegram 1183: «заменить последний блок и сделать его первым»); «Knows you. Acts for you.» left.
@@ -69,7 +70,7 @@ export function Rhythm({ w }: { w: HomeWords }) {
   )
 }
 
-export function Does({ w }: { w: HomeWords }) {
+export function Does({ lang, w }: { lang: string; w: HomeWords }) {
   const D = w.does
   return (
     <section data-block="hm400" id="what-it-does" className={cn(s.sec, s.bgNight)}>
@@ -89,6 +90,7 @@ export function Does({ w }: { w: HomeWords }) {
               )
             })}
           </ul>
+          <MoreLink lang={lang} page="geochron" />
         </div>
       </div>
     </section>

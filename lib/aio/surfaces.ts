@@ -80,9 +80,13 @@ export function publicSurfaces(lang: string): Surface[] {
       subPath: `/${child.slug}`,
       title: page.title.split("%SITE%").join(home.siteName),
       description: page.description.split("%SITE%").join(home.siteName),
-      section: 'legal',
-      body: () =>
-        [`# ${page.title.split("%SITE%").join(home.siteName)}`, "", `> ${page.description.split("%SITE%").join(home.siteName)}`, '', pageToMarkdown(page.body, home.siteName, widgetText(lang))].join('\n').trim(),
+      section: child.meta.main ? 'main' : 'legal',
+      body: () => {
+        const text = pageToMarkdown(page.body, home.siteName, widgetText(lang)), lead = `> ${page.description.split("%SITE%").join(home.siteName)}`
+        // 1-61: a page drawn by its own widget brings its own heading; one copy carries one `#`
+        const [first, ...rest] = text.trim().split('\n')
+        return (first.startsWith('# ') ? [first, '', lead, ...rest] : [`# ${page.title.split("%SITE%").join(home.siteName)}`, '', lead, '', text]).join('\n').trim()
+      },
     })
   }
 

@@ -1,5 +1,6 @@
 import "server-only"
 import type { ShellGroup } from "@/components/shell/shell-types"
+import { ownPageHref } from "./own-pages"
 
 // ROOT'S OWN HEADER AND FOOTER LINKS — the one place (root step 1-27; Roma, Telegram 913 and 915, 2026-12-17).
 // One header and one footer on the sites fractera.ai, projects.fractera.ai, geochron.fractera.ai and design.fractera.ai, the model
@@ -8,17 +9,10 @@ import type { ShellGroup } from "@/components/shell/shell-types"
 // languages translated here). Step 1-1's Blog and Starters groups left the header with 1-27; their pages stay at their addresses.
 // 1-28 (Roma, Telegram 988 point 3 and 1076, 2026-12-20): «Геохрон» / «Geochron» stands between Projects and Design.
 
-/** Each site with the languages it answers. A page language the site lacks opens its English page: measured live 2026-12-20,
- *  projects, geochron and design answer /en and /ru only, and fractera.ai/de linked to projects.fractera.ai/de → /en/de, a 404. */
-const SITES: ReadonlyArray<{ slug: "start" | "projects" | "geochron" | "design"; url: string; langs: readonly string[] | null }> = [
-  { slug: "start", url: "https://fractera.ai", langs: null },
-  { slug: "projects", url: "https://projects.fractera.ai", langs: ["en", "ru"] },
-  { slug: "geochron", url: "https://geochron.fractera.ai", langs: ["en", "ru"] },
-  { slug: "design", url: "https://design.fractera.ai", langs: ["en", "ru"] },
-]
+// 1-61 (Roma to the core, Telegram 1715, 2026-12-24): Projects, Geochron and Design are pages of this site, no longer addresses of their own (`own-pages.ts`).
+const SITES = ["start", "projects", "geochron", "design"] as const
 
-const siteHref = (site: (typeof SITES)[number], lang: string) =>
-  `${site.url}/${site.langs === null || site.langs.includes(lang) ? lang : "en"}`
+const siteHref = (slug: (typeof SITES)[number], lang: string) => (slug === "start" ? `/${lang}` : ownPageHref(slug, lang))
 
 type Words = {
   start: string; home: string; projects: string; geochron: string; design: string
@@ -48,18 +42,18 @@ const words = (lang: string) => WORDS[lang] ?? WORDS.en
 const link = (slug: string, label: string, href: string, order: number): ShellGroup =>
   ({ slug, label, href, order, childrenAsDropdown: false, roles: "public", children: [] })
 
-/** The header: Start, Projects, Geochron, Design — each the site in the page's language, or in English where it has none. */
+/** The header: Start, Projects, Geochron, Design — all pages of this site. */
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, projects: w.projects, geochron: w.geochron, design: w.design }
-  return SITES.map((s, i) => link(s.slug, label[s.slug], siteHref(s, lang), i + 1))
+  return SITES.map((s, i) => link(s, label[s], siteHref(s, lang), i + 1))
 }
 
 /** The footer: Home, Projects, Geochron, Design, then the legal pages of this site. */
 export function ownFooterGroups(lang: string): ShellGroup[] {
   const w = words(lang)
   const label = { start: w.home, projects: w.projects, geochron: w.geochron, design: w.design }
-  const sites = SITES.map((s, i) => link(s.slug === "start" ? "home" : s.slug, label[s.slug], siteHref(s, lang), i + 1))
+  const sites = SITES.map((s, i) => link(s === "start" ? "home" : s, label[s], siteHref(s, lang), i + 1))
   const legal = (["privacy", "terms", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
   return [...sites, ...legal]
 }

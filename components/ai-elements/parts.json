@@ -33,6 +33,29 @@
         "components/ai-elements/task.tsx",
         "components/ai-elements/tool.tsx"
       ]
+    },
+    {
+      "id": "ai-artifact",
+      "kind": "composite",
+      "path": "components/ai-elements/artifact.tsx",
+      "export": "Artifact, ArtifactHeader, ArtifactClose, ArtifactTitle, ArtifactDescription, ArtifactActions",
+      "what": {
+        "en": "The frame of one artifact an agent made: its header with a title and actions, and the content under it (AI Elements).",
+        "ru": "Рамка одного артефакта, который сделал агент: шапка с названием и действиями и содержимое под ней (AI Elements)."
+      },
+      "how": "import { Artifact } from \"@/components/ai-elements/artifact\" — the text of an artifact is drawn inside it by the tool «artifact-markdown».",
+      "words": {
+        "en": [
+          "artifact",
+          "document frame",
+          "agent result"
+        ],
+        "ru": [
+          "артефакт",
+          "рамка документа",
+          "результат агента"
+        ]
+      }
     }
   ]
 }

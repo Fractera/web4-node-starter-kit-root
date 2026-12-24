@@ -9,6 +9,7 @@ import type { HomeWords } from "../words"
 import { DayTour } from "./tour.client"
 import tour from "./tour.ru.json"
 import { dayWords } from "./words"
+import { MoreLink } from "../../widget-static-next-pages/more-link"
 import h from "../home.module.css"
 import s from "../screens.module.css"
 import d from "./day.module.css"
@@ -21,7 +22,7 @@ export function DayPlan({ lang, w }: { lang: string; w: HomeWords }) {
     <section data-block="dy100" id="day-plan" className={cn(h.sec, s.screen, backBand("r"))}>
       <Back name="city" />
       <DayTour className={d.inner} sideClass={d.side} stageClass={d.stage} keyClass={d.key} control={w.architecture.board.control} words={
-        <Copy labels={w.screens} step={words} icon={<CalendarClock />} />
+        <Copy labels={w.screens} step={words} icon={<CalendarClock />} more={<MoreLink lang={lang} page="geochron" />} />
       } keys={
         <div data-block="dy102" className={d.keys}>
           <div data-block="dy103" className={d.chapters}>

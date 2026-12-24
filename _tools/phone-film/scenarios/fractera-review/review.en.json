@@ -1,21 +1,43 @@
 {
   "controls": { "pause": "Pause the animation", "play": "Play the animation" },
-  "chat": { "name": "Roma 2", "sub": "bot", "mark": "R", "day": "Today", "time": "08:05" },
+  "chat": { "name": "Roma 2", "sub": "bot", "mark": "R", "day": "December 20", "time": "08:05" },
   "placeholder": "Message",
   "head": "⏰ 08:05 · Are these two matters still alive?",
-  "done": { "sign": "✅", "text": "Done" },
-  "open": "💬",
-  "rows": ["Drawer repair", "Business card"],
-  "closed": "✅ “Drawer repair”\u00a0— done at 08:12",
+  "rows": [["Drawer repair"], ["Business card"]],
+  "settled": ["✅ Drawer repair — closed 08:12", "⏰ Business card — until Friday"],
+  "matter": {
+    "steps": { "label": "Steps", "n": "5" },
+    "artifacts": { "label": "Artifacts", "n": "0" },
+    "history": [
+      { "day": "December 17", "text": "One question: is the drawer chipboard/MDF or solid wood? It decides which length and which diameter to take.", "time": "03:00" },
+      { "day": "December 20", "from": "Secretary", "text": "Is the drawer still broken? The matter has been open since December 17. Close it or postpone it — I’ll remind you that day.", "time": "08:05" }
+    ],
+    "close": { "sign": "✅", "text": "Close" },
+    "later": { "sign": "⏰", "text": "Postpone" },
+    "field": "Message to the matter…",
+    "model": "Sonnet",
+    "effort": "effort medium"
+  },
+  "sheet": {
+    "back": "‹ Back",
+    "title": "When should I remind you?",
+    "matter": "Repair of the wardrobe’s sliding drawer",
+    "terms": ["1 day", "2 days", "3 days", "a week", "a month"],
+    "pick": 2,
+    "note": "I’ll remind you at 10:00 on the day you choose."
+  },
   "moments": [
-    { "title": "Morning, 08:05", "sub": "The Secretary went through five matters", "note": "One message for every matter in question. On top is its question, below it what it has already done by itself." },
-    { "title": "A row per matter", "sub": "One tap decides", "note": "“✅ Done” closes the matter, “💬” opens its chat in the Personal HQ." },
-    { "title": "Done", "sub": "Closed with one tap", "note": "A mark with the time appeared under the question, and the matter’s row is gone. The business card is still waiting for an answer." }
+    { "title": "Morning, 08:05", "sub": "One message for all the matters", "note": "The Secretary asks about matters that have not moved for a while. Under the question there is one wide button per matter." },
+    { "title": "The matter’s chat", "sub": "The decision is made inside the matter", "note": "The button opened this matter’s chat: its history, the Secretary’s question and two answers. “Close” closes the matter, “Postpone” asks for a term." },
+    { "title": "When to remind?", "sub": "You pick the term", "note": "A day, two, three, a week or a month. At 10:00 on the chosen day the matter comes back with a reminder." },
+    { "title": "Done", "sub": "The message rewrote itself", "note": "The drawer was closed, the business card postponed until Friday. There are no buttons under the message any more: every matter is decided." }
   ],
   "checklist": [
     { "text": "08:00 · 5 matters are due for a check", "from": 1 },
-    { "text": "3 matters are moving\u00a0— their check moved to Friday, no messages", "from": 1 },
-    { "text": "2 matters in question\u00a0— one message", "from": 1 },
-    { "text": "“Drawer repair” closed with one tap", "from": 3 }
+    { "text": "3 matters are moving, their check is moved", "from": 1 },
+    { "text": "2 matters in question, one message", "from": 1 },
+    { "text": "The button opened the matter’s chat", "from": 2 },
+    { "text": "“Postpone” asked for a term", "from": 3 },
+    { "text": "The message rewrote itself, the result is in view", "from": 4 }
   ]
 }

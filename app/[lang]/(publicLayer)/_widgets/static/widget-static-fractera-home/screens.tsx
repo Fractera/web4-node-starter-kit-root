@@ -12,13 +12,14 @@ import type { HomeWords, StepWords } from "./words"
 import s from "./screens.module.css"
 
 /** Kicker, promise, «how it works», «what you gain», the recipe card — the same pieces on every screen. */
-export function Copy({ labels, step, icon }: { labels: HomeWords["screens"]; step: StepWords; icon: ReactNode }) {
+export function Copy({ labels, step, icon, more }: { labels: HomeWords["screens"]; step: StepWords; icon: ReactNode; more?: ReactNode }) {
   return (
     <div data-block="fp120" className={s.copy}>
       <p data-block="fp121" className={s.kicker}><span data-block="fp122" aria-hidden className={s.tile}>{icon}</span>{step.kicker}</p>
       <H2 data-block="fp123" className={cn("font-sans", s.h3)}><Whole text={step.title} /></H2>
       <GoldLine text={step.sub} />
       <Telling labels={labels} step={step} />
+      {more}
     </div>
   )
 }

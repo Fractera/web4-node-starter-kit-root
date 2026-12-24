@@ -11,6 +11,7 @@ import { GoldLine } from "./gold-line"
 import { GetFractera } from "./get-fractera.client"
 import { Whole } from "./whole"
 import { installWords, type HomeWords } from "./words"
+import { MoreLink } from "../widget-static-next-pages/more-link"
 import c from "./compare.module.css"
 import s from "./home.module.css"
 
@@ -43,7 +44,7 @@ export function Steps({ w }: { w: HomeWords }) {
 
 /** Projects' honest comparison with Claude Duet, as it is (Roma, Telegram 1175: «перенеси и установи его где-нибудь в нижней части
  *  страницы»), on the home's own band; the first screen's second button comes down here. */
-export function Compare({ w }: { w: HomeWords }) {
+export function Compare({ lang, w }: { lang: string; w: HomeWords }) {
   const C = w.compare
   const cols = [["duet", C.duet, c.duet], ["both", C.both, ""], ["ours", C.ours, c.ours]] as const
   return (
@@ -77,6 +78,7 @@ export function Compare({ w }: { w: HomeWords }) {
             </div>
           ))}
         </div>
+        <MoreLink lang={lang} page="projects" about="duet" hash="#compare" />
         <p data-block="hm719" className={c.source}>{C.source}</p>
         <p data-block="hm720" className={c.note}>{C.note}</p>
       </div>

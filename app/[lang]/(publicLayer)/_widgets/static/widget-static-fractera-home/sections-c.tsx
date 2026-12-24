@@ -15,13 +15,14 @@ import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
+import { MoreLink } from "../widget-static-next-pages/more-link"
 import h from "./home.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="matter" addr={["hs200", "hs201"]} band={cn(h.sec, backBand("l"))} side="l" back="street">
       <SceneStage caption={w.matter.caption}><AnatomyScene lang={lang} /></SceneStage>
-      <Copy labels={w.screens} step={w.matter} icon={<FileText />} />
+      <Copy labels={w.screens} step={w.matter} icon={<FileText />} more={<MoreLink lang={lang} page="projects" />} />
     </StepScreen>
   )
 }
@@ -29,7 +30,7 @@ export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
 export function Site({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="your-product" addr={["hs300", "hs301"]} band={cn(h.sec, backBand("r"))} side="r" back="crawl">
-      <Copy labels={w.screens} step={w.site} icon={<Store />} />
+      <Copy labels={w.screens} step={w.site} icon={<Store />} more={<MoreLink lang={lang} page="design" />} />
       <SceneStage><Cherry lang={lang} /></SceneStage>
     </StepScreen>
   )

@@ -24,6 +24,8 @@
 
 **Also by the core, substep 1-60 (2026-12-24), Roma 1709:** in one column (up to 68rem) no screen has a background any more: no pictures, no glows, one flat violet behind the whole home; a phone does not download them. The computer is unchanged. Published by the core.
 
+**Also by the core, substep 1-61 (2026-12-24), Roma 1715:** Projects, Geochron and Design are pages of this site now (`/<lang>/projects`, `/geochron`, `/design`), copied one to one from the elements; their widgets are never edited here, the core brings a new version by its script. Published by the core.
+
 **Now: nothing is mine to start.** 1-43 to 1-48 are LIVE, published by the core. **1-49, mine, by the core's task (Roma 1464, 1473):** the eight other films of the motherboard are in `public/home/board/`, `home.architecture.ui` left the nine
 data files and `words.ts`; it goes live by the core's build, the core looks itself. Do not deploy, build or roll back, and write nothing to Roma about it: he works with the core.
 **Live check, mine, 16:35 CET, https://fractera.ai in all nine languages:** every word of `#architecture`, `#proactive` and `#browser-use` stands on the page and in `/<lang>/index.md`, one h1, the still of the board answers 200, the

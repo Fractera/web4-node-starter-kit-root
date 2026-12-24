@@ -1,13 +1,15 @@
 import { buildAlternates } from '@/lib/seo/alternates'
-import { StarterDoc, starterDoc, starterDocMeta } from '../_libs/starter-doc'
+import { SKILL_PAGE_LANGS } from '@/lib/menu/own-pages'
+import { StarterDoc, starterDoc, starterDocMeta, starterSlugs } from '../_libs/starter-doc'
 import { StartersRoute, startersPageMeta } from '../_libs/starters-page'
 
 // /<lang>/starters/<slug> — a starter of the project with a page of its own (starters/_pages/<slug>/, Roma to the core, 1987); else /<lang>/starters/<section> (root step 1-4; the template — `starters/_libs/starters-page.tsx`).
 type Params = { params: Promise<{ lang: string; section: string }> }
 
 export const dynamicParams = true
-export function generateStaticParams() {
-  return []
+// The starters' own pages are made at the build in the languages they are written in (Roma to the core, 1993: instant for the first visitor too); a section of the store on its first visit.
+export function generateStaticParams({ params }: { params: { lang: string } }) {
+  return SKILL_PAGE_LANGS.includes(params.lang) ? starterSlugs().map((section) => ({ section })) : []
 }
 
 export async function generateMetadata({ params }: Params) {

@@ -52,6 +52,8 @@ export type SourceCodeMeta = {
   license?: string
   /** The skill's page in a public catalogue. */
   listing?: string
+  /** What the code is, for schema.org; a design skill when absent. */
+  category?: string
   /** The author's handle (the owner of the repository). */
   author?: string
 }

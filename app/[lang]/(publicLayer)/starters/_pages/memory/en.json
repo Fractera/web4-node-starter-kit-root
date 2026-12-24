@@ -1,102 +1,301 @@
 {
   "title": "Long-Term Memory Starter for AI Agents and Telegram",
-  "description": "A long-term memory starter you host yourself: it keeps phrases, photos, PDFs and voice notes, finds them by meaning and reminds you at the minute you named.",
-  "keywords": "long-term memory starter, memory starter for AI agents, self-hosted AI memory, Telegram reminders AI, remember and recall API",
+  "description": "Long-term memory starter for AI agents: keeps phrases, photos, PDFs and voice, answers with date and source. Compared with Mem0, Zep and ChatGPT.",
+  "keywords": "long-term memory starter, Mem0 alternative self-hosted, Zep alternative, memory for AI agents, self-hosted AI memory, Claude Code memory, Telegram reminders AI",
   "body": [
     {
       "kind": "text-lead",
-      "text": "\"What was the name of that dentist Olga praised?\" You said it to the agent in spring, between two other things. This starter is the place where such a line is kept until you need it.",
+      "text": "A memory that belongs to you and serves all your agents. It takes a phrase, a photo, a PDF or a voice note, takes the facts out once and lays them over four stores on your disk. Asked, it answers with the date, the source and how sure it is.",
       "bid": "gs000"
     },
     {
       "kind": "text-h2",
-      "text": "What the memory starter does",
+      "text": "What the long-term memory starter solves",
       "bid": "gs001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Keeps what you send: a phrase, a photo, a PDF, a voice note.",
-        "Finds it by meaning, in any language, without the exact word.",
-        "Tells you the date, the source and how sure it is.",
-        "Holds reminders in a calendar of its own. \"Tomorrow at nine call mum\" comes back at nine by itself.",
-        "Gives each app a space of its own. What one was told, another does not find."
+        "A conversation with a model ends and everything said in it is gone. You explain the same thing again next week.",
+        "The memory of a chat service lives with that service: another agent cannot use it, and you cannot see everything it kept.",
+        "A list of notes finds only the exact word you typed, and you remember the meaning."
       ],
       "bid": "gs002"
     },
     {
-      "kind": "text-h2",
-      "text": "Three words and one shape of answer",
+      "kind": "text-p",
+      "text": "It is for people who talk to an agent every day, and for apps that must remember their customers.",
       "bid": "gs003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /v1/remember    { \"text\": \"Olga praises Dr Lin, dentist on Hill Street\" }\nPOST /v1/recall      { \"text\": \"which dentist did Olga recommend?\" }\nPOST /v1/feedback    the answer was wrong, and here is why",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "gs004"
-    },
-    {
-      "kind": "text-p",
-      "text": "You never write these lines yourself. You say \"remember\" or \"remind me about\" in Telegram, in whatever words come to mind, and the agent does the rest.",
-      "bid": "gs005"
-    },
-    {
-      "kind": "text-h2",
-      "text": "What a model reads and what stays at home",
-      "bid": "gs006"
-    },
-    {
-      "kind": "text-p",
-      "text": "A new entry is read by a model once, and the facts from it are laid out over the database, the vectors, the graph and the files. The reading is done by an OpenAI model with your key, or by Claude on your subscription. For that one reading the entry leaves your computer. The result stays with you.",
-      "bid": "gs007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "gs008"
-    },
-    {
-      "kind": "text-p",
-      "text": "All of it is open: [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter), MIT. Fractera installs it, and it works while the computer has more than a gigabyte of memory free. The layers under it are described in [the document about memory](/en/ai-workspace-architect/ai-agent-memory).",
-      "bid": "gs009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "gs010"
     },
     {
       "kind": "text-list",
       "items": [
-        "It cannot forget one entry completely yet, because the graph under it deletes nothing.",
-        "It does not open web pages and YouTube links.",
-        "It is not instant. Two answers we timed took 36 and 42 seconds."
+        "Four stores for one phrase. The row keeps who and when, the vector finds by meaning, the graph holds who is linked to whom, the file keeps the original. One kind of store alone misses questions of the other three kinds.",
+        "The model works once, at the entry. It reads a new phrase one time, and afterwards search goes through your own stores, from the cheap to the dear, with one model call at most to join the answer.",
+        "An answer shows its evidence: the date, the source and the degree of certainty. A memory that cannot say where it knows a thing from cannot be checked.",
+        "Reminders without a model. The hour comes and the words appear in the chat by the clock."
+      ],
+      "bid": "gs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "gs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent that forgets is a tool you explain yourself to each morning. We wanted one that knows you after a month, and for that the memory cannot be a feature of one app: it must outlive every conversation and be shared by every agent, with a border between them. So it stands on the node as a service. Each app has a space of its own that others cannot read, and the main agent, yours, sees them all.",
+      "bid": "gs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "gs008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Reading",
+          "OpenAI gpt-6-luna with your key, or Claude on your subscription",
+          "takes the facts out, one call for an entry"
+        ],
+        [
+          "Voice",
+          "OpenAI whisper-1",
+          "turns a voice note into text"
+        ],
+        [
+          "Rows",
+          "the SQLite database",
+          "who, when, every message and answer"
+        ],
+        [
+          "Meaning",
+          "the vector store, 384 numbers",
+          "finds by sense, counted at home"
+        ],
+        [
+          "Links",
+          "the LightRAG graph",
+          "people, things, places"
+        ],
+        [
+          "Originals",
+          "the file storage, private",
+          "photos, PDFs, recordings"
+        ],
+        [
+          "Calendar",
+          "its own clock",
+          "reminders, once or repeated"
+        ]
+      ],
+      "bid": "gs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "gs010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /v1/remember`",
+          "a text, files, a time for a reminder",
+          "what was understood and kept"
+        ],
+        [
+          "`POST /v1/recall`",
+          "a question in any words",
+          "the answer, its objects, certainty, a number for feedback"
+        ],
+        [
+          "`POST /v1/feedback`",
+          "the number of an answer and a remark",
+          "a correction kept beside it"
+        ],
+        [
+          "`GET /v1/journal`",
+          "the key",
+          "what the memory did, step by step"
+        ],
+        [
+          "`GET /v1/contract`",
+          "the key",
+          "the exact description of all of this, made from the code"
+        ]
       ],
       "bid": "gs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "In Telegram you write none of it. You say \"remember\" or \"remind me about\", in any words and any language.",
+      "bid": "gs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "gs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "The kept data lies on your disk",
+          "rows, vectors, graph and files are in folders of the node"
+        ],
+        [
+          "Any agent of the node can use it",
+          "one contract, /v1/contract"
+        ],
+        [
+          "Apps do not read each other's memory",
+          "a foreign name in a request gets 403"
+        ],
+        [
+          "You see how it reached an answer",
+          "the journal and the source in the reply"
+        ],
+        [
+          "Reminders cost nothing",
+          "the clock calls the chat, no model wakes"
+        ]
+      ],
+      "bid": "gs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Mem0 and Zep",
+      "bid": "gs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Mem0",
+        "Zep"
+      ],
+      "rows": [
+        [
+          "Where the memory is",
+          "your computer",
+          "their cloud, or a server of yours",
+          "their cloud, enterprise options"
+        ],
+        [
+          "Price",
+          "none, plus the reading model",
+          "free with limits, then by usage or contract",
+          "free 10,000 credits, then from $125 a month"
+        ],
+        [
+          "Graph of links",
+          "inside",
+          "in the contract plan of the cloud",
+          "the core of the product"
+        ],
+        [
+          "Photos, PDFs, voice",
+          "yes",
+          "listed in its docs",
+          "not described on the page we read"
+        ],
+        [
+          "Works from Telegram at once",
+          "yes",
+          "to be built",
+          "to be built"
+        ],
+        [
+          "Certificates for auditors",
+          "none",
+          "in the contract plan",
+          "SOC 2 Type II, HIPAA"
+        ]
+      ],
+      "bid": "gs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "ChatGPT has a memory too. It chooses by itself what to keep, and by OpenAI's own description it does not hold every detail. The facts were read on the companies' own pages on 24 December 2026.",
+      "bid": "gs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which memory to take",
+      "bid": "gs018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: a personal or business agent, private life and documents, one memory for several apps.",
+        "Mem0: you build your own AI product and want memory by an API.",
+        "Zep: a company product where facts change over time and an auditor asks for papers.",
+        "ChatGPT: you talk only to ChatGPT and want nothing to install."
+      ],
+      "bid": "gs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "gs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "An answer is not instant. Two we timed took 36 and 42 seconds.",
+        "One entry cannot be forgotten completely yet: the graph deletes nothing.",
+        "Links to web pages and YouTube are kept as links and are not read.",
+        "For that one reading a new entry goes to OpenAI or Anthropic."
+      ],
+      "bid": "gs021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "How is it different from the memory in ChatGPT?",
-          "a": "It belongs to you, several apps can use it, and it shows where it knows a thing from. Built-in memory needs no installation."
+          "q": "Does it work without an OpenAI key?",
+          "a": "Yes. Claude reads the entries on your subscription. A voice note needs OpenAI."
         },
         {
-          "q": "Does a reminder cost anything?",
-          "a": "No. The calendar fires by the clock, without a model."
+          "q": "How much memory of the computer does it need?",
+          "a": "It works while more than 1 GB is free, and the node switches it on for a task when there is less."
         },
         {
-          "q": "Can I ask in one language about a note in another?",
-          "a": "Yes, meaning is compared, not letters."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera, connected to its four stores."
         }
       ],
-      "bid": "gs012"
+      "bid": "gs022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "gs013"
+      "bid": "gs023"
     }
   ]
 }

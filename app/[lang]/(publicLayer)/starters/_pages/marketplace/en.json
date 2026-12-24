@@ -1,103 +1,284 @@
 {
   "title": "AI Marketplace Starter: Let Your Agent Look Before It Builds",
-  "description": "An AI marketplace starter for your node: the agent finds a ready service for a task, you say yes or no, and one copy serves every app you have.",
-  "keywords": "AI marketplace starter, marketplace client for AI agents, buy or build AI, ready AI services, agent tools store",
+  "description": "AI marketplace starter: your agent describes a task and gets ready services, you decide, one copy serves all apps. Compared with MCP Registry and n8n.",
+  "keywords": "AI marketplace starter, AI agent marketplace client, MCP registry alternative, n8n templates alternative, buy or build AI service, ready microservices for agents",
   "body": [
     {
       "kind": "text-lead",
-      "text": "An agent that can code is tempted to code everything. This starter makes it look at the shelf first.",
+      "text": "The buyer's side of a store of ready services, inside your own server. An app or you describe a task in plain words, and back come services that fit, with the reason, the price and a page. You choose, and the core installs the service for all your apps.",
       "bid": "is000"
     },
     {
       "kind": "text-h2",
-      "text": "What the marketplace starter does",
+      "text": "What the AI marketplace starter solves",
       "bid": "is001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Asks the store of starters when your node lacks something, and shows what fits and why.",
-        "Waits. Every find carries the words \"recommended, waiting for your decision\".",
-        "Keeps what you put aside, what you refused and what you took.",
-        "Brings one copy for everybody: a starter you took serves all the apps of the node."
+        "An agent that can write code writes it always, even for a problem solved yesterday by somebody else. You pay for it with tokens and days.",
+        "A person does not know what to look for: the need sounds like \"I want to know what competitors released\", and the answer is called a web search service.",
+        "An agent with a right to buy is dangerous, and an agent without it stops at each step."
       ],
       "bid": "is002"
     },
     {
-      "kind": "text-h2",
-      "text": "From a wish to a working service",
+      "kind": "text-p",
+      "text": "It is for owners whose agents build things, and for those who count what a month of building costs.",
       "bid": "is003"
     },
     {
-      "kind": "text-list",
-      "items": [
-        "You write: \"I want to know every Monday what my three competitors released.\"",
-        "The agent sees that this needs a search of the web and that no app of yours can do it.",
-        "The marketplace shows a web search starter with its price, its contents and a link to its page.",
-        "You agree or refuse. A free starter is installed at once. A paid one opens a payment window that only you can confirm.",
-        "The core installs it as one more service, and the app that asked hears that it is ready."
-      ],
-      "ordered": true,
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "is004"
     },
     {
-      "kind": "text-h2",
-      "text": "Why a person stands in the middle",
+      "kind": "text-list",
+      "items": [
+        "The need starts the search, and the one who asks is an app. When your node cannot do a task, its agent asks the store by itself and brings what it found to you.",
+        "What you buy is a server with an agent. It has its own code, data and address, it stands on your computer, and its agent can teach it more. A plugin or a connector does not live like that.",
+        "One purchase serves everybody. The service is installed once for the node, and every app calls it, each with its own key for paid providers.",
+        "The agent advises, the person decides. A find waits with the words \"recommended, waiting for your decision\", and a payment opens a window that only you can confirm."
+      ],
       "bid": "is005"
     },
     {
-      "kind": "text-p",
-      "text": "An agent can judge whether a tool fits the task. Whether the tool is worth the money, and whether you trust its author, is your question. So nothing is bought by an agent alone.",
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
       "bid": "is006"
     },
     {
-      "kind": "text-h2",
-      "text": "Take the starter",
+      "kind": "text-p",
+      "text": "The first question of a new task should be \"does somebody have it already\". If the store were a site somewhere, an agent would forget it and start to write. So the door to the store stands on every node, and looking there is a step of the work, after the neighbours and before a new build. It costs a request, and it can save a month.",
       "bid": "is007"
     },
     {
-      "kind": "text-p",
-      "text": "The buyer's side is open: [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter), MIT. It is present in every node of Fractera. How the store works is told in [the document about the marketplace](/en/ai-workspace-architect/ai-microservices-marketplace).",
+      "kind": "text-h2",
+      "text": "What it is made of",
       "bid": "is008"
     },
     {
-      "kind": "text-h2",
-      "text": "Where it ends",
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Search",
+          "the core signs the request, the store answers",
+          "the task in words, up to 500 signs"
+        ],
+        [
+          "Choice",
+          "cards with a state",
+          "recommended, kept, rejected, in the cart, bought, installed"
+        ],
+        [
+          "Cart",
+          "a list for one payment",
+          "several services at once"
+        ],
+        [
+          "Payment",
+          "Fractera's checkout, a window for the payer",
+          "an agent cannot press it"
+        ],
+        [
+          "Installation",
+          "the core of the node",
+          "a new service with its own folder, port and address"
+        ],
+        [
+          "History",
+          "the database of the node",
+          "what you took and what you refused"
+        ]
+      ],
       "bid": "is009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "is010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/recommend`",
+          "the task in plain words, a language",
+          "services with a reason, a price and a page"
+        ],
+        [
+          "`POST /api/choice`",
+          "a service and your decision",
+          "the new state of its card"
+        ],
+        [
+          "`GET, POST /api/cart`",
+          "services to pay for together",
+          "the list and the total"
+        ],
+        [
+          "`GET /api/history`",
+          "the key",
+          "everything chosen, bought and refused"
+        ]
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "is012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "The search starts from the task",
+          "ask in your own words, without a name of a product"
+        ],
+        [
+          "Nothing is bought without you",
+          "the state waits, the payment is a separate window"
+        ],
+        [
+          "One copy for ten apps",
+          "the service is one element of the node"
+        ],
+        [
+          "The code stays yours",
+          "it lies in your folder and works without the store"
+        ],
+        [
+          "Refusals are remembered",
+          "the same service is not pushed at you again"
+        ]
+      ],
+      "bid": "is013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with the MCP Registry and n8n templates",
+      "bid": "is014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "MCP Registry",
+        "n8n templates"
+      ],
+      "rows": [
+        [
+          "What you get",
+          "a whole service with its agent",
+          "the address of an MCP server",
+          "a scheme of a workflow"
+        ],
+        [
+          "How it is found",
+          "by the task, by your agent",
+          "by a list, for programs",
+          "by a search on the site"
+        ],
+        [
+          "Who installs it",
+          "the core of your node",
+          "you, in your client",
+          "you, in n8n"
+        ],
+        [
+          "How much there is",
+          "one paid service so far",
+          "a large open list",
+          "more than 14,000"
+        ],
+        [
+          "Price",
+          "free and paid",
+          "each server decides",
+          "free and paid"
+        ],
+        [
+          "State",
+          "works, the shelf is young",
+          "preview, by its authors' words",
+          "works"
+        ]
+      ],
+      "bid": "is015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "is016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "is017"
     },
     {
       "kind": "text-list",
       "items": [
-        "The shelf is almost empty. One paid starter is on sale, a web search on Exa.",
-        "A free starter was installed from the first click to the last. A paid purchase has not yet been watched all the way.",
-        "A starter is a quick beginning. Nobody promises that it solves your task whole."
+        "This starter: you have a node of Fractera and want its agents to look before they build.",
+        "MCP Registry: you need a tool for Claude or another client today, and there are thousands to choose from.",
+        "n8n: the task is a chain of known services, a form, a table and a letter."
       ],
-      "bid": "is010"
+      "bid": "is018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "is019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The shelf is almost empty: one paid service is on sale, a web search on Exa for 7 dollars.",
+        "A free service was installed from the first click to the last. A paid purchase has not yet been watched all the way.",
+        "A ready service is a beginning. It may need work for your case."
+      ],
+      "bid": "is020"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Can I sell a service of my own?",
-          "a": "The store is made for that: a service with one clear job that others would take. This starter covers only the buying."
-        },
-        {
-          "q": "Is a bought service tied to the store?",
-          "a": "No. The code lies on your computer, and it works without the store."
-        },
-        {
           "q": "What does the store learn about me?",
-          "a": "The request is signed by your node and carries the description of the task. So do not write private things into that description."
+          "a": "The request is signed by your node and carries the words of the task. Do not write private things in it."
+        },
+        {
+          "q": "Can I sell my own service?",
+          "a": "The store is made for it: one clear job that others would take. This starter covers the buying."
+        },
+        {
+          "q": "How do I install it?",
+          "a": "It comes with every installation of Fractera, connected to the store."
         }
       ],
-      "bid": "is011"
+      "bid": "is021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "is012"
+      "bid": "is022"
     }
   ]
 }

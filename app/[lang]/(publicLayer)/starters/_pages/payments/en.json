@@ -1,102 +1,288 @@
 {
   "title": "Stripe Starter for AI Apps: Payments Through Your Own Account",
-  "description": "A Stripe starter for AI apps: one self-hosted service holds your keys, gives every app Checkout links and keeps a journal of payments and refunds.",
-  "keywords": "Stripe starter, Stripe Checkout starter, Stripe payments for AI apps, self-hosted payments service, Stripe webhook starter",
+  "description": "Stripe starter for AI apps: one service holds your keys, any app gets a payment link by one call, no fee of ours. Compared with Lemon Squeezy and Paddle.",
+  "keywords": "Stripe starter, Stripe payments for AI apps, Stripe Checkout starter, Lemon Squeezy alternative, Paddle alternative, self-hosted payments service, Stripe MCP agent",
   "body": [
     {
       "kind": "text-lead",
-      "text": "The first sale of a small app often waits for weeks behind the words \"connect payments\". With this starter the connection is made once, and the next app that wants to sell needs one call.",
+      "text": "One service through which every app of your server can take card payments. An app sends an amount and gets a link to Stripe's page. The money goes to your Stripe account, the keys lie in one place, and we take no share.",
       "bid": "js000"
     },
     {
       "kind": "text-h2",
-      "text": "What the Stripe starter does",
+      "text": "What the Stripe starter solves",
       "bid": "js001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Keeps your Stripe keys in one place. They are checked when you enter them and never shown again.",
-        "Gives any app of the node a link to a payment page.",
-        "Listens to Stripe, checks the signature and writes down what was paid and what was returned.",
-        "Keeps no name, e-mail or card of the buyer in its journal.",
-        "With a separate limited key, its agent can create products and prices in your account. Payouts and refunds wait for your approval at Stripe."
+        "Each app that sells needs keys, a signature check, a journal and a page for the return. Ten apps mean ten copies of your secret key.",
+        "Agents write payment code well until the case where the same event comes twice, and then an order is sent twice.",
+        "A small seller waits with the first sale until the payments are built."
       ],
       "bid": "js002"
     },
     {
-      "kind": "text-h2",
-      "text": "A payment in one call",
+      "kind": "text-p",
+      "text": "It is for people who sell from several small apps: lessons, bookings, files, services.",
       "bid": "js003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500, \"currency\": \"usd\",\n  \"description\": \"One lesson\", \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "js004"
     },
     {
-      "kind": "text-p",
-      "text": "The buyer goes to that address, pays on Stripe's own page and returns. The app asks for the status and opens the lesson. The card number never touches your node.",
+      "kind": "text-list",
+      "items": [
+        "The apps never see a Stripe key. They ask this service for a link by their own name, so an agent that builds a shop cannot leak or misuse the key.",
+        "One journal for all apps, with each event written once. Stripe may repeat a message, and the repeat is answered and not recorded.",
+        "An agent that knows Stripe lives inside. With a limited key it creates products and prices in your account through Stripe's own MCP server, and payouts and refunds wait for your approval at Stripe."
+      ],
       "bid": "js005"
     },
     {
       "kind": "text-h2",
-      "text": "If your computer is asleep",
+      "text": "Why it comes with every server",
       "bid": "js006"
     },
     {
       "kind": "text-p",
-      "text": "Stripe repeats a message it could not deliver for up to three days, and the journal does not write the same event twice. An evening with the laptop closed does not lose a payment.",
+      "text": "Sooner or later one of your apps will want to sell. If the payments were not there, its agent would put a secret key into the shop's folder, and the next app would do the same. So the place for the keys exists before the first sale. It stands switched off and takes no memory, because not everybody sells, and an empty cash desk should not be open. You enter the keys, switch it on, and all apps can sell.",
       "bid": "js007"
     },
     {
       "kind": "text-h2",
-      "text": "Take the starter",
+      "text": "What it is made of",
       "bid": "js008"
     },
     {
-      "kind": "text-p",
-      "text": "The code: [fractera-stripe-starter](https://github.com/Fractera/fractera-stripe-starter), MIT. It arrives with Fractera switched off. Enter the keys, begin in Stripe's test mode, then switch it on. Its place in the node is shown in [the architecture](/en/ai-workspace-architect).",
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Payment page",
+          "Stripe Checkout",
+          "the card is typed on Stripe's side"
+        ],
+        [
+          "Library",
+          "stripe 23.0.0 for Node.js",
+          "links, status, check of signatures"
+        ],
+        [
+          "Events",
+          "a signed webhook",
+          "paid, failed, expired, returned"
+        ],
+        [
+          "Journal",
+          "a file on your disk",
+          "amount, status, app and order number"
+        ],
+        [
+          "Agent",
+          "Claude Code with Stripe's MCP",
+          "products and prices by your word"
+        ],
+        [
+          "Keys",
+          "the service's own settings",
+          "checked by a call to Stripe when entered"
+        ]
+      ],
       "bid": "js009"
     },
     {
       "kind": "text-h2",
-      "text": "Where it ends",
+      "text": "What it takes and what it returns",
       "bid": "js010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/stripe-checkout`",
+          "the app, its order number, an amount or a price, two addresses for the return",
+          "a link to pay and when it closes"
+        ],
+        [
+          "`GET /api/stripe-status`",
+          "the number of the payment",
+          "paid, open or expired, with the amount"
+        ],
+        [
+          "`GET /api/stripe-payments`",
+          "the name of an app",
+          "its payments and refunds"
+        ],
+        [
+          "`POST /api/stripe-webhook`",
+          "an event signed by Stripe",
+          "200, and a line in the journal"
+        ]
+      ],
+      "bid": "js011"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500,\n  \"currency\": \"usd\", \"description\": \"One lesson\",\n  \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "bid": "js012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "js013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "The key is in one place",
+          "apps send their name and never a Stripe key"
+        ],
+        [
+          "No fee of ours",
+          "the money goes straight to your Stripe account"
+        ],
+        [
+          "No card data at home",
+          "the journal has no name, e-mail or card"
+        ],
+        [
+          "A sleeping laptop loses no payment",
+          "Stripe repeats a message for up to three days"
+        ],
+        [
+          "A link can close by the clock",
+          "expiresInMinutes, from 30 minutes to a day"
+        ]
+      ],
+      "bid": "js014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Lemon Squeezy and your own code",
+      "bid": "js015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Lemon Squeezy",
+        "Your own Stripe code"
+      ],
+      "rows": [
+        [
+          "Who is the seller for the tax office",
+          "you",
+          "they are",
+          "you"
+        ],
+        [
+          "Fee over the bank's",
+          "none, only Stripe's own",
+          "5% and 50 cents for a sale in all",
+          "none, only Stripe's own"
+        ],
+        [
+          "Sales tax and VAT",
+          "on you",
+          "on them",
+          "on you"
+        ],
+        [
+          "Subscriptions",
+          "no",
+          "yes",
+          "as you write it"
+        ],
+        [
+          "Several apps, one account",
+          "ready",
+          "one store",
+          "each app from the start"
+        ],
+        [
+          "Copies of the secret key",
+          "one",
+          "none, their system",
+          "one in every app"
+        ]
+      ],
+      "bid": "js016"
+    },
+    {
+      "kind": "text-p",
+      "text": "Paddle works like Lemon Squeezy and asks the same 5% and 50 cents. The facts were read on the companies' own pages on 24 December 2026.",
+      "bid": "js017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "js018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: one-time payments in several apps, your own Stripe account, taxes you handle yourself.",
+        "Lemon Squeezy or Paddle: you sell software to many countries and want somebody else to answer for taxes.",
+        "Your own code: one app with subscriptions and rules that no ready service knows."
+      ],
+      "bid": "js019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "js020"
     },
     {
       "kind": "text-list",
       "items": [
         "One-time payments only. There are no subscriptions, no Stripe Connect and no taxes.",
         "A refund is made in Stripe.",
-        "Without your keys it answers that there are none."
+        "For real sales the server needs an address that does not change, so a domain of your own."
       ],
-      "bid": "js011"
+      "bid": "js021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Does Fractera take a share?",
-          "a": "No. The money goes from the buyer to your Stripe account. Stripe charges its own fee."
+          "q": "Can I try it without real money?",
+          "a": "Yes. Enter the test keys of Stripe first, and the whole path works with test cards."
         },
         {
-          "q": "Do I need a domain?",
-          "a": "Yes, for real sales: Stripe has to reach your address, and that address must not change."
+          "q": "What happens if the service is off?",
+          "a": "New links are not given. What was already paid stays at Stripe and reaches the journal later."
         },
         {
-          "q": "Can two apps sell through one account?",
-          "a": "Yes. The journal marks which app sold what."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera, switched off. Enter the keys and turn it on."
         }
       ],
-      "bid": "js012"
+      "bid": "js022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "js013"
+      "bid": "js023"
     }
   ]
 }

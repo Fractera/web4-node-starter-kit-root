@@ -1,108 +1,290 @@
 {
   "title": "Next.js Auth Starter: One Sign-In for Every App You Run",
-  "description": "A Next.js auth starter you host yourself: e-mail and password at once, 14 roles, guests, single sign-on for your own domains and forms in 82 languages.",
-  "keywords": "Next.js auth starter, self-hosted auth starter, NextAuth starter, single sign-on starter, role based access control starter",
+  "description": "Next.js auth starter you host yourself: one sign-in for all your apps, 14 roles and guests, no price per user. Compared with Clerk and Auth0.",
+  "keywords": "Next.js auth starter, self-hosted auth starter, Clerk alternative self-hosted, Auth0 alternative, NextAuth starter, role based access control",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Nobody opens an app to admire its login form. This starter takes that form off your hands: people sign in here once, and every app of your node knows who they are.",
+      "text": "One sign-in service for all the apps of your server. An app sends a request with the visitor's cookie and gets back a person with roles, or a refusal. The accounts lie in a file on your disk, and nobody charges you per user.",
       "bid": "as000"
     },
     {
       "kind": "text-h2",
-      "text": "What the sign-in starter does",
+      "text": "What the Next.js auth starter solves",
       "bid": "as001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Accepts an e-mail and a password from the first minute. Google and a link by e-mail start working when you add their keys.",
-        "Gives each person one or more of 14 roles. You open a page to the roles you choose, and the server turns the others away.",
-        "Lets a visitor in as a guest. Guests are counted and limited, so a crowd of robots cannot fill the database.",
-        "Speaks 82 languages and picks the one the browser asks for.",
-        "Serves apps on domains of their own through a code that works once."
+        "Every new app needs registration, sessions, roles and a sign-out. Written again each time, they differ each time, and that is where holes appear.",
+        "A cloud sign-in service keeps the list of your customers on its side and counts them for the bill.",
+        "Agents build apps quickly, and a login form is the last thing you want an agent to improvise."
       ],
       "bid": "as002"
     },
     {
-      "kind": "text-h2",
-      "text": "How an app finds out who came",
+      "kind": "text-p",
+      "text": "It is for people who run several apps on one server: an owner of a small business, a studio, a team, a developer with ten projects.",
       "bid": "as003"
     },
     {
-      "kind": "text-p",
-      "text": "The app keeps no passwords and writes no login code. It asks one question and gets a person with roles, or a refusal.",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "as004"
-    },
-    {
-      "kind": "text-code",
-      "text": "GET /api/session                the person and the roles, or 401\nGET /api/session/verify         check a token for another service\nGET /api/auth/methods           which ways to sign in are on\nPOST /api/auth/exchange         a one-time code for an app on its own domain",
-      "bid": "as005"
-    },
-    {
-      "kind": "text-p",
-      "text": "Say you run a pottery studio. The site shows classes to everybody, the booking page opens to customers, and the list of payments only to you and your bookkeeper. All three ask the same service, and you change the bookkeeper's role in one place.",
-      "bid": "as006"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where the accounts live",
-      "bid": "as007"
-    },
-    {
-      "kind": "text-p",
-      "text": "On your disk, in a file that belongs to this service. An app that you made separate may have people of its own: the same e-mail in two such apps is two different accounts, and neither owner sees the other's list.",
-      "bid": "as008"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "as009"
-    },
-    {
-      "kind": "text-p",
-      "text": "The code is open under MIT: [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter). It arrives with Fractera, already switched on, and it is never switched off, because without it nobody gets in. How roles protect a page is told in [Auth and roles for AI apps](/en/ai-workspace-architect/auth-and-roles).",
-      "bid": "as010"
-    },
-    {
-      "kind": "text-h2",
-      "text": "What it cannot do yet",
-      "bid": "as011"
     },
     {
       "kind": "text-list",
       "items": [
-        "A forgotten password cannot be recovered.",
-        "There is no second factor.",
-        "Nobody outside the project has audited the code.",
-        "A node has one sign-in service, not several."
+        "Sign-in is a separate server, and the apps hold no login code at all. An agent that builds an app cannot break the entry, because it is not in its folder.",
+        "One account opens all the apps of the project. An app that you make separate gets people of its own inside the same service: the same e-mail there is another account.",
+        "Guests are real records with a ceiling. A visitor tries the app before registering, and a robot cannot fill the database with fake ones."
       ],
+      "bid": "as005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "as006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two sign-ins on one machine mean there is no sign-in: each trusts its own list, and the weaker one opens the door for both. So the node has exactly one. It is installed first, it is never switched off, and every other service, the panel included, asks it who came. Without it no app could be closed to strangers on the first day.",
+      "bid": "as007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "as008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Entry and sessions",
+          "NextAuth 5 beta, Next.js 16.2",
+          "e-mail with a password; Google and a link by e-mail when you add keys"
+        ],
+        [
+          "Accounts",
+          "SQLite, better-sqlite3 11",
+          "one file on your disk, nothing leaves the computer"
+        ],
+        [
+          "Roles",
+          "one list in the code",
+          "14 roles and a guest, checked on the server"
+        ],
+        [
+          "Single sign-on",
+          "one-time code and a ticket",
+          "an app on its own domain recognises the same person"
+        ],
+        [
+          "Guest guard",
+          "limits before the database",
+          "5 guests an hour from one address, 5,000 in all"
+        ],
+        [
+          "Forms",
+          "82 languages in the build",
+          "the browser's language is chosen, no request for a translation"
+        ]
+      ],
+      "bid": "as009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "as010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`GET /api/session`",
+          "the visitor's cookie",
+          "the person and the roles, or 401"
+        ],
+        [
+          "`GET /api/session/verify`",
+          "a session token",
+          "whether it is valid, for another service"
+        ],
+        [
+          "`POST /api/auth/exchange`",
+          "a one-time code",
+          "a ticket for an app on its own domain"
+        ],
+        [
+          "`GET /api/auth/methods`",
+          "nothing",
+          "the ways to sign in that are switched on"
+        ],
+        [
+          "`PATCH /api/admin/users/<id>`",
+          "new roles, administrator only",
+          "the changed account"
+        ]
+      ],
+      "bid": "as011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
       "bid": "as012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "No price per user",
+          "the code is MIT, there is no counter in it"
+        ],
+        [
+          "Customers' data stays with you",
+          "the file auth.db in your folder"
+        ],
+        [
+          "A flood of guests does not grow the database",
+          "guest-limits.json, the oldest guest leaves first"
+        ],
+        [
+          "Roles are the same in all apps",
+          "one list in lib/roles.ts"
+        ],
+        [
+          "Agents do not touch the entry",
+          "apps have no sign-in code, only one question"
+        ]
+      ],
+      "bid": "as013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Clerk and Auth0",
+      "bid": "as014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Clerk",
+        "Auth0"
+      ],
+      "rows": [
+        [
+          "Where the accounts are",
+          "your computer",
+          "Clerk's cloud",
+          "Auth0's cloud"
+        ],
+        [
+          "Free of charge",
+          "without a limit",
+          "50,000 users per app",
+          "25,000 active users"
+        ],
+        [
+          "Paid plans",
+          "none",
+          "from $20 a month",
+          "from $35 a month"
+        ],
+        [
+          "Roles",
+          "14 ready ones",
+          "in the service",
+          "per organization, in the paid plan"
+        ],
+        [
+          "Second factor",
+          "no",
+          "in the paid plan",
+          "in the paid plan"
+        ],
+        [
+          "Depends on another company's servers",
+          "no",
+          "yes",
+          "yes"
+        ]
+      ],
+      "bid": "as015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "as016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which sign-in to take",
+      "bid": "as017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: several apps of your own on one server, customers' data at home, no bill that grows with the audience.",
+        "Clerk: one app for a wide public, ready forms, a second factor tomorrow, and you agree to keep accounts with them.",
+        "Auth0: a company with auditors, enterprise sign-in and support by contract.",
+        "Better Auth: you are a TypeScript developer and want the sign-in inside your app, with a second factor and passkeys.",
+        "Keycloak: a large organization with OpenID Connect and SAML, and an administrator to look after it."
+      ],
+      "bid": "as018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "as019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A forgotten password cannot be recovered yet.",
+        "There is no second factor, and nobody outside has audited the code.",
+        "After a restart of the service, people on apps with their own domain sign in again."
+      ],
+      "bid": "as020"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Which library is inside?",
-          "a": "NextAuth, version 5, still marked beta by its authors."
+          "q": "Can I move my users in from another service?",
+          "a": "There is no ready import. The accounts are an ordinary SQLite table, and the agent of this service can write one for your case."
         },
         {
-          "q": "Can I add another way to sign in?",
-          "a": "Yes. The agent that lives in this service adds a provider when you ask it and bring the keys."
+          "q": "What does it cost to run?",
+          "a": "Nothing beyond the computer it stands on. There are no paid parts in it."
         },
         {
-          "q": "Do my apps have to use this form?",
-          "a": "An app of your project does. It gets the form, the roles and the sign-out for free."
+          "q": "How do I install it?",
+          "a": "With Fractera: one installation brings it running, together with the core and the other services."
         }
       ],
-      "bid": "as013"
+      "bid": "as021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "as014"
+      "bid": "as022"
     }
   ]
 }

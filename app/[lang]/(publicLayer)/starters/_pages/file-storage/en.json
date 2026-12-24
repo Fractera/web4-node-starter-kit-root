@@ -1,107 +1,288 @@
 {
   "title": "Self-Hosted File Storage Starter: Addresses That Last",
-  "description": "A self-hosted file storage starter: photos, videos and documents up to 200 MB at a lasting address, private files, thumbnails, icons and video trimming.",
-  "keywords": "self-hosted file storage starter, media library starter, image upload starter, private file storage, Next.js file upload",
+  "description": "Self-hosted file storage starter: files up to 200 MB, private ones, thumbnails, icons and video trimming. Compared with Amazon S3 and Cloudinary.",
+  "keywords": "self-hosted file storage starter, S3 alternative for small apps, Cloudinary alternative self-hosted, media library starter, private file storage",
   "body": [
     {
       "kind": "text-lead",
-      "text": "A picture you put on a page today should still be there after you move, rename and rebuild. The storage starter gives each file an address and keeps it.",
+      "text": "One file store for all the apps of a server. An app sends a file and gets a lasting address, a thumbnail and an owner for it. What is marked private never leaves through a page.",
       "bid": "cs000"
     },
     {
       "kind": "text-h2",
-      "text": "What the file storage starter does",
+      "text": "What the file storage starter solves",
       "bid": "cs001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Takes photos, videos and documents of up to 200 MB each.",
-        "Marks a file as public or private. A private one goes only to its owner and only when it is asked for by name.",
-        "Makes a thumbnail, cuts a picture to the edge you need and builds a full set of icons from one image.",
-        "Keeps the seconds of a video you want and drops the rest.",
-        "Remembers whose file it is, so one app cannot rename or delete a file of another."
+        "Each app puts uploads into a folder of its own, and after a rebuild or a move the pictures on the site are gone.",
+        "Cloud storage takes a key, a bucket, rules of access and a separate service for thumbnails and video.",
+        "A private document lies one guessed address away from everybody."
       ],
       "bid": "cs002"
     },
     {
-      "kind": "text-h2",
-      "text": "How a file gets its address",
+      "kind": "text-p",
+      "text": "It is for sites, shops and agents that work with photos, videos and documents and do not need a worldwide network.",
       "bid": "cs003"
     },
     {
-      "kind": "text-p",
-      "text": "The app sends the file, and the answer brings its record. From then on the address does not change, even if the storage itself moves.",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "cs004"
-    },
-    {
-      "kind": "text-code",
-      "text": "POST /media/upload            the file, a title, public or private\nGET  /media/<id>/file         the file itself\nGET  /media/<id>/thumb        a small picture, 200 by 200\nPOST /media/<id>/trim         { \"start\": 4, \"end\": 19 }\nPOST /media/generate-icons    a set of icons from one picture",
-      "bid": "cs005"
-    },
-    {
-      "kind": "text-p",
-      "text": "A wedding photographer uploads a five-minute clip and asks the agent for the kiss. The service cuts out the fifteen seconds, the page shows them, and the couple's private album stays closed to everybody else.",
-      "bid": "cs006"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Who sees a public file",
-      "bid": "cs007"
-    },
-    {
-      "kind": "text-p",
-      "text": "Visitors see it through the pages of your apps. The storage itself talks only to programs on the same machine, so there is no open folder on the internet to scan.",
-      "bid": "cs008"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "cs009"
-    },
-    {
-      "kind": "text-p",
-      "text": "Everything is in [fractera-storage-starter](https://github.com/Fractera/fractera-storage-starter), MIT. It comes with Fractera and runs from the first start. How it stands beside the database is shown in [the architecture](/en/ai-workspace-architect).",
-      "bid": "cs010"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "cs011"
     },
     {
       "kind": "text-list",
       "items": [
-        "Video trimming needs the program ffmpeg on your computer.",
-        "It does not convert pictures to other formats, apart from thumbnails and icons.",
-        "Files take as much room as your disk has, and there is no second copy in a cloud."
+        "The file knows its owner. The key of the app is written into the record, so another app cannot list, change or delete it: for a stranger the file does not exist.",
+        "Private means refused by default. A private file is given only to a request that names the file, says private and carries the owner's key.",
+        "The work around files is inside. Thumbnails, crops, a set of icons for a site and the trimming of video need no second service and no second bill."
       ],
+      "bid": "cs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "cs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Pictures are needed by nearly every app, and an agent that builds one should not decide each time where to put them. The deep memory keeps your photos and voice notes here as well, and those must be private from the first second. So the store with owners and privacy stands on the node before the first app, and the address of a picture does not depend on which app is rebuilt today.",
+      "bid": "cs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "cs008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Files",
+          "a folder on your disk",
+          "up to 200 MB each"
+        ],
+        [
+          "Records",
+          "SQLite",
+          "owner, public or private, title, size"
+        ],
+        [
+          "Pictures",
+          "sharp",
+          "thumbnails 200 by 200, crops, icon sets"
+        ],
+        [
+          "Video",
+          "ffmpeg on your computer",
+          "length and trimming without re-encoding when possible"
+        ],
+        [
+          "Lock",
+          "HMAC-SHA256 key of the app",
+          "each app sees its own and the public files of the node"
+        ],
+        [
+          "Doors",
+          "Next.js 16.2, HTTP",
+          "addresses stay the same after a move"
+        ]
+      ],
+      "bid": "cs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "cs010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /media/upload`",
+          "a file, a title, public or private",
+          "a record with the lasting address"
+        ],
+        [
+          "`GET /media/<id>/file`",
+          "the address",
+          "the file, checked for changes by its mark"
+        ],
+        [
+          "`GET /media/<id>/thumb`",
+          "the address",
+          "a small JPEG"
+        ],
+        [
+          "`POST /media/<id>/trim`",
+          "the first and the last second",
+          "the shorter video"
+        ],
+        [
+          "`POST /media/generate-icons`",
+          "a picture",
+          "favicon, app icons, a share picture, a manifest"
+        ]
+      ],
+      "bid": "cs011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
       "bid": "cs012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Addresses survive a rebuild",
+          "the files lie outside the code of the apps"
+        ],
+        [
+          "Private files do not leak through pages",
+          "without private=1 and the owner's key the answer is 404"
+        ],
+        [
+          "No charge for storage or traffic",
+          "the files are on your disk"
+        ],
+        [
+          "Icons for a site in one call",
+          "/media/generate-icons"
+        ],
+        [
+          "Nothing is left after an app",
+          "its files are counted, shown and removed"
+        ]
+      ],
+      "bid": "cs013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Amazon S3 and Cloudinary",
+      "bid": "cs014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Amazon S3",
+        "Cloudinary"
+      ],
+      "rows": [
+        [
+          "Where the files are",
+          "your disk",
+          "Amazon's data centres",
+          "Cloudinary's cloud"
+        ],
+        [
+          "Price",
+          "none",
+          "for each gigabyte, request and transfer",
+          "free up to 25 credits a month, then from $99"
+        ],
+        [
+          "Thumbnails and crops",
+          "inside",
+          "a separate service",
+          "inside, very rich"
+        ],
+        [
+          "Video trimming",
+          "inside",
+          "a separate service",
+          "inside, very rich"
+        ],
+        [
+          "Copies of a file",
+          "one, yours",
+          "at least three zones, 99.999999999% durability",
+          "in the cloud"
+        ],
+        [
+          "Delivery near the visitor",
+          "no",
+          "with a separate service",
+          "yes"
+        ]
+      ],
+      "bid": "cs015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "cs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which storage to take",
+      "bid": "cs017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: sites and apps of one server, private documents, no bill for traffic.",
+        "Amazon S3: files that must never be lost, volumes that outgrow any disk.",
+        "Cloudinary: a site that lives on photos and video, with visitors on all continents."
+      ],
+      "bid": "cs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "cs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "There is one copy of a file, on your disk. Make a backup.",
+        "Trimming needs ffmpeg installed on the computer.",
+        "Other formats of pictures are not made, apart from thumbnails and icons."
+      ],
+      "bid": "cs020"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Is this a replacement for S3?",
-          "a": "For a node, yes. For a service with millions of files on many servers, no."
+          "q": "How do visitors see a public file?",
+          "a": "Through the pages of your apps. The store itself answers only programs on the same machine."
         },
         {
-          "q": "What happens to the files of an app I delete?",
-          "a": "They are counted and shown to you, and removed together with the app."
+          "q": "Can I move to S3 later?",
+          "a": "Yes. The files are ordinary files, and the service has one place in the code where they are written."
         },
         {
-          "q": "Can I link to a file from an e-mail?",
-          "a": "Yes, if the file is public and a page of your app shows it."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera and runs from the first start."
         }
       ],
-      "bid": "cs013"
+      "bid": "cs021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "cs014"
+      "bid": "cs022"
     }
   ]
 }

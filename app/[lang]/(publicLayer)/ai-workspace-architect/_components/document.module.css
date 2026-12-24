@@ -32,3 +32,7 @@
   .paper table { font-size: 0.875rem; line-height: 1.45; } .paper :is(th, td) { padding-inline: 0.35rem; hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
 .paper aside[role="note"] { margin: 3rem 0 0; border-radius: 8px; background: #f0e0d8; border-color: #dcc3b6; }
 .paper aside[role="note"] :is(p, small) { font-size: 1.0625rem; line-height: 1.6; font-weight: 400; }
+/* a table of four columns and more scrolls sideways inside its frame on a phone, its first column stays readable */
+@media (max-width: 40rem) { .paper table:has(th:nth-child(4)) { min-width: 31rem; } .paper table:has(th:nth-child(5)) { min-width: 39rem; } }
+.paper table td:first-child { font-weight: 500; }
+@media (min-width: 40.01rem) { .paper table td:first-child code { white-space: nowrap; } }

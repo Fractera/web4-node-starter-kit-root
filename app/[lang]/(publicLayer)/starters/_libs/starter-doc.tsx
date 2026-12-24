@@ -8,8 +8,9 @@ import { startersHref } from '@/lib/menu/own-pages'
 import { pictureAlt } from '@/lib/picture-alt'
 import { cn } from '@/lib/utils'
 import { Chip, ChipDefs } from '../../_widgets/static/widget-static-starters/chip'
-import { HUB_BRANCH, PARTS } from '../../_widgets/static/widget-static-starters/parts'
+import { GIT, HUB_BRANCH, PARTS, REPO } from '../../_widgets/static/widget-static-starters/parts'
 import chip from '../../_widgets/static/widget-static-starters/starters.module.css'
+import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
 import { hubWords } from '../../_widgets/static/widget-static-starters/words'
 import paper from '../../ai-workspace-architect/_components/document.module.css'
 import s from '../_components/starter-doc.module.css'
@@ -18,6 +19,8 @@ import { startersWords } from './words'
 // THE PAGE OF ONE STARTER, /<lang>/starters/<slug> (Roma to the core, Telegram 1977, 1987, 2026-12-24): a folder of words starters/_pages/<slug>/, the look of the documents of the
 // architecture, its chip as the one picture. The address has the shape of a section of the store, so `[section]/page.tsx` asks here first; no section of the store carries such a slug.
 export const starterDoc = (slug: string): TreePage | null => branchChild(HUB_BRANCH, slug) ?? null
+
+export const starterSlugs = (): string[] => branchChildren(...HUB_BRANCH).map((p) => p.slug)
 
 function Cover({ slug, lang, title }: { slug: string; lang: string; title: string }) {
   const part = PARTS.find((p) => p.slug === slug)
@@ -33,9 +36,11 @@ function Cover({ slug, lang, title }: { slug: string; lang: string; title: strin
 
 function build(page: TreePage) {
   const subPath = `/starters/${page.slug}`, all = branchChildren(...HUB_BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
+  const name = PARTS.find((p) => p.slug === page.slug)?.repo, repo = name ? GIT + name : REPO
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png` },
+    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png`, sourceCode: { id: `Fractera/${name}`, codeRepository: repo, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } },
+    slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={repo} />, beforeBack: <StartActions lang={lang} repo={repo} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     hero: (lang) => <Cover slug={page.slug} lang={lang} title={wordsIn(page, lang).title} />,
     chrome: (lang, c) => ({

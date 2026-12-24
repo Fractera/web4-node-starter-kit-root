@@ -1,109 +1,243 @@
 {
   "title": "Redis Cache Starter: The Socket Is Ready, the Engine Is Not",
-  "description": "A Redis cache starter in development: what a fast store will do for counters and queues in your node, what is built today and what is still missing.",
-  "keywords": "Redis cache starter, Redis starter for AI apps, counters and queues Redis, self-hosted cache, Redis Next.js starter",
+  "description": "Redis cache starter in development: what it is for, how it will work, what is built today and what to use meanwhile. Compared with Upstash and Valkey.",
+  "keywords": "Redis cache starter, Upstash alternative self-hosted, Valkey, counters and queues, Redis for AI apps, self-hosted cache",
   "body": [
     {
       "kind": "text-lead",
-      "text": "This starter does nothing for your apps yet. We would sooner say so in the first line than have you find out after the installation.",
+      "text": "A fast store for counters and queues of all your apps. We say it in the first lines: the engine is not built. The place in the node, the contract and the plan are ready, and this page tells what the service will do and what to take until then.",
       "bid": "ks000"
     },
     {
       "kind": "text-h2",
-      "text": "What the cache starter is for",
+      "text": "What the Redis cache starter will solve",
       "bid": "ks001"
     },
     {
-      "kind": "text-p",
-      "text": "A like, a view, a \"read\" mark: each is a tiny write, and there may be thousands an hour. Writing each one into the database makes it do small errands all day. A fast store takes them into memory, adds them up and hands the totals over in batches.",
+      "kind": "text-list",
+      "items": [
+        "Likes, views and \"read\" marks are tiny writes that come in thousands. Written one by one, they keep the database busy with small errands.",
+        "SQLite writes one change at a time, so a wave of clicks makes a queue exactly where orders are waiting.",
+        "Each app that needs a counter starts to invent its own."
+      ],
       "bid": "ks002"
     },
     {
       "kind": "text-p",
-      "text": "Imagine a video that a popular channel mentions. Forty thousand views arrive in an evening. The database should hear about it a few hundred times, not forty thousand.",
+      "text": "It will be for sites and apps with a wave of small events: a video that became popular, a sale, a vote.",
       "bid": "ks003"
     },
     {
       "kind": "text-h2",
-      "text": "What is built today",
+      "text": "What is new in the plan",
       "bid": "ks004"
     },
     {
       "kind": "text-list",
       "items": [
-        "The folder, the passport and the contract with the node.",
-        "A record in the list of services, so the core knows its place.",
-        "A page that tells what it is for."
+        "The fast store is a helper of the database and not a second truth. It adds the clicks in memory and hands over totals in batches, so a power cut loses a few counts and never an order.",
+        "One engine for all apps, with a border by the key of each app, the same as in the other stores of the node.",
+        "It wakes when it is called. A small server does not hold an engine in memory for a site that nobody visits at night."
       ],
       "bid": "ks005"
     },
     {
       "kind": "text-h2",
-      "text": "What is missing",
+      "text": "Why it comes with every server",
       "bid": "ks006"
     },
     {
-      "kind": "text-list",
-      "items": [
-        "Redis itself, or an engine that speaks its language.",
-        "The doors through which apps would count.",
-        "The transfer of totals into the database."
-      ],
+      "kind": "text-p",
+      "text": "A node has five kinds of memory in its plan: rows, files, vectors, links and fast counters. Four work. We put the fifth on the board as well, because an app that is written today can already see where its counters will go, and the core knows its place, its state and its neighbours. It is switched off and takes nothing until it can do its job. We left it visible on purpose: an empty socket is more honest than silence.",
       "bid": "ks007"
     },
     {
       "kind": "text-h2",
-      "text": "Why it is published unfinished",
+      "text": "What it is made of",
       "bid": "ks008"
     },
     {
-      "kind": "text-p",
-      "text": "The place on the board is part of the plan of the node, and you can see where it stands. If you need such a store now, take the code and build the engine with the agent that lives inside. It knows the contract of the node and what must not be broken.",
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "State",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Folder, passport, contract",
+          "built",
+          "the core installs and shows the service"
+        ],
+        [
+          "Switch",
+          "built",
+          "off by default, with the reason named"
+        ],
+        [
+          "Page of the service",
+          "built",
+          "tells what it is for"
+        ],
+        [
+          "Engine",
+          "not built",
+          "Redis or a compatible one"
+        ],
+        [
+          "Doors for counters and queues",
+          "not built",
+          "add, read, take from a queue"
+        ],
+        [
+          "Transfer of totals",
+          "not built",
+          "batches into the database"
+        ]
+      ],
       "bid": "ks009"
     },
     {
       "kind": "text-h2",
-      "text": "Take the starter",
+      "text": "What it takes and what it returns",
       "bid": "ks010"
     },
     {
-      "kind": "text-p",
-      "text": "The foundation lies in [fractera-redis-cache-starter](https://github.com/Fractera/fractera-redis-cache-starter), MIT. Fractera installs it switched off, and it takes no memory. What the other parts do is shown in [the architecture](/en/ai-workspace-architect).",
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "Today",
+        "In the plan"
+      ],
+      "rows": [
+        [
+          "add to a counter",
+          "nothing answers",
+          "the new value at once, the total later in the database"
+        ],
+        [
+          "read a counter",
+          "nothing answers",
+          "the value from memory"
+        ],
+        [
+          "put into a queue, take from it",
+          "nothing answers",
+          "one task to one worker"
+        ]
+      ],
       "bid": "ks011"
     },
     {
       "kind": "text-h2",
-      "text": "Where it will end even when it works",
+      "text": "Compared with Upstash, Redis and Valkey",
       "bid": "ks012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Upstash",
+        "Your own Redis or Valkey"
+      ],
+      "rows": [
+        [
+          "Works today",
+          "no",
+          "yes",
+          "yes"
+        ],
+        [
+          "Where it stands",
+          "your computer",
+          "their cloud",
+          "your computer"
+        ],
+        [
+          "Price",
+          "none",
+          "free up to 500,000 commands a month, then $0.20 for 100,000",
+          "none"
+        ],
+        [
+          "Border between apps",
+          "planned, by key",
+          "a database for each",
+          "you set it up"
+        ],
+        [
+          "Transfer into the database",
+          "planned",
+          "you write it",
+          "you write it"
+        ],
+        [
+          "Licence",
+          "MIT for our part",
+          "a paid service",
+          "Redis: one of three licences, Valkey: BSD"
+        ]
+      ],
+      "bid": "ks013"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "ks014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What to take meanwhile",
+      "bid": "ks015"
     },
     {
       "kind": "text-list",
       "items": [
-        "The truth stays in the database. The fast store only helps it and keeps no copy of its own.",
-        "Redis is not built for Windows, so the service is meant for macOS and Linux."
+        "Nothing: a site of a small business does not need a cache. The database handles thousands of views a day by itself.",
+        "Upstash: you have a wave right now and no wish to run a server for it.",
+        "Valkey: you want an open engine at home and can write the transfer of totals."
       ],
-      "bid": "ks013"
+      "bid": "ks016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ks017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "It gives your apps nothing today.",
+        "There is no date. When it works, this page will say so.",
+        "Redis is not made for Windows, so the service is meant for macOS and Linux."
+      ],
+      "bid": "ks018"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "When will it be ready?",
-          "a": "There is no date. When it works, this page will say so."
+          "q": "Why publish something that does not work?",
+          "a": "Because it is in the plan of the node and stands in every installation. You should learn that here and not after."
         },
         {
-          "q": "Do my apps suffer without it?",
-          "a": "A site of a small business will not notice. The database handles ordinary counters by itself."
+          "q": "Can I build it myself?",
+          "a": "Yes. Take the code, and the Claude Code agent inside knows the contract of the node."
+        },
+        {
+          "q": "How do I install it?",
+          "a": "It comes with Fractera, switched off."
         }
       ],
-      "bid": "ks014"
+      "bid": "ks019"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a foundation",
       "text": "It has no engine yet. You can build one together with the agent that lives inside.",
-      "bid": "ks015"
+      "bid": "ks020"
     }
   ]
 }

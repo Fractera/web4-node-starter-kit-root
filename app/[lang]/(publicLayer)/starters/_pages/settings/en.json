@@ -1,106 +1,283 @@
 {
   "title": "Multi-Site Settings Starter: One Screen, No Rebuild",
-  "description": "A multi-site settings starter: names, languages, menus, footers, cookie banner and 12 feature switches for all your sites, changed in seconds, open over MCP.",
-  "keywords": "multi-site settings starter, site configuration starter, feature flags starter, MCP settings server, Next.js config service",
+  "description": "Multi-site settings starter: names, languages, menus, SEO and 12 switches for all your sites, live in seconds. Compared with LaunchDarkly and Flagsmith.",
+  "keywords": "multi-site settings starter, feature flags self-hosted, LaunchDarkly alternative, Flagsmith alternative, site configuration service, MCP settings server",
   "body": [
     {
       "kind": "text-lead",
-      "text": "You have a shop, a blog and a booking page. The phone number in the footer changed. With this starter you change it once.",
+      "text": "One place for the settings of all your sites. The owner saves a change on a screen, every connected site hears that there is a new version and takes it. Nothing is rebuilt, and agents read the same settings over MCP.",
       "bid": "hs000"
     },
     {
       "kind": "text-h2",
-      "text": "What the settings starter does",
+      "text": "What the multi-site settings starter solves",
       "bid": "hs001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Holds the name, the languages, the search texts, the pictures, the header, the footer and the cookie banner of all connected sites on one screen.",
-        "Gives you twelve switches, from the top menu and sign-in to the theme and language buttons.",
-        "Applies a change in seconds. Nothing is rebuilt.",
-        "Stores your changes over the defaults, so an update does not wipe them.",
-        "Lets agents read the settings over MCP."
+        "The phone number, the menu and the cookie text are written into the code of each site. One change means several edits and several builds.",
+        "Agents that build pages guess the name, the languages and the links, and guess differently on each site.",
+        "After an update of a template the owner's changes disappear under the new defaults."
       ],
       "bid": "hs002"
     },
     {
-      "kind": "text-h2",
-      "text": "How a change reaches the sites",
+      "kind": "text-p",
+      "text": "It is for an owner with two sites and more, and for a studio that keeps several for its clients.",
       "bid": "hs003"
     },
     {
-      "kind": "text-p",
-      "text": "Every connected app subscribes once. When you save, the service tells each of them the number of the new version, and the app comes for the rest itself.",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "hs004"
-    },
-    {
-      "kind": "text-code",
-      "text": "PATCH /api/settings/platform      the owner saves a change\nPOST  <each app> { \"version\": 42 }   the service rings the bell\nGET   /api/settings/platform      the app takes the new settings",
-      "bid": "hs005"
-    },
-    {
-      "kind": "text-p",
-      "text": "Each app keeps a copy. If this service is off for an hour, the sites go on with what they had.",
-      "bid": "hs006"
-    },
-    {
-      "kind": "text-h2",
-      "text": "A site that wants to be different",
-      "bid": "hs007"
-    },
-    {
-      "kind": "text-p",
-      "text": "An app made as a separate product keeps its own settings and does not listen to this screen. Colours and fonts are always the app's own: they come from the design skill you chose for it.",
-      "bid": "hs008"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "hs009"
-    },
-    {
-      "kind": "text-p",
-      "text": "Open the code: [fractera-config-starter](https://github.com/Fractera/fractera-config-starter), MIT. The installation of Fractera brings it switched on. Its neighbours are shown in [the architecture](/en/ai-workspace-architect).",
-      "bid": "hs010"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "hs011"
     },
     {
       "kind": "text-list",
       "items": [
-        "Only the owner of the node changes the settings, after signing in.",
-        "It is made for the apps of one node. It does not manage sites that live elsewhere."
+        "Settings are a service with a version number. A site keeps its own copy, hears a short signal and comes for the change itself, so the settings can be off and the sites still work.",
+        "The owner's changes are kept as a patch over the defaults. An update brings new defaults and does not touch what you chose.",
+        "The same door serves a person and an agent. The owner has a screen, an agent has four MCP tools, and both see one truth."
       ],
+      "bid": "hs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "hs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "On the first day a node already has a sign-in, a panel and a first site, and they must agree on the language, the name and the menu. If each kept its own, the tenth app would differ from the first nine. We made one source before the sites appear, so a site born next month opens with your name, your languages and your footer without a question. An app that has to look different is made separate and does not listen.",
+      "bid": "hs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "hs008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Three sets",
+          "APP, PLATFORM, DESIGN",
+          "who you are, what is switched on, the defaults of the look"
+        ],
+        [
+          "Switches",
+          "twelve",
+          "menu, sign-in, cookie banner, languages, theme and others"
+        ],
+        [
+          "Storage",
+          "defaults and a patch, JSON files",
+          "your changes over the defaults"
+        ],
+        [
+          "Signal",
+          "HTTP to every subscriber",
+          "only the number of the version"
+        ],
+        [
+          "Agents' door",
+          "MCP, without sessions",
+          "describe, version, read, subscribe"
+        ],
+        [
+          "Screens",
+          "Next.js 16.2",
+          "editors for search, header, footer, languages"
+        ]
+      ],
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`PATCH /api/settings/<set>`",
+          "the change, owner only",
+          "the new version, and a signal goes to the sites"
+        ],
+        [
+          "`GET /api/settings/<set>`",
+          "the key of the node",
+          "the settings, defaults and changes joined"
+        ],
+        [
+          "POST /mcp, get_project_settings",
+          "a call from an agent",
+          "the same settings"
+        ],
+        [
+          "POST /mcp, subscribe",
+          "the address of a site",
+          "from now on it hears every change"
+        ]
+      ],
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
       "bid": "hs012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "A change without a build",
+          "save it and reload a site in a few seconds"
+        ],
+        [
+          "Sites live when the service is off",
+          "each has a copy of the last version"
+        ],
+        [
+          "An update keeps your choice",
+          "defaults.json and your patch are two files"
+        ],
+        [
+          "Agents do not invent your name",
+          "they ask get_project_settings"
+        ],
+        [
+          "No price per site, user or request",
+          "nothing in the code counts them"
+        ]
+      ],
+      "bid": "hs013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with LaunchDarkly and Flagsmith",
+      "bid": "hs014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "LaunchDarkly",
+        "Flagsmith"
+      ],
+      "rows": [
+        [
+          "What it is for",
+          "the identity and parts of your sites",
+          "releases and experiments in products",
+          "flags and experiments in products"
+        ],
+        [
+          "Where it lives",
+          "your computer",
+          "their cloud",
+          "their cloud or your server"
+        ],
+        [
+          "Free of charge",
+          "without a limit",
+          "5 connections, 1,000 users a month",
+          "50,000 requests a month, 1 person"
+        ],
+        [
+          "Paid",
+          "none",
+          "by usage, $10 for each further connection",
+          "from $40 a month"
+        ],
+        [
+          "A flag for a part of the audience",
+          "no",
+          "yes",
+          "yes"
+        ],
+        [
+          "Name, SEO, menu, footer, languages",
+          "ready",
+          "to be built as flags",
+          "to be built as flags"
+        ]
+      ],
+      "bid": "hs015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "hs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which settings service to take",
+      "bid": "hs017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: several sites of one owner that must look and speak alike.",
+        "LaunchDarkly: a team that releases a feature to 5% of users and rolls it back by a graph.",
+        "Flagsmith: the same kind of work with open code and your own server."
+      ],
+      "bid": "hs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "hs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "All visitors get the same settings. There are no groups and no percentages.",
+        "Only the owner of the node changes them, after signing in.",
+        "It serves the apps of one node."
+      ],
+      "bid": "hs020"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Do I have to restart a site after a change?",
-          "a": "No. It comes for the new settings by itself, usually within seconds."
+          "q": "What are the three sets?",
+          "a": "APP is the name, languages, search and contacts. PLATFORM is the twelve switches. DESIGN is the default look, and each app may have its own."
         },
         {
-          "q": "What is MCP doing here?",
-          "a": "It lets an agent ask \"which languages does this site have?\" and get an answer from the source."
+          "q": "Can a site leave the common settings?",
+          "a": "Yes, if it was made as a separate app. Then it keeps its own."
         },
         {
-          "q": "Are these feature flags for experiments on users?",
-          "a": "No. They switch parts of a site on and off for everybody."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera, and the first site is connected to it at once."
         }
       ],
-      "bid": "hs013"
+      "bid": "hs021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "hs014"
+      "bid": "hs022"
     }
   ]
 }

@@ -1,102 +1,290 @@
 {
   "title": "LightRAG Starter: A Knowledge Graph Without LLM Calls",
-  "description": "A LightRAG starter for AI agents: people, things and the links between them, saved and found on your own computer with no language model in the loop.",
-  "keywords": "LightRAG starter, LightRAG self-hosted, graph RAG starter, knowledge graph starter, AI agent graph",
+  "description": "LightRAG starter for AI agents: facts and links stored and found with zero LLM calls, on your computer. Compared with stock LightRAG and GraphRAG.",
+  "keywords": "LightRAG starter, LightRAG self-hosted, LightRAG without LLM, GraphRAG alternative, Graphiti alternative, knowledge graph for AI agents",
   "body": [
     {
       "kind": "text-lead",
-      "text": "A search finds a page. A graph remembers why that page matters: who wrote it, what it depends on and what it broke last spring. This starter gives your agents such a graph.",
+      "text": "A knowledge graph for agents: people, things, the links between them and the text each fact came from. The agent brings ready facts and later asks by keywords. The engine is LightRAG, and in our setup it does not call a language model once, neither to save nor to find.",
       "bid": "fs000"
     },
     {
       "kind": "text-h2",
-      "text": "What the LightRAG starter does",
+      "text": "What the LightRAG starter solves",
       "bid": "fs001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Keeps things, the links between them and the piece of text each came from.",
-        "Saves and finds without calling a language model. The agent brings ready facts and its keywords.",
-        "Holds a separate space for every app, so the facts of one never surface in another.",
-        "Marks what was learned from a studied outside product, and an agent does not take it for your own code.",
-        "Says \"nothing found\" when nothing is close enough. You set how close is enough."
+        "Search by likeness finds a similar page, and the question is often about a link: who supplies it, what depends on it, what broke after it.",
+        "Usual graph tools send every piece of text to a language model, so filling the graph costs money each time and takes long.",
+        "An agent starts every task from nothing and learns the same thing about your business again."
       ],
       "bid": "fs002"
     },
     {
-      "kind": "text-h2",
-      "text": "What a fact looks like",
+      "kind": "text-p",
+      "text": "It is for agents that work with one business for a long time: suppliers, customers, code, contracts, decisions.",
       "bid": "fs003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /api/graph-insert\n{\n  \"chunks\": [\n    { \"source_id\": \"n1\",\n      \"content\": \"Vera's clay comes from Lin Ceramics.\" } ],\n  \"entities\": [\n    { \"source_id\": \"n1\", \"entity_type\": \"person\",\n      \"entity_name\": \"Vera\", \"description\": \"Runs the studio.\" },\n    { \"source_id\": \"n1\", \"entity_type\": \"company\",\n      \"entity_name\": \"Lin Ceramics\", \"description\": \"Sells clay.\" } ],\n  \"relationships\": [\n    { \"source_id\": \"n1\", \"keywords\": \"clay, supply\",\n      \"src_id\": \"Vera\", \"tgt_id\": \"Lin Ceramics\",\n      \"description\": \"Buys clay from.\" } ]\n}",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "fs004"
-    },
-    {
-      "kind": "text-p",
-      "text": "In March the clay is late. The agent asks the graph about clay and supply, and it gets Vera, the supplier and the note itself, though nobody wrote the word \"delay\" back then.",
-      "bid": "fs005"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Two seconds and no resident process",
-      "bid": "fs006"
-    },
-    {
-      "kind": "text-p",
-      "text": "There is no graph server waiting in memory. Each call starts Python for one operation, takes about two seconds and some 200 MB, and ends. Calls stand in a queue.",
-      "bid": "fs007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "fs008"
-    },
-    {
-      "kind": "text-p",
-      "text": "The service is here: [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter), MIT, with LightRAG pinned at version 1.5.7. Fractera installs it at the first start. Why it needs no model is explained in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
-      "bid": "fs009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "fs010"
     },
     {
       "kind": "text-list",
       "items": [
-        "It does not read a free text and draw links from it. That takes a language model, and your agent does it before the call.",
-        "One fact cannot be corrected or deleted yet.",
-        "It draws no picture of the graph."
+        "Zero model calls inside the graph. The agent that did the work already knows the facts, so it hands them over ready, and the engine only counts vectors on the same computer. The answer of every insertion carries llmCalls: 0.",
+        "\"Nothing found\" is a real answer. We measured the threshold of closeness on 21 questions: with 0.5 all 12 questions about known things were answered, and all 9 about strange ones came back empty.",
+        "No process waits in memory. Each call starts, works for about two seconds, takes about 200 MB and ends, and a graph that is asked ten times a day costs nothing in between."
+      ],
+      "bid": "fs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "fs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two things of the node need links and not likeness. The deep memory remembers who is who in your life, and the main agent looks for skills and studied products by what they are connected to. If the graph called a model, a person without a paid key would have neither. We took a strong open engine, removed the paid step and put it on every server, so an agent of any app has somewhere to keep what it understood.",
+      "bid": "fs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "fs008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Engine",
+          "LightRAG 1.5.7, pinned",
+          "things, links, pieces of text"
+        ],
+        [
+          "Runtime",
+          "Python 3.12 by uv, exact versions",
+          "installed once, starts for one call"
+        ],
+        [
+          "Numbers",
+          "the service of local embeddings",
+          "384 numbers, no key"
+        ],
+        [
+          "Queue",
+          "one run at a time, a lock on the data",
+          "two calls do not spoil the graph"
+        ],
+        [
+          "Spaces",
+          "a folder for each app",
+          "facts of one are never found in another"
+        ],
+        [
+          "Doors",
+          "Next.js 16.2, HTTP",
+          "insert, query, status"
+        ]
+      ],
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/graph-insert`",
+          "pieces of text, things, links",
+          "how many were stored and llmCalls: 0"
+        ],
+        [
+          "`POST /api/graph-query`",
+          "a question, keywords, one of five modes, a threshold",
+          "things, links and texts, or found: false"
+        ],
+        [
+          "`GET /api/graph-status`",
+          "the key",
+          "the size of the graph, versions, busy or free"
+        ]
       ],
       "bid": "fs011"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
+      "bid": "fs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "fs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Filling the graph is free",
+          "llmCalls: 0 in every answer"
+        ],
+        [
+          "A stranger's question gets no nonsense",
+          "the measurement on 21 questions in the README"
+        ],
+        [
+          "Each fact shows where it is from",
+          "the source and the piece of text come with it"
+        ],
+        [
+          "A studied outside product is marked",
+          "origin: external-study, an agent will not take it for your code"
+        ],
+        [
+          "Nothing is held in memory between calls",
+          "the process ends with the call"
+        ]
+      ],
+      "bid": "fs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with stock LightRAG and GraphRAG",
+      "bid": "fs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Stock LightRAG",
+        "Microsoft GraphRAG"
+      ],
+      "rows": [
+        [
+          "Who draws the links",
+          "your agent, before the call",
+          "a language model, one call for each piece of text",
+          "a language model"
+        ],
+        [
+          "Key for a model",
+          "not needed",
+          "required in the usual setup",
+          "required"
+        ],
+        [
+          "Cost of filling",
+          "none",
+          "tokens for every document",
+          "the authors warn: it can be expensive"
+        ],
+        [
+          "Reads documents by itself",
+          "no",
+          "yes, with tables and pictures",
+          "yes"
+        ],
+        [
+          "Separate spaces by key of the app",
+          "yes",
+          "workspaces",
+          "not described in the README"
+        ],
+        [
+          "Deleting a document",
+          "no",
+          "yes",
+          "not described in the README"
+        ],
+        [
+          "Picture of the graph",
+          "no",
+          "yes, a web page",
+          "no such page in the README"
+        ]
+      ],
+      "bid": "fs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read in their own repositories on 24 December 2026.",
+      "bid": "fs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which knowledge graph to take",
+      "bid": "fs018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: agents that already understand the facts and need a free, private place for them.",
+        "Stock LightRAG: you have a pile of documents, a key for a model and want them read and linked for you.",
+        "GraphRAG: research over a large body of texts, with a budget for indexing.",
+        "Graphiti: an agent that must know how a fact changed over time. It needs a graph database and a model."
+      ],
+      "bid": "fs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "fs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "It does not read a free text. The agent has to take the facts out first.",
+        "One fact cannot be corrected or deleted yet, only a whole space.",
+        "About two seconds a call: fine for an agent, slow for a search box on a site."
+      ],
+      "bid": "fs021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Why does usual LightRAG need a model and this one does not?",
-          "a": "Usually LightRAG hands your text to a model to find things and links. Here the agent has already done that, so the engine only stores and searches."
+          "q": "Is it still LightRAG?",
+          "a": "Yes, the same engine at a pinned version. We use its way of accepting a ready graph and its search by given keywords."
         },
         {
-          "q": "Is two seconds too slow?",
-          "a": "For a chat with an agent it is not felt. For a search box on a site take the vector store."
+          "q": "How does the agent know what a fact is?",
+          "a": "It reads the text for its task anyway. Writing the facts down costs it a few lines."
         },
         {
-          "q": "Can two apps share a graph?",
-          "a": "Each works in its own space. The main agent of the node can keep a shared one."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera. The first build installs Python and the engine by itself."
         }
       ],
-      "bid": "fs012"
+      "bid": "fs022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "fs013"
+      "bid": "fs023"
     }
   ]
 }

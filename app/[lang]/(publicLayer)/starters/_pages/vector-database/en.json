@@ -1,101 +1,295 @@
 {
   "title": "Self-Hosted Vector Database Starter: Search by Meaning",
-  "description": "A self-hosted vector database starter on sqlite-vec: any app of your node finds text by meaning, in collections of its own, with no API key and no cloud.",
-  "keywords": "self-hosted vector database starter, sqlite-vec starter, semantic search starter, vector store for AI agents, RAG starter",
+  "description": "Self-hosted vector database starter on sqlite-vec: store a text, find it by meaning, collections for each app, no key. Compared with Pinecone and Qdrant.",
+  "keywords": "self-hosted vector database starter, Pinecone alternative self-hosted, Qdrant alternative, sqlite-vec starter, semantic search starter, vector store for AI agents, RAG starter",
   "body": [
     {
       "kind": "text-lead",
-      "text": "People rarely ask in the words of the answer. This starter finds a text by what it says, so a question about \"how long the parcel takes\" lands on the line \"delivery in two days\".",
+      "text": "A store that finds a text by what it says. An app sends a text, later sends a question in other words, and gets the closest texts with a score. The numbers are counted on the same computer, so there is no key and nothing leaves it.",
       "bid": "es000"
     },
     {
       "kind": "text-h2",
-      "text": "What the vector store starter does",
+      "text": "What the vector database starter solves",
       "bid": "es001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Keeps pieces of text as points in space and returns the ones nearest to a question.",
-        "Gives every app collections of its own. One app cannot search or delete another's.",
-        "Asks the neighbour service for the numbers, so there is no key to buy and nothing leaves the computer.",
-        "Reads one collection and only the nearest rows. If the index breaks, it says so and searches the slow way."
+        "Search by exact words loses people: they ask \"when will it arrive\" and the page says \"delivery\".",
+        "An agent without such a search reads everything into its window, slowly and at a price, or guesses.",
+        "A usual vector stack is three things to join: a model for the numbers, a database for them and the code between."
       ],
       "bid": "es002"
     },
     {
-      "kind": "text-h2",
-      "text": "Store a line and find it again",
+      "kind": "text-p",
+      "text": "It is for help pages, catalogues, notes and the memory of agents, up to the size of one server.",
       "bid": "es003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "es004"
-    },
-    {
-      "kind": "text-p",
-      "text": "The answer brings the text, its number in your own table and how near it is. A tea shop with ninety answers in its help page can put them in once. After that a customer asks in any words, and the agent opens the right answer instead of guessing.",
-      "bid": "es005"
-    },
-    {
-      "kind": "text-h2",
-      "text": "What decides the quality of the search",
-      "bid": "es006"
-    },
-    {
-      "kind": "text-p",
-      "text": "Mostly the way you cut the texts. A paragraph with one thought is found well; a whole contract in one piece is not. The store does not cut anything for you: the app decides what to send and how large a piece is.",
-      "bid": "es007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "es008"
-    },
-    {
-      "kind": "text-p",
-      "text": "You will find it in [fractera-vectors-starter](https://github.com/Fractera/fractera-vectors-starter) under MIT. It comes with Fractera together with the service that counts the numbers. How the two work with the graph is told in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
-      "bid": "es009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "es010"
     },
     {
       "kind": "text-list",
       "items": [
-        "After a change of the model all vectors are counted again. The old store is set aside and never deleted.",
-        "It knows what is alike and does not know what is linked. Links are the work of the graph.",
-        "One search returns at most a hundred results."
+        "You send text and never see a vector. The store asks the neighbour service for the numbers, so the model, its size and the index always match.",
+        "One index is divided by collections. A search opens only its own part and reads the nearest rows, and a large neighbour does not slow a small app.",
+        "A broken index does not answer \"nothing found\". It falls back to a slow full pass and names the reason, so an empty answer means there is nothing."
+      ],
+      "bid": "es005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "es006"
+    },
+    {
+      "kind": "text-p",
+      "text": "The deep memory, the descriptions of the services and the search for the right agent all work by meaning. They need a vector store before you have made your first app. We could have put one inside the memory, but then your shop and your notes would have had to build another. So it stands as a service of its own, and every app has its collections in it from birth.",
+      "bid": "es007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "es008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Index",
+          "sqlite-vec 0.1, a vec0 table",
+          "divided by collections, nearest rows only"
+        ],
+        [
+          "Records",
+          "SQLite, better-sqlite3 11",
+          "the text, your table and number, the owner"
+        ],
+        [
+          "Numbers",
+          "the service of local embeddings",
+          "384 numbers, about 50 languages"
+        ],
+        [
+          "Score",
+          "exact cosine",
+          "counted again for the rows found"
+        ],
+        [
+          "Lock",
+          "HMAC-SHA256 key of the app",
+          "only its own collections"
+        ],
+        [
+          "Doors",
+          "Next.js 16.2, HTTP",
+          "four calls"
+        ]
+      ],
+      "bid": "es009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /vectors`",
+          "a collection, a text, your table and number",
+          "the record; the same id replaces it"
+        ],
+        [
+          "`POST /vectors/search`",
+          "a collection, a question, how many (up to 100)",
+          "texts with scores, the closest first"
+        ],
+        [
+          "`DELETE /vectors/<id>`",
+          "the id",
+          "deleted or 404 if it is not yours"
+        ],
+        [
+          "`GET /vectors/status`",
+          "the key",
+          "the model, the state of the index, your count"
+        ]
       ],
       "bid": "es011"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "bid": "es012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "es013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Search by meaning in two calls",
+          "the example above, there is no third step"
+        ],
+        [
+          "The question may be in another language",
+          "the model knows about 50"
+        ],
+        [
+          "Apps do not see each other",
+          "names are kept as el/<app>/faq, the prefix is added by the store"
+        ],
+        [
+          "A change of the model loses nothing",
+          "the old store is renamed with a date"
+        ],
+        [
+          "No price per vector",
+          "there is no counter in the code"
+        ]
+      ],
+      "bid": "es014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Pinecone and Qdrant",
+      "bid": "es015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Pinecone",
+        "Qdrant Cloud"
+      ],
+      "rows": [
+        [
+          "Where the data is",
+          "your computer",
+          "their cloud",
+          "their cloud or your servers"
+        ],
+        [
+          "Start",
+          "installed with the node",
+          "an account and a key",
+          "an account and a key"
+        ],
+        [
+          "Free of charge",
+          "without a limit",
+          "a starter plan with limits",
+          "1 GB of memory, 4 GB of disk"
+        ],
+        [
+          "Paid",
+          "none",
+          "$20 a month, then from $50",
+          "by usage"
+        ],
+        [
+          "Numbers from text",
+          "inside, free",
+          "inside, by tokens",
+          "inside for chosen models"
+        ],
+        [
+          "Search by words and meaning together",
+          "no",
+          "yes",
+          "yes"
+        ],
+        [
+          "Millions of records",
+          "not measured",
+          "made for it",
+          "made for it"
+        ]
+      ],
+      "bid": "es016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "es017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which vector database to take",
+      "bid": "es018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: one server, several apps, private texts, tens of thousands of records.",
+        "Pinecone: a product with a large public, no wish to look after servers, a budget for it.",
+        "Qdrant: millions of vectors, filters, your own cluster or theirs. The engine is open.",
+        "Chroma: a Python project that wants an open store inside its own code."
+      ],
+      "bid": "es019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "es020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "It finds what is alike. How things are linked is the work of the knowledge graph.",
+        "The quality depends on how you cut the texts: a paragraph with one thought is found well, a whole contract in one piece is not.",
+        "We have not measured it on millions of records."
+      ],
+      "bid": "es021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Do I need this if I have a database?",
-          "a": "If people search by exact words, no. If they ask in their own words, yes."
+          "q": "Can it be used for RAG?",
+          "a": "Yes. It gives the agent the nearest texts, and the agent writes the answer from them."
         },
         {
-          "q": "How is it different from Pinecone or Qdrant?",
-          "a": "It is a small store inside your node, for your own apps. There is no account, no price list and no cluster."
+          "q": "Can I send ready vectors?",
+          "a": "Yes, of the size of the store, 384 numbers."
         },
         {
-          "q": "Can I use it for RAG?",
-          "a": "Yes. It gives the agent the nearest texts, and the agent writes the answer."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera together with the service that counts the numbers."
         }
       ],
-      "bid": "es012"
+      "bid": "es022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "es013"
+      "bid": "es023"
     }
   ]
 }

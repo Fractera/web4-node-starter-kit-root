@@ -298,7 +298,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
         ...(sc.license ? { license: `https://spdx.org/licenses/${sc.license}` } : {}),
         ...(sc.listing ? { sameAs: [sc.listing] } : {}),
         ...(sc.author ? { author: { '@type': 'Person', name: sc.author } } : {}),
-        applicationCategory: 'Design skill for AI coding agents',
+        applicationCategory: sc.category ?? 'Design skill for AI coding agents',
         keywords: c.keywords,
         inLanguage: lang,
         isPartOf: { '@type': 'WebSite', name: brand().name, url: SITE },

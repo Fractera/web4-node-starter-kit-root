@@ -1,102 +1,273 @@
 {
   "title": "Local Embeddings Starter: Text to Vectors Without a Key",
-  "description": "A local embeddings starter: a multilingual MiniLM model turns text into 384 numbers on your computer, in 6 to 25 ms, with no API key and no internet.",
-  "keywords": "local embeddings starter, embeddings without API key, multilingual MiniLM, ONNX embeddings, sentence transformers Node.js",
+  "description": "Local embeddings starter: text into 384 numbers on your computer in 6 to 25 ms, about 50 languages, no API key. Compared with OpenAI and Ollama.",
+  "keywords": "local embeddings starter, embeddings without API key, OpenAI embeddings alternative, Ollama embeddings alternative, multilingual MiniLM, ONNX embeddings Node.js",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Search by meaning begins with turning words into numbers. Usually each word travels to somebody's cloud for that and you pay for the trip. This starter does it at home.",
+      "text": "A service that turns text into numbers by which programs compare meaning. It takes up to 256 texts in one call and returns 384 numbers for each. The model runs on your computer: no key, no internet, no price per word.",
       "bid": "ds000"
     },
     {
       "kind": "text-h2",
-      "text": "What the embeddings starter does",
+      "text": "What the local embeddings starter solves",
       "bid": "ds001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Turns a text into 384 numbers with the model paraphrase-multilingual-MiniLM-L12-v2.",
-        "Understands about 50 languages, so a question in Spanish finds an answer written in English.",
-        "Needs 6 to 25 milliseconds for a short text, measured on an Intel laptop.",
-        "Gives the same numbers on Linux, macOS and Windows.",
-        "Checks every file of the model against its fingerprint and refuses one that was changed."
+        "Search by meaning, memory and recommendations all begin with embeddings, and usually every text goes to a provider for them.",
+        "Without a paid key such functions do not start at all, so a new user meets an empty screen.",
+        "Two services with different models produce numbers that cannot be compared."
       ],
       "bid": "ds002"
     },
     {
-      "kind": "text-h2",
-      "text": "One call, up to 256 texts",
+      "kind": "text-p",
+      "text": "It is for agents and apps that search in notes, goods, letters and help pages, and for data that must not leave the building.",
       "bid": "ds003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /api/embed\nX-Node-Key: <the node key>\n\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"dims\": 384, \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "ds004"
-    },
-    {
-      "kind": "text-p",
-      "text": "The two questions above come back as nearly the same numbers, though they share no word. That closeness is what the vector store, the graph and the deep memory use.",
-      "bid": "ds005"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Why one source for all",
-      "bid": "ds006"
-    },
-    {
-      "kind": "text-p",
-      "text": "If two services counted vectors with different models, their numbers could not be compared. Here everybody asks one service, so what the memory stored and what the search looks for speak the same language of numbers.",
-      "bid": "ds007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "ds008"
-    },
-    {
-      "kind": "text-p",
-      "text": "The code is in [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter), MIT; the model has a licence of its own, Apache 2.0. Fractera installs both. What is built on top is told in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
-      "bid": "ds009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "ds010"
     },
     {
       "kind": "text-list",
       "items": [
-        "While it works it holds about 0.8 GB of memory, up to 1 GB on a large batch.",
-        "It reads the first 128 tokens of a text and cuts the rest, so long documents go in by paragraphs.",
-        "A different model means counting every vector of the node again."
+        "It works from the first minute. There is no key to buy and no account to open, so search by meaning is there before the first payment.",
+        "One source of numbers for the whole server. The vector store, the graph and the memory ask the same service, and their findings can be compared and joined.",
+        "The same text gives the same numbers on Linux, macOS and Windows. We measured it: the similarity between the three systems is 1.000000, and the check runs again on every change of the code."
+      ],
+      "bid": "ds005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "ds006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before it the memory of a node counted its vectors through a provider, and a person without a key had no memory. We decided that the ability to remember cannot depend on somebody's bill. So a small model comes with every server, and three services stand on it: the vectors, the graph and the deep memory. The price is about 0.8 GB of the computer's memory, and we name it openly.",
+      "bid": "ds007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ds008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Model",
+          "paraphrase-multilingual-MiniLM-L12-v2, 235 MB",
+          "384 numbers, about 50 languages"
+        ],
+        [
+          "Engine",
+          "ONNX Runtime 1.21",
+          "counts on the processor, no video card"
+        ],
+        [
+          "Binding",
+          "transformers.js 3.8.1",
+          "cuts the text into tokens and averages"
+        ],
+        [
+          "Checking",
+          "SHA-256 of every file",
+          "a changed model is refused"
+        ],
+        [
+          "Doors",
+          "Next.js 16.2, HTTP",
+          "one call for counting, one for the state"
+        ]
+      ],
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/embed`",
+          "1 to 256 texts",
+          "the model, the size 384 and the vectors"
+        ],
+        [
+          "`GET /api/embed-status`",
+          "the node key",
+          "ready or not and why, memory used, calls made"
+        ]
       ],
       "bid": "ds011"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "bid": "ds012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ds013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Fast",
+          "6 to 25 ms for a short text on an Intel i7 of 2015"
+        ],
+        [
+          "Free at any volume",
+          "there is no counter and no key"
+        ],
+        [
+          "Private",
+          "the running service downloads nothing and sends nothing"
+        ],
+        [
+          "Languages meet",
+          "a question in Spanish finds a text in English"
+        ],
+        [
+          "Honest about its state",
+          "the status names the reason when the model did not load"
+        ]
+      ],
+      "bid": "ds014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with OpenAI and Ollama",
+      "bid": "ds015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "OpenAI text-embedding-3",
+        "Ollama"
+      ],
+      "rows": [
+        [
+          "Where it counts",
+          "your computer",
+          "their cloud",
+          "your computer"
+        ],
+        [
+          "Key and bill",
+          "none",
+          "key, paid by tokens",
+          "none"
+        ],
+        [
+          "Numbers per text",
+          "384",
+          "1,536 or 3,072",
+          "384 to 1,024, by model"
+        ],
+        [
+          "Longest text",
+          "128 tokens",
+          "8,192 tokens",
+          "depends on the model"
+        ],
+        [
+          "Choice of models",
+          "one, pinned",
+          "two",
+          "many"
+        ],
+        [
+          "Ready for the vectors, graph and memory",
+          "yes, connected",
+          "to be written",
+          "to be written"
+        ]
+      ],
+      "bid": "ds016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "ds017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which embeddings to take",
+      "bid": "ds018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: search by meaning from the first minute, private texts, any volume for free.",
+        "OpenAI: long documents whole and fine differences of meaning, when a key and a bill are not a problem.",
+        "Ollama: you want to try many models yourself and run chat models on the same computer."
+      ],
+      "bid": "ds019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ds020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The first 128 tokens of a text are read, so a long document goes in by paragraphs.",
+        "It holds about 0.8 GB of memory, up to 1 GB on a large batch.",
+        "After a change of the model all vectors of the server are counted again."
+      ],
+      "bid": "ds021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Is it as good as the vectors of a large provider?",
-          "a": "It is smaller and simpler. For finding a note, a product or an answer in a list of questions it is enough; for fine legal search, compare first."
+          "q": "Is a video card needed?",
+          "a": "No. The model is small and counts on an ordinary processor."
         },
         {
-          "q": "Does any text leave my computer?",
-          "a": "No. The model runs inside this service and needs no internet."
+          "q": "Can I put in a stronger model?",
+          "a": "Yes. The service names its model, the neighbours notice the change, set the old store aside and begin a new one."
         },
         {
-          "q": "Can I change the model?",
-          "a": "Yes, and the service names its model and size, so the neighbours notice the change. They will count their stores anew."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera. The installation downloads the model once and checks it."
         }
       ],
-      "bid": "ds012"
+      "bid": "ds022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "ds013"
+      "bid": "ds023"
     }
   ]
 }

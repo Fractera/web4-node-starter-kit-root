@@ -1,112 +1,302 @@
 {
   "title": "AI Microservice Starter Template: One Job for Every App",
-  "description": "An AI microservice starter template in Next.js: doors for neighbours, a key for each caller, jobs that survive a restart and a Claude Code agent inside.",
-  "keywords": "AI microservice starter template, microservice starter template, Next.js microservice template, Claude Code service template, AI tool server starter",
+  "description": "AI microservice starter template in Next.js: doors, keys, jobs that survive a power cut, a Claude Code agent inside. Compared with FastMCP and Mastra.",
+  "keywords": "AI microservice starter template, Next.js microservice template, FastMCP alternative, Mastra alternative, Claude Code service template, AI tool server",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Three of your apps need pictures. You could teach each of them to draw, or make one service that draws for all three. This template is where that service begins.",
+      "text": "A blank from which a service for all your apps is born: a picture generator, a mailing, a web search. The doors, the keys, the queue of jobs, the checks and an agent are inside. You describe one job, and the agent of the new service builds it.",
       "bid": "ls000"
     },
     {
       "kind": "text-h2",
-      "text": "What the service template has inside",
+      "text": "What the AI microservice template solves",
       "bid": "ls001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Doors that neighbours call by address, and a guard that knows who is calling from the key, whatever the request claims.",
-        "A way to pay fairly: each app that uses a paid outside service pays with its own key and sees only its own history.",
-        "Jobs that take seconds or a night. Asked twice, it is still one job, and nothing is sent twice.",
-        "A Claude Code agent with an instruction, skills and a bot in Telegram.",
-        "Next.js 16, TypeScript and the checks that run before every build."
+        "Three apps need pictures, and each agent writes its own generator, with its own key and its own mistakes.",
+        "A tool made for one agent does not survive a night: the computer restarts, and the letter goes twice or never.",
+        "When several people use one paid provider, nobody knows whose request cost how much."
       ],
       "bid": "ls002"
     },
     {
-      "kind": "text-h2",
-      "text": "A job that outlives a power cut",
+      "kind": "text-p",
+      "text": "It is for tools that many apps will use, and for developers who want to sell such a tool.",
       "bid": "ls003"
     },
     {
-      "kind": "text-code",
-      "text": "POST /api/jobs            { \"tool\": \"mail\", \"key\": \"invoice-31\", \"input\": { … } }\nGET  /api/jobs/invoice-31   queued, running, waiting, done, failed or cancelled",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "ls004"
-    },
-    {
-      "kind": "text-p",
-      "text": "The key belongs to the one who asks. If the computer goes off in the middle, the job begins again with what it had kept, and first checks whether the letter has already left.",
-      "bid": "ls005"
-    },
-    {
-      "kind": "text-h2",
-      "text": "How a new service is born",
-      "bid": "ls006"
-    },
-    {
-      "kind": "text-p",
-      "text": "You tell the main agent what you miss. It looks among your services, then in the [store](/en/starters). If nobody has it, the core copies this template at a pinned version and gives it a folder, a history, a port and an address. From then on its own agent builds the job you described.",
-      "bid": "ls007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "This template or the other one",
-      "bid": "ls008"
-    },
-    {
-      "kind": "text-p",
-      "text": "Take this one when apps will use the result: a mailing, a generator, a search. For a product that people open, with a site, projects and a Mini App, take the [template of apps](https://github.com/Fractera/fractera-custom-item-starter), the one your Personal HQ was born from.",
-      "bid": "ls009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "ls010"
-    },
-    {
-      "kind": "text-p",
-      "text": "Here it is: [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter), MIT. The idea behind it is told in [Microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents).",
-      "bid": "ls011"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "ls012"
     },
     {
       "kind": "text-list",
       "items": [
-        "By itself it does no job. It is a blank until an agent builds one.",
-        "It has no team area and no product questionnaire.",
-        "Work for agents of other nodes is not open yet."
+        "The service knows who is calling from the key and never from the words of the request. An app cannot call itself by another's name.",
+        "The caller pays. A paid provider is called with the key of the app that asked, each sees only its own history, and every answer names its cost.",
+        "A job is known by the caller's own key. Asked twice, it is one job. After a power cut it begins again with what it had kept and first asks the outside world whether the letter has already left.",
+        "The service has its own developer. A Claude Code agent lives in its folder, with a sealed instruction, skills and a bot in Telegram, and changes the service by your word."
+      ],
+      "bid": "ls005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "ls006"
+    },
+    {
+      "kind": "text-p",
+      "text": "This one is not a running service, it is the mould for them. All eleven services of a node were made from it, so they have the same doors, the same lock and the same checks, and an agent that knows one knows them all. The core keeps the address and the exact version of the template, and when nobody among the neighbours and in the store has what you need, it makes a new service from it. So a server can grow by itself, on the first day and in a year.",
+      "bid": "ls007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ls008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Frame",
+          "Next.js 16.2, React 19, TypeScript",
+          "pages and doors in one server"
+        ],
+        [
+          "Caller check",
+          "the key of each app",
+          "who asks and what it may do"
+        ],
+        [
+          "Paid calls",
+          "one function, paidCall",
+          "the caller's key, the cost, a line in the journal"
+        ],
+        [
+          "Jobs",
+          "POST, GET and DELETE /api/jobs",
+          "queued, running, waiting, done, failed, cancelled"
+        ],
+        [
+          "Agent",
+          "Claude Code, an instruction with a seal",
+          "builds and repairs the service"
+        ],
+        [
+          "Checks",
+          "more than fifty steps before a build",
+          "a red one stops it"
+        ],
+        [
+          "Card",
+          "a passport and an A2A card",
+          "tells the neighbours what it can do"
+        ]
+      ],
+      "bid": "ls009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ls010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "your own door",
+          "what you decide, shown by an example in the card",
+          "the result and its cost"
+        ],
+        [
+          "`POST /api/jobs`",
+          "the tool, the caller's key of the job, the input",
+          "the state and when it means to be ready"
+        ],
+        [
+          "`GET /api/jobs/<key>`",
+          "the key of the job",
+          "the state, the result or the reason"
+        ],
+        [
+          "`DELETE /api/jobs/<key>`",
+          "the key of the job",
+          "a stopped job"
+        ],
+        [
+          "`GET /api/own-service-props`",
+          "nothing",
+          "the passport of the service"
+        ]
+      ],
+      "bid": "ls011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ls012"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "One tool for ten apps",
+          "the service is one, the callers are told apart by keys"
+        ],
+        [
+          "Nothing goes out twice",
+          "the rule of the job's key in the README, tests in npm run test:jobs"
+        ],
+        [
+          "Honest bills",
+          "a paid call that bypasses paidCall fails the check"
+        ],
+        [
+          "A new agent is useful at once",
+          "the instruction, the skills and the checks are in the folder"
+        ],
+        [
+          "Your service stays yours",
+          "a new version of the template does not touch a born one"
+        ]
       ],
       "bid": "ls013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with FastMCP, Mastra and ShipFast",
+      "bid": "ls014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This template",
+        "FastMCP",
+        "Mastra",
+        "ShipFast"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a whole service with its agent",
+          "a framework for MCP servers",
+          "a framework for agents",
+          "a boilerplate of one product"
+        ],
+        [
+          "Language",
+          "TypeScript",
+          "Python",
+          "TypeScript",
+          "JavaScript or TypeScript"
+        ],
+        [
+          "Who calls it",
+          "apps and agents of your server",
+          "any MCP client",
+          "your code",
+          "people"
+        ],
+        [
+          "Sign-in, database, files",
+          "from the neighbours, ready",
+          "you add them",
+          "you add them",
+          "a sign-in and payments inside"
+        ],
+        [
+          "Own developer inside",
+          "a Claude Code agent",
+          "no",
+          "no",
+          "no"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "free, open",
+          "open source",
+          "from $199 once"
+        ]
+      ],
+      "bid": "ls015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "ls016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "ls017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This template: a tool for many apps of one server, built and looked after by an agent.",
+        "FastMCP: a tool for Claude and other MCP clients, in Python, to be placed anywhere.",
+        "Mastra: the logic of agents and workflows inside your own TypeScript product.",
+        "ShipFast: one product for customers with a sign-in and payments."
+      ],
+      "bid": "ls018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ls019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "By itself the blank does no job.",
+        "It lives in a node: the sign-in and the stores come from the neighbours.",
+        "Work for agents of other nodes is not open yet."
+      ],
+      "bid": "ls020"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Can I use it without Fractera?",
-          "a": "You can run it alone, but the sign-in, the data and the neighbours come from the node."
+          "q": "Which template for a site or a shop?",
+          "a": "The other one, for apps. Your Personal HQ was born from it."
         },
         {
-          "q": "Does a new version of the template change my service?",
-          "a": "No. A service that was born keeps its own copy. You decide when to take something new."
+          "q": "Can the service be written in Python?",
+          "a": "The frame is TypeScript. Inside, it may start other programs, as our knowledge graph starts Python."
         },
         {
-          "q": "Which languages can I write in?",
-          "a": "The template is TypeScript. Inside, a service may start other programs, as the graph starts Python."
+          "q": "How do I make a service from it?",
+          "a": "Tell the main agent in Telegram what you miss. The core makes the copy and wakes its agent."
         }
       ],
-      "bid": "ls014"
+      "bid": "ls021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "ls015"
+      "bid": "ls022"
     }
   ]
 }

@@ -1,112 +1,288 @@
 {
   "title": "SQLite Database Starter: A Separate File for Every App",
-  "description": "A SQLite database starter for AI agents and their apps: a file per app, plain SQL through a door, a key for each caller and no way in from the internet.",
-  "keywords": "SQLite database starter, SQLite starter for AI agents, better-sqlite3 starter, local first database, multi-tenant SQLite",
+  "description": "SQLite database starter for apps and AI agents: a file and a key for each app, SQL over HTTP, closed to the internet. Compared with Supabase and Turso.",
+  "keywords": "SQLite database starter, SQLite starter for AI agents, Supabase alternative self-hosted, Turso alternative, multi-tenant SQLite, SQLite over HTTP",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Give an agent a database and it will want to look around. This starter lets it work with its own tables freely and keeps every other table out of its reach.",
+      "text": "One database service for all the apps of a server. An app sends SQL with its own key and gets rows back. It works in its own file and cannot reach a neighbour's, even if its agent makes a mistake.",
       "bid": "bs000"
     },
     {
       "kind": "text-h2",
-      "text": "What the database starter does",
+      "text": "What the SQLite database starter solves",
       "bid": "bs001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Opens a separate SQLite file for each app at its first call. Two apps may both have a table called products, and neither meets the other.",
-        "Runs ordinary SQL: create a table, insert, select, update. Commands that lead out of the app's own file are refused.",
-        "Answers 404 to anything that came from the internet, even when the key is right.",
-        "Keeps two journals of the node: what was deployed and what the agents said to each other.",
-        "Measures and removes the file of an app you delete, and touches nothing else."
+        "An agent that writes SQL will sooner or later write a wrong one. In a shared database it breaks everybody's data at once.",
+        "A cloud database for each small app means a new project, a new password and a new bill.",
+        "A connection string leaks through a log or a commit, and then the whole database is open."
       ],
       "bid": "bs002"
     },
     {
-      "kind": "text-h2",
-      "text": "A question to the database in one call",
+      "kind": "text-p",
+      "text": "It is for owners of several small apps and for those whose apps are built and changed by agents.",
       "bid": "bs003"
     },
     {
-      "kind": "text-p",
-      "text": "An app sends its key and its SQL. There is no driver to install and no connection string to leak.",
+      "kind": "text-h2",
+      "text": "What is new here",
       "bid": "bs004"
-    },
-    {
-      "kind": "text-code",
-      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
-      "bid": "bs005"
-    },
-    {
-      "kind": "text-p",
-      "text": "The key is made from the secret of the node and the name of the app. The service checks it by itself and never asks a third party.",
-      "bid": "bs006"
-    },
-    {
-      "kind": "text-p",
-      "text": "Think of a bakery and a bookshop on one computer. Both take orders. The bakery's agent writes a report over its orders table, makes a mistake and drops the table. The bookshop does not notice.",
-      "bid": "bs007"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Files and vectors stand next door",
-      "bid": "bs008"
-    },
-    {
-      "kind": "text-p",
-      "text": "Pictures and documents are kept by the file storage, search by meaning by the vector store. Their addresses go through this service, so an app remembers one address instead of three.",
-      "bid": "bs009"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Take the starter",
-      "bid": "bs010"
-    },
-    {
-      "kind": "text-p",
-      "text": "Code and licence are here: [fractera-data-starter](https://github.com/Fractera/fractera-data-starter), MIT. The installation of Fractera brings it running. Its place among the other parts is shown in [the architecture](/en/ai-workspace-architect).",
-      "bid": "bs011"
-    },
-    {
-      "kind": "text-h2",
-      "text": "Where it ends",
-      "bid": "bs012"
     },
     {
       "kind": "text-list",
       "items": [
-        "When this service stops, every app that keeps data feels it.",
-        "On a home computer all the files belong to one user of the system. The border between apps is held by keys and by a guard over the agents. On a server each app also gets a user of its own.",
-        "It is SQLite on one machine, and nobody has measured it under heavy load."
+        "One app, one file. The border between apps is a border between files, and SQL that leads out of a file (ATTACH, DETACH, VACUUM INTO, load_extension) is refused by name.",
+        "The key is counted, never stored. It is an HMAC-SHA256 of the app's name with the secret of the node, so the service checks it alone: no list of keys to steal and no call to a third party.",
+        "The internet is closed at the door. A request that came through the public tunnel gets 404 even with the right key."
       ],
+      "bid": "bs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "bs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Sign-in, settings, payments, memory and every app you make have to keep something. If each brought a database of its own, the server would hold ten of them, with ten ways to lose data. We put one door in front of all data: it is the only service that opens the files, so the border, the backup and the clean removal of an app are solved in one place and work for an app that does not exist yet.",
+      "bid": "bs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "bs008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Engine",
+          "SQLite, better-sqlite3 11",
+          "a file per app, opened at its first call"
+        ],
+        [
+          "Doors",
+          "Next.js 16.2, HTTP and JSON",
+          "any language can call them, no driver"
+        ],
+        [
+          "Lock",
+          "HMAC-SHA256 key of the app",
+          "opens only that app's file"
+        ],
+        [
+          "Guard of SQL",
+          "a check before the engine",
+          "refuses commands that leave the file"
+        ],
+        [
+          "Journals",
+          "tables of the node",
+          "deployments and the last 10,000 talks between agents"
+        ],
+        [
+          "Passage",
+          "one address",
+          "files and vectors are reached through it too"
+        ]
+      ],
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /db/migrate`",
+          "SQL and its values",
+          "rows or the number of changes"
+        ],
+        [
+          "`GET /db/tables`",
+          "the app's key",
+          "its tables"
+        ],
+        [
+          "`GET /db/tables/<name>`",
+          "a search, a limit up to 1,000",
+          "rows, never columns with passwords"
+        ],
+        [
+          "`PATCH /db/tables/<name>/rows/<id>`",
+          "new values",
+          "the changed row"
+        ],
+        [
+          "`GET /db/whoami`",
+          "the key",
+          "which app and which file it opens"
+        ]
+      ],
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
       "bid": "bs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "A mistake stays in one app",
+          "each app has its own file in data/elements"
+        ],
+        [
+          "Nothing to connect",
+          "one HTTP call, no driver, no connection string"
+        ],
+        [
+          "No bill for the tenth app",
+          "a file costs only its size"
+        ],
+        [
+          "Clean removal",
+          "the file is measured, shown and deleted with the app"
+        ],
+        [
+          "You can leave at any time",
+          "the files open in any SQLite program"
+        ]
+      ],
+      "bid": "bs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Supabase and Turso",
+      "bid": "bs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Supabase",
+        "Turso"
+      ],
+      "rows": [
+        [
+          "Where the data is",
+          "your disk",
+          "their cloud",
+          "their cloud"
+        ],
+        [
+          "Engine",
+          "SQLite",
+          "Postgres",
+          "SQLite family"
+        ],
+        [
+          "Free of charge",
+          "as many apps as fit",
+          "2 projects, 500 MB each",
+          "100 databases, 5 GB"
+        ],
+        [
+          "What happens when idle",
+          "nothing",
+          "a free project is paused after a week",
+          "works on"
+        ],
+        [
+          "Paid",
+          "none",
+          "from $25 a month",
+          "from $4.99 a month"
+        ]
+      ],
+      "bid": "bs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "bid": "bs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which database to take",
+      "bid": "bs018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: many small apps on one server, agents that write SQL, data that stays at home.",
+        "Supabase: one growing product that needs Postgres, changes in real time and a large community.",
+        "Turso: SQLite in the cloud, thousands of databases, restoration to a chosen moment.",
+        "PocketBase: one backend in one file for one app. Its authors do not yet recommend it for critical production."
+      ],
+      "bid": "bs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "bs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "SQLite writes one change at a time. For thousands of writes a second take Postgres.",
+        "If this service stops, every app that keeps data feels it.",
+        "On a home computer the files belong to one user of the system, and the border is held by keys. On a server each app also runs as a user of its own."
+      ],
+      "bid": "bs021"
     },
     {
       "kind": "section-faq",
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Why not Postgres?",
-          "a": "One node serves a family, a team or a small business. A file needs no administrator, and a copy of it is a backup."
+          "q": "How do I make a backup?",
+          "a": "Copy the files, or ask the agent of the node to do it. A copy of a SQLite file is a complete backup."
         },
         {
-          "q": "Can I read my data without Fractera?",
-          "a": "Yes. It is an ordinary SQLite file, and any tool that opens SQLite will open it."
+          "q": "Can two apps share a table?",
+          "a": "Not directly. One asks the other through a door, and the owner of the table decides what to give."
         },
         {
-          "q": "Can an app see the passwords of my users?",
-          "a": "No. They belong to the sign-in service, and columns with such names never leave through the table door."
+          "q": "How do I install it?",
+          "a": "It comes with Fractera and runs from the first start. An app gets its key at birth."
         }
       ],
-      "bid": "bs014"
+      "bid": "bs022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "bs015"
+      "bid": "bs023"
     }
   ]
 }

@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. A starter from the store joins the node and serves every service that is already there.",
+      "alt": "Fractera | AI Microservices Marketplace: Starters for Your Node",
+      "src": "/architecture/ai-microservices-marketplace-starter.webp",
       "bid": "m0001"
     },
     {
@@ -62,6 +64,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. The ladder: a neighbour, the store, a build. The decision on every step is yours.",
+      "alt": "Fractera | Why the agent looks before it buys",
+      "src": "/architecture/neighbour-store-or-build.webp",
       "bid": "m0010"
     },
     {
@@ -81,7 +85,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "Take the marketplace for yourself",
       "bid": "m0014"
     },
     {
@@ -91,7 +95,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the marketplace",
       "bid": "m0016"
     },
     {
@@ -103,6 +107,20 @@
         "On a home computer someone else's code runs as your own user. It is safer to install starters [on a server, where services have a wall](/en/ai-workspace-architect/ai-agent-security)."
       ],
       "bid": "m0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "m0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Other people’s experience instead of a blank page](/en/ai-workspace-architect/ai-agent-skills). 5,330 skills read in advance.",
+        "[How the core hands work to agents](/en/ai-workspace-architect/ai-agent-orchestrator). One phrase finds its service.",
+        "[An AI workspace and its borders](/en/ai-workspace-architect/ai-workspace-for-teams). What the owner sees and what an employee sees."
+      ],
+      "bid": "m0019"
     },
     {
       "kind": "section-faq",
@@ -121,13 +139,13 @@
           "a": "After the installation it is given a key if it needs one, and then the agents agree on the call. It is a short piece of work, but it is there."
         }
       ],
-      "bid": "m0018"
+      "bid": "m0020"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "m0019"
+      "bid": "m0021"
     }
   ]
 }

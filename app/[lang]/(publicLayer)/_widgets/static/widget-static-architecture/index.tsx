@@ -1,10 +1,12 @@
 // @local — the page «Architecture», /<lang>/ai-workspace-architect (Roma to the core, Telegram 1751, 1771, 1773, 1780, 2026-12-24): a technical page for people who take it for
 // a wrapper over a chat. In the look of the home: its bands, its type and its buttons are the home's own files. First the film with the laptop, the one of the home's
 // #architecture, then sixteen parts: how it is built, where to check it, what to take, where it ends. No story and no invented person. Whole without JavaScript.
+import { pictureAlt } from "@/lib/picture-alt"
 import "@fontsource-variable/geologica/wght.css"
 import Link from "next/link"
 import { ArrowRight, Check, CircleAlert, Github, Image as ImageIcon, PackageOpen, ScanSearch, Waypoints } from "lucide-react"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
+import { StaticImage } from "@/components/media/static-image.server"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { branchChild } from "@/lib/page-tree"
@@ -20,6 +22,7 @@ import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords, installWords } from "../widget-static-fractera-home/words"
 import { MoreLink } from "../widget-static-next-pages/more-link"
 import { PARTS, REPO, type Place } from "./parts"
+import pictures from "./pictures.json"
 import { archWords, type ArchWords } from "./words"
 import s from "./architecture.module.css"
 
@@ -72,7 +75,7 @@ function First({ lang, w }: { lang: string; w: ArchWords["hero"] }) {
             <ul data-block="ar023" className={home.facts}>{w.facts.map((f) => <li data-block="ar024" key={f}><Check aria-hidden />{f}</li>)}</ul>
             <p data-block="ar025" className={film.caption}>{w.note}</p>
           </div>
-          <div data-block="ar026" className={film.scene}><BoardFilm lang={lang} words={board} /></div>
+          <div data-block="ar026" className={film.scene}><BoardFilm lang={lang} words={board} heading={w.h1} /></div>
         </div>
         <ul data-block="ar027" className={film.names}>{mainNames(board).map((n) => <li data-block="ar028" key={n}>{n}</li>)}</ul>
       </section>
@@ -84,9 +87,9 @@ function Part({ lang, w, at }: { lang: string; w: ArchWords; at: number }) {
   const part = PARTS[at], t = w.sections[part.id], L = w.labels, right = at % 2 === 0
   const page = branchChild(ARCH_BRANCH, part.slug)
   return (
-    <section data-block="ar040" id={part.id} className={cn(home.sec, right ? home.bgNight : home.bgViolet, screen.screen, right ? screen.sr : screen.sl)}>
+    <section data-block="ar040" id={part.id} className={cn(home.sec, right ? home.bgNight : cn(home.bgViolet, s.dusk), screen.screen, right ? screen.sr : screen.sl)}>
       <div data-block="ar041" className={screen.inner}>
-        {right ? null : <Picture />}
+        {right ? null : <Picture heading={t.title} slug={part.slug} />}
         <div data-block="ar042" className={screen.copy}>
           <p data-block="ar043" className={screen.kicker}><span data-block="ar044" aria-hidden className={cn(screen.tile, s.num)}>{at + 1}</span>{t.kicker}</p>
           <H2 data-block="ar045" className={cn("font-sans", screen.h3)}><Whole text={t.title} /></H2>
@@ -101,15 +104,17 @@ function Part({ lang, w, at }: { lang: string; w: ArchWords; at: number }) {
           </ul>
           {page ? <Link data-block="ar059" href={`/${lang}/ai-workspace-architect/${part.slug}`} aria-label={`${L.more}: ${t.title}`} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnG, s.more)}>{L.more}<ArrowRight aria-hidden /></Link> : null}
         </div>
-        {right ? <Picture /> : null}
+        {right ? <Picture heading={t.title} slug={part.slug} /> : null}
       </div>
     </section>
   )
 }
 
-/** One and the same place in every section until its picture comes (Roma to the core, Telegram 1784). */
-function Picture() {
-  return <div data-block="ar060" aria-hidden className={cn(screen.sceneStage, s.picture)}><ImageIcon /></div>
+/** The picture of a part, 4:3. Until it comes, one and the same place in every section (Roma to the core, Telegram 1784); its alt is there too (1822). */
+function Picture({ heading, slug }: { heading: string; slug: string }) {
+  const src = (pictures as Record<string, string>)[slug], alt = pictureAlt(heading)
+  if (src) return <div data-block="ar062" className={screen.sceneStage}><StaticImage src={src} alt={alt} sizes="(max-width: 68rem) 92vw, 44vw" className={s.drawn} /></div>
+  return <div data-block="ar060" role="img" aria-label={alt} className={cn(screen.sceneStage, s.picture)}><ImageIcon aria-hidden /></div>
 }
 
 export function Architecture({ lang }: { lang: string }) {

@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. The layers of memory from the bottom up: file, row, vector, graph, deep memory, diary, conversation.",
+      "alt": "Fractera | AI Agent Memory: From a File on Disk to Deep Memory",
+      "src": "/architecture/ai-agent-memory-layers.webp",
       "bid": "f0001"
     },
     {
@@ -82,6 +84,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. The way of a question: table, graph, vectors and one model call at the end.",
+      "alt": "Fractera | How an answer is found",
+      "src": "/architecture/memory-question-path.webp",
       "bid": "f0008"
     },
     {
@@ -126,7 +130,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the memory",
       "bid": "f0017"
     },
     {
@@ -138,6 +142,20 @@
         "It is on while more than 1 GB of memory is free."
       ],
       "bid": "f0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "f0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Microservices instead of one big project](/en/ai-workspace-architect/microservices-for-ai-agents). Why every solution needs a server of its own.",
+        "[What the agent will not do without you](/en/ai-workspace-architect/ai-agent-security). Publishing, paying and deleting wait for an answer.",
+        "[What the agent does while you are away](/en/ai-workspace-architect/claude-code-agents). Sleep without tokens and waking at a message."
+      ],
+      "bid": "f0020"
     },
     {
       "kind": "section-faq",
@@ -156,13 +174,13 @@
           "a": "Yes, it has a calendar. At the right minute a reminder comes into the chat by itself, without a model."
         }
       ],
-      "bid": "f0019"
+      "bid": "f0021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "f0020"
+      "bid": "f0022"
     }
   ]
 }

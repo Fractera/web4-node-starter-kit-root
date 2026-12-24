@@ -20,7 +20,7 @@ export function Steps({ w }: { w: HomeWords }) {
   return (
     <section data-block="hm500" id="how-it-works" className={cn(s.sec, s.bgViolet)}>
       <div data-block="hm501" className={cn(s.inner, s.split, s.flip)}>
-        <Duo words={w.duo} />
+        <Duo words={w.duo} heading={S.title} />
         <div data-block="hm502" className={s.copy}>
           <p data-block="hm503" className={s.kick}>{S.label}</p>
           <H2 data-block="hm504" className={s.h2}><Whole text={S.title} /></H2>

@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. A funnel: 5,330 read, 3,240 on offer, up to seven for a task, one after your consent.",
+      "alt": "Fractera | AI Agent Skills: A Catalog of 3,240 Checked Ones",
+      "src": "/architecture/ai-agent-skills-funnel.webp",
       "bid": "k0001"
     },
     {
@@ -86,6 +88,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. Three skills of others give one strong thought each, and one of your own comes out.",
+      "alt": "Fractera | When no skill fits whole",
+      "src": "/architecture/three-skills-into-one.webp",
       "bid": "k0011"
     },
     {
@@ -100,7 +104,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "Take the catalog of skills for yourself",
       "bid": "k0014"
     },
     {
@@ -110,7 +114,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "What the catalog does not guarantee",
       "bid": "k0016"
     },
     {
@@ -121,6 +125,20 @@
         "The agent does not watch videos by a link. Send the text or tell it in your own words."
       ],
       "bid": "k0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "k0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[How to offer your service to others](/en/ai-workspace-architect/ai-microservices-marketplace). A price, a card and a repository.",
+        "[How to choose an AI model for a matter](/en/ai-workspace-architect/which-ai-model-for-which-task). Price, difficulty and a rule in the code.",
+        "[What manages the AI agents](/en/ai-workspace-architect/ai-agent-orchestrator). The registry, the standard and the main agent."
+      ],
+      "bid": "k0019"
     },
     {
       "kind": "section-faq",
@@ -139,13 +157,13 @@
           "a": "Yes. Give the agent a link, it will read the skill and say whether it fits."
         }
       ],
-      "bid": "k0018"
+      "bid": "k0020"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "k0019"
+      "bid": "k0021"
     }
   ]
 }

@@ -87,6 +87,8 @@ core's main agent through this repository while root's Claude account was at its
   Roma replaces the picture of each section with his own: one `<Duo />` element per section.
 - `get-fractera.client.tsx` — the one island: the button opens the install window of the former first screen (AppDialog, the steps of
   `hello.cta`, the GitHub link). Never a link to a Telegram channel or group.
+- The alt of every picture: `pictureAlt(heading, what?)` of `lib/picture-alt.ts`, «Fractera | the heading of its section» (Roma, 1925); the part that draws a picture takes `heading` from the variable its H2 is drawn from. The old
+  descriptions (`altPlan`, `altCore`, `clientsFilm.alt` …) stay in the words as notes of what is drawn; no picture reads them.
 - `words.ts` — the words from `_data/<lang>.json` → `home` (en is Roma's text word for word, ru its translation; other languages get
   English until their translation pass — `development-docs/translation-debt.md`).
 - `markdown.ts` — the machine copy (`/<lang>/index.md`, `llms-full.txt`): the same sections, words and order.

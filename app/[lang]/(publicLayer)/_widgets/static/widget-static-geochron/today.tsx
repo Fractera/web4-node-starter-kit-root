@@ -2,6 +2,7 @@
 // widget-static-fractera-projects: `Phone` of index.tsx and its CSS, 1:1 — now the shared real-phone.tsx); their callouts are its callout changed by the architect's 2566
 // (an angled rise, a turn, the shelf, the words wiped in left to right). The page is finished without JavaScript; `TodayMotion` adds the
 // desktop play over it: the phones arrive, «План» lights up, then «Дела», then both stay normal; the pointer turns them.
+import { pictureAlt } from "@/lib/picture-alt"
 import Link from "next/link"
 import { ArrowDown } from "lucide-react"
 import { StaticImage } from "@/components/media/static-image.server"
@@ -39,10 +40,10 @@ export function Today({ words }: { words: Words }) {
         <div data-block="gt121" className={s.duoBox}>
           <div data-block="gt122" className={s.duo}>
             <RealPhone side="l" glass="#efeff4" className={cn(s.stage, s.stageL)} phoneClass={s.pl}>
-              <StaticImage src={T.planSrc} alt={T.altPlan} sizes="(max-width: 1088px) 232px, 304px" className={s.shot} />
+              <StaticImage src={T.planSrc} alt={pictureAlt(T.title)} sizes="(max-width: 1088px) 232px, 304px" className={s.shot} />
             </RealPhone>
             <RealPhone side="r" glass="#2b1660" className={cn(s.stage, s.stageR)} phoneClass={s.pr}>
-              <StaticImage src={T.deedsSrc} alt={T.altDeeds} sizes="(max-width: 1088px) 232px, 304px" className={s.shot} />
+              <StaticImage src={T.deedsSrc} alt={pictureAlt(T.title, T.deeds[0])} sizes="(max-width: 1088px) 232px, 304px" className={s.shot} />
             </RealPhone>
             <Callout side="l" words={T.plan as [string, string]} n={1} />
             <Callout side="r" words={T.deeds as [string, string]} n={2} />

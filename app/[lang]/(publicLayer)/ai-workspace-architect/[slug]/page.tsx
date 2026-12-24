@@ -15,7 +15,7 @@ function build(page: TreePage) {
   const subPath = `/${ARCHITECTURE}/${page.slug}`, all = branchChildren(...BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: `/{lang}/${ARCHITECTURE}/snippet.png` },
+    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png` },
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     chrome: (lang, c) => ({
       breadcrumbs: [{ label: architectureWords(lang).name, href: architectureHref(lang) }, { label: c.title }],

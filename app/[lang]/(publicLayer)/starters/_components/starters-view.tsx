@@ -1,6 +1,7 @@
 // @local — the starters' list and a starter's page (root step 1-4; redrawn in 1-7, Roma 1181: «the starters mirror the blog»). The list is
 // the blog's list (`blog/_widgets/static/widget-static-blog-list`): a featured card with its cover, then cards with a 4:3 cover. A starter's
 // page is root's own short header (crumbs, title, summary, price — the text search reads) and under it the author's own page, full width.
+import { pictureAlt } from "@/lib/picture-alt"
 import { ExternalLink } from 'lucide-react'
 import { CoverRowCard, FeaturedCoverCard } from '@/components/content-page/cover-cards'
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
@@ -56,7 +57,7 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
             <FeaturedCoverCard
               data-block="stl12"
               href={starterHref(lang, featured)}
-              cover={<StarterCover slug={featured.slug} cover={featured.cover} alt={featured.title} priority sizes="(max-width: 768px) 100vw, 50vw" />}
+              cover={<StarterCover slug={featured.slug} cover={featured.cover} alt={pictureAlt(featured.title)} priority sizes="(max-width: 768px) 100vw, 50vw" />}
               badge={w.featured}
               tags={sectionTitle(featured.section) ? [sectionTitle(featured.section)] : []}
               title={featured.title}
@@ -73,7 +74,7 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
                     data-block="stc01"
                     key={s.slug}
                     href={starterHref(lang, s)}
-                    cover={<StarterCover slug={s.slug} cover={s.cover} alt={s.title} sizes="(max-width: 640px) 6rem, 12rem" />}
+                    cover={<StarterCover slug={s.slug} cover={s.cover} alt={pictureAlt(s.title)} sizes="(max-width: 640px) 6rem, 12rem" />}
                     title={s.title}
                     excerpt={s.summary}
                     meta={<Meta s={s} lang={lang} />}

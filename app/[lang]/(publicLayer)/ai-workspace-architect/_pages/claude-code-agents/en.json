@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. An agent inside its service: the instruction, the skills, the documents and the border it does not cross.",
+      "alt": "Fractera | Claude Code Agents: One Inside Every Service",
+      "src": "/architecture/claude-code-agent-inside-service.webp",
       "bid": "c0001"
     },
     {
@@ -55,7 +57,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Talking to the agent",
+      "text": "Talking to the agent: a browser and Telegram",
       "bid": "c0010"
     },
     {
@@ -66,6 +68,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. One agent, two ways in: the panel in a browser and a bot in the phone.",
+      "alt": "Fractera | Talking to the agent: a browser and Telegram",
+      "src": "/architecture/ai-agent-browser-and-phone.webp",
       "bid": "c0012"
     },
     {
@@ -100,7 +104,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of an agent",
       "bid": "c0019"
     },
     {
@@ -111,6 +115,20 @@
         "Without the internet and a subscription the agent is silent."
       ],
       "bid": "c0020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "c0021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[How to spend fewer tokens](/en/ai-workspace-architect/zero-token-architecture). Repeated work moves from a model to a script.",
+        "[How many AI agents a computer can carry](/en/ai-workspace-architect/run-ai-agents-locally). Memory measured and services asleep.",
+        "[How the agent runs your matters](/en/ai-workspace-architect/ai-project-management). Steps, reminders and a result."
+      ],
+      "bid": "c0022"
     },
     {
       "kind": "section-faq",
@@ -129,13 +147,13 @@
           "a": "It changes its instruction and skills only after your yes."
         }
       ],
-      "bid": "c0021"
+      "bid": "c0023"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "c0022"
+      "bid": "c0024"
     }
   ]
 }

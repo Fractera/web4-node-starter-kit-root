@@ -21,7 +21,7 @@ export function Benefits({ w }: { w: HomeWords }) {
     <section data-block="hm200" id="benefits" className={cn(s.sec, backBand("r"))}>
       <Back name="liberty" />
       <div data-block="hm201" className={cn(s.inner, s.split, s.flip)}>
-        <Duo words={w.duo} />
+        <Duo words={w.duo} heading={B.label} />
         <div data-block="hm202" className={s.copy}>
           <H2 data-block="hm203" className={s.h2}><Whole text={B.label} /></H2>
           <GoldLine text={B.sub} />
@@ -50,7 +50,7 @@ export function Rhythm({ w }: { w: HomeWords }) {
   return (
     <section data-block="hm300" id="how-we-live" className={cn(s.sec, s.bgViolet)}>
       <div data-block="hm301" className={cn(s.inner, s.split, s.flip)}>
-        <Duo words={w.duo} />
+        <Duo words={w.duo} heading={R.title} />
         <div data-block="hm302" className={s.copy}>
           <p data-block="hm303" className={s.kick}>{R.label}</p>
           <H2 data-block="hm304" className={s.h2}><Whole text={R.title} /></H2>
@@ -75,7 +75,7 @@ export function Does({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <section data-block="hm400" id="what-it-does" className={cn(s.sec, s.bgNight)}>
       <div data-block="hm401" className={cn(s.inner, s.split)}>
-        <Duo words={w.duo} />
+        <Duo words={w.duo} heading={D.label} />
         <div data-block="hm402" className={s.copy}>
           <H2 data-block="hm403" className={s.h2}><Whole text={D.label} /></H2>
           <GoldLine text={D.sub} />

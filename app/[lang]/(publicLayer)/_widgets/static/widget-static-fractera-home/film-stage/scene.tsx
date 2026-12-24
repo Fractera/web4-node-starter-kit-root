@@ -3,6 +3,7 @@
 // server sends two still pictures of it and the browser takes one: a computer with a mouse whose person allows motion — the film's own first moment, so the
 // film begins where the picture stood; a phone, a touch screen, «reduce motion» — the moment when the whole story is on the stage.
 // No blurred preview: the pictures are transparent, and next/image draws the preview of such a picture as a grey stain (seen on the live page, 2026-12-23).
+import { pictureAlt } from "@/lib/picture-alt"
 import Image from "next/image"
 import { NO_PICTURE } from "../back"
 import type { ControlWords } from "../words"
@@ -27,12 +28,12 @@ function StillPair({ film, lang, alt }: Stills) {
 }
 
 /** A live film; `film` — its name and the folder of its pictures. */
-export function FilmScene<K extends keyof FilmWords>({ film, lang, words, control }: { film: K; lang: string; words: FilmWords[K]; control: ControlWords }) {
-  return <FilmPlayer film={film} words={words} control={control}><StillPair film={film} lang={lang} alt={words.alt} /></FilmPlayer>
+export function FilmScene<K extends keyof FilmWords>({ film, lang, words, heading, control }: { film: K; lang: string; words: FilmWords[K]; heading: string; control: ControlWords }) {
+  return <FilmPlayer film={film} words={words} control={control}><StillPair film={film} lang={lang} alt={pictureAlt(heading)} /></FilmPlayer>
 }
 
 /** A film that is a video: `public/home/<film>/<spoken>.mp4`, and behind it `hall`, the picture of `public/home/back/` it carries inside. */
-export function VideoScene({ film, lang, alt, spoken, hall, control }: Stills & { spoken: string; hall: string; control: ControlWords }) {
+export function VideoScene({ film, lang, heading, spoken, hall, control }: Omit<Stills, "alt"> & { heading: string; spoken: string; hall: string; control: ControlWords }) {
   return (
     <FilmVideo src={`/home/${film}/${spoken}.mp4`} control={control}>
       <picture>
@@ -40,7 +41,7 @@ export function VideoScene({ film, lang, alt, spoken, hall, control }: Stills & 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/home/back/${hall}.avif`} alt="" loading="lazy" fetchPriority="low" decoding="async" className={v.hall} />
       </picture>
-      <StillPair film={film} lang={lang} alt={alt} />
+      <StillPair film={film} lang={lang} alt={pictureAlt(heading)} />
     </FilmVideo>
   )
 }

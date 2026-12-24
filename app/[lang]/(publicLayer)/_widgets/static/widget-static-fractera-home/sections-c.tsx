@@ -50,7 +50,7 @@ export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="proactive" addr={["hs500", "hs501"]} band={cn(h.sec, backBand("r"))} side="r" back={lang === "ru" ? "sales" : "flow"}>
       <Copy labels={w.screens} step={w.proactive} icon={<Handshake />} />
-      <SceneStage fills caption={w.proactive.caption}><FilmScene film="clients" lang={lang} words={w.clientsFilm} control={w.architecture.board.control} /></SceneStage>
+      <SceneStage fills caption={w.proactive.caption}><FilmScene film="clients" lang={lang} words={w.clientsFilm} heading={w.proactive.title} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>
   )
 }
@@ -59,7 +59,7 @@ export function Proactive({ lang, w }: { lang: string; w: HomeWords }) {
 export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, backBand("l"))} side="l" back="line">
-      <SceneStage fills caption={w.browser.caption}><FilmScene film="browser" lang={lang} words={w.browserFilm} control={w.architecture.board.control} /></SceneStage>
+      <SceneStage fills caption={w.browser.caption}><FilmScene film="browser" lang={lang} words={w.browserFilm} heading={w.browser.title} control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
     </StepScreen>
   )
@@ -69,7 +69,7 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
 export function Market({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, backBand("l"), videoBand)} side="l">
-      <SceneStage fills caption={w.market.caption}><VideoScene film="market" lang={lang} alt={w.marketFilm.alt} spoken={w.marketFilm.shots} hall="mall-film" control={w.architecture.board.control} /></SceneStage>
+      <SceneStage fills caption={w.market.caption}><VideoScene film="market" lang={lang} heading={w.market.title} spoken={w.marketFilm.shots} hall="mall-film" control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
     </StepScreen>
   )

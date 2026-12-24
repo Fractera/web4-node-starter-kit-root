@@ -1,4 +1,5 @@
 // @local — the home page of this element: the landing «what Fractera projects are» (step 2), one route's widget; its parts are shadcn primitives and the typography
+import { pictureAlt } from "@/lib/picture-alt"
 import "@fontsource-variable/geologica/wght.css"
 import "@fontsource-variable/shantell-sans/wght.css"
 import Image from "next/image"
@@ -149,7 +150,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
             </li>
           ))}
           <li data-block="fp383" className={`${s.gcard} ${s.tall}`}>
-            <Image src={project} alt={w.alt.project} width={280} height={606} className={s.tallShot} />
+            <Image src={project} alt={pictureAlt(w.library.title)} width={280} height={606} className={s.tallShot} />
             <span data-block="fp384" className={s.gname}>{w.library.tallB}</span>
           </li>
           {w.library.cards.slice(4).map((c) => (
@@ -245,7 +246,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
             ))}
           </div>
         </div>
-        <Phone shot={core} alt={w.alt.core} side="r" />
+        <Phone shot={core} alt={pictureAlt(w.end.title)} side="r" />
       </Screen>
 
       {/* 13 */}

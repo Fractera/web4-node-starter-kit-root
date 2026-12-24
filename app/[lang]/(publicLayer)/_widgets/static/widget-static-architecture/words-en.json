@@ -108,10 +108,10 @@
    "kicker": "Matters",
    "title": "AI project management by time and place",
    "gold": "A phrase becomes a matter, and the matter takes its place in the day.",
-   "how": "The agent sorts a message into matters, each with its own steps, model and calendar. Geochron is meant as the next step: to gather matters by place and time, count the road, the hours of a tradesperson and what can be combined. Code does the maths, the model only understands your words.",
+   "how": "The agent sorts a message into matters, each with its own steps, model and calendar. Geochron gathers them by place and time: it counts the road, the hours of a tradesperson and what can be combined. Code does the maths, the model only understands your words.",
    "check": "The live pages: how matters go, and what a day looks like by Geochron.",
    "take": "Both repositories are open, and you add your own section of matters without a build.",
-   "limit": "Projects work today. Counting a day by Geochron is still being built, its page shows an example."
+   "limit": "The road is counted from maps and timetables. A traffic jam they do not know about will not be in the plan."
   },
   "skills": {
    "kicker": "Skills",

@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. A thousand places as dots, only a few of them lit: these are working now.",
+      "alt": "Fractera | Run AI Agents Locally: Room for 1,000 Sleeping Services",
+      "src": "/architecture/run-ai-agents-locally-sleeping-services.webp",
       "bid": "n0001"
     },
     {
@@ -62,6 +64,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. A sleeping service gets a call, wakes and answers.",
+      "alt": "Fractera | Who sleeps and what it costs",
+      "src": "/architecture/sleeping-service-wakes-up.webp",
       "bid": "n0007"
     },
     {
@@ -71,7 +75,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "How much memory you need",
+      "text": "How much memory AI agents need",
       "bid": "n0009"
     },
     {
@@ -106,7 +110,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "The template and the map of places",
       "bid": "n0016"
     },
     {
@@ -116,7 +120,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of a home machine",
       "bid": "n0018"
     },
     {
@@ -128,6 +132,20 @@
         "Every service takes disk space even when it sleeps."
       ],
       "bid": "n0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "n0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[When a plain script is enough](/en/ai-workspace-architect/zero-token-architecture). A door, a program and a calendar entry.",
+        "[Local vectors and a graph](/en/ai-workspace-architect/knowledge-graph-without-llm). How to find what is alike and what is tied.",
+        "[Where a cheap model is enough](/en/ai-workspace-architect/which-ai-model-for-which-task). From a reminder to classification."
+      ],
+      "bid": "n0021"
     },
     {
       "kind": "section-faq",
@@ -146,13 +164,13 @@
           "a": "Yes, a node installs on macOS, Windows and Linux."
         }
       ],
-      "bid": "n0020"
+      "bid": "n0022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "n0021"
+      "bid": "n0023"
     }
   ]
 }

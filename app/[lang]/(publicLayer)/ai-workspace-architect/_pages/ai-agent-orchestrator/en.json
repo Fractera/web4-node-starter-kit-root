@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. The core in the centre, services with their agents around it, a gate of checks before a build.",
+      "alt": "Fractera | AI Agent Orchestrator: What the Fractera Core Does",
+      "src": "/architecture/ai-agent-orchestrator-core.webp",
       "bid": "b0001"
     },
     {
@@ -87,6 +89,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. An edit passes the steps in turn: green lets it through, red returns it to the agent.",
+      "alt": "Fractera | Code holds the standard",
+      "src": "/architecture/build-checks-green-red.webp",
       "bid": "b0012"
     },
     {
@@ -116,7 +120,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the core",
       "bid": "b0018"
     },
     {
@@ -127,6 +131,20 @@
         "There is one core per node. If it stops, the agents are silent until it is started again."
       ],
       "bid": "b0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "b0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Isolating AI agents from each other](/en/ai-workspace-architect/ai-agent-security). A Linux user and a key for each.",
+        "[The agent inside a service and its rights](/en/ai-workspace-architect/claude-code-agents). Where it works alone and where it asks.",
+        "[AI for a team: a place for everyone](/en/ai-workspace-architect/ai-workspace-for-teams). An agent, memory and a bot in minutes."
+      ],
+      "bid": "b0021"
     },
     {
       "kind": "section-faq",
@@ -145,13 +163,13 @@
           "a": "Not for the agents, they run on a Claude subscription. Which model does what is told in the part [about models](/en/ai-workspace-architect/which-ai-model-for-which-task)."
         }
       ],
-      "bid": "b0020"
+      "bid": "b0022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "b0021"
+      "bid": "b0023"
     }
   ]
 }

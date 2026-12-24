@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. Three circles of protection: the wall around a service, the keys to the stores, your confirmation.",
+      "alt": "Fractera | AI Agent Security: a Wall, Keys and Your Yes",
+      "src": "/architecture/ai-agent-security-three-circles.webp",
       "bid": "p0001"
     },
     {
@@ -91,6 +93,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. An agent's request stops at the gate until a person answers.",
+      "alt": "Fractera | What waits for your yes",
+      "src": "/architecture/human-approval-gate-for-ai-agent.webp",
       "bid": "p0012"
     },
     {
@@ -120,7 +124,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "Test the wall yourself",
       "bid": "p0018"
     },
     {
@@ -130,7 +134,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "What the wall does not cover",
       "bid": "p0020"
     },
     {
@@ -143,6 +147,20 @@
         "There was no outside audit. The code is open, and any specialist can examine it."
       ],
       "bid": "p0021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "p0022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A private area without an auth of your own](/en/ai-workspace-architect/auth-and-roles). The service asks who came.",
+        "[The orchestrator and its 198 checks](/en/ai-workspace-architect/ai-agent-orchestrator). Why one red step stops a build.",
+        "[Claude Code on a server around the clock](/en/ai-workspace-architect/home-server-vs-vps). Seven steps of a launch from the panel."
+      ],
+      "bid": "p0023"
     },
     {
       "kind": "section-faq",
@@ -161,13 +179,13 @@
           "a": "The node stands with you, and no Fractera server is between you and your visitors. The model gets what it needs for a task."
         }
       ],
-      "bid": "p0022"
+      "bid": "p0024"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "p0023"
+      "bid": "p0025"
     }
   ]
 }

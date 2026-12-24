@@ -1,3 +1,4 @@
+import { pictureAlt } from "@/lib/picture-alt"
 import { type ReactNode } from 'react'
 import type { PageItem, FaqPair } from '@/lib/content/page-items'
 // Импортируется под другим именем НАМЕРЕННО: у компонента есть проп `author`,
@@ -253,7 +254,7 @@ export function StandardContentPage({
 
         {/* Обложка — ПРИМИТИВ `PageCover` (шаг 542). Свой узел (видео поста,
             отзывчивая картинка) по-прежнему заменяет её целиком. */}
-        {hero ?? (heroImage && <PageCover src={heroImage} alt={heroAlt ?? title} />)}
+        {hero ?? (heroImage && <PageCover src={heroImage} alt={pictureAlt(title)} />)}
 
         {/* Верхняя часть страницы — слот `afterHeader` (231-1). Стоит между
             заголовком и оглавлением: ровно там, где у страницы значки, короткий

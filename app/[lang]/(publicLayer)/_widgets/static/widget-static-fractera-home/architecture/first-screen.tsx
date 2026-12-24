@@ -37,7 +37,7 @@ export function Architecture({ lang, w: home }: { lang: string; w: HomeWords }) 
             <ArchitectureLink lang={lang} />
             <p data-block="jeeou" className={h.caption}>{w.hero.caption}</p>
           </div>
-          <div data-block="sg41c" className={h.scene}><BoardFilm lang={lang} words={w.board} /></div>
+          <div data-block="sg41c" className={h.scene}><BoardFilm lang={lang} words={w.board} heading={w.hero.h1} /></div>
         </div>
         <ul data-block="r7vra" className={h.names}>{mainNames(w.board).map((name) => <li data-block="xq4h2" key={name}>{name}</li>)}</ul>
       </section>

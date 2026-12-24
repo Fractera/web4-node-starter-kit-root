@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. A graph of links and a vector beside it: two ways to find the same thing.",
+      "alt": "Fractera | Knowledge Graph Without an LLM: LightRAG and Local Vectors",
+      "src": "/architecture/knowledge-graph-and-vectors.webp",
       "bid": "g0001"
     },
     {
@@ -77,6 +79,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. A call to the graph: start, one operation, answer, memory free.",
+      "alt": "Fractera | The graph: who is tied to what",
+      "src": "/architecture/graph-call-start-to-finish.webp",
       "bid": "g0010"
     },
     {
@@ -106,7 +110,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "Open starters for the graph and vectors",
       "bid": "g0016"
     },
     {
@@ -116,7 +120,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the graph and vectors",
       "bid": "g0018"
     },
     {
@@ -128,6 +132,20 @@
         "We have not measured the speed of the whole search by meaning."
       ],
       "bid": "g0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "g0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The anatomy of one service](/en/ai-workspace-architect/microservices-for-ai-agents). Doors, the key to the stores and the contract.",
+        "[Claude Code skills: how to choose](/en/ai-workspace-architect/ai-agent-skills). Up to seven cards for a task.",
+        "[A server of your own for AI agents](/en/ai-workspace-architect/home-server-vs-vps). When a home computer is no longer enough."
+      ],
+      "bid": "g0021"
     },
     {
       "kind": "section-faq",
@@ -146,13 +164,13 @@
           "a": "The engine is the same, with a pinned version. We do not call a language model inside it: whoever writes brings the links."
         }
       ],
-      "bid": "g0020"
+      "bid": "g0022"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "g0021"
+      "bid": "g0023"
     }
   ]
 }

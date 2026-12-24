@@ -1,6 +1,6 @@
 {
   "title": "AI Project Management: Matters by Time and Place",
-  "description": "AI project management on your own computer: one phrase becomes matters with steps and a calendar. What works today and what Geochron is still being built for.",
+  "description": "AI project management on your own computer: one phrase becomes matters with steps and a calendar, and Geochron makes a day of them, road included.",
   "keywords": "AI project management, self-hosted AI project management, AI planner, Claude Duet alternative, tasks in Telegram",
   "body": [
     {
@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. One phrase splits into three matters, each with its steps and its hour.",
+      "alt": "Fractera | AI Project Management: Matters by Time and Place",
+      "src": "/architecture/ai-project-management-one-phrase.webp",
       "bid": "j0001"
     },
     {
@@ -35,7 +37,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Time",
+      "text": "Time: reminders without a model",
       "bid": "j0006"
     },
     {
@@ -60,83 +62,63 @@
     },
     {
       "kind": "text-p",
-      "text": "Geochron is meant to see this. It gathers matters around places, counts the road and checks by Wickens' theory what can be done at the same time: you can listen to a course while driving, and you cannot talk on two phones. One such day is taken apart hour by hour on the page [Geochron](/en/geochron).",
+      "text": "Geochron sees this. It gathers matters around places, counts the road and checks by Wickens' theory what can be done at the same time: you can listen to a course while driving, and you cannot talk on two phones. One such day is taken apart hour by hour on the page [Geochron](/en/geochron).",
       "bid": "j0011"
     },
     {
       "kind": "section-figure",
       "caption": "Figure 2. A day as one line: level while you are at a place, slanted while you are on the road.",
+      "alt": "Fractera | Place: Geochron",
+      "src": "/architecture/geochron-day-as-one-line.webp",
       "bid": "j0012"
     },
     {
       "kind": "text-h2",
-      "text": "What is ready and what is being built",
-      "bid": "j0013"
-    },
-    {
-      "kind": "text-table",
-      "head": [
-        "Part",
-        "State"
-      ],
-      "rows": [
-        [
-          "Matters, steps, models, calendar, reminders",
-          "Works"
-        ],
-        [
-          "The Mini App with the matters in Telegram",
-          "Works"
-        ],
-        [
-          "The description of Geochron, its method, a sample day",
-          "Published"
-        ],
-        [
-          "Counting a day by Geochron inside a node",
-          "Being built"
-        ]
-      ],
-      "bid": "j0014"
-    },
-    {
-      "kind": "text-p",
-      "text": "We say it plainly, because the sample day on the page of Geochron looks like a finished product. For now it shows where the work is going.",
-      "bid": "j0015"
-    },
-    {
-      "kind": "text-h2",
       "text": "Who decides",
-      "bid": "j0016"
+      "bid": "j0013"
     },
     {
       "kind": "text-p",
       "text": "The agent runs the matters by itself, but you confirm a letter, a payment and a publication. With your permission it works in your browser: answers letters and fills in forms. Such an [AI helper](/en) frees your hands and leaves the last word to you.",
-      "bid": "j0017"
+      "bid": "j0014"
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
-      "bid": "j0018"
+      "text": "Projects and Geochron in open code",
+      "bid": "j0015"
     },
     {
       "kind": "text-p",
       "text": "Both repositories are open under MIT: [fractera-projects](https://github.com/Fractera/fractera-projects) and [fractera-geochron](https://github.com/Fractera/fractera-geochron). Projects come with every service born from the template, so [an employee](/en/ai-workspace-architect/ai-workspace-for-teams) has the same ones as you.",
-      "bid": "j0019"
+      "bid": "j0016"
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
-      "bid": "j0020"
+      "text": "The limits of planning",
+      "bid": "j0017"
     },
     {
       "kind": "text-list",
       "items": [
-        "Geochron will count the road from maps and timetables. The plan will not see a traffic jam they do not know about.",
+        "Geochron counts the road from maps and timetables. The plan will not see a traffic jam they do not know about.",
         "While the computer is off, reminders do not come. On a server a node works around the clock.",
         "The agent carries a matter as far as the access you gave it."
       ],
-      "bid": "j0021"
+      "bid": "j0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "j0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[How an agent finds an old conversation](/en/ai-workspace-architect/ai-agent-memory). The date, the source and how sure it is.",
+        "[Opus, Sonnet or Haiku](/en/ai-workspace-architect/which-ai-model-for-which-task). Which model takes which work.",
+        "[LightRAG without calling an LLM](/en/ai-workspace-architect/knowledge-graph-without-llm). Ready links and one call per operation."
+      ],
+      "bid": "j0020"
     },
     {
       "kind": "section-faq",
@@ -155,13 +137,13 @@
           "a": "Yes, a section is a folder of data. Ask the agent, no build is needed."
         }
       ],
-      "bid": "j0022"
+      "bid": "j0021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "j0023"
+      "bid": "j0022"
     }
   ]
 }

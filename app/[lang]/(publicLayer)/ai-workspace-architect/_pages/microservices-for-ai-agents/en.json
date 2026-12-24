@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. One service whole: code, process, agent, data and the doors to the outside.",
+      "alt": "Fractera | Microservices for AI Agents: Anatomy of One Service",
+      "src": "/architecture/ai-microservice-anatomy.webp",
       "bid": "a0001"
     },
     {
@@ -115,6 +117,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. Services call each other’s doors, and nobody enters another’s code or tables.",
+      "alt": "Fractera | How services talk to each other",
+      "src": "/architecture/microservices-calling-doors.webp",
       "bid": "a0016"
     },
     {
@@ -180,7 +184,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of one service",
       "bid": "a0028"
     },
     {
@@ -192,6 +196,20 @@
         "A service gets its own Linux user only on a server, a home computer has no such wall."
       ],
       "bid": "a0029"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "a0030"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A starter project on Next.js 16](/en/ai-workspace-architect/nextjs-boilerplate). Static pages and private areas.",
+        "[How a Claude Code agent lives](/en/ai-workspace-architect/claude-code-agents). An instruction in two parts and its own skills.",
+        "[Ready services for AI agents](/en/ai-workspace-architect/ai-microservices-marketplace). What you see before buying."
+      ],
+      "bid": "a0031"
     },
     {
       "kind": "section-faq",
@@ -214,13 +232,13 @@
           "a": "Yes, a finished service can be offered to other nodes in the [store of starters](/en/starters)."
         }
       ],
-      "bid": "a0030"
+      "bid": "a0032"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "a0031"
+      "bid": "a0033"
     }
   ]
 }

@@ -11,11 +11,13 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. Two homes for one code: a laptop on a desk and a server in a data centre.",
+      "alt": "Fractera | Home Server vs VPS for AI Agents: Which to Choose",
+      "src": "/architecture/home-server-vs-vps.webp",
       "bid": "o0001"
     },
     {
       "kind": "text-h2",
-      "text": "The comparison",
+      "text": "A home server and a VPS in one table",
       "bid": "o0002"
     },
     {
@@ -107,6 +109,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. Seven steps of a launch: from checking the server to the certificates.",
+      "alt": "Fractera | How a server is launched",
+      "src": "/architecture/vps-launch-seven-steps.webp",
       "bid": "o0011"
     },
     {
@@ -126,7 +130,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "The server launch scripts are open",
       "bid": "o0015"
     },
     {
@@ -136,7 +140,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "What to know before you choose",
       "bid": "o0017"
     },
     {
@@ -148,6 +152,20 @@
         "Home internet and power fail sometimes. A copy of the pages saves the readers but not the orders."
       ],
       "bid": "o0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "o0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[What the pages of a service are built on](/en/ai-workspace-architect/nextjs-boilerplate). A folder of data becomes a page.",
+        "[User roles and a guest](/en/ai-workspace-architect/auth-and-roles). Who opens which door.",
+        "[An employee’s headquarters with an AI agent](/en/ai-workspace-architect/ai-workspace-for-teams). Projects, pages and roles for customers."
+      ],
+      "bid": "o0020"
     },
     {
       "kind": "section-faq",
@@ -166,13 +184,13 @@
           "a": "Not for a launch, the panel does everything. For a rare manual repair the main agent helps."
         }
       ],
-      "bid": "o0019"
+      "bid": "o0021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "o0020"
+      "bid": "o0022"
     }
   ]
 }

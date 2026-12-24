@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. The owner and three employees: each has an agent, memory, a bot and projects.",
+      "alt": "Fractera | AI Workspace for Teams: an Agent for Every Employee",
+      "src": "/architecture/ai-agent-for-every-employee.webp",
       "bid": "l0001"
     },
     {
@@ -97,6 +99,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. An employee's request: their agent, the core, the neighbours, the store, your decision.",
+      "alt": "Fractera | What it changes in the work",
+      "src": "/architecture/employee-request-path.webp",
       "bid": "l0010"
     },
     {
@@ -111,7 +115,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "Take the workplace for yourself",
       "bid": "l0013"
     },
     {
@@ -121,7 +125,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of a workplace",
       "bid": "l0015"
     },
     {
@@ -133,6 +137,20 @@
         "The owner of the computer can technically read everything that lies on it. Tell your employees so."
       ],
       "bid": "l0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "l0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A VPS or the computer on your desk](/en/ai-workspace-architect/home-server-vs-vps). Memory, the wall and work at night in one table.",
+        "[Tasks in Telegram from one phrase](/en/ai-workspace-architect/ai-project-management). The agent lays them out by project.",
+        "[Single sign-on for your own domain](/en/ai-workspace-architect/auth-and-roles). Sign in once for every service."
+      ],
+      "bid": "l0018"
     },
     {
       "kind": "section-faq",
@@ -151,13 +169,13 @@
           "a": "Yes, it is an ordinary page of their headquarters with [roles](/en/ai-workspace-architect/auth-and-roles). A separate product with its own people is set up as a new service."
         }
       ],
-      "bid": "l0017"
+      "bid": "l0019"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "l0018"
+      "bid": "l0020"
     }
   ]
 }

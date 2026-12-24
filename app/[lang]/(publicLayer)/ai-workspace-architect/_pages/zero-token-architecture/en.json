@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. The model solves a task the first time, a script runs it from the second time on.",
+      "alt": "Fractera | Zero Token Architecture: Code Runs What Repeats",
+      "src": "/architecture/zero-token-first-model-then-script.webp",
       "bid": "d0001"
     },
     {
@@ -103,6 +105,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. Two bars of reading per month: 3,750,000 tokens and 7,500.",
+      "alt": "Fractera | A worked example",
+      "src": "/architecture/token-cost-two-columns.webp",
       "bid": "d0011"
     },
     {
@@ -122,7 +126,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it",
+      "text": "A starter that runs without a model",
       "bid": "d0015"
     },
     {
@@ -132,7 +136,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the approach",
       "bid": "d0017"
     },
     {
@@ -143,6 +147,20 @@
         "We have not measured the saving for a whole node and give no such number."
       ],
       "bid": "d0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "d0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Running AI agents on your own machine](/en/ai-workspace-architect/run-ai-agents-locally). What sleeps and what is always awake.",
+        "[Long-term AI memory](/en/ai-workspace-architect/ai-agent-memory). Seven layers from a file to a conversation.",
+        "[What a microservice with an AI agent is made of](/en/ai-workspace-architect/microservices-for-ai-agents). What lies in its folder."
+      ],
+      "bid": "d0020"
     },
     {
       "kind": "section-faq",
@@ -161,13 +179,13 @@
           "a": "The agent of your service. You describe the task in words and confirm the result."
         }
       ],
-      "bid": "d0019"
+      "bid": "d0021"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "d0020"
+      "bid": "d0022"
     }
   ]
 }

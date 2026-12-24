@@ -6,6 +6,12 @@ import { blogUi, postOf, postWords, type Post } from '../_libs/posts'
 
 // A post of the blog: one route for every folder ../_pages/<slug>/ (root step 1-3), drawn on its first visit and kept for 5 minutes.
 // The post engine is the element's own `createContentPost` (BlogPosting structured data, the date, the reading time, the hero, the FAQ).
+/** The h2 a widget of the body stands under. */
+function headingOf(body: readonly unknown[], widget: string): string | undefined {
+  const list = body as readonly { kind?: string; text?: string }[], at = list.findIndex((b) => b.kind === widget)
+  return list.slice(0, Math.max(at, 0)).findLast((b) => b.kind === 'text-h2')?.text
+}
+
 function postRoute(post: Post) {
   return createContentPost({
     format: 'blog',
@@ -29,7 +35,7 @@ function postRoute(post: Post) {
         hero: <PostHero meta={post.meta} caption={w.heroCaption} label={blogUi(lang).watch} lang={lang} />,
       }
     },
-    widgets: { 'widget-static-blog-figure': (lang) => <PostFigure figure={postWords(post, lang).figure} /> },
+    widgets: { 'widget-static-blog-figure': (lang) => { const w = postWords(post, lang); return <PostFigure figure={w.figure} heading={headingOf(w.body, 'widget-static-blog-figure') ?? w.title} /> } },
     chrome: (lang, p) => ({
       breadcrumbs: [{ label: blogUi(lang).crumb, href: `/${lang}/blog` }, { label: p.title }],
       backHref: `/${lang}/blog`,

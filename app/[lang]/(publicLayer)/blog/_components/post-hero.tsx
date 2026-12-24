@@ -1,4 +1,5 @@
 // @local — a blog post's hero (root step 1-3): its own video with a cover picture, or a YouTube facade; one route's part
+import { pictureAlt } from '@/lib/picture-alt'
 import { VideoCover } from '@/components/media/video-cover.client'
 import { VideoFacade } from '@/components/media/video-facade.client'
 import { StaticImage } from '@/components/media/static-image.server'
@@ -34,12 +35,12 @@ export function PostHero({ meta, caption, label, lang }: { meta: PostMeta; capti
 }
 
 /** The picture a post names in its words (`figure`) — the body places it with `widget-static-blog-figure`. */
-export function PostFigure({ figure }: { figure?: { src: string; alt: string; caption?: string } }) {
+export function PostFigure({ figure, heading }: { figure?: { src: string; alt: string; caption?: string }; /** the h2 it stands under */ heading: string }) {
   if (!figure) return null
   return (
     <figure data-block="bpf01" className="my-8 flex flex-col gap-3">
       <div data-block="bpf02" className="overflow-hidden rounded-2xl border border-border">
-        <StaticImage src={figure.src} alt={figure.alt} sizes="(max-width: 768px) 100vw, 48rem" className="h-auto w-full" />
+        <StaticImage src={figure.src} alt={pictureAlt(heading)} sizes="(max-width: 768px) 100vw, 48rem" className="h-auto w-full" />
       </div>
       {figure.caption ? <figcaption data-block="bpf03" className="text-center text-sm text-muted-foreground">{figure.caption}</figcaption> : null}
     </figure>

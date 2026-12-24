@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. A page is built once and handed out as many times as needed.",
+      "alt": "Fractera | Next.js Boilerplate for AI Apps: Pages Ready in Advance",
+      "src": "/architecture/nextjs-static-page-built-once.webp",
       "bid": "i0001"
     },
     {
@@ -61,6 +63,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. The frame is ready in advance, private data comes through a door with a lock.",
+      "alt": "Fractera | A private area, where the data is live",
+      "src": "/architecture/private-data-behind-locked-door.webp",
       "bid": "i0011"
     },
     {
@@ -95,7 +99,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Take it for yourself",
+      "text": "The whole Next.js starter project",
       "bid": "i0017"
     },
     {
@@ -105,7 +109,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "The limits of the engine",
       "bid": "i0019"
     },
     {
@@ -116,6 +120,20 @@
         "The first build needs memory: on a computer with 8 GB it takes longer."
       ],
       "bid": "i0020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "i0021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Many services on one computer](/en/ai-workspace-architect/run-ai-agents-locally). Room for a thousand and an honest limit.",
+        "[The saving counted on 50 pages](/en/ai-workspace-architect/zero-token-architecture). 3,750,000 tokens a month against 7,500.",
+        "[Semantic search on your own computer](/en/ai-workspace-architect/knowledge-graph-without-llm). Vectors in 6 to 25 milliseconds."
+      ],
+      "bid": "i0022"
     },
     {
       "kind": "section-faq",
@@ -134,13 +152,13 @@
           "a": "You set the languages yourself. The home page of fractera.ai, for example, came out in nine."
         }
       ],
-      "bid": "i0021"
+      "bid": "i0023"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "i0022"
+      "bid": "i0024"
     }
   ]
 }

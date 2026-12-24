@@ -2,7 +2,7 @@ import { branchChild, wordsIn } from '@/lib/page-tree'
 import { brand } from '@/lib/brand'
 import { fillSite, snippetResponse } from '@/lib/snippet/page-snippet'
 
-// The snippet of the page «Architecture» and of its nested pages (root 1-69): the folder ai-workspace-architect/ takes this address away from [slug]/snippet.png.
+// The snippet of the page «Architecture» (root 1-69), its nested pages have their own (1-70): the folder ai-workspace-architect/ takes this address away from [slug]/snippet.png.
 export const revalidate = 300
 export const dynamicParams = true
 export function generateStaticParams() {

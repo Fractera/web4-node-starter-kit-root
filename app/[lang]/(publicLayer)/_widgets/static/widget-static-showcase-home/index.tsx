@@ -1,4 +1,5 @@
 // @local — the showcase's home (step 3-11): the core's page approved by Roma on 2026-12-12 («Жду публикацию»), served as it was drawn.
+import { pictureAlt } from '@/lib/picture-alt'
 import { preload } from 'react-dom'
 import { brand } from '@/lib/brand'
 import { langOf, partOf, wordsOf } from './say'
@@ -35,6 +36,12 @@ function addressed(html: string, from: number): string {
   return html.replace(/<(header|section|article) class="/g, (_m, tag) => `<${tag} data-block="h${(i++).toString(36).padStart(4, '0')}" class="`)
 }
 
+/** The picture of the first screen is called by the h1 it stands beside (lib/picture-alt.ts; Roma, 1925). */
+function calledByTitle(hero: string): string {
+  const h1 = hero.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '')
+  return h1 ? hero.replace(/(<div class="fm"><img [^>]*?alt=")[^"]*"/, (_m, a) => `${a}${pictureAlt(h1).replace(/"/g, '&quot;')}"`) : hero
+}
+
 export async function ShowcaseHome({ lang }: { lang: string }) {
   const l: Lang = langOf(lang), pics = l === 'ru' ? 'ru' : 'en'
   const part = partOf(l)
@@ -44,7 +51,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
   // The build-time pass (home-html.ts): the hotfix leaves, the film gets its own tag, every picture its blurred placeholder.
   const html = await blurred(filmTag(
-    addressed(noHotfix(part.hero), 100) +
+    addressed(calledByTitle(noHotfix(part.hero)), 100) +
     addressed(part.story, 200) +
     addressed(flipButton(part.library, w.sorts[0], w.newest, w.short).replace('{{CARDS}}', grid).replace('{{ANCHORS}}', anchorsHtml(all.length)).replace('{{PAGER}}', pagerHtml(all.length, part.pager)), 300),
   ))

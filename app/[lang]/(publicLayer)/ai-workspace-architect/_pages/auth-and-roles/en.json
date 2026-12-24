@@ -11,6 +11,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 1. One sign-in service, and around it a site, a shop and a private area that ask it one question.",
+      "alt": "Fractera | Auth and Roles for AI Apps: One Sign-in, 14 Roles",
+      "src": "/architecture/single-sign-on-for-ai-apps.webp",
       "bid": "h0001"
     },
     {
@@ -35,7 +37,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Roles",
+      "text": "14 roles and a guest",
       "bid": "h0006"
     },
     {
@@ -72,6 +74,8 @@
     {
       "kind": "section-figure",
       "caption": "Figure 2. Pages in columns, roles in rows: a dot stands where the door is open.",
+      "alt": "Fractera | 14 roles and a guest",
+      "src": "/architecture/roles-access-matrix.webp",
       "bid": "h0009"
     },
     {
@@ -130,7 +134,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Limits",
+      "text": "What sign-in does not have yet",
       "bid": "h0020"
     },
     {
@@ -142,6 +146,20 @@
         "There was no outside security audit."
       ],
       "bid": "h0021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "h0022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A sandbox for an AI agent](/en/ai-workspace-architect/ai-agent-security). A script of attacks that tests the wall.",
+        "[A site that opens without a database](/en/ai-workspace-architect/nextjs-boilerplate). Pages are built before the request.",
+        "[How a starter joins your services](/en/ai-workspace-architect/ai-microservices-marketplace). One buys it and all of them use it."
+      ],
+      "bid": "h0023"
     },
     {
       "kind": "section-faq",
@@ -160,13 +178,13 @@
           "a": "The roles are ready, and the agent builds such a tie for your process. It helps when everyone has [a workplace of their own](/en/ai-workspace-architect/ai-workspace-for-teams)."
         }
       ],
-      "bid": "h0022"
+      "bid": "h0024"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: these are starters",
       "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
-      "bid": "h0023"
+      "bid": "h0025"
     }
   ]
 }

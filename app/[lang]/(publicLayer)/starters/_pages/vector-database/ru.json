@@ -164,7 +164,7 @@
     },
     {
       "kind": "text-code",
-      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Доставка занимает два дня.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"Сколько ждать посылку?\", \"k\": 3 }",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Доставка занимает два дня.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"Какой срок доставки?\", \"k\": 3 }",
       "bid": "es017"
     },
     {

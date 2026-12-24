@@ -6,19 +6,48 @@
   "brand": "Starters da Fractera",
   "open": "Código aberto, MIT",
   "h1": "Starters de agentes de IA: as peças de que o seu nó é feito",
-  "gold": "Cada parte do nó tem o próprio repositório. Pegue a que quiser.",
-  "lead": "Um starter é um servidor pronto, com um só trabalho e um agente dentro. O principal ele já faz no primeiro dia, e o resto você ensina com palavras simples. Estão todos aqui: o que cada um faz, o que ainda não sabe fazer e onde está o código.",
-  "facts": ["17 starters", "11 serviços vêm de uma vez", "grátis"],
+  "gold": "Dezessete serviços open source independentes, cada um com um contrato HTTP e um agente.",
+  "lead": "Um starter é aqui um serviço independente: repositório, processo, porta, dados e agente Claude Code próprios. Abaixo estão os dezessete: pelo que cada um responde, sobre o que foi construído, onde fica o limite e onde está o código.",
+  "facts": [
+   "17 starters",
+   "11 serviços vêm de uma vez",
+   "grátis"
+  ],
   "get": "Obter a Fractera",
   "code": "Código no GitHub",
   "note": "A placa é um desenho. Vídeo, foto, música, trading e vendas que aparecem nela são exemplos do que você mesmo pode acrescentar."
  },
  "why": {
-  "title": "Por que são tantos",
-  "gold": "Cada um faz um trabalho, e os outros se apoiam nele.",
+  "title": "Por que o nó é dividido em 17 starters",
+  "gold": "Uma responsabilidade por serviço, um contrato entre os serviços.",
   "text": [
-   "Imagine uma confeitaria. Ela precisa reconhecer a cliente, anotar o pedido, guardar a foto do bolo e lembrar no mês que vem que essa pessoa gosta de cereja. São quatro trabalhos diferentes. Se a loja fizer todos sozinha, o seu próximo app vai ter de aprender as mesmas coisas de novo.",
-   "Por isso cada trabalho vive por conta própria, e todos os seus apps o usam ao mesmo tempo. Tire o login, e ninguém entra. Pare o banco de dados, e não há onde anotar um pedido. Sem o núcleo, os serviços nunca ficam sabendo uns dos outros. E quando um deles quebra, você conserta ou troca aquele e deixa o resto em paz."
+   "Em um monólito, cada app novo carrega o próprio login, armazenamento, busca e pagamentos. A Fractera os separa em serviços. Os apps os chamam por HTTP, cada um com a própria chave."
+  ],
+  "points": [
+   [
+    "O código é escrito uma vez.",
+    "Onze serviços comuns trabalham para todos os apps do nó. O décimo app traz só a própria lógica: login, banco de dados, busca e pagamentos já existem."
+   ],
+   [
+    "Uma falha não se espalha.",
+    "Cada serviço tem o próprio processo. O que cai é reiniciado ou revertido sozinho, e os apps que não o chamam continuam funcionando."
+   ],
+   [
+    "O agente fica limitado ao seu serviço.",
+    "Ele muda código só na própria pasta. Bancos, vetores e grafo são separados entre os apps por uma chave HMAC-SHA256, então uma consulta errada estraga os dados de um único app."
+   ],
+   [
+    "A implementação pode ser trocada.",
+    "Um serviço está ligado aos outros só pelo contrato HTTP. O motor muda sem reescrever os apps."
+   ],
+   [
+    "Quatro serviços são obrigatórios.",
+    "O núcleo mantém o registro, o login confere o visitante, o banco guarda os dados e o armazenamento guarda os arquivos. Sem eles o nó não funciona. Os outros são ligados conforme a necessidade."
+   ],
+   [
+    "Ficar parado quase não custa.",
+    "Os agentes dormem por padrão e não gastam tokens. O nó tem lugar para mil serviços; o limite real é a memória do computador."
+   ]
   ],
   "list": "Todos os starters em ordem",
   "still": "Parar a animação"
@@ -29,26 +58,150 @@
   "repo": "repositório",
   "inside": "Um agente Claude Code mora aqui dentro. É um starter, deixe do seu jeito:"
  },
- "groups": {"yours": "O primeiro, o seu", "base": "Alicerce", "keep": "Armazenamento", "think": "Memória e busca", "run": "Controle", "ready": "Produtos prontos", "later": "Esperam a vez", "make": "Para serviços novos"},
- "parts": {
-  "hq": {"name": "QG pessoal", "title": "QG pessoal: o app por onde tudo começa", "gold": "Suas tarefas, sites e projetos em uma janela do Telegram.", "text": "Você escreve uma frase. O QG a divide em tarefas, dá um horário a cada uma e leva até o fim. Ele nasce de um modelo, como todo app que você fizer depois: uma loja, uma página de reservas, um canal com agente. Em uma família ou equipe, cada pessoa pode ter o seu, e ninguém vê ali as tarefas dos outros.", "ask": "Acrescente uma seção para as viagens da família"},
-  "core": {"name": "Núcleo", "title": "O núcleo: conhece cada serviço e instala os novos", "gold": "O agente principal mora aqui, e é com ele que você fala primeiro.", "text": "O núcleo mantém a lista de serviços, cria outros a partir de um modelo, levanta os que caem e apresenta os agentes uns aos outros. A instalação começa por ele, e ele traz os demais starters. Enquanto o núcleo reinicia, os agentes ficam quietos por um instante e os seus sites continuam no ar.", "ask": "Escreva uma skill para você: junte as notícias para mim toda manhã"},
-  "auth": {"name": "Login", "title": "Login: uma só entrada para todos os seus apps", "gold": "A pessoa entra uma vez e é reconhecida em todo lugar.", "text": "O app pergunta quem chegou e o que essa pessoa pode fazer. Recebe um nome e papéis, nunca uma senha. São catorze papéis, mais os visitantes. E-mail com senha funciona na hora; Google e link por e-mail precisam das suas chaves. Ainda não dá para recuperar uma senha esquecida.", "ask": "Acrescente a recuperação de senha por e-mail"},
-  "data": {"name": "Banco de dados", "title": "Banco de dados SQLite: um arquivo separado para cada app", "gold": "Pedidos, clientes e notas ficam no seu disco.", "text": "O app cria as próprias tabelas e trabalha nelas com SQL comum. Ele não consegue abrir o arquivo de um vizinho, porque cada um tem a sua chave. Da internet, o banco nem aparece. Apague um app, e só o arquivo dele vai embora.", "ask": "Toda noite, copie os arquivos dos bancos para o segundo disco"},
-  "storage": {"name": "Arquivos", "title": "Armazenamento de arquivos: fotos, vídeos e papéis em um endereço fixo", "gold": "O link de uma foto ainda vai funcionar no ano que vem.", "text": "Um arquivo de até 200 MB recebe um endereço que nunca muda. Você o deixa público ou privado. O serviço prepara miniaturas, recorta a imagem onde você precisa e guarda do vídeo só os segundos que você quer.", "ask": "Coloque minha marca-d’água nas fotos"},
-  "embeddings": {"name": "Vetores próprios", "title": "Embeddings locais: o sentido de um texto em números", "gold": "Sem chave, e o texto fica no seu computador.", "text": "Um modelo pequeno na sua máquina transforma uma frase em 384 números. É assim que a busca, o grafo e a memória entendem que “entrega” e “levado até a sua porta” falam da mesma coisa. Uma frase curta leva de 6 a 25 milissegundos, em cerca de cinquenta idiomas. Em troca, o modelo ocupa quase um gigabyte de memória.", "ask": "Ponha um modelo que seja melhor em português"},
-  "vectors": {"name": "Vetores", "title": "Busca vetorial: acha o que foi dito com outras palavras", "gold": "Pergunte quanto demora um pacote, e ela acha “entrega em dois dias”.", "text": "Os números feitos ao lado ficam guardados aqui, e é aqui que se acha o que mais se aproxima de uma pergunta. Cada app tem as próprias prateleiras e não pode olhar as dos outros. O que vai nelas é o app que decide.", "ask": "Procure ao mesmo tempo por palavras e pelo sentido"},
-  "graph": {"name": "Grafo", "title": "Grafo LightRAG: quem e o que andam juntos", "gold": "O agente aprende uma ligação uma vez e a segue depois.", "text": "Um fornecedor, a argila dele, a carta sobre um atraso e a pessoa que respondeu: o grafo lembra que é uma história só. Escrever e buscar não precisam de modelo de linguagem, e uma chamada leva uns dois segundos. Quando nada serve, o grafo diz.", "ask": "Aprenda a corrigir e apagar um único fato"},
-  "memory": {"name": "Memória", "title": "Memória profunda: o que você disse e quando", "gold": "Diga “lembre” hoje e “me lembre” daqui a seis meses.", "text": "Uma frase, uma foto, um PDF ou um áudio é lido uma vez e fica com você. A resposta vem com data e fonte. Um lembrete aparece sozinho no chat no minuto que você disse. O que é novo é lido por um modelo da OpenAI ou pelo Claude, então para essa única leitura o registro vai até eles. Ela ainda não sabe esquecer por completo um único registro.", "ask": "Leia as páginas dos links que eu mando"},
-  "config": {"name": "Configurações", "title": "Configurações dos sites: uma tela para todos", "gold": "Mude o menu uma vez, e ele muda em todo lugar.", "text": "Nome, idiomas, menu, rodapé, aviso de cookies e doze chaves ficam em um lugar só. Você salva, e em alguns segundos os sites pegam a mudança sem recompilar. Um app que você separou guarda as próprias configurações.", "ask": "Acrescente o horário de funcionamento e faça todos os sites mostrarem"},
-  "market": {"name": "Marketplace", "title": "Marketplace: veja o que já está pronto antes de construir", "gold": "O agente acha, e você diz sim ou não.", "text": "Falta alguma coisa ao seu nó, então o agente pergunta à loja de starters. O que ele acha espera a sua decisão. Uma cópia basta para todos os seus apps. A prateleira ainda está quase vazia: há um único starter à venda, uma busca na web pelo Exa.", "ask": "Não me mostre nada acima de 20 dólares"},
-  "projects": {"name": "Projetos", "title": "Projetos: uma frase, várias tarefas, cada uma terminada", "gold": "Um lembrete, uma carta e um site a partir de uma mensagem.", "text": "O agente desmonta a mensagem e escolhe um modelo para cada tarefa: um rápido para o lembrete, um forte para o código. Uma tarefa é um cartão com os passos, o resultado e uma conversa própria. A última palavra é sua.", "ask": "Faça um quadro de tarefas para a minha equipe"},
-  "geochron": {"name": "Geochron", "title": "Geochron: um plano do dia que conta os trajetos", "gold": "Um calendário que sabe que você não se teletransporta.", "text": "Tarefas, lugares e pessoas se encontram em uma só linha do dia. O Geochron conta o caminho entre os endereços, junta o que fica na mesma rota e avisa quando dois encontros não cabem. Você pode rearrumar a linha à mão.", "ask": "Conte o caminho de bicicleta"},
-  "design": {"name": "Design", "title": "Design: primeiro veja o site, depois construa", "gold": "Mais de cem estilos prontos, e você pode abrir cada um.", "text": "A mesma página é desenhada por skills de design diferentes, no celular e no computador. Você folheia, escolhe uma aparência, e o seu agente constrói o site assim. O catálogo é aberto e gratuito.", "ask": "Faça minha página neste estilo, mas com as minhas cores"},
-  "stripe": {"name": "Pagamentos", "title": "Pagamentos Stripe: cartões na sua própria conta", "gold": "Qualquer app pode vender, e as chaves ficam em um lugar só.", "text": "O app pede um link de pagamento, o comprador paga na página do Stripe, e o número do cartão nunca chega até você. O serviço fica desligado até você dar as chaves. Ele aceita pagamentos únicos; assinaturas ainda não há. Reembolsos são feitos no próprio Stripe.", "ask": "Acrescente uma assinatura mensal"},
-  "cache": {"name": "Cache rápido", "title": "Cache Redis: o lugar na placa existe, o motor não", "gold": "Para ser sincero, hoje ele não faz nada.", "text": "Curtidas, visualizações e filas são gravadas o tempo todo e aos pedacinhos, e pedem um armazenamento rápido na memória. O lugar, o passaporte e o contrato com o nó estão prontos; o Redis não está ligado. O serviço está desligado e não ocupa nada.", "slot": ["motor", "em breve"], "ask": "Ponha o Valkey e abra portas para contadores"},
-  "native": {"name": "Modelo", "title": "Modelo de serviço: uma base para o que ainda não existe", "gold": "Um gerador de imagens, um envio de e-mails, uma busca: feito uma vez para todos.", "text": "Quando nenhum serviço serve, o núcleo faz um novo a partir desta base. Ela já tem portas para os vizinhos, uma chave para cada um, uma fila para trabalhos longos e um agente Claude Code próprio. Sozinha, a base não faz nada. Para um site ou uma loja há outro modelo, aquele de onde nasceu o seu QG pessoal.", "ask": "Faça um serviço que desenha capas para publicações"}
+ "groups": {
+  "yours": "O primeiro, o seu",
+  "base": "Alicerce",
+  "keep": "Armazenamento",
+  "think": "Memória e busca",
+  "run": "Controle",
+  "ready": "Produtos prontos",
+  "later": "Esperam a vez",
+  "make": "Para serviços novos"
  },
- "store": {"title": "Starters da loja", "gold": "Escritos à parte, com o preço à vista.", "all": "Todos os starters da loja"},
- "final": {"title": "Comece com uma instalação", "text": "Uma instalação traz o núcleo, o QG pessoal e onze serviços. Projetos, Geochron e Design estão ao lado, em repositórios próprios.", "get": "Obter a Fractera", "code": "Código no GitHub"}
+ "parts": {
+  "hq": {
+   "name": "QG pessoal",
+   "title": "QG pessoal: modelo de produto com agente e Mini App",
+   "gold": "Um app web e um Mini App do Telegram com agente próprio.",
+   "text": "Modelo de produto em Next.js 16 e React 19: site público, área privada com papéis, gestão de projetos, pagamentos e um agente Claude Code. O agente divide uma mensagem em tarefas, cada uma com seus passos, prazo e modelo. Todo app seguinte do nó nasce deste modelo. Pode haver vários QGs, e os dados de cada um ficam separados.",
+   "ask": "Acrescente um relatório de receita que só a contabilidade possa abrir"
+  },
+  "core": {
+   "name": "Núcleo",
+   "title": "O núcleo: orquestração de serviços e agentes",
+   "gold": "Registro, orquestração e controle de compilação de todos os serviços.",
+   "text": "O núcleo dá a cada serviço porta, endereço e chave, cria novos a partir de um modelo com versão fixada, reinicia os que caem e encaminha tarefas entre agentes. Uma compilação do núcleo passa por 198 verificações, e uma vermelha a interrompe. Enquanto o núcleo reinicia, os processos dos sites continuam; os agentes param e depois voltam às conversas.",
+   "ask": "Acrescente uma skill a você: um resumo das compilações que falharam, toda manhã"
+  },
+  "auth": {
+   "name": "Login",
+   "title": "Login: acesso único e 14 papéis",
+   "gold": "Um login para todos os apps, sem preço por usuário.",
+   "text": "NextAuth 5 e SQLite. O app passa o cookie do visitante e recebe uma pessoa com papéis, ou 401; o app não tem código de login. 14 papéis, visitantes com limite de frequência, formulários em 82 idiomas. E-mail com senha funciona na hora; Google e entrada por link precisam das suas chaves. Ainda não há recuperação de senha nem segundo fator.",
+   "ask": "Acrescente um segundo fator por TOTP"
+  },
+  "data": {
+   "name": "Banco de dados",
+   "title": "Banco de dados SQLite: isolamento no nível do arquivo",
+   "gold": "Um arquivo SQLite para cada app, SQL por HTTP.",
+   "text": "A chave de um app é calculada como HMAC-SHA256 e abre só o arquivo dele. Comandos que saem do arquivo (ATTACH, VACUUM INTO) são recusados antes do motor. Um pedido do túnel público recebe 404 mesmo com a chave certa. Um backup é uma cópia do arquivo. O limite: o SQLite executa as gravações uma por vez.",
+   "ask": "Faça uma chave só de leitura e uma cópia noturna no segundo disco"
+  },
+  "storage": {
+   "name": "Arquivos",
+   "title": "Armazenamento de arquivos: endereços permanentes e privacidade",
+   "gold": "Arquivos de até 200 MB, privacidade e processamento em um só serviço.",
+   "text": "O endereço de um arquivo não depende da compilação de um app. O dono está nos metadados, e um arquivo privado responde 404 sem a chave dele. Inclui miniaturas e recortes com sharp, um jogo de ícones para um site e corte de vídeo com ffmpeg. Sem cobrança por volume ou tráfego. Existe uma única cópia, no seu disco.",
+   "ask": "Entregue as imagens em WebP e acrescente uma marca-d’água"
+  },
+  "embeddings": {
+   "name": "Vetores próprios",
+   "title": "Embeddings locais: vetores sem uma API externa",
+   "gold": "384 números por texto em 6 a 25 ms, sem chave de API.",
+   "text": "O modelo multilíngue MiniLM-L12 roda localmente com ONNX Runtime, no processador, em cerca de 50 idiomas, com até 256 textos por chamada. Uma única fonte de vetores para busca, grafo e memória torna os resultados comparáveis. Os números coincidem no Linux, no macOS e no Windows. O preço: cerca de 0,8 GB de memória.",
+   "ask": "Conecte um modelo de 768 dimensões e compare a precisão"
+  },
+  "vectors": {
+   "name": "Vetores",
+   "title": "Busca vetorial: pelo sentido, em sqlite-vec",
+   "gold": "Busca semântica em sqlite-vec, com coleções para cada app.",
+   "text": "O app envia texto, e o serviço busca os vetores por conta própria. A busca fica dentro das coleções do app e dá a nota pelo cosseno exato. Se o índice estiver danificado, o serviço passa à leitura completa e diz o motivo em vez de responder vazio. Feito para dezenas de milhares de registros; não medido com milhões.",
+   "ask": "Acrescente busca híbrida: BM25 junto com vetores"
+  },
+  "graph": {
+   "name": "Grafo",
+   "title": "Grafo LightRAG: relações sem chamadas a um LLM",
+   "gold": "LightRAG sem uma única chamada a um modelo de linguagem.",
+   "text": "O agente entrega entidades e relações prontas, e o motor calcula só vetores locais: toda resposta traz llmCalls: 0. O limiar de proximidade foi medido em 21 perguntas: 12 de 12 conhecidas achadas, 9 de 9 alheias devolvidas vazias. O processo vive uns dois segundos por chamada e não ocupa memória no intervalo. Um fato isolado ainda não pode ser apagado.",
+   "ask": "Acrescente a edição e a exclusão de um único fato"
+  },
+  "memory": {
+   "name": "Memória",
+   "title": "Memória de longo prazo dos agentes: quatro armazenamentos, um contrato",
+   "gold": "Uma memória para todos os agentes: resposta com data, fonte e certeza.",
+   "text": "Um registro é distribuído em quatro armazenamentos: linha, vetor, grafo e arquivo original. Um modelo o lê uma vez na entrada, e uma resposta usa no máximo uma chamada. Aceita texto, fotos, PDFs e voz; os lembretes disparam pelo relógio, sem modelo. Para essa leitura, o registro vai à OpenAI ou à Anthropic. Um único registro ainda não pode ser esquecido por completo.",
+   "ask": "Leia as páginas dos links e guarde os fatos com a fonte"
+  },
+  "config": {
+   "name": "Configurações",
+   "title": "Configurações dos sites: por sinal, sem compilar",
+   "gold": "A configuração de todos os sites do nó, sem recompilar.",
+   "text": "Três conjuntos, APP, PLATFORM e DESIGN, doze chaves e um número de versão. O site recebe um sinal e pega a mudança em segundos; com o serviço desligado, funciona com a própria cópia. As suas mudanças ficam separadas dos valores padrão e sobrevivem às atualizações. Os agentes leem os mesmos dados por MCP. Não há grupos de usuários nem liberação por porcentagem.",
+   "ask": "Acrescente um histórico de versões e a volta a qualquer uma delas"
+  },
+  "market": {
+   "name": "Marketplace",
+   "title": "Marketplace: um serviço pronto em vez de um novo desenvolvimento",
+   "gold": "Procurar um serviço pronto antes que o agente escreva o dele.",
+   "text": "O agente descreve a tarefa em palavras e recebe os starters adequados, com motivo e preço. Ele não pode comprar sem a confirmação de uma pessoa. Um serviço é instalado uma vez por nó e atende todos os apps, e o código fica com você. O catálogo acabou de abrir: há um starter à venda, uma busca na web pelo Exa.",
+   "ask": "Exija uma segunda aprovação em compras acima de 100 dólares"
+  },
+  "projects": {
+   "name": "Projetos",
+   "title": "Projetos: decomposição de tarefas e escolha do modelo",
+   "gold": "Uma mensagem vira tarefas independentes, cada uma com o modelo adequado.",
+   "text": "O agente extrai as tarefas da mensagem e dá a cada uma um modelo conforme a dificuldade: Haiku, Sonnet ou Opus. Cada tarefa tem passos, prazo, resultado e uma conversa separada, então os contextos não se misturam. Ações irreversíveis esperam a sua confirmação.",
+   "ask": "Acrescente um quadro da equipe com responsáveis e prazos"
+  },
+  "geochron": {
+   "name": "Geochron",
+   "title": "Geochron: planejamento por tempo e rota",
+   "gold": "Planejamento do dia que inclui o tempo de deslocamento.",
+   "text": "Tarefas, lugares e pessoas são reunidos em uma só linha do tempo. O Geochron calcula a rota entre endereços, agrupa o que fica no mesmo caminho e encontra compromissos incompatíveis no horário. A ordem pode ser mudada à mão.",
+   "ask": "Calcule rotas de bicicleta e de transporte público"
+  },
+  "design": {
+   "name": "Design",
+   "title": "Design: escolher uma skill pelo resultado pronto",
+   "gold": "Mais de cem skills de design para o Claude Code, cada uma com uma página no ar.",
+   "text": "A mesma página é construída com skills diferentes, para celular e computador. Você compara um resultado pronto, e não uma descrição, e aprova uma skill. As cores, fontes e espaços dela viram os tokens do site, e com eles o agente constrói as outras páginas. O catálogo é aberto e gratuito.",
+   "ask": "Faça minha página com esta skill nas cores da nossa marca"
+  },
+  "stripe": {
+   "name": "Pagamentos",
+   "title": "Pagamentos Stripe: as chaves em um só serviço",
+   "gold": "Um serviço guarda as chaves do Stripe, e os apps nunca as veem.",
+   "text": "O app passa o valor e o número do pedido e recebe um link do Stripe Checkout. Os webhooks são conferidos pela assinatura, e um evento repetido não é anotado duas vezes. O dinheiro vai para a sua conta Stripe, a Fractera não cobra taxa, e os dados do cartão não chegam ao nó. Só pagamentos únicos: sem assinaturas, sem Stripe Connect, sem cálculo de impostos.",
+   "ask": "Acrescente assinaturas e um recibo por e-mail depois do pagamento"
+  },
+  "cache": {
+   "name": "Cache rápido",
+   "title": "Cache Redis: contrato pronto, motor no plano",
+   "gold": "O contrato e o lugar no nó estão prontos; o motor não está ligado.",
+   "text": "O serviço é destinado a contadores e filas: juntar gravações pequenas na memória e entregar os totais ao banco em lotes. Hoje estão prontos o passaporte, o contrato e a chave liga e desliga. O Redis, ou o compatível Valkey, ainda não está ligado; o serviço está desligado e não usa recursos.",
+   "slot": [
+    "motor",
+    "em breve"
+   ],
+   "ask": "Conecte o Valkey e abra portas para contadores"
+  },
+  "native": {
+   "name": "Modelo",
+   "title": "Modelo de serviço: a base de uma ferramenta comum",
+   "gold": "Um modelo de serviço comum: portas, chaves, fila de trabalhos e agente.",
+   "text": "Quem chama é reconhecido pela chave, e não pelas palavras do pedido. Um provedor pago é chamado com a chave do app que pediu. Um trabalho com a mesma chave é executado uma vez e sobrevive a um reinício. Mais de cinquenta verificações rodam antes de compilar. Sozinho, o modelo não faz trabalho nenhum; para sites e produtos há outro, do qual foi feito o QG pessoal.",
+   "ask": "Construa um gerador de capas que use a chave de cada app"
+  }
+ },
+ "store": {
+  "title": "Starters da loja",
+  "gold": "Escritos à parte, com o preço à vista.",
+  "all": "Todos os starters da loja"
+ },
+ "final": {
+  "title": "Comece com uma instalação",
+  "text": "Uma instalação põe no ar o núcleo, o QG pessoal e onze serviços no seu computador ou servidor. Projetos, Geochron e Design são instalados dos próprios repositórios.",
+  "get": "Obter a Fractera",
+  "code": "Código no GitHub"
+ }
 }

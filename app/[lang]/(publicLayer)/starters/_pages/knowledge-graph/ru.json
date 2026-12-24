@@ -159,7 +159,7 @@
     },
     {
       "kind": "text-code",
-      "text": "POST /api/graph-query\n{ \"query\": \"Почему опаздывает глина?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"глина\"], \"hl_keywords\": [\"поставка\"],\n  \"threshold\": 0.5 }",
+      "text": "POST /api/graph-query\n{ \"query\": \"Какие сервисы зависят от API авторизации?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"API авторизации\"], \"hl_keywords\": [\"зависимость\"],\n  \"threshold\": 0.5 }",
       "bid": "fs017"
     },
     {

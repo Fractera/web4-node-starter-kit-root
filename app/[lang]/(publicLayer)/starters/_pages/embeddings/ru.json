@@ -149,7 +149,7 @@
     },
     {
       "kind": "text-code",
-      "text": "POST /api/embed\n{ \"texts\": [\"Где моя посылка?\", \"Where is my parcel?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "text": "POST /api/embed\n{ \"texts\": [\"Как сменить ключ API?\", \"How do I rotate an API key?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
       "bid": "ds017"
     },
     {

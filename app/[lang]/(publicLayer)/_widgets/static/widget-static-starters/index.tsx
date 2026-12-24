@@ -25,6 +25,7 @@ function Why({ w }: { w: StartersHubWords }) {
           <H2 data-block="su013" className={cn("font-sans", home.h2)}>{w.why.title}</H2>
           <p data-block="su014" className={home.goldLine}>{w.why.gold}</p>
           {w.why.text.map((t) => <P data-block="su015" key={t} className={s.body}>{t}</P>)}
+          <ul data-block="su023" className={s.points}>{w.why.points.map(([lead, rest]) => <li data-block="su024" key={lead}><strong>{lead}</strong> {rest}</li>)}</ul>
         </div>
         <nav data-block="su016" aria-labelledby="starters-list">
           <H3 data-block="su017" id="starters-list" className={s.listName}>{w.why.list}</H3>

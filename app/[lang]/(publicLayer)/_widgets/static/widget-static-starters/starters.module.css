@@ -5,6 +5,9 @@
 /* why there are so many */
 .why { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 72px); align-items: start; }
 .body { margin: 0 0 1rem; font-family: inherit; font-size: 1.0938rem; line-height: 1.62; font-weight: 350; color: var(--tx); text-wrap: pretty; }
+.points { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; font-size: 1.0313rem; line-height: 1.55; font-weight: 350; color: var(--tx); }
+.points li { padding-top: 0.7rem; border-top: 1px solid var(--line); text-wrap: pretty; }
+.points strong { font-weight: 640; color: #fff; }
 .listName { margin: 0 0 0.75rem; font-family: inherit; font-size: 1.03rem; font-weight: 640; letter-spacing: 0; color: #fff; }
 .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .list a { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; border-top: 1px solid var(--line); font-size: 1.0313rem; font-weight: 560; color: #fff; text-decoration: none; }

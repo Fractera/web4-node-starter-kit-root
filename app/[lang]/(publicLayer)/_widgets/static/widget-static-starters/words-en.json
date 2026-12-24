@@ -6,8 +6,8 @@
   "brand": "Fractera starters",
   "open": "Open source, MIT",
   "h1": "AI agent starters: the parts your node is built from",
-  "gold": "Every part of the node has a repository of its own. Take any.",
-  "lead": "A starter is a ready server with one job and an agent inside. It can do the main thing from the first day, and you teach it the rest in plain words. They are all here: what each one does, what it cannot do yet and where its code is.",
+  "gold": "Seventeen independent open source services, each with an HTTP contract and an agent inside.",
+  "lead": "A starter here is an independent service: its own repository, process, port, data and Claude Code agent. All seventeen are below: what each is responsible for, what it is built on, where its limit is and where the code lies.",
   "facts": [
    "17 starters",
    "11 services come at once",
@@ -18,11 +18,36 @@
   "note": "The board is a drawing. Video, photo, music, trading and sales on it are examples of what you can add yourself."
  },
  "why": {
-  "title": "Why there are so many",
-  "gold": "Each does one job, and the others stand on it.",
+  "title": "Why the node is split into 17 starters",
+  "gold": "One responsibility per service, one contract between services.",
   "text": [
-   "Picture a cake shop. It has to recognise the customer, write down the order, keep a photo of the cake and remember next month that this person likes cherries. Those are four different jobs. If the shop does them all itself, your next app has to be taught the same things again.",
-   "So each job lives on its own, and all your apps use it at once. Take away the sign-in and nobody gets in. Stop the database and there is nowhere to write an order. Without the core the services never learn about each other. And when one of them breaks, you repair or replace that one and leave the rest alone."
+   "In a monolith every new app carries its own sign-in, storage, search and payments. Fractera moves them into separate services. Apps call them over HTTP, each with a key of its own."
+  ],
+  "points": [
+   [
+    "The code is written once.",
+    "Eleven shared services work for every app of the node. The tenth app adds only its own logic: sign-in, database, search and payments are already there."
+   ],
+   [
+    "A failure stays local.",
+    "Every service has its own process. A failed one is restarted or rolled back alone, and the apps that do not call it keep running."
+   ],
+   [
+    "An agent is confined to its service.",
+    "It changes code only in its own folder. Databases, vectors and the graph are separated between apps by an HMAC-SHA256 key, so a wrong query damages the data of one app."
+   ],
+   [
+    "An implementation can be replaced.",
+    "A service is tied to the others only by its HTTP contract. The engine changes without rewriting the apps."
+   ],
+   [
+    "Four services are required.",
+    "The core keeps the registry, sign-in checks the visitor, the database holds the records, the file storage holds the files. Without them the node does not work. The rest are switched on as needed."
+   ],
+   [
+    "Idle time costs almost nothing.",
+    "Agents sleep by default and spend no tokens. The node has room for a thousand services; the real limit is the memory of the computer."
+   ]
   ],
   "list": "All the starters in order",
   "still": "Stop the animation"
@@ -44,23 +69,129 @@
   "make": "For new services"
  },
  "parts": {
-  "hq": {"name": "Personal HQ", "title": "Personal HQ: the app everything begins with", "gold": "Your matters, sites and projects in one Telegram window.", "text": "You write one sentence. The HQ sorts it into matters, gives each a time and sees it through. It is born from a template, like every app you make after it: a shop, a booking page, a channel with an agent. Each person in a family or a team can have an HQ, and nobody sees another person's matters in it.", "ask": "Add a section for family trips"},
-  "core": {"name": "Core", "title": "The core: it knows every service and installs new ones", "gold": "The main agent lives here, and you talk to it first.", "text": "The core keeps the list of services, creates new ones from a template, restarts those that fall and introduces their agents to each other. Installation begins with it, and it brings the other starters along. While the core restarts, the agents go quiet for a moment and your sites keep working.", "ask": "Write yourself a skill: gather the news for me every morning"},
-  "auth": {"name": "Sign-in", "title": "Sign-in: one login for all your apps", "gold": "A person signs in once and is recognised everywhere.", "text": "An app asks who came and what they may do. It gets back a name and roles, never a password. There are fourteen roles, and guests too. E-mail with a password works at once; Google and a link by e-mail need your keys. A forgotten password cannot be recovered yet.", "ask": "Add password recovery by e-mail"},
-  "data": {"name": "Database", "title": "SQLite database: a separate file for each app", "gold": "Orders, customers and notes stay on your disk.", "text": "An app creates its own tables and works with them in plain SQL. It cannot open a neighbour's file, because each has its own key. From the internet the database is not visible at all. Delete an app, and only its file goes.", "ask": "Copy the database files to the second disk every night"},
-  "storage": {"name": "Files", "title": "File storage: photos, videos and papers at a lasting address", "gold": "The link to a picture will still work next year.", "text": "A file of up to 200 MB gets an address that never changes. You make it public or private. The service prepares thumbnails, crops a picture where you need it and keeps only the seconds you want from a video.", "ask": "Put my watermark on the photos"},
-  "embeddings": {"name": "Own vectors", "title": "Local embeddings: the meaning of a text in numbers", "gold": "No key needed, and the text stays on your computer.", "text": "A small model on your machine turns a phrase into 384 numbers. That is how search, the graph and the memory understand that \"delivery\" and \"brought to your door\" are about one thing. A short phrase takes 6 to 25 milliseconds, in about fifty languages. In return the model holds almost a gigabyte of memory.", "ask": "Put in a model that is better at Portuguese"},
-  "vectors": {"name": "Vectors", "title": "Vector search: finds what was said in other words", "gold": "Ask how long a parcel takes and it finds \"delivery in two days\".", "text": "The numbers made next door are kept here, and here the closest match to a question is found. Every app has its own shelves and cannot look at anyone else's. What goes on them is up to the app.", "ask": "Search by words and by meaning at once"},
-  "graph": {"name": "Graph", "title": "LightRAG graph: who and what belong together", "gold": "The agent learns a link once and follows it later.", "text": "A supplier, their clay, the letter about a delay and the person who answered it: the graph remembers that this is one story. Writing and searching need no language model, and one call takes about two seconds. When nothing fits, the graph says so.", "ask": "Learn to correct and delete one fact"},
-  "memory": {"name": "Memory", "title": "Deep memory: what you said, and when", "gold": "Say \"remember\" today and \"remind me\" in half a year.", "text": "A phrase, a photo, a PDF or a voice note is read once and stays with you. The answer comes with its date and source. A reminder appears in the chat by itself at the minute you named. New things are read by an OpenAI or Claude model, so an entry travels to them for that one reading. It cannot yet forget a single entry completely.", "ask": "Read the pages behind the links I send"},
-  "config": {"name": "Settings", "title": "Site settings: one screen for all your sites", "gold": "Change the menu once and it changes everywhere.", "text": "The name, languages, menu, footer, cookie banner and twelve switches sit in one place. You save, and in a few seconds the sites pick up the change without a rebuild. An app you made separate keeps settings of its own.", "ask": "Add opening hours and let every site show them"},
-  "market": {"name": "Marketplace", "title": "Marketplace: look at what is ready before you build", "gold": "The agent finds, and you say yes or no.", "text": "Your node lacks something, so the agent asks the store of starters. What it finds waits for your decision. One copy is enough for all your apps. The shelf is almost empty for now: a single starter is on sale, a web search on Exa.", "ask": "Show me nothing dearer than 20 dollars"},
-  "projects": {"name": "Projects", "title": "Projects: one phrase, several matters, each finished", "gold": "A reminder, a letter and a site from one message.", "text": "The agent takes a message apart and picks a model for each matter: a quick one for a reminder, a strong one for code. A matter is a card with its steps, its result and its own conversation. The last word is yours.", "ask": "Make a board of matters for my team"},
-  "geochron": {"name": "Geochron", "title": "Geochron: a day plan that counts the travel", "gold": "A calendar that knows you cannot teleport.", "text": "Matters, places and people come together on one line of the day. Geochron counts the road between addresses, puts errands on the same way together and warns you when two meetings do not fit. You can rearrange the line by hand.", "ask": "Count the road by bicycle"},
-  "design": {"name": "Design", "title": "Design: see the site first, then build it", "gold": "More than a hundred ready styles, and you can open each one.", "text": "The same page is drawn by different design skills, on a phone and on a computer. You leaf through them, choose a look, and your agent builds your site in it. The catalogue is open and free.", "ask": "Build my page in this style, but in my colours"},
-  "stripe": {"name": "Payments", "title": "Stripe payments: cards through your own account", "gold": "Any app can sell, and the keys lie in one place.", "text": "An app asks for a payment link, the buyer pays on Stripe's page, and the card number never reaches you. The service stays switched off until you give it your keys. It takes one-time payments; there are no subscriptions yet. Refunds are made in Stripe itself.", "ask": "Add a monthly subscription"},
-  "cache": {"name": "Fast cache", "title": "Redis cache: the place on the board is there, the engine is not", "gold": "To be honest, today it does nothing.", "text": "Likes, views and queues are written often and in small bits, and they want a quick store in memory. The place, the passport and the contract with the node are ready; Redis itself is not connected. The service is switched off and takes up nothing.", "slot": ["engine", "to come"], "ask": "Put in Valkey and open doors for counters"},
-  "native": {"name": "Template", "title": "Service template: a blank for what does not exist yet", "gold": "A picture generator, a mailing, a search: made once for everybody.", "text": "When no service fits, the core makes a new one from this blank. It already has doors for neighbours, a key for each of them, a queue for long jobs and a Claude Code agent of its own. By itself the blank does nothing. For a site or a shop there is another template, the one your Personal HQ was born from.", "ask": "Make a service that draws covers for posts"}
+  "hq": {
+   "name": "Personal HQ",
+   "title": "Personal HQ: a product template with an agent and a Mini App",
+   "gold": "A web app and a Telegram Mini App with an agent of its own.",
+   "text": "A product template on Next.js 16 and React 19: a public site, a private area with roles, project management, payments and a Claude Code agent. The agent splits one message into matters, each with its steps, time and model. Every next app of the node is born from this template. There can be several HQs, and the data of each is separate.",
+   "ask": "Add a revenue report that only the accountant can open"
+  },
+  "core": {
+   "name": "Core",
+   "title": "The core: orchestration of services and agents",
+   "gold": "Registry, orchestration and build control for every service.",
+   "text": "The core gives a service its port, address and key, creates new ones from a template at a pinned version, restarts those that fail and routes tasks between agents. A build of the core passes 198 checks, and one red check stops it. While the core restarts, the site processes keep running; the agents stop and then return to their conversations.",
+   "ask": "Add a skill: a summary of failed builds every morning"
+  },
+  "auth": {
+   "name": "Sign-in",
+   "title": "Sign-in: single sign-on and 14 roles",
+   "gold": "One sign-in for all apps, with no price per user.",
+   "text": "NextAuth 5 and SQLite. An app passes the visitor's cookie and gets a person with roles, or 401; the app itself holds no login code. 14 roles, rate-limited guests, forms in 82 languages. E-mail with a password works at once, Google and sign-in by link need your keys. There is no password recovery and no second factor yet.",
+   "ask": "Add a second factor by TOTP"
+  },
+  "data": {
+   "name": "Database",
+   "title": "SQLite database: isolation at the level of a file",
+   "gold": "A separate SQLite file for each app, SQL over HTTP.",
+   "text": "The key of an app is computed as HMAC-SHA256 and opens only its own file. Commands that lead out of the file (ATTACH, VACUUM INTO) are refused before the engine. A request from the public tunnel gets 404 even with the right key. A backup is a copy of the file. The limit: SQLite runs writes one at a time.",
+   "ask": "Make a read-only key and a nightly copy to the second disk"
+  },
+  "storage": {
+   "name": "Files",
+   "title": "File storage: permanent addresses and privacy",
+   "gold": "Files up to 200 MB, privacy and processing in one service.",
+   "text": "The address of a file does not depend on the build of an app. The owner is written in the metadata, and a private file answers 404 without the owner's key. Inside: thumbnails and crops on sharp, an icon set for a site, video trimming through ffmpeg. No charge for volume or traffic. There is one copy of a file, on your disk.",
+   "ask": "Serve images as WebP and add a watermark"
+  },
+  "embeddings": {
+   "name": "Own vectors",
+   "title": "Local embeddings: vectors without an external API",
+   "gold": "384 numbers per text in 6 to 25 ms, without an API key.",
+   "text": "The multilingual MiniLM-L12 model runs locally through ONNX Runtime, on the processor, in about 50 languages, up to 256 texts a call. One source of vectors for search, graph and memory makes their results comparable. The numbers match on Linux, macOS and Windows. The price is about 0.8 GB of memory.",
+   "ask": "Connect a 768-dimension model and compare the accuracy"
+  },
+  "vectors": {
+   "name": "Vectors",
+   "title": "Vector search: retrieval by meaning on sqlite-vec",
+   "gold": "Semantic search on sqlite-vec, with collections for each app.",
+   "text": "An app sends text, and the service gets the vectors itself. Search stays inside the app's own collection and scores by exact cosine. If the index is damaged, the service falls back to a full pass and names the reason instead of returning an empty answer. Built for tens of thousands of records, not measured on millions.",
+   "ask": "Add hybrid search: BM25 together with vectors"
+  },
+  "graph": {
+   "name": "Graph",
+   "title": "LightRAG graph: relations without LLM calls",
+   "gold": "LightRAG without a single language model call.",
+   "text": "The agent hands over ready entities and relations, and the engine computes only local vectors: every answer carries llmCalls: 0. The closeness threshold was measured on 21 questions: 12 of 12 known ones were found, 9 of 9 unrelated ones came back empty. The process lives about two seconds per call and holds no memory between calls. A single fact cannot be deleted yet.",
+   "ask": "Add editing and deletion of a single fact"
+  },
+  "memory": {
+   "name": "Memory",
+   "title": "Long-term memory of agents: four stores, one contract",
+   "gold": "One memory for all agents: answers with date, source and certainty.",
+   "text": "An entry is laid out over four stores: a row, a vector, the graph and the original file. A model reads it once on the way in, and an answer takes one call at most. It accepts text, photos, PDFs and voice; reminders fire by the clock with no model. For that reading an entry goes to OpenAI or Anthropic. One entry cannot be forgotten completely yet.",
+   "ask": "Read the pages behind links and keep the facts with their source"
+  },
+  "config": {
+   "name": "Settings",
+   "title": "Site settings: configuration by signal, without a build",
+   "gold": "Configuration of every site on the node, with no rebuild.",
+   "text": "Three sets, APP, PLATFORM and DESIGN, twelve switches and a version number. A site gets a signal and takes the change within seconds; with the service off it runs on its own copy. The owner's edits are kept apart from the defaults and survive updates. Agents read the same data over MCP. There are no user groups and no percentage rollout.",
+   "ask": "Add a version history and a rollback to any version"
+  },
+  "market": {
+   "name": "Marketplace",
+   "title": "Marketplace: a ready service instead of new development",
+   "gold": "A search for a ready service before the agent writes its own.",
+   "text": "The agent describes the task in words and gets matching starters with a reason and a price. It cannot buy without a person's confirmation. A service is installed once per node and serves every app, and the code stays with you. The catalogue has just opened: one starter is on sale, web search on Exa.",
+   "ask": "Require a second approval for purchases over 100 dollars"
+  },
+  "projects": {
+   "name": "Projects",
+   "title": "Projects: task decomposition and model selection",
+   "gold": "One message becomes independent matters, each with a fitting model.",
+   "text": "The agent extracts the matters from a message and assigns each a model by difficulty: Haiku, Sonnet or Opus. A matter has its own steps, deadline, result and a separate conversation, so contexts do not mix. Irreversible actions wait for your confirmation.",
+   "ask": "Add a team board with owners and deadlines"
+  },
+  "geochron": {
+   "name": "Geochron",
+   "title": "Geochron: planning by time and route",
+   "gold": "Day planning that includes travel time.",
+   "text": "Matters, places and people are brought into one timeline. Geochron calculates the route between addresses, groups errands along the same way and finds meetings that cannot both be kept. The order can be changed by hand.",
+   "ask": "Calculate routes for a bicycle and public transport"
+  },
+  "design": {
+   "name": "Design",
+   "title": "Design: choose a skill by its finished result",
+   "gold": "More than a hundred design skills for Claude Code, each with a live page.",
+   "text": "The same page is built by different skills, for a phone and for a computer. You compare a finished result instead of a description and approve a skill. Its colours, fonts and spacing become the tokens of the site, and the agent builds the other pages from them. The catalogue is open and free.",
+   "ask": "Build my page with this skill in our brand colours"
+  },
+  "stripe": {
+   "name": "Payments",
+   "title": "Stripe payments: the keys in one service",
+   "gold": "One service holds the Stripe keys, and apps never see them.",
+   "text": "An app passes an amount and an order number and gets a Stripe Checkout link. Webhooks are verified by signature, and a repeated event is not recorded twice. The money goes to your Stripe account, Fractera takes no fee, and card data never reaches the node. One-time payments only: no subscriptions, no Stripe Connect, no tax calculation.",
+   "ask": "Add subscriptions and a receipt by e-mail after payment"
+  },
+  "cache": {
+   "name": "Fast cache",
+   "title": "Redis cache: the contract is ready, the engine is planned",
+   "gold": "The contract and the place in the node are ready, the engine is not connected.",
+   "text": "The service is meant for counters and queues: to collect small writes in memory and hand totals to the database in batches. Built today: the passport, the contract and the switch. Redis, or the compatible Valkey, is not connected yet; the service is off and takes no resources.",
+   "slot": [
+    "engine",
+    "to come"
+   ],
+   "ask": "Connect Valkey and open doors for counters"
+  },
+  "native": {
+   "name": "Template",
+   "title": "Service template: the base of a shared tool",
+   "gold": "A template for a shared service: doors, keys, a job queue and an agent.",
+   "text": "The caller is identified by its key and not by the words of the request. A paid provider is called with the key of the app that asked. A job with the same key runs once and survives a restart. More than fifty checks run before a build. By itself the template does no work; sites and products have another one, from which the Personal HQ was made.",
+   "ask": "Build a cover generator that uses the key of each app"
+  }
  },
  "store": {
   "title": "Starters from the store",
@@ -69,7 +200,7 @@
  },
  "final": {
   "title": "Begin with one installation",
-  "text": "One installation brings the core, the Personal HQ and eleven services. Projects, Geochron and Design are next to them, in repositories of their own.",
+  "text": "One installation deploys the core, the Personal HQ and eleven services on your computer or server. Projects, Geochron and Design are installed from repositories of their own.",
   "get": "Get Fractera",
   "code": "Code on GitHub"
  }

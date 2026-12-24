@@ -159,7 +159,7 @@
     },
     {
       "kind": "text-code",
-      "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
+      "text": "POST /api/graph-query\n{ \"query\": \"Which services depend on the sign-in API?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"sign-in API\"], \"hl_keywords\": [\"dependency\"],\n  \"threshold\": 0.5 }",
       "bid": "fs017"
     },
     {

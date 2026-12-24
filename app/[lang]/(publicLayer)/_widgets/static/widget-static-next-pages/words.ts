@@ -18,6 +18,20 @@ const LINKS: Record<string, Links> = {
   zh: { projects: "智能体如何推进你的项目", geochron: "会计算路程的 AI 日程规划", design: "Claude Code 设计技能", duet: "Claude Duet 替代方案详解" },
 }
 
+/** The page of the architecture (Roma to the core, 1751, 1785): the line under the home's screen of the same name, and its name in the trail of the site. */
+const ARCHITECTURE: Record<string, { link: string; name: string }> = {
+  en: { link: "Self-hosted AI agent architecture, part by part", name: "Architecture" },
+  ru: { link: "Архитектура ИИ-агентов по частям", name: "Архитектура" },
+  de: { link: "Die Architektur der KI-Agenten, Teil für Teil", name: "Architektur" },
+  es: { link: "La arquitectura de los agentes de IA, parte por parte", name: "Arquitectura" },
+  fr: { link: "L’architecture des agents IA, partie par partie", name: "Architecture" },
+  it: { link: "L’architettura degli agenti IA, parte per parte", name: "Architettura" },
+  pt: { link: "A arquitetura dos agentes de IA, parte por parte", name: "Arquitetura" },
+  tr: { link: "Yapay zekâ ajanlarının mimarisi, parça parça", name: "Mimari" },
+  zh: { link: "逐层了解 AI 智能体架构", name: "架构" },
+}
+export const architectureWords = (lang: string) => ARCHITECTURE[lang] ?? ARCHITECTURE.en
+
 export const linkWords = (lang: string): Links => LINKS[lang] ?? LINKS.en
 
 type Card = { name: string; title: string; text: string }

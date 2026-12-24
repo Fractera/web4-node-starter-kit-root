@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Architecture } from './static/widget-static-architecture'
 import { HelloAgentic } from './static/widget-static-hello-agentic'
 import { PolicyAnalytics } from './static/widget-static-policy-analytics'
 import { ReferenceTitle } from './static/widget-static-reference-title'
@@ -23,5 +24,7 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   // 1-61 (Roma to the core, Telegram 1715): the homes of the sites Projects, Geochron and Design as pages of this one, each with its links to the others.
   'widget-static-fractera-projects': (lang) => <><FracteraProjects lang={lang} /><NextPages lang={lang} current="projects" /></>,
   'widget-static-geochron': (lang) => <><Geochron lang={lang} /><NextPages lang={lang} current="geochron" /></>,
+  // Roma to the core, Telegram 1751, 1780 (2026-12-24): the architecture, part by part.
+  'widget-static-architecture': (lang) => <><Architecture lang={lang} /><NextPages lang={lang} current="architecture" /></>,
   'widget-static-showcase-home': (lang) => <><ShowcaseHome lang={lang} /><NextPages lang={lang} current="design" /></>,
 }

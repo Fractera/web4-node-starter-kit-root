@@ -1,0 +1,233 @@
+{
+ "hero": {
+  "brand": "Fractera architecture",
+  "open": "Open source, MIT",
+  "h1": "Self-hosted AI agent architecture: what stands under the chat",
+  "gold": "Every microservice here is a starter: take it, run it, make it your own.",
+  "lead": "The chat in Telegram is only the way in. Under it runs a node: a core, separate servers with agents of their own, memory, a graph, sign-in with roles. All of it stands on your computer or your server, and you can open any part and read its code.",
+  "facts": [
+   "1.19 million lines of code",
+   "about 280,000 of them distinct",
+   "one developer, under a year",
+   "198 steps before a core build"
+  ],
+  "get": "Get Fractera",
+  "code": "Code on GitHub",
+  "note": "The code numbers come from the project's README. The steps were counted in the core's package.json on 24 December 2026."
+ },
+ "labels": {
+  "how": "How it is built",
+  "check": "Check it yourself",
+  "take": "Take it",
+  "limit": "Limit",
+  "more": "Read more"
+ },
+ "sections": {
+  "microservices": {
+   "kicker": "Foundation",
+   "title": "Microservices for AI agents: a separate server for every solution",
+   "gold": "A site, a shop, a search or a memory each lives in a house of its own.",
+   "how": "A microservice has its own folder, repository, process, version history and agent. Services call each other through published doors and never enter someone else's code or tables. When one goes down, a watcher notices the silent door and restarts it without a model, while the others keep answering.",
+   "check": "The registry names every service, its repository and its pinned version.",
+   "take": "A clean service template: Next.js, sign-in, the agent and the checks are already inside.",
+   "limit": "Sign-in, the database and the files are shared. If the database stops, everyone feels it."
+  },
+  "orchestrator": {
+   "kicker": "Core",
+   "title": "AI agent orchestrator: the core holds one standard",
+   "gold": "It connects the services, and code guards the standard.",
+   "how": "The core keeps the registry, creates services from a template, installs ready ones and introduces their agents to each other. Before each of its builds 198 steps run: checks, tests and file preparation. A red check stops the build, and there is no talking it round.",
+   "check": "The prebuild line in package.json: every step in order.",
+   "take": "The core itself: the registry, the panel, the rules and the main agent.",
+   "limit": "When the core restarts, the agents stop with it and come back afterwards. The sites keep working."
+  },
+  "claude": {
+   "kicker": "Agent",
+   "title": "A Claude Code agent inside every service",
+   "gold": "Each has its own conversation, memory and instruction.",
+   "how": "An agent's instruction has two parts. The first is the same for all and sealed: an edit that bypasses the seal fails the build. The agent writes the second part itself, for its own job. Related services understand each other this way and still grow different skills.",
+   "check": "The script that compares the seal of the instruction.",
+   "take": "A ready agent with its skills, inside the service template.",
+   "limit": "An agent changes its instruction only after you agree, at most three edits per review."
+  },
+  "zero": {
+   "kicker": "Economics",
+   "title": "Zero token architecture: code runs what repeats",
+   "gold": "The model solves the task once, then a program repeats it.",
+   "how": "When work comes back, the agent offers to turn it into a script, a door or an entry in the schedule. Two agents agree on an API once, and from then on their services call each other directly. Kelsey Hightower named this approach zero token architecture.",
+   "check": "The rule by which the agent makes the offer.",
+   "take": "The template of a utility service: the door, the key and the sign-in check are written.",
+   "limit": "A script appears after your yes. The node rewrites nothing on its own."
+  },
+  "models": {
+   "kicker": "Models",
+   "title": "Which AI model for which task",
+   "gold": "The expensive model writes code, the cheap one reminds you of a meeting.",
+   "how": "The model follows the work. Opus writes code and leads the build, Sonnet writes texts and runs working processes, Haiku does simple actions. Voice and translation go through OpenAI with your key. A small model on your own machine counts the vectors, with no key.",
+   "check": "The table of models by kind of work, right in the code.",
+   "take": "You can change the rule for your own service or connect another model there.",
+   "limit": "The agents themselves run on Claude only, on your subscription."
+  },
+  "memory": {
+   "kicker": "Memory",
+   "title": "AI agent memory: from a file on disk to deep memory",
+   "gold": "An answer is looked for from the bottom up, from cheap to expensive.",
+   "how": "At the bottom lies the file itself, above it a database row, a vector and a graph. The deep memory reads something new once with a model, lays it out across these layers and later finds it by words, meaning and links. An answer takes at most one model call.",
+   "check": "The memory contract: three verbs and one shape of answer.",
+   "take": "The whole deep memory service, which keeps phrases, photos, PDFs and voice notes.",
+   "limit": "Two measured answers took 36 and 42 seconds. The deep memory cannot yet forget on request."
+  },
+  "graph": {
+   "kicker": "Knowledge",
+   "title": "Knowledge graph and vectors without an LLM",
+   "gold": "Your own processor does the counting, no key needed.",
+   "how": "A local MiniLM model makes the vectors: 384 numbers per text, 6 to 25 milliseconds for a short phrase. The graph runs on the LightRAG engine, keeps entities with their links and answers by keywords. One graph call takes about two seconds.",
+   "check": "The model, its size and the measurements in the README of the vectors.",
+   "take": "The graph service: the engine is pinned to a version, the doors are described.",
+   "limit": "Links in free text are drawn by a language model at the first reading. Without it the graph is built from ready data."
+  },
+  "auth": {
+   "kicker": "Access",
+   "title": "Auth and roles for AI apps: one sign-in, 14 roles",
+   "gold": "A new service asks who came and writes nothing of its own.",
+   "how": "Sign-in runs as a separate service. The others ask it who came and with which roles. There are 14 roles and a guest, access is set for every page, and the lock is on the server. E-mail with a password works at once, Google and a link by e-mail wait for your keys.",
+   "check": "All the roles are listed in one file.",
+   "take": "The sign-in service: sessions, roles, the list of people and single sign-on for your own domain.",
+   "limit": "There is no password recovery and no two-factor sign-in, and no outside audit was done."
+  },
+  "next": {
+   "kicker": "Engine",
+   "title": "Next.js boilerplate where pages are ready before the request",
+   "gold": "A visitor gets a finished page, and the database takes no part in it.",
+   "how": "Inside every service are Next.js 16 and React 19. Public pages are built in advance, and a new page is a folder of data with no new code. A check refuses the build if one line made a page dynamic. Private areas take their data through doors that check the role.",
+   "check": "The script that watches over static pages.",
+   "take": "A starting project: routes, languages, search, design and private areas.",
+   "limit": "Nobody has measured the load, so there are no figures about it here."
+  },
+  "projects": {
+   "kicker": "Matters",
+   "title": "AI project management by time and place",
+   "gold": "A phrase becomes a matter, and the matter takes its place in the day.",
+   "how": "The agent sorts a message into matters, each with its own steps, model and calendar. Geochron gathers them by place and time: it counts the road, the hours of a tradesperson and what can be combined. Code does the maths, the model only understands your words.",
+   "check": "The live pages of Projects and Geochron.",
+   "take": "Both repositories are open, and you add your own section of matters without a build.",
+   "limit": "The road is counted from maps and timetables. A traffic jam they do not know about will not be in the plan."
+  },
+  "skills": {
+   "kicker": "Skills",
+   "title": "AI agent skills: a catalog of 3,240 checked ones",
+   "gold": "The agent first looks at who has already solved this.",
+   "how": "We read 5,330 skills from skills.sh and described each: what it does, what it needs, which licence it has. Agents are offered 3,240 of them. For a task the search by meaning returns up to seven, right on your machine. If none fits whole, the agent writes its own from the best of what it found.",
+   "check": "The catalog file with the cards.",
+   "take": "A catalog of design skills with live pages.",
+   "limit": "A model gave the marks, so this is no security audit. A skill is installed only after you agree."
+  },
+  "teams": {
+   "kicker": "People",
+   "title": "AI workspace for teams: an agent for every employee",
+   "gold": "One sentence to the main agent, and in a few minutes the place is ready.",
+   "how": "An employee gets a headquarters: an agent, memory, a bot, projects with a calendar, pages and roles for their own customers. It is built the same way as the owner's, so nobody learns it twice. Three such headquarters took 5 to 8 minutes each to appear.",
+   "check": "The rules by which the agent sets up a place for a person.",
+   "take": "A headquarters is born from the same open template as any service.",
+   "limit": "Everyone needs a Claude subscription of their own. The node does not add up spending per person."
+  },
+  "market": {
+   "kicker": "Exchange",
+   "title": "A marketplace of microservices for AI agents",
+   "gold": "Someone else's solution stands next to yours and serves them all.",
+   "how": "A developer publishes a starter and sets the price. You read what it gives and what it needs, and the core installs it as one more service. Then its agent and yours agree on the call, and every service of the node can use it.",
+   "check": "The store is open: the price and the contents are visible before you buy.",
+   "take": "It works the other way too: your microservice is a starter you can offer to others.",
+   "limit": "One paid starter is on sale now, a web search on Exa. A free one was installed to the end; we have not yet seen a paid purchase go all the way."
+  },
+  "thousand": {
+   "kicker": "Growth",
+   "title": "Run AI agents locally: room for a thousand services that sleep",
+   "gold": "The place is taken, the memory is free.",
+   "how": "About a thousand places are set aside for services. A closed agent takes no memory and spends no tokens; a message, a task from the core or its own calendar wakes it. When memory runs short, the node offers to put sites to sleep as well. A sleeping site woke at a call in 2.9 seconds.",
+   "check": "The file that sets the places of the services.",
+   "take": "Any free place can hold your own service, made from the template.",
+   "limit": "Nobody has run a thousand at once. How many work together is decided by the computer's memory. The waking time was measured once."
+  },
+  "vps": {
+   "kicker": "Home",
+   "title": "Home server vs VPS for AI agents",
+   "gold": "You can start at home and launch a server from the panel.",
+   "how": "At home 8 GB of memory is enough, and a Cloudflare tunnel faces the internet, so you open no ports. A server works around the clock. The panel launches it from an address and a password: seven steps without a model, a fresh node from your copy of the code, certificates.",
+   "check": "The scripts that install a server.",
+   "take": "Your copy of the code stays yours, and both a home node and a server start from it.",
+   "limit": "Data does not move between the computer and the server by itself: they are two separate nodes."
+  },
+  "security": {
+   "kicker": "Protection",
+   "title": "AI agent security: a wall and a person's last word",
+   "gold": "The wall is tested by a script that tries to break it.",
+   "how": "On a server each of your services runs as its own Linux user. Other services' files, the node's keys and foreign processes are closed to it. It has its own key and its own space in every store. A build, a publication, a purchase and any secret wait for your explicit yes.",
+   "check": "A script of attacks from inside a service: each one is answered with HOLDS or HOLE.",
+   "take": "The whole wall: the script that starts services as their own users.",
+   "limit": "This is not a virtual machine, the processor and memory are shared. A home computer has no such wall."
+  }
+ },
+ "limits": {
+  "title": "The honest limits of the architecture",
+  "gold": "What you would have asked anyway.",
+  "items": [
+   [
+    "The model thinks elsewhere",
+    "The agents run on Claude, and without the internet and a subscription they are silent. The sites and the data stay in place."
+   ],
+   [
+    "The load was not measured",
+    "Pages are ready in advance, which is a reason for optimism, but we promise no number of visitors."
+   ],
+   [
+    "The fast cache is off",
+    "There is a place for Redis, and Redis itself is not connected yet."
+   ],
+   [
+    "The network between nodes is being built",
+    "Inside a node agents already find each other. Deals between different nodes are ahead."
+   ],
+   [
+    "There was no audit",
+    "The code is open, so anyone you trust can examine it."
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Questions about the architecture",
+  "gold": "Short answers, with the place to look.",
+  "items": [
+   [
+    "Is this a wrapper over ChatGPT?",
+    "No, ChatGPT takes no part in it. A Claude model works inside the agents, and around it lie the core, the registry, the database, the vectors, the graph, sign-in with roles and about 280,000 distinct lines of code."
+   ],
+   [
+    "What leaves my computer?",
+    "The conversation with an agent and what the model needs for a task go to Anthropic. Voice notes and translations go to OpenAI with your key. Telegram carries the messages. The database, files, vectors and graph lie on your disk."
+   ],
+   [
+    "What happens if Fractera disappears?",
+    "An installed node goes on working: you have the code, and the licence is MIT. Updates, new installations and the store of starters stop."
+   ],
+   [
+    "Do I need an API key?",
+    "Not for the agents, they run on a Claude subscription. An OpenAI key is needed only for voice, translation and the memory's reading."
+   ],
+   [
+    "Can I take one part without the rest?",
+    "Yes. Sign-in, the database, the memory, the graph and the vectors are in separate repositories under MIT. They are written for a node, so in another project you will have to give them addresses and keys yourself."
+   ],
+   [
+    "Can it work without Telegram?",
+    "Yes, the agents also answer in the panel in a browser. Without Telegram you lose the phone, voice notes and cards with buttons."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Take the architecture whole or in parts",
+  "text": "The code is open. Install a node for yourself, or start with one starter and make it into something of your own.",
+  "get": "Get Fractera",
+  "code": "Code on GitHub"
+ }
+}

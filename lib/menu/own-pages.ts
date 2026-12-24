@@ -11,3 +11,7 @@ export const ownPageLang = (lang: string) => (WRITTEN.includes(lang) ? lang : "e
 /** The pages of the design skills are English (and open under /ru); in the other languages next.config.ts leads to the English one (Roma 1737, 1743). */
 export const SKILL_PAGE_LANGS: readonly string[] = ["en", "ru"]
 export const ownPageHref = (page: OwnPage, lang: string) => `/${lang}/${page}`
+
+/** The page of the architecture (Roma to the core, Telegram 1751, 1785, 2026-12-24): English and Russian, the other languages are led to the English one (next.config.ts). */
+export const ARCHITECTURE = "ai-workspace-architect"
+export const architectureHref = (lang: string) => `/${SKILL_PAGE_LANGS.includes(lang) ? lang : "en"}/${ARCHITECTURE}`

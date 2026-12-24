@@ -7,6 +7,7 @@
 import { H2 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { NO_PICTURE } from "../back"
+import { ArchitectureLink } from "../../widget-static-next-pages/more-link"
 import { GoldLine } from "../gold-line"
 import { Telling } from "../screens"
 import c from "../screens.module.css"
@@ -33,6 +34,7 @@ export function Architecture({ lang, w: home }: { lang: string; w: HomeWords }) 
             <H2 data-block="a7m0p" className={cn("font-sans", c.h3)}><Whole text={w.hero.h1} /></H2>
             <GoldLine text={w.hero.gold} />
             <Telling labels={home.screens} step={w.hero} />
+            <ArchitectureLink lang={lang} />
             <p data-block="jeeou" className={h.caption}>{w.hero.caption}</p>
           </div>
           <div data-block="sg41c" className={h.scene}><BoardFilm lang={lang} words={w.board} /></div>

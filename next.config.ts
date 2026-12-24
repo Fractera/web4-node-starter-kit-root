@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/:lang/architecture", destination: "/:lang/m2m", permanent: true },
       // Roma 1737, 1743 (2026-12-24): the pages of the design skills live in English and Russian, the other languages lead to the English one; not permanent, a translation may come.
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/design/:slug([a-z0-9-]+)/:rest*", destination: "/en/design/:slug/:rest*", permanent: false },
+      // Roma to the core, 1751 (2026-12-24): the architecture is written in English and Russian.
+      { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-workspace-architect/:rest*", destination: "/en/ai-workspace-architect/:rest*", permanent: false },
       { source: "/:lang/architecture/index.md", destination: "/:lang/m2m/index.md", permanent: true },
       // The architect pages live in the node's core (280), on its own address. The installer
       // writes that address into ARCHITECT_URL; without it the link has nowhere to go and

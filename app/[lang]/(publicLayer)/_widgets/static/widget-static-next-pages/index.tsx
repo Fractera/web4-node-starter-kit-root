@@ -4,16 +4,16 @@ import "@fontsource-variable/geologica/wght.css"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { H2, H3, P } from "@/components/ui/typography"
-import { OWN_PAGES, ownPageHref, ownPageLang, type OwnPage } from "@/lib/menu/own-pages"
+import { ARCHITECTURE, OWN_PAGES, ownPageHref, ownPageLang, type OwnPage } from "@/lib/menu/own-pages"
 import { urlFor } from "@/lib/seo/alternates"
-import { nextWords } from "./words"
+import { architectureWords, nextWords } from "./words"
 import s from "./next-pages.module.css"
 
-export function NextPages({ lang, current }: { lang: string; current: OwnPage }) {
+export function NextPages({ lang, current }: { lang: string; current: OwnPage | "architecture" }) {
   const l = ownPageLang(lang), w = nextWords(l)
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: w.home, item: urlFor(l, "") },
-    { "@type": "ListItem", position: 2, name: w.cards[current].name, item: urlFor(l, `/${current}`) },
+    { "@type": "ListItem", position: 2, name: current === "architecture" ? architectureWords(l).name : w.cards[current].name, item: urlFor(l, `/${current === "architecture" ? ARCHITECTURE : current}`) },
   ] })
   const cards = (["start", ...OWN_PAGES] as const).filter((x) => x !== current)
   return (

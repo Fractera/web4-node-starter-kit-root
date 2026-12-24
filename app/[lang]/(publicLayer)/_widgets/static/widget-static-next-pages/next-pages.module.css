@@ -21,3 +21,6 @@
 .more:hover { text-decoration-color: currentColor; }
 .more:focus-visible { outline: 3px solid #ffd9a4; outline-offset: 4px; border-radius: 4px; }
 .more svg { flex: none; width: 1.1em; height: 1.1em; }
+
+/* four cards, on the page «Architecture»: two and two, none alone */
+@media (min-width: 48.01rem) { .cards:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

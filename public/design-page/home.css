@@ -173,3 +173,6 @@ html:not(.dark) .dsp .srf i{color:#b3122f}
 @media (max-width:44rem){.dsp .cat .skadd .skcode{margin-left:-46px}.dsp .cat .skadd .skcode code{font-size:.7813rem;padding:10px}}
 @media (max-width:24.3125rem){.dsp .cat .skadd .skcode code{font-size:.7188rem;padding:10px 6px}.dsp .pgrs{display:flex;box-sizing:border-box;width:100%;gap:2px}.dsp .pgr :is(.pgi,.pgp,.pgn){flex:1;min-width:0}.dsp .pgr{align-items:stretch}.dsp .pgr small{text-align:center}}
 @media (max-width:22.4375rem){.dsp .cat .skadd .skcode{flex-wrap:wrap}.dsp .cat .skadd .skcode code{flex:1 0 100%;box-sizing:border-box}.dsp .cat .skadd .skcopy{width:100%;height:42px}.dsp .cat .skadd .skcta{white-space:normal;padding:10px 14px;gap:8px;text-align:center}}
+
+/* the Chinese title breaks between its two parts, never inside a word */
+.dsp h1:lang(zh){word-break:keep-all}

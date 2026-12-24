@@ -26,7 +26,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** Every English phrase of the page beside its translation; `site` and `ui` are the words of the drawn screens. */
 function pairs(lang: string): Map<string, string> {
-  const out = new Map<string, string>(), put = (a: string, b: string) => out.set(a.replace('%N%', '108'), b.replace('%N%', '108'))
+  const out = new Map<string, string>(), put = (a: string, b: string) => { if (a !== b || !out.has(a)) out.set(a.replace('%N%', '108'), b.replace('%N%', '108')) } // an untranslated twin never wipes a translation
   const walk = (a: unknown, b: unknown) => {
     if (typeof a === 'string') { if (typeof b === 'string') put(a, b) } else if (a && typeof a === 'object') for (const k of Object.keys(a)) walk((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k])
   }

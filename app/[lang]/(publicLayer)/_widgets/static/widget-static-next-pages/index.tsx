@@ -9,11 +9,11 @@ import { urlFor } from "@/lib/seo/alternates"
 import { architectureWords, nextWords } from "./words"
 import s from "./next-pages.module.css"
 
-export function NextPages({ lang, current }: { lang: string; current: OwnPage | "architecture" }) {
+export function NextPages({ lang, current }: { lang: string; current: OwnPage | "architecture" | "starters" }) {
   const l = ownPageLang(lang), w = nextWords(l)
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: w.home, item: urlFor(l, "") },
-    { "@type": "ListItem", position: 2, name: current === "architecture" ? architectureWords(l).name : w.cards[current].name, item: urlFor(l, `/${current === "architecture" ? ARCHITECTURE : current}`) },
+    { "@type": "ListItem", position: 2, name: current === "architecture" ? architectureWords(l).name : current === "starters" ? (l === "ru" ? "Стартеры" : "Starters") : w.cards[current].name, item: urlFor(l, `/${current === "architecture" ? ARCHITECTURE : current}`) },
   ] })
   const cards = (["start", ...OWN_PAGES] as const).filter((x) => x !== current)
   return (

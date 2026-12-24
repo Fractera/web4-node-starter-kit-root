@@ -6,6 +6,8 @@ import { branchChildren, branchRoot, wordsIn } from '@/lib/page-tree'
 import { WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/_widgets/markdown'
 import { WIDGET_MARKDOWN as BLOG_WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/blog/_widgets/markdown'
 import { allPosts, postWords } from '@/app/[lang]/(publicLayer)/blog/_libs/posts'
+import { hubMarkdown } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/markdown'
+import { hubWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/words'
 
 // ПЕРЕЧЕНЬ ПУБЛИЧНЫХ ПОВЕРХНОСТЕЙ — ОДИН НА ВЕСЬ AIO (шаг 505).
 //
@@ -89,6 +91,12 @@ export function publicSurfaces(lang: string): Surface[] {
         return (first.startsWith('# ') ? [first, '', lead, ...rest] : [`# ${page.title.split("%SITE%").join(home.siteName)}`, '', lead, '', text]).join('\n').trim()
       },
     })
+  }
+
+  // Roma to the core, 1977: the router of the starters, a folder of its own beside the store's lists.
+  if (SKILL_PAGE_LANGS.includes(lang)) {
+    const w = hubWords(lang)
+    surfaces.push({ subPath: '/starters', title: w.title, description: w.description, section: 'main', body: () => hubMarkdown(lang) })
   }
 
   // Root 1-69: the nested pages of the architecture, children of /ai-workspace-architect.

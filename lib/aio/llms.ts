@@ -73,7 +73,6 @@ export function buildLlmsTxt(lang: string): string {
   const w = homeWords(lang)
   const day = dayWords(lang)
   const ru = lang === 'ru'
-  const base = urlFor(lang, '').replace(/\/$/, '')
   out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
   for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.market, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
   out.push('')
@@ -92,7 +91,6 @@ export function buildLlmsTxt(lang: string): string {
       : `- [Home page, Markdown copy](${mdUrlFor(lang, '')}): the whole page in words`,
     ru ? `- [llms-full.txt](${full}): полный текст всех страниц одним файлом` : `- [llms-full.txt](${full}): the full text of every page in one file`,
     ru ? `- [Блог](${mdUrlFor(lang, '/blog')}): статьи об узле` : `- [Blog](${mdUrlFor(lang, '/blog')}): articles about the node`,
-    ru ? `- [Стартеры](${base}/starters): готовые стартеры маркетплейса Fractera` : `- [Starters](${base}/starters): ready starters of the Fractera marketplace`,
     '',
   )
 

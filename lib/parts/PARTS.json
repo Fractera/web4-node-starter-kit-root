@@ -1424,6 +1424,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/index.tsx",
         "components/auth/google-setup.client.tsx",
         "components/auth/resend-setup.client.tsx",
         "components/auth/setup-ladder.client.tsx",
@@ -1743,7 +1744,8 @@
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/features-editor.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
-        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx"
+        "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/index.tsx"
       ]
     },
     {
@@ -1934,6 +1936,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-next-pages/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-policy-analytics/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-reference-title/index.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/index.tsx",
         "app/[lang]/(publicLayer)/design/_components/showcase-add-skill.server.tsx",
         "app/[lang]/(publicLayer)/design/_components/showcase-cta.server.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starters-view.tsx",

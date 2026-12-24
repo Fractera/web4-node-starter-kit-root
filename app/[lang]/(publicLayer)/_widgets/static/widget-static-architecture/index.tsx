@@ -39,7 +39,7 @@ function Places({ lang, list }: { lang: string; list: Place[] }) {
   )
 }
 
-function Buttons({ lang, get, code }: { lang: string; get: string; code: string }) {
+export function Buttons({ lang, get, code }: { lang: string; get: string; code: string }) {
   const bare = buttonVariants({ variant: "bare", size: "bare" })
   return (
     <div data-block="ar014" className={home.btns}>
@@ -49,8 +49,8 @@ function Buttons({ lang, get, code }: { lang: string; get: string; code: string 
   )
 }
 
-/** The first screen: the words on the left, the film of the motherboard and the laptop on the right (Roma, Telegram 1780). */
-function First({ lang, w }: { lang: string; w: ArchWords["hero"] }) {
+/** The first screen: the words on the left, the film of the motherboard and the laptop on the right (Roma, Telegram 1780). The page «Starters» opens with it too (1977). */
+export function First({ lang, w }: { lang: string; w: ArchWords["hero"] }) {
   const board = homeWords(lang).architecture.board
   return (
     <div data-block="ar010" className={cn(root.root, "dark")}>

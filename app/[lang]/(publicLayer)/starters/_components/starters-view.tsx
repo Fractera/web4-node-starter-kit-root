@@ -32,13 +32,52 @@ function Meta({ s, lang }: { s: Starter; lang: string }) {
   )
 }
 
+/** The starters of one list page as cards: the lists of the store, and the section «from the store» at the foot of /<lang>/starters (Roma to the core, 1977). */
+export function StarterCards({ view, lang, priority = true }: { view: ListView; lang: string; priority?: boolean }) {
+  const w = startersWords(lang)
+  const sectionTitle = (slug: string) => view.sections.find((x) => x.slug === slug)?.title ?? ''
+  // Only the first page leads with a featured card, as the blog does; later pages are plain rows.
+  const [featured, ...rest] = view.page === 1 ? view.starters : [undefined, ...view.starters]
+  return (
+    <div data-block="stl06" className="flex flex-col gap-12">
+      {featured ? (
+        <FeaturedCoverCard
+          data-block="stl12"
+          href={starterHref(lang, featured)}
+          cover={<StarterCover slug={featured.slug} cover={featured.cover} alt={pictureAlt(featured.title)} priority={priority} sizes="(max-width: 768px) 100vw, 50vw" />}
+          badge={w.featured}
+          tags={sectionTitle(featured.section) ? [sectionTitle(featured.section)] : []}
+          title={featured.title}
+          excerpt={featured.summary}
+          meta={<Meta s={featured} lang={lang} />}
+          cta={w.more}
+        />
+      ) : null}
+      {rest.length > 0 ? (
+        <div data-block="stl22" className="flex flex-col gap-5">
+          {rest.map((s) =>
+            s ? (
+              <CoverRowCard
+                data-block="stc01"
+                key={s.slug}
+                href={starterHref(lang, s)}
+                cover={<StarterCover slug={s.slug} cover={s.cover} alt={pictureAlt(s.title)} sizes="(max-width: 640px) 6rem, 12rem" />}
+                title={s.title}
+                excerpt={s.summary}
+                meta={<Meta s={s} lang={lang} />}
+              />
+            ) : null,
+          )}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
 export function StartersList({ view, lang }: { view: ListView; lang: string }) {
   const w = startersWords(lang)
   const title = view.section ? view.section.title : w.all
   const crumbs = [{ label: w.crumb, href: href(lang, '/starters') }, ...(view.section ? [{ label: view.section.title }] : [])]
-  const sectionTitle = (slug: string) => view.sections.find((x) => x.slug === slug)?.title ?? ''
-  // Only the first page leads with a featured card, as the blog does; later pages are plain rows.
-  const [featured, ...rest] = view.page === 1 ? view.starters : [undefined, ...view.starters]
   return (
     <PageShell className="flex flex-col gap-12">
       <div data-block="stl01">
@@ -52,38 +91,7 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
       {view.starters.length === 0 ? (
         <P data-block="stl05" className="text-muted-foreground">{w.empty}</P>
       ) : (
-        <div data-block="stl06" className="flex flex-col gap-12">
-          {featured ? (
-            <FeaturedCoverCard
-              data-block="stl12"
-              href={starterHref(lang, featured)}
-              cover={<StarterCover slug={featured.slug} cover={featured.cover} alt={pictureAlt(featured.title)} priority sizes="(max-width: 768px) 100vw, 50vw" />}
-              badge={w.featured}
-              tags={sectionTitle(featured.section) ? [sectionTitle(featured.section)] : []}
-              title={featured.title}
-              excerpt={featured.summary}
-              meta={<Meta s={featured} lang={lang} />}
-              cta={w.more}
-            />
-          ) : null}
-          {rest.length > 0 ? (
-            <div data-block="stl22" className="flex flex-col gap-5">
-              {rest.map((s) =>
-                s ? (
-                  <CoverRowCard
-                    data-block="stc01"
-                    key={s.slug}
-                    href={starterHref(lang, s)}
-                    cover={<StarterCover slug={s.slug} cover={s.cover} alt={pictureAlt(s.title)} sizes="(max-width: 640px) 6rem, 12rem" />}
-                    title={s.title}
-                    excerpt={s.summary}
-                    meta={<Meta s={s} lang={lang} />}
-                  />
-                ) : null,
-              )}
-            </div>
-          ) : null}
-        </div>
+        <StarterCards view={view} lang={lang} />
       )}
       {view.pages > 1 ? (
         <Pagination data-block="stl07">

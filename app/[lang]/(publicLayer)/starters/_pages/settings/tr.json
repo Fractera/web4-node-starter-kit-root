@@ -1,0 +1,327 @@
+{
+  "title": "Çoklu site ayar paketi: tek ekran, yeniden derleme yok",
+  "description": "Tüm sitelerinizin ayarları: adlar, diller, menüler, SEO ve 12 anahtar, saniyeler içinde yayında. LaunchDarkly ve Flagsmith ile karşılaştırma.",
+  "keywords": "çoklu site ayarları, kendi sunucunda feature flag, LaunchDarkly alternatifi, Flagsmith alternatifi, yapılandırma servisi, MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Bütün sitelerinizin ayarları için tek yer. Bir ekranda değişikliği kaydedersiniz, bağlı her site yeni bir sürüm olduğunu duyar ve onu alır. Hiçbir şey yeniden derlenmez, ajanlar da aynı ayarları MCP üzerinden okur.",
+      "bid": "hs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ayar paketi hangi sorunu çözer",
+      "bid": "hs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Telefon numarası, menü ve çerez metni her sitenin koduna yazılıdır. Bir değişiklik birkaç düzenleme ve birkaç derleme demektir.",
+        "Sayfa kuran ajanlar adı, dilleri ve bağlantıları tahmin eder, her sitede de farklı tahmin eder.",
+        "Şablon güncellenince değişiklikleriniz yeni varsayılanların altında kaybolur."
+      ],
+      "bid": "hs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "İki ya da daha çok sitesi olanlar ve müşterileri için birkaç site tutan stüdyolar içindir.",
+      "bid": "hs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "hs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ayarlar, sürüm numarası olan bir servistir. Site kendi kopyasını tutar, kısa bir sinyal duyar ve değişikliği kendisi gelip alır; ayarlar kapalı olsa da siteler çalışmaya devam eder.",
+        "Değişiklikleriniz varsayılanların üzerinde bir yama olarak saklanır. Güncelleme yeni varsayılanlar getirir ve seçtiklerinize dokunmaz.",
+        "Aynı kapı hem kişiye hem ajana hizmet eder. Sizin bir ekranınız, ajanın dört MCP aracı vardır ve ikisi de aynı gerçeği görür."
+      ],
+      "bid": "hs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "hs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "İlk gün düğümde zaten bir giriş, bir panel ve ilk site vardır; dil, ad ve menü konusunda anlaşmaları gerekir. Her biri kendininkini tutsaydı onuncu uygulama ilk dokuzdan farklı olurdu. Siteler ortaya çıkmadan önce ortak bir kaynak yaptık. Gelecek ay doğacak bir site bu yüzden sormadan sizin adınızla, dillerinizle ve alt bilginizle açılır. Farklı görünmesi gereken uygulama ayrı yapılır ve dinlemez.",
+      "bid": "hs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "hs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "On iki anahtar ve ekranlar hemen çalışır. Hangi ayarların eksik olduğunu yalnızca siz bilirsiniz, onları da bu servisin ajanı Claude Code ekler.",
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Çalışma saatlerini ekle, bütün siteler göstersin”",
+        "“Bayram bandını 20 Aralık’tan 7 Ocak’a kadar aç”",
+        "“Kaydetmeden önce neyin değişeceğini göster”"
+      ],
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "hs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "hs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Üç küme",
+          "APP, PLATFORM, DESIGN",
+          "kim olduğunuz, neyin açık olduğu, varsayılan görünüm"
+        ],
+        [
+          "Anahtarlar",
+          "on iki",
+          "menü, giriş, çerez bandı, diller, tema ve başkaları"
+        ],
+        [
+          "Depo",
+          "varsayılanlar ve bir yama, JSON dosyaları",
+          "varsayılanların üzerinde sizin değişiklikleriniz"
+        ],
+        [
+          "Sinyal",
+          "her aboneye HTTP",
+          "yalnızca sürüm numarası"
+        ],
+        [
+          "Ajanların kapısı",
+          "MCP, oturumsuz",
+          "tanımla, sürüm, oku, abone ol"
+        ],
+        [
+          "Ekranlar",
+          "Next.js 16.2",
+          "arama, üst bilgi, alt bilgi, diller için düzenleyiciler"
+        ]
+      ],
+      "bid": "hs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "hs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`PATCH /api/settings/<set>`",
+          "değişikliği, yalnızca sahibinden",
+          "yeni sürümü; sitelere bir sinyal gider"
+        ],
+        [
+          "`GET /api/settings/<set>`",
+          "düğümün anahtarını",
+          "ayarları, varsayılanlar ve değişiklikler birleşmiş halde"
+        ],
+        [
+          "POST /mcp, get_project_settings",
+          "bir ajandan çağrı",
+          "aynı ayarları"
+        ],
+        [
+          "POST /mcp, subscribe",
+          "bir sitenin adresini",
+          "artık her değişikliği duyar"
+        ]
+      ],
+      "bid": "hs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "hs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Derlemesiz değişiklik",
+          "kaydedin ve birkaç saniye sonra bir siteyi yenileyin"
+        ],
+        [
+          "Servis kapalıyken siteler yaşar",
+          "her birinde son sürümün kopyası var"
+        ],
+        [
+          "Güncelleme seçiminizi korur",
+          "defaults.json ve yamanız iki ayrı dosya"
+        ],
+        [
+          "Ajanlar adınızı uydurmaz",
+          "get_project_settings’e sorarlar"
+        ],
+        [
+          "Site, kullanıcı ya da istek başına ücret yok",
+          "kodda bunları sayan bir şey yok"
+        ]
+      ],
+      "bid": "hs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "hs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Next.js kimlik doğrulama](/tr/starters/auth): ayarlara kimin geldiğini söyler, sahibinden başka kimse değişiklik kaydedemez.",
+        "[Kartla ödeme](/tr/starters/payments): sitelerinizin para birimi burada seçilir, uygulama orada ödeme bağlantısı isterken onu belirtir.",
+        "[Yeni servislerin taslağı](/tr/starters/service-template): ondan doğan şey sizin adınız ve dillerinizle açılır.",
+        "Hazır bir sayfanın yeni bir ayarı derlemesiz nasıl aldığı [Next.js boilerplate for AI apps](/en/ai-workspace-architect/nextjs-boilerplate) belgesinde anlatılıyor (İngilizce)."
+      ],
+      "bid": "hs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "LaunchDarkly ve Flagsmith ile karşılaştırma",
+      "bid": "hs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "LaunchDarkly",
+        "Flagsmith"
+      ],
+      "rows": [
+        [
+          "Ne için",
+          "sitelerinizin kimliği ve parçaları",
+          "ürünlerde yayınlar ve deneyler",
+          "ürünlerde bayraklar ve deneyler"
+        ],
+        [
+          "Nerede yaşar",
+          "bilgisayarınızda",
+          "onların bulutunda",
+          "onların bulutunda ya da sunucunuzda"
+        ],
+        [
+          "Ücretsiz",
+          "sınırsız",
+          "5 bağlantı, ayda 1.000 kullanıcı",
+          "ayda 50.000 istek, 1 kişi"
+        ],
+        [
+          "Ücretli",
+          "yok",
+          "kullanıma göre, her ek bağlantı 10 dolar",
+          "ayda 40 dolardan başlar"
+        ],
+        [
+          "Kitlenin bir bölümüne bayrak",
+          "yok",
+          "var",
+          "var"
+        ],
+        [
+          "Ad, SEO, menü, alt bilgi, diller",
+          "hazır",
+          "bayraklarla kurmak gerekir",
+          "bayraklarla kurmak gerekir"
+        ]
+      ],
+      "bid": "hs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "hs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi ayar servisini seçmeli",
+      "bid": "hs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: aynı görünmesi ve aynı dille konuşması gereken, tek sahibin birkaç sitesi.",
+        "LaunchDarkly: bir özelliği kullanıcıların %5’ine açan ve grafiğe bakıp geri alan bir ekip.",
+        "Flagsmith: aynı tür iş, açık kod ve kendi sunucunuzla."
+      ],
+      "bid": "hs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "hs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bütün ziyaretçiler aynı ayarları alır. Gruplar ve yüzdeler yok.",
+        "Onları yalnızca düğümün sahibi, giriş yaptıktan sonra değiştirir.",
+        "Tek düğümün uygulamalarına hizmet eder."
+      ],
+      "bid": "hs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Üç küme nedir?",
+          "a": "APP ad, diller, arama ve iletişim bilgileridir. PLATFORM on iki anahtardır. DESIGN varsayılan görünümdür ve her uygulamanın kendininki olabilir."
+        },
+        {
+          "q": "Bir site ortak ayarlardan ayrılabilir mi?",
+          "a": "Evet, ayrı bir uygulama olarak yapıldıysa. O zaman kendininkileri tutar."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile gelir, ilk site de ona hemen bağlanır."
+        }
+      ],
+      "bid": "hs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "hs029"
+    }
+  ]
+}

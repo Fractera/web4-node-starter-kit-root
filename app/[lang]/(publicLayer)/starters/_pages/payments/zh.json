@@ -1,0 +1,333 @@
+{
+  "title": "面向 AI 应用的 Stripe 启动包：钱进你自己的账户",
+  "description": "面向 AI 应用的 Stripe 启动包：密钥由一个服务保管，任何应用一次调用就拿到付款链接，我们不抽成。与 Lemon Squeezy、Paddle 对比。",
+  "keywords": "Stripe 启动包, AI 应用的 Stripe 收款, Stripe Checkout, Lemon Squeezy 替代方案, Paddle 替代方案, 自托管支付服务, Stripe MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "一个服务，让你服务器上的每个应用都能收银行卡。应用发来金额，拿到一个通往 Stripe 页面的链接。钱进你的 Stripe 账户，密钥只放在一处，我们一分不抽。",
+      "bid": "js000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Stripe 启动包解决什么问题",
+      "bid": "js001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "每个要卖东西的应用都需要密钥、签名核对、日志和付款后返回的页面。十个应用，就是十份你的私密密钥。",
+        "智能体写付款代码写得不错，直到同一个事件来了两次，于是订单也发了两次。",
+        "小卖家迟迟等不到第一笔生意，因为收款还没做好。"
+      ],
+      "bid": "js002"
+    },
+    {
+      "kind": "text-p",
+      "text": "适合从好几个小应用里卖东西的人：课程、预约、文件、服务。",
+      "bid": "js003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "新在哪里",
+      "bid": "js004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "应用从来看不到 Stripe 密钥。它们用自己的名字向这个服务要链接，所以做商店的智能体既泄露不了密钥，也滥用不了。",
+        "所有应用共用一份日志，每个事件只写一次。Stripe 可能会重发消息，重发的会得到回应，但不再记录。",
+        "里面住着一个懂 Stripe 的智能体。它用一把权限受限的密钥，通过 Stripe 自己的 MCP 服务器在你的账户里建立产品和价格；提现和退款则在 Stripe 那边等你批准。"
+      ],
+      "bid": "js005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "为什么每台服务器都带着它",
+      "bid": "js006"
+    },
+    {
+      "kind": "text-p",
+      "text": "你的某个应用迟早会想卖东西。如果没有收款服务，它的智能体就会把私密密钥放进商店的文件夹，下一个应用也会照做。所以放密钥的地方在第一笔生意之前就有了。它关着，不占内存，因为不是人人都卖东西，空的收银台也不该开着。你填好密钥，打开它，所有应用就都能卖了。",
+      "bid": "js007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "里面住着一个 Claude Code 智能体：把它改成你要的样子",
+      "bid": "js008"
+    },
+    {
+      "kind": "text-p",
+      "text": "填好密钥，一次性付款马上能用。之后启动包随你的生意一起长大：里面住着一个 Claude Code 智能体，既懂这份代码，也懂 Stripe。",
+      "bid": "js009"
+    },
+    {
+      "kind": "text-p",
+      "text": "比如，可以这样对它说：",
+      "bid": "js010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“加上按月订阅”",
+        "“付款后给买家发一封带收据的邮件”",
+        "“每天晚上告诉我当天的总额”"
+      ],
+      "bid": "js011"
+    },
+    {
+      "kind": "text-p",
+      "text": "你在 Telegram 里用日常的话写给它的机器人。它只改这个服务文件夹里的代码，先给你看预览，由你接受或拒绝。不需要会编程，需要一份 Claude 订阅。[这样的智能体在服务里怎样生活](/en/ai-workspace-architect/claude-code-agents)（英文）。",
+      "bid": "js012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "它由什么组成",
+      "bid": "js013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "部分",
+        "技术",
+        "做什么"
+      ],
+      "rows": [
+        [
+          "付款页",
+          "Stripe Checkout",
+          "银行卡在 Stripe 那边输入"
+        ],
+        [
+          "库",
+          "用于 Node.js 的 stripe 23.0.0",
+          "链接、状态、签名核对"
+        ],
+        [
+          "事件",
+          "带签名的 webhook",
+          "已付、失败、过期、退回"
+        ],
+        [
+          "日志",
+          "硬盘上的一个文件",
+          "金额、状态、应用和订单号"
+        ],
+        [
+          "智能体",
+          "带 Stripe MCP 的 Claude Code",
+          "按你的话建立产品和价格"
+        ],
+        [
+          "密钥",
+          "服务自己的设置",
+          "填入时向 Stripe 发一次请求来核对"
+        ]
+      ],
+      "bid": "js014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "它接收什么，返回什么",
+      "bid": "js015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "请求",
+        "接收",
+        "返回"
+      ],
+      "rows": [
+        [
+          "`POST /api/stripe-checkout`",
+          "应用、订单号、金额或价格、两个返回地址",
+          "付款链接，以及它何时关闭"
+        ],
+        [
+          "`GET /api/stripe-status`",
+          "付款的编号",
+          "已付、未付或过期，并附金额"
+        ],
+        [
+          "`GET /api/stripe-payments`",
+          "应用的名字",
+          "它的付款和退款"
+        ],
+        [
+          "`POST /api/stripe-webhook`",
+          "由 Stripe 签名的事件",
+          "200，并在日志里记一行"
+        ]
+      ],
+      "bid": "js016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500,\n  \"currency\": \"usd\", \"description\": \"One lesson\",\n  \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "bid": "js017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "优势，以及在哪里核实",
+      "bid": "js018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "优势",
+        "在哪里核实"
+      ],
+      "rows": [
+        [
+          "密钥只在一个地方",
+          "应用只报自己的名字，从不发送 Stripe 密钥"
+        ],
+        [
+          "我们不抽成",
+          "钱直接进你的 Stripe 账户"
+        ],
+        [
+          "家里没有银行卡数据",
+          "日志里没有姓名、邮箱和卡号"
+        ],
+        [
+          "笔记本睡着了也不丢付款",
+          "Stripe 会在最多三天内重发消息"
+        ],
+        [
+          "链接可以按时关闭",
+          "expiresInMinutes，从 30 分钟到一天"
+        ]
+      ],
+      "bid": "js019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "它和谁一起工作",
+      "bid": "js020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[所有应用共用的登录](/zh/starters/auth)：商店靠它知道这是谁的订单。收款服务自己不保存姓名。",
+        "[SQLite 里的订单](/zh/starters/database)：应用把订单写在那里，这个服务说付了，它就标为已付。",
+        "[现成服务的市场](/zh/starters/marketplace)：它有自己的收银台。你在那里买东西，不经过你的 Stripe。",
+        "[网站的名称、页脚和联系方式](/zh/starters/settings)：买家付款前会找这些，在你所有网站上它们都一致。",
+        "怎样让写代码的智能体接触不到密钥，写在 [AI agent security](/en/ai-workspace-architect/ai-agent-security)（英文）。"
+      ],
+      "bid": "js021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "与 Lemon Squeezy 和自己写代码对比",
+      "bid": "js022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "这个启动包",
+        "Lemon Squeezy",
+        "自己写 Stripe 代码"
+      ],
+      "rows": [
+        [
+          "在税务上谁是卖方",
+          "你",
+          "他们",
+          "你"
+        ],
+        [
+          "银行费用之外的抽成",
+          "没有，只有 Stripe 自己的",
+          "每笔 5% 加 50 美分，全部包含在内",
+          "没有，只有 Stripe 自己的"
+        ],
+        [
+          "销售税和增值税",
+          "你负责",
+          "他们负责",
+          "你负责"
+        ],
+        [
+          "订阅",
+          "没有",
+          "有",
+          "看你怎么写"
+        ],
+        [
+          "几个应用用一个账户",
+          "现成",
+          "一个商店",
+          "每个应用从头做起"
+        ],
+        [
+          "私密密钥的份数",
+          "一份",
+          "没有，用的是他们的系统",
+          "每个应用一份"
+        ]
+      ],
+      "bid": "js023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Paddle 的做法和 Lemon Squeezy 一样，也收 5% 加 50 美分。其他产品的信息于 2026 年 12 月 24 日读自它们各自的页面。",
+      "bid": "js024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "该选哪一个",
+      "bid": "js025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "这个启动包：好几个应用里的一次性付款，用自己的 Stripe 账户，税自己处理。",
+        "Lemon Squeezy 或 Paddle：你把软件卖到很多国家，希望由别人来负责税务。",
+        "自己写代码：一个应用，有订阅，还有任何现成服务都不懂的规则。"
+      ],
+      "bid": "js026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "局限",
+      "bid": "js027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "只有一次性付款。没有订阅，没有 Stripe Connect，也不处理税。",
+        "退款要在 Stripe 里做。",
+        "要真正卖东西，服务器需要一个不变的地址，也就是你自己的域名。"
+      ],
+      "bid": "js028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "问题与解答",
+      "items": [
+        {
+          "q": "不用真钱能试吗？",
+          "a": "能。先填 Stripe 的测试密钥，整个流程用测试卡就能走通。"
+        },
+        {
+          "q": "服务关着会怎样？",
+          "a": "不会给出新的链接。已经付的留在 Stripe，稍后会写进日志。"
+        },
+        {
+          "q": "怎么安装？",
+          "a": "它随 Fractera 一起到来，默认关闭。填好密钥，把它打开。"
+        }
+      ],
+      "bid": "js029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ 请记住：这是一个启动包",
+      "text": "它像上面写的那样完整可用，同时就是为了让任何人按自己的需要改完它。住在里面的 Claude Code 会帮你。",
+      "bid": "js030"
+    }
+  ]
+}

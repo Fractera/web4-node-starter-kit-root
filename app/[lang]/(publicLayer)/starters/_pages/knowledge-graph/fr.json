@@ -1,0 +1,334 @@
+{
+  "title": "Starter LightRAG : des faits et des liens sans appel à un modèle",
+  "description": "Starter LightRAG pour agents IA : faits et liens gardés et retrouvés sans appel à un LLM, sur votre ordinateur. Face au LightRAG d’origine et à GraphRAG.",
+  "keywords": "starter LightRAG, LightRAG auto-hébergé, LightRAG sans LLM, alternative à GraphRAG, alternative à Graphiti, graphe de connaissances pour agents IA",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un graphe de connaissances pour agents : des personnes, des choses, les liens entre elles et le texte d’où vient chaque fait. L’agent apporte des faits tout prêts et pose plus tard ses questions par mots-clés. Le moteur est LightRAG, et dans notre montage il n’appelle pas une seule fois un modèle de langage, ni pour garder ni pour trouver.",
+      "bid": "fs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Le problème que résout le starter LightRAG",
+      "bid": "fs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "La recherche par ressemblance trouve une page voisine, alors que la question porte souvent sur un lien : qui le fournit, qu’est-ce qui en dépend, qu’est-ce qui a cassé ensuite.",
+        "Les outils de graphe habituels envoient chaque morceau de texte à un modèle de langage. Remplir le graphe coûte donc de l’argent à chaque fois et prend longtemps.",
+        "Un agent commence chaque tâche à zéro et réapprend la même chose sur votre activité."
+      ],
+      "bid": "fs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Il s’adresse aux agents qui travaillent longtemps avec une même entreprise : fournisseurs, clients, code, contrats, décisions.",
+      "bid": "fs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il a de nouveau",
+      "bid": "fs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Zéro appel à un modèle dans le graphe. L’agent qui a fait le travail connaît déjà les faits, il les remet donc tout prêts, et le moteur ne calcule que des vecteurs sur le même ordinateur. Chaque réponse à une insertion porte llmCalls: 0.",
+        "« Rien trouvé » est une vraie réponse. Nous avons mesuré le seuil de proximité sur 21 questions : à 0,5, les 12 questions sur des choses connues ont eu une réponse, et les 9 sur des choses étrangères sont revenues vides.",
+        "Aucun processus n’attend en mémoire. Chaque appel démarre, travaille environ deux secondes, prend à peu près 200 Mo et se termine. Un graphe interrogé dix fois par jour ne coûte rien entre-temps."
+      ],
+      "bid": "fs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pourquoi il est livré avec chaque serveur",
+      "bid": "fs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Deux choses du nœud ont besoin de liens et non de ressemblances. La mémoire profonde retient qui est qui dans votre vie, et l’agent principal cherche des skills et des produits étudiés d’après ce à quoi ils sont liés. Si le graphe appelait un modèle, une personne sans clé payante n’aurait ni l’une ni l’autre. Nous avons pris un moteur ouvert et solide, retiré l’étape payante et mis le tout sur chaque serveur, pour que l’agent de n’importe quelle app ait où garder ce qu’il a compris.",
+      "bid": "fs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Un agent Claude Code vit à l’intérieur : adaptez-le à vos besoins",
+      "bid": "fs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le graphe garde et retrouve des faits dès aujourd’hui. Ce qui lui manque est plus bas, parmi les limites, et c’est exactement ce que vous pouvez terminer : un agent Claude Code vit à côté du code.",
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Demandez-lui par exemple :",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "« Apprends à corriger et à supprimer un seul fait »",
+        "« Dessine le graphe en image »",
+        "« Rassemble les liens du dossier de mes contrats »"
+      ],
+      "bid": "fs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous écrivez à l’agent dans son bot Telegram, avec vos mots de tous les jours. Il ne modifie que le code du dossier de ce service, montre un aperçu, et vous acceptez ou refusez. Pas besoin de savoir programmer, il faut un abonnement Claude. [Comment un tel agent vit dans un service](/en/ai-workspace-architect/claude-code-agents) (en anglais).",
+      "bid": "fs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De quoi il est fait",
+      "bid": "fs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Partie",
+        "Technologie",
+        "Ce qu’elle fait"
+      ],
+      "rows": [
+        [
+          "Moteur",
+          "LightRAG 1.5.7, version fixée",
+          "des choses, des liens, des morceaux de texte"
+        ],
+        [
+          "Exécution",
+          "Python 3.12 par uv, versions exactes",
+          "installé une fois, démarre pour un appel"
+        ],
+        [
+          "Nombres",
+          "le service d’embeddings locaux",
+          "384 nombres, sans clé"
+        ],
+        [
+          "File d’attente",
+          "une exécution à la fois, un verrou sur les données",
+          "deux appels n’abîment pas le graphe"
+        ],
+        [
+          "Espaces",
+          "un dossier pour chaque app",
+          "les faits de l’une ne se trouvent jamais chez l’autre"
+        ],
+        [
+          "Portes",
+          "Next.js 16.2, HTTP",
+          "insérer, interroger, état"
+        ]
+      ],
+      "bid": "fs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "bid": "fs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requête",
+        "Reçoit",
+        "Renvoie"
+      ],
+      "rows": [
+        [
+          "`POST /api/graph-insert`",
+          "des morceaux de texte, des choses, des liens",
+          "combien ont été gardés et llmCalls: 0"
+        ],
+        [
+          "`POST /api/graph-query`",
+          "une question, des mots-clés, un mode sur cinq, un seuil",
+          "des choses, des liens et des textes, ou found: false"
+        ],
+        [
+          "`GET /api/graph-status`",
+          "la clé",
+          "la taille du graphe, les versions, occupé ou libre"
+        ]
+      ],
+      "bid": "fs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
+      "bid": "fs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Les avantages et où les vérifier",
+      "bid": "fs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Avantage",
+        "Où vérifier"
+      ],
+      "rows": [
+        [
+          "Remplir le graphe est gratuit",
+          "llmCalls: 0 dans chaque réponse"
+        ],
+        [
+          "Une question étrangère ne reçoit pas de bêtises",
+          "la mesure sur 21 questions dans le README"
+        ],
+        [
+          "Chaque fait montre d’où il vient",
+          "la source et le morceau de texte l’accompagnent"
+        ],
+        [
+          "Un produit extérieur étudié est marqué",
+          "origin: external-study, un agent ne le prendra pas pour votre code"
+        ],
+        [
+          "Rien ne reste en mémoire entre les appels",
+          "le processus se termine avec l’appel"
+        ]
+      ],
+      "bid": "fs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Avec quoi il travaille",
+      "bid": "fs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Des embeddings sans clé d’API](/fr/starters/embeddings) : ils donnent au graphe ses nombres, le remplir ne coûte donc rien.",
+        "[Le stockage de vecteurs pour ce qui se ressemble](/fr/starters/vector-database) : mettez-y les pages d’aide et les descriptions, et gardez ici qui dépend de qui.",
+        "[La mémoire profonde](/fr/starters/memory) : les personnes, les choses et les lieux de vos notes deviennent des liens de ce graphe.",
+        "Le chemin d’une phrase à un lien, pas à pas : [LightRAG with your own vectors](/en/ai-workspace-architect/knowledge-graph-without-llm) (en anglais)."
+      ],
+      "bid": "fs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparaison avec le LightRAG d’origine et GraphRAG",
+      "bid": "fs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Ce starter",
+        "LightRAG d’origine",
+        "Microsoft GraphRAG"
+      ],
+      "rows": [
+        [
+          "Qui trace les liens",
+          "votre agent, avant l’appel",
+          "un modèle de langage, un appel par morceau de texte",
+          "un modèle de langage"
+        ],
+        [
+          "Clé pour un modèle",
+          "inutile",
+          "nécessaire dans le montage habituel",
+          "nécessaire"
+        ],
+        [
+          "Coût du remplissage",
+          "aucun",
+          "des jetons pour chaque document",
+          "les auteurs préviennent : cela peut coûter cher"
+        ],
+        [
+          "Lit les documents lui-même",
+          "non",
+          "oui, avec tableaux et images",
+          "oui"
+        ],
+        [
+          "Espaces séparés par la clé de l’app",
+          "oui",
+          "workspaces",
+          "non décrit dans le README"
+        ],
+        [
+          "Supprimer un document",
+          "non",
+          "oui",
+          "non décrit dans le README"
+        ],
+        [
+          "Image du graphe",
+          "non",
+          "oui, une page web",
+          "pas de telle page dans le README"
+        ]
+      ],
+      "bid": "fs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les informations sur les autres ont été lues dans leurs propres dépôts le 24 décembre 2026.",
+      "bid": "fs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quel graphe de connaissances choisir",
+      "bid": "fs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ce starter : des agents qui comprennent déjà les faits et cherchent un endroit gratuit et privé pour eux.",
+        "LightRAG d’origine : vous avez une pile de documents, une clé pour un modèle, et vous voulez qu’on les lise et les relie pour vous.",
+        "GraphRAG : une recherche sur un grand ensemble de textes, avec un budget pour l’indexation.",
+        "Graphiti : un agent qui doit savoir comment un fait a changé avec le temps. Il lui faut une base de graphes et un modèle."
+      ],
+      "bid": "fs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "fs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Il ne lit pas un texte libre. L’agent doit d’abord en tirer les faits.",
+        "Un fait isolé ne peut pas encore être corrigé ni supprimé, seulement un espace entier.",
+        "Environ deux secondes par appel : bien pour un agent, lent pour le champ de recherche d’un site."
+      ],
+      "bid": "fs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions et réponses",
+      "items": [
+        {
+          "q": "Est-ce toujours LightRAG ?",
+          "a": "Oui, le même moteur à une version fixée. Nous utilisons sa façon d’accepter un graphe tout fait et sa recherche par mots-clés donnés."
+        },
+        {
+          "q": "Comment l’agent sait-il ce qu’est un fait ?",
+          "a": "Il lit de toute façon le texte pour sa tâche. Noter les faits lui coûte quelques lignes."
+        },
+        {
+          "q": "Comment l’installer ?",
+          "a": "Il arrive avec Fractera. Le premier build installe Python et le moteur tout seul."
+        }
+      ],
+      "bid": "fs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ N’oubliez pas : c’est un starter",
+      "text": "Il fonctionne entièrement, comme décrit plus haut, et il est fait pour que chacun le termine à sa façon. Claude Code, qui vit à l’intérieur, aide à le faire.",
+      "bid": "fs030"
+    }
+  ]
+}

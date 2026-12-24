@@ -1,0 +1,348 @@
+{
+  "title": "Modello di microservizio IA: un solo lavoro per tutte le app",
+  "description": "Modello di microservizio IA in Next.js: porte, chiavi, lavori che superano un blackout, un agente Claude Code dentro. Rispetto a FastMCP e Mastra.",
+  "keywords": "modello di microservizio IA, modello Next.js per microservizi, alternativa a FastMCP, alternativa a Mastra, servizio Claude Code, server di strumenti IA",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Una base da cui nasce un servizio per tutte le tue app: un generatore di immagini, un invio di e-mail, una ricerca web. Porte, chiavi, coda dei lavori, controlli e un agente sono già dentro. Tu descrivi un lavoro, e l’agente del nuovo servizio lo costruisce.",
+      "bid": "ls000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che problema risolve il modello di microservizio",
+      "bid": "ls001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Tre app hanno bisogno di immagini, e ogni agente si scrive il proprio generatore, con la sua chiave e i suoi errori.",
+        "Uno strumento fatto per un solo agente non supera la notte: il computer si riavvia e la lettera parte due volte o mai.",
+        "Quando più persone usano un fornitore a pagamento, nessuno sa quale richiesta è costata quanto."
+      ],
+      "bid": "ls002"
+    },
+    {
+      "kind": "text-p",
+      "text": "È per strumenti che useranno molte app e per chi sviluppa e vuole venderne uno.",
+      "bid": "ls003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa c’è di nuovo",
+      "bid": "ls004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Il servizio sa chi chiama dalla chiave e mai dalle parole della richiesta. Un’app non può presentarsi con il nome di un’altra.",
+        "Paga chi chiama. Un fornitore a pagamento viene chiamato con la chiave dell’app che ha chiesto, ciascuna vede solo la propria storia, e ogni risposta dice quanto è costata.",
+        "Un lavoro si riconosce dalla chiave che gli dà chi chiama. Chiesto due volte, resta un solo lavoro. Dopo un blackout riparte da ciò che aveva tenuto e prima chiede fuori se la lettera è già partita.",
+        "Il servizio ha uno sviluppatore tutto suo. Nella cartella vive un agente Claude Code, con un’istruzione sigillata, delle skill e un bot Telegram, e cambia il servizio quando glielo dici."
+      ],
+      "bid": "ls005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Perché arriva con ogni server",
+      "bid": "ls006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Questo non è un servizio in funzione, è lo stampo di tutti. Gli undici servizi di un nodo sono usciti da qui, perciò hanno le stesse porte, la stessa serratura e gli stessi controlli, e un agente che ne conosce uno li conosce tutti. Il nucleo tiene l’indirizzo e la versione esatta del modello, e quando né i vicini né il negozio hanno ciò che ti serve, ne ricava un nuovo servizio. Così un server può crescere da solo, il primo giorno e dopo un anno.",
+      "bid": "ls007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente Claude Code: rendilo tuo",
+      "bid": "ls008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Un modello esiste per essere finito. Claude Code arriva nel nuovo servizio insieme al codice, legge la tua richiesta e costruisce il lavoro, mentre il telaio resta quello collaudato.",
+      "bid": "ls009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Per esempio, chiedigli:",
+      "bid": "ls010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Fai un servizio che disegna copertine per i post»",
+        "«Raccogli ogni mattina i prezzi di tre concorrenti»",
+        "«Manda e-mail a nome delle mie app»"
+      ],
+      "bid": "ls011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Scrivi all’agente nel suo bot Telegram, con parole normali. Cambia solo il codice nella cartella di questo servizio, ti mostra un’anteprima e tu accetti o rifiuti. Non serve saper programmare, serve un abbonamento Claude. [Come vive un agente così dentro un servizio](/en/ai-workspace-architect/claude-code-agents) (in inglese).",
+      "bid": "ls012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Di che cosa è fatto",
+      "bid": "ls013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnologia",
+        "Che cosa fa"
+      ],
+      "rows": [
+        [
+          "Telaio",
+          "Next.js 16.2, React 19, TypeScript",
+          "pagine e porte in un solo server"
+        ],
+        [
+          "Controllo di chi chiama",
+          "la chiave di ogni app",
+          "chi chiede e che cosa può fare"
+        ],
+        [
+          "Chiamate a pagamento",
+          "una funzione, paidCall",
+          "la chiave di chi chiama, il costo, una riga nel registro"
+        ],
+        [
+          "Lavori",
+          "POST, GET e DELETE /api/jobs",
+          "in coda, in corso, in attesa, fatto, fallito, annullato"
+        ],
+        [
+          "Agente",
+          "Claude Code, un’istruzione con sigillo",
+          "costruisce e ripara il servizio"
+        ],
+        [
+          "Controlli",
+          "più di cinquanta passi prima di una build",
+          "uno rosso la ferma"
+        ],
+        [
+          "Scheda",
+          "un passaporto e una scheda A2A",
+          "dice ai vicini che cosa sa fare"
+        ]
+      ],
+      "bid": "ls014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa riceve e che cosa restituisce",
+      "bid": "ls015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Richiesta",
+        "Riceve",
+        "Restituisce"
+      ],
+      "rows": [
+        [
+          "la tua porta",
+          "quello che decidi, con un esempio nella scheda",
+          "il risultato e il suo costo"
+        ],
+        [
+          "`POST /api/jobs`",
+          "lo strumento, la chiave del lavoro data da chi chiama, i dati",
+          "lo stato e quando conta di finire"
+        ],
+        [
+          "`GET /api/jobs/<key>`",
+          "la chiave del lavoro",
+          "lo stato, il risultato o il motivo"
+        ],
+        [
+          "`DELETE /api/jobs/<key>`",
+          "la chiave del lavoro",
+          "un lavoro fermato"
+        ],
+        [
+          "`GET /api/own-service-props`",
+          "niente",
+          "il passaporto del servizio"
+        ]
+      ],
+      "bid": "ls016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "I vantaggi e dove verificarli",
+      "bid": "ls017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vantaggio",
+        "Dove verificarlo"
+      ],
+      "rows": [
+        [
+          "Uno strumento per dieci app",
+          "il servizio è uno, chi chiama si distingue dalla chiave"
+        ],
+        [
+          "Niente parte due volte",
+          "la regola della chiave del lavoro nel README, i test in npm run test:jobs"
+        ],
+        [
+          "Conti onesti",
+          "una chiamata a pagamento che aggira paidCall non passa il controllo"
+        ],
+        [
+          "Un agente nuovo è utile da subito",
+          "istruzione, skill e controlli sono nella cartella"
+        ],
+        [
+          "Il tuo servizio resta tuo",
+          "una nuova versione del modello non tocca un servizio già nato"
+        ]
+      ],
+      "bid": "ls018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con che cosa lavora",
+      "bid": "ls019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[L’accesso sul tuo server](/it/starters/auth): un nuovo servizio gli chiede chi è arrivato e non scrive codice di login.",
+        "[Una tabella tutta sua](/it/starters/database): il servizio riceve la chiave alla nascita e tiene là i suoi record.",
+        "[Il negozio di servizi pronti](/it/starters/marketplace): guarda prima lì. La base è per ciò che nessuno ha ancora fatto.",
+        "[Le impostazioni che i siti ascoltano](/it/starters/settings): le pagine di un nuovo servizio prendono da lì il nome e le lingue.",
+        "[I contatori veloci](/it/starters/cache): l’unico vicino non ancora costruito, e un esempio di servizio che per ora è solo una base.",
+        "Perché un solo lavoro merita un server suo è spiegato in [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) (in inglese)."
+      ],
+      "bid": "ls020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Confronto con FastMCP, Mastra e ShipFast",
+      "bid": "ls021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Questo modello",
+        "FastMCP",
+        "Mastra",
+        "ShipFast"
+      ],
+      "rows": [
+        [
+          "Che cos’è",
+          "un servizio intero con il suo agente",
+          "un framework per server MCP",
+          "un framework per agenti",
+          "la base di un prodotto"
+        ],
+        [
+          "Linguaggio",
+          "TypeScript",
+          "Python",
+          "TypeScript",
+          "JavaScript o TypeScript"
+        ],
+        [
+          "Chi lo chiama",
+          "le app e gli agenti del tuo server",
+          "qualsiasi client MCP",
+          "il tuo codice",
+          "le persone"
+        ],
+        [
+          "Accesso, database, file",
+          "dai vicini, pronti",
+          "li aggiungi tu",
+          "li aggiungi tu",
+          "accesso e pagamenti dentro"
+        ],
+        [
+          "Uno sviluppatore suo dentro",
+          "un agente Claude Code",
+          "no",
+          "no",
+          "no"
+        ],
+        [
+          "Prezzo",
+          "gratis, MIT",
+          "gratis, aperto",
+          "codice aperto",
+          "da 199 $ una volta"
+        ]
+      ],
+      "bid": "ls022"
+    },
+    {
+      "kind": "text-p",
+      "text": "I dati sugli altri sono stati letti sulle loro pagine il 24 dicembre 2026.",
+      "bid": "ls023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quale scegliere",
+      "bid": "ls024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Questo modello: uno strumento per molte app di un server, costruito e curato da un agente.",
+        "FastMCP: uno strumento per Claude e altri client MCP, in Python, da mettere dove vuoi.",
+        "Mastra: la logica di agenti e flussi dentro il tuo prodotto in TypeScript.",
+        "ShipFast: un prodotto per clienti, con accesso e pagamenti."
+      ],
+      "bid": "ls025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limiti",
+      "bid": "ls026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Da sola la base non fa nessun lavoro.",
+        "Vive in un nodo: l’accesso e gli archivi vengono dai vicini.",
+        "Lavorare per agenti di altri nodi non è ancora aperto."
+      ],
+      "bid": "ls027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Domande e risposte",
+      "items": [
+        {
+          "q": "Quale modello serve per un sito o un negozio?",
+          "a": "L’altro, quello delle app. Da lì è nato il tuo Quartier generale."
+        },
+        {
+          "q": "Il servizio si può scrivere in Python?",
+          "a": "Il telaio è in TypeScript. All’interno può avviare altri programmi, come il nostro grafo della conoscenza avvia Python."
+        },
+        {
+          "q": "Come ne ricavo un servizio?",
+          "a": "Di’ all’agente principale su Telegram che cosa ti manca. Il nucleo fa la copia e sveglia il suo agente."
+        }
+      ],
+      "bid": "ls028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Ricorda: questo è uno starter",
+      "text": "Funziona per intero, come descritto sopra, ed è fatto perché chiunque lo finisca a modo suo. Aiuta Claude Code, che vive dentro.",
+      "bid": "ls029"
+    }
+  ]
+}

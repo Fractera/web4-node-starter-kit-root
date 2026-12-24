@@ -34,6 +34,8 @@ function Cover({ slug, lang, title }: { slug: string; lang: string; title: strin
   )
 }
 
+const NEXT: Record<string, string> = { en: 'Next starter', ru: 'Следующий стартер', de: 'Nächster Starter', es: 'Siguiente starter', fr: 'Starter suivant', it: 'Prossimo starter', pt: 'Próximo starter', tr: 'Sonraki paket', zh: '下一个启动包' }
+
 function build(page: TreePage) {
   const subPath = `/starters/${page.slug}`, all = branchChildren(...HUB_BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
   const name = PARTS.find((p) => p.slug === page.slug)?.repo, repo = name ? GIT + name : REPO
@@ -47,7 +49,7 @@ function build(page: TreePage) {
       breadcrumbs: [{ label: startersWords(lang).crumb, href: startersHref(lang) }, { label: c.title }],
       backHref: startersHref(lang),
       backLabel: startersWords(lang).crumb,
-      ...(after ? { next: { href: `/${lang}/starters/${after.slug}`, label: lang === 'ru' ? 'Следующий стартер' : 'Next starter', title: wordsIn(after, lang).title } } : {}),
+      ...(after ? { next: { href: `/${lang}/starters/${after.slug}`, label: NEXT[lang] ?? NEXT.en, title: wordsIn(after, lang).title } } : {}),
     }),
   })
 }

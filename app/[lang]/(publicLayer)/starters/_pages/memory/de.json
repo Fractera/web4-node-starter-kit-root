@@ -1,0 +1,346 @@
+{
+  "title": "Langzeitgedächtnis-Starter: Antworten mit Datum und Quelle",
+  "description": "Langzeitgedächtnis-Starter für KI-Agenten: merkt sich Sätze, Fotos, PDFs und Sprache, antwortet mit Datum und Quelle. Vergleich mit Mem0, Zep und ChatGPT.",
+  "keywords": "Langzeitgedächtnis KI, Mem0 Alternative selbst hosten, Zep Alternative, Gedächtnis für KI-Agenten, Claude Code Gedächtnis, Erinnerungen in Telegram",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ein Gedächtnis, das dir gehört und allen deinen Agenten dient. Es nimmt einen Satz, ein Foto, ein PDF oder eine Sprachnachricht, holt die Fakten einmal heraus und verteilt sie auf vier Speicher auf deiner Festplatte. Auf eine Frage antwortet es mit dem Datum, der Quelle und dem Grad seiner Sicherheit.",
+      "bid": "gs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Problem das Langzeitgedächtnis löst",
+      "bid": "gs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ein Gespräch mit einem Modell endet, und alles Gesagte ist weg. Nächste Woche erklärst du dasselbe noch einmal.",
+        "Das Gedächtnis eines Chatdienstes wohnt bei diesem Dienst: Ein anderer Agent kann es nicht nutzen, und du siehst nicht alles, was es behalten hat.",
+        "Eine Notizliste findet nur das exakte Wort, das du getippt hast, dabei erinnerst du dich an den Sinn."
+      ],
+      "bid": "gs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Gedacht ist es für alle, die täglich mit einem Agenten sprechen, und für Apps, die sich an ihre Kunden erinnern sollen.",
+      "bid": "gs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was daran neu ist",
+      "bid": "gs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Vier Speicher für einen Satz. Die Zeile hält fest, wer und wann, der Vektor findet nach Bedeutung, der Graph weiß, wer mit wem verbunden ist, die Datei bewahrt das Original. Ein einzelner Speicher verpasst die Fragen der drei anderen.",
+        "Das Modell arbeitet einmal, am Eingang. Es liest einen neuen Satz ein einziges Mal, danach läuft die Suche durch deine eigenen Speicher, vom günstigen zum teuren, mit höchstens einem Modellaufruf, um die Antwort zusammenzufügen.",
+        "Eine Antwort zeigt ihre Belege: Datum, Quelle und Grad der Sicherheit. Ein Gedächtnis, das nicht sagen kann, woher es etwas weiß, lässt sich nicht prüfen.",
+        "Erinnerungen ohne Modell. Die Stunde kommt, und die Worte erscheinen nach der Uhr im Chat."
+      ],
+      "bid": "gs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Warum es auf jedem Server dabei ist",
+      "bid": "gs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ein Agent, der vergisst, ist ein Werkzeug, dem du dich jeden Morgen neu erklärst. Wir wollten einen, der dich nach einem Monat kennt. Dafür darf das Gedächtnis keine Funktion einer einzelnen App sein: Es muss jedes Gespräch überdauern und von allen Agenten geteilt werden, mit einer Grenze zwischen ihnen. Darum steht es als Dienst auf dem Knoten. Jede App hat ihren eigenen Bereich, den andere nicht lesen können, und der Hauptagent, deiner, sieht alle.",
+      "bid": "gs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Im Inneren lebt ein Agent mit Claude Code: Pass den Starter an dich an",
+      "bid": "gs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Das Gedächtnis merkt sich, antwortet und erinnert sofort. Ein Starter bleibt es, weil jedes Leben anders ist und mit ihm das, was zu merken lohnt. Fertigbauen wird es der Agent mit Claude Code, der darin lebt.",
+      "bid": "gs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bitte ihn zum Beispiel:",
+      "bid": "gs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "„Lies die Seiten hinter den Links, die ich schicke“",
+        "„Sag mir sonntags, was ich in der Woche versprochen habe“",
+        "„Halte Rezepte getrennt von der Arbeit“"
+      ],
+      "bid": "gs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du schreibst dem Agenten in seinem Telegram-Bot, in ganz normalen Worten. Er ändert nur den Code im Ordner dieses Dienstes, zeigt dir eine Vorschau, und du nimmst an oder lehnst ab. Programmieren musst du nicht, du brauchst nur ein Claude-Abo. [Wie so ein Agent in einem Dienst lebt](/en/ai-workspace-architect/claude-code-agents) (auf Englisch).",
+      "bid": "gs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Woraus es besteht",
+      "bid": "gs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Teil",
+        "Technik",
+        "Was er tut"
+      ],
+      "rows": [
+        [
+          "Lesen",
+          "OpenAI gpt-6-luna mit deinem Schlüssel oder Claude mit deinem Abo",
+          "holt die Fakten heraus, ein Aufruf pro Eintrag"
+        ],
+        [
+          "Stimme",
+          "OpenAI whisper-1",
+          "macht aus einer Sprachnachricht Text"
+        ],
+        [
+          "Zeilen",
+          "die SQLite-Datenbank",
+          "wer, wann, jede Nachricht und Antwort"
+        ],
+        [
+          "Bedeutung",
+          "der Vektorspeicher, 384 Zahlen",
+          "findet nach Sinn, zu Hause berechnet"
+        ],
+        [
+          "Verbindungen",
+          "der LightRAG-Graph",
+          "Menschen, Dinge, Orte"
+        ],
+        [
+          "Originale",
+          "der Dateispeicher, privat",
+          "Fotos, PDFs, Aufnahmen"
+        ],
+        [
+          "Kalender",
+          "eine eigene Uhr",
+          "Erinnerungen, einmalig oder wiederholt"
+        ]
+      ],
+      "bid": "gs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was es annimmt und was es zurückgibt",
+      "bid": "gs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Anfrage",
+        "Nimmt an",
+        "Gibt zurück"
+      ],
+      "rows": [
+        [
+          "`POST /v1/remember`",
+          "einen Text, Dateien, eine Zeit für die Erinnerung",
+          "was verstanden und behalten wurde"
+        ],
+        [
+          "`POST /v1/recall`",
+          "eine Frage in beliebigen Worten",
+          "die Antwort, ihre Objekte, die Sicherheit, eine Nummer für Rückmeldungen"
+        ],
+        [
+          "`POST /v1/feedback`",
+          "die Nummer einer Antwort und eine Anmerkung",
+          "eine Berichtigung, die daneben aufbewahrt wird"
+        ],
+        [
+          "`GET /v1/journal`",
+          "den Schlüssel",
+          "was das Gedächtnis getan hat, Schritt für Schritt"
+        ],
+        [
+          "`GET /v1/contract`",
+          "den Schlüssel",
+          "die genaue Beschreibung von alldem, erzeugt aus dem Code"
+        ]
+      ],
+      "bid": "gs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "In Telegram schreibst du nichts davon. Du sagst „merk dir“ oder „erinnere mich an“, in beliebigen Worten und in jeder Sprache.",
+      "bid": "gs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vorteile und wo du sie prüfst",
+      "bid": "gs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vorteil",
+        "Wo zu prüfen"
+      ],
+      "rows": [
+        [
+          "Das Gemerkte liegt auf deiner Festplatte",
+          "Zeilen, Vektoren, Graph und Dateien liegen in Ordnern des Knotens"
+        ],
+        [
+          "Jeder Agent des Knotens kann es nutzen",
+          "ein Vertrag, /v1/contract"
+        ],
+        [
+          "Apps lesen nicht das Gedächtnis der anderen",
+          "ein fremder Name in einer Anfrage bekommt 403"
+        ],
+        [
+          "Du siehst, wie die Antwort zustande kam",
+          "das Protokoll und die Quelle in der Antwort"
+        ],
+        [
+          "Erinnerungen kosten nichts",
+          "die Uhr ruft den Chat auf, kein Modell wacht auf"
+        ]
+      ],
+      "bid": "gs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Womit er zusammenarbeitet",
+      "bid": "gs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Eine Datenbank mit einer Datei pro App](/de/starters/database): die Zeilen darüber, wer was wann gesagt hat.",
+        "[Private Dateien](/de/starters/file-storage): die Originale deiner Fotos, PDFs und Aufnahmen.",
+        "[Text zu Vektoren auf deinem Computer](/de/starters/embeddings): der Grund, warum eine Frage in anderen Worten den Eintrag trotzdem findet.",
+        "[Ein Graph aus Menschen und Dingen](/de/starters/knowledge-graph): der Grund, warum es weiß, dass Anna genau in diesem Laden die Buchhaltung macht.",
+        "Die sieben Schichten des Merkens, von der Datei bis zum Gespräch, legt [AI Agent Memory](/en/ai-workspace-architect/ai-agent-memory) dar (auf Englisch)."
+      ],
+      "bid": "gs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vergleich mit Mem0 und Zep",
+      "bid": "gs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Dieser Starter",
+        "Mem0",
+        "Zep"
+      ],
+      "rows": [
+        [
+          "Wo das Gedächtnis liegt",
+          "auf deinem Computer",
+          "in deren Cloud oder auf deinem Server",
+          "in deren Cloud, Optionen für Unternehmen"
+        ],
+        [
+          "Preis",
+          "nichts, dazu das lesende Modell",
+          "kostenlos mit Limits, dann nach Verbrauch oder Vertrag",
+          "10.000 Credits kostenlos, dann ab 125 $ im Monat"
+        ],
+        [
+          "Graph der Verbindungen",
+          "dabei",
+          "im Vertragstarif der Cloud",
+          "der Kern des Produkts"
+        ],
+        [
+          "Fotos, PDFs, Stimme",
+          "ja",
+          "in der Dokumentation aufgeführt",
+          "auf der gelesenen Seite nicht beschrieben"
+        ],
+        [
+          "Läuft sofort aus Telegram",
+          "ja",
+          "musst du bauen",
+          "musst du bauen"
+        ],
+        [
+          "Zertifikate für Prüfer",
+          "keine",
+          "im Vertragstarif",
+          "SOC 2 Type II, HIPAA"
+        ]
+      ],
+      "bid": "gs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Auch ChatGPT hat ein Gedächtnis. Es wählt selbst, was es behält, und hält nach OpenAIs eigener Beschreibung nicht jede Einzelheit fest. Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "bid": "gs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Gedächtnis zu dir passt",
+      "bid": "gs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dieser Starter: ein Agent für dich oder dein Geschäft, Privates und Dokumente, ein Gedächtnis für mehrere Apps.",
+        "Mem0: Du baust dein eigenes KI-Produkt und willst Gedächtnis über eine API.",
+        "Zep: ein Firmenprodukt, in dem sich Fakten mit der Zeit ändern und ein Prüfer Papiere verlangt.",
+        "ChatGPT: Du sprichst nur mit ChatGPT und willst nichts installieren."
+      ],
+      "bid": "gs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Grenzen",
+      "bid": "gs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Eine Antwort kommt nicht sofort. Zwei, die wir gestoppt haben, brauchten 36 und 42 Sekunden.",
+        "Ein einzelner Eintrag lässt sich noch nicht vollständig vergessen: Der Graph löscht nichts.",
+        "Links zu Webseiten und YouTube werden als Links aufbewahrt und nicht gelesen.",
+        "Für das eine Lesen geht ein neuer Eintrag an OpenAI oder Anthropic."
+      ],
+      "bid": "gs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Läuft es ohne OpenAI-Schlüssel?",
+          "a": "Ja. Claude liest die Einträge mit deinem Abo. Eine Sprachnachricht braucht OpenAI."
+        },
+        {
+          "q": "Wie viel Arbeitsspeicher braucht es?",
+          "a": "Es arbeitet, solange mehr als 1 GB frei ist. Ist weniger frei, schaltet der Knoten es für eine Aufgabe ein."
+        },
+        {
+          "q": "Wie installiere ich es?",
+          "a": "Es kommt mit Fractera, verbunden mit seinen vier Speichern."
+        }
+      ],
+      "bid": "gs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Denk daran: Das ist ein Starter",
+      "text": "Er läuft vollständig, so wie oben beschrieben, und ist dafür gemacht, dass ihn jeder für sich fertigbaut. Dabei hilft Claude Code, der darin lebt.",
+      "bid": "gs030"
+    }
+  ]
+}

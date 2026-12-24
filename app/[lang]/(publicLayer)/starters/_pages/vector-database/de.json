@@ -1,0 +1,339 @@
+{
+  "title": "Vektordatenbank-Starter: Suche nach Bedeutung, selbst gehostet",
+  "description": "Vektordatenbank-Starter mit sqlite-vec: Text speichern und nach Bedeutung finden, eigene Sammlungen für jede App, kein Schlüssel. Vergleich mit Pinecone und Qdrant.",
+  "keywords": "Vektordatenbank selbst hosten, Pinecone Alternative, Qdrant Alternative, sqlite-vec, semantische Suche, Vektorspeicher für KI-Agenten, RAG",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ein Speicher, der einen Text an seinem Inhalt findet. Eine App schickt einen Text, später eine Frage in anderen Worten und bekommt die nächstliegenden Texte mit einer Wertung. Die Zahlen entstehen auf demselben Computer, darum braucht es keinen Schlüssel, und nichts verlässt ihn.",
+      "bid": "es000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Problem der Vektordatenbank-Starter löst",
+      "bid": "es001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Eine Suche nach exakten Wörtern verliert Leute: Sie fragen „wann kommt es an“, und auf der Seite steht „Lieferung“.",
+        "Ein Agent ohne solche Suche liest alles in sein Fenster ein, langsam und gegen Geld, oder er rät.",
+        "Zur üblichen Vektorlösung gehören drei Dinge, die du verbinden musst: ein Modell für die Zahlen, eine Datenbank dafür und der Code dazwischen."
+      ],
+      "bid": "es002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Gedacht ist er für Hilfeseiten, Kataloge, Notizen und das Gedächtnis von Agenten, bis zur Größe eines Servers.",
+      "bid": "es003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was daran neu ist",
+      "bid": "es004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Du schickst Text und siehst nie einen Vektor. Der Speicher fragt den Nachbardienst nach den Zahlen, daher passen Modell, Größe und Index immer zusammen.",
+        "Ein Index, aufgeteilt nach Sammlungen. Eine Suche öffnet nur ihren Teil und liest die nächsten Zeilen, und ein großer Nachbar bremst eine kleine App nicht.",
+        "Ein kaputter Index antwortet nicht „nichts gefunden“. Er weicht auf einen langsamen vollen Durchlauf aus und nennt den Grund, eine leere Antwort heißt also: Da ist wirklich nichts."
+      ],
+      "bid": "es005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Warum er auf jedem Server dabei ist",
+      "bid": "es006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Das Langzeitgedächtnis, die Beschreibungen der Dienste und die Suche nach dem richtigen Agenten arbeiten nach Bedeutung. Sie brauchen einen Vektorspeicher, bevor du deine erste App gebaut hast. Wir hätten ihn im Gedächtnis verstecken können, dann hätten dein Shop und deine Notizen aber einen zweiten bauen müssen. So steht er als eigener Dienst da, und jede App hat von Geburt an ihre Sammlungen darin.",
+      "bid": "es007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Im Inneren lebt ein Agent mit Claude Code: Pass den Starter an dich an",
+      "bid": "es008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Suche nach Bedeutung läuft sofort, und trotzdem hast du einen Starter vor dir. In diesem Ordner lebt Claude Code und baut ihn so aus, wie du suchst.",
+      "bid": "es009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bitte ihn zum Beispiel:",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "„Suche gleichzeitig nach Wörtern und nach Bedeutung“",
+        "„Zeig mir, welche Fragen keine Antwort fanden“",
+        "„Lass Texte weg, die älter als zwei Jahre sind“"
+      ],
+      "bid": "es011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du schreibst dem Agenten in seinem Telegram-Bot, in ganz normalen Worten. Er ändert nur den Code im Ordner dieses Dienstes, zeigt dir eine Vorschau, und du nimmst an oder lehnst ab. Programmieren musst du nicht, du brauchst nur ein Claude-Abo. [Wie so ein Agent in einem Dienst lebt](/en/ai-workspace-architect/claude-code-agents) (auf Englisch).",
+      "bid": "es012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Woraus er besteht",
+      "bid": "es013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Teil",
+        "Technik",
+        "Was er tut"
+      ],
+      "rows": [
+        [
+          "Index",
+          "sqlite-vec 0.1, eine vec0-Tabelle",
+          "nach Sammlungen geteilt, nur die nächsten Zeilen"
+        ],
+        [
+          "Datensätze",
+          "SQLite, better-sqlite3 11",
+          "der Text, deine Tabelle und Nummer, der Besitzer"
+        ],
+        [
+          "Zahlen",
+          "der Dienst für lokale Embeddings",
+          "384 Zahlen, rund 50 Sprachen"
+        ],
+        [
+          "Wertung",
+          "exakter Kosinus",
+          "für die gefundenen Zeilen neu berechnet"
+        ],
+        [
+          "Schloss",
+          "HMAC-SHA256-Schlüssel der App",
+          "nur die eigenen Sammlungen"
+        ],
+        [
+          "Türen",
+          "Next.js 16.2, HTTP",
+          "vier Aufrufe"
+        ]
+      ],
+      "bid": "es014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was er annimmt und was er zurückgibt",
+      "bid": "es015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Anfrage",
+        "Nimmt an",
+        "Gibt zurück"
+      ],
+      "rows": [
+        [
+          "`POST /vectors`",
+          "eine Sammlung, einen Text, deine Tabelle und Nummer",
+          "den Datensatz; dieselbe id ersetzt ihn"
+        ],
+        [
+          "`POST /vectors/search`",
+          "eine Sammlung, eine Frage, wie viele (bis 100)",
+          "Texte mit Wertung, die nächsten zuerst"
+        ],
+        [
+          "`DELETE /vectors/<id>`",
+          "die id",
+          "gelöscht oder 404, wenn sie nicht dir gehört"
+        ],
+        [
+          "`GET /vectors/status`",
+          "den Schlüssel",
+          "das Modell, den Zustand des Index, deine Anzahl"
+        ]
+      ],
+      "bid": "es016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "bid": "es017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vorteile und wo du sie prüfst",
+      "bid": "es018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vorteil",
+        "Wo zu prüfen"
+      ],
+      "rows": [
+        [
+          "Suche nach Bedeutung in zwei Aufrufen",
+          "das Beispiel oben, einen dritten Schritt gibt es nicht"
+        ],
+        [
+          "Die Frage darf in einer anderen Sprache sein",
+          "das Modell kennt etwa 50"
+        ],
+        [
+          "Apps sehen einander nicht",
+          "Namen werden als el/<app>/faq gespeichert, das Präfix setzt der Speicher"
+        ],
+        [
+          "Ein Modellwechsel verliert nichts",
+          "der alte Speicher wird mit Datum umbenannt"
+        ],
+        [
+          "Kein Preis pro Vektor",
+          "im Code gibt es keinen Zähler"
+        ]
+      ],
+      "bid": "es019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Womit er zusammenarbeitet",
+      "bid": "es020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Lokale Embeddings](/de/starters/embeddings): Der Dienst, der deinen Text in 384 Zahlen verwandelt. Dieser Speicher ruft ihn selbst auf.",
+        "[Wissensgraph](/de/starters/knowledge-graph): Der Speicher findet Ähnliches, der Graph zeigt Verbundenes. Ein Agent braucht oft beides.",
+        "[Eine Datenbankdatei pro App](/de/starters/database): Hier liegt der Text, dort der ganze Datensatz mit Preis und Datum.",
+        "Wie sich die beiden Arten der Suche die Arbeit teilen, zeigt [Knowledge Graph Without an LLM](/en/ai-workspace-architect/knowledge-graph-without-llm) (auf Englisch)."
+      ],
+      "bid": "es021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vergleich mit Pinecone und Qdrant",
+      "bid": "es022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Dieser Starter",
+        "Pinecone",
+        "Qdrant Cloud"
+      ],
+      "rows": [
+        [
+          "Wo die Daten liegen",
+          "auf deinem Computer",
+          "in deren Cloud",
+          "in deren Cloud oder auf deinen Servern"
+        ],
+        [
+          "Start",
+          "mit dem Knoten installiert",
+          "ein Konto und ein Schlüssel",
+          "ein Konto und ein Schlüssel"
+        ],
+        [
+          "Kostenlos",
+          "ohne Grenze",
+          "ein Einstiegstarif mit Limits",
+          "1 GB Arbeitsspeicher, 4 GB Festplatte"
+        ],
+        [
+          "Bezahlt",
+          "nichts",
+          "20 $ im Monat, dann ab 50 $",
+          "nach Verbrauch"
+        ],
+        [
+          "Zahlen aus Text",
+          "dabei, kostenlos",
+          "dabei, nach Tokens",
+          "dabei für ausgewählte Modelle"
+        ],
+        [
+          "Suche nach Wörtern und Bedeutung zugleich",
+          "nein",
+          "ja",
+          "ja"
+        ],
+        [
+          "Millionen von Datensätzen",
+          "nicht gemessen",
+          "dafür gebaut",
+          "dafür gebaut"
+        ]
+      ],
+      "bid": "es023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "bid": "es024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welche Vektordatenbank zu dir passt",
+      "bid": "es025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dieser Starter: ein Server, mehrere Apps, private Texte, Zehntausende Datensätze.",
+        "Pinecone: ein Produkt mit großem Publikum, keine Lust auf Serverpflege, ein Budget dafür.",
+        "Qdrant: Millionen von Vektoren, Filter, dein eigener Cluster oder ihrer. Der Motor ist offen.",
+        "Chroma: ein Python-Projekt, das einen offenen Speicher im eigenen Code haben will."
+      ],
+      "bid": "es026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Grenzen",
+      "bid": "es027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Er findet, was sich ähnelt. Wie Dinge zusammenhängen, ist Sache des Wissensgraphen.",
+        "Die Qualität hängt davon ab, wie du die Texte schneidest: Ein Absatz mit einem Gedanken wird gut gefunden, ein ganzer Vertrag am Stück nicht.",
+        "Mit Millionen von Datensätzen haben wir ihn nicht gemessen."
+      ],
+      "bid": "es028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Eignet er sich für RAG?",
+          "a": "Ja. Er gibt dem Agenten die nächstliegenden Texte, und der Agent schreibt daraus die Antwort."
+        },
+        {
+          "q": "Kann ich fertige Vektoren schicken?",
+          "a": "Ja, in der Größe des Speichers, 384 Zahlen."
+        },
+        {
+          "q": "Wie installiere ich ihn?",
+          "a": "Er kommt mit Fractera, zusammen mit dem Dienst, der die Zahlen berechnet."
+        }
+      ],
+      "bid": "es029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Denk daran: Das ist ein Starter",
+      "text": "Er läuft vollständig, so wie oben beschrieben, und ist dafür gemacht, dass ihn jeder für sich fertigbaut. Dabei hilft Claude Code, der darin lebt.",
+      "bid": "es030"
+    }
+  ]
+}

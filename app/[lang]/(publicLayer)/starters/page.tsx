@@ -1,6 +1,6 @@
 import { brand } from '@/lib/brand'
 import { INDEXED_LANGUAGES } from '@/config/translations/translations.config'
-import { SKILL_PAGE_LANGS } from '@/lib/menu/own-pages'
+import { STARTER_LANGS } from '@/lib/menu/own-pages'
 import { BareShell } from '@/lib/branch-page'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { StartersHub } from '../_widgets/static/widget-static-starters'
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params) {
     description: w.description,
     keywords: w.keywords,
     robots: { index: INDEXED_LANGUAGES.includes(lang), follow: true },
-    alternates: buildAlternates(lang, '/starters', [...SKILL_PAGE_LANGS]),
+    alternates: buildAlternates(lang, '/starters', [...STARTER_LANGS]),
     openGraph: { title: w.title, description: w.description, url, type: 'website', images: [{ url: `${url}/snippet.png`, width: 1200, height: 630 }] },
   }
 }

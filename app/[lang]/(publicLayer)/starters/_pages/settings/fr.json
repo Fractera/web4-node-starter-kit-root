@@ -1,0 +1,327 @@
+{
+  "title": "Starter de réglages multisites : un écran, aucun nouveau build",
+  "description": "Réglages de tous vos sites : noms, langues, menus, SEO et 12 interrupteurs, en ligne en quelques secondes. Comparé à LaunchDarkly et Flagsmith.",
+  "keywords": "réglages multisites, feature flags auto-hébergés, alternative à LaunchDarkly, alternative à Flagsmith, service de configuration, MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un seul endroit pour les réglages de tous vos sites. Vous enregistrez un changement sur un écran, chaque site relié apprend qu’il y a une nouvelle version et la prend. Rien n’est reconstruit, et les agents lisent les mêmes réglages par MCP.",
+      "bid": "hs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Le problème que résout le starter de réglages",
+      "bid": "hs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Le numéro de téléphone, le menu et le texte des cookies sont écrits dans le code de chaque site. Un changement, c’est plusieurs modifications et plusieurs builds.",
+        "Les agents qui font des pages devinent le nom, les langues et les liens, et devinent autrement sur chaque site.",
+        "Après la mise à jour d’un modèle, vos changements disparaissent sous les nouvelles valeurs par défaut."
+      ],
+      "bid": "hs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Il s’adresse à ceux qui ont deux sites ou plus, et aux studios qui en tiennent plusieurs pour leurs clients.",
+      "bid": "hs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il a de nouveau",
+      "bid": "hs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Les réglages sont un service avec un numéro de version. Un site garde sa propre copie, entend un signal court et vient chercher le changement lui-même. Les réglages peuvent donc être éteints, les sites continuent.",
+        "Vos changements sont gardés comme un correctif par-dessus les valeurs par défaut. Une mise à jour apporte de nouvelles valeurs et ne touche pas à ce que vous avez choisi.",
+        "La même porte sert une personne et un agent. Vous avez un écran, l’agent quatre outils MCP, et tous deux voient la même vérité."
+      ],
+      "bid": "hs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pourquoi il est livré avec chaque serveur",
+      "bid": "hs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Dès le premier jour, un nœud a une connexion, un panneau et un premier site, et ils doivent s’accorder sur la langue, le nom et le menu. Si chacun gardait les siens, la dixième app ne ressemblerait pas aux neuf premières. Nous avons fait une source commune avant que les sites n’existent. Un site né le mois prochain s’ouvre donc avec votre nom, vos langues et votre pied de page, sans poser de question. Une app qui doit être différente est faite à part et n’écoute pas.",
+      "bid": "hs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Un agent Claude Code vit à l’intérieur : adaptez-le à vos besoins",
+      "bid": "hs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les douze interrupteurs et les écrans marchent tout de suite. Quels réglages vous manquent, vous seul le savez, et Claude Code, l’agent de ce service, les ajoute.",
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Demandez-lui par exemple :",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "« Ajoute les horaires d’ouverture et fais-les afficher par tous les sites »",
+        "« Allume la bannière des fêtes du 20 décembre au 7 janvier »",
+        "« Avant d’enregistrer, montre-moi ce qui va changer »"
+      ],
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous écrivez à l’agent dans son bot Telegram, avec vos mots de tous les jours. Il ne modifie que le code du dossier de ce service, montre un aperçu, et vous acceptez ou refusez. Pas besoin de savoir programmer, il faut un abonnement Claude. [Comment un tel agent vit dans un service](/en/ai-workspace-architect/claude-code-agents) (en anglais).",
+      "bid": "hs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De quoi il est fait",
+      "bid": "hs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Partie",
+        "Technologie",
+        "Ce qu’elle fait"
+      ],
+      "rows": [
+        [
+          "Trois ensembles",
+          "APP, PLATFORM, DESIGN",
+          "qui vous êtes, ce qui est allumé, l’apparence par défaut"
+        ],
+        [
+          "Interrupteurs",
+          "douze",
+          "menu, connexion, bannière cookies, langues, thème et d’autres"
+        ],
+        [
+          "Stockage",
+          "valeurs par défaut et correctif, fichiers JSON",
+          "vos changements par-dessus les valeurs par défaut"
+        ],
+        [
+          "Signal",
+          "HTTP vers chaque abonné",
+          "seulement le numéro de version"
+        ],
+        [
+          "Porte des agents",
+          "MCP, sans sessions",
+          "décrire, version, lire, s’abonner"
+        ],
+        [
+          "Écrans",
+          "Next.js 16.2",
+          "éditeurs pour la recherche, l’en-tête, le pied de page, les langues"
+        ]
+      ],
+      "bid": "hs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "bid": "hs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requête",
+        "Reçoit",
+        "Renvoie"
+      ],
+      "rows": [
+        [
+          "`PATCH /api/settings/<set>`",
+          "le changement, du propriétaire seulement",
+          "la nouvelle version, et un signal part vers les sites"
+        ],
+        [
+          "`GET /api/settings/<set>`",
+          "la clé du nœud",
+          "les réglages, valeurs par défaut et changements réunis"
+        ],
+        [
+          "POST /mcp, get_project_settings",
+          "un appel d’un agent",
+          "les mêmes réglages"
+        ],
+        [
+          "POST /mcp, subscribe",
+          "l’adresse d’un site",
+          "désormais il entend chaque changement"
+        ]
+      ],
+      "bid": "hs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Les avantages et où les vérifier",
+      "bid": "hs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Avantage",
+        "Où vérifier"
+      ],
+      "rows": [
+        [
+          "Un changement sans build",
+          "enregistrez-le et rechargez un site quelques secondes après"
+        ],
+        [
+          "Les sites vivent quand le service est éteint",
+          "chacun a une copie de la dernière version"
+        ],
+        [
+          "Une mise à jour respecte votre choix",
+          "defaults.json et votre correctif sont deux fichiers"
+        ],
+        [
+          "Les agents n’inventent pas votre nom",
+          "ils interrogent get_project_settings"
+        ],
+        [
+          "Pas de prix par site, utilisateur ou requête",
+          "rien dans le code ne les compte"
+        ]
+      ],
+      "bid": "hs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Avec quoi il travaille",
+      "bid": "hs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[L’authentification Next.js](/fr/starters/auth) : elle dit aux réglages qui est là, et personne d’autre que le propriétaire ne peut enregistrer un changement.",
+        "[Les paiements par carte](/fr/starters/payments) : la devise de vos sites se choisit ici, et une app la nomme quand elle y demande un lien de paiement.",
+        "[L’ébauche des nouveaux services](/fr/starters/service-template) : ce qui en naît s’ouvre avec votre nom et vos langues.",
+        "Pourquoi une page terminée prend un nouveau réglage sans build : [Next.js boilerplate for AI apps](/en/ai-workspace-architect/nextjs-boilerplate) (en anglais)."
+      ],
+      "bid": "hs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparaison avec LaunchDarkly et Flagsmith",
+      "bid": "hs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Ce starter",
+        "LaunchDarkly",
+        "Flagsmith"
+      ],
+      "rows": [
+        [
+          "À quoi il sert",
+          "l’identité et les éléments de vos sites",
+          "mises en ligne et expériences dans des produits",
+          "flags et expériences dans des produits"
+        ],
+        [
+          "Où il vit",
+          "sur votre ordinateur",
+          "dans leur cloud",
+          "dans leur cloud ou sur votre serveur"
+        ],
+        [
+          "Gratuit",
+          "sans limite",
+          "5 connexions, 1 000 utilisateurs par mois",
+          "50 000 requêtes par mois, 1 personne"
+        ],
+        [
+          "Payant",
+          "rien",
+          "à l’usage, 10 $ par connexion de plus",
+          "à partir de 40 $ par mois"
+        ],
+        [
+          "Un flag pour une partie du public",
+          "non",
+          "oui",
+          "oui"
+        ],
+        [
+          "Nom, SEO, menu, pied de page, langues",
+          "prêt",
+          "à monter avec des flags",
+          "à monter avec des flags"
+        ]
+      ],
+      "bid": "hs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les informations sur les autres ont été lues sur leurs propres pages le 24 décembre 2026.",
+      "bid": "hs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quel service de réglages choisir",
+      "bid": "hs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ce starter : plusieurs sites d’un même propriétaire qui doivent se ressembler et parler de la même voix.",
+        "LaunchDarkly : une équipe qui ouvre une fonction à 5 % des utilisateurs et la retire en regardant une courbe.",
+        "Flagsmith : le même genre de travail avec un code ouvert et votre propre serveur."
+      ],
+      "bid": "hs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "hs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Tous les visiteurs reçoivent les mêmes réglages. Il n’y a ni groupes ni pourcentages.",
+        "Seul le propriétaire du nœud les change, après s’être connecté.",
+        "Il sert les apps d’un seul nœud."
+      ],
+      "bid": "hs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions et réponses",
+      "items": [
+        {
+          "q": "Quels sont les trois ensembles ?",
+          "a": "APP, c’est le nom, les langues, la recherche et les contacts. PLATFORM, les douze interrupteurs. DESIGN, l’apparence par défaut, et chaque app peut avoir la sienne."
+        },
+        {
+          "q": "Un site peut-il quitter les réglages communs ?",
+          "a": "Oui, s’il a été créé comme une app à part. Il garde alors les siens."
+        },
+        {
+          "q": "Comment l’installer ?",
+          "a": "Il arrive avec Fractera, et le premier site y est relié tout de suite."
+        }
+      ],
+      "bid": "hs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ N’oubliez pas : c’est un starter",
+      "text": "Il fonctionne entièrement, comme décrit plus haut, et il est fait pour que chacun le termine à sa façon. Claude Code, qui vit à l’intérieur, aide à le faire.",
+      "bid": "hs029"
+    }
+  ]
+}

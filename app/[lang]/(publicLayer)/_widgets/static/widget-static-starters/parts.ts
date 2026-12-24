@@ -1,3 +1,4 @@
+import { ARCHITECTURE, architectureHref, startersHref } from "@/lib/menu/own-pages"
 import { branchChild } from "@/lib/page-tree"
 import type { GroupId, PartId } from "./words"
 
@@ -9,7 +10,7 @@ export const HUB_BRANCH = ["(publicLayer)", "starters"]
 
 export type Part = { id: PartId; group: GroupId; repo: string; hue: string; slug?: string; page: string }
 
-const ARCH = "/ai-workspace-architect"
+const ARCH = `/${ARCHITECTURE}`
 export const PARTS: Part[] = [
   { id: "hq", group: "yours", repo: "fractera-custom-item-starter", hue: "#ffa14a", page: "" },
   { id: "core", group: "base", repo: "web4-node-starter-kit", hue: "#8fb6ff", page: ARCH },
@@ -31,4 +32,5 @@ export const PARTS: Part[] = [
 ]
 
 /** Where «Read more» leads: the starter's own page as soon as its folder stands, before that the page that tells of the same thing. */
-export const partHref = (p: Part, lang: string) => `/${lang}${p.slug && branchChild(HUB_BRANCH, p.slug) ? `/starters/${p.slug}` : p.page}`
+export const partHref = (p: Part, lang: string) =>
+  p.slug && branchChild(HUB_BRANCH, p.slug) ? `${startersHref(lang)}/${p.slug}` : p.page.startsWith(ARCH) ? architectureHref(lang) + p.page.slice(ARCH.length) : `/${lang}${p.page}`

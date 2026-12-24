@@ -1,0 +1,332 @@
+{
+  "title": "Starter de almacenamiento autoalojado: direcciones que duran",
+  "description": "Starter de almacenamiento de archivos en tu servidor: hasta 200 MB, privados, miniaturas, iconos y recorte de vídeo. Comparado con Amazon S3 y Cloudinary.",
+  "keywords": "almacenamiento de archivos autoalojado, alternativa a S3 para apps pequeñas, alternativa a Cloudinary, biblioteca de medios, archivos privados",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un almacén de archivos para todas las apps de un servidor. Una app envía un archivo y recibe una dirección duradera, una miniatura y un dueño para él. Lo marcado como privado nunca sale por una página.",
+      "bid": "cs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resuelve el starter de almacenamiento",
+      "bid": "cs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Cada app mete las subidas en su propia carpeta, y tras recompilar o mudarse desaparecen las fotos del sitio.",
+        "El almacenamiento en la nube pide una clave, un bucket, reglas de acceso y otro servicio para miniaturas y vídeo.",
+        "Un documento privado está a una dirección adivinada de cualquiera."
+      ],
+      "bid": "cs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es para sitios, tiendas y agentes que trabajan con fotos, vídeos y documentos y no necesitan una red mundial.",
+      "bid": "cs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué tiene de nuevo",
+      "bid": "cs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "El archivo conoce a su dueño. La clave de la app queda escrita en el registro, así que otra app no puede listarlo, cambiarlo ni borrarlo: para un extraño, el archivo no existe.",
+        "Privado significa rechazado por defecto. Un archivo privado solo se entrega a quien nombra el archivo, dice que es privado y trae la clave del dueño.",
+        "El trabajo alrededor de los archivos va dentro. Miniaturas, recortes, un juego de iconos para un sitio y el recorte de vídeo no necesitan un segundo servicio ni una segunda factura."
+      ],
+      "bid": "cs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "cs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Casi todas las apps necesitan imágenes, y un agente que construye una no debería decidir cada vez dónde ponerlas. La memoria profunda también guarda aquí tus fotos y notas de voz, y esas tienen que ser privadas desde el primer segundo. Por eso el almacén con dueños y privacidad está en el nodo antes que la primera app, y la dirección de una foto no depende de qué app se recompile hoy.",
+      "bid": "cs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "cs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "El almacén ya hace todo lo descrito. El resto lo termina el agente de Claude Code que vive dentro y sabe cómo se guardan aquí los archivos.",
+      "bid": "cs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "cs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Pon mi marca de agua en las fotos»",
+        "«Guarda también una copia en WebP de cada imagen»",
+        "«Borra los borradores que nadie haya abierto en un año, pero pregúntame antes»"
+      ],
+      "bid": "cs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "cs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecho",
+      "bid": "cs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnología",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Archivos",
+          "una carpeta en tu disco",
+          "hasta 200 MB cada uno"
+        ],
+        [
+          "Registros",
+          "SQLite",
+          "dueño, público o privado, título, tamaño"
+        ],
+        [
+          "Imágenes",
+          "sharp",
+          "miniaturas de 200 por 200, recortes, juegos de iconos"
+        ],
+        [
+          "Vídeo",
+          "ffmpeg en tu ordenador",
+          "duración y recorte, sin recodificar cuando se puede"
+        ],
+        [
+          "Cerradura",
+          "clave HMAC-SHA256 de la app",
+          "cada app ve los suyos y los públicos del nodo"
+        ],
+        [
+          "Puertas",
+          "Next.js 16.2, HTTP",
+          "las direcciones no cambian tras una mudanza"
+        ]
+      ],
+      "bid": "cs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "cs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Recibe",
+        "Devuelve"
+      ],
+      "rows": [
+        [
+          "`POST /media/upload`",
+          "un archivo, un título, público o privado",
+          "un registro con la dirección duradera"
+        ],
+        [
+          "`GET /media/<id>/file`",
+          "la dirección",
+          "el archivo, con su marca para saber si cambió"
+        ],
+        [
+          "`GET /media/<id>/thumb`",
+          "la dirección",
+          "un JPEG pequeño"
+        ],
+        [
+          "`POST /media/<id>/trim`",
+          "el primer segundo y el último",
+          "el vídeo más corto"
+        ],
+        [
+          "`POST /media/generate-icons`",
+          "una imagen",
+          "favicon, iconos de app, imagen para compartir, un manifiesto"
+        ]
+      ],
+      "bid": "cs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ventajas y dónde comprobarlas",
+      "bid": "cs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Ventaja",
+        "Dónde comprobarla"
+      ],
+      "rows": [
+        [
+          "Las direcciones sobreviven a una recompilación",
+          "los archivos están fuera del código de las apps"
+        ],
+        [
+          "Los archivos privados no se escapan por las páginas",
+          "sin private=1 y la clave del dueño, la respuesta es 404"
+        ],
+        [
+          "Sin cobro por espacio ni por tráfico",
+          "los archivos están en tu disco"
+        ],
+        [
+          "Iconos para un sitio en una llamada",
+          "/media/generate-icons"
+        ],
+        [
+          "De una app no queda nada",
+          "sus archivos se cuentan, se muestran y se borran"
+        ]
+      ],
+      "bid": "cs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "cs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Base de datos SQLite](/es/starters/database): guarda la dirección duradera de un archivo en la fila, junto al pedido o al cliente al que pertenece.",
+        "[La memoria de tus agentes](/es/starters/memory): las fotos, los PDF y las notas de voz que le pides recordar están aquí y siguen siendo privados.",
+        "[Un servicio propio a partir de la plantilla](/es/starters/service-template): lo que dibuje o grabe necesita un sitio, y ese sitio es este almacén.",
+        "Qué más vive en la misma máquina y cuántos servicios caben en ella se calcula en [run AI agents locally](/en/ai-workspace-architect/run-ai-agents-locally) (en inglés)."
+      ],
+      "bid": "cs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con Amazon S3 y Cloudinary",
+      "bid": "cs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "Amazon S3",
+        "Cloudinary"
+      ],
+      "rows": [
+        [
+          "Dónde están los archivos",
+          "en tu disco",
+          "en los centros de datos de Amazon",
+          "en la nube de Cloudinary"
+        ],
+        [
+          "Precio",
+          "nada",
+          "por cada gigabyte, petición y transferencia",
+          "gratis hasta 25 créditos al mes, después desde 99 $"
+        ],
+        [
+          "Miniaturas y recortes",
+          "dentro",
+          "un servicio aparte",
+          "dentro, muy completos"
+        ],
+        [
+          "Recorte de vídeo",
+          "dentro",
+          "un servicio aparte",
+          "dentro, muy completo"
+        ],
+        [
+          "Copias de un archivo",
+          "una, la tuya",
+          "tres zonas como mínimo, durabilidad del 99,999999999 %",
+          "en la nube"
+        ],
+        [
+          "Entrega cerca del visitante",
+          "no",
+          "con un servicio aparte",
+          "sí"
+        ]
+      ],
+      "bid": "cs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "cs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué almacenamiento elegir",
+      "bid": "cs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: sitios y apps de un servidor, documentos privados, ninguna factura por tráfico.",
+        "Amazon S3: archivos que no pueden perderse nunca, volúmenes que no caben en ningún disco.",
+        "Cloudinary: un sitio que vive de fotos y vídeo, con visitantes en todos los continentes."
+      ],
+      "bid": "cs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "cs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "De cada archivo hay una sola copia, en tu disco. Haz una copia de seguridad.",
+        "Para recortar vídeo hace falta tener ffmpeg instalado en el ordenador.",
+        "No se generan otros formatos de imagen, salvo miniaturas e iconos."
+      ],
+      "bid": "cs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Cómo ven los visitantes un archivo público?",
+          "a": "A través de las páginas de tus apps. El almacén solo responde a programas de la misma máquina."
+        },
+        {
+          "q": "¿Puedo pasar a S3 más adelante?",
+          "a": "Sí. Son archivos corrientes, y en el código del servicio hay un único lugar donde se escriben."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Viene con Fractera y funciona desde el primer arranque."
+        }
+      ],
+      "bid": "cs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es un starter",
+      "text": "Funciona entero, tal como se describe arriba, y está hecho para que cualquiera lo termine a su medida. Ayuda Claude Code, que vive dentro.",
+      "bid": "cs029"
+    }
+  ]
+}

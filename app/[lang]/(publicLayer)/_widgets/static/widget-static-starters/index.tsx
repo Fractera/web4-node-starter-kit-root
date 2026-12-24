@@ -14,7 +14,7 @@ import { Buttons, First } from "../widget-static-architecture"
 import home from "../widget-static-fractera-home/home.module.css"
 import { Chip, ChipDefs } from "./chip"
 import { GIT, PARTS, partHref, type Part } from "./parts"
-import { hubWords, type StartersHubWords } from "./words"
+import { hubWords, quoted, type StartersHubWords } from "./words"
 import s from "./starters.module.css"
 
 function Why({ w }: { w: StartersHubWords }) {
@@ -49,7 +49,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
           <H2 data-block="su035" className={cn("font-sans", s.title)}>{t.title}</H2>
           <p data-block="su036" className={home.goldLine}>{t.gold}</p>
           <P data-block="su037" className={s.body}>{t.text}</P>
-          <p data-block="su041" className={s.inside}><Bot aria-hidden /><span data-block="su042"><strong>{w.labels.inside}</strong> {lang === "ru" ? `«${t.ask}»` : `“${t.ask}”`}</span></p>
+          <p data-block="su041" className={s.inside}><Bot aria-hidden /><span data-block="su042"><strong>{w.labels.inside}</strong> {quoted(lang, t.ask)}</span></p>
           <div data-block="su038" className={s.ways}>
             <Link data-block="su039" href={partHref(p, lang)} aria-label={`${w.labels.more}: ${t.name}`}>{w.labels.more}<ArrowRight aria-hidden /></Link>
             <a data-block="su040" href={GIT + p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${w.labels.code}: ${p.repo}`} className={s.code}><Github aria-hidden />{w.labels.code}</a>

@@ -1,4 +1,4 @@
-import { SKILL_PAGE_LANGS } from '@/lib/menu/own-pages'
+import { SKILL_PAGE_LANGS, STARTER_LANGS } from '@/lib/menu/own-pages'
 import { pageToMarkdown, faqToMarkdown } from '@/lib/aio/page-to-markdown'
 import { urlFor, mdUrlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
@@ -94,7 +94,7 @@ export function publicSurfaces(lang: string): Surface[] {
   }
 
   // Roma to the core, 1977: the router of the starters, a folder of its own beside the store's lists.
-  if (SKILL_PAGE_LANGS.includes(lang)) {
+  if (STARTER_LANGS.includes(lang)) {
     const w = hubWords(lang)
     surfaces.push({ subPath: '/starters', title: w.title, description: w.description, section: 'main', body: () => hubMarkdown(lang) })
     // the pages of the single starters (1987)

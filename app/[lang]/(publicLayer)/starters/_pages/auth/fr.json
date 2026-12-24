@@ -1,0 +1,334 @@
+{
+  "title": "Starter d’authentification Next.js : une seule connexion partout",
+  "description": "Starter d’authentification Next.js sur votre serveur : une connexion pour toutes vos apps, 14 rôles et invités, sans prix par utilisateur. Face à Clerk et Auth0.",
+  "keywords": "starter authentification Next.js, connexion auto-hébergée, alternative à Clerk, alternative à Auth0, NextAuth, contrôle d’accès par rôles",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un service de connexion pour toutes les apps de votre serveur. Une app envoie une requête avec le cookie du visiteur et reçoit une personne avec ses rôles, ou un refus. Les comptes sont dans un fichier sur votre disque, et personne ne vous facture à l’utilisateur.",
+      "bid": "as000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Le problème que résout le starter d’authentification",
+      "bid": "as001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Chaque nouvelle app a besoin d’inscription, de sessions, de rôles et d’une déconnexion. Réécrits à chaque fois, ils diffèrent à chaque fois, et c’est là que les failles apparaissent.",
+        "Un service de connexion dans le cloud garde chez lui la liste de vos clients et les compte pour la facture.",
+        "Les agents construisent vite des apps, et un formulaire de connexion est la dernière chose qu’on veut les voir improviser."
+      ],
+      "bid": "as002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Il s’adresse à ceux qui font tourner plusieurs apps sur un serveur : une petite entreprise, un studio, une équipe, un développeur avec dix projets.",
+      "bid": "as003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il a de nouveau",
+      "bid": "as004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "La connexion est un serveur à part, et les apps ne contiennent aucun code de connexion. Un agent qui construit une app ne peut pas casser l’entrée, elle n’est pas dans son dossier.",
+        "Un compte ouvre toutes les apps du projet. Une app que vous séparez a ses propres utilisateurs dans le même service : la même adresse e-mail y est un autre compte.",
+        "Les invités sont de vrais enregistrements avec un plafond. Un visiteur essaie l’app avant de s’inscrire, et un robot ne peut pas remplir la base de faux invités."
+      ],
+      "bid": "as005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pourquoi il est livré avec chaque serveur",
+      "bid": "as006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Deux connexions sur une machine reviennent à aucune : chacune se fie à sa propre liste, et la plus faible ouvre la porte des deux. Le nœud en a donc exactement une. Elle est installée en premier, jamais éteinte, et tous les autres services, panneau compris, lui demandent qui est là. Sans elle, aucune app ne pourrait être fermée aux inconnus dès le premier jour.",
+      "bid": "as007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Un agent Claude Code vit à l’intérieur : adaptez-le à vos besoins",
+      "bid": "as008"
+    },
+    {
+      "kind": "text-p",
+      "text": "La connexion marche dès la première minute, et c’est tout de même un starter. Son dossier abrite son propre agent Claude Code : il connaît le code de ce service et le modifie quand vous le lui dites.",
+      "bid": "as009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Demandez-lui par exemple :",
+      "bid": "as010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "« Ajoute la récupération du mot de passe par e-mail »",
+        "« Ne laisse entrer que les adresses Google de notre entreprise »",
+        "« Mets notre logo et nos couleurs sur le formulaire »"
+      ],
+      "bid": "as011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous écrivez à l’agent dans son bot Telegram, avec vos mots de tous les jours. Il ne modifie que le code du dossier de ce service, montre un aperçu, et vous acceptez ou refusez. Pas besoin de savoir programmer, il faut un abonnement Claude. [Comment un tel agent vit dans un service](/en/ai-workspace-architect/claude-code-agents) (en anglais).",
+      "bid": "as012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De quoi il est fait",
+      "bid": "as013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Partie",
+        "Technologie",
+        "Ce qu’elle fait"
+      ],
+      "rows": [
+        [
+          "Entrée et sessions",
+          "NextAuth 5 beta, Next.js 16.2",
+          "e-mail et mot de passe ; Google et lien par e-mail dès que vous ajoutez les clés"
+        ],
+        [
+          "Comptes",
+          "SQLite, better-sqlite3 11",
+          "un fichier sur votre disque, rien ne quitte l’ordinateur"
+        ],
+        [
+          "Rôles",
+          "une liste dans le code",
+          "14 rôles et un invité, vérifiés sur le serveur"
+        ],
+        [
+          "Connexion unique",
+          "code à usage unique et ticket",
+          "une app sur son propre domaine reconnaît la même personne"
+        ],
+        [
+          "Barrière aux invités",
+          "des limites avant la base",
+          "5 invités par heure depuis une adresse, 5 000 en tout"
+        ],
+        [
+          "Formulaires",
+          "82 langues dans le build",
+          "la langue du navigateur est choisie, sans demande de traduction"
+        ]
+      ],
+      "bid": "as014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "bid": "as015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requête",
+        "Reçoit",
+        "Renvoie"
+      ],
+      "rows": [
+        [
+          "`GET /api/session`",
+          "le cookie du visiteur",
+          "la personne et ses rôles, ou 401"
+        ],
+        [
+          "`GET /api/session/verify`",
+          "un jeton de session",
+          "s’il est valide, pour un autre service"
+        ],
+        [
+          "`POST /api/auth/exchange`",
+          "un code à usage unique",
+          "un ticket pour une app sur son propre domaine"
+        ],
+        [
+          "`GET /api/auth/methods`",
+          "rien",
+          "les modes de connexion activés"
+        ],
+        [
+          "`PATCH /api/admin/users/<id>`",
+          "de nouveaux rôles, administrateur seulement",
+          "le compte modifié"
+        ]
+      ],
+      "bid": "as016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Les avantages et où les vérifier",
+      "bid": "as017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Avantage",
+        "Où vérifier"
+      ],
+      "rows": [
+        [
+          "Pas de prix par utilisateur",
+          "le code est sous licence MIT et ne contient aucun compteur"
+        ],
+        [
+          "Les données de vos clients restent chez vous",
+          "le fichier auth.db dans votre dossier"
+        ],
+        [
+          "Une vague d’invités ne fait pas gonfler la base",
+          "guest-limits.json, le plus ancien invité part en premier"
+        ],
+        [
+          "Les rôles sont les mêmes dans toutes les apps",
+          "une seule liste dans lib/roles.ts"
+        ],
+        [
+          "Les agents ne touchent pas à l’entrée",
+          "les apps n’ont pas de code de connexion, seulement une question"
+        ]
+      ],
+      "bid": "as018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Avec quoi il travaille",
+      "bid": "as019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Les réglages de tous vos sites](/fr/starters/settings) : l’un des douze interrupteurs montre ou cache le bouton de connexion, et seul le propriétaire connecté peut y toucher.",
+        "[Les paiements par Stripe](/fr/starters/payments) : ici la boutique demande qui achète, là-bas combien a été payé.",
+        "[Le modèle d’un nouveau service](/fr/starters/service-template) : tout ce qui en naît interroge cette même connexion et n’a pas besoin de comptes à lui.",
+        "Comment quatorze rôles se partagent les apps d’une personne, d’une famille et d’une équipe : [auth and roles for AI apps](/en/ai-workspace-architect/auth-and-roles) (en anglais)."
+      ],
+      "bid": "as020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparaison avec Clerk et Auth0",
+      "bid": "as021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Ce starter",
+        "Clerk",
+        "Auth0"
+      ],
+      "rows": [
+        [
+          "Où sont les comptes",
+          "sur votre ordinateur",
+          "dans le cloud de Clerk",
+          "dans le cloud d’Auth0"
+        ],
+        [
+          "Gratuit",
+          "sans limite",
+          "50 000 utilisateurs par app",
+          "25 000 utilisateurs actifs"
+        ],
+        [
+          "Offres payantes",
+          "aucune",
+          "à partir de 20 $ par mois",
+          "à partir de 35 $ par mois"
+        ],
+        [
+          "Rôles",
+          "14 tout prêts",
+          "dans le service",
+          "par organisation, dans l’offre payante"
+        ],
+        [
+          "Second facteur",
+          "non",
+          "dans l’offre payante",
+          "dans l’offre payante"
+        ],
+        [
+          "Dépend des serveurs d’une autre entreprise",
+          "non",
+          "oui",
+          "oui"
+        ]
+      ],
+      "bid": "as022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les informations sur les autres ont été lues sur leurs propres pages le 24 décembre 2026.",
+      "bid": "as023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quelle connexion choisir",
+      "bid": "as024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ce starter : plusieurs apps à vous sur un serveur, les données des clients à la maison, aucune facture qui grossit avec le public.",
+        "Clerk : une app pour un large public, des formulaires prêts, un second facteur dès demain, et vous acceptez que les comptes soient chez eux.",
+        "Auth0 : une entreprise avec des auditeurs, une connexion d’entreprise et une assistance sous contrat.",
+        "Better Auth : vous développez en TypeScript et voulez la connexion dans votre app, avec second facteur et passkeys.",
+        "Keycloak : une grande organisation avec OpenID Connect et SAML, et quelqu’un pour l’administrer."
+      ],
+      "bid": "as025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "as026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Un mot de passe oublié ne peut pas encore être récupéré.",
+        "Il n’y a pas de second facteur, et personne d’extérieur n’a audité le code.",
+        "Après un redémarrage du service, les personnes des apps avec leur propre domaine se reconnectent."
+      ],
+      "bid": "as027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions et réponses",
+      "items": [
+        {
+          "q": "Puis-je faire venir mes utilisateurs d’un autre service ?",
+          "a": "Il n’y a pas d’import tout prêt. Les comptes sont une table SQLite ordinaire, et l’agent de ce service peut en écrire un pour votre cas."
+        },
+        {
+          "q": "Combien coûte son fonctionnement ?",
+          "a": "Rien en dehors de l’ordinateur où il se trouve. Il ne contient aucune pièce payante."
+        },
+        {
+          "q": "Comment l’installer ?",
+          "a": "Avec Fractera : une seule installation l’apporte en état de marche, avec le noyau et les autres services."
+        }
+      ],
+      "bid": "as028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ N’oubliez pas : c’est un starter",
+      "text": "Il fonctionne entièrement, comme décrit plus haut, et il est fait pour que chacun le termine à sa façon. Claude Code, qui vit à l’intérieur, aide à le faire.",
+      "bid": "as029"
+    }
+  ]
+}

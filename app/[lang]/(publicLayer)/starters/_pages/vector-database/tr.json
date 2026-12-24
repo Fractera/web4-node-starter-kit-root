@@ -1,0 +1,339 @@
+{
+  "title": "Kendi sunucunuzda vektör veritabanı paketi: anlama göre arama",
+  "description": "sqlite-vec üzerinde vektör veritabanı başlangıç paketi: metni saklayın, anlamıyla bulun; uygulama başına koleksiyon, anahtar yok. Pinecone ve Qdrant ile kıyas.",
+  "keywords": "kendi sunucunda vektör veritabanı, Pinecone alternatifi, Qdrant alternatifi, sqlite-vec, anlamsal arama, yapay zekâ ajanları için vektörler, RAG",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Bir metni ne söylediğine göre bulan bir depo. Uygulama bir metin gönderir, sonra başka sözlerle bir soru, karşılığında en yakın metinleri puanlarıyla alır. Sayılar aynı bilgisayarda hesaplanır, bu yüzden anahtar gerekmez ve dışarı bir şey çıkmaz.",
+      "bid": "es000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vektör veritabanı paketi hangi sorunu çözer",
+      "bid": "es001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Tam kelimeyle arama insanları kaybeder: onlar “ne zaman gelir” diye sorar, sayfada “teslimat” yazar.",
+        "Böyle bir araması olmayan ajan her şeyi penceresine okur, yavaş ve ücretli; ya da tahmin eder.",
+        "Alışılmış vektör düzeni birleştirilecek üç parçadır: sayılar için bir model, onlar için bir veritabanı ve aradaki kod."
+      ],
+      "bid": "es002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tek sunucu büyüklüğüne kadar yardım sayfaları, kataloglar, notlar ve ajanların belleği içindir.",
+      "bid": "es003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "es004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Metin gönderirsiniz, vektörü hiç görmezsiniz. Depo sayıları komşu servisten ister; model, boyutu ve dizin hep birbirine uyar.",
+        "Koleksiyonlara bölünmüş tek dizin. Arama yalnızca kendi bölümünü açar ve en yakın satırları okur, büyük bir komşu küçük uygulamayı yavaşlatmaz.",
+        "Bozuk bir dizin “hiçbir şey bulunamadı” demez. Yavaş ama eksiksiz taramaya geçer ve nedenini söyler. Boş yanıt, gerçekten bir şey yok demektir."
+      ],
+      "bid": "es005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "es006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Derin bellek, servislerin tanımları ve doğru ajanı bulma anlama göre çalışır. Siz daha ilk uygulamanızı yapmadan onlara bir vektör deposu gerekir. Onu belleğin içine gizleyebilirdik, ama o zaman mağazanız ve notlarınız bir tane daha kurmak zorunda kalırdı. Bu yüzden ayrı bir servis olarak durur ve her uygulamanın doğuştan orada koleksiyonları vardır.",
+      "bid": "es007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "es008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Anlama göre arama kutudan çıktığı gibi çalışır, elinizdeki yine de bir başlangıç paketidir. Bu klasörde Claude Code yaşar ve onu arama biçiminize göre geliştirir.",
+      "bid": "es009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Aynı anda hem kelimeye hem anlama göre ara”",
+        "“Hangi soruların yanıtsız kaldığını göster”",
+        "“İki yıldan eski metinleri dışarıda bırak”"
+      ],
+      "bid": "es011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "es012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "es013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Dizin",
+          "sqlite-vec 0.1, bir vec0 tablosu",
+          "koleksiyonlara bölünmüş, yalnızca en yakın satırlar"
+        ],
+        [
+          "Kayıtlar",
+          "SQLite, better-sqlite3 11",
+          "metin, sizin tablonuz ve numaranız, sahibi"
+        ],
+        [
+          "Sayılar",
+          "yerel embedding servisi",
+          "384 sayı, yaklaşık 50 dil"
+        ],
+        [
+          "Puan",
+          "kesin kosinüs",
+          "bulunan satırlar için yeniden hesaplanır"
+        ],
+        [
+          "Kilit",
+          "uygulamanın HMAC-SHA256 anahtarı",
+          "yalnızca kendi koleksiyonları"
+        ],
+        [
+          "Kapılar",
+          "Next.js 16.2, HTTP",
+          "dört çağrı"
+        ]
+      ],
+      "bid": "es014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "es015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /vectors`",
+          "bir koleksiyon, bir metin, tablonuz ve numaranız",
+          "kaydı; aynı id onun yerine geçer"
+        ],
+        [
+          "`POST /vectors/search`",
+          "bir koleksiyon, bir soru, kaç tane (en çok 100)",
+          "puanlı metinleri, en yakınlar önce"
+        ],
+        [
+          "`DELETE /vectors/<id>`",
+          "id’yi",
+          "silindi ya da sizin değilse 404"
+        ],
+        [
+          "`GET /vectors/status`",
+          "anahtarı",
+          "modeli, dizinin durumunu, kayıt sayınızı"
+        ]
+      ],
+      "bid": "es016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "bid": "es017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "es018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "İki çağrıda anlama göre arama",
+          "yukarıdaki örnek, üçüncü adım yok"
+        ],
+        [
+          "Soru başka dilde olabilir",
+          "model yaklaşık 50 dil bilir"
+        ],
+        [
+          "Uygulamalar birbirini görmez",
+          "adlar el/<app>/faq biçiminde saklanır, öneki depo ekler"
+        ],
+        [
+          "Model değişikliği hiçbir şey kaybettirmez",
+          "eski depo tarihle yeniden adlandırılır"
+        ],
+        [
+          "Vektör başına ücret yok",
+          "kodda sayaç yok"
+        ]
+      ],
+      "bid": "es019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "es020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Yerel embedding](/tr/starters/embeddings): metninizi 384 sayıya çeviren servis. Depo onu kendisi çağırır.",
+        "[Bilgi grafı](/tr/starters/knowledge-graph): depo benzeyeni bulur, graf bağlı olanı gösterir. Bir ajana çoğu zaman ikisi de gerekir.",
+        "[Her uygulamaya bir veritabanı dosyası](/tr/starters/database): metin burada, fiyatı ve tarihiyle kaydın tamamı orada.",
+        "İki tür aramanın işi nasıl bölüştüğü [knowledge graph without an LLM](/en/ai-workspace-architect/knowledge-graph-without-llm) belgesinde gösteriliyor (İngilizce)."
+      ],
+      "bid": "es021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pinecone ve Qdrant ile karşılaştırma",
+      "bid": "es022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Pinecone",
+        "Qdrant Cloud"
+      ],
+      "rows": [
+        [
+          "Veriler nerede",
+          "bilgisayarınızda",
+          "onların bulutunda",
+          "onların bulutunda ya da sunucularınızda"
+        ],
+        [
+          "Başlangıç",
+          "düğümle birlikte kurulur",
+          "bir hesap ve bir anahtar",
+          "bir hesap ve bir anahtar"
+        ],
+        [
+          "Ücretsiz",
+          "sınırsız",
+          "sınırları olan bir başlangıç planı",
+          "1 GB bellek, 4 GB disk"
+        ],
+        [
+          "Ücretli",
+          "yok",
+          "ayda 20 dolar, sonra 50 dolardan başlar",
+          "kullanıma göre"
+        ],
+        [
+          "Metinden sayı üretme",
+          "içinde, ücretsiz",
+          "içinde, token başına",
+          "seçili modeller için içinde"
+        ],
+        [
+          "Kelime ve anlamla birlikte arama",
+          "yok",
+          "var",
+          "var"
+        ],
+        [
+          "Milyonlarca kayıt",
+          "ölçülmedi",
+          "bunun için yapılmış",
+          "bunun için yapılmış"
+        ]
+      ],
+      "bid": "es023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "es024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi vektör veritabanını seçmeli",
+      "bid": "es025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: tek sunucu, birkaç uygulama, özel metinler, on binlerce kayıt.",
+        "Pinecone: geniş kitleli bir ürün, sunuculara bakma isteği yok, bunun için bütçe var.",
+        "Qdrant: milyonlarca vektör, filtreler, sizin ya da onların kümesi. Motoru açıktır.",
+        "Chroma: kendi kodunun içinde açık bir depo isteyen bir Python projesi."
+      ],
+      "bid": "es026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "es027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Benzer olanı bulur. Şeylerin nasıl bağlı olduğu bilgi grafının işidir.",
+        "Kalite metinleri nasıl kestiğinize bağlıdır: tek düşünceli bir paragraf iyi bulunur, tek parça halinde koca bir sözleşme bulunmaz.",
+        "Onu milyonlarca kayıtla ölçmedik."
+      ],
+      "bid": "es028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "RAG için kullanılabilir mi?",
+          "a": "Evet. Ajana en yakın metinleri verir, ajan yanıtı onlardan yazar."
+        },
+        {
+          "q": "Hazır vektör gönderebilir miyim?",
+          "a": "Evet, deponun boyutunda, 384 sayı."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Sayıları hesaplayan servisle birlikte Fractera’yla gelir."
+        }
+      ],
+      "bid": "es029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "es030"
+    }
+  ]
+}

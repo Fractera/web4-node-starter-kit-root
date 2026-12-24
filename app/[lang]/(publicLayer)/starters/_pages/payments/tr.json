@@ -1,0 +1,333 @@
+{
+  "title": "Yapay zekâ uygulamaları için Stripe paketi: ödeme sizin hesabınıza",
+  "description": "Yapay zekâ uygulamaları için Stripe paketi: anahtarlarınız tek serviste, her uygulama bir çağrıyla ödeme bağlantısı alır, bize pay yok. Lemon Squeezy ile kıyas.",
+  "keywords": "Stripe başlangıç paketi, yapay zekâ uygulamaları için Stripe ödemeleri, Stripe Checkout, Lemon Squeezy alternatifi, Paddle alternatifi, ödeme servisi, Stripe MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Sunucunuzdaki her uygulamanın kartla ödeme alabildiği tek servis. Uygulama bir tutar gönderir, Stripe sayfasına bir bağlantı alır. Para Stripe hesabınıza gider, anahtarlar tek yerde durur, biz pay almayız.",
+      "bid": "js000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Stripe paketi hangi sorunu çözer",
+      "bid": "js001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Satış yapan her uygulamaya anahtarlar, imza denetimi, bir günlük ve dönüş sayfası gerekir. On uygulama, gizli anahtarınızın on kopyası demektir.",
+        "Ajanlar ödeme kodunu iyi yazar, ta ki aynı olay iki kez gelene kadar; o zaman sipariş iki kez gönderilir.",
+        "Küçük satıcı ilk satış için ödemelerin kurulmasını bekler."
+      ],
+      "bid": "js002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Birkaç küçük uygulamadan satış yapanlar içindir: dersler, randevular, dosyalar, hizmetler.",
+      "bid": "js003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "js004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Uygulamalar Stripe anahtarını hiç görmez. Bu servisten kendi adlarıyla bağlantı isterler; mağaza kuran bir ajan anahtarı ne sızdırabilir ne kötüye kullanabilir.",
+        "Bütün uygulamalara tek günlük, her olay bir kez yazılır. Stripe bir mesajı yineleyebilir; yinelenen yanıtlanır ve kaydedilmez.",
+        "İçinde Stripe’ı bilen bir ajan yaşar. Kısıtlı bir anahtarla, Stripe’ın kendi MCP sunucusu üzerinden hesabınızda ürün ve fiyat oluşturur; para çekme ve iadeler Stripe’ta onayınızı bekler."
+      ],
+      "bid": "js005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "js006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Er geç uygulamalarınızdan biri satmak isteyecek. Ödemeler olmasaydı ajanı gizli bir anahtarı mağazanın klasörüne koyardı, sonraki uygulama da aynısını yapardı. Bu yüzden anahtarların yeri ilk satıştan önce vardır. Kapalı durur ve bellek tutmaz, çünkü herkes satış yapmaz, boş bir kasa da açık durmamalıdır. Anahtarları girer, açarsınız ve bütün uygulamalar satış yapabilir.",
+      "bid": "js007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "js008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tek seferlik ödemeler anahtarları girdiğiniz an çalışır. Sonrasında paket işinizle birlikte büyür: içinde hem bu kodu hem Stripe’ı bilen bir Claude Code ajanı yaşar.",
+      "bid": "js009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "js010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Aylık abonelik ekle”",
+        "“Ödemeden sonra alıcıya makbuzlu bir e-posta gönder”",
+        "“Her akşam günün toplamını söyle”"
+      ],
+      "bid": "js011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "js012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "js013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Ödeme sayfası",
+          "Stripe Checkout",
+          "kart Stripe tarafında yazılır"
+        ],
+        [
+          "Kitaplık",
+          "Node.js için stripe 23.0.0",
+          "bağlantılar, durum, imza denetimi"
+        ],
+        [
+          "Olaylar",
+          "imzalı bir webhook",
+          "ödendi, başarısız, süresi doldu, iade edildi"
+        ],
+        [
+          "Günlük",
+          "diskinizde bir dosya",
+          "tutar, durum, uygulama ve sipariş numarası"
+        ],
+        [
+          "Ajan",
+          "Stripe’ın MCP’siyle Claude Code",
+          "sözünüzle ürünler ve fiyatlar"
+        ],
+        [
+          "Anahtarlar",
+          "servisin kendi ayarları",
+          "girildiğinde Stripe’a bir çağrıyla denetlenir"
+        ]
+      ],
+      "bid": "js014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "js015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /api/stripe-checkout`",
+          "uygulamayı, sipariş numarasını, bir tutar ya da fiyat, iki dönüş adresi",
+          "ödeme bağlantısını ve ne zaman kapanacağını"
+        ],
+        [
+          "`GET /api/stripe-status`",
+          "ödemenin numarasını",
+          "ödendi, açık ya da süresi dolmuş, tutarıyla"
+        ],
+        [
+          "`GET /api/stripe-payments`",
+          "bir uygulamanın adını",
+          "ödemelerini ve iadelerini"
+        ],
+        [
+          "`POST /api/stripe-webhook`",
+          "Stripe’ın imzaladığı bir olay",
+          "200 ve günlükte bir satır"
+        ]
+      ],
+      "bid": "js016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500,\n  \"currency\": \"usd\", \"description\": \"One lesson\",\n  \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "bid": "js017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "js018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Anahtar tek yerde",
+          "uygulamalar adını gönderir, Stripe anahtarını asla"
+        ],
+        [
+          "Bize pay yok",
+          "para doğrudan Stripe hesabınıza gider"
+        ],
+        [
+          "Evde kart verisi yok",
+          "günlükte ad, e-posta ya da kart bulunmaz"
+        ],
+        [
+          "Uyuyan dizüstü ödeme kaybetmez",
+          "Stripe bir mesajı üç güne kadar yineler"
+        ],
+        [
+          "Bağlantı saatinde kapanabilir",
+          "expiresInMinutes, 30 dakikadan bir güne"
+        ]
+      ],
+      "bid": "js019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "js020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Her uygulamaya tek giriş](/tr/starters/auth): mağaza siparişin kimin olduğunu ondan bilir. Ödeme servisinin kendisi ad tutmaz.",
+        "[SQLite’taki siparişler](/tr/starters/database): uygulama siparişi oraya yazar ve bu servis söyleyince ödendi diye işaretler.",
+        "[Hazır servislerin pazar yeri](/tr/starters/marketplace): kendi kasası var. Orada aldığınız şey sizin Stripe’ınızdan geçmez.",
+        "[Sitenin adı, alt bilgisi ve iletişim bilgileri](/tr/starters/settings): alıcı ödemeden önce onlara bakar, bütün sitelerinizde de aynıdır.",
+        "Anahtarların kod yazan bir ajandan nasıl uzak tutulduğu [AI agent security](/en/ai-workspace-architect/ai-agent-security) belgesinde anlatılıyor (İngilizce)."
+      ],
+      "bid": "js021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Lemon Squeezy ve kendi kodunuzla karşılaştırma",
+      "bid": "js022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Lemon Squeezy",
+        "Kendi Stripe kodunuz"
+      ],
+      "rows": [
+        [
+          "Vergi dairesi için satıcı kim",
+          "siz",
+          "onlar",
+          "siz"
+        ],
+        [
+          "Bankanınkinin üstündeki pay",
+          "yok, yalnızca Stripe’ınki",
+          "satış başına her şey dahil %5 ve 50 sent",
+          "yok, yalnızca Stripe’ınki"
+        ],
+        [
+          "Satış vergisi ve KDV",
+          "sizde",
+          "onlarda",
+          "sizde"
+        ],
+        [
+          "Abonelikler",
+          "yok",
+          "var",
+          "nasıl yazarsanız"
+        ],
+        [
+          "Birkaç uygulama, tek hesap",
+          "hazır",
+          "tek mağaza",
+          "her uygulama baştan"
+        ],
+        [
+          "Gizli anahtarın kopyaları",
+          "bir",
+          "yok, sistem onların",
+          "her uygulamada bir"
+        ]
+      ],
+      "bid": "js023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Paddle da Lemon Squeezy gibi çalışır ve aynı %5 ile 50 senti ister. Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "js024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangisini seçmeli",
+      "bid": "js025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: birkaç uygulamada tek seferlik ödemeler, kendi Stripe hesabınız, kendiniz ilgilendiğiniz vergiler.",
+        "Lemon Squeezy ya da Paddle: birçok ülkeye yazılım satıyorsunuz ve vergiden başkasının sorumlu olmasını istiyorsunuz.",
+        "Kendi kodunuz: hiçbir hazır servisin bilmediği abonelikleri ve kuralları olan tek uygulama."
+      ],
+      "bid": "js026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "js027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Yalnızca tek seferlik ödemeler. Abonelik, Stripe Connect ve vergi yok.",
+        "İade Stripe’ta yapılır.",
+        "Gerçek satış için sunucuya değişmeyen bir adres, yani kendi alan adınız gerekir."
+      ],
+      "bid": "js028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Gerçek para olmadan deneyebilir miyim?",
+          "a": "Evet. Önce Stripe’ın test anahtarlarını girin, bütün yol test kartlarıyla çalışır."
+        },
+        {
+          "q": "Servis kapalıysa ne olur?",
+          "a": "Yeni bağlantı verilmez. Ödenmiş olan Stripe’ta durur ve günlüğe sonra ulaşır."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile, kapalı olarak gelir. Anahtarları girip açın."
+        }
+      ],
+      "bid": "js029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "js030"
+    }
+  ]
+}

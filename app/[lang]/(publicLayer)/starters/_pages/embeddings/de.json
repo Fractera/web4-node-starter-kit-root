@@ -1,0 +1,317 @@
+{
+  "title": "Starter für lokale Embeddings: Text zu Vektoren ohne Schlüssel",
+  "description": "Starter für lokale Embeddings: Text wird in 6 bis 25 ms zu 384 Zahlen, auf deinem Computer, in rund 50 Sprachen, ohne API-Schlüssel. Vergleich mit OpenAI und Ollama.",
+  "keywords": "lokale Embeddings, Embeddings ohne API-Schlüssel, OpenAI Embeddings Alternative, Ollama Embeddings Alternative, multilingual MiniLM, ONNX Node.js",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ein Dienst, der Text in Zahlen verwandelt, an denen Programme Bedeutungen vergleichen. Er nimmt bis zu 256 Texte in einem Aufruf und gibt für jeden 384 Zahlen zurück. Das Modell läuft auf deinem Computer: kein Schlüssel, kein Internet, kein Preis pro Wort.",
+      "bid": "ds000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Problem der Embeddings-Starter löst",
+      "bid": "ds001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Suche nach Bedeutung, Gedächtnis und Empfehlungen beginnen alle mit Embeddings, und meist geht dafür jeder Text an einen Anbieter.",
+        "Ohne bezahlten Schlüssel starten solche Funktionen gar nicht, neue Nutzer sehen also einen leeren Bildschirm.",
+        "Zwei Dienste mit verschiedenen Modellen liefern Zahlen, die sich nicht vergleichen lassen."
+      ],
+      "bid": "ds002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Gedacht ist er für Agenten und Apps, die in Notizen, Waren, Briefen und Hilfeseiten suchen, und für Daten, die das Haus nicht verlassen dürfen.",
+      "bid": "ds003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was daran neu ist",
+      "bid": "ds004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Er arbeitet ab der ersten Minute. Es gibt keinen Schlüssel zu kaufen und kein Konto zu eröffnen, die Suche nach Bedeutung ist also vor der ersten Zahlung da.",
+        "Eine Quelle der Zahlen für den ganzen Server. Vektorspeicher, Graph und Gedächtnis fragen denselben Dienst, darum lassen sich ihre Funde vergleichen und verbinden.",
+        "Derselbe Text ergibt unter Linux, macOS und Windows dieselben Zahlen. Wir haben es gemessen: Die Ähnlichkeit zwischen den drei Systemen beträgt 1,000000, und die Prüfung läuft bei jeder Änderung am Code erneut."
+      ],
+      "bid": "ds005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Warum er auf jedem Server dabei ist",
+      "bid": "ds006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vorher zählte das Gedächtnis eines Knotens seine Vektoren über einen Anbieter, und wer keinen Schlüssel hatte, hatte kein Gedächtnis. Wir fanden, dass die Fähigkeit, sich zu erinnern, nicht an jemandes Rechnung hängen darf. Darum kommt mit jedem Server ein kleines Modell, und drei Dienste stehen darauf: Vektoren, Graph und Langzeitgedächtnis. Der Preis sind etwa 0,8 GB Arbeitsspeicher, und wir nennen ihn offen.",
+      "bid": "ds007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Im Inneren lebt ein Agent mit Claude Code: Pass den Starter an dich an",
+      "bid": "ds008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Der Dienst zählt Vektoren gleich nach der Installation. Das ist eine Grundlage, die du ändern darfst: Der Agent mit Claude Code darin weiß, was sich anfassen lässt und was die Nachbarn kaputt machen würde.",
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bitte ihn zum Beispiel:",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "„Bau ein Modell ein, das besser Portugiesisch versteht“",
+        "„Teile lange Texte selbst in Absätze“",
+        "„Vergleiche zwei Modelle an meinen hundert Fragen“"
+      ],
+      "bid": "ds011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du schreibst dem Agenten in seinem Telegram-Bot, in ganz normalen Worten. Er ändert nur den Code im Ordner dieses Dienstes, zeigt dir eine Vorschau, und du nimmst an oder lehnst ab. Programmieren musst du nicht, du brauchst nur ein Claude-Abo. [Wie so ein Agent in einem Dienst lebt](/en/ai-workspace-architect/claude-code-agents) (auf Englisch).",
+      "bid": "ds012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Woraus er besteht",
+      "bid": "ds013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Teil",
+        "Technik",
+        "Was er tut"
+      ],
+      "rows": [
+        [
+          "Modell",
+          "paraphrase-multilingual-MiniLM-L12-v2, 235 MB",
+          "384 Zahlen, rund 50 Sprachen"
+        ],
+        [
+          "Motor",
+          "ONNX Runtime 1.21",
+          "rechnet auf dem Prozessor, ohne Grafikkarte"
+        ],
+        [
+          "Anbindung",
+          "transformers.js 3.8.1",
+          "zerlegt den Text in Tokens und mittelt"
+        ],
+        [
+          "Prüfung",
+          "SHA-256 jeder Datei",
+          "ein verändertes Modell wird abgelehnt"
+        ],
+        [
+          "Türen",
+          "Next.js 16.2, HTTP",
+          "ein Aufruf zum Zählen, einer für den Zustand"
+        ]
+      ],
+      "bid": "ds014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was er annimmt und was er zurückgibt",
+      "bid": "ds015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Anfrage",
+        "Nimmt an",
+        "Gibt zurück"
+      ],
+      "rows": [
+        [
+          "`POST /api/embed`",
+          "1 bis 256 Texte",
+          "das Modell, die Größe 384 und die Vektoren"
+        ],
+        [
+          "`GET /api/embed-status`",
+          "den Schlüssel des Knotens",
+          "bereit oder nicht und warum, belegter Speicher, Zahl der Aufrufe"
+        ]
+      ],
+      "bid": "ds016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "bid": "ds017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vorteile und wo du sie prüfst",
+      "bid": "ds018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vorteil",
+        "Wo zu prüfen"
+      ],
+      "rows": [
+        [
+          "Schnell",
+          "6 bis 25 ms für einen kurzen Text auf einem Intel i7 von 2015"
+        ],
+        [
+          "Kostenlos in jeder Menge",
+          "es gibt weder Zähler noch Schlüssel"
+        ],
+        [
+          "Privat",
+          "der laufende Dienst lädt nichts herunter und schickt nichts weg"
+        ],
+        [
+          "Sprachen finden zueinander",
+          "eine Frage auf Spanisch findet einen Text auf Englisch"
+        ],
+        [
+          "Ehrlich über seinen Zustand",
+          "der Status nennt den Grund, wenn das Modell nicht geladen wurde"
+        ]
+      ],
+      "bid": "ds019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Womit er zusammenarbeitet",
+      "bid": "ds020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Vektordatenbank auf eigenem Server](/de/starters/vector-database): Sie holt sich hier die Zahlen zu jedem Text und bewahrt sie auf.",
+        "[LightRAG ohne Modellaufrufe](/de/starters/knowledge-graph): Diese Vektoren sind das Einzige, was sein Motor berechnet.",
+        "[Gedächtnis, das seine Quelle nennt](/de/starters/memory): Es findet, was du mit anderen Worten gesagt hast, weil beide Sätze hier zu Zahlen werden.",
+        "Warum das Rechnen zu Hause jedes Mal einen bezahlten Aufruf spart, erklärt [Zero Token Architecture](/en/ai-workspace-architect/zero-token-architecture) (auf Englisch)."
+      ],
+      "bid": "ds021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vergleich mit OpenAI und Ollama",
+      "bid": "ds022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Dieser Starter",
+        "OpenAI text-embedding-3",
+        "Ollama"
+      ],
+      "rows": [
+        [
+          "Wo gerechnet wird",
+          "auf deinem Computer",
+          "in deren Cloud",
+          "auf deinem Computer"
+        ],
+        [
+          "Schlüssel und Rechnung",
+          "nichts davon",
+          "Schlüssel, bezahlt nach Tokens",
+          "nichts davon"
+        ],
+        [
+          "Zahlen pro Text",
+          "384",
+          "1.536 oder 3.072",
+          "384 bis 1.024, je nach Modell"
+        ],
+        [
+          "Längster Text",
+          "128 Tokens",
+          "8.192 Tokens",
+          "hängt vom Modell ab"
+        ],
+        [
+          "Auswahl an Modellen",
+          "eines, festgelegt",
+          "zwei",
+          "viele"
+        ],
+        [
+          "Bereit für Vektoren, Graph und Gedächtnis",
+          "ja, verbunden",
+          "musst du schreiben",
+          "musst du schreiben"
+        ]
+      ],
+      "bid": "ds023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "bid": "ds024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welche Embeddings zu dir passen",
+      "bid": "ds025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dieser Starter: Suche nach Bedeutung ab der ersten Minute, private Texte, jede Menge kostenlos.",
+        "OpenAI: lange Dokumente am Stück und feine Bedeutungsunterschiede, wenn Schlüssel und Rechnung kein Problem sind.",
+        "Ollama: Du willst viele Modelle selbst ausprobieren und auf demselben Computer auch Chatmodelle laufen lassen."
+      ],
+      "bid": "ds026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Grenzen",
+      "bid": "ds027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Gelesen werden die ersten 128 Tokens eines Textes, ein langes Dokument geht also absatzweise hinein.",
+        "Er belegt etwa 0,8 GB Arbeitsspeicher, bei einem großen Stapel bis zu 1 GB.",
+        "Nach einem Wechsel des Modells werden alle Vektoren des Servers neu gezählt."
+      ],
+      "bid": "ds028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Braucht es eine Grafikkarte?",
+          "a": "Nein. Das Modell ist klein und rechnet auf einem gewöhnlichen Prozessor."
+        },
+        {
+          "q": "Kann ich ein stärkeres Modell einsetzen?",
+          "a": "Ja. Der Dienst nennt sein Modell, die Nachbarn bemerken den Wechsel, legen den alten Speicher beiseite und beginnen einen neuen."
+        },
+        {
+          "q": "Wie installiere ich ihn?",
+          "a": "Er kommt mit Fractera. Die Installation lädt das Modell einmal herunter und prüft es."
+        }
+      ],
+      "bid": "ds029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Denk daran: Das ist ein Starter",
+      "text": "Er läuft vollständig, so wie oben beschrieben, und ist dafür gemacht, dass ihn jeder für sich fertigbaut. Dabei hilft Claude Code, der darin lebt.",
+      "bid": "ds030"
+    }
+  ]
+}

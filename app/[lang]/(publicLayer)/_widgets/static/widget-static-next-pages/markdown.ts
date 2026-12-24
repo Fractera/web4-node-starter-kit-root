@@ -3,7 +3,7 @@ import { mdUrlFor } from "@/lib/seo/alternates"
 import { NEXT_CARDS, nextWords, type NextCard } from "./words"
 
 /** The language a card's page is written in, and its path. */
-const place = (x: NextCard, l: string): [string, string] => [x === "architecture" || x === "starters" ? (SKILL_PAGE_LANGS.includes(l) ? l : "en") : l, x === "start" ? "" : `/${x === "architecture" ? ARCHITECTURE : x}`]
+const place = (x: NextCard, l: string): [string, string] => [x === "architecture" ? (SKILL_PAGE_LANGS.includes(l) ? l : "en") : l, x === "start" ? "" : `/${x === "architecture" ? ARCHITECTURE : x}`]
 
 /** The same cards for machines: each leads to the Markdown copy of its page. */
 export const markdown = (current: OwnPage | "architecture" | "starters") => (lang: string) => {

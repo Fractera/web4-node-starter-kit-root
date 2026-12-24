@@ -1,0 +1,317 @@
+{
+  "title": "Yerel embedding paketi: anahtarsız metinden vektöre",
+  "description": "Yerel embedding başlangıç paketi: metin, bilgisayarınızda 6–25 ms’de 384 sayıya dönüşür; yaklaşık 50 dil, API anahtarı yok. OpenAI ve Ollama ile karşılaştırma.",
+  "keywords": "yerel embedding, API anahtarsız embedding, OpenAI embeddings alternatifi, Ollama alternatifi, çok dilli MiniLM, ONNX Node.js",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Metni, programların anlamları karşılaştırdığı sayılara çeviren bir servis. Tek çağrıda 256 metne kadar alır, her biri için 384 sayı verir. Model bilgisayarınızda çalışır: anahtar yok, internet yok, kelime başına ücret yok.",
+      "bid": "ds000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Embedding paketi hangi sorunu çözer",
+      "bid": "ds001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Anlama göre arama, bellek ve öneriler hep embedding ile başlar, bunun için de genellikle her metin bir sağlayıcıya gider.",
+        "Ücretli anahtar olmadan bu işlevler hiç başlamaz, yeni gelen kişi boş bir ekranla karşılaşır.",
+        "Farklı modelli iki servis birbiriyle karşılaştırılamayan sayılar üretir."
+      ],
+      "bid": "ds002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Notlarda, ürünlerde, mektuplarda ve yardım sayfalarında arama yapan ajanlar ve uygulamalar için, bir de binadan çıkmaması gereken veriler içindir.",
+      "bid": "ds003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "ds004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "İlk dakikadan itibaren çalışır. Satın alınacak anahtar, açılacak hesap yoktur; anlama göre arama ilk ödemeden önce oradadır.",
+        "Bütün sunucu için tek sayı kaynağı. Vektör deposu, graf ve bellek aynı servise sorar, bulduklarını karşılaştırıp birleştirmek mümkündür.",
+        "Aynı metin Linux’ta, macOS’ta ve Windows’ta aynı sayıları verir. Bunu ölçtük: üç sistem arasındaki benzerlik 1,000000 ve denetim koddaki her değişiklikte yeniden çalışır."
+      ],
+      "bid": "ds005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "ds006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ondan önce düğümün belleği vektörlerini bir sağlayıcıya hesaplatıyordu, anahtarı olmayanın belleği de olmuyordu. Hatırlama yeteneğinin birinin faturasına bağlı olamayacağına karar verdik. Bu yüzden her sunucuyla küçük bir model gelir ve üç servis onun üzerinde durur: vektörler, graf ve derin bellek. Bedeli bilgisayar belleğinden yaklaşık 0,8 GB’tır, bunu açıkça söylüyoruz.",
+      "bid": "ds007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "ds008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Servis kurulumdan hemen sonra vektör hesaplar. Bu değiştirebileceğiniz bir temeldir: içindeki Claude Code ajanı neye dokunulabileceğini ve neyin komşuları bozacağını bilir.",
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Portekizcede daha iyi bir model koy”",
+        "“Uzun metinleri paragraflara kendin böl”",
+        "“İki modeli benim yüz sorumla karşılaştır”"
+      ],
+      "bid": "ds011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "ds012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "ds013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Model",
+          "paraphrase-multilingual-MiniLM-L12-v2, 235 MB",
+          "384 sayı, yaklaşık 50 dil"
+        ],
+        [
+          "Motor",
+          "ONNX Runtime 1.21",
+          "işlemcide hesaplar, ekran kartı gerekmez"
+        ],
+        [
+          "Bağlantı",
+          "transformers.js 3.8.1",
+          "metni token’lara böler ve ortalamasını alır"
+        ],
+        [
+          "Denetim",
+          "her dosyanın SHA-256’sı",
+          "değiştirilmiş model reddedilir"
+        ],
+        [
+          "Kapılar",
+          "Next.js 16.2, HTTP",
+          "biri hesaplamak, biri durum için"
+        ]
+      ],
+      "bid": "ds014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "ds015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /api/embed`",
+          "1 ile 256 arası metin",
+          "modeli, 384 boyutunu ve vektörleri"
+        ],
+        [
+          "`GET /api/embed-status`",
+          "düğümün anahtarını",
+          "hazır olup olmadığını ve nedenini, kullanılan belleği, çağrı sayısını"
+        ]
+      ],
+      "bid": "ds016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "bid": "ds017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "ds018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Hızlı",
+          "2015 model bir Intel i7’de kısa metin 6–25 ms"
+        ],
+        [
+          "Her hacimde ücretsiz",
+          "ne sayaç var ne anahtar"
+        ],
+        [
+          "Özel",
+          "çalışan servis hiçbir şey indirmez, hiçbir şey göndermez"
+        ],
+        [
+          "Diller buluşur",
+          "İspanyolca bir soru İngilizce bir metni bulur"
+        ],
+        [
+          "Durumu konusunda dürüst",
+          "model yüklenmediyse durum bilgisi nedenini söyler"
+        ]
+      ],
+      "bid": "ds019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "ds020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Kendi sunucunuzda vektör veritabanı](/tr/starters/vector-database): her metnin sayılarını buradan ister ve saklar.",
+        "[Model çağrısı olmayan LightRAG](/tr/starters/knowledge-graph): motorunun hesapladığı tek şey bu vektörlerdir.",
+        "[Kaynağını söyleyen bellek](/tr/starters/memory): başka sözlerle söylediğinizi bulur, çünkü iki cümle de burada sayılara dönüşür.",
+        "Evde hesaplamanın her seferinde neden ücretli bir çağrıdan kurtardığı [zero token architecture](/en/ai-workspace-architect/zero-token-architecture) belgesinde anlatılıyor (İngilizce)."
+      ],
+      "bid": "ds021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "OpenAI ve Ollama ile karşılaştırma",
+      "bid": "ds022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "OpenAI text-embedding-3",
+        "Ollama"
+      ],
+      "rows": [
+        [
+          "Nerede hesaplar",
+          "bilgisayarınızda",
+          "onların bulutunda",
+          "bilgisayarınızda"
+        ],
+        [
+          "Anahtar ve fatura",
+          "yok",
+          "anahtar var, token başına ödenir",
+          "yok"
+        ],
+        [
+          "Metin başına sayı",
+          "384",
+          "1.536 ya da 3.072",
+          "modele göre 384–1.024"
+        ],
+        [
+          "En uzun metin",
+          "128 token",
+          "8.192 token",
+          "modele bağlı"
+        ],
+        [
+          "Model seçimi",
+          "bir tane, sabit",
+          "iki",
+          "çok"
+        ],
+        [
+          "Vektörlere, grafa ve belleğe hazır mı",
+          "evet, bağlı",
+          "yazmak gerekir",
+          "yazmak gerekir"
+        ]
+      ],
+      "bid": "ds023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "ds024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi embedding’i seçmeli",
+      "bid": "ds025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: ilk dakikadan anlama göre arama, özel metinler, her hacim ücretsiz.",
+        "OpenAI: bütün halinde uzun belgeler ve ince anlam farkları, anahtar ve fatura sorun değilse.",
+        "Ollama: birçok modeli kendiniz denemek ve aynı bilgisayarda sohbet modelleri de çalıştırmak istiyorsanız."
+      ],
+      "bid": "ds026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "ds027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bir metnin ilk 128 token’ı okunur, bu yüzden uzun belge paragraf paragraf girer.",
+        "Yaklaşık 0,8 GB bellek tutar, büyük bir yığında 1 GB’a kadar çıkar.",
+        "Model değişince sunucudaki bütün vektörler yeniden hesaplanır."
+      ],
+      "bid": "ds028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Ekran kartı gerekir mi?",
+          "a": "Hayır. Model küçüktür, sıradan bir işlemcide hesaplar."
+        },
+        {
+          "q": "Daha güçlü bir model koyabilir miyim?",
+          "a": "Evet. Servis modelinin adını söyler, komşular değişikliği fark eder, eski depoyu kenara koyar ve yenisine başlar."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile gelir. Kurulum modeli bir kez indirir ve denetler."
+        }
+      ],
+      "bid": "ds029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "ds030"
+    }
+  ]
+}

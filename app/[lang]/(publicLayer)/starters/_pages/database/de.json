@@ -1,0 +1,333 @@
+{
+  "title": "SQLite-Datenbank-Starter: Eine eigene Datei für jede App",
+  "description": "SQLite-Datenbank-Starter für Apps und KI-Agenten: eine Datei und ein Schlüssel pro App, SQL über HTTP, zum Internet hin zu. Vergleich mit Supabase und Turso.",
+  "keywords": "SQLite Datenbank Starter, SQLite für KI-Agenten, Supabase Alternative selbst hosten, Turso Alternative, SQLite über HTTP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ein Datenbankdienst für alle Apps eines Servers. Eine App schickt SQL mit ihrem eigenen Schlüssel und bekommt Zeilen zurück. Sie arbeitet in ihrer eigenen Datei und kommt an die des Nachbarn nicht heran, selbst wenn ihr Agent einen Fehler macht.",
+      "bid": "bs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Problem der SQLite-Starter löst",
+      "bid": "bs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ein Agent, der SQL schreibt, schreibt früher oder später etwas Falsches. In einer gemeinsamen Datenbank trifft das sofort die Daten aller.",
+        "Eine Cloud-Datenbank für jede kleine App heißt: neues Projekt, neues Passwort, neue Rechnung.",
+        "Eine Verbindungszeichenfolge gerät in ein Log oder einen Commit, und schon steht die ganze Datenbank offen."
+      ],
+      "bid": "bs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Gedacht ist er für alle, die viele kleine Apps auf einem Server halten, und für Agenten, die ihre Tabellen selbst anlegen.",
+      "bid": "bs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was daran neu ist",
+      "bid": "bs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Eine App, eine Datei. Die Grenze zwischen Apps ist eine Grenze zwischen Dateien, und SQL, das aus der Datei hinausführt (ATTACH, DETACH, VACUUM INTO, load_extension), wird namentlich abgelehnt.",
+        "Der Schlüssel wird berechnet und nie gespeichert. Er ist ein HMAC-SHA256 aus dem Namen der App und dem Geheimnis des Knotens, der Dienst prüft ihn also allein: keine Schlüsselliste, die man stehlen könnte, und kein Anruf bei Dritten.",
+        "Das Internet endet an der Tür. Eine Anfrage, die durch den öffentlichen Tunnel kam, bekommt 404, auch mit dem richtigen Schlüssel."
+      ],
+      "bid": "bs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Warum er auf jedem Server dabei ist",
+      "bid": "bs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Anmeldung, Einstellungen, Zahlungen, Gedächtnis und jede deiner Apps müssen etwas aufheben. Brächte jede ihre eigene Datenbank mit, stünden zehn auf dem Server, mit zehn Wegen, Daten zu verlieren. Wir haben eine Tür vor alle Daten gesetzt: Nur dieser Dienst öffnet die Dateien. Grenze, Sicherung und sauberes Entfernen einer App sind damit an einer Stelle gelöst, auch für eine App, die es noch gar nicht gibt.",
+      "bid": "bs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Im Inneren lebt ein Agent mit Claude Code: Pass den Starter an dich an",
+      "bid": "bs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Datenbank ist sofort einsatzbereit, und was sie noch können soll, entscheidest du. Darin steckt Claude Code, der Agent genau dieses Dienstes, und er erweitert ihn, wenn du ihn bittest.",
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bitte ihn zum Beispiel:",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "„Kopiere die Datenbankdateien jede Nacht auf die zweite Festplatte“",
+        "„Mach für die Buchhaltung einen Schlüssel, der nur lesen kann“",
+        "„Zeig mir einmal pro Woche, welche Datenbank am stärksten gewachsen ist“"
+      ],
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du schreibst dem Agenten in seinem Telegram-Bot, in ganz normalen Worten. Er ändert nur den Code im Ordner dieses Dienstes, zeigt dir eine Vorschau, und du nimmst an oder lehnst ab. Programmieren musst du nicht, du brauchst nur ein Claude-Abo. [Wie so ein Agent in einem Dienst lebt](/en/ai-workspace-architect/claude-code-agents) (auf Englisch).",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Woraus er besteht",
+      "bid": "bs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Teil",
+        "Technik",
+        "Was er tut"
+      ],
+      "rows": [
+        [
+          "Motor",
+          "SQLite, better-sqlite3 11",
+          "eine Datei pro App, geöffnet beim ersten Aufruf"
+        ],
+        [
+          "Türen",
+          "Next.js 16.2, HTTP und JSON",
+          "jede Sprache kann sie aufrufen, ohne Treiber"
+        ],
+        [
+          "Schloss",
+          "HMAC-SHA256-Schlüssel der App",
+          "öffnet nur die Datei dieser App"
+        ],
+        [
+          "SQL-Wächter",
+          "eine Prüfung vor dem Motor",
+          "lehnt Befehle ab, die die Datei verlassen"
+        ],
+        [
+          "Protokolle",
+          "Tabellen des Knotens",
+          "Veröffentlichungen und die letzten 10.000 Gespräche zwischen Agenten"
+        ],
+        [
+          "Durchgang",
+          "eine Adresse",
+          "auch Dateien und Vektoren sind darüber erreichbar"
+        ]
+      ],
+      "bid": "bs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was er annimmt und was er zurückgibt",
+      "bid": "bs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Anfrage",
+        "Nimmt an",
+        "Gibt zurück"
+      ],
+      "rows": [
+        [
+          "`POST /db/migrate`",
+          "SQL und seine Werte",
+          "Zeilen oder die Zahl der Änderungen"
+        ],
+        [
+          "`GET /db/tables`",
+          "den Schlüssel der App",
+          "ihre Tabellen"
+        ],
+        [
+          "`GET /db/tables/<name>`",
+          "eine Suche, ein Limit bis 1.000",
+          "Zeilen, nie Spalten mit Passwörtern"
+        ],
+        [
+          "`PATCH /db/tables/<name>/rows/<id>`",
+          "neue Werte",
+          "die geänderte Zeile"
+        ],
+        [
+          "`GET /db/whoami`",
+          "den Schlüssel",
+          "welche App es ist und welche Datei sie öffnet"
+        ]
+      ],
+      "bid": "bs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
+      "bid": "bs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vorteile und wo du sie prüfst",
+      "bid": "bs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vorteil",
+        "Wo zu prüfen"
+      ],
+      "rows": [
+        [
+          "Ein Fehler bleibt in einer App",
+          "jede App hat ihre eigene Datei in data/elements"
+        ],
+        [
+          "Nichts zu verbinden",
+          "ein HTTP-Aufruf, kein Treiber, keine Verbindungszeichenfolge"
+        ],
+        [
+          "Keine Rechnung für die zehnte App",
+          "eine Datei kostet nur ihre Größe"
+        ],
+        [
+          "Sauberes Entfernen",
+          "die Datei wird gemessen, gezeigt und mit der App gelöscht"
+        ],
+        [
+          "Du kannst jederzeit gehen",
+          "die Dateien öffnen sich in jedem SQLite-Programm"
+        ]
+      ],
+      "bid": "bs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Womit er zusammenarbeitet",
+      "bid": "bs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Dateispeicher](/de/starters/file-storage): Die Zeile einer Bestellung lebt hier, ihr Foto liegt dort, und eine Adresse führt zu beiden.",
+        "[Suche nach Bedeutung](/de/starters/vector-database): Ein dort gefundener Text kommt mit der Nummer seiner Zeile in deiner Tabelle zurück.",
+        "[Langzeitgedächtnis](/de/starters/memory): Jede Nachricht und jede Antwort, die es behält, ist eine Zeile dieser Datenbank.",
+        "[Zähler im Arbeitsspeicher](/de/starters/cache), noch im Plan: Likes und Aufrufe werden dort addiert und kommen gebündelt hier an.",
+        "Wo diese Dateien liegen sollten, zu Hause oder im Rechenzentrum, wägt [Home Server vs VPS](/en/ai-workspace-architect/home-server-vs-vps) ab (auf Englisch)."
+      ],
+      "bid": "bs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vergleich mit Supabase und Turso",
+      "bid": "bs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Dieser Starter",
+        "Supabase",
+        "Turso"
+      ],
+      "rows": [
+        [
+          "Wo die Daten liegen",
+          "auf deiner Festplatte",
+          "in deren Cloud",
+          "in deren Cloud"
+        ],
+        [
+          "Motor",
+          "SQLite",
+          "Postgres",
+          "SQLite-Familie"
+        ],
+        [
+          "Kostenlos",
+          "so viele Apps, wie Platz haben",
+          "2 Projekte mit je 500 MB",
+          "100 Datenbanken, 5 GB"
+        ],
+        [
+          "Was ohne Nutzung passiert",
+          "nichts",
+          "ein kostenloses Projekt pausiert nach einer Woche",
+          "läuft weiter"
+        ],
+        [
+          "Bezahlt",
+          "nichts",
+          "ab 25 $ im Monat",
+          "ab 4,99 $ im Monat"
+        ]
+      ],
+      "bid": "bs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "bid": "bs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welche Datenbank zu dir passt",
+      "bid": "bs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dieser Starter: viele kleine Apps auf einem Server, Agenten, die SQL schreiben, Daten, die zu Hause bleiben.",
+        "Supabase: ein wachsendes Produkt, das Postgres, Änderungen in Echtzeit und eine große Community braucht.",
+        "Turso: SQLite in der Cloud, Tausende Datenbanken, Wiederherstellung zu einem gewählten Zeitpunkt.",
+        "PocketBase: ein Backend in einer Datei für eine App. Für kritischen Produktivbetrieb empfehlen es die Autoren noch nicht."
+      ],
+      "bid": "bs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Grenzen",
+      "bid": "bs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "SQLite schreibt eine Änderung nach der anderen. Für Tausende Schreibvorgänge pro Sekunde nimm Postgres.",
+        "Bleibt dieser Dienst stehen, spürt es jede App, die Daten hält.",
+        "Auf einem Heimcomputer gehören die Dateien einem einzigen Systemnutzer, und die Schlüssel halten die Grenze. Auf einem Server läuft zusätzlich jede App als eigener Nutzer."
+      ],
+      "bid": "bs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Wie mache ich eine Sicherung?",
+          "a": "Kopiere die Dateien oder bitte den Agenten des Knotens darum. Die Kopie einer SQLite-Datei ist eine vollständige Sicherung."
+        },
+        {
+          "q": "Können zwei Apps eine Tabelle teilen?",
+          "a": "Nicht direkt. Die eine fragt die andere über eine Tür, und wem die Tabelle gehört, der entscheidet, was er herausgibt."
+        },
+        {
+          "q": "Wie installiere ich ihn?",
+          "a": "Er kommt mit Fractera und läuft ab dem ersten Start. Eine App bekommt ihren Schlüssel bei der Geburt."
+        }
+      ],
+      "bid": "bs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Denk daran: Das ist ein Starter",
+      "text": "Er läuft vollständig, so wie oben beschrieben, und ist dafür gemacht, dass ihn jeder für sich fertigbaut. Dabei hilft Claude Code, der darin lebt.",
+      "bid": "bs030"
+    }
+  ]
+}

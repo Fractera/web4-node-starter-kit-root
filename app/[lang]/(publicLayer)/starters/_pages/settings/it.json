@@ -1,0 +1,327 @@
+{
+  "title": "Starter di impostazioni per più siti: uno schermo, nessuna build",
+  "description": "Impostazioni per tutti i tuoi siti: nomi, lingue, menu, SEO e 12 interruttori, online in pochi secondi. A confronto con LaunchDarkly e Flagsmith.",
+  "keywords": "impostazioni per più siti, feature flag self-hosted, alternativa a LaunchDarkly, alternativa a Flagsmith, servizio di configurazione, MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un posto solo per le impostazioni di tutti i tuoi siti. Salvi una modifica su uno schermo, ogni sito collegato viene a sapere che c’è una nuova versione e la prende. Non si ricostruisce niente, e gli agenti leggono le stesse impostazioni via MCP.",
+      "bid": "hs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che problema risolve lo starter di impostazioni",
+      "bid": "hs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Il numero di telefono, il menu e il testo dei cookie sono scritti nel codice di ogni sito. Una modifica vuol dire più interventi e più build.",
+        "Gli agenti che fanno pagine indovinano il nome, le lingue e i link, e su ogni sito indovinano in modo diverso.",
+        "Dopo l’aggiornamento di un modello, le tue modifiche spariscono sotto i nuovi valori predefiniti."
+      ],
+      "bid": "hs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "È per chi ha due siti o più e per uno studio che ne tiene diversi per i clienti.",
+      "bid": "hs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa c’è di nuovo",
+      "bid": "hs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Le impostazioni sono un servizio con un numero di versione. Un sito tiene la propria copia, sente un breve segnale e viene lui a prendere la modifica, quindi le impostazioni possono essere spente e i siti continuano a funzionare.",
+        "Le tue modifiche si tengono come una correzione sopra i valori predefiniti. Un aggiornamento porta valori nuovi e non tocca ciò che hai scelto.",
+        "La stessa porta serve una persona e un agente. Tu hai uno schermo, l’agente quattro strumenti MCP, e tutti e due vedono la stessa verità."
+      ],
+      "bid": "hs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Perché arriva con ogni server",
+      "bid": "hs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Già il primo giorno un nodo ha un accesso, un pannello e un primo sito, e devono andare d’accordo su lingua, nome e menu. Se ognuno tenesse i propri, la decima app sarebbe diversa dalle prime nove. Abbiamo fatto una fonte comune prima che i siti compaiano. Un sito che nasce il mese prossimo si apre quindi con il tuo nome, le tue lingue e il tuo piè di pagina, senza domande. Un’app che deve essere diversa si fa separata e non ascolta.",
+      "bid": "hs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente Claude Code: rendilo tuo",
+      "bid": "hs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Dodici interruttori e gli schermi funzionano da subito. Quali impostazioni ti mancano lo sai solo tu, e le aggiunge Claude Code, l’agente di questo servizio.",
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Per esempio, chiedigli:",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Aggiungi gli orari di apertura e falli mostrare a tutti i siti»",
+        "«Accendi il banner delle feste dal 20 dicembre al 7 gennaio»",
+        "«Prima di salvare, fammi vedere che cosa cambia»"
+      ],
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Scrivi all’agente nel suo bot Telegram, con parole normali. Cambia solo il codice nella cartella di questo servizio, ti mostra un’anteprima e tu accetti o rifiuti. Non serve saper programmare, serve un abbonamento Claude. [Come vive un agente così dentro un servizio](/en/ai-workspace-architect/claude-code-agents) (in inglese).",
+      "bid": "hs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Di che cosa è fatto",
+      "bid": "hs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnologia",
+        "Che cosa fa"
+      ],
+      "rows": [
+        [
+          "Tre gruppi",
+          "APP, PLATFORM, DESIGN",
+          "chi sei, che cosa è acceso, l’aspetto predefinito"
+        ],
+        [
+          "Interruttori",
+          "dodici",
+          "menu, accesso, banner dei cookie, lingue, tema e altri"
+        ],
+        [
+          "Archivio",
+          "valori predefiniti e una correzione, file JSON",
+          "le tue modifiche sopra i valori predefiniti"
+        ],
+        [
+          "Segnale",
+          "HTTP a ogni abbonato",
+          "solo il numero della versione"
+        ],
+        [
+          "Porta degli agenti",
+          "MCP, senza sessioni",
+          "descrivere, versione, leggere, abbonarsi"
+        ],
+        [
+          "Schermi",
+          "Next.js 16.2",
+          "editor per ricerca, intestazione, piè di pagina, lingue"
+        ]
+      ],
+      "bid": "hs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa riceve e che cosa restituisce",
+      "bid": "hs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Richiesta",
+        "Riceve",
+        "Restituisce"
+      ],
+      "rows": [
+        [
+          "`PATCH /api/settings/<set>`",
+          "la modifica, solo dal proprietario",
+          "la nuova versione, e un segnale parte verso i siti"
+        ],
+        [
+          "`GET /api/settings/<set>`",
+          "la chiave del nodo",
+          "le impostazioni, valori predefiniti e modifiche uniti"
+        ],
+        [
+          "POST /mcp, get_project_settings",
+          "una chiamata da un agente",
+          "le stesse impostazioni"
+        ],
+        [
+          "POST /mcp, subscribe",
+          "l’indirizzo di un sito",
+          "da ora sente ogni modifica"
+        ]
+      ],
+      "bid": "hs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "I vantaggi e dove verificarli",
+      "bid": "hs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vantaggio",
+        "Dove verificarlo"
+      ],
+      "rows": [
+        [
+          "Una modifica senza build",
+          "salvala e ricarica un sito dopo qualche secondo"
+        ],
+        [
+          "I siti vivono anche a servizio spento",
+          "ognuno ha una copia dell’ultima versione"
+        ],
+        [
+          "Un aggiornamento rispetta la tua scelta",
+          "defaults.json e la tua correzione sono due file"
+        ],
+        [
+          "Gli agenti non si inventano il tuo nome",
+          "chiedono a get_project_settings"
+        ],
+        [
+          "Nessun prezzo a sito, utente o richiesta",
+          "nel codice niente li conta"
+        ]
+      ],
+      "bid": "hs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con che cosa lavora",
+      "bid": "hs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[L’autenticazione Next.js](/it/starters/auth): dice alle impostazioni chi è arrivato, e nessuno tranne il proprietario può salvare una modifica.",
+        "[I pagamenti con carta](/it/starters/payments): la valuta dei tuoi siti si sceglie qui, e un’app la indica quando chiede là un link di pagamento.",
+        "[La base per i nuovi servizi](/it/starters/service-template): ciò che ne nasce si apre con il tuo nome e le tue lingue.",
+        "Perché una pagina finita prende una nuova impostazione senza build è spiegato in [Next.js boilerplate for AI apps](/en/ai-workspace-architect/nextjs-boilerplate) (in inglese)."
+      ],
+      "bid": "hs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Confronto con LaunchDarkly e Flagsmith",
+      "bid": "hs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Questo starter",
+        "LaunchDarkly",
+        "Flagsmith"
+      ],
+      "rows": [
+        [
+          "A che cosa serve",
+          "l’identità e le parti dei tuoi siti",
+          "rilasci ed esperimenti nei prodotti",
+          "flag ed esperimenti nei prodotti"
+        ],
+        [
+          "Dove vive",
+          "sul tuo computer",
+          "nel loro cloud",
+          "nel loro cloud o sul tuo server"
+        ],
+        [
+          "Gratis",
+          "senza limite",
+          "5 connessioni, 1.000 utenti al mese",
+          "50.000 richieste al mese, 1 persona"
+        ],
+        [
+          "A pagamento",
+          "niente",
+          "a consumo, 10 $ per ogni connessione in più",
+          "da 40 $ al mese"
+        ],
+        [
+          "Un flag per una parte del pubblico",
+          "no",
+          "sì",
+          "sì"
+        ],
+        [
+          "Nome, SEO, menu, piè di pagina, lingue",
+          "pronto",
+          "da costruire con i flag",
+          "da costruire con i flag"
+        ]
+      ],
+      "bid": "hs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "I dati sugli altri sono stati letti sulle loro pagine il 24 dicembre 2026.",
+      "bid": "hs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quale servizio di impostazioni scegliere",
+      "bid": "hs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Questo starter: più siti dello stesso proprietario che devono apparire e parlare allo stesso modo.",
+        "LaunchDarkly: una squadra che rilascia una funzione al 5% degli utenti e la ritira guardando un grafico.",
+        "Flagsmith: lo stesso tipo di lavoro con codice aperto e server tuo."
+      ],
+      "bid": "hs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limiti",
+      "bid": "hs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Tutti i visitatori ricevono le stesse impostazioni. Non ci sono gruppi né percentuali.",
+        "Le cambia solo il proprietario del nodo, dopo l’accesso.",
+        "Serve le app di un solo nodo."
+      ],
+      "bid": "hs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Domande e risposte",
+      "items": [
+        {
+          "q": "Quali sono i tre gruppi?",
+          "a": "APP è il nome, le lingue, la ricerca e i contatti. PLATFORM sono i dodici interruttori. DESIGN è l’aspetto predefinito, e ogni app può averne uno suo."
+        },
+        {
+          "q": "Un sito può uscire dalle impostazioni comuni?",
+          "a": "Sì, se è stato fatto come app a parte. Allora tiene le proprie."
+        },
+        {
+          "q": "Come lo installo?",
+          "a": "Arriva con Fractera, e il primo sito è collegato da subito."
+        }
+      ],
+      "bid": "hs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Ricorda: questo è uno starter",
+      "text": "Funziona per intero, come descritto sopra, ed è fatto perché chiunque lo finisca a modo suo. Aiuta Claude Code, che vive dentro.",
+      "bid": "hs029"
+    }
+  ]
+}

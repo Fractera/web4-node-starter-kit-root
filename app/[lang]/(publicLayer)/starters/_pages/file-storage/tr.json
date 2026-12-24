@@ -1,0 +1,332 @@
+{
+  "title": "Kendi sunucunuzda dosya depolama paketi: kalıcı adresler",
+  "description": "Kendi sunucunuzda dosya depolama başlangıç paketi: 200 MB’a kadar dosya, özel dosyalar, küçük resimler, ikonlar, video kırpma. Amazon S3 ve Cloudinary ile kıyas.",
+  "keywords": "kendi sunucunda dosya depolama, küçük uygulamalar için S3 alternatifi, Cloudinary alternatifi, medya kütüphanesi, özel dosyalar",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Bir sunucudaki tüm uygulamalar için tek dosya deposu. Uygulama bir dosya gönderir, karşılığında kalıcı bir adres, bir küçük resim ve dosyanın sahibini alır. Özel olarak işaretlenen hiçbir şey bir sayfadan dışarı çıkmaz.",
+      "bid": "cs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dosya depolama paketi hangi sorunu çözer",
+      "bid": "cs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Her uygulama yüklenenleri kendi klasörüne koyar, yeni derlemeden ya da taşınmadan sonra sitedeki resimler kaybolur.",
+        "Bulut deposu bir anahtar, bir bucket, erişim kuralları, küçük resimler ve video için de ayrı bir servis ister.",
+        "Özel bir belge ile herkes arasında tahmin edilmiş tek bir adres vardır."
+      ],
+      "bid": "cs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Fotoğraf, video ve belgelerle çalışan, dünya çapında bir ağa ihtiyacı olmayan siteler, mağazalar ve ajanlar içindir.",
+      "bid": "cs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "cs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dosya sahibini bilir. Uygulamanın anahtarı kayda yazılır, bu yüzden başka bir uygulama onu listeleyemez, değiştiremez, silemez: yabancı için o dosya yoktur.",
+        "Özel demek, baştan reddedilir demektir. Özel dosya yalnızca dosyanın adını veren, özel olduğunu söyleyen ve sahibinin anahtarını taşıyan isteğe verilir.",
+        "Dosyaların etrafındaki işler içindedir. Küçük resimler, kesmeler, bir site için ikon takımı ve video kırpma ikinci bir servis ya da ikinci bir fatura istemez."
+      ],
+      "bid": "cs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "cs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Hemen her uygulamaya resim gerekir ve uygulama kuran bir ajan her seferinde onları nereye koyacağını düşünmemelidir. Derin bellek de fotoğraflarınızı ve sesli notlarınızı burada tutar; bunlar ilk saniyeden itibaren özel olmalıdır. Bu yüzden sahipleri ve gizliliğiyle depo, ilk uygulamadan önce düğümde durur ve bir resmin adresi bugün hangi uygulamanın yeniden kurulduğuna bağlı değildir.",
+      "bid": "cs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "cs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Depo anlatılan her şeyi bugün yapıyor. Gerisini içinde yaşayan ve dosyaların burada nasıl tutulduğunu bilen Claude Code ajanı tamamlar.",
+      "bid": "cs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "cs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Fotoğraflara filigranımı koy”",
+        "“Her resmin bir WebP kopyasını da sakla”",
+        "“Bir yıldır kimsenin açmadığı taslakları sil, ama önce bana sor”"
+      ],
+      "bid": "cs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "cs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "cs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Dosyalar",
+          "diskinizde bir klasör",
+          "her biri 200 MB’a kadar"
+        ],
+        [
+          "Kayıtlar",
+          "SQLite",
+          "sahibi, herkese açık ya da özel, başlık, boyut"
+        ],
+        [
+          "Resimler",
+          "sharp",
+          "200’e 200 küçük resimler, kesmeler, ikon takımları"
+        ],
+        [
+          "Video",
+          "bilgisayarınızdaki ffmpeg",
+          "süre ve kırpma, mümkünse yeniden kodlamadan"
+        ],
+        [
+          "Kilit",
+          "uygulamanın HMAC-SHA256 anahtarı",
+          "her uygulama kendininkileri ve düğümün açık dosyalarını görür"
+        ],
+        [
+          "Kapılar",
+          "Next.js 16.2, HTTP",
+          "adresler taşınmadan sonra da aynı kalır"
+        ]
+      ],
+      "bid": "cs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "cs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /media/upload`",
+          "bir dosya, bir başlık, açık ya da özel",
+          "kalıcı adresiyle bir kayıt"
+        ],
+        [
+          "`GET /media/<id>/file`",
+          "adresi",
+          "dosyayı, değişip değişmediğini söyleyen işaretiyle"
+        ],
+        [
+          "`GET /media/<id>/thumb`",
+          "adresi",
+          "küçük bir JPEG"
+        ],
+        [
+          "`POST /media/<id>/trim`",
+          "ilk ve son saniyeyi",
+          "kısalmış videoyu"
+        ],
+        [
+          "`POST /media/generate-icons`",
+          "bir resim",
+          "favicon, uygulama ikonları, paylaşım resmi, bir manifest"
+        ]
+      ],
+      "bid": "cs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "cs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Adresler yeni derlemeden sonra da yaşar",
+          "dosyalar uygulamaların kodunun dışında durur"
+        ],
+        [
+          "Özel dosyalar sayfalardan sızmaz",
+          "private=1 ve sahibin anahtarı yoksa yanıt 404"
+        ],
+        [
+          "Depolama ve trafik ücreti yok",
+          "dosyalar diskinizde"
+        ],
+        [
+          "Tek çağrıda bir sitenin ikonları",
+          "/media/generate-icons"
+        ],
+        [
+          "Uygulamadan geriye bir şey kalmaz",
+          "dosyaları sayılır, gösterilir ve silinir"
+        ]
+      ],
+      "bid": "cs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "cs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[SQLite veritabanı](/tr/starters/database): dosyanın kalıcı adresini ait olduğu siparişin ya da müşterinin satırında tutun.",
+        "[Ajanlarınızın belleği](/tr/starters/memory): hatırlamasını istediğiniz fotoğraflar, PDF’ler ve sesli notlar burada durur ve özel kalır.",
+        "[Şablondan kendi servisiniz](/tr/starters/service-template): çizdiği ya da kaydettiği şeye bir yer gerekir, o yer bu depodur.",
+        "Aynı makinede başka nelerin yaşadığı ve oraya kaç servisin sığdığı [run AI agents locally](/en/ai-workspace-architect/run-ai-agents-locally) belgesinde hesaplanıyor (İngilizce)."
+      ],
+      "bid": "cs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Amazon S3 ve Cloudinary ile karşılaştırma",
+      "bid": "cs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Amazon S3",
+        "Cloudinary"
+      ],
+      "rows": [
+        [
+          "Dosyalar nerede",
+          "diskinizde",
+          "Amazon’un veri merkezlerinde",
+          "Cloudinary bulutunda"
+        ],
+        [
+          "Fiyat",
+          "yok",
+          "her gigabayt, istek ve aktarım için",
+          "ayda 25 krediye kadar ücretsiz, sonra 99 dolardan başlar"
+        ],
+        [
+          "Küçük resim ve kesme",
+          "içinde",
+          "ayrı bir servis",
+          "içinde, çok zengin"
+        ],
+        [
+          "Video kırpma",
+          "içinde",
+          "ayrı bir servis",
+          "içinde, çok zengin"
+        ],
+        [
+          "Bir dosyanın kopyaları",
+          "bir tane, sizinki",
+          "en az üç bölge, %99,999999999 dayanıklılık",
+          "bulutta"
+        ],
+        [
+          "Ziyaretçiye yakın yerden sunma",
+          "yok",
+          "ayrı bir servisle",
+          "var"
+        ]
+      ],
+      "bid": "cs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "cs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi depoyu seçmeli",
+      "bid": "cs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: tek sunucunun siteleri ve uygulamaları, özel belgeler, trafik faturası yok.",
+        "Amazon S3: asla kaybolmaması gereken dosyalar, hiçbir diske sığmayan hacimler.",
+        "Cloudinary: fotoğraf ve videoyla yaşayan, her kıtadan ziyaretçisi olan bir site."
+      ],
+      "bid": "cs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "cs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bir dosyanın tek kopyası vardır, o da diskinizdedir. Yedek alın.",
+        "Video kırpmak için bilgisayarda ffmpeg kurulu olmalıdır.",
+        "Küçük resimler ve ikonlar dışında başka resim biçimleri üretilmez."
+      ],
+      "bid": "cs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Ziyaretçiler herkese açık bir dosyayı nasıl görür?",
+          "a": "Uygulamalarınızın sayfalarından. Deponun kendisi yalnızca aynı makinedeki programlara yanıt verir."
+        },
+        {
+          "q": "Sonra S3’e geçebilir miyim?",
+          "a": "Evet. Bunlar sıradan dosyalardır ve servisin kodunda yazıldıkları tek bir yer vardır."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile gelir ve ilk açılıştan beri çalışır."
+        }
+      ],
+      "bid": "cs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "cs029"
+    }
+  ]
+}

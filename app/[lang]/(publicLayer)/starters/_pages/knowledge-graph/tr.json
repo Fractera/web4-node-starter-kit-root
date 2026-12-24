@@ -1,0 +1,334 @@
+{
+  "title": "LightRAG paketi: model çağırmadan bilgiler ve bağlantılar",
+  "description": "Yapay zekâ ajanları için LightRAG paketi: bilgiler ve bağlantılar bilgisayarınızda, tek LLM çağrısı olmadan saklanır ve bulunur. GraphRAG ile kıyas.",
+  "keywords": "LightRAG başlangıç paketi, kendi sunucunda LightRAG, LLM’siz LightRAG, GraphRAG alternatifi, Graphiti alternatifi, yapay zekâ ajanları için bilgi grafı",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ajanlar için bir bilgi grafı: insanlar, şeyler, aralarındaki bağlantılar ve her bilginin geldiği metin. Ajan bilgileri hazır getirir, sonra anahtar kelimelerle sorar. Motor LightRAG’dır ve bizim kurulumumuzda ne saklarken ne ararken bir kez bile dil modeli çağırır.",
+      "bid": "fs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "LightRAG paketi hangi sorunu çözer",
+      "bid": "fs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Benzerliğe göre arama benzer bir sayfa bulur, oysa soru çoğu zaman bir bağlantıyla ilgilidir: kim tedarik ediyor, buna ne bağlı, ondan sonra ne bozuldu.",
+        "Alışılmış graf araçları her metin parçasını bir dil modeline gönderir; grafı doldurmak her seferinde para tutar ve uzun sürer.",
+        "Ajan her göreve sıfırdan başlar ve işiniz hakkında aynı şeyi yeniden öğrenir."
+      ],
+      "bid": "fs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Aynı işletmeyle uzun süre çalışan ajanlar içindir: tedarikçiler, müşteriler, kod, sözleşmeler, kararlar.",
+      "bid": "fs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "fs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Grafın içinde sıfır model çağrısı. İşi yapan ajan bilgileri zaten bilir, hazır teslim eder; motor yalnızca aynı bilgisayarda vektör hesaplar. Her eklemenin yanıtında llmCalls: 0 yazar.",
+        "“Hiçbir şey bulunamadı” gerçek bir yanıttır. Yakınlık eşiğini 21 soruyla ölçtük: 0,5’te bilinen şeylerle ilgili 12 sorunun hepsi yanıtlandı, yabancı şeylerle ilgili 9 sorunun hepsi boş döndü.",
+        "Bellekte bekleyen süreç yok. Her çağrı başlar, yaklaşık iki saniye çalışır, 200 MB kadar yer tutar ve biter. Günde on kez sorulan bir graf arada hiçbir şey tutmaz."
+      ],
+      "bid": "fs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "fs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Düğümde iki şeye benzerlik değil bağlantı gerekir. Derin bellek hayatınızda kimin kim olduğunu hatırlar, ana ajan da becerileri ve incelenmiş ürünleri neye bağlı olduklarına göre arar. Graf bir model çağırsaydı ücretli anahtarı olmayan kişi ikisinden de yoksun kalırdı. Güçlü ve açık bir motor aldık, ücretli adımı çıkardık ve onu her sunucuya koyduk; böylece her uygulamanın ajanının anladıklarını saklayacağı bir yer oldu.",
+      "bid": "fs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "fs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Graf bugün bilgileri saklıyor ve buluyor. Eksikleri aşağıda, sınırlar arasında; tamamlayabileceğiniz şey de tam olarak bu: kodun yanında bir Claude Code ajanı yaşıyor.",
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Tek bir bilgiyi düzeltmeyi ve silmeyi öğren”",
+        "“Grafı resim olarak çiz”",
+        "“Sözleşmelerimin olduğu klasörden bağlantıları topla”"
+      ],
+      "bid": "fs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "fs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "fs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Motor",
+          "LightRAG 1.5.7, sabit sürüm",
+          "şeyler, bağlantılar, metin parçaları"
+        ],
+        [
+          "Çalışma ortamı",
+          "uv ile Python 3.12, kesin sürümler",
+          "bir kez kurulur, tek çağrı için başlar"
+        ],
+        [
+          "Sayılar",
+          "yerel embedding servisi",
+          "384 sayı, anahtar yok"
+        ],
+        [
+          "Sıra",
+          "aynı anda tek çalıştırma, veride bir kilit",
+          "iki çağrı grafı bozmaz"
+        ],
+        [
+          "Alanlar",
+          "her uygulamaya bir klasör",
+          "birinin bilgisi ötekinde asla bulunmaz"
+        ],
+        [
+          "Kapılar",
+          "Next.js 16.2, HTTP",
+          "ekleme, sorgu, durum"
+        ]
+      ],
+      "bid": "fs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "fs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /api/graph-insert`",
+          "metin parçaları, şeyler, bağlantılar",
+          "kaçının saklandığını ve llmCalls: 0"
+        ],
+        [
+          "`POST /api/graph-query`",
+          "bir soru, anahtar kelimeler, beş kipten biri, bir eşik",
+          "şeyleri, bağlantıları ve metinleri ya da found: false"
+        ],
+        [
+          "`GET /api/graph-status`",
+          "anahtarı",
+          "grafın boyutunu, sürümleri, meşgul mü boş mu"
+        ]
+      ],
+      "bid": "fs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
+      "bid": "fs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "fs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Grafı doldurmak ücretsiz",
+          "her yanıtta llmCalls: 0"
+        ],
+        [
+          "Yabancı bir soruya saçma yanıt gelmez",
+          "README’deki 21 soruluk ölçüm"
+        ],
+        [
+          "Her bilgi nereden geldiğini gösterir",
+          "kaynak ve metin parçası onunla birlikte gelir"
+        ],
+        [
+          "İncelenen dış ürün işaretlidir",
+          "origin: external-study, ajan onu sizin kodunuz sanmaz"
+        ],
+        [
+          "Çağrılar arasında bellekte bir şey kalmaz",
+          "süreç çağrıyla birlikte biter"
+        ]
+      ],
+      "bid": "fs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "fs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[API anahtarsız embedding](/tr/starters/embeddings): grafa sayılarını o verir, bu yüzden doldurmak bir şey tutmaz.",
+        "[Benzerlik için vektör deposu](/tr/starters/vector-database): yardım sayfalarını ve tanımları oraya koyun, kimin kime bağlı olduğunu burada tutun.",
+        "[Derin bellek](/tr/starters/memory): notlarınızdaki insanlar, şeyler ve yerler bu grafın bağlantıları olur.",
+        "Bir cümleden bir bağlantıya giden yol, adım adım, [LightRAG with your own vectors](/en/ai-workspace-architect/knowledge-graph-without-llm) belgesinde (İngilizce)."
+      ],
+      "bid": "fs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Özgün LightRAG ve GraphRAG ile karşılaştırma",
+      "bid": "fs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Özgün LightRAG",
+        "Microsoft GraphRAG"
+      ],
+      "rows": [
+        [
+          "Bağlantıları kim çizer",
+          "ajanınız, çağrıdan önce",
+          "bir dil modeli, metin parçası başına bir çağrı",
+          "bir dil modeli"
+        ],
+        [
+          "Model için anahtar",
+          "gerekmez",
+          "alışılmış kurulumda gerekir",
+          "gerekir"
+        ],
+        [
+          "Doldurma maliyeti",
+          "yok",
+          "her belge için token",
+          "yazarlar uyarıyor: pahalı olabilir"
+        ],
+        [
+          "Belgeleri kendisi okur mu",
+          "hayır",
+          "evet, tablo ve resimlerle",
+          "evet"
+        ],
+        [
+          "Uygulama anahtarıyla ayrı alanlar",
+          "var",
+          "workspace’ler",
+          "README’de anlatılmıyor"
+        ],
+        [
+          "Belge silme",
+          "yok",
+          "var",
+          "README’de anlatılmıyor"
+        ],
+        [
+          "Grafın resmi",
+          "yok",
+          "var, bir web sayfası",
+          "README’de böyle bir sayfa yok"
+        ]
+      ],
+      "bid": "fs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi depolarından okundu.",
+      "bid": "fs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi bilgi grafını seçmeli",
+      "bid": "fs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: bilgileri zaten anlayan ve onlar için ücretsiz, özel bir yer isteyen ajanlar.",
+        "Özgün LightRAG: bir yığın belgeniz ve bir model anahtarınız var, belgelerin sizin yerinize okunup bağlanmasını istiyorsunuz.",
+        "GraphRAG: dizinleme bütçesi olan, büyük bir metin topluluğu üzerinde araştırma.",
+        "Graphiti: bir bilginin zamanla nasıl değiştiğini bilmesi gereken bir ajan. Bir graf veritabanı ve bir model ister."
+      ],
+      "bid": "fs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "fs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Serbest metni okumaz. Bilgileri önce ajanın çıkarması gerekir.",
+        "Tek bir bilgi henüz düzeltilemez ya da silinemez, yalnızca bütün bir alan silinir.",
+        "Çağrı başına yaklaşık iki saniye: bir ajan için iyi, sitedeki arama kutusu için yavaş."
+      ],
+      "bid": "fs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Bu hâlâ LightRAG mı?",
+          "a": "Evet, sabit sürümde aynı motor. Hazır bir grafı kabul etme yolunu ve verilen anahtar kelimelerle aramasını kullanıyoruz."
+        },
+        {
+          "q": "Ajan neyin bilgi olduğunu nereden bilir?",
+          "a": "Metni görevi için zaten okur. Bilgileri not etmek ona birkaç satır tutar."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile gelir. İlk derleme Python’ı ve motoru kendisi kurar."
+        }
+      ],
+      "bid": "fs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "fs030"
+    }
+  ]
+}

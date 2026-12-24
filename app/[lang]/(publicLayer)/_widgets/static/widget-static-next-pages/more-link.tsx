@@ -21,5 +21,5 @@ export function ArchitectureLink({ lang }: { lang: string }) {
 
 /** And the line to the starters under it (Roma to the core, Telegram 2004, 2005): the board of that screen is made of them. */
 export function StartersLink({ lang }: { lang: string }) {
-  return <Link data-block="np022" href={startersHref(lang)} hrefLang={SKILL_PAGE_LANGS.includes(lang) ? lang : "en"} className={s.more}>{startersLine(lang)}<ArrowRight aria-hidden /></Link>
+  return <Link data-block="np022" href={startersHref(lang)} hrefLang={ownPageLang(lang)} className={s.more}>{startersLine(lang)}<ArrowRight aria-hidden /></Link>
 }

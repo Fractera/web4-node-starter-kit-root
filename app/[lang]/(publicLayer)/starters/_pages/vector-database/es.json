@@ -1,0 +1,339 @@
+{
+  "title": "Starter de base de datos vectorial: buscar por significado",
+  "description": "Starter de base de datos vectorial con sqlite-vec: guarda un texto y encuéntralo por su significado, colecciones por app, sin clave. Frente a Pinecone y Qdrant.",
+  "keywords": "base de datos vectorial autoalojada, alternativa a Pinecone, alternativa a Qdrant, sqlite-vec, búsqueda semántica, vectores para agentes de IA, RAG",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un almacén que encuentra un texto por lo que dice. Una app envía un texto, después una pregunta con otras palabras, y recibe los textos más cercanos con una puntuación. Los números se calculan en el mismo ordenador, así que no hace falta clave y nada sale de él.",
+      "bid": "es000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resuelve el starter de base vectorial",
+      "bid": "es001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "La búsqueda por palabras exactas pierde gente: preguntan «cuándo llega» y en la página pone «entrega».",
+        "Un agente sin esta búsqueda se lo lee todo en su ventana, despacio y pagando, o adivina.",
+        "Lo habitual para trabajar con vectores son tres piezas que hay que unir: un modelo para los números, una base para guardarlos y el código que va en medio."
+      ],
+      "bid": "es002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es para páginas de ayuda, catálogos, notas y la memoria de los agentes, hasta el tamaño de un servidor.",
+      "bid": "es003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué tiene de nuevo",
+      "bid": "es004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Envías texto y nunca ves un vector. El almacén pide los números al servicio vecino, así que el modelo, su tamaño y el índice siempre encajan.",
+        "Un índice dividido en colecciones. Una búsqueda abre solo su parte y lee las filas más cercanas, y un vecino grande no frena a una app pequeña.",
+        "Un índice roto no contesta «no hay nada». Pasa a un recorrido completo, más lento, y dice el motivo. Una respuesta vacía significa que de verdad no hay nada."
+      ],
+      "bid": "es005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "es006"
+    },
+    {
+      "kind": "text-p",
+      "text": "La memoria profunda, las descripciones de los servicios y la búsqueda del agente adecuado funcionan por significado. Necesitan un almacén de vectores antes de que hagas tu primera app. Podríamos haberlo metido dentro de la memoria, pero entonces tu tienda y tus notas habrían tenido que construir otro. Por eso es un servicio aparte, y cada app tiene en él sus colecciones desde que nace.",
+      "bid": "es007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "es008"
+    },
+    {
+      "kind": "text-p",
+      "text": "La búsqueda por significado funciona sin tocar nada, y lo que tienes sigue siendo un starter. En esta carpeta vive Claude Code y la amplía a tu manera de buscar.",
+      "bid": "es009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Busca a la vez por palabras y por significado»",
+        "«Enséñame qué preguntas no encontraron respuesta»",
+        "«Deja fuera los textos de más de dos años»"
+      ],
+      "bid": "es011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "es012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecho",
+      "bid": "es013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnología",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Índice",
+          "sqlite-vec 0.1, una tabla vec0",
+          "dividido por colecciones, solo las filas más cercanas"
+        ],
+        [
+          "Registros",
+          "SQLite, better-sqlite3 11",
+          "el texto, tu tabla y número, el dueño"
+        ],
+        [
+          "Números",
+          "el servicio de embeddings locales",
+          "384 números, unos 50 idiomas"
+        ],
+        [
+          "Puntuación",
+          "coseno exacto",
+          "se vuelve a calcular para las filas encontradas"
+        ],
+        [
+          "Cerradura",
+          "clave HMAC-SHA256 de la app",
+          "solo sus colecciones"
+        ],
+        [
+          "Puertas",
+          "Next.js 16.2, HTTP",
+          "cuatro llamadas"
+        ]
+      ],
+      "bid": "es014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "es015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Recibe",
+        "Devuelve"
+      ],
+      "rows": [
+        [
+          "`POST /vectors`",
+          "una colección, un texto, tu tabla y número",
+          "el registro; el mismo id lo sustituye"
+        ],
+        [
+          "`POST /vectors/search`",
+          "una colección, una pregunta, cuántos (hasta 100)",
+          "textos con puntuación, los más cercanos primero"
+        ],
+        [
+          "`DELETE /vectors/<id>`",
+          "el id",
+          "borrado, o 404 si no es tuyo"
+        ],
+        [
+          "`GET /vectors/status`",
+          "la clave",
+          "el modelo, el estado del índice, cuántos tienes"
+        ]
+      ],
+      "bid": "es016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "bid": "es017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ventajas y dónde comprobarlas",
+      "bid": "es018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Ventaja",
+        "Dónde comprobarla"
+      ],
+      "rows": [
+        [
+          "Buscar por significado en dos llamadas",
+          "el ejemplo de arriba, no hay tercer paso"
+        ],
+        [
+          "La pregunta puede ir en otro idioma",
+          "el modelo conoce unos 50"
+        ],
+        [
+          "Las apps no se ven entre sí",
+          "los nombres se guardan como el/<app>/faq, el prefijo lo pone el almacén"
+        ],
+        [
+          "Cambiar de modelo no pierde nada",
+          "el almacén antiguo se renombra con la fecha"
+        ],
+        [
+          "Sin precio por vector",
+          "en el código no hay contador"
+        ]
+      ],
+      "bid": "es019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "es020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Embeddings locales](/es/starters/embeddings): el servicio que convierte tu texto en 384 números. El almacén lo llama por su cuenta.",
+        "[Grafo de conocimiento](/es/starters/knowledge-graph): el almacén encuentra lo parecido, el grafo enseña lo relacionado. Un agente suele necesitar los dos.",
+        "[Un archivo de base para cada app](/es/starters/database): aquí está el texto, allí el registro entero con su precio y su fecha.",
+        "Cómo se reparten el trabajo los dos tipos de búsqueda se ve en [knowledge graph without an LLM](/en/ai-workspace-architect/knowledge-graph-without-llm) (en inglés)."
+      ],
+      "bid": "es021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con Pinecone y Qdrant",
+      "bid": "es022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "Pinecone",
+        "Qdrant Cloud"
+      ],
+      "rows": [
+        [
+          "Dónde están los datos",
+          "en tu ordenador",
+          "en su nube",
+          "en su nube o en tus servidores"
+        ],
+        [
+          "Para empezar",
+          "se instala con el nodo",
+          "una cuenta y una clave",
+          "una cuenta y una clave"
+        ],
+        [
+          "Gratis",
+          "sin límite",
+          "un plan inicial con límites",
+          "1 GB de memoria, 4 GB de disco"
+        ],
+        [
+          "De pago",
+          "nada",
+          "20 $ al mes, luego desde 50 $",
+          "por uso"
+        ],
+        [
+          "Números a partir del texto",
+          "dentro, gratis",
+          "dentro, por tokens",
+          "dentro, para modelos elegidos"
+        ],
+        [
+          "Buscar por palabras y significado a la vez",
+          "no",
+          "sí",
+          "sí"
+        ],
+        [
+          "Millones de registros",
+          "sin medir",
+          "hecho para eso",
+          "hecho para eso"
+        ]
+      ],
+      "bid": "es023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "es024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué base vectorial elegir",
+      "bid": "es025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: un servidor, varias apps, textos privados, decenas de miles de registros.",
+        "Pinecone: un producto con mucho público, sin ganas de cuidar servidores y con presupuesto para ello.",
+        "Qdrant: millones de vectores, filtros, tu clúster o el suyo. El motor es abierto.",
+        "Chroma: un proyecto en Python que quiere un almacén abierto dentro de su propio código."
+      ],
+      "bid": "es026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "es027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Encuentra lo que se parece. Cómo se relacionan las cosas es trabajo del grafo de conocimiento.",
+        "La calidad depende de cómo cortas los textos: un párrafo con una idea se encuentra bien, un contrato entero de una pieza no.",
+        "No lo hemos medido con millones de registros."
+      ],
+      "bid": "es028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Sirve para RAG?",
+          "a": "Sí. Le da al agente los textos más cercanos, y el agente escribe la respuesta a partir de ellos."
+        },
+        {
+          "q": "¿Puedo enviar vectores ya hechos?",
+          "a": "Sí, del tamaño del almacén, 384 números."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Viene con Fractera, junto con el servicio que calcula los números."
+        }
+      ],
+      "bid": "es029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es un starter",
+      "text": "Funciona entero, tal como se describe arriba, y está hecho para que cualquiera lo termine a su medida. Ayuda Claude Code, que vive dentro.",
+      "bid": "es030"
+    }
+  ]
+}

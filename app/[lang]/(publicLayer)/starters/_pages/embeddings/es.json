@@ -1,0 +1,317 @@
+{
+  "title": "Starter de embeddings locales: de texto a vectores sin clave",
+  "description": "Starter de embeddings locales: texto en 384 números en tu ordenador en 6 a 25 ms, unos 50 idiomas, sin clave de API. Comparado con OpenAI y Ollama.",
+  "keywords": "embeddings locales, embeddings sin clave de API, alternativa a OpenAI embeddings, alternativa a Ollama embeddings, MiniLM multilingüe, ONNX Node.js",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un servicio que convierte texto en números con los que los programas comparan significados. Acepta hasta 256 textos por llamada y devuelve 384 números de cada uno. El modelo funciona en tu ordenador: sin clave, sin internet, sin precio por palabra.",
+      "bid": "ds000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resuelve el starter de embeddings",
+      "bid": "ds001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "La búsqueda por significado, la memoria y las recomendaciones empiezan todas por los embeddings, y lo normal es que cada texto viaje a un proveedor para calcularlos.",
+        "Sin una clave de pago esas funciones ni arrancan, así que quien llega nuevo encuentra una pantalla vacía.",
+        "Dos servicios con modelos distintos producen números que no se pueden comparar."
+      ],
+      "bid": "ds002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es para agentes y apps que buscan en notas, productos, cartas y páginas de ayuda, y para datos que no deben salir del edificio.",
+      "bid": "ds003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué tiene de nuevo",
+      "bid": "ds004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Funciona desde el primer minuto. No hay clave que comprar ni cuenta que abrir, así que la búsqueda por significado llega antes que el primer pago.",
+        "Una sola fuente de números para todo el servidor. El almacén de vectores, el grafo y la memoria preguntan al mismo servicio, y lo que encuentran se puede comparar y unir.",
+        "El mismo texto da los mismos números en Linux, macOS y Windows. Lo hemos medido: la similitud entre los tres sistemas es 1,000000, y la comprobación se repite con cada cambio del código."
+      ],
+      "bid": "ds005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "ds006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Antes, la memoria de un nodo calculaba sus vectores a través de un proveedor, y quien no tenía clave no tenía memoria. Decidimos que la capacidad de recordar no puede depender de la factura de nadie. Por eso cada servidor trae un modelo pequeño, y tres servicios se apoyan en él: los vectores, el grafo y la memoria profunda. El precio son unos 0,8 GB de memoria del ordenador, y lo decimos abiertamente.",
+      "bid": "ds007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "ds008"
+    },
+    {
+      "kind": "text-p",
+      "text": "El servicio calcula vectores nada más instalarse. Es una base que puedes cambiar: el agente de Claude Code que hay dentro sabe qué se puede tocar y qué rompería a los vecinos.",
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Pon un modelo que entienda mejor el portugués»",
+        "«Corta tú los textos largos en párrafos»",
+        "«Compara dos modelos con mis cien preguntas»"
+      ],
+      "bid": "ds011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "ds012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecho",
+      "bid": "ds013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnología",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Modelo",
+          "paraphrase-multilingual-MiniLM-L12-v2, 235 MB",
+          "384 números, unos 50 idiomas"
+        ],
+        [
+          "Motor",
+          "ONNX Runtime 1.21",
+          "calcula en el procesador, sin tarjeta gráfica"
+        ],
+        [
+          "Enlace",
+          "transformers.js 3.8.1",
+          "corta el texto en tokens y hace la media"
+        ],
+        [
+          "Comprobación",
+          "SHA-256 de cada archivo",
+          "un modelo alterado se rechaza"
+        ],
+        [
+          "Puertas",
+          "Next.js 16.2, HTTP",
+          "una llamada para calcular, otra para el estado"
+        ]
+      ],
+      "bid": "ds014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "ds015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Recibe",
+        "Devuelve"
+      ],
+      "rows": [
+        [
+          "`POST /api/embed`",
+          "de 1 a 256 textos",
+          "el modelo, el tamaño 384 y los vectores"
+        ],
+        [
+          "`GET /api/embed-status`",
+          "la clave del nodo",
+          "listo o no y por qué, memoria usada, llamadas hechas"
+        ]
+      ],
+      "bid": "ds016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "bid": "ds017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ventajas y dónde comprobarlas",
+      "bid": "ds018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Ventaja",
+        "Dónde comprobarla"
+      ],
+      "rows": [
+        [
+          "Rápido",
+          "de 6 a 25 ms para un texto corto en un Intel i7 de 2015"
+        ],
+        [
+          "Gratis en cualquier volumen",
+          "no hay contador ni clave"
+        ],
+        [
+          "Privado",
+          "el servicio en marcha no descarga ni envía nada"
+        ],
+        [
+          "Los idiomas se encuentran",
+          "una pregunta en español encuentra un texto en inglés"
+        ],
+        [
+          "Sincero sobre su estado",
+          "el estado dice el motivo cuando el modelo no se ha cargado"
+        ]
+      ],
+      "bid": "ds019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "ds020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Base de datos vectorial en tu servidor](/es/starters/vector-database): le pide a este servicio los números de cada texto y los guarda.",
+        "[LightRAG sin llamadas a un modelo](/es/starters/knowledge-graph): lo único que calcula su motor son estos vectores.",
+        "[Memoria que cita su fuente](/es/starters/memory): encuentra lo que dijiste con otras palabras porque las dos frases se convierten aquí en números.",
+        "Por qué calcular en casa ahorra cada vez una llamada de pago se explica en [zero token architecture](/en/ai-workspace-architect/zero-token-architecture) (en inglés)."
+      ],
+      "bid": "ds021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con OpenAI y Ollama",
+      "bid": "ds022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "OpenAI text-embedding-3",
+        "Ollama"
+      ],
+      "rows": [
+        [
+          "Dónde calcula",
+          "en tu ordenador",
+          "en su nube",
+          "en tu ordenador"
+        ],
+        [
+          "Clave y factura",
+          "ninguna",
+          "clave, se paga por tokens",
+          "ninguna"
+        ],
+        [
+          "Números por texto",
+          "384",
+          "1536 o 3072",
+          "de 384 a 1024, según el modelo"
+        ],
+        [
+          "Texto más largo",
+          "128 tokens",
+          "8192 tokens",
+          "depende del modelo"
+        ],
+        [
+          "Elección de modelos",
+          "uno, fijado",
+          "dos",
+          "muchos"
+        ],
+        [
+          "Listo para vectores, grafo y memoria",
+          "sí, conectado",
+          "por escribir",
+          "por escribir"
+        ]
+      ],
+      "bid": "ds023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "ds024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué embeddings elegir",
+      "bid": "ds025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: búsqueda por significado desde el primer minuto, textos privados, cualquier volumen gratis.",
+        "OpenAI: documentos largos enteros y matices finos de significado, cuando la clave y la factura no son un problema.",
+        "Ollama: quieres probar muchos modelos por tu cuenta y tener también modelos de chat en el mismo ordenador."
+      ],
+      "bid": "ds026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "ds027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Se leen los primeros 128 tokens de un texto, así que un documento largo entra por párrafos.",
+        "Ocupa unos 0,8 GB de memoria, hasta 1 GB con un lote grande.",
+        "Si cambias de modelo, se vuelven a calcular todos los vectores del servidor."
+      ],
+      "bid": "ds028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Hace falta una tarjeta gráfica?",
+          "a": "No. El modelo es pequeño y calcula en un procesador corriente."
+        },
+        {
+          "q": "¿Puedo poner un modelo más potente?",
+          "a": "Sí. El servicio dice qué modelo usa, los vecinos notan el cambio, apartan el almacén antiguo y empiezan uno nuevo."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Viene con Fractera. La instalación descarga el modelo una vez y lo comprueba."
+        }
+      ],
+      "bid": "ds029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es un starter",
+      "text": "Funciona entero, tal como se describe arriba, y está hecho para que cualquiera lo termine a su medida. Ayuda Claude Code, que vive dentro.",
+      "bid": "ds030"
+    }
+  ]
+}

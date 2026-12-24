@@ -1,0 +1,346 @@
+{
+  "title": "Starter de memoria a largo plazo: respuestas con fecha y fuente",
+  "description": "Starter de memoria a largo plazo para agentes de IA: guarda frases, fotos, PDF y voz, y responde con fecha y fuente. Frente a Mem0, Zep y ChatGPT.",
+  "keywords": "memoria a largo plazo IA, alternativa a Mem0 autoalojada, alternativa a Zep, memoria para agentes de IA, memoria de Claude Code, recordatorios en Telegram",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Una memoria que es tuya y sirve a todos tus agentes. Recibe una frase, una foto, un PDF o una nota de voz, saca los hechos una vez y los reparte en cuatro almacenes de tu disco. Cuando le preguntas, contesta con la fecha, la fuente y lo segura que está.",
+      "bid": "gs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resuelve la memoria a largo plazo",
+      "bid": "gs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Una conversación con un modelo se acaba y todo lo dicho desaparece. La semana siguiente vuelves a explicar lo mismo.",
+        "La memoria de un servicio de chat vive en ese servicio: otro agente no puede usarla y tú no ves todo lo que ha guardado.",
+        "Una lista de notas solo encuentra la palabra exacta que tecleaste, y tú recuerdas el sentido."
+      ],
+      "bid": "gs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es para quien habla con un agente todos los días y para las apps que deben acordarse de sus clientes.",
+      "bid": "gs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué tiene de nuevo",
+      "bid": "gs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Cuatro almacenes para una frase. La fila guarda quién y cuándo, el vector encuentra por significado, el grafo sabe quién está relacionado con quién, el archivo conserva el original. Un solo tipo de almacén falla en las preguntas de los otros tres.",
+        "El modelo trabaja una vez, a la entrada. Lee una frase nueva una sola vez, y después la búsqueda recorre tus propios almacenes, del barato al caro, con una llamada al modelo como mucho para componer la respuesta.",
+        "La respuesta enseña sus pruebas: la fecha, la fuente y el grado de certeza. Una memoria que no sabe decir de dónde sabe algo no se puede comprobar.",
+        "Recordatorios sin modelo. Llega la hora y las palabras aparecen en el chat por el reloj."
+      ],
+      "bid": "gs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "gs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Un agente que olvida es una herramienta a la que te presentas cada mañana. Queríamos uno que te conociera al cabo de un mes, y para eso la memoria no puede ser una función de una sola app: tiene que sobrevivir a cada conversación y ser común a todos los agentes, con una frontera entre ellos. Por eso está en el nodo como un servicio. Cada app tiene un espacio propio que las demás no pueden leer, y el agente principal, el tuyo, los ve todos.",
+      "bid": "gs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "gs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "La memoria guarda, responde y recuerda desde el primer momento. Sigue siendo un starter porque cada vida es distinta, y también lo que merece recordarse. La termina para ti el agente de Claude Code que vive dentro.",
+      "bid": "gs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "gs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Lee las páginas de los enlaces que te mando»",
+        "«Los domingos dime qué he prometido durante la semana»",
+        "«Guarda las recetas aparte del trabajo»"
+      ],
+      "bid": "gs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "gs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecha",
+      "bid": "gs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnología",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Lectura",
+          "OpenAI gpt-6-luna con tu clave, o Claude con tu suscripción",
+          "saca los hechos, una llamada por entrada"
+        ],
+        [
+          "Voz",
+          "OpenAI whisper-1",
+          "convierte una nota de voz en texto"
+        ],
+        [
+          "Filas",
+          "la base de datos SQLite",
+          "quién, cuándo, cada mensaje y respuesta"
+        ],
+        [
+          "Significado",
+          "el almacén de vectores, 384 números",
+          "encuentra por el sentido, calculado en casa"
+        ],
+        [
+          "Relaciones",
+          "el grafo LightRAG",
+          "personas, cosas, lugares"
+        ],
+        [
+          "Originales",
+          "el almacén de archivos, privado",
+          "fotos, PDF, grabaciones"
+        ],
+        [
+          "Calendario",
+          "un reloj propio",
+          "recordatorios, únicos o repetidos"
+        ]
+      ],
+      "bid": "gs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "gs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Recibe",
+        "Devuelve"
+      ],
+      "rows": [
+        [
+          "`POST /v1/remember`",
+          "un texto, archivos, la hora de un recordatorio",
+          "lo que se entendió y se guardó"
+        ],
+        [
+          "`POST /v1/recall`",
+          "una pregunta con cualquier palabra",
+          "la respuesta, sus objetos, la certeza, un número para comentarla"
+        ],
+        [
+          "`POST /v1/feedback`",
+          "el número de una respuesta y una observación",
+          "una corrección guardada al lado"
+        ],
+        [
+          "`GET /v1/journal`",
+          "la clave",
+          "lo que hizo la memoria, paso a paso"
+        ],
+        [
+          "`GET /v1/contract`",
+          "la clave",
+          "la descripción exacta de todo esto, sacada del código"
+        ]
+      ],
+      "bid": "gs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "En Telegram no escribes nada de eso. Dices «recuerda» o «recuérdame», con cualquier palabra y en cualquier idioma.",
+      "bid": "gs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ventajas y dónde comprobarlas",
+      "bid": "gs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Ventaja",
+        "Dónde comprobarla"
+      ],
+      "rows": [
+        [
+          "Lo guardado está en tu disco",
+          "filas, vectores, grafo y archivos están en carpetas del nodo"
+        ],
+        [
+          "Cualquier agente del nodo puede usarla",
+          "un contrato, /v1/contract"
+        ],
+        [
+          "Las apps no leen la memoria ajena",
+          "un nombre ajeno en una petición recibe un 403"
+        ],
+        [
+          "Ves cómo llegó a la respuesta",
+          "el registro y la fuente en la contestación"
+        ],
+        [
+          "Los recordatorios no cuestan nada",
+          "el reloj llama al chat, no se despierta ningún modelo"
+        ]
+      ],
+      "bid": "gs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "gs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Una base con un archivo por app](/es/starters/database): las filas de quién dijo qué y cuándo.",
+        "[Archivos privados](/es/starters/file-storage): los originales de tus fotos, PDF y grabaciones.",
+        "[De texto a vectores en tu ordenador](/es/starters/embeddings): por eso una pregunta con otras palabras encuentra la entrada.",
+        "[Un grafo de personas y cosas](/es/starters/knowledge-graph): por eso sabe que Ana lleva la contabilidad de esa tienda en concreto.",
+        "Las siete capas del recuerdo, de un archivo a una conversación, están en [AI agent memory](/en/ai-workspace-architect/ai-agent-memory) (en inglés)."
+      ],
+      "bid": "gs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con Mem0 y Zep",
+      "bid": "gs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "Mem0",
+        "Zep"
+      ],
+      "rows": [
+        [
+          "Dónde está la memoria",
+          "en tu ordenador",
+          "en su nube o en un servidor tuyo",
+          "en su nube, con opciones para empresas"
+        ],
+        [
+          "Precio",
+          "nada, más el modelo que lee",
+          "gratis con límites, luego por uso o contrato",
+          "10.000 créditos gratis, luego desde 125 $ al mes"
+        ],
+        [
+          "Grafo de relaciones",
+          "dentro",
+          "en el plan por contrato de la nube",
+          "el corazón del producto"
+        ],
+        [
+          "Fotos, PDF, voz",
+          "sí",
+          "figura en su documentación",
+          "no se describe en la página que leímos"
+        ],
+        [
+          "Funciona enseguida desde Telegram",
+          "sí",
+          "hay que construirlo",
+          "hay que construirlo"
+        ],
+        [
+          "Certificados para auditores",
+          "ninguno",
+          "en el plan por contrato",
+          "SOC 2 Type II, HIPAA"
+        ]
+      ],
+      "bid": "gs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "ChatGPT también tiene memoria. Elige por su cuenta qué guardar y, según la propia OpenAI, no retiene cada detalle. Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "gs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué memoria elegir",
+      "bid": "gs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: un agente personal o de negocio, vida privada y documentos, una memoria para varias apps.",
+        "Mem0: construyes tu propio producto de IA y quieres memoria por API.",
+        "Zep: un producto de empresa donde los hechos cambian con el tiempo y un auditor pide papeles.",
+        "ChatGPT: solo hablas con ChatGPT y no quieres instalar nada."
+      ],
+      "bid": "gs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "gs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "La respuesta no es instantánea. Dos que cronometramos tardaron 36 y 42 segundos.",
+        "Una sola entrada todavía no se puede olvidar del todo: el grafo no borra nada.",
+        "Los enlaces a páginas web y a YouTube se guardan como enlaces y no se leen.",
+        "Para esa única lectura, una entrada nueva viaja a OpenAI o a Anthropic."
+      ],
+      "bid": "gs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Funciona sin clave de OpenAI?",
+          "a": "Sí. Claude lee las entradas con tu suscripción. Una nota de voz necesita OpenAI."
+        },
+        {
+          "q": "¿Cuánta memoria del ordenador necesita?",
+          "a": "Funciona mientras haya más de 1 GB libre. Si hay menos, el nodo la enciende para cada tarea."
+        },
+        {
+          "q": "¿Cómo la instalo?",
+          "a": "Viene con Fractera, conectada a sus cuatro almacenes."
+        }
+      ],
+      "bid": "gs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es un starter",
+      "text": "Funciona entero, tal como se describe arriba, y está hecho para que cualquiera lo termine a su medida. Ayuda Claude Code, que vive dentro.",
+      "bid": "gs030"
+    }
+  ]
+}

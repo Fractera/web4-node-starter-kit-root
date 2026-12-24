@@ -1,0 +1,333 @@
+{
+  "title": "SQLite veritabanı paketi: her uygulamaya ayrı bir dosya",
+  "description": "Yapay zekâ ajanları için SQLite veritabanı paketi: uygulama başına dosya ve anahtar, HTTP üzerinden SQL, internete kapalı. Supabase ve Turso ile kıyas.",
+  "keywords": "SQLite veritabanı başlangıç paketi, yapay zekâ ajanları için SQLite, Supabase alternatifi, Turso alternatifi, HTTP üzerinden SQLite",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Bir sunucudaki tüm uygulamalar için tek veritabanı servisi. Uygulama kendi anahtarıyla SQL gönderir, satırları geri alır. Kendi dosyasında çalışır ve ajanı hata yapsa bile komşununkine ulaşamaz.",
+      "bid": "bs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "SQLite paketi hangi sorunu çözer",
+      "bid": "bs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "SQL yazan bir ajan er geç yanlış bir tane yazar. Ortak bir veritabanında bu, herkesin verisini bir anda bozar.",
+        "Her küçük uygulama için buluttan veritabanı almak yeni proje, yeni parola ve yeni fatura demektir.",
+        "Bağlantı dizesi bir günlükten ya da commit’ten sızar, veritabanının tamamı açılır."
+      ],
+      "bid": "bs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tek sunucuda çok sayıda küçük uygulama tutanlar ve tablolarını kendisi kuran ajanlar içindir.",
+      "bid": "bs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "bs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bir uygulama, bir dosya. Uygulamalar arasındaki sınır dosyalar arasındaki sınırdır; dosyanın dışına çıkaran SQL (ATTACH, DETACH, VACUUM INTO, load_extension) adıyla reddedilir.",
+        "Anahtar hesaplanır, hiç saklanmaz. Uygulamanın adından ve düğümün sırrından üretilen bir HMAC-SHA256’dır, servis onu tek başına doğrular: çalınacak anahtar listesi yok, üçüncü tarafa çağrı yok.",
+        "İnternet kapıda durur. Herkese açık tünelden gelen istek, anahtarı doğru olsa bile 404 alır."
+      ],
+      "bid": "bs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "bs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Girişin, ayarların, ödemelerin, belleğin ve yaptığınız her uygulamanın saklayacağı bir şey vardır. Her biri kendi veritabanını getirseydi sunucuda on tane olurdu, veri kaybetmenin de on yolu. Bütün verilerin önüne tek kapı koyduk: dosyaları yalnızca bu servis açar. Böylece sınır, yedek ve bir uygulamanın temiz silinmesi tek yerde çözülür; henüz var olmayan bir uygulama için de geçerlidir.",
+      "bid": "bs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "bs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Veritabanı hemen işe hazırdır, başka ne yapacağına siz karar verirsiniz. İçinde bu servisin kendi ajanı olan Claude Code durur ve istediğinizde onu genişletir.",
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Veritabanı dosyalarını her gece ikinci diske kopyala”",
+        "“Muhasebeci için yalnızca okuyabilen bir anahtar yap”",
+        "“Haftada bir, en çok hangi veritabanının büyüdüğünü göster”"
+      ],
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "bs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Motor",
+          "SQLite, better-sqlite3 11",
+          "uygulama başına bir dosya, ilk çağrıda açılır"
+        ],
+        [
+          "Kapılar",
+          "Next.js 16.2, HTTP ve JSON",
+          "her dilden çağrılır, sürücü gerekmez"
+        ],
+        [
+          "Kilit",
+          "uygulamanın HMAC-SHA256 anahtarı",
+          "yalnızca o uygulamanın dosyasını açar"
+        ],
+        [
+          "SQL bekçisi",
+          "motordan önceki denetim",
+          "dosyadan çıkan komutları reddeder"
+        ],
+        [
+          "Günlükler",
+          "düğümün tabloları",
+          "yayınlamalar ve ajanlar arasındaki son 10.000 konuşma"
+        ],
+        [
+          "Geçit",
+          "tek adres",
+          "dosyalara ve vektörlere de buradan ulaşılır"
+        ]
+      ],
+      "bid": "bs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "bs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /db/migrate`",
+          "SQL ve değerlerini",
+          "satırları ya da değişiklik sayısını"
+        ],
+        [
+          "`GET /db/tables`",
+          "uygulamanın anahtarını",
+          "tablolarını"
+        ],
+        [
+          "`GET /db/tables/<name>`",
+          "bir arama, en çok 1.000’lik bir sınır",
+          "satırları, parola sütunlarını asla"
+        ],
+        [
+          "`PATCH /db/tables/<name>/rows/<id>`",
+          "yeni değerleri",
+          "değişen satırı"
+        ],
+        [
+          "`GET /db/whoami`",
+          "anahtarı",
+          "hangi uygulama olduğunu ve hangi dosyayı açtığını"
+        ]
+      ],
+      "bid": "bs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
+      "bid": "bs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "bs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Hata tek uygulamada kalır",
+          "her uygulamanın data/elements içinde kendi dosyası var"
+        ],
+        [
+          "Bağlanacak bir şey yok",
+          "tek HTTP çağrısı, sürücü ve bağlantı dizesi yok"
+        ],
+        [
+          "Onuncu uygulama için fatura yok",
+          "bir dosya yalnızca kapladığı yer kadar tutar"
+        ],
+        [
+          "Temiz silme",
+          "dosya ölçülür, gösterilir ve uygulamayla birlikte silinir"
+        ],
+        [
+          "İstediğiniz an gidebilirsiniz",
+          "dosyalar her SQLite programında açılır"
+        ]
+      ],
+      "bid": "bs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "bs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Dosya deposu](/tr/starters/file-storage): siparişin satırı burada, fotoğrafı orada durur ve tek adres ikisine de götürür.",
+        "[Anlama göre arama](/tr/starters/vector-database): orada bulunan metin, tablonuzdaki satır numarasıyla geri döner.",
+        "[Uzun süreli bellek](/tr/starters/memory): sakladığı her mesaj ve her yanıt bu veritabanında bir satırdır.",
+        "[Bellekteki sayaçlar](/tr/starters/cache), henüz planda: beğeniler ve görüntülemeler orada toplanıp buraya toplu gelecek.",
+        "Bu dosyaların evde mi yoksa veri merkezinde mi durması gerektiği [home server vs VPS](/en/ai-workspace-architect/home-server-vs-vps) belgesinde tartılıyor (İngilizce)."
+      ],
+      "bid": "bs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Supabase ve Turso ile karşılaştırma",
+      "bid": "bs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Supabase",
+        "Turso"
+      ],
+      "rows": [
+        [
+          "Veriler nerede",
+          "diskinizde",
+          "onların bulutunda",
+          "onların bulutunda"
+        ],
+        [
+          "Motor",
+          "SQLite",
+          "Postgres",
+          "SQLite ailesi"
+        ],
+        [
+          "Ücretsiz",
+          "sığdığı kadar uygulama",
+          "2 proje, her biri 500 MB",
+          "100 veritabanı, 5 GB"
+        ],
+        [
+          "Boşta kalınca ne olur",
+          "hiçbir şey",
+          "ücretsiz proje bir hafta sonra duraklatılır",
+          "çalışmaya devam eder"
+        ],
+        [
+          "Ücretli",
+          "yok",
+          "ayda 25 dolardan başlar",
+          "ayda 4,99 dolardan başlar"
+        ]
+      ],
+      "bid": "bs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "bs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi veritabanını seçmeli",
+      "bid": "bs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: tek sunucuda çok sayıda küçük uygulama, SQL yazan ajanlar, evde kalan veriler.",
+        "Supabase: Postgres’e, gerçek zamanlı değişikliklere ve geniş bir topluluğa ihtiyaç duyan, büyüyen tek bir ürün.",
+        "Turso: bulutta SQLite, binlerce veritabanı, seçilen bir ana geri dönüş.",
+        "PocketBase: tek uygulama için tek dosyada arka uç. Yazarları onu kritik üretim için henüz önermiyor."
+      ],
+      "bid": "bs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "bs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "SQLite değişiklikleri teker teker yazar. Saniyede binlerce yazma için Postgres alın.",
+        "Bu servis durursa veri saklayan her uygulama bunu hisseder.",
+        "Ev bilgisayarında dosyalar sistemin tek bir kullanıcısına aittir, sınırı anahtarlar tutar. Sunucuda ise her uygulama ayrıca kendi kullanıcısıyla çalışır."
+      ],
+      "bid": "bs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Yedeği nasıl alırım?",
+          "a": "Dosyaları kopyalayın ya da düğümün ajanından isteyin. Bir SQLite dosyasının kopyası eksiksiz bir yedektir."
+        },
+        {
+          "q": "İki uygulama bir tabloyu paylaşabilir mi?",
+          "a": "Doğrudan hayır. Biri ötekine bir kapıdan sorar, ne vereceğine tablonun sahibi karar verir."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile gelir ve ilk açılıştan beri çalışır. Uygulama anahtarını doğduğunda alır."
+        }
+      ],
+      "bid": "bs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "bs030"
+    }
+  ]
+}

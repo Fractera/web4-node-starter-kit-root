@@ -1,0 +1,332 @@
+{
+  "title": "Starter di archivio file self-hosted: indirizzi che durano",
+  "description": "Starter di archivio file sul tuo server: fino a 200 MB, file privati, miniature, icone e taglio dei video. A confronto con Amazon S3 e Cloudinary.",
+  "keywords": "archivio file self-hosted, alternativa a S3 per piccole app, alternativa a Cloudinary, libreria multimediale, file privati",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un archivio di file per tutte le app di un server. Un’app manda un file e riceve un indirizzo che dura, una miniatura e un proprietario per quel file. Ciò che è segnato come privato non esce mai da una pagina.",
+      "bid": "cs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che problema risolve lo starter di archivio file",
+      "bid": "cs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ogni app mette i caricamenti in una cartella sua, e dopo una nuova build o un trasloco le immagini del sito non ci sono più.",
+        "L’archivio nel cloud chiede una chiave, un bucket, regole di accesso e un servizio a parte per miniature e video.",
+        "Un documento privato sta a un indirizzo indovinato di distanza da chiunque."
+      ],
+      "bid": "cs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "È per siti, negozi e agenti che lavorano con foto, video e documenti e non hanno bisogno di una rete mondiale.",
+      "bid": "cs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa c’è di nuovo",
+      "bid": "cs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Il file conosce il suo proprietario. La chiave dell’app è scritta nel record, quindi un’altra app non può elencarlo, cambiarlo o cancellarlo: per un estraneo il file non esiste.",
+        "Privato vuol dire rifiutato in partenza. Un file privato si dà solo a una richiesta che lo nomina, dice «privato» e porta la chiave del proprietario.",
+        "Il lavoro intorno ai file è già dentro. Miniature, ritagli, un set di icone per un sito e il taglio dei video non chiedono un secondo servizio né una seconda fattura."
+      ],
+      "bid": "cs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Perché arriva con ogni server",
+      "bid": "cs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le immagini servono a quasi tutte le app, e un agente che ne costruisce una non dovrebbe decidere ogni volta dove metterle. Anche la memoria profonda tiene qui le tue foto e le note vocali, che devono essere private dal primo secondo. Per questo l’archivio, con i suoi proprietari e la sua riservatezza, sta sul nodo prima della prima app, e l’indirizzo di un’immagine non dipende da quale app si ricostruisce oggi.",
+      "bid": "cs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente Claude Code: rendilo tuo",
+      "bid": "cs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "L’archivio fa già oggi tutto ciò che è descritto. Il resto lo finisce l’agente Claude Code che vive dentro e sa come si conservano qui i file.",
+      "bid": "cs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Per esempio, chiedigli:",
+      "bid": "cs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Metti la mia filigrana sulle foto»",
+        "«Tieni anche una copia WebP di ogni immagine»",
+        "«Elimina le bozze che nessuno apre da un anno, ma prima chiedimelo»"
+      ],
+      "bid": "cs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Scrivi all’agente nel suo bot Telegram, con parole normali. Cambia solo il codice nella cartella di questo servizio, ti mostra un’anteprima e tu accetti o rifiuti. Non serve saper programmare, serve un abbonamento Claude. [Come vive un agente così dentro un servizio](/en/ai-workspace-architect/claude-code-agents) (in inglese).",
+      "bid": "cs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Di che cosa è fatto",
+      "bid": "cs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnologia",
+        "Che cosa fa"
+      ],
+      "rows": [
+        [
+          "File",
+          "una cartella sul tuo disco",
+          "fino a 200 MB ciascuno"
+        ],
+        [
+          "Record",
+          "SQLite",
+          "proprietario, pubblico o privato, titolo, dimensione"
+        ],
+        [
+          "Immagini",
+          "sharp",
+          "miniature 200 per 200, ritagli, set di icone"
+        ],
+        [
+          "Video",
+          "ffmpeg sul tuo computer",
+          "durata e taglio, senza ricodifica quando si può"
+        ],
+        [
+          "Serratura",
+          "chiave HMAC-SHA256 dell’app",
+          "ogni app vede i suoi file e quelli pubblici del nodo"
+        ],
+        [
+          "Porte",
+          "Next.js 16.2, HTTP",
+          "gli indirizzi restano gli stessi dopo un trasloco"
+        ]
+      ],
+      "bid": "cs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa riceve e che cosa restituisce",
+      "bid": "cs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Richiesta",
+        "Riceve",
+        "Restituisce"
+      ],
+      "rows": [
+        [
+          "`POST /media/upload`",
+          "un file, un titolo, pubblico o privato",
+          "un record con l’indirizzo che dura"
+        ],
+        [
+          "`GET /media/<id>/file`",
+          "l’indirizzo",
+          "il file, con il suo contrassegno per sapere se è cambiato"
+        ],
+        [
+          "`GET /media/<id>/thumb`",
+          "l’indirizzo",
+          "un piccolo JPEG"
+        ],
+        [
+          "`POST /media/<id>/trim`",
+          "il primo secondo e l’ultimo",
+          "il video più corto"
+        ],
+        [
+          "`POST /media/generate-icons`",
+          "un’immagine",
+          "favicon, icone dell’app, immagine da condividere, un manifest"
+        ]
+      ],
+      "bid": "cs016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "I vantaggi e dove verificarli",
+      "bid": "cs017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vantaggio",
+        "Dove verificarlo"
+      ],
+      "rows": [
+        [
+          "Gli indirizzi sopravvivono a una nuova build",
+          "i file stanno fuori dal codice delle app"
+        ],
+        [
+          "I file privati non escono dalle pagine",
+          "senza private=1 e la chiave del proprietario la risposta è 404"
+        ],
+        [
+          "Nessun costo di spazio o di traffico",
+          "i file sono sul tuo disco"
+        ],
+        [
+          "Le icone di un sito in una chiamata",
+          "/media/generate-icons"
+        ],
+        [
+          "Di un’app non resta niente",
+          "i suoi file vengono contati, mostrati e rimossi"
+        ]
+      ],
+      "bid": "cs018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con che cosa lavora",
+      "bid": "cs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Il database SQLite](/it/starters/database): tieni l’indirizzo di un file nella riga, accanto all’ordine o al cliente a cui appartiene.",
+        "[La memoria dei tuoi agenti](/it/starters/memory): le foto, i PDF e le note vocali che le chiedi di ricordare stanno qui e restano privati.",
+        "[Un servizio tuo nato dal modello](/it/starters/service-template): quello che disegna o registra ha bisogno di un posto, e il posto è questo archivio.",
+        "Che cos’altro vive sulla stessa macchina e quanti servizi ci stanno è calcolato in [run AI agents locally](/en/ai-workspace-architect/run-ai-agents-locally) (in inglese)."
+      ],
+      "bid": "cs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Confronto con Amazon S3 e Cloudinary",
+      "bid": "cs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Questo starter",
+        "Amazon S3",
+        "Cloudinary"
+      ],
+      "rows": [
+        [
+          "Dove stanno i file",
+          "sul tuo disco",
+          "nei data center di Amazon",
+          "nel cloud di Cloudinary"
+        ],
+        [
+          "Prezzo",
+          "niente",
+          "per ogni gigabyte, richiesta e trasferimento",
+          "gratis fino a 25 crediti al mese, poi da 99 $"
+        ],
+        [
+          "Miniature e ritagli",
+          "dentro",
+          "un servizio a parte",
+          "dentro, molto ricchi"
+        ],
+        [
+          "Taglio dei video",
+          "dentro",
+          "un servizio a parte",
+          "dentro, molto ricco"
+        ],
+        [
+          "Copie di un file",
+          "una, la tua",
+          "almeno tre zone, durabilità del 99,999999999%",
+          "nel cloud"
+        ],
+        [
+          "Consegna vicino al visitatore",
+          "no",
+          "con un servizio a parte",
+          "sì"
+        ]
+      ],
+      "bid": "cs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "I dati sugli altri sono stati letti sulle loro pagine il 24 dicembre 2026.",
+      "bid": "cs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quale archivio scegliere",
+      "bid": "cs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Questo starter: siti e app di un server, documenti privati, nessuna fattura per il traffico.",
+        "Amazon S3: file che non devono perdersi mai, volumi che nessun disco contiene.",
+        "Cloudinary: un sito che vive di foto e video, con visitatori in tutti i continenti."
+      ],
+      "bid": "cs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limiti",
+      "bid": "cs026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Di un file c’è una sola copia, sul tuo disco. Fai un backup.",
+        "Per tagliare i video serve ffmpeg installato sul computer.",
+        "Non si creano altri formati di immagine, a parte miniature e icone."
+      ],
+      "bid": "cs027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Domande e risposte",
+      "items": [
+        {
+          "q": "Come vedono i visitatori un file pubblico?",
+          "a": "Attraverso le pagine delle tue app. L’archivio risponde solo ai programmi della stessa macchina."
+        },
+        {
+          "q": "Più avanti posso passare a S3?",
+          "a": "Sì. Sono file normali, e nel codice del servizio c’è un solo punto in cui vengono scritti."
+        },
+        {
+          "q": "Come lo installo?",
+          "a": "Arriva con Fractera e funziona dal primo avvio."
+        }
+      ],
+      "bid": "cs028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Ricorda: questo è uno starter",
+      "text": "Funziona per intero, come descritto sopra, ed è fatto perché chiunque lo finisca a modo suo. Aiuta Claude Code, che vive dentro.",
+      "bid": "cs029"
+    }
+  ]
+}

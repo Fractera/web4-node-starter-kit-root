@@ -1,0 +1,328 @@
+{
+  "title": "Starter für den KI-Marktplatz: Erst suchen, dann bauen",
+  "description": "Marktplatz-Client für deinen Knoten: Der Agent beschreibt die Aufgabe, bekommt fertige Dienste, du entscheidest. Vergleich mit MCP Registry und n8n.",
+  "keywords": "KI-Marktplatz Client, Marktplatz für KI-Agenten, MCP Registry Alternative, n8n Vorlagen Alternative, KI-Dienst kaufen oder bauen, fertige Microservices",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Die Käuferseite eines Ladens mit fertigen Diensten, auf deinem eigenen Server. Eine App oder du beschreibst eine Aufgabe in einfachen Worten, und zurück kommen passende Dienste, mit Begründung, Preis und einer Seite. Du wählst, und der Kern installiert den Dienst für alle deine Apps.",
+      "bid": "is000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Welches Problem der Marktplatz-Starter löst",
+      "bid": "is001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ein Agent, der Code schreiben kann, schreibt ihn immer, auch für ein Problem, das gestern schon jemand gelöst hat. Du bezahlst das mit Tokens und Tagen.",
+        "Man weiß oft nicht, wonach man suchen soll: Der Wunsch klingt nach „Ich will wissen, was die Konkurrenz veröffentlicht hat“, und die Antwort heißt Dienst für Websuche.",
+        "Ein Agent mit Kaufrecht ist gefährlich, und ohne bleibt er bei jedem Schritt stehen."
+      ],
+      "bid": "is002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Gedacht ist er für alle, deren Agenten Dinge bauen, und für alle, die rechnen, was ein Monat Bauen kostet.",
+      "bid": "is003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was daran neu ist",
+      "bid": "is004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Der Bedarf startet die Suche, und die Fragende ist eine App. Kann dein Knoten eine Aufgabe nicht, fragt sein Agent selbst im Laden und bringt dir, was er gefunden hat.",
+        "Was du kaufst, ist ein Server mit einem Agenten. Er hat eigenen Code, eigene Daten und eine eigene Adresse, er steht auf deinem Computer, und sein Agent kann ihm mehr beibringen. Ein Plugin oder ein Connector lebt so nicht.",
+        "Ein Kauf dient allen. Der Dienst wird einmal für den Knoten installiert, und jede App ruft ihn auf, bei bezahlten Anbietern jede mit ihrem eigenen Schlüssel.",
+        "Der Agent rät, der Mensch entscheidet. Ein Fund wartet mit den Worten „empfohlen, wartet auf deine Entscheidung“, und eine Zahlung öffnet ein Fenster, das nur du bestätigen kannst."
+      ],
+      "bid": "is005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Warum er auf jedem Server dabei ist",
+      "bid": "is006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die erste Frage bei einer neuen Aufgabe sollte lauten: „Hat das schon jemand?“ Wäre der Laden irgendwo eine Website, würde ein Agent ihn vergessen und losschreiben. Darum steht die Tür zum Laden auf jedem Knoten, und dort nachzusehen ist ein Arbeitsschritt, nach den Nachbarn und vor einem neuen Bau. Er kostet eine Anfrage und kann einen Monat sparen.",
+      "bid": "is007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Im Inneren lebt ein Agent mit Claude Code: Pass den Starter an dich an",
+      "bid": "is008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Suche, Auswahl und Warenkorb sind fertig. Regeln fürs Einkaufen sind bei jedem anders, darum ist auch das ein Starter: Claude Code baut ihn für dich um.",
+      "bid": "is009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bitte ihn zum Beispiel:",
+      "bid": "is010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "„Zeig mir nichts, was teurer als 20 Dollar ist“",
+        "„Schick mir einmal im Monat, was es zu meinen Themen Neues gibt“",
+        "„Frag zwei Leute, wenn ein Kauf über hundert liegt“"
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Du schreibst dem Agenten in seinem Telegram-Bot, in ganz normalen Worten. Er ändert nur den Code im Ordner dieses Dienstes, zeigt dir eine Vorschau, und du nimmst an oder lehnst ab. Programmieren musst du nicht, du brauchst nur ein Claude-Abo. [Wie so ein Agent in einem Dienst lebt](/en/ai-workspace-architect/claude-code-agents) (auf Englisch).",
+      "bid": "is012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Woraus er besteht",
+      "bid": "is013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Teil",
+        "Technik",
+        "Was er tut"
+      ],
+      "rows": [
+        [
+          "Suche",
+          "der Kern signiert die Anfrage, der Laden antwortet",
+          "die Aufgabe in Worten, bis zu 500 Zeichen"
+        ],
+        [
+          "Auswahl",
+          "Karten mit einem Zustand",
+          "empfohlen, behalten, abgelehnt, im Warenkorb, gekauft, installiert"
+        ],
+        [
+          "Warenkorb",
+          "eine Liste für eine Zahlung",
+          "mehrere Dienste auf einmal"
+        ],
+        [
+          "Zahlung",
+          "die Kasse von Fractera, ein Fenster für den Zahlenden",
+          "ein Agent kann nicht darauf drücken"
+        ],
+        [
+          "Installation",
+          "der Kern des Knotens",
+          "ein neuer Dienst mit eigenem Ordner, Port und eigener Adresse"
+        ],
+        [
+          "Verlauf",
+          "die Datenbank des Knotens",
+          "was du genommen und was du abgelehnt hast"
+        ]
+      ],
+      "bid": "is014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was er annimmt und was er zurückgibt",
+      "bid": "is015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Anfrage",
+        "Nimmt an",
+        "Gibt zurück"
+      ],
+      "rows": [
+        [
+          "`POST /api/recommend`",
+          "die Aufgabe in einfachen Worten, eine Sprache",
+          "Dienste mit Begründung, Preis und einer Seite"
+        ],
+        [
+          "`POST /api/choice`",
+          "einen Dienst und deine Entscheidung",
+          "den neuen Zustand seiner Karte"
+        ],
+        [
+          "`GET, POST /api/cart`",
+          "Dienste, die zusammen bezahlt werden",
+          "die Liste und die Summe"
+        ],
+        [
+          "`GET /api/history`",
+          "den Schlüssel",
+          "alles Gewählte, Gekaufte und Abgelehnte"
+        ]
+      ],
+      "bid": "is016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vorteile und wo du sie prüfst",
+      "bid": "is017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vorteil",
+        "Wo zu prüfen"
+      ],
+      "rows": [
+        [
+          "Die Suche beginnt bei der Aufgabe",
+          "frag in deinen Worten, ohne Produktnamen"
+        ],
+        [
+          "Nichts wird ohne dich gekauft",
+          "der Zustand wartet, die Zahlung ist ein eigenes Fenster"
+        ],
+        [
+          "Ein Exemplar für zehn Apps",
+          "der Dienst ist ein Element des Knotens"
+        ],
+        [
+          "Der Code bleibt deiner",
+          "er liegt in deinem Ordner und läuft ohne den Laden"
+        ],
+        [
+          "Ablehnungen werden gemerkt",
+          "derselbe Dienst wird dir nicht noch einmal aufgedrängt"
+        ]
+      ],
+      "bid": "is018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Womit er zusammenarbeitet",
+      "bid": "is019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Vorlage für KI-Microservices](/de/starters/service-template): Im Laden gab es nichts Passendes, also macht der Kern aus diesem Rohling einen neuen Dienst.",
+        "[Datenbank des Knotens](/de/starters/database): Dort steht, was du genommen, gekauft und abgelehnt hast, darum kommt dasselbe Angebot nicht zweimal.",
+        "[Stripe für deine eigenen Kunden](/de/starters/payments): Hier geht es darum, was du kaufst, dort darum, was du verkaufst.",
+        "Die Seite der Verkäufer, die Preise und den Weg eines Kaufs beschreibt [AI Microservices Marketplace](/en/ai-workspace-architect/ai-microservices-marketplace) (auf Englisch)."
+      ],
+      "bid": "is020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vergleich mit MCP Registry und n8n-Vorlagen",
+      "bid": "is021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Dieser Starter",
+        "MCP Registry",
+        "n8n-Vorlagen"
+      ],
+      "rows": [
+        [
+          "Was du bekommst",
+          "einen ganzen Dienst mit seinem Agenten",
+          "die Adresse eines MCP-Servers",
+          "das Schema eines Ablaufs"
+        ],
+        [
+          "Wie es gefunden wird",
+          "nach der Aufgabe, von deinem Agenten",
+          "über eine Liste, für Programme",
+          "über die Suche auf der Website"
+        ],
+        [
+          "Wer installiert",
+          "der Kern deines Knotens",
+          "du, in deinem Client",
+          "du, in n8n"
+        ],
+        [
+          "Wie viel es gibt",
+          "bisher einen bezahlten Dienst",
+          "eine große offene Liste",
+          "mehr als 14.000"
+        ],
+        [
+          "Preis",
+          "kostenlos und bezahlt",
+          "entscheidet jeder Server",
+          "kostenlos und bezahlt"
+        ],
+        [
+          "Zustand",
+          "läuft, das Regal ist jung",
+          "Vorschau, so die Autoren",
+          "läuft"
+        ]
+      ],
+      "bid": "is022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "bid": "is023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was zu dir passt",
+      "bid": "is024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Dieser Starter: Du hast einen Knoten von Fractera und willst, dass seine Agenten erst nachsehen und dann bauen.",
+        "MCP Registry: Du brauchst heute ein Werkzeug für Claude oder einen anderen Client, und es gibt Tausende zur Auswahl.",
+        "n8n: Die Aufgabe ist eine Kette bekannter Dienste, ein Formular, eine Tabelle und ein Brief."
+      ],
+      "bid": "is025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Grenzen",
+      "bid": "is026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Das Regal ist fast leer: Ein bezahlter Dienst ist im Verkauf, eine Websuche über Exa für 7 Dollar.",
+        "Ein kostenloser Dienst wurde vom ersten bis zum letzten Klick installiert. Einen bezahlten Kauf haben wir noch nicht bis zum Ende beobachtet.",
+        "Ein fertiger Dienst ist ein Anfang. Für deinen Fall kann noch Arbeit nötig sein."
+      ],
+      "bid": "is027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Fragen und Antworten",
+      "items": [
+        {
+          "q": "Was erfährt der Laden über mich?",
+          "a": "Die Anfrage ist von deinem Knoten signiert und trägt die Worte der Aufgabe. Schreib nichts Privates hinein."
+        },
+        {
+          "q": "Kann ich meinen eigenen Dienst verkaufen?",
+          "a": "Dafür ist der Laden gemacht: eine klare Aufgabe, die andere übernehmen würden. Dieser Starter deckt das Kaufen ab."
+        },
+        {
+          "q": "Wie installiere ich ihn?",
+          "a": "Er kommt mit jeder Installation von Fractera, verbunden mit dem Laden."
+        }
+      ],
+      "bid": "is028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Denk daran: Das ist ein Starter",
+      "text": "Er läuft vollständig, so wie oben beschrieben, und ist dafür gemacht, dass ihn jeder für sich fertigbaut. Dabei hilft Claude Code, der darin lebt.",
+      "bid": "is029"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "title": "Starter de caché Redis: el zócalo está listo, el motor no",
+  "description": "Starter de caché Redis en desarrollo: para qué es, cómo funcionará, qué hay hecho hoy y qué usar mientras tanto. Comparado con Upstash y Valkey.",
+  "keywords": "starter de caché Redis, alternativa a Upstash autoalojada, Valkey, contadores y colas, Redis para apps de IA, caché autoalojada",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un almacén rápido para los contadores y las colas de todas tus apps. Lo decimos en las primeras líneas: el motor no está construido. El sitio en el nodo, el contrato y el plan están listos, y esta página cuenta qué hará el servicio y qué usar hasta entonces.",
+      "bid": "ks000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resolverá el starter de Redis",
+      "bid": "ks001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Los me gusta, las visitas y las marcas de «leído» son escrituras diminutas que llegan a miles. Escritas una a una, tienen a la base ocupada con recados.",
+        "SQLite escribe los cambios de uno en uno, así que una ola de clics hace cola justo donde esperan los pedidos.",
+        "Cada app que necesita un contador empieza a inventarse el suyo."
+      ],
+      "bid": "ks002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Será para sitios y apps con una ola de sucesos pequeños: un vídeo que se hace popular, unas rebajas, una votación.",
+      "bid": "ks003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué hay de nuevo en el plan",
+      "bid": "ks004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "El almacén rápido ayuda a la base y no es una segunda verdad. Suma los clics en memoria y entrega totales por lotes, así que un apagón pierde unas cuentas y nunca un pedido.",
+        "Un motor para todas las apps, con una frontera por la clave de cada una, igual que en los demás almacenes del nodo.",
+        "Se despierta cuando lo llaman. Un servidor pequeño no mantiene un motor en memoria para un sitio que nadie visita de noche."
+      ],
+      "bid": "ks005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "ks006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Un nodo tiene cinco tipos de memoria en su plan: filas, archivos, vectores, relaciones y contadores rápidos. Cuatro funcionan. Hemos puesto también el quinto en la placa, porque una app que se escribe hoy ya puede ver adónde irán sus contadores, y el núcleo conoce su sitio, su estado y sus vecinos. Está apagado y no ocupa nada hasta que pueda hacer su trabajo. Lo dejamos a la vista a propósito: un zócalo vacío es más honrado que callarse.",
+      "bid": "ks007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "ks008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es el único de los doce que todavía no funciona, y aun así ya vive en él un agente de Claude Code que conoce el contrato del nodo. Puedes construir el motor sin esperarnos.",
+      "bid": "ks009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "ks010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Pon Valkey y abre puertas para contadores»",
+        "«Pasa los totales a la base una vez por minuto»",
+        "«Haz una cola para los correos»"
+      ],
+      "bid": "ks011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "ks012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecho",
+      "bid": "ks013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Estado",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Carpeta, pasaporte, contrato",
+          "hecho",
+          "el núcleo instala y muestra el servicio"
+        ],
+        [
+          "Interruptor",
+          "hecho",
+          "apagado de fábrica, con el motivo escrito"
+        ],
+        [
+          "Página del servicio",
+          "hecha",
+          "cuenta para qué es"
+        ],
+        [
+          "Motor",
+          "sin hacer",
+          "Redis o uno compatible"
+        ],
+        [
+          "Puertas para contadores y colas",
+          "sin hacer",
+          "sumar, leer, coger de una cola"
+        ],
+        [
+          "Traspaso de totales",
+          "sin hacer",
+          "por lotes a la base"
+        ]
+      ],
+      "bid": "ks014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "ks015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Hoy",
+        "En el plan"
+      ],
+      "rows": [
+        [
+          "sumar a un contador",
+          "nadie contesta",
+          "el valor nuevo al momento, el total más tarde en la base"
+        ],
+        [
+          "leer un contador",
+          "nadie contesta",
+          "el valor desde la memoria"
+        ],
+        [
+          "poner en una cola, coger de ella",
+          "nadie contesta",
+          "una tarea para un trabajador"
+        ]
+      ],
+      "bid": "ks016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "ks017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Base de datos para apps pequeñas](/es/starters/database): hoy cuenta ella tus visitas, y en el plan recibe de aquí los totales.",
+        "Los demás tipos de memoria ya funcionan: [archivos con dirección duradera](/es/starters/file-storage), [vectores](/es/starters/vector-database) y [relaciones entre hechos](/es/starters/knowledge-graph).",
+        "[El molde del que salió este servicio](/es/starters/service-template): tiene una cola para trabajos largos que ya funciona, así que los correos y las imágenes no tienen que esperar a la caché.",
+        "Quién despierta a los servicios de un nodo y los deja dormir se cuenta en [AI agent orchestrator](/en/ai-workspace-architect/ai-agent-orchestrator) (en inglés)."
+      ],
+      "bid": "ks018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con Upstash, Redis y Valkey",
+      "bid": "ks019"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "Upstash",
+        "Tu propio Redis o Valkey"
+      ],
+      "rows": [
+        [
+          "Funciona hoy",
+          "no",
+          "sí",
+          "sí"
+        ],
+        [
+          "Dónde está",
+          "en tu ordenador",
+          "en su nube",
+          "en tu ordenador"
+        ],
+        [
+          "Precio",
+          "nada",
+          "gratis hasta 500.000 órdenes al mes, luego 0,20 $ por cada 100.000",
+          "nada"
+        ],
+        [
+          "Frontera entre apps",
+          "en el plan, por clave",
+          "una base para cada una",
+          "la montas tú"
+        ],
+        [
+          "Traspaso a la base",
+          "en el plan",
+          "lo escribes tú",
+          "lo escribes tú"
+        ],
+        [
+          "Licencia",
+          "MIT en nuestra parte",
+          "un servicio de pago",
+          "Redis: una de tres licencias; Valkey: BSD"
+        ]
+      ],
+      "bid": "ks020"
+    },
+    {
+      "kind": "text-p",
+      "text": "Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "ks021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué usar mientras tanto",
+      "bid": "ks022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Nada: el sitio de un pequeño negocio no necesita caché. La base aguanta sola miles de visitas al día.",
+        "Upstash: tienes una ola ahora mismo y ninguna gana de llevar un servidor para eso.",
+        "Valkey: quieres un motor abierto en casa y sabes escribir el traspaso de los totales."
+      ],
+      "bid": "ks023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "ks024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Hoy no les da nada a tus apps.",
+        "No hay fecha. Cuando funcione, esta página lo dirá.",
+        "Redis no está hecho para Windows, así que el servicio está pensado para macOS y Linux."
+      ],
+      "bid": "ks025"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Por qué publicar algo que no funciona?",
+          "a": "Porque está en el plan del nodo y viene en cada instalación. Es mejor que lo sepas aquí y no después."
+        },
+        {
+          "q": "¿Puedo construirlo yo?",
+          "a": "Sí. Coge el código: el agente de Claude Code que hay dentro conoce el contrato del nodo."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Viene con Fractera, apagado."
+        }
+      ],
+      "bid": "ks026"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es una base",
+      "text": "Todavía no tiene motor. Puedes construirlo junto con el agente que vive dentro.",
+      "bid": "ks027"
+    }
+  ]
+}

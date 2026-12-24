@@ -1,0 +1,348 @@
+{
+  "title": "Modèle de microservice IA : un seul travail, pour toutes les apps",
+  "description": "Modèle de microservice IA en Next.js : portes, clés, travaux qui survivent à une coupure, un agent Claude Code à l’intérieur. Face à FastMCP et Mastra.",
+  "keywords": "modèle de microservice IA, modèle Next.js de microservice, alternative à FastMCP, alternative à Mastra, service Claude Code, serveur d’outils IA",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Une ébauche d’où naît un service pour toutes vos apps : un générateur d’images, un envoi d’e-mails, une recherche web. Les portes, les clés, la file des travaux, les contrôles et un agent sont dedans. Vous décrivez un travail, et l’agent du nouveau service le construit.",
+      "bid": "ls000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Le problème que résout le modèle de microservice",
+      "bid": "ls001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Trois apps ont besoin d’images, et chaque agent écrit son propre générateur, avec sa clé et ses erreurs.",
+        "Un outil fait pour un seul agent ne passe pas la nuit : l’ordinateur redémarre, et la lettre part deux fois ou jamais.",
+        "Quand plusieurs personnes utilisent un fournisseur payant, personne ne sait quelle demande a coûté combien."
+      ],
+      "bid": "ls002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Il s’adresse aux outils que beaucoup d’apps utiliseront, et aux développeurs qui veulent en vendre un.",
+      "bid": "ls003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il a de nouveau",
+      "bid": "ls004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Le service sait qui appelle grâce à la clé, jamais d’après les mots de la requête. Une app ne peut pas se présenter sous le nom d’une autre.",
+        "C’est celui qui appelle qui paie. Un fournisseur payant est appelé avec la clé de l’app qui a demandé, chacune ne voit que son historique, et chaque réponse annonce son coût.",
+        "Un travail se reconnaît à la clé que lui donne celui qui appelle. Demandé deux fois, il reste un seul travail. Après une coupure, il reprend avec ce qu’il avait gardé et demande d’abord dehors si la lettre est déjà partie.",
+        "Le service a son propre développeur. Un agent Claude Code vit dans son dossier, avec une instruction scellée, des skills et un bot Telegram, et modifie le service quand vous le dites."
+      ],
+      "bid": "ls005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pourquoi il est livré avec chaque serveur",
+      "bid": "ls006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Celui-ci n’est pas un service en marche, c’est le moule de tous les autres. Les onze services d’un nœud en sont sortis : ils ont donc les mêmes portes, la même serrure et les mêmes contrôles, et un agent qui en connaît un les connaît tous. Le noyau garde l’adresse et la version exacte du modèle. Quand personne parmi les voisins ni au magasin n’a ce qu’il vous faut, il en fait un nouveau service. Un serveur peut ainsi grandir tout seul, le premier jour comme au bout d’un an.",
+      "bid": "ls007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Un agent Claude Code vit à l’intérieur : adaptez-le à vos besoins",
+      "bid": "ls008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Un modèle existe pour être terminé. Claude Code arrive dans le nouveau service avec le code, lit votre demande et construit le travail, pendant que la charpente reste celle qui a fait ses preuves.",
+      "bid": "ls009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Demandez-lui par exemple :",
+      "bid": "ls010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "« Fais un service qui dessine des couvertures pour les publications »",
+        "« Relève chaque matin les prix de trois concurrents »",
+        "« Envoie des e-mails au nom de mes apps »"
+      ],
+      "bid": "ls011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous écrivez à l’agent dans son bot Telegram, avec vos mots de tous les jours. Il ne modifie que le code du dossier de ce service, montre un aperçu, et vous acceptez ou refusez. Pas besoin de savoir programmer, il faut un abonnement Claude. [Comment un tel agent vit dans un service](/en/ai-workspace-architect/claude-code-agents) (en anglais).",
+      "bid": "ls012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De quoi il est fait",
+      "bid": "ls013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Partie",
+        "Technologie",
+        "Ce qu’elle fait"
+      ],
+      "rows": [
+        [
+          "Charpente",
+          "Next.js 16.2, React 19, TypeScript",
+          "pages et portes dans un seul serveur"
+        ],
+        [
+          "Contrôle de l’appelant",
+          "la clé de chaque app",
+          "qui demande et ce qu’il a le droit de faire"
+        ],
+        [
+          "Appels payants",
+          "une fonction, paidCall",
+          "la clé de l’appelant, le coût, une ligne au journal"
+        ],
+        [
+          "Travaux",
+          "POST, GET et DELETE /api/jobs",
+          "en file, en cours, en attente, fait, échoué, annulé"
+        ],
+        [
+          "Agent",
+          "Claude Code, une instruction scellée",
+          "construit et répare le service"
+        ],
+        [
+          "Contrôles",
+          "plus de cinquante étapes avant un build",
+          "une seule rouge l’arrête"
+        ],
+        [
+          "Carte",
+          "un passeport et une carte A2A",
+          "dit aux voisins ce qu’il sait faire"
+        ]
+      ],
+      "bid": "ls014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "bid": "ls015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requête",
+        "Reçoit",
+        "Renvoie"
+      ],
+      "rows": [
+        [
+          "votre propre porte",
+          "ce que vous décidez, montré par un exemple sur la carte",
+          "le résultat et son coût"
+        ],
+        [
+          "`POST /api/jobs`",
+          "l’outil, la clé du travail donnée par l’appelant, l’entrée",
+          "l’état et l’heure où il compte être prêt"
+        ],
+        [
+          "`GET /api/jobs/<key>`",
+          "la clé du travail",
+          "l’état, le résultat ou la raison"
+        ],
+        [
+          "`DELETE /api/jobs/<key>`",
+          "la clé du travail",
+          "un travail arrêté"
+        ],
+        [
+          "`GET /api/own-service-props`",
+          "rien",
+          "le passeport du service"
+        ]
+      ],
+      "bid": "ls016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Les avantages et où les vérifier",
+      "bid": "ls017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Avantage",
+        "Où vérifier"
+      ],
+      "rows": [
+        [
+          "Un outil pour dix apps",
+          "le service est unique, les appelants se distinguent par leur clé"
+        ],
+        [
+          "Rien ne part deux fois",
+          "la règle de la clé du travail dans le README, les tests de npm run test:jobs"
+        ],
+        [
+          "Des comptes honnêtes",
+          "un appel payant qui contourne paidCall échoue au contrôle"
+        ],
+        [
+          "Un nouvel agent est utile tout de suite",
+          "l’instruction, les skills et les contrôles sont dans le dossier"
+        ],
+        [
+          "Votre service reste à vous",
+          "une nouvelle version du modèle ne touche pas à un service déjà né"
+        ]
+      ],
+      "bid": "ls018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Avec quoi il travaille",
+      "bid": "ls019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[La connexion auto-hébergée](/fr/starters/auth) : un nouveau service lui demande qui est là et n’écrit aucun code de connexion.",
+        "[Une table à soi](/fr/starters/database) : le service reçoit sa clé à la naissance et y garde ses enregistrements.",
+        "[Le magasin de services prêts](/fr/starters/marketplace) : regardez-y d’abord. L’ébauche est pour ce que personne n’a encore fait.",
+        "[Les réglages que les sites écoutent](/fr/starters/settings) : les pages d’un nouveau service y prennent leur nom et leurs langues.",
+        "[Les compteurs rapides](/fr/starters/cache) : le seul voisin qui n’est pas encore construit, et l’exemple d’un service resté à l’état d’ébauche.",
+        "Pourquoi un seul travail mérite un serveur à lui : [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) (en anglais)."
+      ],
+      "bid": "ls020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparaison avec FastMCP, Mastra et ShipFast",
+      "bid": "ls021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Ce modèle",
+        "FastMCP",
+        "Mastra",
+        "ShipFast"
+      ],
+      "rows": [
+        [
+          "Ce que c’est",
+          "un service entier avec son agent",
+          "un framework pour serveurs MCP",
+          "un framework pour agents",
+          "la base d’un produit"
+        ],
+        [
+          "Langage",
+          "TypeScript",
+          "Python",
+          "TypeScript",
+          "JavaScript ou TypeScript"
+        ],
+        [
+          "Qui l’appelle",
+          "les apps et les agents de votre serveur",
+          "n’importe quel client MCP",
+          "votre code",
+          "des personnes"
+        ],
+        [
+          "Connexion, base, fichiers",
+          "chez les voisins, prêts",
+          "à ajouter",
+          "à ajouter",
+          "connexion et paiements inclus"
+        ],
+        [
+          "Son propre développeur à l’intérieur",
+          "un agent Claude Code",
+          "non",
+          "non",
+          "non"
+        ],
+        [
+          "Prix",
+          "gratuit, MIT",
+          "gratuit, ouvert",
+          "code ouvert",
+          "à partir de 199 $ une fois"
+        ]
+      ],
+      "bid": "ls022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les informations sur les autres ont été lues sur leurs propres pages le 24 décembre 2026.",
+      "bid": "ls023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Lequel choisir",
+      "bid": "ls024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ce modèle : un outil pour beaucoup d’apps d’un serveur, construit et suivi par un agent.",
+        "FastMCP : un outil pour Claude et d’autres clients MCP, en Python, à placer où l’on veut.",
+        "Mastra : la logique d’agents et de flux dans votre propre produit TypeScript.",
+        "ShipFast : un produit pour des clients, avec connexion et paiements."
+      ],
+      "bid": "ls025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "ls026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Seule, l’ébauche ne fait aucun travail.",
+        "Elle vit dans un nœud : la connexion et les stockages viennent des voisins.",
+        "Travailler pour les agents d’autres nœuds n’est pas encore ouvert."
+      ],
+      "bid": "ls027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions et réponses",
+      "items": [
+        {
+          "q": "Quel modèle pour un site ou une boutique ?",
+          "a": "L’autre, celui des apps. Votre QG personnel en est né."
+        },
+        {
+          "q": "Le service peut-il être écrit en Python ?",
+          "a": "La charpente est en TypeScript. À l’intérieur, elle peut lancer d’autres programmes, comme notre graphe de connaissances lance Python."
+        },
+        {
+          "q": "Comment en faire un service ?",
+          "a": "Dites à l’agent principal dans Telegram ce qui vous manque. Le noyau fait la copie et réveille son agent."
+        }
+      ],
+      "bid": "ls028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ N’oubliez pas : c’est un starter",
+      "text": "Il fonctionne entièrement, comme décrit plus haut, et il est fait pour que chacun le termine à sa façon. Claude Code, qui vit à l’intérieur, aide à le faire.",
+      "bid": "ls029"
+    }
+  ]
+}

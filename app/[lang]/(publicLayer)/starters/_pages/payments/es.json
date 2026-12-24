@@ -1,0 +1,333 @@
+{
+  "title": "Starter de Stripe para apps de IA: cobros en tu propia cuenta",
+  "description": "Starter de Stripe para apps de IA: un servicio guarda tus claves, cada app pide un enlace de pago, sin comisión nuestra. Frente a Lemon Squeezy y Paddle.",
+  "keywords": "starter de Stripe, pagos con Stripe para apps de IA, Stripe Checkout, alternativa a Lemon Squeezy, alternativa a Paddle, servicio de pagos autoalojado, Stripe MCP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un servicio con el que cualquier app de tu servidor puede cobrar con tarjeta. Una app envía un importe y recibe un enlace a la página de Stripe. El dinero va a tu cuenta de Stripe, las claves están en un solo sitio y nosotros no nos quedamos nada.",
+      "bid": "js000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué problema resuelve el starter de Stripe",
+      "bid": "js001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Cada app que vende necesita claves, comprobar firmas, un registro y una página de vuelta. Diez apps son diez copias de tu clave secreta.",
+        "Los agentes escriben bien el código de pagos hasta que el mismo evento llega dos veces, y entonces el pedido sale dos veces.",
+        "Quien vende poco espera con la primera venta hasta que los pagos estén construidos."
+      ],
+      "bid": "js002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Es para quien vende desde varias apps pequeñas: clases, reservas, archivos, servicios.",
+      "bid": "js003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué tiene de nuevo",
+      "bid": "js004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Las apps nunca ven una clave de Stripe. Piden a este servicio un enlace con su propio nombre, así que un agente que construye una tienda no puede filtrar la clave ni usarla mal.",
+        "Un registro para todas las apps, con cada evento escrito una vez. Stripe puede repetir un mensaje; la repetición se contesta y no se anota.",
+        "Dentro vive un agente que conoce Stripe. Con una clave limitada crea productos y precios en tu cuenta por el servidor MCP de la propia Stripe, y los pagos salientes y los reembolsos esperan tu aprobación en Stripe."
+      ],
+      "bid": "js005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por qué viene con cada servidor",
+      "bid": "js006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tarde o temprano una de tus apps querrá vender. Si no hubiera pagos, su agente pondría una clave secreta en la carpeta de la tienda, y la siguiente app haría lo mismo. Por eso el sitio de las claves existe antes de la primera venta. Está apagado y no ocupa memoria, porque no todo el mundo vende y una caja vacía no debe estar abierta. Pones las claves, lo enciendes y todas las apps pueden vender.",
+      "bid": "js007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente de Claude Code: hazlo tuyo",
+      "bid": "js008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Los cobros únicos funcionan en cuanto pones las claves. Después el starter crece con tu negocio: dentro vive un agente de Claude Code que conoce este código y Stripe.",
+      "bid": "js009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por ejemplo, pídele:",
+      "bid": "js010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Añade una suscripción mensual»",
+        "«Mándale al comprador un correo con el recibo después de pagar»",
+        "«Dime cada noche el total del día»"
+      ],
+      "bid": "js011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Le escribes al agente en su bot de Telegram, con palabras normales. Solo cambia el código de la carpeta de este servicio, te enseña una vista previa y tú la aceptas o la rechazas. No hace falta programar, hace falta una suscripción a Claude. [Cómo vive un agente así dentro de un servicio](/en/ai-workspace-architect/claude-code-agents) (en inglés).",
+      "bid": "js012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De qué está hecho",
+      "bid": "js013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnología",
+        "Qué hace"
+      ],
+      "rows": [
+        [
+          "Página de pago",
+          "Stripe Checkout",
+          "la tarjeta se teclea en Stripe"
+        ],
+        [
+          "Biblioteca",
+          "stripe 23.0.0 para Node.js",
+          "enlaces, estado, comprobación de firmas"
+        ],
+        [
+          "Eventos",
+          "un webhook firmado",
+          "pagado, fallido, caducado, devuelto"
+        ],
+        [
+          "Registro",
+          "un archivo en tu disco",
+          "importe, estado, app y número de pedido"
+        ],
+        [
+          "Agente",
+          "Claude Code con el MCP de Stripe",
+          "productos y precios cuando se lo dices"
+        ],
+        [
+          "Claves",
+          "los ajustes del propio servicio",
+          "se comprueban con una llamada a Stripe al ponerlas"
+        ]
+      ],
+      "bid": "js014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué recibe y qué devuelve",
+      "bid": "js015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Petición",
+        "Recibe",
+        "Devuelve"
+      ],
+      "rows": [
+        [
+          "`POST /api/stripe-checkout`",
+          "la app, su número de pedido, un importe o un precio, dos direcciones de vuelta",
+          "un enlace para pagar y cuándo se cierra"
+        ],
+        [
+          "`GET /api/stripe-status`",
+          "el número del pago",
+          "pagado, abierto o caducado, con el importe"
+        ],
+        [
+          "`GET /api/stripe-payments`",
+          "el nombre de una app",
+          "sus pagos y reembolsos"
+        ],
+        [
+          "`POST /api/stripe-webhook`",
+          "un evento firmado por Stripe",
+          "200 y una línea en el registro"
+        ]
+      ],
+      "bid": "js016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500,\n  \"currency\": \"usd\", \"description\": \"One lesson\",\n  \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "bid": "js017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ventajas y dónde comprobarlas",
+      "bid": "js018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Ventaja",
+        "Dónde comprobarla"
+      ],
+      "rows": [
+        [
+          "La clave está en un solo sitio",
+          "las apps envían su nombre y nunca una clave de Stripe"
+        ],
+        [
+          "Sin comisión nuestra",
+          "el dinero va directo a tu cuenta de Stripe"
+        ],
+        [
+          "Sin datos de tarjetas en casa",
+          "en el registro no hay nombre, correo ni tarjeta"
+        ],
+        [
+          "Un portátil dormido no pierde ningún pago",
+          "Stripe repite un mensaje hasta tres días"
+        ],
+        [
+          "Un enlace puede cerrarse a su hora",
+          "expiresInMinutes, de 30 minutos a un día"
+        ]
+      ],
+      "bid": "js019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con qué trabaja",
+      "bid": "js020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Un acceso para todas las apps](/es/starters/auth): por él sabe la tienda de quién es el pedido. El servicio de pagos no guarda nombres.",
+        "[Pedidos en SQLite](/es/starters/database): la app escribe allí el pedido y lo marca como pagado cuando este servicio lo dice.",
+        "[El marketplace de servicios listos](/es/starters/marketplace): tiene su propia caja. Lo que compras allí no pasa por tu Stripe.",
+        "[Nombre, pie y contactos del sitio](/es/starters/settings): quien compra los busca antes de pagar, y son iguales en todos tus sitios.",
+        "Cómo se mantienen las claves lejos de un agente que escribe código se cuenta en [AI agent security](/en/ai-workspace-architect/ai-agent-security) (en inglés)."
+      ],
+      "bid": "js021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparación con Lemon Squeezy y tu propio código",
+      "bid": "js022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "Lemon Squeezy",
+        "Tu código con Stripe"
+      ],
+      "rows": [
+        [
+          "Quién vende ante Hacienda",
+          "tú",
+          "ellos",
+          "tú"
+        ],
+        [
+          "Comisión aparte de la del banco",
+          "ninguna, solo la de Stripe",
+          "5 % y 50 centavos por venta, todo incluido",
+          "ninguna, solo la de Stripe"
+        ],
+        [
+          "Impuesto sobre ventas e IVA",
+          "por tu cuenta",
+          "por la suya",
+          "por tu cuenta"
+        ],
+        [
+          "Suscripciones",
+          "no",
+          "sí",
+          "como las escribas"
+        ],
+        [
+          "Varias apps, una cuenta",
+          "listo",
+          "una tienda",
+          "cada app desde cero"
+        ],
+        [
+          "Copias de la clave secreta",
+          "una",
+          "ninguna, es su sistema",
+          "una en cada app"
+        ]
+      ],
+      "bid": "js023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Paddle funciona como Lemon Squeezy y pide el mismo 5 % y 50 centavos. Los datos de los demás se leyeron en sus propias páginas el 24 de diciembre de 2026.",
+      "bid": "js024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qué elegir",
+      "bid": "js025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: cobros únicos en varias apps, tu propia cuenta de Stripe, impuestos que llevas tú.",
+        "Lemon Squeezy o Paddle: vendes software a muchos países y quieres que otro responda de los impuestos.",
+        "Tu propio código: una app con suscripciones y reglas que ningún servicio listo conoce."
+      ],
+      "bid": "js026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Límites",
+      "bid": "js027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Solo cobros únicos. No hay suscripciones, ni Stripe Connect, ni impuestos.",
+        "Un reembolso se hace en Stripe.",
+        "Para vender de verdad, el servidor necesita una dirección que no cambie, es decir, un dominio propio."
+      ],
+      "bid": "js028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Puedo probarlo sin dinero real?",
+          "a": "Sí. Pon primero las claves de prueba de Stripe y todo el recorrido funciona con tarjetas de prueba."
+        },
+        {
+          "q": "¿Qué pasa si el servicio está apagado?",
+          "a": "No se dan enlaces nuevos. Lo que ya se pagó sigue en Stripe y llega más tarde al registro."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Viene con Fractera, apagado. Pon las claves y enciéndelo."
+        }
+      ],
+      "bid": "js029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Recuerda: esto es un starter",
+      "text": "Funciona entero, tal como se describe arriba, y está hecho para que cualquiera lo termine a su medida. Ayuda Claude Code, que vive dentro.",
+      "bid": "js030"
+    }
+  ]
+}

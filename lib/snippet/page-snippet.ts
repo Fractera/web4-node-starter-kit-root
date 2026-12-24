@@ -19,6 +19,9 @@ export function snippetPath(subPath: string): string {
   return `/{lang}${subPath}/snippet.png`
 }
 
+/** The language of the words on the picture: its font (Inter) has no Chinese signs, every one came out as «NO GLYPH», so the Chinese pages carry the English picture (Roma to the core, 2005, 2026-12-24). */
+export const snippetLang = (lang: string) => (lang === 'zh' ? 'en' : lang)
+
 /** Ответ PNG для маршрута `snippet.png`. Пустой заголовок — 404: картинка без слов хуже общей картинки сайта. */
 export async function snippetResponse(title: string, description: string): Promise<Response> {
   if (!title.trim()) return new Response('Not found', { status: 404 })

@@ -1,0 +1,334 @@
+{
+  "title": "Next.js kimlik doğrulama paketi: tüm uygulamalara tek giriş",
+  "description": "Kendi sunucunuzda Next.js kimlik doğrulama paketi: tüm uygulamalara tek giriş, 14 rol ve misafirler, kullanıcı başına ücret yok. Clerk ve Auth0 ile kıyas.",
+  "keywords": "Next.js kimlik doğrulama başlangıç paketi, kendi sunucunda giriş sistemi, Clerk alternatifi, Auth0 alternatifi, NextAuth, rol tabanlı erişim",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Sunucunuzdaki tüm uygulamalar için tek bir giriş servisi. Uygulama, ziyaretçinin çereziyle bir istek gönderir ve karşılığında rolleriyle birlikte bir kişi ya da bir ret alır. Hesaplar diskinizdeki bir dosyada durur, kimse sizden kullanıcı başına ücret istemez.",
+      "bid": "as000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Kimlik doğrulama paketi hangi sorunu çözer",
+      "bid": "as001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Her yeni uygulamaya kayıt, oturum, roller ve çıkış gerekir. Her seferinde yeniden yazılınca her seferinde farklı olur, açıklar da orada çıkar.",
+        "Buluttaki bir giriş servisi müşteri listenizi kendinde tutar ve fatura için onları sayar.",
+        "Ajanlar hızlı uygulama kurar; giriş formu ise bir ajanın doğaçlama yapmasını isteyeceğiniz son şeydir."
+      ],
+      "bid": "as002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tek sunucuda birkaç uygulama çalıştıranlar içindir: küçük bir işletme, bir stüdyo, bir ekip, on projesi olan bir geliştirici.",
+      "bid": "as003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "as004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Giriş ayrı bir sunucudur ve uygulamalarda hiç giriş kodu yoktur. Uygulama kuran bir ajan girişi bozamaz, çünkü giriş onun klasöründe değildir.",
+        "Tek hesap projenin tüm uygulamalarını açar. Ayırdığınız bir uygulamanın aynı servis içinde kendi insanları olur: aynı e-posta orada başka bir hesaptır.",
+        "Misafirler üst sınırı olan gerçek kayıtlardır. Ziyaretçi kaydolmadan uygulamayı dener, bir robot da veritabanını sahte misafirlerle dolduramaz."
+      ],
+      "bid": "as005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "as006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bir makinede iki giriş, hiç giriş yok demektir: her biri kendi listesine güvenir ve zayıf olan ikisinin de kapısını açar. Bu yüzden düğümde tam olarak bir tane vardır. İlk o kurulur, hiç kapatılmaz ve panel dahil diğer bütün servisler kimin geldiğini ona sorar. O olmasa ilk gün hiçbir uygulamayı yabancılara kapatamazdınız.",
+      "bid": "as007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "as008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Giriş ilk dakikadan itibaren çalışır, yine de bir başlangıç paketidir. Klasöründe kendi Claude Code ajanı yaşar: bu servisin kodunu bilir ve siz söyleyince değiştirir.",
+      "bid": "as009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "as010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“E-postayla parola yenilemeyi ekle”",
+        "“Yalnızca şirketimizin Google adresi olanları içeri al”",
+        "“Forma logomuzu ve renklerimizi koy”"
+      ],
+      "bid": "as011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "as012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "as013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Giriş ve oturumlar",
+          "NextAuth 5 beta, Next.js 16.2",
+          "parolayla e-posta; anahtarları eklediğinizde Google ve e-postayla bağlantı"
+        ],
+        [
+          "Hesaplar",
+          "SQLite, better-sqlite3 11",
+          "diskinizde tek dosya, bilgisayardan hiçbir şey çıkmaz"
+        ],
+        [
+          "Roller",
+          "koddaki tek liste",
+          "14 rol ve bir misafir, sunucuda denetlenir"
+        ],
+        [
+          "Tek oturum",
+          "tek kullanımlık kod ve bir bilet",
+          "kendi alan adındaki uygulama aynı kişiyi tanır"
+        ],
+        [
+          "Misafir koruması",
+          "veritabanından önceki sınırlar",
+          "bir adresten saatte 5 misafir, toplamda 5.000"
+        ],
+        [
+          "Formlar",
+          "derlemede 82 dil",
+          "tarayıcının dili seçilir, çeviri isteği gitmez"
+        ]
+      ],
+      "bid": "as014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "as015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`GET /api/session`",
+          "ziyaretçinin çerezini",
+          "kişiyi ve rollerini ya da 401"
+        ],
+        [
+          "`GET /api/session/verify`",
+          "bir oturum belirteci",
+          "geçerli olup olmadığını, başka bir servis için"
+        ],
+        [
+          "`POST /api/auth/exchange`",
+          "tek kullanımlık bir kod",
+          "kendi alan adındaki uygulama için bir bilet"
+        ],
+        [
+          "`GET /api/auth/methods`",
+          "hiçbir şey",
+          "açık olan giriş yollarını"
+        ],
+        [
+          "`PATCH /api/admin/users/<id>`",
+          "yeni roller, yalnızca yönetici",
+          "değişen hesabı"
+        ]
+      ],
+      "bid": "as016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "as017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Kullanıcı başına ücret yok",
+          "kod MIT lisanslı, içinde sayaç yok"
+        ],
+        [
+          "Müşteri verileri sizde kalır",
+          "klasörünüzdeki auth.db dosyası"
+        ],
+        [
+          "Misafir akını veritabanını büyütmez",
+          "guest-limits.json, önce en eski misafir çıkar"
+        ],
+        [
+          "Roller bütün uygulamalarda aynıdır",
+          "lib/roles.ts içinde tek liste"
+        ],
+        [
+          "Ajanlar girişe dokunmaz",
+          "uygulamalarda giriş kodu yok, yalnızca bir soru var"
+        ]
+      ],
+      "bid": "as018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "as019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Bütün sitelerinizin ayarları](/tr/starters/settings): oradaki on iki anahtardan biri giriş düğmesini gösterir ya da gizler, onu da yalnızca giriş yapmış sahip çevirebilir.",
+        "[Stripe ile ödemeler](/tr/starters/payments): mağaza burada alıcının kim olduğunu, orada ne kadar ödendiğini sorar.",
+        "[Yeni servisin şablonu](/tr/starters/service-template): ondan doğan her şey bu aynı girişe sorar, kendi hesaplarına gerek duymaz.",
+        "On dört rolün bir kişinin, bir ailenin ve bir ekibin uygulamalarını nasıl böldüğü [auth and roles for AI apps](/en/ai-workspace-architect/auth-and-roles) belgesinde anlatılıyor (İngilizce)."
+      ],
+      "bid": "as020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Clerk ve Auth0 ile karşılaştırma",
+      "bid": "as021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Clerk",
+        "Auth0"
+      ],
+      "rows": [
+        [
+          "Hesaplar nerede",
+          "bilgisayarınızda",
+          "Clerk bulutunda",
+          "Auth0 bulutunda"
+        ],
+        [
+          "Ücretsiz",
+          "sınırsız",
+          "uygulama başına 50.000 kullanıcı",
+          "25.000 etkin kullanıcı"
+        ],
+        [
+          "Ücretli planlar",
+          "yok",
+          "ayda 20 dolardan başlar",
+          "ayda 35 dolardan başlar"
+        ],
+        [
+          "Roller",
+          "14 hazır rol",
+          "serviste",
+          "kuruluş başına, ücretli planda"
+        ],
+        [
+          "İkinci doğrulama adımı",
+          "yok",
+          "ücretli planda",
+          "ücretli planda"
+        ],
+        [
+          "Başka bir şirketin sunucularına bağlı mı",
+          "hayır",
+          "evet",
+          "evet"
+        ]
+      ],
+      "bid": "as022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "as023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi girişi seçmeli",
+      "bid": "as024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: tek sunucuda birkaç kendi uygulamanız, evde kalan müşteri verileri, kitleyle birlikte büyümeyen bir fatura.",
+        "Clerk: geniş kitleye tek uygulama, hazır formlar, yarın hemen ikinci doğrulama adımı; hesapların onlarda durması size uyuyorsa.",
+        "Auth0: denetçileri, kurumsal girişi ve sözleşmeli desteği olan bir şirket.",
+        "Better Auth: TypeScript geliştiricisisiniz, girişi uygulamanızın içinde, ikinci adım ve passkey’lerle istiyorsunuz.",
+        "Keycloak: OpenID Connect ve SAML kullanan, bakacak bir yöneticisi olan büyük bir kuruluş."
+      ],
+      "bid": "as025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "as026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Unutulan parola henüz yenilenemiyor.",
+        "İkinci doğrulama adımı yok ve kodu dışarıdan kimse denetlemedi.",
+        "Servis yeniden başladıktan sonra kendi alan adındaki uygulamaların kullanıcıları yeniden giriş yapar."
+      ],
+      "bid": "as027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Kullanıcılarımı başka bir servisten taşıyabilir miyim?",
+          "a": "Hazır bir içe aktarma yok. Hesaplar sıradan bir SQLite tablosudur, bu servisin ajanı sizin durumunuz için bir tane yazabilir."
+        },
+        {
+          "q": "Çalıştırmak ne kadar tutar?",
+          "a": "Üzerinde durduğu bilgisayardan başka bir şey tutmaz. İçinde ücretli parça yoktur."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile: tek kurulum onu çekirdek ve diğer servislerle birlikte çalışır halde getirir."
+        }
+      ],
+      "bid": "as028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "as029"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "title": "Yapay zekâ pazar yeri istemcisi: kurmadan önce arayın",
+  "description": "Yapay zekâ pazar yeri istemcisi: ajanınız görevi anlatır, hazır servisler gelir, siz karar verirsiniz, tek kopya hepsine yeter. MCP Registry ve n8n ile kıyas.",
+  "keywords": "yapay zekâ pazar yeri istemcisi, yapay zekâ ajanları için pazar yeri, MCP Registry alternatifi, n8n şablonları alternatifi, satın al ya da kur, hazır mikroservisler",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Kendi sunucunuzun içinde, hazır servisler mağazasının alıcı tarafı. Bir uygulama ya da siz bir görevi sade sözlerle anlatırsınız; uygun servisler gerekçesi, fiyatı ve bir sayfasıyla geri gelir. Siz seçersiniz, çekirdek servisi bütün uygulamalarınız için kurar.",
+      "bid": "is000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pazar yeri paketi hangi sorunu çözer",
+      "bid": "is001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Kod yazabilen bir ajan hep kod yazar, dün başkasının çözdüğü bir sorun için bile. Bunu token ve günlerle ödersiniz.",
+        "Kişi neyi arayacağını bilmez: ihtiyaç “rakiplerin ne çıkardığını bilmek istiyorum” diye söylenir, yanıtın adı ise web arama servisidir.",
+        "Satın alma yetkisi olan bir ajan tehlikelidir, olmayanı da her adımda durur."
+      ],
+      "bid": "is002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajanları bir şeyler kuranlar ve bir aylık yapımın kaça geldiğini hesaplayanlar içindir.",
+      "bid": "is003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "is004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Aramayı ihtiyaç başlatır, soran da bir uygulamadır. Düğümünüz bir işi yapamadığında ajanı mağazaya kendisi sorar ve bulduğunu size getirir.",
+        "Satın aldığınız şey, ajanı olan bir sunucudur. Kendi kodu, verisi ve adresi vardır, bilgisayarınızda durur ve ajanı ona daha fazlasını öğretebilir. Bir eklenti ya da bağlayıcı böyle yaşamaz.",
+        "Tek satın alma herkese yeter. Servis düğüme bir kez kurulur, her uygulama onu çağırır; ücretli sağlayıcılarda her biri kendi anahtarıyla.",
+        "Ajan önerir, kişi karar verir. Bulunan şey “önerildi, kararınızı bekliyor” sözleriyle bekler, ödeme ise yalnızca sizin onaylayabileceğiniz bir pencere açar."
+      ],
+      "bid": "is005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "is006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Yeni bir görevin ilk sorusu “bu birinde zaten var mı” olmalıdır. Mağaza bir yerlerdeki bir site olsaydı ajan onu unutur ve yazmaya başlardı. Bu yüzden mağazanın kapısı her düğümde durur ve oraya bakmak işin bir adımıdır, komşulardan sonra ve yeni bir yapımdan önce. Bir istek tutar, bir ay kazandırabilir.",
+      "bid": "is007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "is008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Arama, seçim ve sepet hazır. Satın alma kuralları kişiden kişiye değişir, demek ki bu da bir başlangıç paketidir: içindeki Claude Code onu size göre yeniden kurar.",
+      "bid": "is009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "is010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Bana 20 dolardan pahalı hiçbir şey gösterme”",
+        "“Ayda bir, konularımdaki yenilikleri gönder”",
+        "“Satın alma yüzü geçerse iki kişiye sor”"
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "is012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "is013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Arama",
+          "çekirdek isteği imzalar, mağaza yanıtlar",
+          "sözle anlatılan görev, 500 karaktere kadar"
+        ],
+        [
+          "Seçim",
+          "durumu olan kartlar",
+          "önerildi, saklandı, reddedildi, sepette, satın alındı, kuruldu"
+        ],
+        [
+          "Sepet",
+          "tek ödeme için bir liste",
+          "aynı anda birkaç servis"
+        ],
+        [
+          "Ödeme",
+          "Fractera’nın kasası, ödeyen için bir pencere",
+          "ajan ona basamaz"
+        ],
+        [
+          "Kurulum",
+          "düğümün çekirdeği",
+          "kendi klasörü, portu ve adresi olan yeni bir servis"
+        ],
+        [
+          "Geçmiş",
+          "düğümün veritabanı",
+          "neyi aldığınız ve neyi reddettiğiniz"
+        ]
+      ],
+      "bid": "is014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "is015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /api/recommend`",
+          "sade sözlerle görevi, bir dili",
+          "gerekçesi, fiyatı ve sayfasıyla servisleri"
+        ],
+        [
+          "`POST /api/choice`",
+          "bir servisi ve kararınızı",
+          "kartının yeni durumunu"
+        ],
+        [
+          "`GET, POST /api/cart`",
+          "birlikte ödenecek servisleri",
+          "listeyi ve toplamı"
+        ],
+        [
+          "`GET /api/history`",
+          "anahtarı",
+          "seçilen, satın alınan ve reddedilen her şeyi"
+        ]
+      ],
+      "bid": "is016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "is017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Arama görevden başlar",
+          "kendi sözlerinizle sorun, ürün adı gerekmez"
+        ],
+        [
+          "Sizsiz hiçbir şey satın alınmaz",
+          "durum bekler, ödeme ayrı bir penceredir"
+        ],
+        [
+          "On uygulamaya tek kopya",
+          "servis düğümün tek bir öğesidir"
+        ],
+        [
+          "Kod sizin kalır",
+          "klasörünüzde durur ve mağaza olmadan çalışır"
+        ],
+        [
+          "Retler hatırlanır",
+          "aynı servis size yeniden dayatılmaz"
+        ]
+      ],
+      "bid": "is018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "is019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Yapay zekâ mikroservis şablonu](/tr/starters/service-template): mağazada uygun bir şey yoktu, çekirdek de bu taslaktan yeni bir servis yapar.",
+        "[Düğümün veritabanı](/tr/starters/database): neyi alıp satın aldığınız ve reddettiğiniz oraya yazılır, aynı teklif iki kez gelmez.",
+        "[Kendi müşterileriniz için Stripe](/tr/starters/payments): bu sayfa sizin satın aldıklarınızla, o sayfa sattıklarınızla ilgili.",
+        "Satıcının tarafı, fiyatlar ve satın almanın yolu [AI microservices marketplace](/en/ai-workspace-architect/ai-microservices-marketplace) belgesinde (İngilizce)."
+      ],
+      "bid": "is020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "MCP Registry ve n8n şablonlarıyla karşılaştırma",
+      "bid": "is021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "MCP Registry",
+        "n8n şablonları"
+      ],
+      "rows": [
+        [
+          "Ne alırsınız",
+          "ajanıyla birlikte bütün bir servis",
+          "bir MCP sunucusunun adresi",
+          "bir iş akışının şeması"
+        ],
+        [
+          "Nasıl bulunur",
+          "göreve göre, ajanınız arar",
+          "bir listeyle, programlar için",
+          "sitedeki aramayla"
+        ],
+        [
+          "Kim kurar",
+          "düğümünüzün çekirdeği",
+          "siz, istemcinizde",
+          "siz, n8n’de"
+        ],
+        [
+          "Ne kadar var",
+          "şimdilik bir ücretli servis",
+          "büyük ve açık bir liste",
+          "14.000’den fazla"
+        ],
+        [
+          "Fiyat",
+          "ücretsiz ve ücretli",
+          "her sunucu kendi belirler",
+          "ücretsiz ve ücretli"
+        ],
+        [
+          "Durum",
+          "çalışıyor, raf henüz genç",
+          "yazarlarının sözüyle önizleme",
+          "çalışıyor"
+        ]
+      ],
+      "bid": "is022"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "is023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangisini seçmeli",
+      "bid": "is024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: bir Fractera düğümünüz var ve ajanlarının kurmadan önce bakmasını istiyorsunuz.",
+        "MCP Registry: bugün Claude ya da başka bir istemci için bir araç gerekiyor, seçilecek binlercesi var.",
+        "n8n: görev bilinen servislerden bir zincir; bir form, bir tablo ve bir mektup."
+      ],
+      "bid": "is025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "is026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Raf neredeyse boş: satışta bir ücretli servis var, 7 dolara Exa ile web araması.",
+        "Ücretsiz bir servis ilk tıklamadan sonuncusuna kadar kuruldu. Ücretli bir satın almayı sonuna kadar izlemedik henüz.",
+        "Hazır servis bir başlangıçtır. Sizin durumunuz için iş isteyebilir."
+      ],
+      "bid": "is027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Mağaza benim hakkımda ne öğrenir?",
+          "a": "İstek düğümünüzce imzalanır ve görevin sözlerini taşır. İçine özel bir şey yazmayın."
+        },
+        {
+          "q": "Kendi servisimi satabilir miyim?",
+          "a": "Mağaza bunun için yapıldı: başkalarının da alacağı tek ve açık bir iş. Bu paket satın alma tarafını kapsar."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Her Fractera kurulumuyla, mağazaya bağlı olarak gelir."
+        }
+      ],
+      "bid": "is028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "is029"
+    }
+  ]
+}

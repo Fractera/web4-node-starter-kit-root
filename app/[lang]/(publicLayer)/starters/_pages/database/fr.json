@@ -1,0 +1,333 @@
+{
+  "title": "Starter de base de données SQLite : un fichier pour chaque app",
+  "description": "Starter de base SQLite pour apps et agents IA : un fichier et une clé par app, SQL par HTTP, fermé à Internet. Comparé à Supabase et Turso.",
+  "keywords": "starter base de données SQLite, SQLite pour agents IA, alternative à Supabase auto-hébergée, alternative à Turso, SQLite par HTTP",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Un service de base de données pour toutes les apps d’un serveur. Une app envoie du SQL avec sa propre clé et reçoit des lignes. Elle travaille dans son fichier et n’atteint pas celui du voisin, même si son agent se trompe.",
+      "bid": "bs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Le problème que résout le starter SQLite",
+      "bid": "bs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Un agent qui écrit du SQL finira par en écrire un mauvais. Dans une base partagée, il abîme d’un coup les données de tout le monde.",
+        "Une base dans le cloud pour chaque petite app, c’est un nouveau projet, un nouveau mot de passe et une nouvelle facture.",
+        "Une chaîne de connexion fuit dans un journal ou un commit, et toute la base est ouverte."
+      ],
+      "bid": "bs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Il s’adresse à ceux qui gardent beaucoup de petites apps sur un serveur, et aux agents qui créent leurs tables eux-mêmes.",
+      "bid": "bs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il a de nouveau",
+      "bid": "bs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Une app, un fichier. La frontière entre les apps est une frontière entre fichiers, et le SQL qui sort du fichier (ATTACH, DETACH, VACUUM INTO, load_extension) est refusé nommément.",
+        "La clé est calculée et jamais conservée. C’est un HMAC-SHA256 du nom de l’app avec le secret du nœud, le service la vérifie donc seul : pas de liste de clés à voler, pas d’appel à un tiers.",
+        "Internet s’arrête à la porte. Une requête arrivée par le tunnel public reçoit 404, même avec la bonne clé."
+      ],
+      "bid": "bs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Pourquoi il est livré avec chaque serveur",
+      "bid": "bs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "La connexion, les réglages, les paiements, la mémoire et chacune de vos apps ont quelque chose à garder. Si chacun apportait sa base, le serveur en aurait dix, avec dix façons de perdre des données. Nous avons mis une seule porte devant toutes les données : ce service est le seul à ouvrir les fichiers. La frontière, la sauvegarde et la suppression propre d’une app sont ainsi réglées à un seul endroit, y compris pour une app qui n’existe pas encore.",
+      "bid": "bs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Un agent Claude Code vit à l’intérieur : adaptez-le à vos besoins",
+      "bid": "bs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "La base est prête tout de suite, et ce qu’elle doit faire de plus, c’est vous qui en décidez. Claude Code est à l’intérieur, l’agent de ce service précis, et il l’étend quand vous le demandez.",
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Demandez-lui par exemple :",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "« Copie chaque nuit les fichiers des bases sur le second disque »",
+        "« Fais pour la comptabilité une clé qui ne peut que lire »",
+        "« Montre-moi une fois par semaine quelle base a le plus grossi »"
+      ],
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Vous écrivez à l’agent dans son bot Telegram, avec vos mots de tous les jours. Il ne modifie que le code du dossier de ce service, montre un aperçu, et vous acceptez ou refusez. Pas besoin de savoir programmer, il faut un abonnement Claude. [Comment un tel agent vit dans un service](/en/ai-workspace-architect/claude-code-agents) (en anglais).",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "De quoi il est fait",
+      "bid": "bs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Partie",
+        "Technologie",
+        "Ce qu’elle fait"
+      ],
+      "rows": [
+        [
+          "Moteur",
+          "SQLite, better-sqlite3 11",
+          "un fichier par app, ouvert à son premier appel"
+        ],
+        [
+          "Portes",
+          "Next.js 16.2, HTTP et JSON",
+          "tout langage peut les appeler, sans pilote"
+        ],
+        [
+          "Serrure",
+          "clé HMAC-SHA256 de l’app",
+          "n’ouvre que le fichier de cette app"
+        ],
+        [
+          "Gardien du SQL",
+          "une vérification avant le moteur",
+          "refuse les commandes qui sortent du fichier"
+        ],
+        [
+          "Journaux",
+          "des tables du nœud",
+          "les déploiements et les 10 000 dernières conversations entre agents"
+        ],
+        [
+          "Passage",
+          "une seule adresse",
+          "les fichiers et les vecteurs s’atteignent aussi par là"
+        ]
+      ],
+      "bid": "bs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "bid": "bs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requête",
+        "Reçoit",
+        "Renvoie"
+      ],
+      "rows": [
+        [
+          "`POST /db/migrate`",
+          "du SQL et ses valeurs",
+          "des lignes ou le nombre de changements"
+        ],
+        [
+          "`GET /db/tables`",
+          "la clé de l’app",
+          "ses tables"
+        ],
+        [
+          "`GET /db/tables/<name>`",
+          "une recherche, une limite jusqu’à 1 000",
+          "des lignes, jamais les colonnes de mots de passe"
+        ],
+        [
+          "`PATCH /db/tables/<name>/rows/<id>`",
+          "de nouvelles valeurs",
+          "la ligne modifiée"
+        ],
+        [
+          "`GET /db/whoami`",
+          "la clé",
+          "de quelle app il s’agit et quel fichier elle ouvre"
+        ]
+      ],
+      "bid": "bs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
+      "bid": "bs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Les avantages et où les vérifier",
+      "bid": "bs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Avantage",
+        "Où vérifier"
+      ],
+      "rows": [
+        [
+          "Une erreur reste dans une seule app",
+          "chaque app a son fichier dans data/elements"
+        ],
+        [
+          "Rien à brancher",
+          "un appel HTTP, ni pilote ni chaîne de connexion"
+        ],
+        [
+          "Pas de facture pour la dixième app",
+          "un fichier ne coûte que sa taille"
+        ],
+        [
+          "Une suppression propre",
+          "le fichier est mesuré, montré et supprimé avec l’app"
+        ],
+        [
+          "Vous pouvez partir quand vous voulez",
+          "les fichiers s’ouvrent dans n’importe quel programme SQLite"
+        ]
+      ],
+      "bid": "bs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Avec quoi il travaille",
+      "bid": "bs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Le stockage de fichiers](/fr/starters/file-storage) : la ligne de la commande vit ici, sa photo est là-bas, et une même adresse mène aux deux.",
+        "[La recherche par le sens](/fr/starters/vector-database) : un texte retrouvé là-bas revient avec le numéro de sa ligne dans votre table.",
+        "[La mémoire à long terme](/fr/starters/memory) : chaque message et chaque réponse qu’elle garde est une ligne de cette base.",
+        "[Les compteurs en mémoire vive](/fr/starters/cache), encore au stade du plan : les « j’aime » et les vues y seront additionnés et arriveront ici par lots.",
+        "Où placer ces fichiers, chez soi ou dans un centre de données : c’est pesé dans [home server vs VPS](/en/ai-workspace-architect/home-server-vs-vps) (en anglais)."
+      ],
+      "bid": "bs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparaison avec Supabase et Turso",
+      "bid": "bs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Ce starter",
+        "Supabase",
+        "Turso"
+      ],
+      "rows": [
+        [
+          "Où sont les données",
+          "sur votre disque",
+          "dans leur cloud",
+          "dans leur cloud"
+        ],
+        [
+          "Moteur",
+          "SQLite",
+          "Postgres",
+          "famille SQLite"
+        ],
+        [
+          "Gratuit",
+          "autant d’apps qu’il en tient",
+          "2 projets de 500 Mo chacun",
+          "100 bases, 5 Go"
+        ],
+        [
+          "Ce qui arrive sans activité",
+          "rien",
+          "un projet gratuit est mis en pause au bout d’une semaine",
+          "continue de fonctionner"
+        ],
+        [
+          "Payant",
+          "rien",
+          "à partir de 25 $ par mois",
+          "à partir de 4,99 $ par mois"
+        ]
+      ],
+      "bid": "bs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Les informations sur les autres ont été lues sur leurs propres pages le 24 décembre 2026.",
+      "bid": "bs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quelle base de données choisir",
+      "bid": "bs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ce starter : beaucoup de petites apps sur un serveur, des agents qui écrivent du SQL, des données qui restent à la maison.",
+        "Supabase : un produit qui grandit et qui a besoin de Postgres, de changements en temps réel et d’une grande communauté.",
+        "Turso : SQLite dans le cloud, des milliers de bases, le retour à un moment choisi.",
+        "PocketBase : un backend dans un fichier pour une app. Ses auteurs ne le recommandent pas encore pour une production critique."
+      ],
+      "bid": "bs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "bs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "SQLite écrit les changements un par un. Pour des milliers d’écritures par seconde, prenez Postgres.",
+        "Si ce service s’arrête, toutes les apps qui gardent des données le sentent.",
+        "Sur un ordinateur personnel, les fichiers appartiennent à un seul utilisateur du système et la frontière tient par les clés. Sur un serveur, chaque app tourne en plus sous son propre utilisateur."
+      ],
+      "bid": "bs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions et réponses",
+      "items": [
+        {
+          "q": "Comment faire une sauvegarde ?",
+          "a": "Copiez les fichiers, ou demandez-le à l’agent du nœud. La copie d’un fichier SQLite est une sauvegarde complète."
+        },
+        {
+          "q": "Deux apps peuvent-elles partager une table ?",
+          "a": "Pas directement. L’une interroge l’autre par une porte, et le propriétaire de la table décide de ce qu’il donne."
+        },
+        {
+          "q": "Comment l’installer ?",
+          "a": "Il arrive avec Fractera et tourne dès le premier démarrage. Une app reçoit sa clé à sa naissance."
+        }
+      ],
+      "bid": "bs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ N’oubliez pas : c’est un starter",
+      "text": "Il fonctionne entièrement, comme décrit plus haut, et il est fait pour que chacun le termine à sa façon. Claude Code, qui vit à l’intérieur, aide à le faire.",
+      "bid": "bs030"
+    }
+  ]
+}

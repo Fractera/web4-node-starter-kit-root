@@ -1,0 +1,346 @@
+{
+  "title": "Uzun süreli bellek paketi: tarihli ve kaynaklı yanıtlar",
+  "description": "Yapay zekâ ajanları için uzun süreli bellek paketi: söz, fotoğraf, PDF ve sesi saklar, tarih ve kaynakla yanıtlar. Mem0, Zep ve ChatGPT ile karşılaştırma.",
+  "keywords": "yapay zekâ uzun süreli bellek, Mem0 alternatifi, Zep alternatifi, yapay zekâ ajanları için bellek, Claude Code belleği, Telegram hatırlatıcıları",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Size ait olan ve bütün ajanlarınıza hizmet eden bir bellek. Bir cümle, bir fotoğraf, bir PDF ya da sesli not alır, bilgileri bir kez çıkarır ve diskinizdeki dört depoya dağıtır. Sorulduğunda tarihiyle, kaynağıyla ve ne kadar emin olduğuyla yanıtlar.",
+      "bid": "gs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Uzun süreli bellek hangi sorunu çözer",
+      "bid": "gs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Modelle konuşma biter ve söylenen her şey gider. Haftaya aynı şeyi yeniden anlatırsınız.",
+        "Bir sohbet servisinin belleği o serviste yaşar: başka bir ajan onu kullanamaz, siz de sakladıklarının tamamını göremezsiniz.",
+        "Not listesi yalnızca yazdığınız kelimenin aynısını bulur, oysa siz anlamı hatırlarsınız."
+      ],
+      "bid": "gs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Her gün bir ajanla konuşanlar ve müşterilerini hatırlaması gereken uygulamalar içindir.",
+      "bid": "gs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Yeni olan ne",
+      "bid": "gs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bir cümle için dört depo. Satır kimin ne zaman söylediğini tutar, vektör anlama göre bulur, graf kimin kime bağlı olduğunu bilir, dosya aslını saklar. Tek tür depo öteki üçünün sorularını kaçırır.",
+        "Model bir kez, girişte çalışır. Yeni cümleyi tek sefer okur, sonra arama kendi depolarınızdan geçer, ucuzdan pahalıya doğru, yanıtı birleştirmek için en çok bir model çağrısıyla.",
+        "Yanıt kanıtını gösterir: tarih, kaynak ve kesinlik derecesi. Bir şeyi nereden bildiğini söyleyemeyen bellek denetlenemez.",
+        "Modelsiz hatırlatmalar. Saati gelir ve sözler sohbette kendiliğinden belirir."
+      ],
+      "bid": "gs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "gs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Unutan bir ajan, her sabah kendinizi yeniden anlattığınız bir alettir. Bir ay sonra sizi tanıyan birini istedik. Bunun için bellek tek uygulamanın işlevi olamaz: her konuşmadan uzun yaşamalı ve aralarında bir sınırla bütün ajanlarca paylaşılmalıdır. Bu yüzden düğümde bir servis olarak durur. Her uygulamanın başkalarının okuyamadığı kendi alanı vardır, sizin olan ana ajan ise hepsini görür.",
+      "bid": "gs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "gs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bellek hemen saklar, yanıtlar ve hatırlatır. Yine de bir başlangıç paketidir, çünkü hayatlar farklıdır, hatırlamaya değer olan da öyle. Onu sizin için içinde yaşayan Claude Code ajanı tamamlar.",
+      "bid": "gs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "gs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Gönderdiğim bağlantıların ardındaki sayfaları oku”",
+        "“Pazar günleri hafta boyunca ne söz verdiğimi söyle”",
+        "“Yemek tariflerini işten ayrı tut”"
+      ],
+      "bid": "gs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "gs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "gs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Teknoloji",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Okuma",
+          "anahtarınızla OpenAI gpt-6-luna ya da aboneliğinizle Claude",
+          "bilgileri çıkarır, kayıt başına bir çağrı"
+        ],
+        [
+          "Ses",
+          "OpenAI whisper-1",
+          "sesli notu metne çevirir"
+        ],
+        [
+          "Satırlar",
+          "SQLite veritabanı",
+          "kim, ne zaman, her mesaj ve yanıt"
+        ],
+        [
+          "Anlam",
+          "vektör deposu, 384 sayı",
+          "anlamla bulur, evde hesaplanır"
+        ],
+        [
+          "Bağlantılar",
+          "LightRAG grafı",
+          "insanlar, şeyler, yerler"
+        ],
+        [
+          "Asıllar",
+          "dosya deposu, özel",
+          "fotoğraflar, PDF’ler, kayıtlar"
+        ],
+        [
+          "Takvim",
+          "kendi saati",
+          "hatırlatmalar, bir kez ya da yinelenen"
+        ]
+      ],
+      "bid": "gs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "gs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Alır",
+        "Verir"
+      ],
+      "rows": [
+        [
+          "`POST /v1/remember`",
+          "bir metin, dosyalar, hatırlatma için bir saat",
+          "neyin anlaşıldığını ve saklandığını"
+        ],
+        [
+          "`POST /v1/recall`",
+          "herhangi sözlerle bir soru",
+          "yanıtı, nesnelerini, kesinliği, geri bildirim için bir numarayı"
+        ],
+        [
+          "`POST /v1/feedback`",
+          "bir yanıtın numarasını ve bir not",
+          "yanında saklanan bir düzeltme"
+        ],
+        [
+          "`GET /v1/journal`",
+          "anahtarı",
+          "belleğin adım adım ne yaptığını"
+        ],
+        [
+          "`GET /v1/contract`",
+          "anahtarı",
+          "bütün bunların koddan üretilmiş kesin tanımını"
+        ]
+      ],
+      "bid": "gs016"
+    },
+    {
+      "kind": "text-p",
+      "text": "Telegram’da bunların hiçbirini yazmazsınız. “Bunu hatırla” ya da “bana hatırlat” dersiniz, istediğiniz sözlerle ve istediğiniz dilde.",
+      "bid": "gs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "bid": "gs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Üstünlük",
+        "Nereden doğrulanır"
+      ],
+      "rows": [
+        [
+          "Saklananlar diskinizde",
+          "satırlar, vektörler, graf ve dosyalar düğümün klasörlerinde"
+        ],
+        [
+          "Düğümün her ajanı kullanabilir",
+          "tek sözleşme, /v1/contract"
+        ],
+        [
+          "Uygulamalar birbirinin belleğini okumaz",
+          "istekteki yabancı bir ad 403 alır"
+        ],
+        [
+          "Yanıta nasıl vardığını görürsünüz",
+          "günlük ve yanıttaki kaynak"
+        ],
+        [
+          "Hatırlatmalar bir şey tutmaz",
+          "saat sohbeti çağırır, hiçbir model uyanmaz"
+        ]
+      ],
+      "bid": "gs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "gs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Uygulama başına dosyası olan veritabanı](/tr/starters/database): kimin neyi ne zaman söylediğini tutan satırlar.",
+        "[Özel dosyalar](/tr/starters/file-storage): fotoğraflarınızın, PDF’lerinizin ve kayıtlarınızın asılları.",
+        "[Bilgisayarınızda metinden vektöre](/tr/starters/embeddings): başka sözlerle sorulan bir sorunun yine de kaydı bulmasının nedeni.",
+        "[İnsanların ve şeylerin grafı](/tr/starters/knowledge-graph): Ayşe’nin tam da o dükkânın muhasebecisi olduğunu bilmesinin nedeni.",
+        "Bir dosyadan bir konuşmaya, hatırlamanın yedi katmanı [AI agent memory](/en/ai-workspace-architect/ai-agent-memory) belgesinde açıklanıyor (İngilizce)."
+      ],
+      "bid": "gs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Mem0 ve Zep ile karşılaştırma",
+      "bid": "gs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Mem0",
+        "Zep"
+      ],
+      "rows": [
+        [
+          "Bellek nerede",
+          "bilgisayarınızda",
+          "onların bulutunda ya da kendi sunucunuzda",
+          "onların bulutunda, kurumsal seçeneklerle"
+        ],
+        [
+          "Fiyat",
+          "yok, artı okuyan model",
+          "sınırlarla ücretsiz, sonra kullanım ya da sözleşme",
+          "10.000 kredi ücretsiz, sonra ayda 125 dolardan başlar"
+        ],
+        [
+          "Bağlantı grafı",
+          "içinde",
+          "bulutun sözleşmeli planında",
+          "ürünün çekirdeği"
+        ],
+        [
+          "Fotoğraf, PDF, ses",
+          "var",
+          "belgelerinde sayılıyor",
+          "okuduğumuz sayfada anlatılmıyor"
+        ],
+        [
+          "Telegram’dan hemen çalışır mı",
+          "evet",
+          "kurmak gerekir",
+          "kurmak gerekir"
+        ],
+        [
+          "Denetçiler için sertifikalar",
+          "yok",
+          "sözleşmeli planda",
+          "SOC 2 Type II, HIPAA"
+        ]
+      ],
+      "bid": "gs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "ChatGPT’nin de belleği var. Neyi saklayacağını kendisi seçer ve OpenAI’ın kendi anlatımına göre her ayrıntıyı tutmaz. Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "gs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Hangi belleği seçmeli",
+      "bid": "gs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bu paket: kişisel ya da iş için bir ajan, özel hayat ve belgeler, birkaç uygulamaya tek bellek.",
+        "Mem0: kendi yapay zekâ ürününüzü kuruyorsunuz ve belleği API ile istiyorsunuz.",
+        "Zep: bilgilerin zamanla değiştiği ve denetçinin evrak istediği bir şirket ürünü.",
+        "ChatGPT: yalnızca ChatGPT ile konuşuyorsunuz ve hiçbir şey kurmak istemiyorsunuz."
+      ],
+      "bid": "gs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "gs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Yanıt anında gelmez. Süresini tuttuğumuz ikisi 36 ve 42 saniye sürdü.",
+        "Tek bir kayıt henüz tamamen unutulamaz: graf hiçbir şeyi silmez.",
+        "Web sayfalarının ve YouTube’un bağlantıları bağlantı olarak saklanır, okunmaz.",
+        "Yeni bir kayıt yalnızca o tek okuma için OpenAI’a ya da Anthropic’e gider."
+      ],
+      "bid": "gs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "OpenAI anahtarı olmadan çalışır mı?",
+          "a": "Evet. Kayıtları aboneliğinizle Claude okur. Sesli not için OpenAI gerekir."
+        },
+        {
+          "q": "Bilgisayarda ne kadar bellek ister?",
+          "a": "1 GB’tan fazla yer boş olduğu sürece çalışır. Daha azsa düğüm onu iş için açar."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile, dört deposuna bağlı olarak gelir."
+        }
+      ],
+      "bid": "gs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir başlangıç paketi",
+      "text": "Yukarıda anlatıldığı gibi eksiksiz çalışır ve herkes kendine göre tamamlasın diye yapıldı. Bunda içinde yaşayan Claude Code yardım eder.",
+      "bid": "gs030"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { branchRoot, elementRoot, wordsIn } from '@/lib/page-tree'
 import { brand } from '@/lib/brand'
-import { fillSite, snippetResponse } from '@/lib/snippet/page-snippet'
+import { fillSite, snippetLang, snippetResponse } from '@/lib/snippet/page-snippet'
 
 // Сниппет главной (шаг узла 458-3): заголовок главной, а пуст он — имя сайта; рисуется при первом запросе.
 // The home's own picture first (Roma, Telegram 1133, 2026-12-21: «сделай снипет вот такой» — the first screen itself, its words and
@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return []
 }
 export async function GET(_req: Request, ctx: { params: Promise<{ lang: string }> }) {
-  const { lang } = await ctx.params
+  const { lang: pageLang } = await ctx.params, lang = snippetLang(pageLang)
   if (/^[a-z]{2}$/.test(lang)) {
     const own = path.join(elementRoot(), 'public', 'home', 'snippet', `${lang}.png`)
     if (fs.existsSync(own)) {

@@ -1,0 +1,287 @@
+{
+  "title": "Redis önbellek paketi: yuva hazır, motor henüz değil",
+  "description": "Geliştirilmekte olan Redis önbellek paketi: ne için, nasıl çalışacak, bugün ne hazır ve bu arada ne kullanmalı. Upstash ve Valkey ile karşılaştırma.",
+  "keywords": "Redis önbellek başlangıç paketi, Upstash alternatifi, Valkey, sayaçlar ve kuyruklar, yapay zekâ uygulamaları için Redis, kendi sunucunda önbellek",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Bütün uygulamalarınızın sayaçları ve kuyrukları için hızlı bir depo. İlk satırlarda söylüyoruz: motor yapılmadı. Düğümdeki yeri, sözleşmesi ve planı hazır; bu sayfa servisin ne yapacağını ve o zamana kadar ne kullanacağınızı anlatıyor.",
+      "bid": "ks000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Redis paketi hangi sorunu çözecek",
+      "bid": "ks001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Beğeniler, görüntülemeler ve “okundu” işaretleri binlerce gelen minicik yazmalardır. Tek tek yazılınca veritabanını ufak işlerle oyalar.",
+        "SQLite değişiklikleri teker teker yazar; bir tıklama dalgası tam da siparişlerin beklediği yerde kuyruk yapar.",
+        "Sayaca ihtiyaç duyan her uygulama kendininkini icat etmeye başlar."
+      ],
+      "bid": "ks002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Küçük olay dalgası yaşayan siteler ve uygulamalar için olacak: birden popülerleşen bir video, bir indirim, bir oylama.",
+      "bid": "ks003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Planda yeni olan ne",
+      "bid": "ks004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Hızlı depo veritabanının yardımcısıdır, ikinci bir gerçek değildir. Tıklamaları bellekte toplar ve toplamları topluca teslim eder; elektrik kesintisi birkaç sayıyı kaybettirir, bir siparişi asla.",
+        "Bütün uygulamalara tek motor, düğümün öteki depolarındaki gibi her uygulamanın anahtarıyla bir sınır.",
+        "Çağrıldığında uyanır. Küçük bir sunucu, gece kimsenin girmediği bir site için bellekte motor tutmaz."
+      ],
+      "bid": "ks005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Neden her sunucuyla birlikte gelir",
+      "bid": "ks006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Düğümün planında beş tür bellek var: satırlar, dosyalar, vektörler, bağlantılar ve hızlı sayaçlar. Dördü çalışıyor. Beşincisini de karta koyduk, çünkü bugün yazılan bir uygulama sayaçlarının nereye gideceğini şimdiden görebilir; çekirdek de onun yerini, durumunu ve komşularını bilir. İşini yapabilene kadar kapalıdır ve yer tutmaz. Onu bilerek görünür bıraktık: boş bir yuva sessizlikten daha dürüsttür.",
+      "bid": "ks007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "İçinde bir Claude Code ajanı yaşıyor: kendinize göre tamamlayın",
+      "bid": "ks008"
+    },
+    {
+      "kind": "text-p",
+      "text": "On iki paketten henüz çalışmayan tek o, yine de içinde düğümün sözleşmesini bilen bir Claude Code ajanı şimdiden yaşıyor. Motoru bizi beklemeden kurabilirsiniz.",
+      "bid": "ks009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Örneğin ondan şunları isteyin:",
+      "bid": "ks010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Valkey koy ve sayaçlar için kapılar aç”",
+        "“Toplamları dakikada bir veritabanına aktar”",
+        "“Mektuplar için bir kuyruk yap”"
+      ],
+      "bid": "ks011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ajana Telegram’daki botundan, günlük sözlerle yazarsınız. Yalnızca bu servisin klasöründeki kodu değiştirir, bir önizleme gösterir, siz kabul eder ya da reddedersiniz. Programlama bilmeniz gerekmez, bir Claude aboneliği gerekir. [Böyle bir ajan bir servisin içinde nasıl yaşar](/en/ai-workspace-architect/claude-code-agents) (İngilizce).",
+      "bid": "ks012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerden oluşur",
+      "bid": "ks013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parça",
+        "Durum",
+        "Ne yapar"
+      ],
+      "rows": [
+        [
+          "Klasör, pasaport, sözleşme",
+          "yapıldı",
+          "çekirdek servisi kurar ve gösterir"
+        ],
+        [
+          "Anahtar",
+          "yapıldı",
+          "baştan kapalı, nedeni yazılı"
+        ],
+        [
+          "Servisin sayfası",
+          "yapıldı",
+          "ne için olduğunu anlatır"
+        ],
+        [
+          "Motor",
+          "yapılmadı",
+          "Redis ya da uyumlu biri"
+        ],
+        [
+          "Sayaç ve kuyruk kapıları",
+          "yapılmadı",
+          "ekle, oku, kuyruktan al"
+        ],
+        [
+          "Toplamların aktarımı",
+          "yapılmadı",
+          "topluca veritabanına"
+        ]
+      ],
+      "bid": "ks014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alır, ne verir",
+      "bid": "ks015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "İstek",
+        "Bugün",
+        "Planda"
+      ],
+      "rows": [
+        [
+          "bir sayaca ekle",
+          "yanıt veren yok",
+          "yeni değer hemen, toplam sonra veritabanında"
+        ],
+        [
+          "bir sayacı oku",
+          "yanıt veren yok",
+          "bellekteki değer"
+        ],
+        [
+          "kuyruğa koy, kuyruktan al",
+          "yanıt veren yok",
+          "bir görev bir çalışana"
+        ]
+      ],
+      "bid": "ks016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Nelerle birlikte çalışır",
+      "bid": "ks017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Küçük uygulamalar için veritabanı](/tr/starters/database): görüntülemelerinizi bugün o sayıyor, planda ise toplamları buradan alıyor.",
+        "Öteki bellek türleri şimdiden çalışıyor: [kalıcı adresli dosyalar](/tr/starters/file-storage), [vektörler](/tr/starters/vector-database) ve [bilgiler arasındaki bağlantılar](/tr/starters/knowledge-graph).",
+        "[Bu servisin çıktığı kalıp](/tr/starters/service-template): uzun işler için şimdi çalışan bir kuyruğu var, mektupların ve resimlerin önbelleği beklemesi gerekmez.",
+        "Bir düğümün servislerini kimin uyandırıp uyuttuğu [AI agent orchestrator](/en/ai-workspace-architect/ai-agent-orchestrator) belgesinde anlatılıyor (İngilizce)."
+      ],
+      "bid": "ks018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Upstash, Redis ve Valkey ile karşılaştırma",
+      "bid": "ks019"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Bu paket",
+        "Upstash",
+        "Kendi Redis ya da Valkey’iniz"
+      ],
+      "rows": [
+        [
+          "Bugün çalışıyor mu",
+          "hayır",
+          "evet",
+          "evet"
+        ],
+        [
+          "Nerede durur",
+          "bilgisayarınızda",
+          "onların bulutunda",
+          "bilgisayarınızda"
+        ],
+        [
+          "Fiyat",
+          "yok",
+          "ayda 500.000 komuta kadar ücretsiz, sonra 100.000 komut 0,20 dolar",
+          "yok"
+        ],
+        [
+          "Uygulamalar arasında sınır",
+          "planda, anahtarla",
+          "her birine bir veritabanı",
+          "siz kurarsınız"
+        ],
+        [
+          "Veritabanına aktarım",
+          "planda",
+          "siz yazarsınız",
+          "siz yazarsınız"
+        ],
+        [
+          "Lisans",
+          "bizim bölümümüz MIT",
+          "ücretli bir servis",
+          "Redis: üç lisanstan biri, Valkey: BSD"
+        ]
+      ],
+      "bid": "ks020"
+    },
+    {
+      "kind": "text-p",
+      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "bid": "ks021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Bu arada ne kullanmalı",
+      "bid": "ks022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Hiçbir şey: küçük bir işletmenin sitesine önbellek gerekmez. Veritabanı günde binlerce görüntülemeyi tek başına kaldırır.",
+        "Upstash: tam şu anda bir dalganız var ve onun için sunucu işletmek istemiyorsunuz.",
+        "Valkey: evde açık bir motor istiyorsunuz ve toplamların aktarımını yazabiliyorsunuz."
+      ],
+      "bid": "ks023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sınırlar",
+      "bid": "ks024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Bugün uygulamalarınıza hiçbir şey vermez.",
+        "Bir tarih yok. Çalıştığında bu sayfa söyleyecek.",
+        "Redis Windows için yapılmamıştır, bu yüzden servis macOS ve Linux için düşünüldü."
+      ],
+      "bid": "ks025"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Sorular ve yanıtlar",
+      "items": [
+        {
+          "q": "Çalışmayan bir şeyi neden yayınlıyorsunuz?",
+          "a": "Çünkü düğümün planında var ve her kurulumda duruyor. Bunu sonradan değil burada öğrenmeniz daha iyi."
+        },
+        {
+          "q": "Kendim kurabilir miyim?",
+          "a": "Evet. Kodu alın: içindeki Claude Code ajanı düğümün sözleşmesini biliyor."
+        },
+        {
+          "q": "Nasıl kurarım?",
+          "a": "Fractera ile, kapalı olarak gelir."
+        }
+      ],
+      "bid": "ks026"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Unutmayın: bu bir temel",
+      "text": "Motoru henüz yok. Onu içinde yaşayan ajanla birlikte kurabilirsiniz.",
+      "bid": "ks027"
+    }
+  ]
+}

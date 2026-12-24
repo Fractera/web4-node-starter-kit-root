@@ -1,0 +1,54 @@
+{
+ "title": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün her parçası",
+ "description": "Fractera’nın tüm yapay zekâ ajanı başlangıç paketleri tek sayfada: karargâh, çekirdek, giriş, veritabanı, dosyalar, bellek, graf, ayarlar, ödemeler.",
+ "keywords": "yapay zekâ ajanı başlangıç paketleri, yapay zekâ ajanı başlangıç seti, açık kaynak yapay zekâ ajanı, yapay zekâ ajanı şablonları, kendi sunucunda çalışan paketler, Fractera",
+ "hero": {
+  "brand": "Fractera başlangıç paketleri",
+  "open": "Açık kod, MIT",
+  "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
+  "gold": "Düğümün her parçasının kendi deposu var. İstediğinizi alın.",
+  "lead": "Başlangıç paketi, tek işi ve içinde bir ajanı olan hazır bir sunucudur. Asıl işi ilk günden yapar, gerisini ona sade sözlerle öğretirsiniz. Hepsi burada: her biri ne yapar, henüz neyi yapamaz ve kodu nerede.",
+  "facts": ["17 başlangıç paketi", "11 servis hemen gelir", "ücretsiz"],
+  "get": "Fractera’yı alın",
+  "code": "GitHub’daki kod",
+  "note": "Kart bir çizimdir. Üzerindeki video, fotoğraf, müzik, alım satım ve satış, kendinizin ekleyebileceklerine örnektir."
+ },
+ "why": {
+  "title": "Neden bu kadar çoklar",
+  "gold": "Her biri bir iş yapar, ötekiler onun üzerinde durur.",
+  "text": [
+   "Bir pastane düşünün. Müşteriyi tanıması, siparişi yazması, pastanın fotoğrafını saklaması ve gelecek ay bu kişinin vişne sevdiğini hatırlaması gerekir. Bunlar dört ayrı iş. Dükkân hepsini kendisi yaparsa bir sonraki uygulamanıza aynı şeyleri yeniden öğretmek gerekir.",
+   "Bu yüzden her iş kendi başına yaşar ve bütün uygulamalarınız onu aynı anda kullanır. Girişi kaldırın, kimse içeri giremez. Veritabanını durdurun, siparişi yazacak yer kalmaz. Çekirdek olmadan servisler birbirinden hiç haberdar olmaz. Biri bozulduğunda da yalnızca onu onarır ya da değiştirirsiniz, geri kalanına dokunmazsınız."
+  ],
+  "list": "Bütün paketler sırayla",
+  "still": "Animasyonu durdur"
+ },
+ "labels": {
+  "more": "Devamını okuyun",
+  "code": "GitHub’daki kod",
+  "repo": "depo",
+  "inside": "İçinde bir Claude Code ajanı yaşıyor. Bu bir başlangıç paketi, kendinize göre tamamlayın:"
+ },
+ "groups": {"yours": "İlki, sizinki", "base": "Temel", "keep": "Depolar", "think": "Bellek ve arama", "run": "Yönetim", "ready": "Bitmiş ürünler", "later": "Sırasını bekleyenler", "make": "Yeni servisler için"},
+ "parts": {
+  "hq": {"name": "Kişisel Karargâh", "title": "Kişisel Karargâh: her şeyin başladığı uygulama", "gold": "İşleriniz, siteleriniz ve projeleriniz tek bir Telegram penceresinde.", "text": "Bir cümle yazarsınız. Karargâh onu işlere ayırır, her birine bir zaman verir ve sonuna kadar götürür. Sonradan yapacağınız her uygulama gibi o da bir şablondan doğar: bir mağaza, bir randevu sayfası, ajanlı bir kanal. Bir ailede ya da ekipte herkesin karargâhı olabilir, kimse orada başkasının işlerini görmez.", "ask": "Aile gezileri için bir bölüm ekle"},
+  "core": {"name": "Çekirdek", "title": "Çekirdek: her servisi tanır, yenilerini kurar", "gold": "Ana ajan burada yaşar, önce onunla konuşursunuz.", "text": "Çekirdek servislerin listesini tutar, şablondan yenilerini yapar, düşenleri yeniden başlatır ve ajanlarını birbiriyle tanıştırır. Kurulum onunla başlar, öteki paketleri de o getirir. Çekirdek yeniden başlarken ajanlar kısa bir süre susar, siteleriniz çalışmaya devam eder.", "ask": "Kendine bir beceri yaz: her sabah bana haberleri topla"},
+  "auth": {"name": "Giriş", "title": "Giriş: bütün uygulamalarınıza tek kapı", "gold": "Kişi bir kez giriş yapar, her yerde tanınır.", "text": "Uygulama kimin geldiğini ve ne yapabileceğini sorar. Karşılığında bir ad ve roller alır, parola asla almaz. On dört rol, bir de misafirler vardır. Parolalı e-posta hemen çalışır; Google ve e-postayla gelen bağlantı anahtarlarınızı ister. Unutulan parola henüz yenilenemiyor.", "ask": "E-postayla parola yenilemeyi ekle"},
+  "data": {"name": "Veritabanı", "title": "SQLite veritabanı: her uygulamaya ayrı bir dosya", "gold": "Siparişler, müşteriler ve notlar diskinizde kalır.", "text": "Uygulama tablolarını kendisi kurar ve sıradan SQL ile çalışır. Komşunun dosyasını açamaz, çünkü her birinin anahtarı ayrıdır. Veritabanı internetten hiç görünmez. Bir uygulamayı silerseniz yalnızca onun dosyası gider.", "ask": "Veritabanı dosyalarını her gece ikinci diske kopyala"},
+  "storage": {"name": "Dosyalar", "title": "Dosya deposu: kalıcı adresli fotoğraf, video ve belgeler", "gold": "Bir resmin bağlantısı gelecek yıl da çalışır.", "text": "200 MB’a kadar bir dosya, hiç değişmeyen bir adres alır. Onu herkese açık ya da özel yaparsınız. Servis küçük resimleri hazırlar, resmi istediğiniz yerden keser ve videonun yalnızca istediğiniz saniyelerini tutar.", "ask": "Fotoğraflara filigranımı koy"},
+  "embeddings": {"name": "Kendi vektörleri", "title": "Yerel embedding: bir metnin anlamı sayılarla", "gold": "Anahtar gerekmez, metin bilgisayarınızda kalır.", "text": "Makinenizdeki küçük bir model, bir cümleyi 384 sayıya çevirir. Arama, graf ve bellek “teslimat” ile “kapınıza getirildi” sözlerinin aynı şeyi anlattığını böyle anlar. Kısa bir cümle 6 ile 25 milisaniye sürer, elli kadar dilde. Karşılığında model bir gigabayta yakın bellek tutar.", "ask": "Portekizcede daha iyi bir model koy"},
+  "vectors": {"name": "Vektörler", "title": "Vektör arama: başka sözlerle söyleneni bulur", "gold": "Paketin ne kadar sürdüğünü sorun, “iki günde teslimat”ı bulur.", "text": "Yan tarafta yapılan sayılar burada saklanır, bir soruya en yakın olan da burada bulunur. Her uygulamanın kendi rafları vardır, başkasınınkine bakamaz. Rafa ne konacağına uygulama karar verir.", "ask": "Aynı anda hem kelimeye hem anlama göre ara"},
+  "graph": {"name": "Graf", "title": "LightRAG grafı: kim ve ne birbirine ait", "gold": "Ajan bir bağlantıyı bir kez öğrenir, sonra onu izler.", "text": "Bir tedarikçi, onun kili, gecikme mektubu ve ona yanıt veren kişi: graf bunların tek bir hikâye olduğunu hatırlar. Yazmak ve aramak dil modeli istemez, bir çağrı yaklaşık iki saniye sürer. Hiçbir şey uymuyorsa graf bunu söyler.", "ask": "Tek bir bilgiyi düzeltmeyi ve silmeyi öğren"},
+  "memory": {"name": "Bellek", "title": "Derin bellek: ne söylediniz ve ne zaman", "gold": "Bugün “bunu hatırla” deyin, altı ay sonra “bana hatırlat”.", "text": "Bir cümle, bir fotoğraf, bir PDF ya da sesli not bir kez okunur ve sizde kalır. Yanıt tarihi ve kaynağıyla gelir. Hatırlatma, söylediğiniz dakikada sohbette kendiliğinden belirir. Yeni olanı bir OpenAI ya da Claude modeli okur, kayıt da yalnızca o okuma için onlara gider. Tek bir kaydı tamamen unutmayı henüz bilmez.", "ask": "Gönderdiğim bağlantıların ardındaki sayfaları oku"},
+  "config": {"name": "Ayarlar", "title": "Site ayarları: bütün sitelerinize tek ekran", "gold": "Menüyü bir kez değiştirin, her yerde değişsin.", "text": "Ad, diller, menü, alt bilgi, çerez bandı ve on iki anahtar tek yerde durur. Kaydedersiniz, birkaç saniye içinde siteler yeniden derlenmeden değişikliği alır. Ayırdığınız bir uygulama kendi ayarlarını tutar.", "ask": "Çalışma saatlerini ekle, bütün siteler göstersin"},
+  "market": {"name": "Pazar yeri", "title": "Pazar yeri: kurmadan önce hazır olana bakın", "gold": "Ajan bulur, siz evet ya da hayır dersiniz.", "text": "Düğümünüzde bir şey eksiktir, ajan da paket mağazasına sorar. Bulduğu şey kararınızı bekler. Tek kopya bütün uygulamalarınıza yeter. Raf şimdilik neredeyse boş: satışta tek bir paket var, Exa ile web araması.", "ask": "Bana 20 dolardan pahalı hiçbir şey gösterme"},
+  "projects": {"name": "Projeler", "title": "Projeler: bir cümle, birkaç iş, her biri bitmiş", "gold": "Tek mesajdan bir hatırlatma, bir mektup ve bir site.", "text": "Ajan mesajı parçalara ayırır ve her iş için bir model seçer: hatırlatma için hızlısını, kod için güçlüsünü. Bir iş, adımları, sonucu ve kendi konuşması olan bir karttır. Son söz sizindir.", "ask": "Ekibim için bir iş panosu yap"},
+  "geochron": {"name": "Geochron", "title": "Geochron: yolu da hesaplayan gün planı", "gold": "Işınlanamayacağınızı bilen bir takvim.", "text": "İşler, yerler ve insanlar günün tek çizgisinde buluşur. Geochron adresler arasındaki yolu hesaplar, aynı güzergâhtaki işleri bir araya koyar ve iki buluşma sığmayınca sizi uyarır. Çizgiyi elle yeniden düzenleyebilirsiniz.", "ask": "Yolu bisikletle hesapla"},
+  "design": {"name": "Tasarım", "title": "Tasarım: siteyi önce görün, sonra kurun", "gold": "Yüzden fazla hazır stil, her birini açabilirsiniz.", "text": "Aynı sayfayı farklı tasarım becerileri çizer, telefonda ve bilgisayarda. Sayfaları çevirir, bir görünüm seçersiniz, ajanınız da sitenizi o görünümde kurar. Katalog açık ve ücretsizdir.", "ask": "Sayfamı bu stilde ama benim renklerimle yap"},
+  "stripe": {"name": "Ödemeler", "title": "Stripe ödemeleri: kartlar kendi hesabınıza", "gold": "Her uygulama satış yapabilir, anahtarlar tek yerde durur.", "text": "Uygulama bir ödeme bağlantısı ister, alıcı Stripe sayfasında öder, kart numarası size hiç ulaşmaz. Anahtarlarınızı verene kadar servis kapalı kalır. Tek seferlik ödemeleri alır, abonelik henüz yok. İadeler Stripe’ın kendisinde yapılır.", "ask": "Aylık abonelik ekle"},
+  "cache": {"name": "Hızlı önbellek", "title": "Redis önbellek: karttaki yeri var, motoru yok", "gold": "Dürüst olalım, bugün hiçbir şey yapmıyor.", "text": "Beğeniler, görüntülemeler ve kuyruklar sık sık ve ufak ufak yazılır, bellekte hızlı bir depo ister. Yeri, pasaportu ve düğümle sözleşmesi hazır; Redis’in kendisi bağlı değil. Servis kapalıdır ve yer tutmaz.", "slot": ["motor", "yolda"], "ask": "Valkey koy ve sayaçlar için kapılar aç"},
+  "native": {"name": "Şablon", "title": "Servis şablonu: henüz olmayan şey için bir taslak", "gold": "Resim üreteci, posta gönderimi, arama: herkes için bir kez yapılır.", "text": "Hiçbir servis uymadığında çekirdek bu taslaktan yeni bir tane yapar. Komşular için kapıları, her biri için bir anahtarı, uzun işler için bir kuyruğu ve kendi Claude Code ajanı hazırdır. Taslak kendi başına bir şey yapmaz. Site ya da mağaza için başka bir şablon var, Kişisel Karargâhınız da ondan doğdu.", "ask": "Gönderiler için kapak çizen bir servis yap"}
+ },
+ "store": {"title": "Mağazadaki paketler", "gold": "Ayrı yazılmış, fiyatı göz önünde.", "all": "Mağazanın bütün paketleri"},
+ "final": {"title": "Tek bir kurulumla başlayın", "text": "Tek kurulum çekirdeği, Kişisel Karargâhı ve on bir servisi getirir. Projeler, Geochron ve Tasarım hemen yanında, kendi depolarında.", "get": "Fractera’yı alın", "code": "GitHub’daki kod"}
+}

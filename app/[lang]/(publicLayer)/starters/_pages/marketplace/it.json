@@ -1,0 +1,328 @@
+{
+  "title": "Starter client di marketplace IA: cerca prima di costruire",
+  "description": "Client di marketplace IA: il tuo agente descrive il compito, riceve servizi pronti, decidi tu, una copia serve tutti. Rispetto a MCP Registry e n8n.",
+  "keywords": "client di marketplace IA, marketplace per agenti IA, alternativa a MCP Registry, alternativa ai modelli n8n, comprare o costruire, microservizi pronti",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Il lato di chi compra in un negozio di servizi pronti, dentro il tuo server. Un’app o tu descrivete un compito con parole semplici, e tornano i servizi adatti, con il motivo, il prezzo e una pagina. Tu scegli, e il nucleo installa il servizio per tutte le tue app.",
+      "bid": "is000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che problema risolve lo starter di marketplace",
+      "bid": "is001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Un agente che sa scrivere codice lo scrive sempre, anche per un problema che qualcun altro ha risolto ieri. Lo paghi in token e in giorni.",
+        "Non si sa che cosa cercare: il bisogno suona come «voglio sapere che cosa hanno fatto uscire i concorrenti», e la risposta si chiama servizio di ricerca web.",
+        "Un agente con il diritto di comprare è pericoloso, e uno senza si ferma a ogni passo."
+      ],
+      "bid": "is002"
+    },
+    {
+      "kind": "text-p",
+      "text": "È per chi ha agenti che costruiscono cose e per chi conta quanto costa un mese di costruzione.",
+      "bid": "is003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa c’è di nuovo",
+      "bid": "is004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "È il bisogno a far partire la ricerca, e a chiedere è un’app. Quando il tuo nodo non sa fare un compito, il suo agente chiede da solo al negozio e ti porta quello che ha trovato.",
+        "Quello che compri è un server con un agente. Ha codice, dati e indirizzo propri, sta sul tuo computer, e il suo agente può insegnargli altro. Un plugin o un connettore non vive così.",
+        "Un acquisto serve tutti. Il servizio si installa una volta per il nodo, e ogni app lo chiama, con la propria chiave quando il fornitore è a pagamento.",
+        "L’agente consiglia, la persona decide. Ciò che trova aspetta con le parole «consigliato, in attesa della tua decisione», e un pagamento apre una finestra che solo tu puoi confermare."
+      ],
+      "bid": "is005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Perché arriva con ogni server",
+      "bid": "is006"
+    },
+    {
+      "kind": "text-p",
+      "text": "La prima domanda di un compito nuovo dovrebbe essere «qualcuno ce l’ha già?». Se il negozio fosse un sito da qualche parte, un agente se ne dimenticherebbe e comincerebbe a scrivere. Perciò la porta del negozio è su ogni nodo, e guardare lì è un passo del lavoro, dopo i vicini e prima di costruire. Costa una richiesta e può far risparmiare un mese.",
+      "bid": "is007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dentro vive un agente Claude Code: rendilo tuo",
+      "bid": "is008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ricerca, scelta e carrello sono pronti. Le regole per comprare cambiano da persona a persona, quindi anche questo è uno starter: Claude Code lo rifà su misura per te.",
+      "bid": "is009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Per esempio, chiedigli:",
+      "bid": "is010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "«Non mostrarmi niente che costi più di 20 dollari»",
+        "«Una volta al mese mandami le novità sui miei temi»",
+        "«Chiedi a due persone quando un acquisto supera i cento»"
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Scrivi all’agente nel suo bot Telegram, con parole normali. Cambia solo il codice nella cartella di questo servizio, ti mostra un’anteprima e tu accetti o rifiuti. Non serve saper programmare, serve un abbonamento Claude. [Come vive un agente così dentro un servizio](/en/ai-workspace-architect/claude-code-agents) (in inglese).",
+      "bid": "is012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Di che cosa è fatto",
+      "bid": "is013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnologia",
+        "Che cosa fa"
+      ],
+      "rows": [
+        [
+          "Ricerca",
+          "il nucleo firma la richiesta, il negozio risponde",
+          "il compito a parole, fino a 500 caratteri"
+        ],
+        [
+          "Scelta",
+          "schede con uno stato",
+          "consigliato, tenuto, rifiutato, nel carrello, comprato, installato"
+        ],
+        [
+          "Carrello",
+          "un elenco per un solo pagamento",
+          "più servizi insieme"
+        ],
+        [
+          "Pagamento",
+          "la cassa di Fractera, una finestra per chi paga",
+          "un agente non può premerla"
+        ],
+        [
+          "Installazione",
+          "il nucleo del nodo",
+          "un nuovo servizio con cartella, porta e indirizzo propri"
+        ],
+        [
+          "Storia",
+          "il database del nodo",
+          "che cosa hai preso e che cosa hai rifiutato"
+        ]
+      ],
+      "bid": "is014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa riceve e che cosa restituisce",
+      "bid": "is015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Richiesta",
+        "Riceve",
+        "Restituisce"
+      ],
+      "rows": [
+        [
+          "`POST /api/recommend`",
+          "il compito a parole semplici, una lingua",
+          "servizi con motivo, prezzo e pagina"
+        ],
+        [
+          "`POST /api/choice`",
+          "un servizio e la tua decisione",
+          "il nuovo stato della sua scheda"
+        ],
+        [
+          "`GET, POST /api/cart`",
+          "servizi da pagare insieme",
+          "l’elenco e il totale"
+        ],
+        [
+          "`GET /api/history`",
+          "la chiave",
+          "tutto ciò che è stato scelto, comprato e rifiutato"
+        ]
+      ],
+      "bid": "is016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "I vantaggi e dove verificarli",
+      "bid": "is017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vantaggio",
+        "Dove verificarlo"
+      ],
+      "rows": [
+        [
+          "La ricerca parte dal compito",
+          "chiedi con parole tue, senza il nome di un prodotto"
+        ],
+        [
+          "Niente si compra senza di te",
+          "lo stato aspetta, il pagamento è una finestra a parte"
+        ],
+        [
+          "Una copia per dieci app",
+          "il servizio è un elemento del nodo"
+        ],
+        [
+          "Il codice resta tuo",
+          "sta nella tua cartella e funziona senza il negozio"
+        ],
+        [
+          "I rifiuti si ricordano",
+          "lo stesso servizio non ti viene riproposto"
+        ]
+      ],
+      "bid": "is018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Con che cosa lavora",
+      "bid": "is019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Il modello di microservizio IA](/it/starters/service-template): nel negozio non c’era niente di adatto, quindi il nucleo fa un nuovo servizio con questa base.",
+        "[Il database del nodo](/it/starters/database): lì è scritto che cosa hai preso, comprato e rifiutato, e la stessa offerta non arriva due volte.",
+        "[Stripe per i tuoi clienti](/it/starters/payments): questa pagina parla di ciò che compri, quella di ciò che vendi.",
+        "Il lato di chi vende, i prezzi e la strada di un acquisto sono in [AI microservices marketplace](/en/ai-workspace-architect/ai-microservices-marketplace) (in inglese)."
+      ],
+      "bid": "is020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Confronto con MCP Registry e i modelli n8n",
+      "bid": "is021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Questo starter",
+        "MCP Registry",
+        "Modelli n8n"
+      ],
+      "rows": [
+        [
+          "Che cosa ottieni",
+          "un servizio intero con il suo agente",
+          "l’indirizzo di un server MCP",
+          "lo schema di un flusso"
+        ],
+        [
+          "Come si trova",
+          "dal compito, lo cerca il tuo agente",
+          "da un elenco, per programmi",
+          "con la ricerca del sito"
+        ],
+        [
+          "Chi lo installa",
+          "il nucleo del tuo nodo",
+          "tu, nel tuo client",
+          "tu, in n8n"
+        ],
+        [
+          "Quanto ce n’è",
+          "per ora un servizio a pagamento",
+          "un grande elenco aperto",
+          "più di 14.000"
+        ],
+        [
+          "Prezzo",
+          "gratis e a pagamento",
+          "decide ogni server",
+          "gratis e a pagamento"
+        ],
+        [
+          "Stato",
+          "funziona, lo scaffale è giovane",
+          "anteprima, a detta degli autori",
+          "funziona"
+        ]
+      ],
+      "bid": "is022"
+    },
+    {
+      "kind": "text-p",
+      "text": "I dati sugli altri sono stati letti sulle loro pagine il 24 dicembre 2026.",
+      "bid": "is023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quale scegliere",
+      "bid": "is024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Questo starter: hai un nodo Fractera e vuoi che i suoi agenti guardino prima di costruire.",
+        "MCP Registry: ti serve oggi uno strumento per Claude o per un altro client, e ce ne sono migliaia tra cui scegliere.",
+        "n8n: il compito è una catena di servizi noti, un modulo, una tabella e una lettera."
+      ],
+      "bid": "is025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limiti",
+      "bid": "is026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Lo scaffale è quasi vuoto: in vendita c’è un servizio a pagamento, una ricerca web su Exa a 7 dollari.",
+        "Un servizio gratuito è stato installato dal primo clic all’ultimo. Un acquisto a pagamento non l’abbiamo ancora visto arrivare fino in fondo.",
+        "Un servizio pronto è un inizio. Per il tuo caso può servire altro lavoro."
+      ],
+      "bid": "is027"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Domande e risposte",
+      "items": [
+        {
+          "q": "Che cosa viene a sapere di me il negozio?",
+          "a": "La richiesta è firmata dal tuo nodo e porta le parole del compito. Non scriverci cose private."
+        },
+        {
+          "q": "Posso vendere un mio servizio?",
+          "a": "Il negozio è fatto per questo: un lavoro chiaro che altri prenderebbero. Questo starter copre l’acquisto."
+        },
+        {
+          "q": "Come lo installo?",
+          "a": "Arriva con ogni installazione di Fractera, collegato al negozio."
+        }
+      ],
+      "bid": "is028"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Ricorda: questo è uno starter",
+      "text": "Funziona per intero, come descritto sopra, ed è fatto perché chiunque lo finisca a modo suo. Aiuta Claude Code, che vive dentro.",
+      "bid": "is029"
+    }
+  ]
+}

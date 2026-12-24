@@ -1,0 +1,334 @@
+{
+  "title": "Starter de LightRAG: fatos e ligações sem chamar um modelo",
+  "description": "Starter de LightRAG para agentes de IA: fatos e ligações guardados e achados sem chamar um LLM, no seu computador. Frente ao LightRAG original e ao GraphRAG.",
+  "keywords": "starter de LightRAG, LightRAG auto-hospedado, LightRAG sem LLM, alternativa ao GraphRAG, alternativa ao Graphiti, grafo de conhecimento para agentes de IA",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Um grafo de conhecimento para agentes: pessoas, coisas, as ligações entre elas e o texto de onde veio cada fato. O agente traz os fatos prontos e depois pergunta por palavras-chave. O motor é o LightRAG, e na nossa montagem ele não chama um modelo de linguagem nenhuma vez, nem para guardar nem para achar.",
+      "bid": "fs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Que problema o starter de LightRAG resolve",
+      "bid": "fs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A busca por semelhança acha uma página parecida, e muitas vezes a pergunta é sobre uma ligação: quem fornece, o que depende disso, o que quebrou depois.",
+        "As ferramentas de grafo de sempre mandam cada pedaço de texto a um modelo de linguagem, então encher o grafo custa dinheiro a cada vez e demora.",
+        "Um agente começa cada tarefa do zero e aprende de novo a mesma coisa sobre o seu negócio."
+      ],
+      "bid": "fs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "É para agentes que trabalham muito tempo com um mesmo negócio: fornecedores, clientes, código, contratos, decisões.",
+      "bid": "fs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "O que há de novo",
+      "bid": "fs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Zero chamadas a um modelo dentro do grafo. O agente que fez o trabalho já conhece os fatos, entrega tudo pronto, e o motor só calcula vetores no mesmo computador. Cada resposta a uma inclusão traz llmCalls: 0.",
+        "“Nada encontrado” é uma resposta de verdade. Medimos o limiar de proximidade em 21 perguntas: com 0,5, todas as 12 sobre coisas conhecidas tiveram resposta, e todas as 9 sobre coisas estranhas voltaram vazias.",
+        "Nenhum processo fica esperando na memória. Cada chamada liga, trabalha uns dois segundos, usa uns 200 MB e termina. Um grafo consultado dez vezes por dia não custa nada no intervalo."
+      ],
+      "bid": "fs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Por que ele vem com todo servidor",
+      "bid": "fs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Duas coisas do nó precisam de ligações, e não de semelhanças. A memória profunda lembra quem é quem na sua vida, e o agente principal procura skills e produtos estudados por aquilo a que estão ligados. Se o grafo chamasse um modelo, quem não tem chave paga ficaria sem as duas. Pegamos um motor aberto e forte, tiramos o passo pago e o colocamos em todo servidor, para que o agente de qualquer app tenha onde guardar o que entendeu.",
+      "bid": "fs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Um agente Claude Code mora aqui dentro: deixe do seu jeito",
+      "bid": "fs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "O grafo já guarda e acha fatos hoje. O que falta nele está mais abaixo, entre os limites, e é justamente o que você pode terminar: um agente Claude Code mora ao lado do código.",
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Por exemplo, peça a ele:",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "“Aprenda a corrigir e apagar um único fato”",
+        "“Desenhe o grafo como imagem”",
+        "“Junte as ligações da pasta dos meus contratos”"
+      ],
+      "bid": "fs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Você escreve para o agente no bot dele no Telegram, com palavras comuns. Ele muda só o código da pasta deste serviço, mostra uma prévia, e você aceita ou recusa. Não é preciso saber programar, é preciso ter uma assinatura do Claude. [Como um agente assim vive dentro de um serviço](/en/ai-workspace-architect/claude-code-agents) (em inglês).",
+      "bid": "fs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Do que ele é feito",
+      "bid": "fs013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Parte",
+        "Tecnologia",
+        "O que faz"
+      ],
+      "rows": [
+        [
+          "Motor",
+          "LightRAG 1.5.7, fixado",
+          "coisas, ligações, pedaços de texto"
+        ],
+        [
+          "Ambiente",
+          "Python 3.12 pelo uv, versões exatas",
+          "instalado uma vez, liga para uma chamada"
+        ],
+        [
+          "Números",
+          "o serviço de embeddings locais",
+          "384 números, sem chave"
+        ],
+        [
+          "Fila",
+          "uma execução por vez, uma trava nos dados",
+          "duas chamadas não estragam o grafo"
+        ],
+        [
+          "Espaços",
+          "uma pasta para cada app",
+          "os fatos de um nunca aparecem no outro"
+        ],
+        [
+          "Portas",
+          "Next.js 16.2, HTTP",
+          "incluir, perguntar, estado"
+        ]
+      ],
+      "bid": "fs014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "O que recebe e o que devolve",
+      "bid": "fs015"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Pedido",
+        "Recebe",
+        "Devolve"
+      ],
+      "rows": [
+        [
+          "`POST /api/graph-insert`",
+          "pedaços de texto, coisas, ligações",
+          "quantos foram guardados e llmCalls: 0"
+        ],
+        [
+          "`POST /api/graph-query`",
+          "uma pergunta, palavras-chave, um de cinco modos, um limiar",
+          "coisas, ligações e textos, ou found: false"
+        ],
+        [
+          "`GET /api/graph-status`",
+          "a chave",
+          "o tamanho do grafo, versões, ocupado ou livre"
+        ]
+      ],
+      "bid": "fs016"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
+      "bid": "fs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "As vantagens e onde conferir",
+      "bid": "fs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Vantagem",
+        "Onde conferir"
+      ],
+      "rows": [
+        [
+          "Encher o grafo é de graça",
+          "llmCalls: 0 em toda resposta"
+        ],
+        [
+          "Uma pergunta estranha não recebe bobagem",
+          "a medição com 21 perguntas no README"
+        ],
+        [
+          "Cada fato mostra de onde veio",
+          "a fonte e o pedaço de texto vêm junto"
+        ],
+        [
+          "Um produto de fora estudado fica marcado",
+          "origin: external-study, um agente não vai confundi-lo com o seu código"
+        ],
+        [
+          "Nada fica na memória entre as chamadas",
+          "o processo termina com a chamada"
+        ]
+      ],
+      "bid": "fs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Com o que ele trabalha",
+      "bid": "fs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Embeddings sem chave de API](/pt/starters/embeddings): eles dão ao grafo os números, por isso enchê-lo não custa nada.",
+        "[Armazenamento de vetores para o que é parecido](/pt/starters/vector-database): ponha lá as páginas de ajuda e as descrições, e guarde aqui quem depende de quem.",
+        "[Memória profunda](/pt/starters/memory): pessoas, coisas e lugares das suas notas viram ligações deste grafo.",
+        "O caminho de uma frase até uma ligação, passo a passo, está em [LightRAG with your own vectors](/en/ai-workspace-architect/knowledge-graph-without-llm) (em inglês)."
+      ],
+      "bid": "fs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparação com o LightRAG original e o GraphRAG",
+      "bid": "fs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Este starter",
+        "LightRAG original",
+        "Microsoft GraphRAG"
+      ],
+      "rows": [
+        [
+          "Quem traça as ligações",
+          "o seu agente, antes da chamada",
+          "um modelo de linguagem, uma chamada por pedaço de texto",
+          "um modelo de linguagem"
+        ],
+        [
+          "Chave para um modelo",
+          "não precisa",
+          "necessária na montagem habitual",
+          "necessária"
+        ],
+        [
+          "Custo de encher",
+          "nenhum",
+          "tokens por documento",
+          "os autores avisam: pode sair caro"
+        ],
+        [
+          "Lê documentos sozinho",
+          "não",
+          "sim, com tabelas e imagens",
+          "sim"
+        ],
+        [
+          "Espaços separados pela chave do app",
+          "sim",
+          "workspaces",
+          "não descrito no README"
+        ],
+        [
+          "Apagar um documento",
+          "não",
+          "sim",
+          "não descrito no README"
+        ],
+        [
+          "Imagem do grafo",
+          "não",
+          "sim, uma página web",
+          "não há essa página no README"
+        ]
+      ],
+      "bid": "fs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Os dados dos outros foram lidos nos repositórios deles em 24 de dezembro de 2026.",
+      "bid": "fs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qual grafo de conhecimento escolher",
+      "bid": "fs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Este starter: agentes que já entendem os fatos e precisam de um lugar gratuito e privado para eles.",
+        "LightRAG original: você tem uma pilha de documentos, uma chave para um modelo e quer que alguém os leia e ligue por você.",
+        "GraphRAG: pesquisa sobre um grande conjunto de textos, com orçamento para a indexação.",
+        "Graphiti: um agente que precisa saber como um fato mudou com o tempo. Ele pede um banco de grafos e um modelo."
+      ],
+      "bid": "fs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limites",
+      "bid": "fs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ele não lê texto livre. O agente tem de tirar os fatos antes.",
+        "Um fato sozinho ainda não pode ser corrigido nem apagado, só um espaço inteiro.",
+        "Cerca de dois segundos por chamada: bom para um agente, lento para a busca de um site."
+      ],
+      "bid": "fs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Perguntas e respostas",
+      "items": [
+        {
+          "q": "Ainda é o LightRAG?",
+          "a": "Sim, o mesmo motor em uma versão fixada. Usamos o jeito dele de aceitar um grafo pronto e a busca por palavras-chave dadas."
+        },
+        {
+          "q": "Como o agente sabe o que é um fato?",
+          "a": "Ele já lê o texto para a tarefa. Anotar os fatos custa a ele algumas linhas."
+        },
+        {
+          "q": "Como instalo?",
+          "a": "Ele vem com a Fractera. A primeira compilação instala sozinha o Python e o motor."
+        }
+      ],
+      "bid": "fs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Lembre-se: isto é um starter",
+      "text": "Ele funciona por inteiro, como descrito acima, e foi feito para qualquer pessoa terminar do seu jeito. Quem ajuda é o Claude Code, que mora aqui dentro.",
+      "bid": "fs030"
+    }
+  ]
+}

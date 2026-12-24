@@ -240,3 +240,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 - Roma 1732 (2026-12-24): Design has 14 more pages inside. They moved after its home: `/<lang>/design/<slug>`, 13 articles about design skills (`design/_pages/`, one route `design/[slug]`, its Markdown twin), and the 14 live previews, `public/design-live/<slug>/index.html` (Dithered has a preview and no article). Copied by `port.mjs design`; never edited here.
 - Added to the page factory: `slots` (actions under the title, a part before the questions, a card before «back»), `next`, `heroAlt`, `sourceCode` (schema.org SoftwareSourceCode); the section `section-design-preview`. The articles keep the font of their own site.
 - Search: the articles are open in English, in the sitemap (0.7) and in `llms.txt` («Design skills for Claude Code»); the previews answer `X-Robots-Tag: noindex` as before (his word of 2026-12-12), their pictures stay open. The cards of `/design` lead here; the 94 skills without a live page still lead to design.fractera.ai.
+
+### 1-64 The blog in the footer · Pass: main · by the core's main agent
+
+- Roma asked root on 2026-12-22, it was promised «after the headings» and forgotten; asked again on 2026-12-24 (1736). «Blog» stands in the footer of every page between Design and the legal pages, in nine languages. Both posts and the blog are in Google's index (seen in Search Console on 2026-12-24).

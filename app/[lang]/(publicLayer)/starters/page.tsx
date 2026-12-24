@@ -1,6 +1,7 @@
 import { brand } from '@/lib/brand'
 import { INDEXED_LANGUAGES } from '@/config/translations/translations.config'
 import { SKILL_PAGE_LANGS } from '@/lib/menu/own-pages'
+import { BareShell } from '@/lib/branch-page'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { StartersHub } from '../_widgets/static/widget-static-starters'
 import { hubWords } from '../_widgets/static/widget-static-starters/words'
@@ -30,5 +31,5 @@ export default async function Page({ params }: Params) {
   // The store down with nothing held (root step 1-9): the page stands without that section, never an error.
   const view = await resolveStarters(lang, []).catch(() => null)
   const store = view?.kind === 'list' && view.starters.length ? <StarterCards view={view} lang={lang} priority={false} /> : null
-  return <><StartersHub lang={lang} store={store} /><NextPages lang={lang} current="starters" /></>
+  return <BareShell><StartersHub lang={lang} store={store} /><NextPages lang={lang} current="starters" /></BareShell>
 }

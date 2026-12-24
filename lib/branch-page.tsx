@@ -32,6 +32,9 @@ const ogImageOf = (own: string | undefined, segments: string[], subPath: string)
 export type { WidgetSet }
 
 /** 423: страница без рамки — только её виджеты, по порядку последовательности. */
+/** The shell of a page without a frame, drawn by its widgets alone: the home, the children with `bare`, the router of the starters (its address is a folder of its own). */
+export const BareShell = ({ children }: { children: React.ReactNode }) => <main className="flex-1">{children}</main>
+
 function bareWidgets(page: TreePage, lang: string, set: WidgetSet | undefined) {
   return wordsIn(page, lang).body
     .filter((b) => b.kind.startsWith('widget-'))
@@ -130,7 +133,7 @@ export function rootPage(opts: { segments: string[]; subPath: string; titleInBod
     if (tree?.meta.bare) {
       return (
         <PageAddress page={`/${lang}${opts.subPath}`} file={dataFile(tree, [...opts.segments, '_data'], lang)}>
-          <main className="flex-1">{bareWidgets(tree, lang, opts.widgets)}</main>
+          <BareShell>{bareWidgets(tree, lang, opts.widgets)}</BareShell>
         </PageAddress>
       )
     }
@@ -193,7 +196,7 @@ export function childRoute(opts: { segments: string[]; subPath: string; widgets?
     const whole = b.page.meta.bare
     const body = (
       <PageAddress page={`/${lang}${opts.subPath}/${slug}`} file={dataFile(b.page, [...opts.segments, '_pages', slug], lang)}>
-        {whole ? <main className="flex-1">{bareWidgets(b.page, lang, opts.widgets)}</main> : <b.factory.Page params={Promise.resolve({ lang })} />}
+        {whole ? <BareShell>{bareWidgets(b.page, lang, opts.widgets)}</BareShell> : <b.factory.Page params={Promise.resolve({ lang })} />}
       </PageAddress>
     )
     const allowed = allowedRoles(b.page, opts.segments)

@@ -25,6 +25,10 @@ import type { ShellData, ShellGroup } from "@/components/shell/shell-types"
 // Step 1-1 of root (the architect, 2026-12-07: «В шапке я хочу убрать нативные и кастомные элементы»): `own` — the header of
 // root's OWN site. It drops the node's element catalogue and puts root's own groups (the blog, the starters) first. The door
 // `/api/shell/<lang>` keeps calling without options, so every other element's header stays as it was.
+// The logo stands 28 px high in the header, and the uploaded file is 460 × 460 and 339 kB: on a phone it weighed more than all the scripts of a page (measured by the core, Roma 1993, 2026-12-24).
+// Root's own header takes it through Next's image door at 64 px; `images.remotePatterns` of next.config.ts names the same addresses. A logo from anywhere else goes as it is.
+const headerLogo = (logo?: string | null) => (logo && /^https:\/\/[a-z0-9-]+\.fractera\.ai\/api\/media\/[^?#]+$/.test(logo) ? `/_next/image?url=${encodeURIComponent(logo)}&w=64&q=75` : logo)
+
 export type SiteShellOptions = { own?: boolean; ownGroups?: ShellGroup[] }
 
 export function siteShellData(lang: string, opts: SiteShellOptions = {}): ShellData {
@@ -49,7 +53,7 @@ export function siteShellData(lang: string, opts: SiteShellOptions = {}): ShellD
   return {
     lang,
     brand: cfg.short_name ?? "",
-    logo: cfg.logo || null,
+    logo: (opts.own ? headerLogo(cfg.logo) : cfg.logo) || null,
     home: `/${lang}`,
     menuOn: featureOn("topMenu") || catalog.length > 0,
     // 1-27, 1-28: root's own header is exactly its site links (Start, Projects, Geochron, Design), as on projects.fractera.ai

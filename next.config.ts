@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
     return [{ source: "/design-live/:path((?!.*(?:desktop|phone|og)\\.png$).*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
   },
 
+  // The logo of the header, a file of the node's settings, comes small (lib/shell/site-shell-data.ts).
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.fractera.ai", pathname: "/api/media/**" }] },
+
   async redirects() {
     return [
       { source: "/:lang/architecture", destination: "/:lang/m2m", permanent: true },

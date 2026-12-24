@@ -1,0 +1,103 @@
+{
+  "title": "AI Marketplace Starter: Let Your Agent Look Before It Builds",
+  "description": "An AI marketplace starter for your node: the agent finds a ready service for a task, you say yes or no, and one copy serves every app you have.",
+  "keywords": "AI marketplace starter, marketplace client for AI agents, buy or build AI, ready AI services, agent tools store",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "An agent that can code is tempted to code everything. This starter makes it look at the shelf first.",
+      "bid": "is000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the marketplace starter does",
+      "bid": "is001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Asks the store of starters when your node lacks something, and shows what fits and why.",
+        "Waits. Every find carries the words \"recommended, waiting for your decision\".",
+        "Keeps what you put aside, what you refused and what you took.",
+        "Brings one copy for everybody: a starter you took serves all the apps of the node."
+      ],
+      "bid": "is002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "From a wish to a working service",
+      "bid": "is003"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "You write: \"I want to know every Monday what my three competitors released.\"",
+        "The agent sees that this needs a search of the web and that no app of yours can do it.",
+        "The marketplace shows a web search starter with its price, its contents and a link to its page.",
+        "You agree or refuse. A free starter is installed at once. A paid one opens a payment window that only you can confirm.",
+        "The core installs it as one more service, and the app that asked hears that it is ready."
+      ],
+      "ordered": true,
+      "bid": "is004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why a person stands in the middle",
+      "bid": "is005"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent can judge whether a tool fits the task. Whether the tool is worth the money, and whether you trust its author, is your question. So nothing is bought by an agent alone.",
+      "bid": "is006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "is007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The buyer's side is open: [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter), MIT. It is present in every node of Fractera. How the store works is told in [the document about the marketplace](/en/ai-workspace-architect/ai-microservices-marketplace).",
+      "bid": "is008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "is009"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The shelf is almost empty. One paid starter is on sale, a web search on Exa.",
+        "A free starter was installed from the first click to the last. A paid purchase has not yet been watched all the way.",
+        "A starter is a quick beginning. Nobody promises that it solves your task whole."
+      ],
+      "bid": "is010"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I sell a service of my own?",
+          "a": "The store is made for that: a service with one clear job that others would take. This starter covers only the buying."
+        },
+        {
+          "q": "Is a bought service tied to the store?",
+          "a": "No. The code lies on your computer, and it works without the store."
+        },
+        {
+          "q": "What does the store learn about me?",
+          "a": "The request is signed by your node and carries the description of the task. So do not write private things into that description."
+        }
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "is012"
+    }
+  ]
+}

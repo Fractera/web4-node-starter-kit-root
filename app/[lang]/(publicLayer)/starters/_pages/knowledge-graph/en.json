@@ -1,0 +1,102 @@
+{
+  "title": "LightRAG Starter: A Knowledge Graph Without LLM Calls",
+  "description": "A LightRAG starter for AI agents: people, things and the links between them, saved and found on your own computer with no language model in the loop.",
+  "keywords": "LightRAG starter, LightRAG self-hosted, graph RAG starter, knowledge graph starter, AI agent graph",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A search finds a page. A graph remembers why that page matters: who wrote it, what it depends on and what it broke last spring. This starter gives your agents such a graph.",
+      "bid": "fs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the LightRAG starter does",
+      "bid": "fs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Keeps things, the links between them and the piece of text each came from.",
+        "Saves and finds without calling a language model. The agent brings ready facts and its keywords.",
+        "Holds a separate space for every app, so the facts of one never surface in another.",
+        "Marks what was learned from a studied outside product, and an agent does not take it for your own code.",
+        "Says \"nothing found\" when nothing is close enough. You set how close is enough."
+      ],
+      "bid": "fs002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What a fact looks like",
+      "bid": "fs003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/graph-insert\n{\n  \"chunks\": [\n    { \"source_id\": \"n1\",\n      \"content\": \"Vera's clay comes from Lin Ceramics.\" } ],\n  \"entities\": [\n    { \"source_id\": \"n1\", \"entity_type\": \"person\",\n      \"entity_name\": \"Vera\", \"description\": \"Runs the studio.\" },\n    { \"source_id\": \"n1\", \"entity_type\": \"company\",\n      \"entity_name\": \"Lin Ceramics\", \"description\": \"Sells clay.\" } ],\n  \"relationships\": [\n    { \"source_id\": \"n1\", \"keywords\": \"clay, supply\",\n      \"src_id\": \"Vera\", \"tgt_id\": \"Lin Ceramics\",\n      \"description\": \"Buys clay from.\" } ]\n}",
+      "bid": "fs004"
+    },
+    {
+      "kind": "text-p",
+      "text": "In March the clay is late. The agent asks the graph about clay and supply, and it gets Vera, the supplier and the note itself, though nobody wrote the word \"delay\" back then.",
+      "bid": "fs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Two seconds and no resident process",
+      "bid": "fs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "There is no graph server waiting in memory. Each call starts Python for one operation, takes about two seconds and some 200 MB, and ends. Calls stand in a queue.",
+      "bid": "fs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "fs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service is here: [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter), MIT, with LightRAG pinned at version 1.5.7. Fractera installs it at the first start. Why it needs no model is explained in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "It does not read a free text and draw links from it. That takes a language model, and your agent does it before the call.",
+        "One fact cannot be corrected or deleted yet.",
+        "It draws no picture of the graph."
+      ],
+      "bid": "fs011"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Why does usual LightRAG need a model and this one does not?",
+          "a": "Usually LightRAG hands your text to a model to find things and links. Here the agent has already done that, so the engine only stores and searches."
+        },
+        {
+          "q": "Is two seconds too slow?",
+          "a": "For a chat with an agent it is not felt. For a search box on a site take the vector store."
+        },
+        {
+          "q": "Can two apps share a graph?",
+          "a": "Each works in its own space. The main agent of the node can keep a shared one."
+        }
+      ],
+      "bid": "fs012"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "fs013"
+    }
+  ]
+}

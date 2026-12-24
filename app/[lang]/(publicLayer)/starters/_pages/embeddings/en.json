@@ -1,0 +1,102 @@
+{
+  "title": "Local Embeddings Starter: Text to Vectors Without a Key",
+  "description": "A local embeddings starter: a multilingual MiniLM model turns text into 384 numbers on your computer, in 6 to 25 ms, with no API key and no internet.",
+  "keywords": "local embeddings starter, embeddings without API key, multilingual MiniLM, ONNX embeddings, sentence transformers Node.js",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Search by meaning begins with turning words into numbers. Usually each word travels to somebody's cloud for that and you pay for the trip. This starter does it at home.",
+      "bid": "ds000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the embeddings starter does",
+      "bid": "ds001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Turns a text into 384 numbers with the model paraphrase-multilingual-MiniLM-L12-v2.",
+        "Understands about 50 languages, so a question in Spanish finds an answer written in English.",
+        "Needs 6 to 25 milliseconds for a short text, measured on an Intel laptop.",
+        "Gives the same numbers on Linux, macOS and Windows.",
+        "Checks every file of the model against its fingerprint and refuses one that was changed."
+      ],
+      "bid": "ds002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "One call, up to 256 texts",
+      "bid": "ds003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\nX-Node-Key: <the node key>\n\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"dims\": 384, \"vectors\": [[0.0123, …], [0.0119, …]] }",
+      "bid": "ds004"
+    },
+    {
+      "kind": "text-p",
+      "text": "The two questions above come back as nearly the same numbers, though they share no word. That closeness is what the vector store, the graph and the deep memory use.",
+      "bid": "ds005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why one source for all",
+      "bid": "ds006"
+    },
+    {
+      "kind": "text-p",
+      "text": "If two services counted vectors with different models, their numbers could not be compared. Here everybody asks one service, so what the memory stored and what the search looks for speak the same language of numbers.",
+      "bid": "ds007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "ds008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The code is in [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter), MIT; the model has a licence of its own, Apache 2.0. Fractera installs both. What is built on top is told in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "While it works it holds about 0.8 GB of memory, up to 1 GB on a large batch.",
+        "It reads the first 128 tokens of a text and cuts the rest, so long documents go in by paragraphs.",
+        "A different model means counting every vector of the node again."
+      ],
+      "bid": "ds011"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Is it as good as the vectors of a large provider?",
+          "a": "It is smaller and simpler. For finding a note, a product or an answer in a list of questions it is enough; for fine legal search, compare first."
+        },
+        {
+          "q": "Does any text leave my computer?",
+          "a": "No. The model runs inside this service and needs no internet."
+        },
+        {
+          "q": "Can I change the model?",
+          "a": "Yes, and the service names its model and size, so the neighbours notice the change. They will count their stores anew."
+        }
+      ],
+      "bid": "ds012"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "ds013"
+    }
+  ]
+}

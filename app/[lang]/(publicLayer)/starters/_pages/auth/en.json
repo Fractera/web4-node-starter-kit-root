@@ -1,0 +1,108 @@
+{
+  "title": "Next.js Auth Starter: One Sign-In for Every App You Run",
+  "description": "A Next.js auth starter you host yourself: e-mail and password at once, 14 roles, guests, single sign-on for your own domains and forms in 82 languages.",
+  "keywords": "Next.js auth starter, self-hosted auth starter, NextAuth starter, single sign-on starter, role based access control starter",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Nobody opens an app to admire its login form. This starter takes that form off your hands: people sign in here once, and every app of your node knows who they are.",
+      "bid": "as000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the sign-in starter does",
+      "bid": "as001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Accepts an e-mail and a password from the first minute. Google and a link by e-mail start working when you add their keys.",
+        "Gives each person one or more of 14 roles. You open a page to the roles you choose, and the server turns the others away.",
+        "Lets a visitor in as a guest. Guests are counted and limited, so a crowd of robots cannot fill the database.",
+        "Speaks 82 languages and picks the one the browser asks for.",
+        "Serves apps on domains of their own through a code that works once."
+      ],
+      "bid": "as002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How an app finds out who came",
+      "bid": "as003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The app keeps no passwords and writes no login code. It asks one question and gets a person with roles, or a refusal.",
+      "bid": "as004"
+    },
+    {
+      "kind": "text-code",
+      "text": "GET /api/session                the person and the roles, or 401\nGET /api/session/verify         check a token for another service\nGET /api/auth/methods           which ways to sign in are on\nPOST /api/auth/exchange         a one-time code for an app on its own domain",
+      "bid": "as005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say you run a pottery studio. The site shows classes to everybody, the booking page opens to customers, and the list of payments only to you and your bookkeeper. All three ask the same service, and you change the bookkeeper's role in one place.",
+      "bid": "as006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where the accounts live",
+      "bid": "as007"
+    },
+    {
+      "kind": "text-p",
+      "text": "On your disk, in a file that belongs to this service. An app that you made separate may have people of its own: the same e-mail in two such apps is two different accounts, and neither owner sees the other's list.",
+      "bid": "as008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "as009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The code is open under MIT: [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter). It arrives with Fractera, already switched on, and it is never switched off, because without it nobody gets in. How roles protect a page is told in [Auth and roles for AI apps](/en/ai-workspace-architect/auth-and-roles).",
+      "bid": "as010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it cannot do yet",
+      "bid": "as011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A forgotten password cannot be recovered.",
+        "There is no second factor.",
+        "Nobody outside the project has audited the code.",
+        "A node has one sign-in service, not several."
+      ],
+      "bid": "as012"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Which library is inside?",
+          "a": "NextAuth, version 5, still marked beta by its authors."
+        },
+        {
+          "q": "Can I add another way to sign in?",
+          "a": "Yes. The agent that lives in this service adds a provider when you ask it and bring the keys."
+        },
+        {
+          "q": "Do my apps have to use this form?",
+          "a": "An app of your project does. It gets the form, the roles and the sign-out for free."
+        }
+      ],
+      "bid": "as013"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "as014"
+    }
+  ]
+}

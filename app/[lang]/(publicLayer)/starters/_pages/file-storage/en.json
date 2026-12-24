@@ -1,0 +1,107 @@
+{
+  "title": "Self-Hosted File Storage Starter: Addresses That Last",
+  "description": "A self-hosted file storage starter: photos, videos and documents up to 200 MB at a lasting address, private files, thumbnails, icons and video trimming.",
+  "keywords": "self-hosted file storage starter, media library starter, image upload starter, private file storage, Next.js file upload",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A picture you put on a page today should still be there after you move, rename and rebuild. The storage starter gives each file an address and keeps it.",
+      "bid": "cs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the file storage starter does",
+      "bid": "cs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Takes photos, videos and documents of up to 200 MB each.",
+        "Marks a file as public or private. A private one goes only to its owner and only when it is asked for by name.",
+        "Makes a thumbnail, cuts a picture to the edge you need and builds a full set of icons from one image.",
+        "Keeps the seconds of a video you want and drops the rest.",
+        "Remembers whose file it is, so one app cannot rename or delete a file of another."
+      ],
+      "bid": "cs002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a file gets its address",
+      "bid": "cs003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The app sends the file, and the answer brings its record. From then on the address does not change, even if the storage itself moves.",
+      "bid": "cs004"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /media/upload            the file, a title, public or private\nGET  /media/<id>/file         the file itself\nGET  /media/<id>/thumb        a small picture, 200 by 200\nPOST /media/<id>/trim         { \"start\": 4, \"end\": 19 }\nPOST /media/generate-icons    a set of icons from one picture",
+      "bid": "cs005"
+    },
+    {
+      "kind": "text-p",
+      "text": "A wedding photographer uploads a five-minute clip and asks the agent for the kiss. The service cuts out the fifteen seconds, the page shows them, and the couple's private album stays closed to everybody else.",
+      "bid": "cs006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who sees a public file",
+      "bid": "cs007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Visitors see it through the pages of your apps. The storage itself talks only to programs on the same machine, so there is no open folder on the internet to scan.",
+      "bid": "cs008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "cs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Everything is in [fractera-storage-starter](https://github.com/Fractera/fractera-storage-starter), MIT. It comes with Fractera and runs from the first start. How it stands beside the database is shown in [the architecture](/en/ai-workspace-architect).",
+      "bid": "cs010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "cs011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Video trimming needs the program ffmpeg on your computer.",
+        "It does not convert pictures to other formats, apart from thumbnails and icons.",
+        "Files take as much room as your disk has, and there is no second copy in a cloud."
+      ],
+      "bid": "cs012"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Is this a replacement for S3?",
+          "a": "For a node, yes. For a service with millions of files on many servers, no."
+        },
+        {
+          "q": "What happens to the files of an app I delete?",
+          "a": "They are counted and shown to you, and removed together with the app."
+        },
+        {
+          "q": "Can I link to a file from an e-mail?",
+          "a": "Yes, if the file is public and a page of your app shows it."
+        }
+      ],
+      "bid": "cs013"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "cs014"
+    }
+  ]
+}

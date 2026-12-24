@@ -1,0 +1,101 @@
+{
+  "title": "Self-Hosted Vector Database Starter: Search by Meaning",
+  "description": "A self-hosted vector database starter on sqlite-vec: any app of your node finds text by meaning, in collections of its own, with no API key and no cloud.",
+  "keywords": "self-hosted vector database starter, sqlite-vec starter, semantic search starter, vector store for AI agents, RAG starter",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "People rarely ask in the words of the answer. This starter finds a text by what it says, so a question about \"how long the parcel takes\" lands on the line \"delivery in two days\".",
+      "bid": "es000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the vector store starter does",
+      "bid": "es001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Keeps pieces of text as points in space and returns the ones nearest to a question.",
+        "Gives every app collections of its own. One app cannot search or delete another's.",
+        "Asks the neighbour service for the numbers, so there is no key to buy and nothing leaves the computer.",
+        "Reads one collection and only the nearest rows. If the index breaks, it says so and searches the slow way."
+      ],
+      "bid": "es002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Store a line and find it again",
+      "bid": "es003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
+      "bid": "es004"
+    },
+    {
+      "kind": "text-p",
+      "text": "The answer brings the text, its number in your own table and how near it is. A tea shop with ninety answers in its help page can put them in once. After that a customer asks in any words, and the agent opens the right answer instead of guessing.",
+      "bid": "es005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What decides the quality of the search",
+      "bid": "es006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Mostly the way you cut the texts. A paragraph with one thought is found well; a whole contract in one piece is not. The store does not cut anything for you: the app decides what to send and how large a piece is.",
+      "bid": "es007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "es008"
+    },
+    {
+      "kind": "text-p",
+      "text": "You will find it in [fractera-vectors-starter](https://github.com/Fractera/fractera-vectors-starter) under MIT. It comes with Fractera together with the service that counts the numbers. How the two work with the graph is told in [Knowledge graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
+      "bid": "es009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "After a change of the model all vectors are counted again. The old store is set aside and never deleted.",
+        "It knows what is alike and does not know what is linked. Links are the work of the graph.",
+        "One search returns at most a hundred results."
+      ],
+      "bid": "es011"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I need this if I have a database?",
+          "a": "If people search by exact words, no. If they ask in their own words, yes."
+        },
+        {
+          "q": "How is it different from Pinecone or Qdrant?",
+          "a": "It is a small store inside your node, for your own apps. There is no account, no price list and no cluster."
+        },
+        {
+          "q": "Can I use it for RAG?",
+          "a": "Yes. It gives the agent the nearest texts, and the agent writes the answer."
+        }
+      ],
+      "bid": "es012"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "es013"
+    }
+  ]
+}

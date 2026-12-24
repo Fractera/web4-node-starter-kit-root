@@ -1,0 +1,112 @@
+{
+  "title": "AI Microservice Starter Template: One Job for Every App",
+  "description": "An AI microservice starter template in Next.js: doors for neighbours, a key for each caller, jobs that survive a restart and a Claude Code agent inside.",
+  "keywords": "AI microservice starter template, microservice starter template, Next.js microservice template, Claude Code service template, AI tool server starter",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Three of your apps need pictures. You could teach each of them to draw, or make one service that draws for all three. This template is where that service begins.",
+      "bid": "ls000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the service template has inside",
+      "bid": "ls001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Doors that neighbours call by address, and a guard that knows who is calling from the key, whatever the request claims.",
+        "A way to pay fairly: each app that uses a paid outside service pays with its own key and sees only its own history.",
+        "Jobs that take seconds or a night. Asked twice, it is still one job, and nothing is sent twice.",
+        "A Claude Code agent with an instruction, skills and a bot in Telegram.",
+        "Next.js 16, TypeScript and the checks that run before every build."
+      ],
+      "bid": "ls002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A job that outlives a power cut",
+      "bid": "ls003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/jobs            { \"tool\": \"mail\", \"key\": \"invoice-31\", \"input\": { … } }\nGET  /api/jobs/invoice-31   queued, running, waiting, done, failed or cancelled",
+      "bid": "ls004"
+    },
+    {
+      "kind": "text-p",
+      "text": "The key belongs to the one who asks. If the computer goes off in the middle, the job begins again with what it had kept, and first checks whether the letter has already left.",
+      "bid": "ls005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a new service is born",
+      "bid": "ls006"
+    },
+    {
+      "kind": "text-p",
+      "text": "You tell the main agent what you miss. It looks among your services, then in the [store](/en/starters). If nobody has it, the core copies this template at a pinned version and gives it a folder, a history, a port and an address. From then on its own agent builds the job you described.",
+      "bid": "ls007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "This template or the other one",
+      "bid": "ls008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Take this one when apps will use the result: a mailing, a generator, a search. For a product that people open, with a site, projects and a Mini App, take the [template of apps](https://github.com/Fractera/fractera-custom-item-starter), the one your Personal HQ was born from.",
+      "bid": "ls009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "ls010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Here it is: [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter), MIT. The idea behind it is told in [Microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents).",
+      "bid": "ls011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "ls012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "By itself it does no job. It is a blank until an agent builds one.",
+        "It has no team area and no product questionnaire.",
+        "Work for agents of other nodes is not open yet."
+      ],
+      "bid": "ls013"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I use it without Fractera?",
+          "a": "You can run it alone, but the sign-in, the data and the neighbours come from the node."
+        },
+        {
+          "q": "Does a new version of the template change my service?",
+          "a": "No. A service that was born keeps its own copy. You decide when to take something new."
+        },
+        {
+          "q": "Which languages can I write in?",
+          "a": "The template is TypeScript. Inside, a service may start other programs, as the graph starts Python."
+        }
+      ],
+      "bid": "ls014"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "ls015"
+    }
+  ]
+}

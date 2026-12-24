@@ -1,0 +1,112 @@
+{
+  "title": "SQLite Database Starter: A Separate File for Every App",
+  "description": "A SQLite database starter for AI agents and their apps: a file per app, plain SQL through a door, a key for each caller and no way in from the internet.",
+  "keywords": "SQLite database starter, SQLite starter for AI agents, better-sqlite3 starter, local first database, multi-tenant SQLite",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Give an agent a database and it will want to look around. This starter lets it work with its own tables freely and keeps every other table out of its reach.",
+      "bid": "bs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the database starter does",
+      "bid": "bs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Opens a separate SQLite file for each app at its first call. Two apps may both have a table called products, and neither meets the other.",
+        "Runs ordinary SQL: create a table, insert, select, update. Commands that lead out of the app's own file are refused.",
+        "Answers 404 to anything that came from the internet, even when the key is right.",
+        "Keeps two journals of the node: what was deployed and what the agents said to each other.",
+        "Measures and removes the file of an app you delete, and touches nothing else."
+      ],
+      "bid": "bs002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A question to the database in one call",
+      "bid": "bs003"
+    },
+    {
+      "kind": "text-p",
+      "text": "An app sends its key and its SQL. There is no driver to install and no connection string to leak.",
+      "bid": "bs004"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
+      "bid": "bs005"
+    },
+    {
+      "kind": "text-p",
+      "text": "The key is made from the secret of the node and the name of the app. The service checks it by itself and never asks a third party.",
+      "bid": "bs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Think of a bakery and a bookshop on one computer. Both take orders. The bakery's agent writes a report over its orders table, makes a mistake and drops the table. The bookshop does not notice.",
+      "bid": "bs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Files and vectors stand next door",
+      "bid": "bs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Pictures and documents are kept by the file storage, search by meaning by the vector store. Their addresses go through this service, so an app remembers one address instead of three.",
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Code and licence are here: [fractera-data-starter](https://github.com/Fractera/fractera-data-starter), MIT. The installation of Fractera brings it running. Its place among the other parts is shown in [the architecture](/en/ai-workspace-architect).",
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "When this service stops, every app that keeps data feels it.",
+        "On a home computer all the files belong to one user of the system. The border between apps is held by keys and by a guard over the agents. On a server each app also gets a user of its own.",
+        "It is SQLite on one machine, and nobody has measured it under heavy load."
+      ],
+      "bid": "bs013"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Why not Postgres?",
+          "a": "One node serves a family, a team or a small business. A file needs no administrator, and a copy of it is a backup."
+        },
+        {
+          "q": "Can I read my data without Fractera?",
+          "a": "Yes. It is an ordinary SQLite file, and any tool that opens SQLite will open it."
+        },
+        {
+          "q": "Can an app see the passwords of my users?",
+          "a": "No. They belong to the sign-in service, and columns with such names never leave through the table door."
+        }
+      ],
+      "bid": "bs014"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "bs015"
+    }
+  ]
+}

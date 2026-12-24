@@ -1,0 +1,106 @@
+{
+  "title": "Multi-Site Settings Starter: One Screen, No Rebuild",
+  "description": "A multi-site settings starter: names, languages, menus, footers, cookie banner and 12 feature switches for all your sites, changed in seconds, open over MCP.",
+  "keywords": "multi-site settings starter, site configuration starter, feature flags starter, MCP settings server, Next.js config service",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You have a shop, a blog and a booking page. The phone number in the footer changed. With this starter you change it once.",
+      "bid": "hs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the settings starter does",
+      "bid": "hs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Holds the name, the languages, the search texts, the pictures, the header, the footer and the cookie banner of all connected sites on one screen.",
+        "Gives you twelve switches, from the top menu and sign-in to the theme and language buttons.",
+        "Applies a change in seconds. Nothing is rebuilt.",
+        "Stores your changes over the defaults, so an update does not wipe them.",
+        "Lets agents read the settings over MCP."
+      ],
+      "bid": "hs002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a change reaches the sites",
+      "bid": "hs003"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every connected app subscribes once. When you save, the service tells each of them the number of the new version, and the app comes for the rest itself.",
+      "bid": "hs004"
+    },
+    {
+      "kind": "text-code",
+      "text": "PATCH /api/settings/platform      the owner saves a change\nPOST  <each app> { \"version\": 42 }   the service rings the bell\nGET   /api/settings/platform      the app takes the new settings",
+      "bid": "hs005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each app keeps a copy. If this service is off for an hour, the sites go on with what they had.",
+      "bid": "hs006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A site that wants to be different",
+      "bid": "hs007"
+    },
+    {
+      "kind": "text-p",
+      "text": "An app made as a separate product keeps its own settings and does not listen to this screen. Colours and fonts are always the app's own: they come from the design skill you chose for it.",
+      "bid": "hs008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the code: [fractera-config-starter](https://github.com/Fractera/fractera-config-starter), MIT. The installation of Fractera brings it switched on. Its neighbours are shown in [the architecture](/en/ai-workspace-architect).",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Only the owner of the node changes the settings, after signing in.",
+        "It is made for the apps of one node. It does not manage sites that live elsewhere."
+      ],
+      "bid": "hs012"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I have to restart a site after a change?",
+          "a": "No. It comes for the new settings by itself, usually within seconds."
+        },
+        {
+          "q": "What is MCP doing here?",
+          "a": "It lets an agent ask \"which languages does this site have?\" and get an answer from the source."
+        },
+        {
+          "q": "Are these feature flags for experiments on users?",
+          "a": "No. They switch parts of a site on and off for everybody."
+        }
+      ],
+      "bid": "hs013"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "hs014"
+    }
+  ]
+}

@@ -97,6 +97,11 @@ export function publicSurfaces(lang: string): Surface[] {
   if (SKILL_PAGE_LANGS.includes(lang)) {
     const w = hubWords(lang)
     surfaces.push({ subPath: '/starters', title: w.title, description: w.description, section: 'main', body: () => hubMarkdown(lang) })
+    // the pages of the single starters (1987)
+    for (const child of branchChildren('(publicLayer)', 'starters')) {
+      const page = wordsIn(child, lang)
+      surfaces.push({ subPath: `/starters/${child.slug}`, title: page.title, description: page.description, section: 'articles', body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim() })
+    }
   }
 
   // Root 1-69: the nested pages of the architecture, children of /ai-workspace-architect.

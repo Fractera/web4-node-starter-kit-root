@@ -1,0 +1,102 @@
+{
+  "title": "Stripe Starter for AI Apps: Payments Through Your Own Account",
+  "description": "A Stripe starter for AI apps: one self-hosted service holds your keys, gives every app Checkout links and keeps a journal of payments and refunds.",
+  "keywords": "Stripe starter, Stripe Checkout starter, Stripe payments for AI apps, self-hosted payments service, Stripe webhook starter",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The first sale of a small app often waits for weeks behind the words \"connect payments\". With this starter the connection is made once, and the next app that wants to sell needs one call.",
+      "bid": "js000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Stripe starter does",
+      "bid": "js001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Keeps your Stripe keys in one place. They are checked when you enter them and never shown again.",
+        "Gives any app of the node a link to a payment page.",
+        "Listens to Stripe, checks the signature and writes down what was paid and what was returned.",
+        "Keeps no name, e-mail or card of the buyer in its journal.",
+        "With a separate limited key, its agent can create products and prices in your account. Payouts and refunds wait for your approval at Stripe."
+      ],
+      "bid": "js002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A payment in one call",
+      "bid": "js003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/stripe-checkout\n{ \"element\": \"shop\", \"reference\": \"order-7\", \"amount\": 1500, \"currency\": \"usd\",\n  \"description\": \"One lesson\", \"successUrl\": \"https://…/paid\", \"cancelUrl\": \"https://…/cart\" }\n\n200 { \"id\": \"cs_…\", \"url\": \"https://checkout.stripe.com/…\" }",
+      "bid": "js004"
+    },
+    {
+      "kind": "text-p",
+      "text": "The buyer goes to that address, pays on Stripe's own page and returns. The app asks for the status and opens the lesson. The card number never touches your node.",
+      "bid": "js005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "If your computer is asleep",
+      "bid": "js006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Stripe repeats a message it could not deliver for up to three days, and the journal does not write the same event twice. An evening with the laptop closed does not lose a payment.",
+      "bid": "js007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "js008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The code: [fractera-stripe-starter](https://github.com/Fractera/fractera-stripe-starter), MIT. It arrives with Fractera switched off. Enter the keys, begin in Stripe's test mode, then switch it on. Its place in the node is shown in [the architecture](/en/ai-workspace-architect).",
+      "bid": "js009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "js010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "One-time payments only. There are no subscriptions, no Stripe Connect and no taxes.",
+        "A refund is made in Stripe.",
+        "Without your keys it answers that there are none."
+      ],
+      "bid": "js011"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Does Fractera take a share?",
+          "a": "No. The money goes from the buyer to your Stripe account. Stripe charges its own fee."
+        },
+        {
+          "q": "Do I need a domain?",
+          "a": "Yes, for real sales: Stripe has to reach your address, and that address must not change."
+        },
+        {
+          "q": "Can two apps sell through one account?",
+          "a": "Yes. The journal marks which app sold what."
+        }
+      ],
+      "bid": "js012"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "js013"
+    }
+  ]
+}

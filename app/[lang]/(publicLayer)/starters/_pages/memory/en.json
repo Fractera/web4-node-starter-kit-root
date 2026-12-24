@@ -1,0 +1,102 @@
+{
+  "title": "Long-Term Memory Starter for AI Agents and Telegram",
+  "description": "A long-term memory starter you host yourself: it keeps phrases, photos, PDFs and voice notes, finds them by meaning and reminds you at the minute you named.",
+  "keywords": "long-term memory starter, memory starter for AI agents, self-hosted AI memory, Telegram reminders AI, remember and recall API",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "\"What was the name of that dentist Olga praised?\" You said it to the agent in spring, between two other things. This starter is the place where such a line is kept until you need it.",
+      "bid": "gs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the memory starter does",
+      "bid": "gs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Keeps what you send: a phrase, a photo, a PDF, a voice note.",
+        "Finds it by meaning, in any language, without the exact word.",
+        "Tells you the date, the source and how sure it is.",
+        "Holds reminders in a calendar of its own. \"Tomorrow at nine call mum\" comes back at nine by itself.",
+        "Gives each app a space of its own. What one was told, another does not find."
+      ],
+      "bid": "gs002"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Three words and one shape of answer",
+      "bid": "gs003"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /v1/remember    { \"text\": \"Olga praises Dr Lin, dentist on Hill Street\" }\nPOST /v1/recall      { \"text\": \"which dentist did Olga recommend?\" }\nPOST /v1/feedback    the answer was wrong, and here is why",
+      "bid": "gs004"
+    },
+    {
+      "kind": "text-p",
+      "text": "You never write these lines yourself. You say \"remember\" or \"remind me about\" in Telegram, in whatever words come to mind, and the agent does the rest.",
+      "bid": "gs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What a model reads and what stays at home",
+      "bid": "gs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "A new entry is read by a model once, and the facts from it are laid out over the database, the vectors, the graph and the files. The reading is done by an OpenAI model with your key, or by Claude on your subscription. For that one reading the entry leaves your computer. The result stays with you.",
+      "bid": "gs007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "gs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "All of it is open: [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter), MIT. Fractera installs it, and it works while the computer has more than a gigabyte of memory free. The layers under it are described in [the document about memory](/en/ai-workspace-architect/ai-agent-memory).",
+      "bid": "gs009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it ends",
+      "bid": "gs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "It cannot forget one entry completely yet, because the graph under it deletes nothing.",
+        "It does not open web pages and YouTube links.",
+        "It is not instant. Two answers we timed took 36 and 42 seconds."
+      ],
+      "bid": "gs011"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How is it different from the memory in ChatGPT?",
+          "a": "It belongs to you, several apps can use it, and it shows where it knows a thing from. Built-in memory needs no installation."
+        },
+        {
+          "q": "Does a reminder cost anything?",
+          "a": "No. The calendar fires by the clock, without a model."
+        },
+        {
+          "q": "Can I ask in one language about a note in another?",
+          "a": "Yes, meaning is compared, not letters."
+        }
+      ],
+      "bid": "gs012"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
+      "bid": "gs013"
+    }
+  ]
+}

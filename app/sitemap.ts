@@ -89,6 +89,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Roma to the core, 1987: the pages of the single starters.
+  for (const page of branchChildren("(publicLayer)", "starters")) {
+    for (const lang of indexableLanguages(page)) {
+      out.push({ url: urlFor(lang, `/starters/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
+    }
+  }
+
   // Root 1-63: the pages of the design skills.
   for (const page of branchChildren("(publicLayer)", "design")) {
     for (const lang of indexableLanguages(page)) {

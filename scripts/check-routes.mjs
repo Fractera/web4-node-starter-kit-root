@@ -54,6 +54,7 @@ const ALLOWED = new Map([
   ['app/[lang]/(publicLayer)/starters/snippet.png/route.ts', 'Roma to the core, 1977: the snippet of the page Starters; its folder takes this address away from [slug]'],
   ['app/[lang]/(publicLayer)/starters/page/[n]/page.tsx', 'root step 1-4: every starter, page n — the template starters/_libs/template.tsx'],
   ['app/[lang]/(publicLayer)/starters/[section]/page.tsx', 'root step 1-4: a section of the store, page 1'],
+  ['app/[lang]/(publicLayer)/starters/[section]/snippet.png/route.ts', 'Roma to the core, 1987: the cover of a starter with a page of its own, starters/_pages/<slug>/'],
   ['app/[lang]/(publicLayer)/starters/[section]/page/[n]/page.tsx', 'root step 1-4: a section, page n'],
   ['app/[lang]/(publicLayer)/starters/[section]/[slug]/page.tsx', 'root step 1-4: one starter'],
   ['app/[lang]/(publicLayer)/starters/index.md/route.ts', 'root step 1-4: Markdown twin'],

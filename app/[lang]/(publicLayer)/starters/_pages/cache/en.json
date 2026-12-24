@@ -1,0 +1,109 @@
+{
+  "title": "Redis Cache Starter: The Socket Is Ready, the Engine Is Not",
+  "description": "A Redis cache starter in development: what a fast store will do for counters and queues in your node, what is built today and what is still missing.",
+  "keywords": "Redis cache starter, Redis starter for AI apps, counters and queues Redis, self-hosted cache, Redis Next.js starter",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This starter does nothing for your apps yet. We would sooner say so in the first line than have you find out after the installation.",
+      "bid": "ks000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the cache starter is for",
+      "bid": "ks001"
+    },
+    {
+      "kind": "text-p",
+      "text": "A like, a view, a \"read\" mark: each is a tiny write, and there may be thousands an hour. Writing each one into the database makes it do small errands all day. A fast store takes them into memory, adds them up and hands the totals over in batches.",
+      "bid": "ks002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Imagine a video that a popular channel mentions. Forty thousand views arrive in an evening. The database should hear about it a few hundred times, not forty thousand.",
+      "bid": "ks003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is built today",
+      "bid": "ks004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The folder, the passport and the contract with the node.",
+        "A record in the list of services, so the core knows its place.",
+        "A page that tells what it is for."
+      ],
+      "bid": "ks005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is missing",
+      "bid": "ks006"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Redis itself, or an engine that speaks its language.",
+        "The doors through which apps would count.",
+        "The transfer of totals into the database."
+      ],
+      "bid": "ks007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is published unfinished",
+      "bid": "ks008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The place on the board is part of the plan of the node, and you can see where it stands. If you need such a store now, take the code and build the engine with the agent that lives inside. It knows the contract of the node and what must not be broken.",
+      "bid": "ks009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the starter",
+      "bid": "ks010"
+    },
+    {
+      "kind": "text-p",
+      "text": "The foundation lies in [fractera-redis-cache-starter](https://github.com/Fractera/fractera-redis-cache-starter), MIT. Fractera installs it switched off, and it takes no memory. What the other parts do is shown in [the architecture](/en/ai-workspace-architect).",
+      "bid": "ks011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it will end even when it works",
+      "bid": "ks012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The truth stays in the database. The fast store only helps it and keeps no copy of its own.",
+        "Redis is not built for Windows, so the service is meant for macOS and Linux."
+      ],
+      "bid": "ks013"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "When will it be ready?",
+          "a": "There is no date. When it works, this page will say so."
+        },
+        {
+          "q": "Do my apps suffer without it?",
+          "a": "A site of a small business will not notice. The database handles ordinary counters by itself."
+        }
+      ],
+      "bid": "ks014"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a foundation",
+      "text": "It has no engine yet. You can build one together with the agent that lives inside.",
+      "bid": "ks015"
+    }
+  ]
+}

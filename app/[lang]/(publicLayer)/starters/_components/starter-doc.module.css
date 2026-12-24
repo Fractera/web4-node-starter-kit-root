@@ -1,0 +1,7 @@
+/* The cover of a starter's own page (Roma to the core, Telegram 1987, 2026-12-24): its chip on the night of the page «Starters», the one picture of the document. */
+.cover { display: grid; place-items: center; margin: 2rem 0 0; overflow: hidden; border-radius: 14px; aspect-ratio: 1200 / 560; background: radial-gradient(60% 75% at 50% 52%, #2c1d78 0%, #1b1150 55%, #0d1140 100%); }
+.cover .chip { width: 62%; max-width: none; margin: 0; justify-self: center; }
+@media (max-width: 40rem) { .cover { aspect-ratio: 4 / 3; } .cover .chip { width: 88%; } }
+/* the chip plays once when the page opens and then stands still, so a reader needs no switch */
+.cover .chip [data-m] { animation-iteration-count: 1; }
+.cover .chip [data-m]:not([data-m="spark"]) { animation-fill-mode: none; }

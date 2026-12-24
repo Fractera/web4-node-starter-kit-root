@@ -1,0 +1,323 @@
+{
+ "faq": {
+  "title": "Sorular ve yanıtlar",
+  "items": [
+   {
+    "q": "Fractera projeleri nedir?",
+    "a": [
+     "Telegram’daki işleriniz: ajan tek mesajdan onları açar, yürütür ve kapatır; her birinin kendi adımları, takvimi ve sohbeti olur. Her şey sizin bilgisayarınızda ya da sunucunuzda durur."
+    ]
+   },
+   {
+    "q": "Sunucuya ihtiyacım var mı?",
+    "a": [
+     "Hayır. Dizüstü bilgisayarınızda başlayın: açık olduğu sürece çalışır. Sunucu, işler gece gündüz ilerlesin istediğinizde gerekir."
+    ]
+   },
+   {
+    "q": "Ücreti ne kadar, nasıl başlarım?",
+    "a": [
+     "Fractera ücretsiz ve açık kaynaklıdır, ajan sizin Claude aboneliğinizle çalışır. ",
+     "Fractera’yı ücretsiz edinin",
+     ", aboneliğinize giriş yapın ve bir Telegram botu bağlayın."
+    ]
+   }
+  ]
+ },
+ "brand": "Fractera projeleri",
+ "pill": "Açık kaynak",
+ "hero": {
+  "title": "Ajanın sonuna kadar götürdüğü işler",
+  "sub": "Telegram’da tek cümle, her iş kendi yolunda: kendi adımları, kendi takvimi, kendi yürütücüsü",
+  "lead": "Her şey sizde kalır: kendi bilgisayarınızda, kendi alan adınızda. Ajan tarayıcıda kendisi çalışır, mektupları yanıtlar, formları doldurur. Son söz sizindir.",
+  "primary": "Nasıl çalışır",
+  "second": "Claude Duet ile karşılaştır",
+  "source": "GitHub’da kaynak kod",
+  "recipeLabel": "Örneğin,",
+  "recipe": "salı günü ajana tek bir cümle yazarsınız: “Ekmek, süt ve krema al, dönüşte broşür siparişi için matbaaya uğra ve Barselona gezisini hazırla.” Burada o salıyı göreceksiniz.",
+  "caption": "Telegram’da bir günün filmi, düğümün gerçek iş kartlarından çizildi. İçindeki işler örnektir, kimsenin verisi değildir."
+ },
+ "route": {
+  "kicker": "1. adım · Dağıtım",
+  "title": "Tek mesaj, birkaç iş",
+  "how": "Nasıl düşünüyorsanız öyle yazın, hepsini bir arada. Ajan mesajı işlere dağıtır: yenisini açar, eskisini bulup sürdürür, biteni kapatır, sitedeki değişikliği geliştirmeye gönderir.",
+  "gain": "Hangi işin nerede durduğunu hatırlamanız ya da tek tek açmanız gerekmez. Sohbet tektir, her iş kendi geçmişini saklar.",
+  "recipe": "bu mesajdan üç iş çıktı: görüşme oluşturuldu, kartvizit güncellendi, sitedeki düğme geliştirmeye gitti.",
+  "caption": "Kartlar Telegram’ınızdaki gibi, işler örnektir."
+ },
+ "fork": {
+  "kicker": "2. adım · Optimizasyon",
+  "title": "Her işe kendi modeli",
+  "how": "Ajan başlamadan önce işin ne kadar zor olduğuna bakar ve bir model seçer. Hızlı Haiku toplantıyı hatırlatır, Sonnet matbaaya yazar, Opus en yüksek çabayla sayfayı kurar.",
+  "gain": "Aboneliğinizin limiti, güçlü modele gerçekten ihtiyaç olan yere gider. Modelin adı kartta yazar, tek dokunuşla daha güçlüsüne geçersiniz.",
+  "recipe": "tek mesaj üç modele dağıldı: görüşmeyi Haiku, kartviziti Sonnet yürütüyor, sitedeki düğmeyi Opus yapıyor.",
+  "caption": "Kartlar Telegram’ınızdaki gibi, işler örnektir."
+ },
+ "plan": {
+  "kicker": "3. adım · Planlama",
+  "title": "Her işin kendi zamanı var",
+  "how": "Bütün işler tek bir zaman çizgisinde durur. “Yarın 11:00” deyin, iş yerini alır. Saat söylemezseniz ajan yarın 10:00’da kendisi bakar, yeni bir şey yoksa 1, 3, 7 ve 30 gün sonra geri gelir.",
+  "gain": "İşleri aklınızda tutmanız gerekmez. Ajan tam dakikasında uyanır, size Telegram’dan yazar ve mesajdaki düğme işi açar.",
+  "recipe": "görüşme yarına kondu, ajan kartviziti öğlen soracak, sitedeki düğmeyi bugün 15:30’da gösterecek.",
+  "caption": "İşler ve saatler örnektir."
+ },
+ "anatomy": {
+  "kicker": "4. adım · Bir iş",
+  "title": "Bir iş nelerden oluşur",
+  "how": "İş size bir kart olarak gelir: nerede durduğu, kaç adım attığı, hangi modelin yürüttüğü ve şu an neyin önemli olduğu yazar. Resmin altında iki düğme vardır. Biri hazır sonuçları, bir sayfayı ya da PDF’i açar, öteki o işin kendi sohbetini.",
+  "gain": "Tek bir ortak sohbete, her şeyi birden yazın. Ajan mesajın her parçasını ait olduğu sohbete götürür; içinde gezi, görüşme ve site karışmış olsa bile.",
+  "recipe": "Barselona işinde uçuş, otel ve tur seçenekleri durur, onunla ilgili konuşma ötekilere karışmaz.",
+  "caption": "Kartlar Telegram’ınızdaki gibi, işler örnektir."
+ },
+ "review": {
+  "kicker": "Sabah gözden geçirmesi",
+  "title": "Her eski iş için bir düğme",
+  "how": "Sekreter her sabah kontrol zamanı gelen işlere bakar. İlerleyenleri sizi rahatsız etmeden ileri alır. Kalanlar için tek bir mesaj gönderir, altında her iş için geniş bir düğme olur. Düğmeye basarsınız, o işin sohbeti açılır ve orada iki yanıt vardır: kapat ya da ertele.",
+  "gain": "Kararı işin içinde, bütün geçmişi önünüzdeyken verirsiniz. Her şey karara bağlanınca sabah mesajı kendini yeniden yazar ve sonucu gösterir: ne kapandı, ne ne zamana ertelendi.",
+  "recipe": "Sekreter beş eski işten üçünü kendisi ileri aldı, çekmeceyi ve kartviziti sordu. Çekmeceyi kapattınız, kartviziti cumaya ertelediniz, mesaj bunu kendisi not etti.",
+  "caption": "Mesaj ve işin sohbeti Telegram’ınızdaki gibi, işler örnektir."
+ },
+ "geochron": {
+  "kicker": "5. adım · Geochron",
+  "title": "İşler kendiliğinden sıraya girer",
+  "how": "Geochron işlerinizi zamana ve yere göre tek bir partisyonda toplar. Bir işten ötekine yolun ne kadar sürdüğünü, ustanın ne zaman boş olduğunu ve neyin tek bir aralığa sığdığını bilir. İçindeki matematik kolay değil ama hesabı kod yapar, model yalnızca sözlerinizi plana çevirir.",
+  "gain": "Nasıl kullanılacağını düşünmenize gerek yok. Geochron kendiliğinden açılır ve işleri yapması en rahat sırayla geri verir. Planı elle düzeltmek isterseniz bunun için ayrı bir ekran var.",
+  "recipe": "perşembe günü usta 16:00’ya kadar evinizde, sinema ise 16:00’da şehrin öbür ucunda başlıyor. Geochron 55 dakikalık yolu görür ve daha geç bir seans önerir.",
+  "caption": "Tuval gün boyunca kayar; işler uçarak gelir, yerlerine göre toplanır ve notalara dönüşür.",
+  "open": "Geochron’u aç"
+ },
+ "compare": {
+  "kicker": "Dürüst bir karşılaştırma",
+  "title": "Claude Duet ve Fractera projeleri",
+  "text": [
+   "İkisi de Claude ile çalışır, ikisi de size önce kendisi yazar. Duet ile başlamak daha kolaydır: uygulamayı açar, çalışırsınız. Fractera ile elinizde daha çok şey olur: bir işi hangi modelin yürüttüğü, yanında neyin çalıştığı ve ne kadar harcadığı.",
+   "Her birinin artıları ve eksileri var, burada yan yana duruyorlar."
+  ],
+  "source": "Duet hakkında: claude.com/product/claude-duet, 16.12.2026’da okundu.",
+  "duet": {
+   "name": "Claude Duet",
+   "tag": "Hazır bir hizmet",
+   "items": [
+    [
+     "+",
+     "Kolay başlangıç",
+     "Uygulamayı açıp çalışırsınız, kuracak bir şey yok."
+    ],
+    [
+     "+",
+     "Buluttaki bilgisayar",
+     "Dizüstünüz kapalıyken bile hep açık."
+    ],
+    [
+     "+",
+     "Güçlü marka",
+     "Arkasında, tanıtmaya gerek olmayan Anthropic var."
+    ],
+    [
+     "-",
+     "Süreçler üzerinde denetim",
+     "Başkasının bulutunda, onun kurallarıyla çalışırlar."
+    ],
+    [
+     "-",
+     "Kullanım maliyeti",
+     "Varsayılan olarak Opus 5.5 çalışır, sizsiz yapılan iş bile planın limitini harcar."
+    ],
+    [
+     "-",
+     "Büyüme payı",
+     "Daha çok iş daha çok harcar, sonraki adım daha pahalı bir plandır."
+    ]
+   ]
+  },
+  "both": {
+   "name": "Aynı",
+   "tag": "İkisinde de",
+   "items": [
+    [
+     "=",
+     "Proaktif bir ajan",
+     "Size önce o yazar."
+    ],
+    [
+     "=",
+     "Bellek ve beceriler",
+     "Söylediklerinizi hatırlar, hazır becerileri kullanır."
+    ],
+    [
+     "=",
+     "Sizin Claude planınız",
+     "Model için ayrıca ödeme yapmazsınız."
+    ],
+    [
+     "=",
+     "Uzun işler",
+     "Siz yokken ilerlerler."
+    ],
+    [
+     "=",
+     "Sizin Chrome’unuz",
+     "İzin verdiğinizde açar."
+    ],
+    [
+     "=",
+     "Son söz sizin",
+     "Her ödemeden önce sorar."
+    ]
+   ]
+  },
+  "ours": {
+   "name": "Fractera",
+   "tag": "Size ait bir düğüm",
+   "items": [
+    [
+     "+",
+     "Sürekli optimizasyon",
+     "Her işin kendi modeli olur, tekrar eden şey bir betiğe geçer ve limit harcamaz."
+    ],
+    [
+     "+",
+     "Büyük uygulamalar yanı başında",
+     "Bir mağaza, bir veritabanı ya da kendi programınız işlerin yanında durur."
+    ],
+    [
+     "+",
+     "Tasarruf",
+     "Güçlü model yalnızca onsuz olmayan yerde devreye girer. Fractera’nın kendisi ücretsizdir."
+    ],
+    [
+     "-",
+     "Kendi bilgisayarınız ya da bir VPS gerekir",
+     "Dizüstünü kapatırsanız düğüm uyur. Sunucuda hep çalışır."
+    ],
+    [
+     "-",
+     "Telegram gerekir",
+     "Neredeyse her şey oradan yönetilir."
+    ],
+    [
+     "-",
+     "Daha çok sorumluluk",
+     "Bilgisayar, veriler ve anahtarlar sizin, onlara bakmak da size düşer."
+    ]
+   ]
+  }
+ },
+ "two": {
+  "kicker": "İki insan",
+  "title": "Hangisi kime uygun",
+  "lead": "Kimi her şeyin onun yerine yapılmasını ister. Kimi içinse verilerinin evde kalması önemlidir. İkisi de haklı.",
+  "easy": {
+   "name": "Rahat harcayan",
+   "text": "Her şeyi ajan yapsın ister, limitleri saymaz. İşlerini ve belgelerini Anthropic’in bulutunda tutmak onu rahatsız etmez, bir şey kurmak da istemez. Claude Duet bu kişi için yapıldı."
+  },
+  "thrifty": {
+   "name": "Kendininkini koruyan",
+   "text": "İşlerini, belgelerini ve müşteri listesini evinde, kendi bilgisayarında ya da sunucusunda tutmak ister. Harcamayı takip eder, hangi modelin ne yapacağına kendisi karar verir. Fractera bu kişi için yapıldı."
+  },
+  "friend": "Biz Claude’un rakibi değil, dostuyuz. Duet size uyuyorsa Duet’i alın."
+ },
+ "end": {
+  "title": "Telegram ile başlayın",
+  "text": "Fractera ücretsizdir, kaynak kodu açıktır. Ajan sizin Claude planınızla çalışır. Başlamak için plana giriş yapın ve bir Telegram botu bağlayın.",
+  "cta": "Giriş yap ve başla",
+  "hint": "Kendi ajanınızın giriş sayfası.",
+  "lead": "Projeyi önce dizüstü bilgisayarınızda kurun, sunucuyu gerektiğinde alırsınız.",
+  "ways": [
+   {
+    "name": "Dizüstünde",
+    "tag": "Ücretsiz",
+    "text": "Dizüstü açık ve internete bağlıyken çalışır. İnternet adresini Cloudflare üzerinden kendisi alır, kendi alan adınızı sonra bağlayabilirsiniz."
+   },
+   {
+    "name": "Sunucuda",
+    "tag": "Gece gündüz",
+    "text": "Dizüstü kapalıyken bile hep çalışır. Sunucuyu ve alan adını siz alırsınız, sertifika kendiliğinden gelir."
+   }
+  ],
+  "qr": {
+   "line": "Telegram’ınız yok mu? Telefon kamerasını koda tutun ya da mağazayı açın.",
+   "stores": [
+    {
+     "label": "App Store, iPhone için",
+     "aria": "QR kod: App Store’da Telegram"
+    },
+    {
+     "label": "Google Play, Android için",
+     "aria": "QR kod: Google Play’de Telegram"
+    }
+   ]
+  },
+  "note": "Gerçek bir ekran: düğümün paneli, örnek verilerle."
+ },
+ "library": {
+  "kicker": "Harita",
+  "title": "İşler nereye gider",
+  "lead": "İşler bölümlere ve gruplara ayrılır. Bu, haritanın bir parçası: kendi satırlarınızı siz eklersiniz, hiçbir şeyi yeniden kurmak gerekmez.",
+  "tallA": "Ortak sohbet",
+  "tallB": "Projeler menüsü",
+  "cards": [
+   {
+    "section": "İş",
+    "title": "Satışlar",
+    "line": "Katalog ve müşterinin ilgiden ödemeye uzanan yolu."
+   },
+   {
+    "section": "İş",
+    "title": "Müşteriler",
+    "line": "Sizden kim alıyor ve her biri nasıl elde tutulur."
+   },
+   {
+    "section": "Ses ve kitle",
+    "title": "İçerik",
+    "line": "Paylaşımlarınızın yapıldığı her şey."
+   },
+   {
+    "section": "Ses ve kitle",
+    "title": "Sosyal ağlar",
+    "line": "Kanallarınız ve oradaki paylaşımlar."
+   },
+   {
+    "section": "Bilgi ve araçlar",
+    "title": "Fikirler",
+    "line": "Fikirlerin kaybolmadığı bir yer."
+   },
+   {
+    "section": "Bilgi ve araçlar",
+    "title": "Yapay zekâ araçları ve otomasyon",
+    "line": "Sizin için çalışan araçlar ve bağlantılar."
+   },
+   {
+    "section": "Hayat",
+    "title": "Araba ve ulaşım",
+    "line": "Bakım, masraflar ve arabayla ilgili her şey."
+   },
+   {
+    "section": "Hayat",
+    "title": "Ev ve akıllı ev",
+    "line": "Ev, cihazları, tamiratlar ve gündelik hayat."
+   }
+  ],
+  "foot": "Bölümler ve gruplar bu öğenin kendi mini uygulamasından alındı."
+ },
+ "made": {
+  "title": "Bu sayfa nasıl yapıldı",
+  "steps": [
+   "Biri Telegram’da “Sayfa geliştirme” işini açtı ve hangi ekranları görmek istediğini anlattı. İş, her ekran için bir tane olmak üzere parçalara bölündü.",
+   "İki ajan çalıştı. Biri en yüksek çabayla yazışmayı yürüttü ve sahneleri çizdi. Öteki onun görevlerine göre sayfayı kurdu.",
+   "Pro abonelikle yaklaşık beş saat sürdü. Kimse terminal açmadı, telefon yetti.",
+   "O kişi bütün bu süre boyunca Tenerife’de, Fañabé plajındaydı.",
+   "Ekranlardaki işler örnek, kartlar gerçek. Duet, 16.12.2026 tarihli ürün sayfasına göre anlatıldı."
+  ]
+ },
+ "alt": {
+  "project": "Telegram mini uygulamasının projeler menüsü",
+  "core": "Telegram mini uygulamasında düğümün paneli"
+ },
+ "ui": {
+  "how": "Nasıl çalışır",
+  "gain": "Ne kazanırsınız",
+  "skip": "İçeriğe geç",
+  "scroll": "Kaydırın"
+ }
+}

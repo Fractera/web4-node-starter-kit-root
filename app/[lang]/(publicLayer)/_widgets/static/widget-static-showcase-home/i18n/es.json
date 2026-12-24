@@ -1,0 +1,251 @@
+{
+ "home": {
+  "title": "Skills y plantillas de diseño para Claude Code",
+  "sub": "De una frase a una web terminada",
+  "lead": "Elige un estilo entre 108 skills de diseño, mira tu propia web dibujada con él y aprueba la que te guste. Todo el camino va por Telegram, en tu móvil.",
+  "choose": "Elegir una skill",
+  "how": "Ver cómo funciona",
+  "open": "Código abierto",
+  "code": "Código fuente en GitHub",
+  "film": "Una pastelería recorre todo el camino en el estudio de diseño, grabada en un móvil",
+  "pause": "Pausar la película",
+  "play": "Reproducir la película",
+  "turn": "Te toca:",
+  "turnText": "dales una estrella a los estilos que te gusten y cuéntale a tu agente tu web en una frase.",
+  "k": "La biblioteca",
+  "cat": "108 skills de diseño para Claude Code",
+  "catLead": "%LIVE% de ellas ya tienen una página real que puedes recorrer: siempre la misma web, cada vez dibujada por otra mano. Las demás esperan su turno.",
+  "sort": "Ordenar",
+  "sorts": [
+   "Más antiguas primero",
+   "Mis estrellas",
+   "Estrellas de GitHub"
+  ],
+  "newest": "Más nuevas primero",
+  "short": [
+   "Antiguas",
+   "Nuevas"
+  ],
+  "copy": "Copiar la línea",
+  "copied": "Copiado",
+  "live": "Página real",
+  "soon": "Página en camino",
+  "star": "Estrella",
+  "empty": "Aún no hay estrellas. Pulsa la estrella de una tarjeta y subirá arriba del todo.",
+  "find": "Buscar una skill por nombre",
+  "clear": "Borrar la búsqueda",
+  "pager": "Páginas de skills",
+  "prev": "Página anterior",
+  "next": "Página siguiente",
+  "add": {
+   "k": "Para autores de skills",
+   "t": "Añade tu skill a la colección",
+   "lead": "¿Has escrito una skill de diseño para Claude Code? Envíanosla. Tras la revisión aparecerá aquí junto a otras %N% con una página real que nuestro agente dibuja con ella.",
+   "cta": "Enviar tu skill por Telegram",
+   "note": "Mensajes directos de nuestro canal de Telegram. Un mensaje cuesta 10 Stars.",
+   "steps": [
+    [
+     "Pon un enlace a nosotros",
+     "Una línea en el README del repositorio de la skill:"
+    ],
+    [
+     "Envía el enlace al repositorio",
+     "Directamente a los mensajes directos de nuestro canal de Telegram."
+    ],
+    [
+     "Comprobamos la autoría",
+     "El enlace a nosotros en tu README es tu consentimiento para publicarla. Sin él no publicamos la skill."
+    ],
+    [
+     "Tu skill entra en la colección",
+     "Con una página real dibujada con ella."
+    ]
+   ]
+  },
+  "made": {
+   "t": "Cómo se hizo esta página",
+   "p": "Quien enseña skills de diseño debería contar cómo hizo su propia página. Esta es la receta.",
+   "b": "El encargo",
+   "bt": "Para gente que nunca ha hecho una web y mira desde el móvil. Carácter: cálido, de cine, que se pueda tocar, claro, honesto. Evitar: capturas planas y jerga.",
+   "rows": [
+    [
+     "Skill de diseño",
+     "ninguna, dibujada a mano"
+    ],
+    [
+     "Dibujada por",
+     "el agente de Fractera, Claude Opus 5.5"
+    ],
+    [
+     "Esfuerzo",
+     "máximo"
+    ],
+    [
+     "Textos",
+     "la skill humanizer"
+    ],
+    [
+     "Película",
+     "el mismo agente, sin skill de vídeo"
+    ],
+    [
+     "Grabada con",
+     "Playwright y ffmpeg"
+    ],
+    [
+     "Fotogramas",
+     "904, medio minuto en bucle"
+    ],
+    [
+     "Fotografías",
+     "Wikimedia Commons, de uso libre"
+    ],
+    [
+     "Tipografías",
+     "Geologica y Shantell Sans"
+    ]
+   ]
+  },
+  "metaTitle": "Skills y plantillas de diseño para Claude Code: 108 estilos",
+  "metaText": "108 skills de diseño para Claude Code en un solo sitio. Recorre las páginas que crean, compara hasta cinco en tu propia web y aprueba una desde el móvil."
+ },
+ "story": {
+  "how": "Cómo funciona",
+  "gain": "Qué ganas",
+  "eg": "Por ejemplo,",
+  "open": {
+   "tag": "Estudio de diseño de Fractera",
+   "eg": "haces tartas por encargo. Las fotos están en el móvil, los pedidos llegan por mensajes privados y no hay web. Recorramos todo el camino con tu pastelería. La llamaremos Cherry."
+  },
+  "steps": {
+   "hub": {
+    "k": "El comienzo",
+    "t": "El estudio ya está en tu móvil",
+    "how": "Una web hecha con Fractera trae su propia mini app en Telegram. Abre ahí «Build» y luego «Design». Todo el camino es una lista: skills, el encargo con referencias, los prototipos y el diseño aprobado. Debajo de cada línea se ve lo que ya está hecho.",
+    "gain": "Para empezar basta una frase en el chat. Guarda el móvil, vuelve a los tres días y el estudio recordará dónde lo dejaste.",
+    "eg": "una noche mantienes pulsado el micrófono y le dices al agente: «Quiero una web para mi pastelería. Que la tarta dé hambre desde la pantalla». El agente manda un botón y el estudio se abre."
+   },
+   "skills": {
+    "k": "Paso 1 · Skills",
+    "t": "Más de cien estilos con firma",
+    "how": "Una skill guarda la experiencia de un diseñador, escrita para el agente: qué letras se llevan bien, cuánto aire dejar, qué no hacer nunca. En la biblioteca hay más de cien, hechas por desarrolladores independientes. «Site» abre la página de la skill, y la estrella la suma a la comparación.",
+    "gain": "Eliges con los ojos, sin saber vocabulario de diseño. En una ronda caben cinco skills como mucho, así la elección sigue clara y tu suscripción no se gasta en pruebas de más.",
+    "eg": "miras la lista mientras tomas un té y repartes tres estrellas. Una para impeccable: sus páginas son tranquilas y parecen caras. Otra para design-taste-frontend: le encantan las fotos grandes. Y otra para hallmark, porque es divertida.",
+    "sky": "En este cielo hay 108 estrellas, una por cada skill de la biblioteca"
+   },
+   "brief": {
+    "k": "Paso 2 · Encargo",
+    "t": "Tres respuestas cortas en lugar de un pliego",
+    "how": "Para quién es la web. Cómo tiene que sentirse, en cinco palabras como mucho. Qué no quieres ver. Contesta como se lo contarías a un amigo. El agente lee el encargo antes de tocar letras o colores, y todas las skills reciben el mismo.",
+    "gain": "La comparación es justa, porque todas tienen la misma tarea. Y cada skill dibuja para tu gente desde el primer minuto, así que hay menos que rehacer.",
+    "eg": "escribes que la web es para gente que elige una tarta de cumpleaños, casi siempre por la noche y con el móvil. ¿Cómo tiene que sentirse? Cálida, casera, rica. Y no quieres rosa, purpurina ni letra pequeña."
+   },
+   "refs": {
+    "k": "Paso 2 · Referencias",
+    "t": "Enseña lo que cuesta explicar",
+    "how": "Una referencia tiene dos partes: un enlace o una imagen, y una línea sobre lo que te gusta. En el encargo caben hasta doce. Esa línea le dice al agente qué tomar: el color, el tamaño de las fotos o la forma de poner los precios.",
+    "gain": "Cada uno entiende «acogedor» a su manera, pero una foto con la nota «este rojo exacto» significa lo mismo para todos. Una imagen suele ahorrar una ronda entera de cambios.",
+    "eg": "añades tres imágenes. La web de una cafetería: «foto a toda pantalla». Unas cerezas del mercado: «este rojo exacto». Y una carta antigua: «los precios en una lista sencilla, con puntitos». Acuérdate de ellas, volverán pronto."
+   },
+   "proto": {
+    "k": "Paso 3 · Prototipos",
+    "t": "Una página se monta mientras se enfría el té",
+    "how": "Pulsas «Build the next one» y el agente monta una página en el estilo de la siguiente skill. Suelen bastar diez minutos. Sale una página de verdad, que se recorre en el móvil y en el ordenador. La siguiente no empieza hasta que vuelves a pulsar.",
+    "gain": "Después de cada página decides si quieres otra o lo dejas ahí. Tu suscripción se gasta solo en lo que has pedido.",
+    "eg": "pulsas el botón y te vas a fregar los moldes. Al volver, la primera web de tu pastelería ya se puede recorrer. Pulsas otra vez, y luego otra. Al final de la noche hay tres."
+   },
+   "compare": {
+    "k": "Paso 3 · Comparación",
+    "t": "Una pastelería, tres caracteres",
+    "how": "La misma tarta, las mismas palabras, el mismo encargo. Solo cambia el estilo. Abre cada versión entera, en el móvil y en el ordenador, y fíjate en cuál te atrae.",
+    "gain": "Ponerse de acuerdo en gustos es más fácil con todo delante. Enséñale la pantalla a alguien de confianza y pregúntale qué tarta pediría.",
+    "eg": "la primera es bonita, aunque algo seria para un cumpleaños. La tercera te hace sonreír, pero la tarta se pierde. La segunda da hambre. Y mira: una foto a toda pantalla, ese rojo exacto, los precios en una lista con puntitos. Tus tres imágenes ya están dentro.",
+    "cap": [
+     "clara, tranquila, con mucho aire",
+     "la tarta a toda pantalla",
+     "ruidosa y alegre"
+    ],
+    "true": "Las páginas de Cherry están dibujadas para esta historia. Las páginas reales que han hecho estas skills están en la biblioteca."
+   },
+   "fix": {
+    "k": "Paso 3 · Cambios",
+    "t": "Cámbiala con palabras",
+    "how": "Dile al agente en el chat qué cambiar: esto más grande, aquello fuera, lo otro lo primero. Por voz o por escrito, como te sea más cómodo. Hace el cambio y te lo vuelve a enseñar, tantas veces como haga falta.",
+    "gain": "No tienes que aprender las palabras «kerning» y «padding», buscar a un freelance ni esperar a que tenga un hueco. Un cambio cuesta un mensaje.",
+    "eg": "dices: «Haz el botón Order a todo lo ancho. Y pon el precio junto a la tarta». Vuelves a mirar. Ahora sí."
+   },
+   "approve": {
+    "k": "Paso 4 · Aprobación",
+    "t": "Un toque y toda la web tiene un solo estilo",
+    "how": "«Approve this design» fija a la ganadora. Sus letras, colores y formas pasan a ser el diseño de tu web, y el agente hace con él cada página nueva. Pídelas de una en una. Las letras y los colores los puedes retocar tú después.",
+    "gain": "Tus clientes ven solo lo que has aprobado. Antes de ese toque la web publicada no cambia, así que puedes probar tranquilamente.",
+    "eg": "apruebas la segunda versión y escribes: «Ahora la página de los rellenos. Luego la entrega. Luego las opiniones». Las tres llegan en el mismo estilo cereza."
+   },
+   "next": {
+    "k": "Después",
+    "t": "El estudio se queda contigo",
+    "how": "¿Quieres cambiar algo más adelante? Empieza otra ronda. La última ganadora entra primero, como campeona, y a su lado caben cuatro skills más. Cualquier archivo de tu proyecto puede seguir el mismo camino: una lista de precios, una tarjeta, una portada.",
+    "gain": "Una ronda nueva no puede acabar peor que la anterior. Si las nuevas no te gustan, se queda la campeona.",
+    "eg": "en diciembre te apetece algo festivo, y la campeona se enfrenta a cuatro skills nuevas. También pides una lista de precios y una tarjeta que va en la caja con la tarta."
+   }
+  },
+  "end": {
+   "title": "La pastelería está abierta",
+   "text": "Todo empezó con una frase en un chat. Ahora Cherry tiene web, y ya puedes mandarle el enlace a tu primer cliente.",
+   "free": "El estudio y todas sus skills son gratis, y el código está abierto. Los prototipos los monta tu propio agente con tu suscripción de Claude.",
+   "cta": "Hacer mi web"
+  }
+ },
+ "ask": "¿Quieres lo mismo para tu web?",
+ "shown": "Skills %A%–%B% de %N%",
+ "found": {
+  "one": "%N% skill para <i>«%Q%»</i>",
+  "many": "%N% skills para <i>«%Q%»</i>",
+  "none": "No hay nada para <i>«%Q%»</i>. Prueba con una parte del nombre."
+ },
+ "faq": {
+  "title": "Preguntas y respuestas",
+  "items": [
+   {
+    "q": "¿Qué es Fractera Design?",
+    "a": "Un catálogo gratuito de skills de diseño para Claude Code. Cada skill tiene su página y una vista previa de la misma landing dibujada con ella, en ordenador y en móvil, para que elijas con los ojos."
+   },
+   {
+    "q": "¿Hay que saber programar?",
+    "a": "No. Describes tu web en una frase, escrita o hablada, y el agente la monta en el estilo que apruebes. Todo el camino va por Telegram, en tu móvil."
+   },
+   {
+    "q": "¿Cuánto cuesta y por dónde empiezo?",
+    "a": "Mirar el catálogo es gratis. Para usar una skill en tu web, [consigue Fractera gratis](/es) y elige ahí un estilo."
+   }
+  ]
+ },
+ "lines": {
+  "open-design-dithered": "Un sistema de diseño de Open Design: imágenes de puntos cuadrados en pocas tintas, como en un ordenador antiguo.",
+  "impeccable": "24 comandos de diseño, una crítica con nota y un detector con 63 reglas contra las páginas que parecen hechas a máquina.",
+  "design-taste-frontend": "Elige el diseño según el tipo de negocio, usa fotos reales y comprueba el resultado en un navegador.",
+  "open-design-frontend-design": "Primero nombra al público, se decide por un estilo y monta de verdad cada estado.",
+  "ui-ux-pro-max": "Una biblioteca de estilos, paletas, letras y reglas de UX, con búsqueda y generador de sistemas de diseño.",
+  "hallmark": "Saca tres de sus cincuenta temas y comprueba cada página en un navegador real.",
+  "huashu-design": "Un estudio de prototipos, presentaciones y animaciones. Siempre enseña antes tres direcciones.",
+  "brand-landingpage": "Te pregunta por tu marca y luego hace la landing para ordenador y móvil.",
+  "bencium-innovative-ux-designer": "Dibuja diez direcciones solo con letras. Fijas una y el sistema la sigue.",
+  "antislop-ui": "Conoce los síntomas de las páginas genéricas de IA y da un motivo y un arreglo para cada uno.",
+  "top-design": "Puntúa una web de 0 a 10 y enseña al agente letra, movimiento y scroll de nivel de premio.",
+  "Frontend Design|cline/skills": "Hace páginas y componentes en una dirección atrevida y pensada.",
+  "Visual Design Foundations|wshobson/agents": "Un conjunto breve de reglas: escala de letra, retícula de espacios, colores con significado.",
+  "Design Brief|nexu-io/open-design": "Convierte una petición corta en decisiones de diseño fijas, también la paleta.",
+  "Design|tw93/waza": "Hace o repara interfaces, desde páginas enteras hasta letra y espacios.",
+  "Design DNA|zanwei/design-dna": "Lee imágenes de referencia y escribe un perfil de diseño en tres partes.",
+  "Web Design Engineer|conardli/garden-skills": "Páginas pulidas para el navegador, de landings a paneles.",
+  "Design MD|google-labs-code/stitch-skills": "Saca un diseño terminado de un proyecto de Google Stitch.",
+  "Bencium Controlled UX Designer|bencium/bencium-marketplace": "Propone primero color, letra y composición, y después construye.",
+  "Frontend Design|anthropics/skills": "Interfaces con personalidad, de la colección de Anthropic.",
+  "Frontend Design Deslop|samber/cc-skills": "Aleja las interfaces web del aspecto genérico de la IA.",
+  "Frontend Design|bytedance/deer-flow": "Páginas, paneles y componentes de React con calidad de producción.",
+  "Bencium Impact Designer|bencium/bencium-marketplace": "Páginas y componentes con una dirección visual clara.",
+  "canvas-design": "Escribe una filosofía de diseño y luego dibuja con ella una imagen: PNG o PDF.",
+  "grill-with-docs": "Pregunta por tu plan en rondas y anota las palabras que acordáis.",
+  "mattpocock-prototype": "Dibuja una página de tres maneras y te deja cambiar entre ellas."
+ }
+}

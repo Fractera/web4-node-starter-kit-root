@@ -1,0 +1,323 @@
+{
+ "faq": {
+  "title": "Questions et réponses",
+  "items": [
+   {
+    "q": "Que sont les projets Fractera ?",
+    "a": [
+     "Vos affaires dans Telegram : à partir d’un message, l’agent les ouvre, les mène et les ferme, chacune avec ses étapes, son calendrier et son chat. Tout vit sur votre ordinateur ou votre serveur."
+    ]
+   },
+   {
+    "q": "Ai-je besoin d’un serveur ?",
+    "a": [
+     "Non. Commencez sur votre ordinateur portable : ça marche tant qu’il est allumé. Prenez un serveur quand les affaires doivent avancer jour et nuit."
+    ]
+   },
+   {
+    "q": "Combien ça coûte et comment commencer ?",
+    "a": [
+     "Fractera est gratuit et open source, et l’agent travaille avec votre propre abonnement Claude. ",
+     "Obtenez Fractera gratuitement",
+     ", connectez-vous à l’abonnement et reliez un bot Telegram."
+    ]
+   }
+  ]
+ },
+ "brand": "Projets Fractera",
+ "pill": "Open source",
+ "hero": {
+  "title": "Des affaires que l’agent mène jusqu’au bout",
+  "sub": "Une phrase dans Telegram, et chaque affaire suit son chemin : ses étapes, son calendrier, son exécutant",
+  "lead": "Tout reste chez vous, sur votre ordinateur et votre domaine. L’agent travaille lui-même dans le navigateur : il répond aux courriels et remplit les formulaires. Le dernier mot vous revient.",
+  "primary": "Comment ça marche",
+  "second": "Face à Claude Duet",
+  "source": "Code source sur GitHub",
+  "recipeLabel": "Par exemple,",
+  "recipe": "mardi, vous écrivez à l’agent une seule phrase : « Acheter du pain, du lait et de la crème, passer au retour chez l’imprimeur commander les brochures et préparer un voyage à Barcelone. » C’est ce mardi que vous allez voir ici.",
+  "caption": "Un film sur une journée dans Telegram, dessiné d’après de vraies cartes du nœud. Les affaires sont des exemples, les données de personne."
+ },
+ "route": {
+  "kicker": "Étape 1 · Répartition",
+  "title": "Un message, plusieurs affaires",
+  "how": "Écrivez comme vous pensez, tout à la fois. L’agent répartit le message entre les affaires : il ouvre les nouvelles, retrouve et poursuit les anciennes, ferme celles qui sont finies et envoie en développement les changements du site.",
+  "gain": "Vous n’avez pas à retenir où se trouve chaque affaire ni à les ouvrir une par une. Il y a un seul chat, et chaque affaire garde sa propre histoire.",
+  "recipe": "de ce message sont sorties trois affaires : l’entretien est créé, la carte de visite complétée, et le bouton du site est parti en développement.",
+  "caption": "Les cartes sont comme dans votre Telegram, les affaires sont des exemples."
+ },
+ "fork": {
+  "kicker": "Étape 2 · Optimisation",
+  "title": "À chaque affaire son modèle",
+  "how": "Avant de commencer, l’agent regarde si l’affaire est difficile et choisit un modèle. Le rapide Haiku vous rappellera le rendez-vous, Sonnet écrira à l’imprimeur, et Opus, à l’effort maximal, construira la page.",
+  "gain": "La limite de votre abonnement va là où il faut vraiment un modèle puissant. Son nom est affiché sur la carte, et un appui suffit pour passer à plus fort.",
+  "recipe": "un message est parti vers trois modèles : Haiku suit l’entretien, Sonnet la carte de visite, et Opus fabrique le bouton du site.",
+  "caption": "Les cartes sont comme dans votre Telegram, les affaires sont des exemples."
+ },
+ "plan": {
+  "kicker": "Étape 3 · Planification",
+  "title": "Chaque affaire a son heure",
+  "how": "Toutes les affaires vivent sur une même ligne de temps. Dites « demain à 11 h » et l’affaire prend sa place. Sans heure, l’agent vérifie lui-même demain à 10 h et, s’il n’y a rien de neuf, il revient après 1, 3, 7 et 30 jours.",
+  "gain": "Plus besoin de tout garder en tête. À la bonne minute, l’agent se réveille et vous écrit dans Telegram, et un bouton du message ouvre l’affaire.",
+  "recipe": "l’entretien est calé demain, l’agent vous parlera de la carte de visite à midi et vous montrera le bouton du site aujourd’hui à 15 h 30.",
+  "caption": "Les affaires et les heures sont des exemples."
+ },
+ "anatomy": {
+  "kicker": "Étape 4 · Une affaire",
+  "title": "De quoi une affaire est faite",
+  "how": "L’affaire vous arrive sous forme de carte : où elle se trouve, combien d’étapes sont faites, quel modèle la suit et ce qui compte maintenant. Sous l’image, deux boutons. L’un ouvre les résultats terminés, une page ou un PDF, l’autre le chat de cette affaire.",
+  "gain": "Écrivez dans un seul chat commun, de tout à la fois. L’agent porte chaque partie du message dans le bon chat, même si un voyage, un entretien et un site s’y mélangent.",
+  "recipe": "dans l’affaire Barcelone se trouvent les options de vols, d’hôtels et de visites, et la discussion qui la concerne ne se mêle pas aux autres.",
+  "caption": "Les cartes sont comme dans votre Telegram, les affaires sont des exemples."
+ },
+ "review": {
+  "kicker": "Revue du matin",
+  "title": "Un bouton pour chaque vieille affaire",
+  "how": "Chaque matin, le Secrétaire regarde les affaires à vérifier. Celles qui avancent, il les reporte sans vous déranger. Pour les autres, il envoie un seul message avec un large bouton par affaire. Vous appuyez, le chat de l’affaire s’ouvre, et deux réponses vous attendent : fermer ou reporter.",
+  "gain": "Vous décidez dans l’affaire même, avec toute son histoire sous les yeux. Une fois tout décidé, le message du matin se réécrit et affiche le résultat : ce qui est fermé, ce qui est reporté et jusqu’à quand.",
+  "recipe": "sur cinq vieilles affaires, le Secrétaire en a déplacé trois tout seul et a posé la question pour le tiroir et la carte de visite. Vous avez fermé le tiroir, reporté la carte à vendredi, et le message l’a noté de lui-même.",
+  "caption": "Le message et le chat de l’affaire sont comme dans votre Telegram, les affaires sont des exemples."
+ },
+ "geochron": {
+  "kicker": "Étape 5 · Geochron",
+  "title": "Les affaires se rangent d’elles-mêmes",
+  "how": "Geochron rassemble vos affaires en une partition, selon l’heure et le lieu. Il sait combien de temps il faut pour aller de l’une à l’autre, quand l’artisan est libre et ce qui tient dans un même créneau. Les calculs ne sont pas simples, mais c’est le code qui les fait, et le modèle ne fait que traduire vos mots en plan.",
+  "gain": "Vous n’avez pas à vous demander comment l’utiliser. Geochron s’allume tout seul et vous rend les affaires dans l’ordre où il est commode de les faire. Pour corriger le plan à la main, il y a un écran à part.",
+  "recipe": "jeudi, l’artisan est chez vous jusqu’à 16 h, et le film commence à 16 h à l’autre bout de la ville. Geochron voit 55 minutes de trajet et propose une séance plus tardive.",
+  "caption": "La toile défile au fil de la journée, les affaires arrivent en volant, se regroupent par lieu et deviennent des notes.",
+  "open": "Ouvrir Geochron"
+ },
+ "compare": {
+  "kicker": "Une comparaison honnête",
+  "title": "Claude Duet et les projets Fractera",
+  "text": [
+   "Les deux tournent avec Claude, et les deux vous écrivent en premier. Avec Duet, c’est plus simple de commencer : vous ouvrez l’application et vous travaillez. Avec Fractera, vous avez plus de choses en main : quel modèle suit une affaire, ce qui tourne à côté et combien cela consomme.",
+   "Chacun a ses avantages et ses défauts, les voici côte à côte."
+  ],
+  "source": "À propos de Duet : claude.com/product/claude-duet, page lue le 16.12.2026.",
+  "duet": {
+   "name": "Claude Duet",
+   "tag": "Un service prêt à l’emploi",
+   "items": [
+    [
+     "+",
+     "Démarrage facile",
+     "Ouvrez l’application et travaillez, rien à installer."
+    ],
+    [
+     "+",
+     "Ordinateur dans le cloud",
+     "Toujours allumé, même quand votre portable est fermé."
+    ],
+    [
+     "+",
+     "Une marque solide",
+     "Derrière, il y a Anthropic, qu’on ne présente plus."
+    ],
+    [
+     "-",
+     "Contrôle des processus",
+     "Ils tournent dans le cloud d’un autre, selon ses règles."
+    ],
+    [
+     "-",
+     "Coût d’utilisation",
+     "Opus 5.5 travaille par défaut, et même le travail fait sans vous entame la limite du forfait."
+    ],
+    [
+     "-",
+     "Possibilité de grandir",
+     "Plus d’affaires consomment plus, et l’étape suivante est un forfait plus cher."
+    ]
+   ]
+  },
+  "both": {
+   "name": "Pareil",
+   "tag": "Chez les deux",
+   "items": [
+    [
+     "=",
+     "Un agent proactif",
+     "Il vous écrit en premier."
+    ],
+    [
+     "=",
+     "Mémoire et skills",
+     "Il se souvient de ce que vous avez dit et utilise des skills tout prêts."
+    ],
+    [
+     "=",
+     "Votre forfait Claude",
+     "Le modèle n’est pas facturé à part."
+    ],
+    [
+     "=",
+     "Des affaires longues",
+     "Elles avancent pendant votre absence."
+    ],
+    [
+     "=",
+     "Votre Chrome",
+     "Il l’ouvre quand vous l’autorisez."
+    ],
+    [
+     "=",
+     "Le dernier mot vous revient",
+     "Il demande avant tout paiement."
+    ]
+   ]
+  },
+  "ours": {
+   "name": "Fractera",
+   "tag": "Votre propre nœud",
+   "items": [
+    [
+     "+",
+     "Optimisation continue",
+     "Chaque affaire a son modèle, et ce qui se répète passe dans un script et n’entame plus la limite."
+    ],
+    [
+     "+",
+     "De vraies applications à côté",
+     "Une boutique, une base de données ou votre propre programme vit à côté des affaires."
+    ],
+    [
+     "+",
+     "Économies",
+     "Le modèle puissant n’intervient que là où rien d’autre ne suffit. Fractera est gratuit."
+    ],
+    [
+     "-",
+     "Il faut son ordinateur ou un VPS",
+     "Portable fermé, le nœud dort. Sur un serveur, il tourne tout le temps."
+    ],
+    [
+     "-",
+     "Il faut Telegram",
+     "Presque tout se pilote par là."
+    ],
+    [
+     "-",
+     "Plus de responsabilité",
+     "L’ordinateur, les données et les clés sont à vous, et c’est à vous d’en prendre soin."
+    ]
+   ]
+  }
+ },
+ "two": {
+  "kicker": "Deux personnes",
+  "title": "À qui convient quoi",
+  "lead": "Certains veulent qu’on fasse tout pour eux. D’autres tiennent à garder leurs données chez eux. Les deux ont raison.",
+  "easy": {
+   "name": "Dépense sans compter",
+   "text": "Veut que l’agent fasse tout et ne regarde pas les limites. Laisse volontiers affaires et documents dans le cloud d’Anthropic et préfère ne rien installer. Claude Duet est fait pour cette personne."
+  },
+  "thrifty": {
+   "name": "Garde ce qui est à soi",
+   "text": "Veut que ses affaires, ses documents et son fichier clients restent à la maison, sur son ordinateur ou son serveur. Compte ses dépenses et décide quel modèle fait quoi. Fractera est fait pour cette personne."
+  },
+  "friend": "Nous sommes un ami de Claude, pas un rival. Si Duet vous convient, prenez Duet."
+ },
+ "end": {
+  "title": "Commencez par Telegram",
+  "text": "Fractera est gratuit et son code est ouvert. L’agent travaille avec votre propre forfait Claude. Pour commencer, connectez-vous au forfait et reliez un bot Telegram.",
+  "cta": "Se connecter et commencer",
+  "hint": "La page de connexion de votre propre agent.",
+  "lead": "Installez d’abord le projet sur votre portable, et prenez un serveur quand vous en aurez besoin.",
+  "ways": [
+   {
+    "name": "Sur un portable",
+    "tag": "Gratuit",
+    "text": "Ça marche tant que le portable est allumé et connecté. Il obtient tout seul son adresse internet grâce à Cloudflare, et vous pourrez relier votre domaine plus tard."
+   },
+   {
+    "name": "Sur un serveur",
+    "tag": "Jour et nuit",
+    "text": "Ça marche toujours, même portable fermé. Le serveur et le domaine, c’est vous qui les achetez, le certificat arrive tout seul."
+   }
+  ],
+  "qr": {
+   "line": "Pas encore Telegram ? Visez un code avec l’appareil photo du téléphone ou ouvrez la boutique.",
+   "stores": [
+    {
+     "label": "App Store, pour iPhone",
+     "aria": "Code QR : Telegram sur l’App Store"
+    },
+    {
+     "label": "Google Play, pour Android",
+     "aria": "Code QR : Telegram sur Google Play"
+    }
+   ]
+  },
+  "note": "Un écran réel : le panneau du nœud, avec des données d’exemple."
+ },
+ "library": {
+  "kicker": "La carte",
+  "title": "Où vont les affaires",
+  "lead": "Les affaires sont rangées par sections et par groupes. Voici une partie de la carte : vos propres lignes, vous les ajoutez vous-même, sans rien reconstruire.",
+  "tallA": "Chat commun",
+  "tallB": "Le menu des projets",
+  "cards": [
+   {
+    "section": "Entreprise",
+    "title": "Ventes",
+    "line": "Le catalogue et le chemin du client, de l’intérêt au paiement."
+   },
+   {
+    "section": "Entreprise",
+    "title": "Clients",
+    "line": "Qui achète chez vous et comment garder chacun."
+   },
+   {
+    "section": "Voix et public",
+    "title": "Contenu",
+    "line": "Tout ce dont vos publications sont faites."
+   },
+   {
+    "section": "Voix et public",
+    "title": "Réseaux sociaux",
+    "line": "Vos canaux et ce que vous y publiez."
+   },
+   {
+    "section": "Savoir et outils",
+    "title": "Idées",
+    "line": "Un endroit où les idées ne se perdent pas."
+   },
+   {
+    "section": "Savoir et outils",
+    "title": "Outils IA et automatisation",
+    "line": "Des outils et des enchaînements qui travaillent pour vous."
+   },
+   {
+    "section": "Vie",
+    "title": "Voiture et transport",
+    "line": "L’entretien, les frais et tout ce qui touche à la voiture."
+   },
+   {
+    "section": "Vie",
+    "title": "Maison et domotique",
+    "line": "La maison, ses appareils, les réparations et le quotidien."
+   }
+  ],
+  "foot": "Les sections et les groupes viennent de la mini-application de cet élément même."
+ },
+ "made": {
+  "title": "Comment cette page a été faite",
+  "steps": [
+   "Quelqu’un a ouvert dans Telegram l’affaire « Développement de la page » et raconté quels écrans il fallait. L’affaire a été découpée en parties, une par écran.",
+   "Deux agents ont travaillé. Le premier, à l’effort maximal, menait la conversation et dessinait les scènes. Le second construisait la page d’après ses consignes.",
+   "Il a fallu environ cinq heures avec un abonnement Pro. Personne n’a ouvert de terminal, un téléphone a suffi.",
+   "Pendant tout ce temps, la personne était sur la plage de Fañabé, à Tenerife.",
+   "Les affaires des écrans sont des exemples, les cartes sont vraies. Duet est décrit d’après sa page produit du 16.12.2026."
+  ]
+ },
+ "alt": {
+  "project": "Le menu des projets de la mini-application Telegram",
+  "core": "Le panneau du nœud dans la mini-application Telegram"
+ },
+ "ui": {
+  "how": "Comment ça marche",
+  "gain": "Ce que vous y gagnez",
+  "skip": "Aller au contenu",
+  "scroll": "Faites défiler"
+ }
+}

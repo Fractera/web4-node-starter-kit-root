@@ -1,6 +1,8 @@
 // The words of the last two sections (step 988-fin): compare-<lang>.json beside the other language files.
 import ru from "./compare-ru.json"
 import en from "./compare-en.json"
+import { over } from "@/lib/i18n/over"
+import { TR } from "./i18n"
 
 type Row = [string, string, string]
 type Column = { name: string; tag: string; items: Row[] }
@@ -11,4 +13,4 @@ export type CompareWords = {
 
 const LANGS: Record<string, CompareWords> = { ru: ru as CompareWords, en: en as CompareWords }
 
-export const compareOf = (lang: string): CompareWords => LANGS[lang] ?? LANGS.ru
+export const compareOf = (lang: string): CompareWords => LANGS[lang] ?? over(LANGS.en, (TR[lang] as { compare: unknown } | undefined)?.compare)

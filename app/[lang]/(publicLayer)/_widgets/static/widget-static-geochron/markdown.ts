@@ -45,7 +45,7 @@ function compare(lang: string): string[] {
 // each with what her phone shows at that time.
 export function markdown(lang: string): string {
   const L = langData(lang)
-  const G = makeGeo(L.lang, L.day, L.scenes, L.snippets, L.snippetDir)
+  const G = makeGeo(L.pics, L.day, L.scenes, L.snippets, L.snippetDir)
   const { DAY } = G
   const H = howOf(L.lang)
   const w = L.words.hero

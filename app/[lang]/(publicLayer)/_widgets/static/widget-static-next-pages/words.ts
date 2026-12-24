@@ -1,13 +1,15 @@
 // @local — the words of the links to Projects, Geochron and Design: one line per page where the home tells of the same thing (nine languages), and the cards at the
-// foot of the three pages (their two languages). A link says what stands behind it, in the words people search for: one page — one phrase.
+// foot of the three pages (English and Russian here, the seven other languages in next-i18n.json). A link says what stands behind it, in the words people search for: one page — one phrase.
 import type { OwnPage } from "@/lib/menu/own-pages"
+import { over } from "@/lib/i18n/over"
+import TR from "./next-i18n.json"
 
 type Links = Record<OwnPage | "duet", string>
 
 const LINKS: Record<string, Links> = {
   en: { projects: "How the agent runs your projects", geochron: "AI day planner that counts the travel time", design: "Design skills for Claude Code", duet: "Claude Duet alternative in detail" },
   ru: { projects: "Как агент ведёт ваши проекты", geochron: "ИИ-планировщик дня, который считает дорогу", design: "Навыки дизайна для Claude Code", duet: "Альтернатива Claude Duet подробно" },
-  de: { projects: "So führt der Agent Ihre Projekte", geochron: "KI-Tagesplaner, der die Wege mitrechnet", design: "Design-Skills für Claude Code", duet: "Die Alternative zu Claude Duet im Detail" },
+  de: { projects: "So führt der Agent deine Projekte", geochron: "KI-Tagesplaner, der die Wege mitrechnet", design: "Design-Skills für Claude Code", duet: "Die Alternative zu Claude Duet im Detail" },
   es: { projects: "Cómo el agente lleva tus proyectos", geochron: "Planificador diario con IA que cuenta los trayectos", design: "Skills de diseño para Claude Code", duet: "La alternativa a Claude Duet en detalle" },
   fr: { projects: "Comment l’agent mène vos projets", geochron: "Un planificateur de journée IA qui compte les trajets", design: "Des skills de design pour Claude Code", duet: "L’alternative à Claude Duet en détail" },
   it: { projects: "Come l’agente porta avanti i tuoi progetti", geochron: "Pianificatore della giornata IA che conta gli spostamenti", design: "Skill di design per Claude Code", duet: "L’alternativa a Claude Duet nel dettaglio" },
@@ -42,4 +44,4 @@ const NEXT: Record<"en" | "ru", Next> = {
   },
 }
 
-export const nextWords = (lang: string): Next => (lang === "ru" ? NEXT.ru : NEXT.en)
+export const nextWords = (lang: string): Next => (lang === "ru" ? NEXT.ru : over(NEXT.en, (TR as Record<string, unknown>)[lang]))

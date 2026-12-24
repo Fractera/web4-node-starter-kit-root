@@ -2,14 +2,14 @@
 // бы элегантно расположить на всех страницах … давай обнови все страницы»; spec from-core/cta/SPEC.md). One source of their words and
 // links for the skill pages (components/content-page/showcase-cta.server.tsx) and for the previews' band (scripts/preview-cta.mjs reads
 // the same words.json): the words are the home's own, brought by `home:import`, never written here.
-import words from './words.json'
+import { copyOf, langOf, wordsOf } from './say'
 import { cards, type Lang } from './cards'
 
 export const CTA_REPO = 'https://github.com/Fractera/web4-node-starter-kit'
 const COUNT = /(?<=^|[\s>])108(?=[\s<,.]|$)/g
 
 /** The heading of the end card: the spec's own words (SPEC.md, «Where», 1). */
-const ASK: Record<Lang, string> = { ru: 'Хотите так же для своего сайта?', en: 'Want the same for your own site?' }
+const ASK: Record<string, string> = { ru: 'Хотите так же для своего сайта?', en: 'Want the same for your own site?' }
 
 export type CtaWords = {
   kicker: string
@@ -24,8 +24,8 @@ export type CtaWords = {
 }
 
 export function ctaWords(lang: string): CtaWords {
-  const l: Lang = lang === 'ru' ? 'ru' : 'en'
-  const w = (words as unknown as Record<Lang, { home: { choose: string; how: string; code: string; lead: string }; story: { open: { tag: string } } }>)[l]
+  const l: Lang = langOf(lang)
+  const w = wordsOf(l) as unknown as { home: { choose: string; how: string; code: string; lead: string }; story: { open: { tag: string } } }
   // «108» in the lead is the number of cards, as on the home (RECIPE.md, «Numbers that must stay true»).
   const n = String(cards(l).length)
   return {
@@ -33,7 +33,7 @@ export function ctaWords(lang: string): CtaWords {
     choose: w.home.choose,
     how: w.home.how,
     code: w.home.code,
-    ask: ASK[l],
+    ask: ASK[l] ?? copyOf(l)?.ask ?? ASK.en,
     lead: w.home.lead.replace(COUNT, n),
     chooseHref: `/${lang}/design#skills`,
     howHref: `/${lang}`,
@@ -47,9 +47,9 @@ export const ADD_SKILL_HREF = 'https://t.me/claude_ai_agents_in_telegram?direct'
 export type AddSkillWords = { kicker: string; title: string; lead: string; cta: string; note: string; code: string; copy: string; copied: string; steps: [string, string][]; href: string }
 
 export function addSkillWords(lang: string): AddSkillWords {
-  const l: Lang = lang === 'ru' ? 'ru' : 'en'
-  const a = (words as unknown as Record<Lang, { home: { add: { k: string; t: string; lead: string; cta: string; note: string; code: string; steps: [string, string][] } } }>)[l].home.add
-  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', String(cards(l).length)), cta: a.cta, note: a.note, code: a.code, copy: l === 'ru' ? 'Скопировать строку' : 'Copy the line', copied: l === 'ru' ? 'Скопировано' : 'Copied', steps: a.steps, href: ADD_SKILL_HREF }
+  const l: Lang = langOf(lang)
+  const a = (wordsOf(l) as unknown as { home: { add: { k: string; t: string; lead: string; cta: string; note: string; code: string; steps: [string, string][] } } }).home.add
+  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', String(cards(l).length)), cta: a.cta, note: a.note, code: a.code, copy: wordsOf(l).home.copy, copied: wordsOf(l).home.copied, steps: a.steps, href: ADD_SKILL_HREF }
 }
 
 /**

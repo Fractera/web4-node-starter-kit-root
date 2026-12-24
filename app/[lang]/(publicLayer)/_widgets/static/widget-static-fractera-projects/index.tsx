@@ -8,8 +8,7 @@ import { ArrowDown, CalendarClock, Equal, FileText, Github, Map as MapIcon, Mess
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
-import homeEn from "@/app/[lang]/(publicLayer)/_pages/projects/en.json"
-import homeRu from "@/app/[lang]/(publicLayer)/_pages/projects/ru.json"
+import { pageMeta } from "./page-meta"
 import core from "./phone-screen-core.webp"
 import project from "./phone-screen-project.webp"
 import { FilmHeroPause } from "@/_tools/phone-film/client/phone-film.client"
@@ -69,7 +68,7 @@ const REPO = "https://github.com/Fractera/web4-node-starter-kit"
 export function FracteraProjects({ lang }: { lang: string }) {
   const w = landingWords(lang)
   const btn = buttonVariants({ variant: "bare", size: "bare" })
-  const meta = lang === "ru" ? homeRu : homeEn
+  const meta = pageMeta(lang)
   const ld = JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, inLanguage: lang,
     about: { "@type": "Thing", name: "Fractera", sameAs: "https://github.com/Fractera/web4-node-starter-kit" },
@@ -98,7 +97,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           </div>
           <Recipe label={w.hero.recipeLabel} text={w.hero.recipe} />
         </div>
-        <Phone film={<HeroPhoneFilm lang={lang} />} side="r" after={<FilmHeroPause words={(lang === "en" ? heroEn : heroRu).controls} className={s.heroPause} />} />
+        <Phone film={<HeroPhoneFilm lang={lang} />} side="r" after={<FilmHeroPause words={(lang === "ru" ? heroRu : heroEn).controls} className={s.heroPause} />} />
         <p data-block="fp157" className={s.shotCap}>{w.hero.caption}</p>
       </Screen>
 

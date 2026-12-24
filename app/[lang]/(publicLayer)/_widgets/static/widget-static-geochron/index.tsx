@@ -19,15 +19,14 @@ import { HowItWorks } from "./how"
 import { howOf } from "./how-data"
 import { Compare, Faq, MAIN_REPO } from "./compare"
 import { compareOf } from "./compare-data"
-import homeEn from "@/app/[lang]/(publicLayer)/_pages/geochron/en.json"
-import homeRu from "@/app/[lang]/(publicLayer)/_pages/geochron/ru.json"
+import { pageMeta } from "./page-meta"
 import s from "./geochron.module.css"
 
 export function Geochron({ lang }: { lang: string }) {
   const L = langData(lang)
   const how = howOf(L.lang)
   const cmp = compareOf(L.lang)
-  const meta = L.lang === "ru" ? homeRu : homeEn
+  const meta = pageMeta(L.lang)
   // structured data as on projects.fractera.ai: the page, what it is about, and its questions
   const ld = JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, inLanguage: L.lang,
@@ -37,7 +36,7 @@ export function Geochron({ lang }: { lang: string }) {
   const w = L.words.hero
   const btn = buttonVariants({ variant: "bare", size: "bare" })
   return (
-    <GeoProvider lang={L.lang} day={L.day} scenes={L.scenes} snippets={L.snippets} snippetDir={L.snippetDir}>
+    <GeoProvider lang={L.pics} day={L.day} scenes={L.scenes} snippets={L.snippets} snippetDir={L.snippetDir}>
     <div data-block="gc001" className={`${s.root} dark`} data-landing lang={L.lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd }} />

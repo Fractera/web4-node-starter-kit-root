@@ -10,7 +10,11 @@ import wordsEn from "./words-en.json"
 import snipRu from "./snippets.json"
 import snipEn from "./snippets-en.json"
 
+import { over } from "@/lib/i18n/over"
+import { TR } from "./i18n"
+
 export type Words = typeof wordsRu
+type Page = { words: unknown; intro: unknown; board: unknown }
 
 const LANGS = {
   ru: { words: wordsRu as Words, day: dayRu as unknown, scenes: scenesRu as unknown, snippets: snipRu as Record<string, string>, snippetDir: "snippets" },
@@ -19,5 +23,7 @@ const LANGS = {
 
 /** The files of a language; a language without its own set answers in English. */
 export function langData(lang: string) {
-  return { lang: lang in LANGS ? lang : "en", ...(LANGS[lang as keyof typeof LANGS] ?? LANGS.en) }
+  const base = LANGS[lang as keyof typeof LANGS] ?? LANGS.en, t = TR[lang] as Page | undefined, pics = lang === "ru" ? "ru" : "en"
+  if (!t) return { lang: lang in LANGS ? lang : "en", pics, ...base }
+  return { lang, pics, ...base, words: over(base.words, t.words), day: over(base.day, { intro: t.intro, board: { intro: t.board } }) }
 }

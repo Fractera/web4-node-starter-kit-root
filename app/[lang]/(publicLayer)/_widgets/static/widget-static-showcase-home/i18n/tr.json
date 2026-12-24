@@ -1,0 +1,251 @@
+{
+ "home": {
+  "title": "Claude Code için tasarım becerileri ve şablonları",
+  "sub": "Tek cümleden bitmiş siteye",
+  "lead": "Bir stil seçin: 108 tasarım becerisi var. Kendi sitenizi o stille çizilmiş görün ve beğendiğinizi onaylayın. Bütün yol Telegram’da, telefonunuzda geçer.",
+  "choose": "Beceri seç",
+  "how": "Nasıl çalıştığını gör",
+  "open": "Açık kaynak",
+  "code": "GitHub’da kaynak kod",
+  "film": "Bir pastane tasarım stüdyosunda bütün yolu yürüyor, telefonda filme alındı",
+  "pause": "Filmi duraklat",
+  "play": "Filmi oynat",
+  "turn": "Sıra sizde:",
+  "turnText": "beğendiğiniz stillere yıldız verin, sonra ajanınıza sitenizi tek cümleyle anlatın.",
+  "k": "Kitaplık",
+  "cat": "Claude Code için 108 tasarım becerisi",
+  "catLead": "%LIVE% tanesinin şimdiden gezebileceğiniz gerçek bir sayfası var: hep aynı site, her seferinde başka bir elden çıkmış. Ötekiler sırasını bekliyor.",
+  "sort": "Sırala",
+  "sorts": [
+   "Önce en eskiler",
+   "Yıldızlarım",
+   "GitHub yıldızları"
+  ],
+  "newest": "Önce en yeniler",
+  "short": [
+   "Eskiler",
+   "Yeniler"
+  ],
+  "copy": "Satırı kopyala",
+  "copied": "Kopyalandı",
+  "live": "Gerçek sayfa",
+  "soon": "Sayfa yakında",
+  "star": "Yıldız",
+  "empty": "Henüz yıldız yok. Bir kartın yıldızına basın, kart en üste çıkar.",
+  "find": "Beceriyi adıyla ara",
+  "clear": "Aramayı temizle",
+  "pager": "Beceri sayfaları",
+  "prev": "Önceki sayfa",
+  "next": "Sonraki sayfa",
+  "add": {
+   "k": "Beceri yazarları için",
+   "t": "Becerinizi koleksiyona ekleyin",
+   "lead": "Claude Code için bir tasarım becerisi mi yazdınız? Bize gönderin. Denetimden sonra burada %N% başka becerinin yanında, ajanımızın onunla çizdiği gerçek bir sayfayla yer alır.",
+   "cta": "Becerinizi Telegram’dan gönderin",
+   "note": "Telegram kanalımızın doğrudan mesajları. Bir mesaj 10 Stars tutar.",
+   "steps": [
+    [
+     "Bize bağlantı verin",
+     "Becerinin deposundaki README dosyasına bir satır:"
+    ],
+    [
+     "Deponun bağlantısını gönderin",
+     "Doğrudan Telegram kanalımızın mesajlarına."
+    ],
+    [
+     "Yazarının siz olduğunu denetleriz",
+     "README’nizdeki bağlantı, yayımlamaya onay verdiğiniz anlamına gelir. O olmadan beceriyi yayımlamayız."
+    ],
+    [
+     "Beceriniz koleksiyona girer",
+     "Onunla çizilmiş gerçek bir sayfayla birlikte."
+    ]
+   ]
+  },
+  "made": {
+   "t": "Bu sayfa nasıl yapıldı",
+   "p": "Tasarım becerileri sergileyen bir sayfa, kendisinin nasıl yapıldığını da söylemeli. Tarifi burada.",
+   "b": "Özet",
+   "bt": "Hiç site yapmamış ve telefondan bakan insanlar için. Karakter: sıcak, sinema gibi, dokunulası, açık, dürüst. Kaçınılacaklar: düz ekran görüntüleri ve jargon.",
+   "rows": [
+    [
+     "Tasarım becerisi",
+     "yok, elle çizildi"
+    ],
+    [
+     "Çizen",
+     "Fractera’nın ajanı, Claude Opus 5.5"
+    ],
+    [
+     "Çaba",
+     "en yüksek"
+    ],
+    [
+     "Metinler",
+     "humanizer becerisi"
+    ],
+    [
+     "Film",
+     "aynı ajan, video becerisi olmadan"
+    ],
+    [
+     "Çekim araçları",
+     "Playwright ve ffmpeg"
+    ],
+    [
+     "Kare sayısı",
+     "904, döngüde yarım dakika"
+    ],
+    [
+     "Fotoğraflar",
+     "Wikimedia Commons, kullanımı serbest"
+    ],
+    [
+     "Yazı tipleri",
+     "Geologica ve Shantell Sans"
+    ]
+   ]
+  },
+  "metaTitle": "Claude Code için tasarım becerileri ve şablonları: 108 stil",
+  "metaText": "Claude Code için 108 tasarım becerisi tek yerde. Yaptıkları sayfalara göz atın, en çok beşini kendi sitenizde karşılaştırın ve birini telefonunuzdan onaylayın."
+ },
+ "story": {
+  "how": "Nasıl çalışır",
+  "gain": "Ne kazanırsınız",
+  "eg": "Örneğin,",
+  "open": {
+   "tag": "Fractera tasarım stüdyosu",
+   "eg": "siparişle pasta yapıyorsunuz. Fotoğraflar telefonda, siparişler özel mesajla geliyor, site ise yok. Bütün yolu sizin pastanenizle birlikte yürüyelim. Adı Cherry olsun."
+  },
+  "steps": {
+   "hub": {
+    "k": "Başlangıç",
+    "t": "Stüdyo zaten telefonunuzda",
+    "how": "Fractera ile yapılan sitenin Telegram’da kendi mini uygulaması olur. Orada “Build”i, sonra “Design”ı açın. Bütün yol tek bir listedir: beceriler, örnekli özet, prototipler ve onaylanmış tasarım. Her satırın altında neyin bittiği görünür.",
+    "gain": "Başlamak için sohbette tek cümle yeter. Telefonu bırakın, üç gün sonra dönün, stüdyo nerede kaldığınızı hatırlar.",
+    "eg": "bir akşam mikrofona basılı tutup ajana dersiniz ki: “Pastaneme bir site istiyorum. Pasta daha ekrandan insanı acıktırsın.” Ajan bir düğme gönderir ve stüdyo açılır."
+   },
+   "skills": {
+    "k": "1. adım · Beceriler",
+    "t": "Yüzden fazla imzalı stil",
+    "how": "Bir beceri, bir tasarımcının ajan için yazıya dökülmüş deneyimidir: hangi yazı tipleri iyi geçinir, ne kadar boşluk bırakılır, neler asla yapılmaz. Kitaplıkta bağımsız geliştiricilerin yaptığı yüzden fazla beceri var. “Site” becerinin sayfasını açar, yıldız onu karşılaştırmaya ekler.",
+    "gain": "Gözünüzle seçersiniz, tasarım terimi bilmeniz gerekmez. Bir tura en çok beş beceri girer; böylece seçim net kalır, aboneliğiniz gereksiz denemelere gitmez.",
+    "eg": "çayınızı içerken listeye bakıp üç yıldız verirsiniz. Biri impeccable’a: sayfaları sakin ve pahalı görünüyor. Biri design-taste-frontend’e: büyük fotoğrafları seviyor. Biri de hallmark’a, çünkü eğlenceli.",
+    "sky": "Bu gökyüzünde 108 yıldız var, kitaplıktaki her beceri için bir tane"
+   },
+   "brief": {
+    "k": "2. adım · Özet",
+    "t": "Şartname yerine üç kısa yanıt",
+    "how": "Site kimin için. En çok beş kelimeyle nasıl bir his versin. Neyi görmek istemiyorsunuz. Bir arkadaşınıza anlatır gibi yanıtlayın. Ajan yazı tipine ya da renge dokunmadan önce özeti okur ve her beceri aynı özeti alır.",
+    "gain": "Karşılaştırma adildir, çünkü herkesin görevi aynıdır. Her beceri ilk dakikadan sizin insanlarınız için çizer, yeniden yapılacak iş azalır.",
+    "eg": "sitenin doğum günü pastası seçenler için olduğunu yazarsınız, çoğu akşamları ve telefondan bakıyor. Nasıl bir his versin? Sıcak, ev yapımı, lezzetli. Pembe, sim ve küçücük yazı da istemiyorsunuz."
+   },
+   "refs": {
+    "k": "2. adım · Örnekler",
+    "t": "Anlatması zor olanı gösterin",
+    "how": "Bir örnek iki parçadır: bir bağlantı ya da resim ve onda neyi beğendiğinizi anlatan bir satır. Özete on ikiye kadar örnek sığar. O satır ajana neyi alacağını söyler: rengi mi, fotoğrafların boyunu mu, fiyatların yazılışını mı.",
+    "gain": "“Sıcacık” sözünü herkes başka anlar ama “tam bu kırmızı” notlu bir fotoğraf herkes için aynı şeydir. Tek resim çoğu zaman bütün bir düzeltme turunu kurtarır.",
+    "eg": "üç resim eklersiniz. Bir kafenin sitesi: “fotoğraf bütün ekranda”. Pazardan kirazlar: “tam bu kırmızı”. Bir de eski bir menü: “fiyatlar sade bir listede, noktalı”. Aklınızda tutun, birazdan geri gelecekler."
+   },
+   "proto": {
+    "k": "3. adım · Prototipler",
+    "t": "Çayınız soğurken bir sayfa kuruluyor",
+    "how": "“Build the next one”a basarsınız, ajan sıradaki becerinin stilinde bir sayfa kurar. Genellikle on dakika yeter. Telefonda ve bilgisayarda kaydırılan gerçek bir sayfa çıkar. Sıradaki, ancak yeniden bastığınızda başlar.",
+    "gain": "Her sayfadan sonra karar sizin: bir tane daha mı, yoksa bu kadar mı. Aboneliğiniz yalnızca istediğiniz şeye harcanır.",
+    "eg": "düğmeye basıp kek kalıplarını yıkamaya gidersiniz. Döndüğünüzde pastanenizin ilk sitesi orada, kaydırılmaya hazır. Yeniden basarsınız, sonra bir kez daha. Akşamın sonunda üç tane olur."
+   },
+   "compare": {
+    "k": "3. adım · Karşılaştırma",
+    "t": "Bir pastane, üç karakter",
+    "how": "Aynı pasta, aynı sözler, aynı özet. Yalnızca stil farklı. Her sürümü bütünüyle açın, telefonda da bilgisayarda da, ve elinizin hangisine gittiğine bakın.",
+    "gain": "Her şey göz önündeyken zevkte anlaşmak kolaydır. Ekranı güvendiğiniz birine gösterin ve hangi pastayı ısmarlayacağını sorun.",
+    "eg": "birincisi güzel ama doğum günü için biraz ciddi. Üçüncüsü gülümsetiyor ama pasta içinde kayboluyor. İkincisi acıktırıyor. Bakın: bütün ekranda bir fotoğraf, tam o kırmızı, noktalı bir listede fiyatlar. Üç resminiz de şimdiden içinde.",
+    "cap": [
+     "açık, sakin, bol boşluklu",
+     "pasta bütün ekranda",
+     "gürültülü ve neşeli"
+    ],
+    "true": "Cherry’nin sayfaları bu öykü için çizildi. Bu becerilerin yaptığı gerçek sayfalar kitaplıkta."
+   },
+   "fix": {
+    "k": "3. adım · Değişiklikler",
+    "t": "Sözle değiştirin",
+    "how": "Neyin değişeceğini ajana sohbette söyleyin: şunu büyüt, bunu kaldır, ötekini başa al. İster sesle ister yazıyla. Değiştirir ve yeniden gösterir, kaç tur gerekiyorsa.",
+    "gain": "“Kerning” ve “padding” sözlerini öğrenmeniz, serbest çalışan aramanız ya da onun vakit bulmasını beklemeniz gerekmez. Bir değişiklik bir mesaj tutar.",
+    "eg": "dersiniz ki: “Order düğmesini tam genişlik yap. Fiyatı da pastanın yanında göster.” Yeniden bakarsınız. İşte bu."
+   },
+   "approve": {
+    "k": "4. adım · Onay",
+    "t": "Tek dokunuş, bütün site tek stilde",
+    "how": "“Approve this design” kazananı sabitler. Yazı tipleri, renkleri ve biçimleri sitenizin tasarımı olur, ajan her yeni sayfayı onunla kurar. Sayfaları birer birer isteyin. Yazı tiplerini ve renkleri sonra kendiniz de ayarlayabilirsiniz.",
+    "gain": "Müşterileriniz yalnızca onayladığınızı görür. O dokunuştan önce yayındaki site değişmez, gönül rahatlığıyla deneyebilirsiniz.",
+    "eg": "ikinci sürümü onaylar ve yazarsınız: “Şimdi dolgular sayfası. Sonra teslimat. Sonra yorumlar.” Üçü de aynı kiraz stilinde gelir."
+   },
+   "next": {
+    "k": "Sonrası",
+    "t": "Stüdyo sizinle kalır",
+    "how": "Sonra değişiklik mi istediniz? Yeni bir tur başlatın. Son kazanan şampiyon olarak ilk o girer, yanında dört beceriye daha yer vardır. Projenizin herhangi bir dosyası aynı yolu izleyebilir: fiyat listesi, kart, kapak.",
+    "gain": "Yeni tur öncekinden kötü bitemez. Yenileri beğenmezseniz şampiyon kalır.",
+    "eg": "aralıkta bayram havası istersiniz, şampiyon dört yeni beceriyle karşılaşır. Bir fiyat listesi ve pastayla birlikte kutuya konacak bir kart da istersiniz."
+   }
+  },
+  "end": {
+   "title": "Pastane açıldı",
+   "text": "Her şey sohbetteki tek bir cümleyle başladı. Artık Cherry’nin bir sitesi var, bağlantıyı ilk müşterinize gönderebilirsiniz.",
+   "free": "Stüdyo ve içindeki bütün beceriler ücretsiz, kaynak kodu açık. Prototipleri sizin Claude aboneliğinizle kendi ajanınız kurar.",
+   "cta": "Kendi siteni yap"
+  }
+ },
+ "ask": "Aynısını kendi siteniz için ister misiniz?",
+ "shown": "Beceriler %A%–%B%, toplam %N%",
+ "found": {
+  "one": "<i>“%Q%”</i> için %N% beceri",
+  "many": "<i>“%Q%”</i> için %N% beceri",
+  "none": "<i>“%Q%”</i> için bir şey bulunamadı. Adın bir parçasını deneyin."
+ },
+ "faq": {
+  "title": "Sorular ve yanıtlar",
+  "items": [
+   {
+    "q": "Fractera Design nedir?",
+    "a": "Claude Code için ücretsiz bir tasarım becerileri kataloğu. Her becerinin kendi sayfası ve aynı açılış sayfasını nasıl çizdiğini gösteren, bilgisayar ve telefon için bir önizlemesi var. Gözünüzle seçersiniz."
+   },
+   {
+    "q": "Kod yazmayı bilmem gerekir mi?",
+    "a": "Hayır. Sitenizi yazarak ya da sesle tek cümlede anlatırsınız, ajan onu onayladığınız stilde kurar. Bütün yol Telegram’da, telefonunuzda geçer."
+   },
+   {
+    "q": "Ücreti ne kadar, nereden başlarım?",
+    "a": "Kataloğa bakmak ücretsizdir. Bir beceriyi kendi sitenizde kullanmak için [Fractera’yı ücretsiz edinin](/tr) ve orada bir stil seçin."
+   }
+  ]
+ },
+ "lines": {
+  "open-design-dithered": "Open Design’dan bir tasarım sistemi: eski bilgisayarlardaki gibi, birkaç renkte kare noktalardan resimler.",
+  "impeccable": "24 tasarım komutu, puanlı bir eleştiri ve makine işi duran sayfalara karşı 63 kurallı bir dedektör.",
+  "design-taste-frontend": "Tasarımı işin türüne göre seçer, gerçek fotoğraflar kullanır, sonucu tarayıcıda denetler.",
+  "open-design-frontend-design": "Önce kimin için olduğunu söyler, tek bir stile bağlanır ve her durumu gerçekten kurar.",
+  "ui-ux-pro-max": "Stiller, paletler, yazı tipleri ve UX kuralları kitaplığı; araması ve tasarım sistemi üreticisi var.",
+  "hallmark": "Elli temasından üçünü çeker ve her sayfayı gerçek bir tarayıcıda denetler.",
+  "huashu-design": "Prototip, sunum ve animasyon stüdyosu. Önce hep üç yön gösterir.",
+  "brand-landingpage": "Markanızı sorar, sonra bilgisayar ve telefon için açılış sayfasını kurar.",
+  "bencium-innovative-ux-designer": "Yalnızca yazıyla on yön çizer. Birini sabitlersiniz, sistem onu izler.",
+  "antislop-ui": "Sıradan yapay zekâ sayfalarının belirtilerini bilir, her biri için bir neden ve bir çözüm verir.",
+  "top-design": "Bir siteye 0 ile 10 arası puan verir, ajana ödüllük yazı, hareket ve kaydırma öğretir.",
+  "Frontend Design|cline/skills": "Sayfaları ve bileşenleri cesur, düşünülmüş bir yönde kurar.",
+  "Visual Design Foundations|wshobson/agents": "Kısa bir kurallar dizisi: yazı ölçeği, boşluk ızgarası, anlamı olan renkler.",
+  "Design Brief|nexu-io/open-design": "Kısa bir isteği palet dahil belirli tasarım kararlarına çevirir.",
+  "Design|tw93/waza": "Bütün sayfalardan yazıya ve boşluklara kadar arayüz kurar ya da onarır.",
+  "Design DNA|zanwei/design-dna": "Örnek resimleri okur ve üç bölümlük bir tasarım profili yazar.",
+  "Web Design Engineer|conardli/garden-skills": "Açılış sayfalarından panellere, tarayıcı için özenli sayfalar.",
+  "Design MD|google-labs-code/stitch-skills": "Bir Google Stitch projesinden bitmiş tasarımı çıkarır.",
+  "Bencium Controlled UX Designer|bencium/bencium-marketplace": "Önce renk, yazı ve düzen önerir, sonra kurar.",
+  "Frontend Design|anthropics/skills": "Anthropic’in kendi koleksiyonundan, kişiliği olan arayüzler.",
+  "Frontend Design Deslop|samber/cc-skills": "Web arayüzlerini sıradan yapay zekâ görünümünden uzak tutar.",
+  "Frontend Design|bytedance/deer-flow": "Üretim kalitesinde sayfalar, paneller ve React bileşenleri.",
+  "Bencium Impact Designer|bencium/bencium-marketplace": "Görsel yönü belli sayfalar ve bileşenler.",
+  "canvas-design": "Bir tasarım felsefesi yazar, sonra ondan tek bir resim çizer: PNG ya da PDF.",
+  "grill-with-docs": "Planınızı turlar halinde sorar ve üzerinde anlaştığınız sözleri not eder.",
+  "mattpocock-prototype": "Bir sayfayı üç ayrı biçimde çizer ve aralarında geçiş yapmanızı sağlar."
+ }
+}

@@ -244,3 +244,7 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 ### 1-64 The blog in the footer · Pass: main · by the core's main agent
 
 - Roma asked root on 2026-12-22, it was promised «after the headings» and forgotten; asked again on 2026-12-24 (1736). «Blog» stands in the footer of every page between Design and the legal pages, in nine languages. Both posts and the blog are in Google's index (seen in Search Console on 2026-12-24).
+
+### 1-65 Projects, Geochron and Design in nine languages · Pass: texts · by the core's main agent
+
+- Roma to the core, Telegram 1737 and 1743, 2026-12-24. The words of the page are translated into de, es, fr, it, pt, tr, zh (written with the skill `humanizer`, in the voice of the home: its «you» and its names of things); what is drawn inside pictures, phones, scenes and films stays English on every page but the Russian one, by his word. Each widget has `i18n/<lang>.json` laid over the English words by `lib/i18n/over.ts`; the Design drawing gets its words in `say.ts`; the letters of Turkish and French come from two latin-ext font files. The pages of the design skills are English (they open under /ru too): the seven other languages are led to /en by `next.config.ts`, not permanently. Search is unchanged: English only. The film of the first screen of Projects was Russian on the seven languages, now it is English. All of it is written by the core's script (data/main-agent/pages-port), a word changed by hand here would be lost at its next run.

@@ -33,7 +33,7 @@ const PHONE_SLOTS: SwarmSlot[] = [
 ]
 
 export function HeroPhoneFilm({ lang }: { lang: string }) {
-  const scenario = useMemo(() => withPictures(lang === "en" ? heroEn : hero), [lang])
+  const scenario = useMemo(() => withPictures(lang === "ru" ? hero : heroEn), [lang])
   return <PhoneFilm scenario={scenario} frame={false} />
 }
 
@@ -53,5 +53,5 @@ export function HeroSwarm({ lang }: { lang: string }) {
     }
   }, [])
   if (!slots) return null
-  return <FilmSwarm services={(lang === "en" ? servicesEn : services) as unknown as SwarmService[]} slots={slots} />
+  return <FilmSwarm services={(lang === "ru" ? services : servicesEn) as unknown as SwarmService[]} slots={slots} />
 }

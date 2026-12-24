@@ -1,0 +1,305 @@
+{
+ "words": {
+  "hero": {
+   "pill": "Código aberto",
+   "title": "Tempo, lugares e pessoas em um só plano",
+   "lead1": "Um calendário que sabe que você não pode se teletransportar",
+   "lead2": "Ele conta os trajetos e os horários dos técnicos e, com a teoria de Wickens, vê o que dá para fazer ao mesmo tempo. Quem calcula é o código; a IA só transforma as suas palavras em um plano.",
+   "primary": "Como funciona",
+   "why": "Por que o código calcula",
+   "source": "Abrir o Geochron no GitHub",
+   "exampleLabel": "Por exemplo,",
+   "example": "o encanador fica na sua casa até as 16:00, e o filme começa às 16:00 do outro lado da cidade. Um calendário não vê conflito nenhum. O Geochron vê 55 minutos de trajeto e sugere com antecedência uma sessão que dá tempo de pegar, ou um horário de manhã para o encanador."
+  },
+  "today": {
+   "kicker": "Hoje · Plano e Tarefas",
+   "title": "Um dia na vida de uma londrina muito ocupada",
+   "lead1": "Claire tem quarenta e um anos. É diretora de produto e sócia de uma fintech, mãe de Ava e Leo, dança às quintas, e neste inverno ainda está comprando uma casa e contratando um Product Owner.",
+   "lead2": [
+    "Vamos pegar a quinta-feira dela, 17 de dezembro: ",
+    "vinte e cinco compromissos em onze lugares de Londres e três horas e meia de trajeto.",
+    " No QG pessoal dela o dia fica em duas seções: “Plano”, o dia hora a hora, e “Tarefas”, o que está acontecendo agora."
+   ],
+   "toPlan": "Ver o plano",
+   "toDeeds": "Ver as tarefas",
+   "plan": [
+    "Plano",
+    "hora a hora"
+   ],
+   "deeds": [
+    "Tarefas",
+    "o que está rolando agora"
+   ],
+   "altPlan": "A seção “Plano” no QG pessoal: a quinta-feira de Claire hora a hora",
+   "altDeeds": "A seção “Tarefas” no QG pessoal: o que Claire tem em andamento agora",
+   "caption": "À esquerda, “Plano”; à direita, “Tarefas” no QG pessoal. Dados de exemplo."
+  },
+  "artifacts": {
+   "kicker": "Artefatos dos compromissos",
+   "title": "De onde vem o artefato de cada compromisso?",
+   "lead1": "Você só escreve no chat. A IA divide a mensagem e descobre a qual projeto, tarefa e compromisso cada parte pertence. Completa cada uma e coloca no chat da tarefa. O artefato do compromisso é refeito na hora, por isso está sempre em dia.",
+   "lead2": [
+    "Na quarta Claire escreveu no chat principal: ",
+    "“Aliás, amanhã falar com a diretora, devolver a travessa quando encontrar as meninas e achar o suéter de renas do Leo.”",
+    " Uma frase virou três tarefas da quinta, e o artefato de cada uma foi atualizado."
+   ],
+   "caption": "À esquerda, o chat principal do QG pessoal; à direita, o chat de uma tarefa e o artefato do compromisso dela. Dados de exemplo.",
+   "pause": "Pausar",
+   "play": "Reproduzir"
+  }
+ },
+ "intro": {
+  "kicker": "Um dia · Londres",
+  "title": "A quinta-feira de Claire, hora a hora",
+  "text": "Vinte e cinco compromissos em onze lugares de Londres e três horas e meia de trajeto. Ande pelo dia: o celular mostra o que o QG pessoal diz a Claire naquele momento, e o mapa, para onde ela está indo."
+ },
+ "board": {
+  "title": "O que está previsto e o que está rolando agora",
+  "text": "Os mesmos vinte e cinco compromissos, mas por tarefa: cada uma tem os seus passos. A contratação se arrasta desde outubro, e os pneus de inverno cabem em uma hora. Algumas coisas Claire faz, outras andam sem ela: os pneus, o marceneiro, o retoque das fotos, o treino das crianças. Assim que ela escreve ao QG, aparecem à direita os passos de sexta e da semana seguinte."
+ },
+ "how": {
+  "B1": {
+   "note": "Daqui em diante fica técnico: como o cálculo funciona.",
+   "kick": "Como funciona",
+   "h2": "O que acontece entre a sua mensagem e o plano do dia",
+   "h3a": "O que o modelo faz",
+   "pa": "O modelo de linguagem só transforma as suas palavras em dados estritos: qual é a tarefa, onde acontece, quanto tempo leva e o que é preciso.",
+   "h3b": "O que o código calcula",
+   "pb": "O que dá para fazer ao mesmo tempo, quanto se leva de um lugar a outro e onde falta tempo é calculado por código comum. Por isso o mesmo dia sai sempre igual, e cada decisão tem um motivo que você pode conferir.",
+   "ex": "a reunião com o advogado estava marcada para 14:05. O código calculou que depois Claire não conseguiria voltar de ônibus até o carro e chegar à escola às 15:30. Na quarta o Geochron pediu 13:50, e o advogado aceitou.",
+   "buttons": {
+    "primary": "Como é feito",
+    "why": "Por que o código calcula",
+    "source": "Abrir a Fractera no GitHub"
+   }
+  },
+  "B2": {
+   "kick": "Compatibilidade",
+   "h2": "O que dá para fazer ao mesmo tempo",
+   "h3a": "Como funciona",
+   "pa": "Cada atividade tem um perfil pela teoria dos recursos múltiplos de Christopher Wickens: a etapa (percepção ou resposta), a modalidade (visão ou audição), o tipo de visão (focal ou ambiente) e o código (palavras ou espaço). A interferência de um par é a soma das exigências das duas tarefas (0–4) mais o número de dimensões em comum (0–4), ou seja, de 0 a 8. Wickens não dá nenhum limite, então os cortes são nossos: até 3 vão juntas, 4–5 com aviso, a partir de 6 só separadas.",
+   "h3b": "O que você ganha",
+   "pb": "O Geochron coloca lado a lado o que não se atrapalha. O que se atrapalha ele separa no tempo ou avisa antes. A ligação para a mãe de dentro do ônibus entra no plano, e a conversa com as crianças ao volante recebe um aviso.",
+   "ex": "na quinta às 16:35 Claire tinha ao mesmo tempo a entrevista final e um seminário ao vivo. Os dois pedem os mesmos olhos, os mesmos ouvidos e a mesma atenção: interferência 8 de 8, então o seminário ela vê gravado.",
+   "cap": "Quatro pares da quinta de Claire. Perfis avaliados à mão, a fórmula é de Wickens (2008), Human Factors 50(3)."
+  },
+  "B3": {
+   "kick": "Grupos",
+   "h2": "Como as tarefas se juntam em grupos",
+   "h3a": "Como funciona",
+   "pa": "O Geochron pega as tarefas com horários que podem se encontrar e forma grupos de quatro tipos. Parada: várias tarefas em um lugar e em uma visita. Rota: tarefas em lugares diferentes em uma só viagem. Paralelo: tarefas que acontecem ao mesmo tempo e, segundo Wickens, não se atrapalham. Série: tarefas de um mesmo canal, uma atrás da outra. Os grupos cabem uns dentro dos outros, e uma tarefa travada como “sozinha” não entra em nenhum.",
+   "h3b": "O que você ganha",
+   "pb": "Menos viagens e mais tempo que rende em dobro: enquanto trocam os pneus, a ligação acontece, enquanto as crianças treinam, a entrevista acontece. Os vinte e cinco compromissos da quinta de Claire couberam em 11 lugares e 14 viagens.",
+   "ex": "às 16:30 Ava está no vôlei, Leo na luta, e em casa estão fazendo faxina. Enquanto isso Claire, no carro perto do ginásio de Leo, faz por vídeo a entrevista final e logo depois escreve a decisão para a recrutadora, com a impressão ainda fresca.",
+   "cap": "Os grupos da quinta de Claire. Horários e lugares do dia dela, trajetos pelo OSRM e pela TfL."
+  },
+  "B4": {
+   "kick": "O trajeto",
+   "h2": "Quanto tempo o trajeto leva de verdade",
+   "h3a": "Como funciona",
+   "pa": "O Geochron pega o tempo de viagem da melhor fonte que conhece. Primeiro vêm as suas anotações sobre o caminho e as suas próprias viagens, mais exatas que qualquer mapa. Depois, os mapas dele sobre o OpenStreetMap: ruas, mão única e conversões proibidas, de graça e sem chave. Se não houver, resta a estimativa em linha reta, que funciona sempre, até sem internet. Um lugar sem endereço recebe 30 minutos exatos até você preencher. O trânsito chega na próxima versão, com a sua própria chave de um serviço pago, e o Geochron vai conferir as suas anotações com ele. Quanto mais aproximada a fonte, maior a folga do trajeto.",
+   "h3b": "O que você ganha",
+   "pb": "Os lugares se repetem: casa, escola, escritório. O Geochron guarda cada lugar uma vez, e também o tempo de viagem por hora e dia da semana, então um caminho conhecido não custa nem consulta nem dinheiro. Em cada trajeto dá para ver de onde vêm os minutos, e os aproximados o Geochron mesmo sugere conferir: leva um minuto.",
+   "ex": "do vôlei de Ava ao ginásio de Leo são 13 minutos pelos mapas dele, sem trânsito. O Geochron reservou 20, com 7 de folga para o trânsito. O trajeto está marcado em laranja porque os mapas não conhecem o trânsito.",
+   "cap": "Um trajeto da quinta de Claire: vôlei → luta. Tempo pelo OSRM, sem trânsito."
+  },
+  "BS": {
+   "kick": "Precisão",
+   "h2": "Você decide com que precisão contar o caminho",
+   "h3a": "Como funciona",
+   "pa": "Nas configurações do Geochron há uma lista de fontes do tempo de viagem, e você pode marcar uma ou várias. “30 minutos exatos” não calcula nada e desliga as outras. A estimativa em linha reta é grátis e funciona sempre, os mapas dele conhecem as ruas, e a API com trânsito chega na próxima versão. As suas anotações e as suas viagens somam a qualquer escolha, e o Geochron as confere com a fonte principal. A cada mudança ele refaz o plano do dia e diz em uma linha o que mudou.",
+   "h3b": "O que serve para quem",
+   "pb": "Para a maioria das pessoas o melhor são os mapas dele junto com as anotações: os lugares se repetem, e o Geochron aprende logo os seus caminhos. Os 30 minutos bastam para quem sai pouco e não quer pensar nisso. A API com trânsito é para quem tem mais de dez endereços novos por dia, como um entregador ou um técnico que atende em domicílio.",
+   "ex": "em 15 de dezembro Claire escreveu: “tem obra entre a minha casa e o escritório, agora são 40 minutos em vez de 10”. Enquanto as anotações estiverem ligadas, o Geochron reserva 40 minutos para esse caminho e não espera Claire se lembrar da obra. Quando ela acabar, basta uma frase.",
+   "cap": "Um trajeto e cinco configurações. A linha reta é uma fórmula, os mapas dele são o OSRM sem trânsito, os outros minutos são um exemplo."
+  },
+  "B7": {
+   "kick": "O fio de Marey",
+   "h2": "Diga com palavras, e o Geochron refaz o dia",
+   "h3a": "Como funciona",
+   "pa": "Os lugares ficam em faixas e o tempo corre na largura. As tarefas de um lugar se juntam em um grupo: enquanto trocam os pneus, Claire atende uma ligação na sala de espera e telefona para a mãe. Entre os grupos corre o fio do corpo dela, como no horário de trens de Étienne-Jules Marey. Cada trajeto tem uma marca: verde quando há folga, laranja quando é pouca, vermelha quando não vai dar.",
+   "h3b": "O que você ganha",
+   "pb": "Toque em uma tarefa ou em um trajeto e à direita abre um painel com detalhes, chat, mapa e artefato. Os grupos se abrem, e a qualquer um dá para acrescentar um compromisso conversando com o projeto. No diagrama as tarefas não se arrastam, o fio entre elas quem traça é o Geochron. Para mover uma tarefa ou mudar o que importa naquele dia, diga com palavras: o modelo transforma a frase em regras, o código refaz o dia e mostra quanto custa a decisão.",
+   "ex": "Claire escreve no chat: “A ligação com o CEO eu faço do escritório.” Entre a revisão e a reunião com a líder de design não há espaço, então o Geochron coloca às 12:10. O escritório se estende até 12:50, e Claire chega 34 minutos atrasada à sessão de fotos das 12:30. O Geochron avisa na hora e sugere manter a ligação na borracharia.",
+   "cap": "A manhã de quinta de Claire: 6 lugares, 9 tarefas, 4 trajetos. Abra os grupos e toque nas tarefas e nas marcas dos trajetos."
+  },
+  "B8": {
+   "kick": "Com franqueza",
+   "h2": "Onde o método tem limites",
+   "h3a": "O que o Geochron não sabe",
+   "pa": "A teoria de Wickens compara as tarefas em pares, mas não diz onde termina o “possível”. Os cortes “até 3” e “a partir de 6” nós mesmos escolhemos, e as suas correções os movem. Os mapas dele não conhecem o trânsito nem as ruas fechadas, por isso todo trajeto tem folga, e onde ela pode não bastar fica pendurado um cartão laranja. Para o Geochron as suas anotações sobre o caminho valem mais que os mapas. Quando a API com trânsito chegar na próxima versão, ela vai conferir cada anotação e, se a diferença passar de 10 minutos, perguntar em quem confiar. Ônibus e trens só estão nos mapas dele em cidades que publicam os horários. Na primeira semana o Geochron erra mais: ainda não viu as suas viagens.",
+   "h3b": "Em que ele se apoia",
+   "pb": "A compatibilidade das tarefas vem do artigo de Christopher Wickens de 2008. O tempo é verificado pela álgebra de intervalos de Allen e por uma rede temporal simples, e o dia é desenhado como o horário de trens de Marey. A matriz detalhada de Wickens de 2002 nós não lemos: todas as cópias ficam atrás de uma verificação contra robôs, e decidimos não contorná-la. Contamos pelo modelo simples de 2008, que o próprio Wickens considera o mesmo. O modelo de linguagem não calcula tempo. Se ele entendeu errado uma tarefa, você corrige com palavras, e a correção fica.",
+   "ex": "Claire é inventada, e o dia dela foi escrito pelo método dos Generative Agents. Mas os minutos de viagem são medidos: o ônibus 243 do estúdio ao advogado leva 23 minutos pelo planejador da TfL, e o carro do vôlei à luta, 13 pelo OSRM. O OSRM não conhece o trânsito, então o Geochron toma esses 13 minutos como mínimo e reserva 20.",
+   "cap": "A escala de interferência de Wickens (2008), as fontes do método e do exemplo. Cada link leva à fonte original."
+  },
+  "FIN": {
+   "h2": "O Geochron vem com todo nó da Fractera",
+   "p": "Ele distribui o dia entre lugares e caminhos, conta a folga e o preço de cada decisão, e quem decide é você. Ele acorda quando você começa a planejar.",
+   "install": [
+    "Instalar a Fractera",
+    "/pt#get"
+   ],
+   "source": [
+    "Código aberto"
+   ]
+  },
+  "example": "Por exemplo,",
+  "pause": "Pausar",
+  "play": "Reproduzir",
+  "SEC": {
+   "kick": "Secretário",
+   "h2": "Uma tarefa atrasada não se perde no chat",
+   "lead": "Você conversa com o QG pessoal sobre qualquer coisa, e o lembrete atrasado desce sozinho para o fim da conversa: o antigo some, o novo mostra de quanto é o atraso. Toque em “Feito”, o Geochron refaz por baixo dos panos o resto do dia, e o secretário oferece duas opções com o preço de cada uma.",
+   "ex": "na quinta Claire planejava Barcelona com o secretário e perdeu o lembrete de buscar as crianças às 15:30. Ele desceu no chat mais duas vezes, a última com a marca “há 30 minutos”. Claire tocou em “Feito”, e o secretário viu logo o principal: às 16:35 é a entrevista final com Amara, e ela vai estar ao volante. Claire cancelou com um toque e ela mesma mandou as mensagens para Amara, para a recrutadora e para a treinadora de Ava.",
+   "cap": "O chat do QG pessoal no Telegram. Dados de exemplo.",
+   "callout": "Os lembretes atrasados voltam a aparecer no chat de tempos em tempos até serem encerrados. Cada vez com o novo atraso."
+  }
+ },
+ "compare": {
+  "compare": {
+   "kicker": "Uma comparação honesta",
+   "title": "O Geochron e o QG pessoal",
+   "text": [
+    "Os dois vivem no seu nó da Fractera e trabalham juntos, mas olham para coisas diferentes. O QG pessoal conduz cada tarefa da primeira mensagem até “✅ Feito”. O Geochron vê o dia inteiro de uma vez e o distribui entre lugares e caminhos.",
+    "Cada um tem seus pontos fortes e seus limites, e aqui eles estão lado a lado."
+   ],
+   "hq": {
+    "name": "QG pessoal",
+    "tag": "Conduz as tarefas",
+    "items": [
+     [
+      "+",
+      "Tudo da tarefa em um lugar",
+      "Passos, chat, lembretes com “✅ Feito” e artefatos ficam no cartão da tarefa."
+     ],
+     [
+      "+",
+      "Revisão da manhã",
+      "Toda manhã o secretário reúne o que espera por você hoje."
+     ],
+     [
+      "+",
+      "Funciona sozinho",
+      "As tarefas andam mesmo quando o Geochron dorme."
+     ],
+     [
+      "-",
+      "Só vê o que é seu",
+      "Cada projeto conhece as próprias tarefas e não as dos vizinhos."
+     ],
+     [
+      "-",
+      "Não conta os trajetos",
+      "O caminho e a folga entre tarefas de projetos diferentes ficam fora de vista."
+     ],
+     [
+      "-",
+      "Não agrupa viagens",
+      "Ele não vai sugerir juntar tarefas em uma só viagem."
+     ]
+    ]
+   },
+   "both": {
+    "name": "Igual",
+    "tag": "Nos dois",
+    "items": [
+     [
+      "=",
+      "Um só nó",
+      "Os dois rodam no seu computador ou servidor."
+     ],
+     [
+      "=",
+      "A última palavra é sua",
+      "Nada se decide sem você."
+     ],
+     [
+      "=",
+      "O seu Telegram",
+      "Os cartões das tarefas e o cartão do dia chegam no mesmo lugar."
+     ],
+     [
+      "=",
+      "Código aberto",
+      "Os dois são grátis, e o código está aberto no GitHub."
+     ]
+    ]
+   },
+   "geo": {
+    "name": "Geochron",
+    "tag": "Vê o dia",
+    "items": [
+     [
+      "+",
+      "O dia inteiro de uma vez",
+      "Tarefas de todos os projetos em um só eixo de tempo e lugar."
+     ],
+     [
+      "+",
+      "Menos viagens",
+      "Junta tarefas em paradas e rotas, conta o caminho, a folga e a hora de sair."
+     ],
+     [
+      "+",
+      "Mais coisas ao mesmo tempo",
+      "A teoria de Wickens diz o que combina: dirigir e um podcast sim, dirigir e uma ligação não."
+     ],
+     [
+      "-",
+      "Só sugere",
+      "Não cria, não encerra e não inicia tarefas: isso é com o projeto."
+     ],
+     [
+      "-",
+      "O urgente passa por fora",
+      "Um compromisso urgente vai direto ao projeto dele e a você, e o dia é reorganizado depois."
+     ],
+     [
+      "-",
+      "Aprende com as suas correções",
+      "Como você combina atividades, ele aprende com as mudanças que você faz."
+     ]
+    ]
+   },
+   "source": "Os dois fazem parte da Fractera, e o código deles está aberto no repositório principal no GitHub."
+  },
+  "faq": {
+   "title": "Perguntas e respostas",
+   "items": [
+    {
+     "q": "O que é o Geochron?",
+     "a": [
+      "Um planejador do dia dentro da Fractera. Ele distribui as tarefas de todos os seus projetos no tempo e no espaço: trajetos, folga, grupos e a hora de sair. O plano é uma sugestão, quem decide é você."
+     ]
+    },
+    {
+     "q": "Qual a diferença para um calendário?",
+     "a": [
+      "Um calendário guarda a hora das suas tarefas. O Geochron vê também o lugar, o caminho entre os lugares e o que dá para fazer ao mesmo tempo, então percebe os conflitos antes."
+     ]
+    },
+    {
+     "q": "O Geochron muda as minhas tarefas sozinho?",
+     "a": [
+      "Não. Ele não cria, não encerra e não inicia tarefas. Ele sugere uma nova hora e um novo lugar, e quem decide são você e o projeto da tarefa."
+     ]
+    },
+    {
+     "q": "Quem calcula o plano: um modelo de IA ou código?",
+     "a": [
+      "O código. Os grupos, os trajetos, quais atividades combinam e cada conflito são calculados pelo código. O modelo só transforma as suas palavras em dados estritos."
+     ]
+    },
+    {
+     "q": "Quanto custa e como começo?",
+     "a": [
+      "O Geochron é grátis e vem com todo nó da Fractera. ",
+      "Instale a Fractera",
+      " e comece a planejar: o Geochron acorda sozinho."
+     ]
+    }
+   ]
+  }
+ }
+}

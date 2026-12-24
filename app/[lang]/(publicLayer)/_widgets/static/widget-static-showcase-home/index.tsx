@@ -1,8 +1,7 @@
 // @local — the showcase's home (step 3-11): the core's page approved by Roma on 2026-12-12 («Жду публикацию»), served as it was drawn.
 import { preload } from 'react-dom'
 import { brand } from '@/lib/brand'
-import { PARTS } from './parts'
-import words from './words.json'
+import { langOf, partOf, wordsOf } from './say'
 import { cards, cardHtml, liveCount, LIVE, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
 import { blurred, filmTag, noHotfix, HOME_IMG_CSS, HOME_SNAP_CSS } from './home-html'
@@ -37,9 +36,9 @@ function addressed(html: string, from: number): string {
 }
 
 export async function ShowcaseHome({ lang }: { lang: string }) {
-  const l: Lang = lang === 'ru' ? 'ru' : 'en'
-  const part = PARTS[l]
-  const w = (words as unknown as Record<Lang, { home: { metaTitle: string; metaText: string; film: string; cat: string; sorts: string[]; newest: string; short: [string, string] } }>)[l].home
+  const l: Lang = langOf(lang), pics = l === 'ru' ? 'ru' : 'en'
+  const part = partOf(l)
+  const w = (wordsOf(l) as unknown as { home: { metaTitle: string; metaText: string; film: string; cat: string; sorts: string[]; newest: string; short: [string, string] } }).home
   const all = cards(l)
   const n = String(all.length)
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
@@ -51,7 +50,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   ))
   const site = brand().siteUrl
   const at = (p: string) => (/^https?:/.test(p) ? p : `${site}${p}`)
-  const poster = `/design-page/film/poster-${l}.webp`
+  const poster = `/design-page/film/poster-${pics}.webp`
   preload(poster, { as: 'image', type: 'image/webp', fetchPriority: 'high' })
 
   const ld = {
@@ -72,7 +71,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
       name: w.film,
       description: w.metaText,
       thumbnailUrl: at(poster),
-      contentUrl: at(`/design-page/film/loop-${l}.mp4`),
+      contentUrl: at(`/design-page/film/loop-${pics}.mp4`),
       uploadDate: DATE,
       duration: 'PT30S',
       inLanguage: l,

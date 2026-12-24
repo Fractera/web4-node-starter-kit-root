@@ -1,3 +1,4 @@
+import { SKILL_PAGE_LANGS } from '@/lib/menu/own-pages'
 import { pageToMarkdown, faqToMarkdown } from '@/lib/aio/page-to-markdown'
 import { urlFor, mdUrlFor } from '@/lib/seo/alternates'
 import { getAppConfig, metaForLang } from '@/config/app-config'
@@ -91,7 +92,7 @@ export function publicSurfaces(lang: string): Surface[] {
   }
 
   // Root 1-63: the pages of the design skills, children of /design.
-  for (const child of branchChildren('(publicLayer)', 'design')) {
+  if (SKILL_PAGE_LANGS.includes(lang)) for (const child of branchChildren('(publicLayer)', 'design')) {
     const page = wordsIn(child, lang)
     surfaces.push({
       subPath: `/design/${child.slug}`,

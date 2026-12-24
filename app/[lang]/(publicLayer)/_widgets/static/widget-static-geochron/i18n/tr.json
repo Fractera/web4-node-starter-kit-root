@@ -1,0 +1,305 @@
+{
+ "words": {
+  "hero": {
+   "pill": "Açık kaynak",
+   "title": "Zaman, yerler ve insanlar tek planda",
+   "lead1": "Işınlanamadığınızı bilen bir takvim",
+   "lead2": "Yolları ve ustaların saat aralıklarını hesaba katar, Wickens’ın kuramıyla neyin aynı anda yapılabileceğini görür. Hesabı kod yapar; yapay zekâ yalnızca sözlerinizi plana çevirir.",
+   "primary": "Nasıl çalışır",
+   "why": "Hesabı neden kod yapıyor",
+   "source": "Geochron’u GitHub’da aç",
+   "exampleLabel": "Örneğin,",
+   "example": "tesisatçı 16:00’ya kadar evinizde, film ise 16:00’da şehrin öbür ucunda başlıyor. Takvim burada bir çakışma görmez. Geochron 55 dakikalık yolu görür ve önceden yetişebileceğiniz bir seans ya da tesisatçı için sabah saati önerir."
+  },
+  "today": {
+   "kicker": "Bugün · Plan ve İşler",
+   "title": "Çok meşgul bir Londralının bir günü",
+   "lead1": "Claire kırk bir yaşında. Bir fintech’in ürün direktörü ve ortağı, Ava ile Leo’nun annesi, perşembeleri dans ediyor, bu kış bir de ev alıyor ve Product Owner arıyor.",
+   "lead2": [
+    "17 Aralık Perşembe gününü ele alalım: ",
+    "Londra’da on bir yerde yirmi beş randevu ve üç buçuk saat yol.",
+    " Kişisel Karargâh’ında gün iki bölüme sığar: “Plan”, yani saat saat gün, ve “İşler”, yani şu anda olanlar."
+   ],
+   "toPlan": "Plana git",
+   "toDeeds": "İşlere git",
+   "plan": [
+    "Plan",
+    "saat saat"
+   ],
+   "deeds": [
+    "İşler",
+    "şu anda olanlar"
+   ],
+   "altPlan": "Kişisel Karargâh’taki “Plan” bölümü: Claire’in perşembesi saat saat",
+   "altDeeds": "Kişisel Karargâh’taki “İşler” bölümü: Claire’in şu anda elinde olanlar",
+   "caption": "Solda “Plan”, sağda “İşler”, Kişisel Karargâh’ta. Örnek veriler."
+  },
+  "artifacts": {
+   "kicker": "Randevuların çıktıları",
+   "title": "Her randevunun çıktısı nereden geliyor?",
+   "lead1": "Siz yalnızca sohbete yazarsınız. Yapay zekâ mesajı parçalara ayırır ve her parçanın hangi projeye, işe ve randevuya ait olduğunu bulur. Her birini tamamlayıp o işin sohbetine koyar. Randevunun çıktısı hemen yeniden hazırlanır, bu yüzden hep günceldir.",
+   "lead2": [
+    "Çarşamba günü Claire ana sohbete şunu yazdı: ",
+    "“Bu arada, yarın müdürle görüş, kızlarla buluşunca fırın kabını geri ver, Leo’nun geyikli kazağını bul.”",
+    " Tek cümle perşembenin üç işine dönüştü ve her birinin çıktısı güncellendi."
+   ],
+   "caption": "Solda Kişisel Karargâh’ın ana sohbeti, sağda bir işin sohbeti ve randevusunun çıktısı. Örnek veriler.",
+   "pause": "Duraklat",
+   "play": "Oynat"
+  }
+ },
+ "intro": {
+  "kicker": "Bir gün · Londra",
+  "title": "Claire’in perşembesi, saat saat",
+  "text": "Londra’da on bir yerde yirmi beş randevu ve üç buçuk saat yol. Günün içinde gezinin: telefon o anda Kişisel Karargâh’ın Claire’e ne dediğini, harita ise nereye gittiğini gösterir."
+ },
+ "board": {
+  "title": "Neler planlandı, şu anda neler oluyor",
+  "text": "Aynı yirmi beş randevu, bu kez işlere göre: her işin kendi adımları var. İşe alım ekimden beri uzuyor, kış lastikleri ise bir saate sığıyor. Kimini Claire kendisi yapıyor, kimi onsuz ilerliyor: lastikler, marangoz, fotoğraf rötuşu, çocukların antrenmanı. Karargâh’a yazdığı anda sağda cumanın ve gelecek haftanın adımları belirir."
+ },
+ "how": {
+  "B1": {
+   "note": "Buradan sonrası teknik: hesap nasıl yapılıyor.",
+   "kick": "Nasıl çalışır",
+   "h2": "Mesajınız ile gün planı arasında neler olur",
+   "h3a": "Model ne yapar",
+   "pa": "Dil modeli yalnızca sözlerinizi kesin verilere çevirir: iş nedir, nerede olur, ne kadar sürer ve ne gerekir.",
+   "h3b": "Kod neyi hesaplar",
+   "pb": "Neyin aynı anda yapılabileceğini, bir yerden ötekine gitmenin ne kadar sürdüğünü ve zamanın nerede yetmediğini sıradan kod hesaplar. Bu yüzden aynı gün hep aynı biçimde çıkar ve her kararın denetleyebileceğiniz bir nedeni olur.",
+   "ex": "avukatla görüşme 14:05’teydi. Kod, Claire’in sonrasında otobüsle arabaya dönüp 15:30’da okulda olamayacağını hesapladı. Çarşamba günü Geochron 13:50’yi istedi, avukat da kabul etti.",
+   "buttons": {
+    "primary": "Nasıl yapıldı",
+    "why": "Hesabı neden kod yapıyor",
+    "source": "Fractera’yı GitHub’da aç"
+   }
+  },
+  "B2": {
+   "kick": "Uyum",
+   "h2": "Neler aynı anda yapılabilir",
+   "h3a": "Nasıl çalışır",
+   "pa": "Her etkinliğin Christopher Wickens’ın çoklu kaynak kuramına göre bir profili vardır: aşama (algı ya da tepki), kanal (görme ya da işitme), görme türü (odak ya da çevre) ve kod (sözcükler ya da mekân). Bir çiftin girişimi, iki işin taleplerinin toplamı (0–4) artı ortak boyutların sayısıdır (0–4), yani 0 ile 8 arasıdır. Wickens bir sınır vermez, eşikler bize ait: 3’e kadar birlikte, 4–5 uyarıyla, 6’dan itibaren yalnızca ayrı.",
+   "h3b": "Ne kazanırsınız",
+   "pb": "Geochron birbirini engellemeyenleri kendisi yan yana koyar. Engelleyenleri zamana yayar ya da önceden uyarır. Otobüsten anneyi aramak plana girer, direksiyonda çocuklarla konuşmak uyarı alır.",
+   "ex": "perşembe 16:35’te Claire’in hem son görüşmesi hem de canlı bir semineri vardı. İkisi de aynı gözleri, kulakları ve dikkati ister: girişim 8 üzerinden 8, bu yüzden semineri kayıttan izleyecek.",
+   "cap": "Claire’in perşembesinden dört çift. Profiller elle puanlandı, formül Wickens’tan (2008), Human Factors 50(3)."
+  },
+  "B3": {
+   "kick": "Gruplar",
+   "h2": "İşler nasıl gruplara toplanır",
+   "h3a": "Nasıl çalışır",
+   "pa": "Geochron saat aralıkları kesişebilen işleri alır ve dört tür grupta toplar. Durak: tek yerde, tek ziyarette birkaç iş. Rota: farklı yerlerdeki işler tek yolculukta. Paralel: aynı anda yürüyen ve Wickens’a göre birbirini engellemeyen işler. Seri: aynı kanaldan işler art arda. Gruplar iç içe girebilir, “tek başına” diye kilitlenen iş hiçbirine katılmaz.",
+   "h3b": "Ne kazanırsınız",
+   "pb": "Daha az yolculuk, iki kat işe yarayan zaman: lastikler değişirken telefon görüşmesi, çocuklar antrenmandayken iş görüşmesi yapılır. Claire’in perşembesindeki yirmi beş randevu 11 yere ve 14 yolculuğa sığdı.",
+   "ex": "16:30’da Ava voleybolda, Leo güreşte, evde de temizlik var. Bu sırada Claire, Leo’nun salonunun yanındaki arabada son görüşmeyi görüntülü yapar ve hemen ardından, izlenimi tazeyken kararını işe alım uzmanına yazar.",
+   "cap": "Claire’in perşembesinin grupları. Saatler ve yerler onun gününden, yollar OSRM ve TfL’ye göre."
+  },
+  "B4": {
+   "kick": "Yol",
+   "h2": "Yol gerçekte ne kadar sürer",
+   "h3a": "Nasıl çalışır",
+   "pa": "Geochron yol süresini bildiği en iyi kaynaktan alır. Önce yolla ilgili notlarınız ve kendi yolculuklarınız gelir, bunlar her haritadan daha doğrudur. Sonra OpenStreetMap üzerindeki kendi haritaları gelir: sokaklar, tek yönler ve dönüş yasakları, ücretsiz ve anahtarsız. Onlar da yoksa kuş uçuşu tahmin kalır, bu her zaman, çevrimdışıyken bile çalışır. Adresi olmayan yer, siz yazana kadar tam 30 dakika alır. Trafik bir sonraki sürümde, ücretli bir hizmetin size ait anahtarıyla gelecek ve Geochron notlarınızı onunla karşılaştıracak. Kaynak ne kadar kabaysa yola o kadar çok pay konur.",
+   "h3b": "Ne kazanırsınız",
+   "pb": "Yerler tekrar eder: ev, okul, ofis. Geochron her yeri bir kez, yol süresini de saate ve haftanın gününe göre hatırlar; tanıdık bir yol ne sorgu ne para harcar. Her yolda dakikaların nereden geldiği görünür, kaba olanları denetlemeyi Geochron kendisi önerir: bir dakika sürer.",
+   "ex": "Ava’nın voleybolundan Leo’nun salonuna kendi haritalarına göre trafiksiz 13 dakika var. Geochron 20 ayırdı, yani trafik için 7 dakika pay. Kendi haritaları trafiği bilmediği için yol turuncu işaretli.",
+   "cap": "Claire’in perşembesinden bir yol: voleybol → güreş. Süre OSRM’ye göre, trafiksiz."
+  },
+  "BS": {
+   "kick": "Hassasiyet",
+   "h2": "Yolun ne kadar hassas hesaplanacağına siz karar verirsiniz",
+   "h3a": "Nasıl çalışır",
+   "pa": "Geochron’un ayarlarında yol süresi kaynaklarının bir listesi vardır, birini ya da birkaçını işaretleyebilirsiniz. “Tam 30 dakika” hiçbir şey hesaplamaz ve ötekileri kapatır. Kuş uçuşu tahmin ücretsizdir ve her zaman çalışır, kendi haritaları sokakları bilir, trafikli API bir sonraki sürümde gelir. Notlarınız ve yolculuklarınız her seçime eklenir, Geochron bunları ana kaynakla karşılaştırır. Her değişiklikte günü yeniden planlar ve neyin değiştiğini tek satırda söyler.",
+   "h3b": "Hangisi kime uygun",
+   "pb": "Çoğu kişiye en uygunu kendi haritaları ile notlardır: yerler tekrar eder, Geochron yollarınızı çabuk öğrenir. 30 dakika, az dolaşan ve yolu düşünmek istemeyenlere yeter. Trafikli API ise günde ondan fazla yeni adrese gidenler içindir, örneğin bir kurye ya da evlere giden bir tamirci.",
+   "ex": "15 Aralık’ta Claire şunu yazdı: “evle ofis arasında yol çalışması var, 10 yerine 40 dakika sürüyor”. Notlar açıkken Geochron bu yola 40 dakika ayırır ve Claire’in çalışmayı kendisinin hatırlamasını beklemez. Bittiğinde tek cümle yeter.",
+   "cap": "Bir yol, beş ayar. Kuş uçuşu bir formüldür, kendi haritaları trafiksiz OSRM’dir, öteki dakikalar örnektir."
+  },
+  "B7": {
+   "kick": "Marey’nin ipi",
+   "h2": "Sözle söyleyin, Geochron günü yeniden planlasın",
+   "h3a": "Nasıl çalışır",
+   "pa": "Yerler şeritlerde durur, zaman enine akar. Bir yerin işleri tek grupta toplanır: lastikler değişirken Claire bekleme odasında bir görüşme yapar ve annesini arar. Grupların arasından, Étienne-Jules Marey’nin tren tarifesindeki gibi, Claire’in kendi ipi geçer. Her yolun bir işareti vardır: yeşil pay var, turuncu az kaldı, kırmızı yetişemezsiniz demektir.",
+   "h3b": "Ne kazanırsınız",
+   "pb": "Bir işe ya da yola dokunun, sağda ayrıntıların, sohbetin, haritanın ve çıktının olduğu bir panel açılır. Gruplar açılır, projeyle konuşarak herhangi birine randevu ekleyebilirsiniz. Şemada işler sürüklenmez, aralarındaki ipi Geochron kendisi çeker. Bir işi taşımak ya da o gün neyin önemli olduğunu değiştirmek için sözle söyleyin: model cümleyi kurallara çevirir, kod günü yeniden planlar ve kararın bedelini gösterir.",
+   "ex": "Claire sohbete yazar: “CEO görüşmesini ofisten yapacağım.” Gözden geçirme ile tasarım yöneticisiyle toplantı arasında yer yok, bu yüzden Geochron onu 12:10’a koyar. Ofis 12:50’ye kadar uzar, Claire 12:30’daki fotoğraf çekimine 34 dakika geç kalır. Geochron bunu hemen söyler ve görüşmeyi lastikçide bırakmayı önerir.",
+   "cap": "Claire’in perşembe sabahı: 6 yer, 9 iş, 4 yol. Grupları açın, işlere ve yol işaretlerine dokunun."
+  },
+  "B8": {
+   "kick": "Açıkça",
+   "h2": "Yöntemin sınırları nerede",
+   "h3a": "Geochron neyi bilmez",
+   "pa": "Wickens’ın kuramı işleri ikişer ikişer karşılaştırır ama “mümkün”ün nerede bittiğini söylemez. “3’e kadar” ve “6’dan itibaren” eşiklerini biz seçtik, düzeltmeleriniz onları kaydırır. Kendi haritaları trafiği ve kapalı yolları bilmez, bu yüzden her yolda pay vardır; payın yetmeyebileceği yerde turuncu bir kart asılı durur. Geochron için yolla ilgili notlarınız haritalardan önce gelir. Bir sonraki sürümde trafikli API gelince her notu onunla denetleyecek, fark 10 dakikayı geçerse hangisine güveneceğini size soracak. Otobüsler ve trenler, kendi haritalarında yalnızca tarifelerini yayımlayan şehirlerde vardır. Geochron ilk hafta daha çok yanılır: yolculuklarınızı henüz görmemiştir.",
+   "h3b": "Neye dayanır",
+   "pb": "İşlerin uyumu Christopher Wickens’ın 2008 tarihli makalesinden gelir. Zaman, Allen’ın aralık cebiri ve basit bir zaman ağıyla denetlenir; gün, Marey’nin tren tarifesi gibi çizilir. Wickens’ın 2002 tarihli ayrıntılı matrisini okumadık: bütün kopyaları bir bot denetiminin arkasında ve biz bunu aşmamayı seçtik. Wickens’ın kendisinin de aynısı saydığı 2008’in basit modeliyle hesaplıyoruz. Dil modeli zamanı hesaplamaz. Bir işi yanlış anladıysa sözle düzeltirsiniz ve düzeltme kalır.",
+   "ex": "Claire uydurma, günü de Generative Agents yöntemiyle yazıldı. Ama yol dakikaları ölçüldü: 243 numaralı otobüs stüdyodan avukata TfL planlayıcısına göre 23 dakikada, araba voleyboldan güreşe OSRM’ye göre 13 dakikada gidiyor. OSRM trafiği bilmez, bu yüzden Geochron bu 13 dakikayı alt sınır sayar ve 20 ayırır.",
+   "cap": "Wickens’ın girişim ölçeği (2008), yöntemin ve örneğin kaynakları. Her bağlantı özgün kaynağa gider."
+  },
+  "FIN": {
+   "h2": "Geochron her Fractera düğümüyle birlikte gelir",
+   "p": "Günü yerlere ve yollara dağıtır, her kararın payını ve bedelini hesaplar, kararı siz verirsiniz. Planlamaya başladığınızda uyanır.",
+   "install": [
+    "Fractera’yı kur",
+    "/tr#get"
+   ],
+   "source": [
+    "Açık kaynak"
+   ]
+  },
+  "example": "Örneğin,",
+  "pause": "Duraklat",
+  "play": "Oynat",
+  "SEC": {
+   "kick": "Sekreter",
+   "h2": "Geciken iş sohbette kaybolmaz",
+   "lead": "Kişisel Karargâh ile herhangi bir şey konuşursunuz, geciken hatırlatma kendiliğinden sohbetin en altına iner: eskisi kaybolur, yenisi ne kadar geciktiğinizi gösterir. “Tamam”a basarsınız, Geochron arka planda günün kalanını yeniden planlar, sekreter de bedelleriyle iki seçenek sunar.",
+   "ex": "perşembe günü Claire sekreterle Barselona’yı planlarken çocukları 15:30’da alma hatırlatmasını kaçırdı. Hatırlatma sohbette iki kez daha aşağı indi, sonuncusunda “30 dakika önce” yazıyordu. Claire “Tamam”a bastı, sekreter de asıl konuyu hemen gördü: 16:35’te Amara ile son görüşme var ve o saatte Claire direksiyonda olacak. Claire görüşmeyi tek dokunuşla iptal etti, Amara’ya, işe alım uzmanına ve Ava’nın antrenörüne mesajları kendisi gönderdi.",
+   "cap": "Telegram’da Kişisel Karargâh sohbeti. Örnek veriler.",
+   "callout": "Geciken hatırlatmalar kapatılana kadar sohbette ara ara yeniden görünür. Her seferinde yeni gecikmeyle."
+  }
+ },
+ "compare": {
+  "compare": {
+   "kicker": "Dürüst bir karşılaştırma",
+   "title": "Geochron ve Kişisel Karargâh",
+   "text": [
+    "İkisi de Fractera düğümünüzde yaşar ve birlikte çalışır ama farklı şeylere bakar. Kişisel Karargâh her işi ilk mesajdan “✅ Tamam”a kadar yürütür. Geochron bütün günü bir arada görür ve yerlere, yollara dağıtır.",
+    "Her birinin güçlü yanları ve sınırları var, burada yan yana duruyorlar."
+   ],
+   "hq": {
+    "name": "Kişisel Karargâh",
+    "tag": "İşleri yürütür",
+    "items": [
+     [
+      "+",
+      "İşle ilgili her şey tek yerde",
+      "Adımlar, sohbet, “✅ Tamam” düğmeli hatırlatmalar ve çıktılar işin kartında durur."
+     ],
+     [
+      "+",
+      "Sabah gözden geçirmesi",
+      "Sekreter her sabah bugün sizi bekleyenleri toplar."
+     ],
+     [
+      "+",
+      "Kendi başına çalışır",
+      "Geochron uyurken bile işler ilerler."
+     ],
+     [
+      "-",
+      "Yalnızca kendininkini görür",
+      "Her proje kendi işlerini bilir, komşularınkini bilmez."
+     ],
+     [
+      "-",
+      "Yolu hesaplamaz",
+      "Farklı projelerin işleri arasındaki yol ve pay görünmez."
+     ],
+     [
+      "-",
+      "Yolculukları birleştirmez",
+      "İşleri tek yolculukta toplamayı önermez."
+     ]
+    ]
+   },
+   "both": {
+    "name": "Aynı",
+    "tag": "İkisinde de",
+    "items": [
+     [
+      "=",
+      "Tek düğüm",
+      "İkisi de sizin bilgisayarınızda ya da sunucunuzda çalışır."
+     ],
+     [
+      "=",
+      "Son söz sizin",
+      "Siz olmadan hiçbir karar verilmez."
+     ],
+     [
+      "=",
+      "Sizin Telegram’ınız",
+      "İş kartları ve günün kartı aynı yere gelir."
+     ],
+     [
+      "=",
+      "Açık kaynak",
+      "İkisi de ücretsiz, kodları GitHub’da açık."
+     ]
+    ]
+   },
+   "geo": {
+    "name": "Geochron",
+    "tag": "Günü görür",
+    "items": [
+     [
+      "+",
+      "Bütün gün bir arada",
+      "Bütün projelerin işleri tek bir zaman ve yer ekseninde."
+     ],
+     [
+      "+",
+      "Daha az yolculuk",
+      "İşleri duraklarda ve rotalarda toplar; yolu, payı ve çıkış saatini hesaplar."
+     ],
+     [
+      "+",
+      "Aynı anda daha çok iş",
+      "Neyin birbirine uyduğunu Wickens’ın kuramı söyler: araba kullanmak ve podcast olur, araba kullanmak ve telefon görüşmesi olmaz."
+     ],
+     [
+      "-",
+      "Yalnızca önerir",
+      "İş açmaz, kapatmaz, başlatmaz: bunu proje yapar."
+     ],
+     [
+      "-",
+      "Acil olan ona uğramaz",
+      "Acil bir randevu doğrudan projesine ve size gider, günü sonradan düzenler."
+     ],
+     [
+      "-",
+      "Düzeltmelerinizden öğrenir",
+      "Etkinlikleri nasıl birleştirdiğinizi yaptığınız değişikliklerden öğrenir."
+     ]
+    ]
+   },
+   "source": "İkisi de Fractera’nın parçasıdır, kodları GitHub’daki ana depoda açıktır."
+  },
+  "faq": {
+   "title": "Sorular ve yanıtlar",
+   "items": [
+    {
+     "q": "Geochron nedir?",
+     "a": [
+      "Fractera’nın içindeki günlük planlayıcı. Bütün projelerinizin işlerini zamana ve yere yerleştirir: yollar, paylar, gruplar ve ne zaman çıkmanız gerektiği. Plan bir öneridir, kararı siz verirsiniz."
+     ]
+    },
+    {
+     "q": "Takvimden farkı ne?",
+     "a": [
+      "Takvim işlerinizin saatini tutar. Geochron yeri, yerler arasındaki yolu ve neyin aynı anda yapılabileceğini de görür, bu yüzden çakışmayı önceden fark eder."
+     ]
+    },
+    {
+     "q": "Geochron işlerimi kendi başına değiştirir mi?",
+     "a": [
+      "Hayır. İş açmaz, kapatmaz, başlatmaz. Yeni bir saat ve yer önerir, siz ve işin projesi karar verirsiniz."
+     ]
+    },
+    {
+     "q": "Planı kim hesaplıyor: yapay zekâ modeli mi, kod mu?",
+     "a": [
+      "Kod. Grupları, yolları, hangi etkinliklerin birbirine uyduğunu ve her çakışmayı kod hesaplar. Model yalnızca sözlerinizi kesin verilere çevirir."
+     ]
+    },
+    {
+     "q": "Ücreti ne kadar, nasıl başlarım?",
+     "a": [
+      "Geochron ücretsizdir ve her Fractera düğümüyle gelir. ",
+      "Fractera’yı kurun",
+      " ve planlamaya başlayın: Geochron kendiliğinden uyanır."
+     ]
+    }
+   ]
+  }
+ }
+}

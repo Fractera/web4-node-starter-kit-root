@@ -1,0 +1,323 @@
+{
+ "faq": {
+  "title": "Perguntas e respostas",
+  "items": [
+   {
+    "q": "O que são os projetos da Fractera?",
+    "a": [
+     "As suas tarefas no Telegram: a partir de uma mensagem o agente abre, conduz e encerra cada uma, com seus próprios passos, calendário e chat. Tudo fica no seu computador ou servidor."
+    ]
+   },
+   {
+    "q": "Preciso de um servidor?",
+    "a": [
+     "Não. Comece no notebook: funciona enquanto ele estiver ligado. O servidor é para quando as tarefas precisam andar dia e noite."
+    ]
+   },
+   {
+    "q": "Quanto custa e como começo?",
+    "a": [
+     "A Fractera é gratuita e de código aberto, e o agente trabalha com a sua própria assinatura do Claude. ",
+     "Obtenha a Fractera grátis",
+     ", entre na assinatura e conecte um bot do Telegram."
+    ]
+   }
+  ]
+ },
+ "brand": "Projetos da Fractera",
+ "pill": "Código aberto",
+ "hero": {
+  "title": "Tarefas que o agente leva até o fim",
+  "sub": "Uma frase no Telegram, e cada tarefa segue o seu caminho: seus passos, seu calendário, seu executor",
+  "lead": "Tudo fica com você, no seu computador e no seu domínio. O agente trabalha sozinho no navegador: responde e-mails e preenche formulários. A última palavra é sua.",
+  "primary": "Como funciona",
+  "second": "Comparar com o Claude Duet",
+  "source": "Código-fonte no GitHub",
+  "recipeLabel": "Por exemplo,",
+  "recipe": "na terça você escreve ao agente uma única frase: “Comprar pão, leite e creme de leite, passar na gráfica na volta para encomendar os folhetos e preparar uma viagem a Barcelona.” É essa terça que você vai ver aqui.",
+  "caption": "Um filme de um dia no Telegram, desenhado a partir de cartões reais do nó. As tarefas são de exemplo, não são dados de ninguém."
+ },
+ "route": {
+  "kicker": "Passo 1 · Distribuição",
+  "title": "Uma mensagem, várias tarefas",
+  "how": "Escreva do jeito que pensa, tudo de uma vez. O agente distribui a mensagem entre as tarefas: abre as novas, encontra e continua as antigas, encerra as concluídas e manda para o desenvolvimento a mudança no site.",
+  "gain": "Você não precisa lembrar onde está cada tarefa nem abrir uma por uma. O chat é um só, e cada tarefa guarda a sua própria história.",
+  "recipe": "dessa mensagem saíram três tarefas: a entrevista foi criada, o cartão de visita atualizado, e o botão do site foi para o desenvolvimento.",
+  "caption": "Os cartões são como no seu Telegram, as tarefas são exemplos."
+ },
+ "fork": {
+  "kicker": "Passo 2 · Otimização",
+  "title": "Para cada tarefa, o seu modelo",
+  "how": "Antes de começar, o agente vê o quanto a tarefa é difícil e escolhe um modelo. O rápido Haiku lembra você da reunião, o Sonnet escreve para a gráfica, e o Opus, no esforço máximo, monta a página.",
+  "gain": "O limite da sua assinatura vai para onde um modelo forte faz falta de verdade. O nome dele aparece no cartão, e com um toque você passa para um mais forte.",
+  "recipe": "uma mensagem foi para três modelos: o Haiku cuida da entrevista, o Sonnet do cartão de visita, e o Opus faz o botão do site.",
+  "caption": "Os cartões são como no seu Telegram, as tarefas são exemplos."
+ },
+ "plan": {
+  "kicker": "Passo 3 · Planejamento",
+  "title": "Cada tarefa tem a sua hora",
+  "how": "Todas as tarefas vivem em uma só linha do tempo. Diga “amanhã às 11:00” e a tarefa ocupa o lugar dela. Se você não disser a hora, o agente verifica sozinho amanhã às 10:00 e, se não houver novidade, volta depois de 1, 3, 7 e 30 dias.",
+  "gain": "Você não precisa mais guardar tudo na cabeça. No minuto certo o agente acorda e escreve para você no Telegram, e um botão na mensagem abre a tarefa.",
+  "recipe": "a entrevista ficou para amanhã, sobre o cartão de visita o agente pergunta ao meio-dia, e o botão do site ele mostra hoje às 15:30.",
+  "caption": "As tarefas e os horários são exemplos."
+ },
+ "anatomy": {
+  "kicker": "Passo 4 · Uma tarefa",
+  "title": "Do que é feita uma tarefa",
+  "how": "A tarefa chega para você como um cartão: onde ela está, quantos passos já deu, qual modelo cuida dela e o que importa agora. Embaixo da imagem há dois botões. Um abre os resultados prontos, uma página ou um PDF, e o outro abre o chat dessa tarefa.",
+  "gain": "Escreva em um só chat comum, sobre tudo de uma vez. O agente leva cada parte da mensagem ao chat certo, mesmo que venham misturados uma viagem, uma entrevista e um site.",
+  "recipe": "na tarefa de Barcelona ficam as opções de voos, hotéis e passeios, e a conversa sobre ela não se mistura com o resto.",
+  "caption": "Os cartões são como no seu Telegram, as tarefas são exemplos."
+ },
+ "review": {
+  "kicker": "Revisão da manhã",
+  "title": "Um botão para cada tarefa antiga",
+  "how": "Toda manhã o Secretário olha as tarefas que estão na hora de conferir. As que estão andando ele adia sem incomodar você. Sobre as outras, manda uma única mensagem com um botão largo para cada tarefa. Você toca, o chat da tarefa abre, e ali há duas respostas: encerrar ou adiar.",
+  "gain": "Você decide dentro da tarefa, com toda a história dela na frente. Quando tudo está decidido, a mensagem da manhã se reescreve e mostra o resultado: o que foi encerrado, o que foi adiado e até quando.",
+  "recipe": "de cinco tarefas antigas, o Secretário moveu três sozinho e perguntou da gaveta e do cartão de visita. Você encerrou a gaveta, adiou o cartão para sexta, e a mensagem anotou isso por conta própria.",
+  "caption": "A mensagem e o chat da tarefa são como no seu Telegram, as tarefas são exemplos."
+ },
+ "geochron": {
+  "kicker": "Passo 5 · Geochron",
+  "title": "As tarefas se organizam sozinhas",
+  "how": "O Geochron reúne as suas tarefas em uma partitura por tempo e lugar. Ele sabe quanto se leva de uma até a outra, quando o técnico está livre e o que cabe em um mesmo intervalo. A matemática por dentro não é simples, mas quem faz é o código, e o modelo só transforma as suas palavras em um plano.",
+  "gain": "Você não precisa pensar em como usar. O Geochron liga sozinho e devolve as tarefas na ordem em que é prático fazê-las. Se quiser ajustar o plano à mão, há uma tela só para isso.",
+  "recipe": "na quinta o técnico fica na sua casa até as 16:00, e o cinema começa às 16:00 do outro lado da cidade. O Geochron vê 55 minutos de trajeto e sugere uma sessão mais tarde.",
+  "caption": "A tela desliza pelo dia: as tarefas chegam voando, se juntam por lugar e viram notas.",
+  "open": "Abrir o Geochron"
+ },
+ "compare": {
+  "kicker": "Uma comparação honesta",
+  "title": "Claude Duet e os projetos da Fractera",
+  "text": [
+   "Os dois funcionam com o Claude e os dois escrevem para você primeiro. Com o Duet é mais fácil começar: você abre o aplicativo e trabalha. Com a Fractera você tem mais nas mãos: qual modelo cuida de uma tarefa, o que roda ao lado e quanto isso gasta.",
+   "Cada um tem prós e contras, e aqui eles estão lado a lado."
+  ],
+  "source": "Sobre o Duet: claude.com/product/claude-duet, página lida em 16.12.2026.",
+  "duet": {
+   "name": "Claude Duet",
+   "tag": "Um serviço pronto",
+   "items": [
+    [
+     "+",
+     "Começo fácil",
+     "Abra o aplicativo e trabalhe, sem instalar nada."
+    ],
+    [
+     "+",
+     "Computador na nuvem",
+     "Sempre ligado, mesmo com o seu notebook fechado."
+    ],
+    [
+     "+",
+     "Marca forte",
+     "Por trás está a Anthropic, que dispensa apresentação."
+    ],
+    [
+     "-",
+     "Controle sobre os processos",
+     "Eles rodam na nuvem dos outros, pelas regras deles."
+    ],
+    [
+     "-",
+     "Custo de uso",
+     "Por padrão trabalha o Opus 5.5, e até o trabalho feito sem você gasta o limite do plano."
+    ],
+    [
+     "-",
+     "Espaço para crescer",
+     "Mais tarefas gastam mais, e o próximo passo é um plano mais caro."
+    ]
+   ]
+  },
+  "both": {
+   "name": "Igual",
+   "tag": "Nos dois",
+   "items": [
+    [
+     "=",
+     "Um agente proativo",
+     "Ele escreve para você primeiro."
+    ],
+    [
+     "=",
+     "Memória e skills",
+     "Lembra o que você disse e usa skills prontas."
+    ],
+    [
+     "=",
+     "O seu plano do Claude",
+     "O modelo não é pago à parte."
+    ],
+    [
+     "=",
+     "Tarefas longas",
+     "Elas andam enquanto você está fora."
+    ],
+    [
+     "=",
+     "O seu Chrome",
+     "Ele abre quando você permite."
+    ],
+    [
+     "=",
+     "A última palavra é sua",
+     "Antes de qualquer pagamento, ele pergunta."
+    ]
+   ]
+  },
+  "ours": {
+   "name": "Fractera",
+   "tag": "Um nó só seu",
+   "items": [
+    [
+     "+",
+     "Otimização constante",
+     "Cada tarefa tem o seu modelo, e o que se repete vai para um script e para de gastar o limite."
+    ],
+    [
+     "+",
+     "Aplicativos pesados ao lado",
+     "Uma loja, um banco de dados ou o seu próprio programa vivem ao lado das tarefas."
+    ],
+    [
+     "+",
+     "Economia",
+     "O modelo forte só entra onde sem ele não dá. A Fractera em si é gratuita."
+    ],
+    [
+     "-",
+     "Precisa de um computador seu ou de um VPS",
+     "Fechou o notebook, o nó dorme. Em um servidor ele funciona sempre."
+    ],
+    [
+     "-",
+     "Precisa do Telegram",
+     "Quase tudo se comanda por ele."
+    ],
+    [
+     "-",
+     "Mais responsabilidade",
+     "O computador, os dados e as chaves são seus, e cuidar deles também é com você."
+    ]
+   ]
+  }
+ },
+ "two": {
+  "kicker": "Duas pessoas",
+  "title": "Para quem serve cada um",
+  "lead": "Tem gente que quer tudo feito por outros. Para outras pessoas importa que os dados fiquem em casa. As duas têm razão.",
+  "easy": {
+   "name": "Gasta sem contar",
+   "text": "Quer que o agente faça tudo e não olha os limites. Deixa tarefas e documentos na nuvem da Anthropic sem problema e prefere não instalar nada. O Claude Duet foi feito para essa pessoa."
+  },
+  "thrifty": {
+   "name": "Cuida do que é seu",
+   "text": "Quer guardar em casa as tarefas, os documentos e a base de clientes, no próprio computador ou servidor. Acompanha o gasto e decide qual modelo faz o quê. A Fractera foi feita para essa pessoa."
+  },
+  "friend": "Somos amigos do Claude, não rivais. Se o Duet serve para você, fique com o Duet."
+ },
+ "end": {
+  "title": "Comece pelo Telegram",
+  "text": "A Fractera é gratuita e o código é aberto. O agente trabalha com o seu próprio plano do Claude. Para começar, entre no plano e conecte um bot do Telegram.",
+  "cta": "Entrar e começar",
+  "hint": "A página de login do seu próprio agente.",
+  "lead": "Monte o projeto primeiro no notebook e pegue um servidor quando precisar.",
+  "ways": [
+   {
+    "name": "No notebook",
+    "tag": "Grátis",
+    "text": "Funciona enquanto o notebook estiver ligado e conectado. O endereço na internet ele consegue sozinho pela Cloudflare, e o seu domínio você pode conectar depois."
+   },
+   {
+    "name": "Em um servidor",
+    "tag": "Dia e noite",
+    "text": "Funciona sempre, mesmo com o notebook fechado. O servidor e o domínio você compra, o certificado chega sozinho."
+   }
+  ],
+  "qr": {
+   "line": "Ainda não tem Telegram? Aponte a câmera do celular para um código ou abra a loja.",
+   "stores": [
+    {
+     "label": "App Store, para iPhone",
+     "aria": "QR code: Telegram na App Store"
+    },
+    {
+     "label": "Google Play, para Android",
+     "aria": "QR code: Telegram no Google Play"
+    }
+   ]
+  },
+  "note": "Uma tela real: o painel do nó, com dados de exemplo."
+ },
+ "library": {
+  "kicker": "O mapa",
+  "title": "Para onde vão as tarefas",
+  "lead": "As tarefas são organizadas por seções e grupos. Esta é uma parte do mapa: as suas próprias linhas você mesmo acrescenta, sem reconstruir nada.",
+  "tallA": "Chat comum",
+  "tallB": "O menu de projetos",
+  "cards": [
+   {
+    "section": "Negócio",
+    "title": "Vendas",
+    "line": "O catálogo e o caminho do cliente, do interesse ao pagamento."
+   },
+   {
+    "section": "Negócio",
+    "title": "Clientes",
+    "line": "Quem compra de você e como manter cada um."
+   },
+   {
+    "section": "Voz e público",
+    "title": "Conteúdo",
+    "line": "Tudo de que são feitas as suas publicações."
+   },
+   {
+    "section": "Voz e público",
+    "title": "Redes sociais",
+    "line": "Os seus canais e o que você publica neles."
+   },
+   {
+    "section": "Conhecimento e ferramentas",
+    "title": "Ideias",
+    "line": "Um lugar onde as ideias não se perdem."
+   },
+   {
+    "section": "Conhecimento e ferramentas",
+    "title": "Ferramentas de IA e automação",
+    "line": "Ferramentas e ligações que trabalham para você."
+   },
+   {
+    "section": "Vida",
+    "title": "Carro e transporte",
+    "line": "Manutenção, gastos e tudo sobre o carro."
+   },
+   {
+    "section": "Vida",
+    "title": "Casa e casa inteligente",
+    "line": "A casa, os aparelhos, os consertos e o dia a dia."
+   }
+  ],
+  "foot": "As seções e os grupos vêm do mini app deste mesmo elemento."
+ },
+ "made": {
+  "title": "Como esta página foi feita",
+  "steps": [
+   "Alguém abriu no Telegram a tarefa “Desenvolvimento da página” e contou quais telas queria ver. A tarefa foi dividida em partes, uma para cada tela.",
+   "Dois agentes trabalharam. Um, no esforço máximo, conduzia a conversa e desenhava as cenas. O outro montava a página a partir das tarefas dele.",
+   "Levou umas cinco horas com uma assinatura Pro. Ninguém abriu um terminal, o celular bastou.",
+   "A pessoa passou esse tempo todo na praia de Fañabé, em Tenerife.",
+   "As tarefas nas telas são exemplos, os cartões são reais. O Duet está descrito pela página do produto de 16.12.2026."
+  ]
+ },
+ "alt": {
+  "project": "O menu de projetos do mini app do Telegram",
+  "core": "O painel do nó no mini app do Telegram"
+ },
+ "ui": {
+  "how": "Como funciona",
+  "gain": "O que você ganha",
+  "skip": "Ir para o conteúdo",
+  "scroll": "Role"
+ }
+}

@@ -1,4 +1,4 @@
-import words from './words.json'
+import { langOf, wordsOf } from './say'
 import { cards, liveCount, LIVE, type Lang } from './cards'
 import { addSkillLine } from './cta'
 import { faqOf } from './faq'
@@ -15,8 +15,8 @@ type W = {
 const CODE = 'https://github.com/Fractera/web4-node-starter-kit'
 
 export function markdown(lang: string): string {
-  const l: Lang = lang === 'ru' ? 'ru' : 'en'
-  const w = (words as unknown as Record<Lang, W>)[l]
+  const l: Lang = langOf(lang)
+  const w = wordsOf(l) as unknown as W
   const all = cards(l)
   const n = (s: string) => s.replace(/(?<=\s|^)108(?=\s)/g, String(all.length)).replace(LIVE, liveCount(all))
   const out: string[] = [`# ${w.home.title}`, '', `## ${w.home.sub}`, '', n(w.home.lead), '', `**${w.home.open}.** [${w.home.code}](${CODE})`, '', `${w.story.eg} ${w.story.open.eg}`, '']

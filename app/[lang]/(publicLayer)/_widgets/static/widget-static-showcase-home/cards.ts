@@ -5,12 +5,13 @@ import catalog from './catalog.json'
 import index from './previews.json'
 import ownLines from './own-lines.json'
 import words from './words.json'
+import { linesOf, wordsOf } from './say'
 
 type Item = { id?: string; name: string; by: string; href: string; ready: boolean; preview?: string; note?: string; stars?: number }
 type Preview = { id: string; slug: string; skill?: string; source?: string; page?: string; skillPage?: string; made?: string }
 /** `made` and `place` (step 3-17): the day a card's live page was added and its place in index.json — the order «added». */
 export type Card = { name: string; by: string; href: string; live: boolean; slug?: string; stars: number | null; line: string; made?: string; place?: number }
-export type Lang = 'en' | 'ru'
+export type Lang = string
 
 // The panel behind each live card: the preview's own two colours (RECIPE.md, «The library»; TONE of the package's build-home.mjs).
 // A new preview without its pair gets the last line's quiet pair until its colours are chosen.
@@ -43,7 +44,7 @@ const title = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/[-_]+/g, ' 
 export function cards(lang: Lang): Card[] {
   const items = (catalog as { items: Item[] }).items
   const previews = (index as { previews: Preview[] }).previews
-  const line = (key: string, alt: string, fallback: string) => OWN[key]?.line?.[lang] ?? (LINES[key] ?? LINES[alt])?.[lang === 'ru' ? 1 : 0] ?? fallback
+  const line = (key: string, alt: string, fallback: string) => linesOf(lang)?.[key] ?? linesOf(lang)?.[alt] ?? OWN[key]?.line?.[lang === 'ru' ? 'ru' : 'en'] ?? (LINES[key] ?? LINES[alt])?.[lang === 'ru' ? 1 : 0] ?? fallback
   const out: Card[] = items.map((i) => ({
     name: i.name,
     by: i.by,
@@ -83,7 +84,7 @@ const num = (n: number, lang: Lang) =>
 
 /** One card, as parts/card.html draws it. */
 export function cardHtml(c: Card, i: number, lang: Lang): string {
-  const w = (words as unknown as Record<Lang, { home: { live: string; soon: string; star: string } }>)[lang].home
+  const w = (wordsOf(lang) as unknown as { home: { live: string; soon: string; star: string } }).home
   const t = c.live && c.slug ? toneOf(c.slug) ?? QUIET : null
   const own = c.slug && pictured(c.slug)
   const pic = t && c.slug

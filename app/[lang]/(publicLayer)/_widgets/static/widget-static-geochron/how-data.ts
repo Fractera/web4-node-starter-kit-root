@@ -2,6 +2,8 @@
 // language without its file gets no part two rather than another language's words.
 import howRu from "./how-ru.json"
 import howEn from "./how-en.json"
+import { over } from "@/lib/i18n/over"
+import { TR } from "./i18n"
 
 type Row = { t?: string; h?: string; p?: string; auto?: boolean; s?: string; e?: string; leg?: string }
 type Src = { h?: string; a?: string; t?: string; j?: string; links?: [string, string][]; took?: string; lim?: string; limL?: string }
@@ -20,4 +22,4 @@ export type How = Omit<typeof howRu, "GROUPS" | "SRC" | "PAIRS" | "BS" | "B4"> &
 
 const LANGS: Record<string, How> = { ru: howRu as unknown as How, en: howEn as unknown as How }
 
-export const howOf = (lang: string): How | null => LANGS[lang] ?? null
+export const howOf = (lang: string): How | null => LANGS[lang] ?? (TR[lang] ? over(LANGS.en, (TR[lang] as { how: unknown }).how) : null)

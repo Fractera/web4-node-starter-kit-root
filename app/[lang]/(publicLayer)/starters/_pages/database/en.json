@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "bs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The database is ready for work at once, and what else it should do is up to you. Claude Code stands inside, the agent of this very service, and extends it when you ask.",
+      "bid": "bs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "bs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Copy the database files to the second disk every night\"",
+        "\"Make a key for the accountant that can only read\"",
+        "\"Show me once a week which database grew most\""
+      ],
+      "bid": "bs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "bs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "bs013"
     },
     {
       "kind": "text-table",
@@ -95,12 +124,12 @@
           "files and vectors are reached through it too"
         ]
       ],
-      "bid": "bs009"
+      "bid": "bs014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "bs010"
+      "bid": "bs015"
     },
     {
       "kind": "text-table",
@@ -136,17 +165,17 @@
           "which app and which file it opens"
         ]
       ],
-      "bid": "bs011"
+      "bid": "bs016"
     },
     {
       "kind": "text-code",
       "text": "POST /db/migrate\nX-Element-Key: <the app's own key>\n\n{ \"sql\": \"SELECT name, total FROM orders WHERE paid = ?\", \"params\": [0] }",
-      "bid": "bs012"
+      "bid": "bs017"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "bs013"
+      "bid": "bs018"
     },
     {
       "kind": "text-table",
@@ -176,12 +205,12 @@
           "the files open in any SQLite program"
         ]
       ],
-      "bid": "bs014"
+      "bid": "bs019"
     },
     {
       "kind": "text-h2",
       "text": "Compared with Supabase and Turso",
-      "bid": "bs015"
+      "bid": "bs020"
     },
     {
       "kind": "text-table",
@@ -223,17 +252,17 @@
           "from $4.99 a month"
         ]
       ],
-      "bid": "bs016"
+      "bid": "bs021"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "bs017"
+      "bid": "bs022"
     },
     {
       "kind": "text-h2",
       "text": "Which database to take",
-      "bid": "bs018"
+      "bid": "bs023"
     },
     {
       "kind": "text-list",
@@ -243,12 +272,12 @@
         "Turso: SQLite in the cloud, thousands of databases, restoration to a chosen moment.",
         "PocketBase: one backend in one file for one app. Its authors do not yet recommend it for critical production."
       ],
-      "bid": "bs019"
+      "bid": "bs024"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "bs020"
+      "bid": "bs025"
     },
     {
       "kind": "text-list",
@@ -257,7 +286,7 @@
         "If this service stops, every app that keeps data feels it.",
         "On a home computer the files belong to one user of the system, and the border is held by keys. On a server each app also runs as a user of its own."
       ],
-      "bid": "bs021"
+      "bid": "bs026"
     },
     {
       "kind": "section-faq",
@@ -276,13 +305,13 @@
           "a": "It comes with Fractera and runs from the first start. An app gets its key at birth."
         }
       ],
-      "bid": "bs022"
+      "bid": "bs027"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "bs023"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "bs028"
     }
   ]
 }

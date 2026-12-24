@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "as008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The sign-in works from the first minute, and it is still a starter. A Claude Code agent of its own lives in the folder: it knows the code of this service and changes it by your words.",
+      "bid": "as009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "as010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add password recovery by e-mail\"",
+        "\"Let in only people with our company's Google addresses\"",
+        "\"Put our logo and colours on the form\""
+      ],
+      "bid": "as011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "as012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "as013"
     },
     {
       "kind": "text-table",
@@ -95,12 +124,12 @@
           "the browser's language is chosen, no request for a translation"
         ]
       ],
-      "bid": "as009"
+      "bid": "as014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "as010"
+      "bid": "as015"
     },
     {
       "kind": "text-table",
@@ -136,12 +165,12 @@
           "the changed account"
         ]
       ],
-      "bid": "as011"
+      "bid": "as016"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "as012"
+      "bid": "as017"
     },
     {
       "kind": "text-table",
@@ -171,12 +200,12 @@
           "apps have no sign-in code, only one question"
         ]
       ],
-      "bid": "as013"
+      "bid": "as018"
     },
     {
       "kind": "text-h2",
       "text": "Compared with Clerk and Auth0",
-      "bid": "as014"
+      "bid": "as019"
     },
     {
       "kind": "text-table",
@@ -224,17 +253,17 @@
           "yes"
         ]
       ],
-      "bid": "as015"
+      "bid": "as020"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "as016"
+      "bid": "as021"
     },
     {
       "kind": "text-h2",
       "text": "Which sign-in to take",
-      "bid": "as017"
+      "bid": "as022"
     },
     {
       "kind": "text-list",
@@ -245,12 +274,12 @@
         "Better Auth: you are a TypeScript developer and want the sign-in inside your app, with a second factor and passkeys.",
         "Keycloak: a large organization with OpenID Connect and SAML, and an administrator to look after it."
       ],
-      "bid": "as018"
+      "bid": "as023"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "as019"
+      "bid": "as024"
     },
     {
       "kind": "text-list",
@@ -259,7 +288,7 @@
         "There is no second factor, and nobody outside has audited the code.",
         "After a restart of the service, people on apps with their own domain sign in again."
       ],
-      "bid": "as020"
+      "bid": "as025"
     },
     {
       "kind": "section-faq",
@@ -278,13 +307,13 @@
           "a": "With Fractera: one installation brings it running, together with the core and the other services."
         }
       ],
-      "bid": "as021"
+      "bid": "as026"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "as022"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "as027"
     }
   ]
 }

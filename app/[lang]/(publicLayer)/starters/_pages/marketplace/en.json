@@ -54,8 +54,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "is008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Search, choice and cart are ready. Rules for buying differ from person to person, so this is a starter too: Claude Code inside rebuilds it for you.",
+      "bid": "is009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "is010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Show me nothing dearer than 20 dollars\"",
+        "\"Once a month send me what is new in my topics\"",
+        "\"Ask two people when a purchase is over a hundred\""
+      ],
+      "bid": "is011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "is012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "is013"
     },
     {
       "kind": "text-table",
@@ -96,12 +125,12 @@
           "what you took and what you refused"
         ]
       ],
-      "bid": "is009"
+      "bid": "is014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "is010"
+      "bid": "is015"
     },
     {
       "kind": "text-table",
@@ -132,12 +161,12 @@
           "everything chosen, bought and refused"
         ]
       ],
-      "bid": "is011"
+      "bid": "is016"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "is012"
+      "bid": "is017"
     },
     {
       "kind": "text-table",
@@ -167,12 +196,12 @@
           "the same service is not pushed at you again"
         ]
       ],
-      "bid": "is013"
+      "bid": "is018"
     },
     {
       "kind": "text-h2",
       "text": "Compared with the MCP Registry and n8n templates",
-      "bid": "is014"
+      "bid": "is019"
     },
     {
       "kind": "text-table",
@@ -220,17 +249,17 @@
           "works"
         ]
       ],
-      "bid": "is015"
+      "bid": "is020"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "is016"
+      "bid": "is021"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "is017"
+      "bid": "is022"
     },
     {
       "kind": "text-list",
@@ -239,12 +268,12 @@
         "MCP Registry: you need a tool for Claude or another client today, and there are thousands to choose from.",
         "n8n: the task is a chain of known services, a form, a table and a letter."
       ],
-      "bid": "is018"
+      "bid": "is023"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "is019"
+      "bid": "is024"
     },
     {
       "kind": "text-list",
@@ -253,7 +282,7 @@
         "A free service was installed from the first click to the last. A paid purchase has not yet been watched all the way.",
         "A ready service is a beginning. It may need work for your case."
       ],
-      "bid": "is020"
+      "bid": "is025"
     },
     {
       "kind": "section-faq",
@@ -272,13 +301,13 @@
           "a": "It comes with every installation of Fractera, connected to the store."
         }
       ],
-      "bid": "is021"
+      "bid": "is026"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "is022"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "is027"
     }
   ]
 }

@@ -54,8 +54,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "ls008"
+    },
+    {
+      "kind": "text-p",
+      "text": "A template exists to be finished. Claude Code comes into the new service together with the code, reads your request and builds the job, while the frame stays proven.",
+      "bid": "ls009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ls010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Make a service that draws covers for posts\"",
+        "\"Collect the prices of three competitors every morning\"",
+        "\"Send letters in the name of my apps\""
+      ],
+      "bid": "ls011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "ls012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ls013"
     },
     {
       "kind": "text-table",
@@ -101,12 +130,12 @@
           "tells the neighbours what it can do"
         ]
       ],
-      "bid": "ls009"
+      "bid": "ls014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "ls010"
+      "bid": "ls015"
     },
     {
       "kind": "text-table",
@@ -142,12 +171,12 @@
           "the passport of the service"
         ]
       ],
-      "bid": "ls011"
+      "bid": "ls016"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "ls012"
+      "bid": "ls017"
     },
     {
       "kind": "text-table",
@@ -177,12 +206,12 @@
           "a new version of the template does not touch a born one"
         ]
       ],
-      "bid": "ls013"
+      "bid": "ls018"
     },
     {
       "kind": "text-h2",
       "text": "Compared with FastMCP, Mastra and ShipFast",
-      "bid": "ls014"
+      "bid": "ls019"
     },
     {
       "kind": "text-table",
@@ -237,17 +266,17 @@
           "from $199 once"
         ]
       ],
-      "bid": "ls015"
+      "bid": "ls020"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "ls016"
+      "bid": "ls021"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "ls017"
+      "bid": "ls022"
     },
     {
       "kind": "text-list",
@@ -257,12 +286,12 @@
         "Mastra: the logic of agents and workflows inside your own TypeScript product.",
         "ShipFast: one product for customers with a sign-in and payments."
       ],
-      "bid": "ls018"
+      "bid": "ls023"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "ls019"
+      "bid": "ls024"
     },
     {
       "kind": "text-list",
@@ -271,7 +300,7 @@
         "It lives in a node: the sign-in and the stores come from the neighbours.",
         "Work for agents of other nodes is not open yet."
       ],
-      "bid": "ls020"
+      "bid": "ls025"
     },
     {
       "kind": "section-faq",
@@ -290,13 +319,13 @@
           "a": "Tell the main agent in Telegram what you miss. The core makes the copy and wakes its agent."
         }
       ],
-      "bid": "ls021"
+      "bid": "ls026"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "ls022"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "ls027"
     }
   ]
 }

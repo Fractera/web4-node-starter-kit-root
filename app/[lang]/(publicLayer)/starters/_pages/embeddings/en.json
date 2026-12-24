@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "ds008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service counts vectors right after the installation. It is a base you may change: the Claude Code agent inside knows what can be touched and what would break the neighbours.",
+      "bid": "ds009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ds010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Put in a model that is better at Portuguese\"",
+        "\"Cut long texts into paragraphs by yourself\"",
+        "\"Compare two models on my hundred questions\""
+      ],
+      "bid": "ds011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "ds012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ds013"
     },
     {
       "kind": "text-table",
@@ -90,12 +119,12 @@
           "one call for counting, one for the state"
         ]
       ],
-      "bid": "ds009"
+      "bid": "ds014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "ds010"
+      "bid": "ds015"
     },
     {
       "kind": "text-table",
@@ -116,17 +145,17 @@
           "ready or not and why, memory used, calls made"
         ]
       ],
-      "bid": "ds011"
+      "bid": "ds016"
     },
     {
       "kind": "text-code",
       "text": "POST /api/embed\n{ \"texts\": [\"Where is my parcel?\", \"¿Dónde está mi paquete?\"] }\n\n200 { \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\", \"dims\": 384,\n      \"vectors\": [[0.0123, …], [0.0119, …]] }",
-      "bid": "ds012"
+      "bid": "ds017"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "ds013"
+      "bid": "ds018"
     },
     {
       "kind": "text-table",
@@ -156,12 +185,12 @@
           "the status names the reason when the model did not load"
         ]
       ],
-      "bid": "ds014"
+      "bid": "ds019"
     },
     {
       "kind": "text-h2",
       "text": "Compared with OpenAI and Ollama",
-      "bid": "ds015"
+      "bid": "ds020"
     },
     {
       "kind": "text-table",
@@ -209,17 +238,17 @@
           "to be written"
         ]
       ],
-      "bid": "ds016"
+      "bid": "ds021"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "ds017"
+      "bid": "ds022"
     },
     {
       "kind": "text-h2",
       "text": "Which embeddings to take",
-      "bid": "ds018"
+      "bid": "ds023"
     },
     {
       "kind": "text-list",
@@ -228,12 +257,12 @@
         "OpenAI: long documents whole and fine differences of meaning, when a key and a bill are not a problem.",
         "Ollama: you want to try many models yourself and run chat models on the same computer."
       ],
-      "bid": "ds019"
+      "bid": "ds024"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "ds020"
+      "bid": "ds025"
     },
     {
       "kind": "text-list",
@@ -242,7 +271,7 @@
         "It holds about 0.8 GB of memory, up to 1 GB on a large batch.",
         "After a change of the model all vectors of the server are counted again."
       ],
-      "bid": "ds021"
+      "bid": "ds026"
     },
     {
       "kind": "section-faq",
@@ -261,13 +290,13 @@
           "a": "It comes with Fractera. The installation downloads the model once and checks it."
         }
       ],
-      "bid": "ds022"
+      "bid": "ds027"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "ds023"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "ds028"
     }
   ]
 }

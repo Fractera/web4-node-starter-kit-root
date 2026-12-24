@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "fs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The graph stores and finds facts today. What it lacks stands below, among the limits, and that is exactly what you can finish: a Claude Code agent lives beside the code.",
+      "bid": "fs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "fs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Learn to correct and delete one fact\"",
+        "\"Draw the graph as a picture\"",
+        "\"Collect the links from the folder with my contracts\""
+      ],
+      "bid": "fs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "fs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "fs013"
     },
     {
       "kind": "text-table",
@@ -95,12 +124,12 @@
           "insert, query, status"
         ]
       ],
-      "bid": "fs009"
+      "bid": "fs014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "fs010"
+      "bid": "fs015"
     },
     {
       "kind": "text-table",
@@ -126,17 +155,17 @@
           "the size of the graph, versions, busy or free"
         ]
       ],
-      "bid": "fs011"
+      "bid": "fs016"
     },
     {
       "kind": "text-code",
       "text": "POST /api/graph-query\n{ \"query\": \"Why is the clay late?\", \"mode\": \"mix\",\n  \"ll_keywords\": [\"clay\"], \"hl_keywords\": [\"supply\"],\n  \"threshold\": 0.5 }",
-      "bid": "fs012"
+      "bid": "fs017"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "fs013"
+      "bid": "fs018"
     },
     {
       "kind": "text-table",
@@ -166,12 +195,12 @@
           "the process ends with the call"
         ]
       ],
-      "bid": "fs014"
+      "bid": "fs019"
     },
     {
       "kind": "text-h2",
       "text": "Compared with stock LightRAG and GraphRAG",
-      "bid": "fs015"
+      "bid": "fs020"
     },
     {
       "kind": "text-table",
@@ -225,17 +254,17 @@
           "no such page in the README"
         ]
       ],
-      "bid": "fs016"
+      "bid": "fs021"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read in their own repositories on 24 December 2026.",
-      "bid": "fs017"
+      "bid": "fs022"
     },
     {
       "kind": "text-h2",
       "text": "Which knowledge graph to take",
-      "bid": "fs018"
+      "bid": "fs023"
     },
     {
       "kind": "text-list",
@@ -245,12 +274,12 @@
         "GraphRAG: research over a large body of texts, with a budget for indexing.",
         "Graphiti: an agent that must know how a fact changed over time. It needs a graph database and a model."
       ],
-      "bid": "fs019"
+      "bid": "fs024"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "fs020"
+      "bid": "fs025"
     },
     {
       "kind": "text-list",
@@ -259,7 +288,7 @@
         "One fact cannot be corrected or deleted yet, only a whole space.",
         "About two seconds a call: fine for an agent, slow for a search box on a site."
       ],
-      "bid": "fs021"
+      "bid": "fs026"
     },
     {
       "kind": "section-faq",
@@ -278,13 +307,13 @@
           "a": "It comes with Fractera. The first build installs Python and the engine by itself."
         }
       ],
-      "bid": "fs022"
+      "bid": "fs027"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "fs023"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "fs028"
     }
   ]
 }

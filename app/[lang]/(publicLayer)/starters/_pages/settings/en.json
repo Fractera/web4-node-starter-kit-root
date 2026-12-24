@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "hs008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Twelve switches and the screens work at once. Which settings you miss only you know, and Claude Code, the agent of this service, adds them.",
+      "bid": "hs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "hs010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add opening hours and let every site show them\"",
+        "\"Turn the holiday banner on from 20 December to 7 January\"",
+        "\"Before saving, show me what will change\""
+      ],
+      "bid": "hs011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "hs012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "hs013"
     },
     {
       "kind": "text-table",
@@ -95,12 +124,12 @@
           "editors for search, header, footer, languages"
         ]
       ],
-      "bid": "hs009"
+      "bid": "hs014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "hs010"
+      "bid": "hs015"
     },
     {
       "kind": "text-table",
@@ -131,12 +160,12 @@
           "from now on it hears every change"
         ]
       ],
-      "bid": "hs011"
+      "bid": "hs016"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "hs012"
+      "bid": "hs017"
     },
     {
       "kind": "text-table",
@@ -166,12 +195,12 @@
           "nothing in the code counts them"
         ]
       ],
-      "bid": "hs013"
+      "bid": "hs018"
     },
     {
       "kind": "text-h2",
       "text": "Compared with LaunchDarkly and Flagsmith",
-      "bid": "hs014"
+      "bid": "hs019"
     },
     {
       "kind": "text-table",
@@ -219,17 +248,17 @@
           "to be built as flags"
         ]
       ],
-      "bid": "hs015"
+      "bid": "hs020"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "hs016"
+      "bid": "hs021"
     },
     {
       "kind": "text-h2",
       "text": "Which settings service to take",
-      "bid": "hs017"
+      "bid": "hs022"
     },
     {
       "kind": "text-list",
@@ -238,12 +267,12 @@
         "LaunchDarkly: a team that releases a feature to 5% of users and rolls it back by a graph.",
         "Flagsmith: the same kind of work with open code and your own server."
       ],
-      "bid": "hs018"
+      "bid": "hs023"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "hs019"
+      "bid": "hs024"
     },
     {
       "kind": "text-list",
@@ -252,7 +281,7 @@
         "Only the owner of the node changes them, after signing in.",
         "It serves the apps of one node."
       ],
-      "bid": "hs020"
+      "bid": "hs025"
     },
     {
       "kind": "section-faq",
@@ -271,13 +300,13 @@
           "a": "It comes with Fractera, and the first site is connected to it at once."
         }
       ],
-      "bid": "hs021"
+      "bid": "hs026"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "hs022"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "hs027"
     }
   ]
 }

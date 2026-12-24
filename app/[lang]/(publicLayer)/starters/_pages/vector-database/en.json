@@ -53,8 +53,37 @@
     },
     {
       "kind": "text-h2",
-      "text": "What it is made of",
+      "text": "Claude Code inside: make it your own",
       "bid": "es008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Search by meaning works out of the box, and what you have is still a starter. Claude Code lives in this folder and builds it up for the way you search.",
+      "bid": "es009"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "es010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Search by words and by meaning at once\"",
+        "\"Show me the questions that found no answer\"",
+        "\"Leave out texts older than two years\""
+      ],
+      "bid": "es011"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "bid": "es012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "es013"
     },
     {
       "kind": "text-table",
@@ -95,12 +124,12 @@
           "four calls"
         ]
       ],
-      "bid": "es009"
+      "bid": "es014"
     },
     {
       "kind": "text-h2",
       "text": "What it takes and what it returns",
-      "bid": "es010"
+      "bid": "es015"
     },
     {
       "kind": "text-table",
@@ -131,17 +160,17 @@
           "the model, the state of the index, your count"
         ]
       ],
-      "bid": "es011"
+      "bid": "es016"
     },
     {
       "kind": "text-code",
       "text": "POST /vectors\n{ \"collection\": \"faq\", \"text\": \"Delivery takes two days.\", \"refId\": \"17\" }\n\nPOST /vectors/search\n{ \"collection\": \"faq\", \"query\": \"How long is shipping?\", \"k\": 3 }",
-      "bid": "es012"
+      "bid": "es017"
     },
     {
       "kind": "text-h2",
       "text": "Advantages and where to check them",
-      "bid": "es013"
+      "bid": "es018"
     },
     {
       "kind": "text-table",
@@ -171,12 +200,12 @@
           "there is no counter in the code"
         ]
       ],
-      "bid": "es014"
+      "bid": "es019"
     },
     {
       "kind": "text-h2",
       "text": "Compared with Pinecone and Qdrant",
-      "bid": "es015"
+      "bid": "es020"
     },
     {
       "kind": "text-table",
@@ -230,17 +259,17 @@
           "made for it"
         ]
       ],
-      "bid": "es016"
+      "bid": "es021"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "es017"
+      "bid": "es022"
     },
     {
       "kind": "text-h2",
       "text": "Which vector database to take",
-      "bid": "es018"
+      "bid": "es023"
     },
     {
       "kind": "text-list",
@@ -250,12 +279,12 @@
         "Qdrant: millions of vectors, filters, your own cluster or theirs. The engine is open.",
         "Chroma: a Python project that wants an open store inside its own code."
       ],
-      "bid": "es019"
+      "bid": "es024"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "es020"
+      "bid": "es025"
     },
     {
       "kind": "text-list",
@@ -264,7 +293,7 @@
         "The quality depends on how you cut the texts: a paragraph with one thought is found well, a whole contract in one piece is not.",
         "We have not measured it on millions of records."
       ],
-      "bid": "es021"
+      "bid": "es026"
     },
     {
       "kind": "section-faq",
@@ -283,13 +312,13 @@
           "a": "It comes with Fractera together with the service that counts the numbers."
         }
       ],
-      "bid": "es022"
+      "bid": "es027"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
-      "text": "It works as described above, and shaping it for your own business is up to you and the agent that lives inside it.",
-      "bid": "es023"
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "es028"
     }
   ]
 }

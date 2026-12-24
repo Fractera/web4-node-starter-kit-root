@@ -21,11 +21,16 @@ function Why({ w }: { w: StartersHubWords }) {
   return (
     <section data-block="su010" id="why" className={cn(home.sec, home.bgNight)}>
       <div data-block="su011" className={cn(home.inner, s.why)}>
-        <div data-block="su012">
+        <div data-block="su012" className={s.reasons}>
           <H2 data-block="su013" className={cn("font-sans", home.h2)}>{w.why.title}</H2>
-          <p data-block="su014" className={home.goldLine}>{w.why.gold}</p>
-          {w.why.text.map((t) => <P data-block="su015" key={t} className={s.body}>{t}</P>)}
-          <ul data-block="su023" className={s.points}>{w.why.points.map(([lead, rest]) => <li data-block="su024" key={lead}><strong>{lead}</strong> {rest}</li>)}</ul>
+          {w.why.reasons.map(([head, ...lines]) => (
+            <div data-block="su014" key={head} className={s.reason}>
+              <H3 data-block="su015" className={s.reasonName}>{head}</H3>
+              {lines[0].startsWith("• ")
+                ? <ul data-block="su023" className={s.points}>{lines.map((t) => <li data-block="su024" key={t}>{t.slice(2)}</li>)}</ul>
+                : lines.map((t) => <P data-block="su025" key={t} className={s.body}>{t}</P>)}
+            </div>
+          ))}
         </div>
         <nav data-block="su016" aria-labelledby="starters-list">
           <H3 data-block="su017" id="starters-list" className={s.listName}>{w.why.list}</H3>
@@ -49,7 +54,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
           <p data-block="su033" className={s.kicker}><span data-block="su034" aria-hidden className={s.num}>{n}</span>{w.groups[p.group]}</p>
           <H2 data-block="su035" className={cn("font-sans", s.title)}>{t.title}</H2>
           <p data-block="su036" className={home.goldLine}>{t.gold}</p>
-          <P data-block="su037" className={s.body}>{t.text}</P>
+          {t.text.map((x) => <P data-block="su037" key={x} className={s.body}>{x}</P>)}
           <p data-block="su041" className={s.inside}><Bot aria-hidden /><span data-block="su042"><strong>{w.labels.inside}</strong> {quoted(lang, t.ask)}</span></p>
           <div data-block="su038" className={s.ways}>
             <Link data-block="su039" href={partHref(p, lang)} aria-label={`${w.labels.more}: ${t.name}`}>{w.labels.more}<ArrowRight aria-hidden /></Link>

@@ -1,207 +1,257 @@
 {
- "title": "Starters d’agents IA : chaque partie de votre nœud, open source",
- "description": "Tous les starters d’agents IA de Fractera sur une page : QG personnel, noyau, connexion, base, fichiers, mémoire, graphe, réglages, paiements. Et leur code.",
- "keywords": "starters d’agents IA, kit de démarrage pour agents IA, agent IA open source, modèles pour agents IA, starters auto-hébergés, Fractera",
- "hero": {
-  "brand": "Les starters Fractera",
-  "open": "Code ouvert, MIT",
-  "h1": "Starters d’agents IA : les pièces dont votre nœud est fait",
-  "gold": "Dix-sept services open source indépendants, chacun avec un contrat HTTP et un agent.",
-  "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les dix-sept sont ci-dessous : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
-  "facts": [
-   "17 starters",
-   "11 services arrivent d’un coup",
-   "gratuit"
-  ],
-  "get": "Obtenir Fractera",
-  "code": "Code sur GitHub",
-  "note": "La carte est un dessin. La vidéo, la photo, la musique, le trading et la vente qu’on y voit sont des exemples de ce que vous pouvez ajouter vous-même."
- },
- "why": {
-  "title": "Pourquoi le nœud est divisé en 17 starters",
-  "gold": "Une responsabilité par service, un contrat entre les services.",
-  "text": [
-   "Dans un monolithe, chaque nouvelle app porte sa propre connexion, son stockage, sa recherche et ses paiements. Fractera les sort dans des services séparés. Les apps les appellent par HTTP, chacune avec sa propre clé."
-  ],
-  "points": [
-   [
-    "Le code est écrit une seule fois.",
-    "Onze services communs travaillent pour toutes les apps du nœud. La dixième app n’apporte que sa propre logique : connexion, base, recherche et paiements sont déjà là."
-   ],
-   [
-    "Une panne ne se propage pas.",
-    "Chaque service a son propre processus. Celui qui tombe est relancé ou ramené en arrière séparément, et les apps qui ne l’appellent pas continuent."
-   ],
-   [
-    "L’agent est limité à son service.",
-    "Il ne modifie le code que dans son dossier. Les bases, les vecteurs et le graphe sont séparés entre les apps par une clé HMAC-SHA256 : une requête erronée n’abîme que les données d’une seule app."
-   ],
-   [
-    "L’implémentation se remplace.",
-    "Un service n’est lié aux autres que par son contrat HTTP. Le moteur change sans réécrire les apps."
-   ],
-   [
-    "Quatre services sont obligatoires.",
-    "Le noyau tient le registre, la connexion vérifie le visiteur, la base garde les données, le stockage garde les fichiers. Sans eux, le nœud ne fonctionne pas. Les autres s’allument selon les besoins."
-   ],
-   [
-    "L’inactivité ne coûte presque rien.",
-    "Les agents dorment par défaut et ne dépensent aucun jeton. Le nœud a de la place pour mille services ; la vraie limite est la mémoire de l’ordinateur."
-   ]
-  ],
-  "list": "Tous les starters dans l’ordre",
-  "still": "Arrêter l’animation"
- },
- "labels": {
-  "more": "En savoir plus",
-  "code": "Code sur GitHub",
-  "repo": "dépôt",
-  "inside": "Un agent Claude Code vit à l’intérieur. C’est un starter, faites-en le vôtre :"
- },
- "groups": {
-  "yours": "Le premier, le vôtre",
-  "base": "Fondations",
-  "keep": "Stockage",
-  "think": "Mémoire et recherche",
-  "run": "Pilotage",
-  "ready": "Produits finis",
-  "later": "Attendent leur tour",
-  "make": "Pour de nouveaux services"
- },
- "parts": {
-  "hq": {
-   "name": "QG personnel",
-   "title": "QG personnel : un modèle de produit avec agent et Mini App",
-   "gold": "Une app web et une Mini App Telegram avec son propre agent.",
-   "text": "Modèle de produit sur Next.js 16 et React 19 : site public, espace privé avec rôles, gestion de projets, paiements et agent Claude Code. L’agent découpe un message en affaires, chacune avec ses étapes, son délai et son modèle. Chaque nouvelle app du nœud naît de ce modèle. Plusieurs QG sont possibles, et leurs données sont séparées.",
-   "ask": "Ajoute un rapport de chiffre d’affaires que seule la comptabilité peut ouvrir"
+  "title": "Starters d’agents IA : chaque partie de votre nœud, open source",
+  "description": "Tous les starters d’agents IA de Fractera sur une page : QG personnel, noyau, connexion, base, fichiers, mémoire, graphe, réglages, paiements. Et leur code.",
+  "keywords": "starters d’agents IA, kit de démarrage pour agents IA, agent IA open source, modèles pour agents IA, starters auto-hébergés, Fractera",
+  "hero": {
+    "brand": "Les starters Fractera",
+    "open": "Code ouvert, MIT",
+    "h1": "Starters d’agents IA : les pièces dont votre nœud est fait",
+    "gold": "Dix-sept services open source indépendants, chacun avec un contrat HTTP et un agent.",
+    "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les dix-sept sont ci-dessous : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
+    "facts": [
+      "17 starters",
+      "11 services arrivent d’un coup",
+      "gratuit"
+    ],
+    "get": "Obtenir Fractera",
+    "code": "Code sur GitHub",
+    "note": "La carte est un dessin. La vidéo, la photo, la musique, le trading et la vente qu’on y voit sont des exemples de ce que vous pouvez ajouter vous-même."
   },
-  "core": {
-   "name": "Noyau",
-   "title": "Le noyau : l’orchestration des services et des agents",
-   "gold": "Registre, orchestration et contrôle des builds pour tous les services.",
-   "text": "Le noyau attribue le port, l’adresse et la clé, crée de nouveaux services à partir d’un modèle à version fixée, relance ceux qui tombent et achemine les tâches entre agents. Un build du noyau passe 198 contrôles, un seul rouge l’arrête. Pendant son redémarrage, les processus des sites continuent ; les agents s’arrêtent puis reprennent leurs conversations.",
-   "ask": "Ajoute-toi un skill : un résumé des builds échoués chaque matin"
+  "why": {
+    "title": "Pourquoi Fractera repose sur des microservices",
+    "reasons": [
+      [
+        "La condition de départ",
+        "Le code de Fractera est écrit par des agents, et les exigences de chaque propriétaire sont uniques. Les fonctions d’un tel système ne peuvent pas être décrites à l’avance. On peut seulement fixer la manière de l’étendre : un service isolé doté d’un contrat standard."
+      ],
+      [
+        "Pourquoi pas un monolithe",
+        "Pour un agent, le coût d’une modification dépend de la quantité de code qu’il doit lire. Dans un monolithe, cette quantité croît avec le produit, les agents parallèles entrent en conflit dans un même dépôt, et le défaut d’un module arrête tout le processus. La frontière du service lève ces trois contraintes : le contexte de l’agent se limite à un dépôt, les agents travaillent en parallèle, la panne reste dans son processus."
+      ],
+      [
+        "Comment c’est construit",
+        "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un template à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
+      ],
+      [
+        "Pourquoi dix-sept starters",
+        "La couche d’infrastructure est sortie des produits : authentification, SQLite avec un fichier par application, stockage de fichiers, embeddings, recherche vectorielle, graphe LightRAG, mémoire, configuration, paiements. Un nouveau produit la reçoit à sa création et ne contient que la logique métier. L’agent ne génère pas cette couche une seconde fois et n’y dépense aucun token."
+      ],
+      [
+        "Ce que cela apporte",
+        "• Livraison et retour arrière indépendants pour chaque service.",
+        "• Remplacement d’une implémentation sans modifier ses consommateurs, tant que le contrat est respecté.",
+        "• Opérations déterministes dans le code : embeddings et graphe sont calculés en local, llmCalls: 0.",
+        "• Jusqu’à mille services par nœud. Les agents sont arrêtés par défaut et ne consomment ni mémoire ni tokens."
+      ],
+      [
+        "Le prix de ce choix",
+        "L’authentification, la base et les fichiers sont partagés, leur panne touche toutes les applications. Un appel entre services coûte plus cher qu’un appel de fonction. Sur un ordinateur personnel, l’isolation repose sur les clés ; sur un serveur s’y ajoutent des utilisateurs Linux distincts."
+      ]
+    ],
+    "list": "Tous les starters dans l’ordre",
+    "still": "Arrêter l’animation"
   },
-  "auth": {
-   "name": "Connexion",
-   "title": "Connexion : authentification unique et 14 rôles",
-   "gold": "Une connexion pour toutes les apps, sans prix par utilisateur.",
-   "text": "NextAuth 5 et SQLite. Une app transmet le cookie du visiteur et reçoit une personne avec ses rôles, ou 401 ; elle ne contient aucun code de connexion. 14 rôles, invités limités en fréquence, formulaires en 82 langues. L’e-mail avec mot de passe marche tout de suite, Google et la connexion par lien demandent vos clés. Ni récupération de mot de passe ni second facteur pour l’instant.",
-   "ask": "Ajoute un second facteur par TOTP"
+  "labels": {
+    "more": "En savoir plus",
+    "code": "Code sur GitHub",
+    "repo": "dépôt",
+    "inside": "Un agent Claude Code vit à l’intérieur. C’est un starter, faites-en le vôtre :"
   },
-  "data": {
-   "name": "Base de données",
-   "title": "Base SQLite : l’isolation au niveau du fichier",
-   "gold": "Un fichier SQLite par app, SQL par HTTP.",
-   "text": "La clé d’une app est calculée en HMAC-SHA256 et n’ouvre que son fichier. Les commandes qui en sortent (ATTACH, VACUUM INTO) sont refusées avant le moteur. Une requête venue du tunnel public reçoit 404, même avec la bonne clé. Une sauvegarde est une copie du fichier. La limite : SQLite exécute les écritures une par une.",
-   "ask": "Fais une clé en lecture seule et une copie chaque nuit sur le second disque"
+  "groups": {
+    "yours": "Le premier, le vôtre",
+    "base": "Fondations",
+    "keep": "Stockage",
+    "think": "Mémoire et recherche",
+    "run": "Pilotage",
+    "ready": "Produits finis",
+    "later": "Attendent leur tour",
+    "make": "Pour de nouveaux services"
   },
-  "storage": {
-   "name": "Fichiers",
-   "title": "Stockage de fichiers : adresses permanentes et confidentialité",
-   "gold": "Des fichiers jusqu’à 200 Mo, confidentialité et traitement dans un seul service.",
-   "text": "L’adresse d’un fichier ne dépend pas du build d’une app. Le propriétaire est inscrit dans les métadonnées, et un fichier privé répond 404 sans sa clé. Inclus : miniatures et recadrages avec sharp, jeu d’icônes pour un site, découpe vidéo par ffmpeg. Aucun frais de volume ni de trafic. Il existe une seule copie, sur votre disque.",
-   "ask": "Sers les images en WebP et ajoute un filigrane"
+  "parts": {
+    "hq": {
+      "name": "QG personnel",
+      "title": "QG personnel : un modèle de produit avec agent et Mini App",
+      "gold": "Une app web et une Mini App Telegram avec son propre agent.",
+      "text": [
+        "Tout produit commence par les mêmes éléments : site public, partie protégée, rôles, paiements, interface dans Telegram. Quand un agent reconstruit cette couche, les tokens partent dans du code déjà écrit et vérifié. Elle est donc fournie par un template, et le développement commence à la logique métier.",
+        "Le template repose sur Next.js 16 et React 19 et comprend le site, les rôles, la gestion de projets, les paiements, une Mini App et un agent Claude Code. L’agent découpe un message en tâches, chacune avec ses étapes, son échéance et son modèle. Chaque nouvelle application du nœud est créée à partir de ce template, avec des données séparées."
+      ],
+      "ask": "Ajoute un rapport de chiffre d’affaires que seule la comptabilité peut ouvrir"
+    },
+    "core": {
+      "name": "Noyau",
+      "title": "Le noyau : l’orchestration des services et des agents",
+      "gold": "Registre, orchestration et contrôle des builds pour tous les services.",
+      "text": [
+        "Des services indépendants ont besoin d’un point commun : quels services existent, sur quel port, dans quelle version, et à qui confier une tâche. Le noyau remplit cette fonction. La logique des produits reste dans leurs propres services.",
+        "Le noyau attribue le port, l’adresse et la clé, crée les nouveaux services à partir d’un template à version fixée, relance ceux qui ne répondent pas et achemine les tâches entre agents. Un build du noyau est précédé de 198 contrôles, un seul rouge l’arrête. Quand le noyau redémarre, les processus des sites continuent ; les agents s’arrêtent, puis reprennent leurs conversations."
+      ],
+      "ask": "Ajoute-toi un skill : un résumé des builds échoués chaque matin"
+    },
+    "auth": {
+      "name": "Connexion",
+      "title": "Connexion : authentification unique et 14 rôles",
+      "gold": "Une connexion pour toutes les apps, sans prix par utilisateur.",
+      "text": [
+        "Une authentification dans chaque application, c’est autant de copies d’un code critique et autant de bases d’utilisateurs. Dans Fractera, un seul service vérifie la session et les rôles : une vulnérabilité se corrige à un seul endroit, et l’application ne contient aucun code de connexion.",
+        "Le service repose sur NextAuth 5 et SQLite. L’application transmet le cookie du visiteur et reçoit un utilisateur avec ses rôles, ou un 401. Sont prévus 14 rôles, des invités à fréquence limitée et des formulaires en 82 langues. L’e-mail avec mot de passe fonctionne d’emblée ; Google et la connexion par lien se branchent avec vos clés. La limite : ni récupération du mot de passe ni second facteur pour le moment."
+      ],
+      "ask": "Ajoute un second facteur par TOTP"
+    },
+    "data": {
+      "name": "Base de données",
+      "title": "Base SQLite : l’isolation au niveau du fichier",
+      "gold": "Un fichier SQLite par app, SQL par HTTP.",
+      "text": [
+        "Le SQL des applications est écrit par des agents, c’est donc l’architecture, et non une consigne, qui doit limiter les conséquences d’une requête erronée. L’unité d’isolation est le fichier : chaque application a sa propre base SQLite, d’où les tables des autres sont inaccessibles.",
+        "Le SQL est transmis en HTTP. La clé d’une application est calculée en HMAC-SHA256 et n’ouvre que son fichier. Les commandes qui sortent du fichier (ATTACH, VACUUM INTO) sont refusées avant le moteur. Une requête venue du tunnel public reçoit un 404, même avec la bonne clé. Sauvegarder revient à copier le fichier. La limite : SQLite exécute les écritures une par une."
+      ],
+      "ask": "Fais une clé en lecture seule et une copie chaque nuit sur le second disque"
+    },
+    "storage": {
+      "name": "Fichiers",
+      "title": "Stockage de fichiers : adresses permanentes et confidentialité",
+      "gold": "Des fichiers jusqu’à 200 Mo, confidentialité et traitement dans un seul service.",
+      "text": [
+        "Les fichiers vivent plus longtemps que le build d’une application. S’ils se trouvent dans l’application, une mise à jour ou un retour arrière touche aussi le contenu. Un service distinct sépare ces cycles de vie : l’application est reconstruite, l’adresse du fichier ne change pas.",
+        "Le service accepte des fichiers jusqu’à 200 Mo. Le propriétaire est inscrit dans les métadonnées, un fichier privé renvoie un 404 sans sa clé. Le traitement est intégré : vignettes et recadrage avec sharp, jeu d’icônes pour un site, découpe vidéo avec ffmpeg. Ni le volume ni le trafic ne sont facturés. La limite : une seule copie du fichier, sur votre disque."
+      ],
+      "ask": "Sers les images en WebP et ajoute un filigrane"
+    },
+    "embeddings": {
+      "name": "Vecteurs maison",
+      "title": "Embeddings locaux : des vecteurs sans API externe",
+      "gold": "384 nombres par texte en 6 à 25 ms, sans clé d’API.",
+      "text": [
+        "Les vecteurs issus de modèles différents ne sont pas comparables entre eux. Le nœud n’a donc qu’une source de vecteurs pour la recherche, le graphe et la mémoire. Le calcul est local : les textes ne quittent pas la machine et le coût n’augmente pas avec le nombre d’appels.",
+        "Le modèle multilingual MiniLM-L12 tourne sur le processeur avec ONNX Runtime : 384 nombres par texte, de 6 à 25 ms, environ 50 langues, jusqu’à 256 textes par appel. Sous Linux, macOS et Windows, les nombres sont identiques. Le prix : environ 0,8 Go de RAM."
+      ],
+      "ask": "Branche un modèle à 768 dimensions et compare la précision"
+    },
+    "vectors": {
+      "name": "Vecteurs",
+      "title": "Recherche vectorielle : par le sens, sur sqlite-vec",
+      "gold": "Recherche sémantique sur sqlite-vec, avec des collections par app.",
+      "text": [
+        "La recherche par mot exact ne trouve pas une entrée formulée autrement. La recherche sémantique répond à ce besoin, mais un index dans chaque application exigerait à chaque fois un moteur et un modèle. Ici, le moteur est commun et les collections sont séparées.",
+        "L’application envoie du texte, le service obtient lui-même les vecteurs. La recherche avec sqlite-vec reste dans la collection de l’application, le score est un cosinus exact. Si l’index est endommagé, le service effectue un parcours complet et indique la cause au lieu de répondre à vide. La limite : prévu pour des dizaines de milliers d’entrées, non mesuré sur des millions."
+      ],
+      "ask": "Ajoute une recherche hybride : BM25 avec les vecteurs"
+    },
+    "graph": {
+      "name": "Graphe",
+      "title": "Graphe LightRAG : des relations sans appel à un LLM",
+      "gold": "LightRAG sans un seul appel à un modèle de langage.",
+      "text": [
+        "La recherche vectorielle renvoie des textes proches, mais pas les relations entre objets. Ces relations sont conservées dans un graphe, généralement rempli par un modèle de langage, si bien que chaque entrée consomme des tokens. Ici, l’extraction est séparée du stockage : l’agent transmet entités et relations, le moteur n’appelle aucun modèle.",
+        "Le moteur LightRAG n’utilise que des vecteurs locaux, chaque réponse porte llmCalls: 0. Le seuil de similarité a été mesuré sur 21 questions : 12 connues sur 12 trouvées, 9 étrangères sur 9 revenues vides. Le processus vit environ deux secondes par appel et n’occupe pas de mémoire entre deux appels. La limite : un fait isolé ne peut pas encore être supprimé."
+      ],
+      "ask": "Ajoute la modification et la suppression d’un seul fait"
+    },
+    "memory": {
+      "name": "Mémoire",
+      "title": "Mémoire à long terme des agents : quatre stockages, un contrat",
+      "gold": "Une mémoire pour tous les agents : réponse avec date, source et certitude.",
+      "text": [
+        "Le contexte d’un modèle s’arrête avec la session, et relire tout l’historique se paie à chaque fois. La mémoire reporte la dépense sur l’écriture : le modèle analyse un document une seule fois, les réponses sont ensuite composées à partir de faits déjà extraits.",
+        "Une entrée est répartie dans quatre stockages : ligne, vecteur, graphe et fichier d’origine. Une réponse demande au plus un appel au modèle et indique la date, la source et le degré de certitude. Texte, photos, PDF et voix sont acceptés ; les rappels se déclenchent à l’heure, sans modèle. La limite : pendant l’analyse, l’entrée part chez OpenAI ou Anthropic, et elle ne peut pas encore être entièrement effacée de la mémoire."
+      ],
+      "ask": "Lis les pages derrière les liens et garde les faits avec leur source"
+    },
+    "config": {
+      "name": "Réglages",
+      "title": "Réglages des sites : la configuration par signal, sans build",
+      "gold": "La configuration de tous les sites du nœud, sans nouveau build.",
+      "text": [
+        "Le nom, le menu, les langues et les interrupteurs changent plus souvent que le code. Inscrits dans l’application, ils imposent un build et une livraison à chaque modification. Ici, la configuration est séparée du code et s’applique sans build.",
+        "La configuration se compose des ensembles APP, PLATFORM et DESIGN, avec douze interrupteurs et un numéro de version. Un site reçoit un signal et récupère le changement en quelques secondes ; service éteint, il tourne sur sa copie. Les modifications du propriétaire sont conservées à part des valeurs par défaut et survivent aux mises à jour. Les agents lisent les mêmes données par MCP. La limite : ni groupes d’utilisateurs ni déploiement en pourcentage."
+      ],
+      "ask": "Ajoute un historique des versions et le retour à chacune d’elles"
+    },
+    "market": {
+      "name": "Marketplace",
+      "title": "Marketplace : un service prêt plutôt qu’un nouveau développement",
+      "gold": "Chercher un service prêt avant que l’agent n’écrive le sien.",
+      "text": [
+        "Un agent à qui il manque une fonction l’écrit par défaut lui-même. Si ce service existe déjà, ce sont des tokens en trop et du code supplémentaire à maintenir. Le marketplace place la recherche d’une solution prête avant le développement.",
+        "L’agent décrit la tâche avec des mots et reçoit les starters adaptés, avec une raison et un prix. L’achat demande la confirmation d’une personne. Le service est installé une fois sur le nœud et sert toutes les applications, le code reste chez vous. La limite : le catalogue vient d’ouvrir et vend un seul starter, la recherche web avec Exa."
+      ],
+      "ask": "Exige une seconde validation pour les achats de plus de 100 dollars"
+    },
+    "projects": {
+      "name": "Projets",
+      "title": "Projets : la décomposition des tâches et le choix du modèle",
+      "gold": "Un message devient des affaires indépendantes, chacune avec son modèle.",
+      "text": [
+        "Un long dialogue avec un agent mélange les tâches : le contexte grandit et chaque réponse coûte plus cher que la précédente. L’unité de travail est ici une tâche avec son dialogue, son échéance et son modèle.",
+        "L’agent extrait les tâches d’un seul message et attribue à chacune un modèle selon sa complexité : Haiku, Sonnet ou Opus. Les étapes et le résultat restent dans la tâche, les contextes ne se croisent pas. Les actions irréversibles attendent votre confirmation."
+      ],
+      "ask": "Ajoute un tableau d’équipe avec responsables et délais"
+    },
+    "geochron": {
+      "name": "Geochron",
+      "title": "Geochron : la planification par le temps et le trajet",
+      "gold": "Une planification de journée qui compte le temps de trajet.",
+      "text": [
+        "Un calendrier conserve l’heure d’un rendez-vous, mais ne vérifie pas qu’on peut y arriver à temps. Geochron traite le temps et le lieu comme une seule contrainte : le trajet entre les tâches entre dans le calcul.",
+        "Tâches, lieux et personnes sont réunis sur une seule ligne de temps. Geochron calcule le trajet entre les adresses, regroupe les tâches situées sur le même chemin et repère les rendez-vous incompatibles dans le temps. L’ordre peut être modifié à la main."
+      ],
+      "ask": "Calcule les trajets à vélo et en transports publics"
+    },
+    "design": {
+      "name": "Design",
+      "title": "Design : choisir un skill sur son résultat fini",
+      "gold": "Plus de cent skills de design pour Claude Code, chacun avec une page en ligne.",
+      "text": [
+        "Un skill de design ne se juge pas à sa description, le résultat n’apparaît que sur une page terminée. Le catalogue compare les skills sur un contenu identique : la différence entre les pages tient donc au seul design.",
+        "Le catalogue réunit plus de cent skills pour Claude Code, chacun avec une page en ligne pour téléphone et ordinateur. Le skill approuvé transmet au site ses couleurs, ses polices et ses espacements sous forme de tokens, à partir desquels l’agent construit les autres pages. Le catalogue est ouvert et gratuit."
+      ],
+      "ask": "Construis ma page avec ce skill aux couleurs de notre marque"
+    },
+    "stripe": {
+      "name": "Paiements",
+      "title": "Paiements Stripe : les clés dans un seul service",
+      "gold": "Un service garde les clés Stripe, les apps ne les voient jamais.",
+      "text": [
+        "Une clé secrète Stripe dans chaque application multiplie les endroits d’où elle peut fuiter. Ici, un seul service détient les clés, l’application ne reçoit que le lien de paiement et son résultat.",
+        "L’application transmet un montant et un numéro de commande et reçoit un lien Stripe Checkout. Les webhooks sont vérifiés par signature, un événement répété n’est pas enregistré deux fois. L’argent va sur votre compte Stripe, Fractera ne prend pas de commission, les données de carte n’atteignent pas le nœud. La limite : paiements uniques seulement, sans abonnements, Stripe Connect ni calcul des taxes."
+      ],
+      "ask": "Ajoute des abonnements et un reçu par e-mail après le paiement"
+    },
+    "cache": {
+      "name": "Cache rapide",
+      "title": "Cache Redis : le contrat est prêt, le moteur est prévu",
+      "gold": "Le contrat et la place dans le nœud sont prêts, le moteur n’est pas branché.",
+      "text": [
+        "SQLite exécute les écritures une par une, si bien que les petites écritures fréquentes, comme les compteurs de vues, deviennent un goulet d’étranglement. L’architecture leur réserve un service distinct : il cumule les valeurs en mémoire et transmet les totaux à la base par lots.",
+        "Le passeport, le contrat et l’interrupteur existent aujourd’hui. Redis, ou Valkey qui est compatible, n’est pas encore branché ; le service est éteint et n’occupe aucune ressource."
+      ],
+      "slot": [
+        "moteur",
+        "à venir"
+      ],
+      "ask": "Branche Valkey et ouvre des portes pour les compteurs"
+    },
+    "native": {
+      "name": "Modèle",
+      "title": "Modèle de service : la base d’un outil commun",
+      "gold": "Un modèle de service commun : portes, clés, file de travaux et agent.",
+      "text": [
+        "Une fonction dont plusieurs applications ont besoin est placée dans un service commun. Les exigences envers ces services sont les mêmes : vérification de l’appelant, gestion des clés d’autrui, idempotence, file de travaux. Le template les met en œuvre une seule fois.",
+        "L’appelant est identifié par sa clé, pas par le contenu de la requête. Un fournisseur payant est appelé avec la clé de l’application qui a fait la demande. Un travail portant la même clé s’exécute une fois et survit à un redémarrage. Plus de cinquante contrôles précèdent un build. La limite : le template ne fait aucun travail par lui-même. Pour les produits, il en existe un autre, dont est issu le QG personnel."
+      ],
+      "ask": "Construis un générateur de couvertures qui utilise la clé de chaque app"
+    }
   },
-  "embeddings": {
-   "name": "Vecteurs maison",
-   "title": "Embeddings locaux : des vecteurs sans API externe",
-   "gold": "384 nombres par texte en 6 à 25 ms, sans clé d’API.",
-   "text": "Le modèle multilingue MiniLM-L12 tourne en local par ONNX Runtime, sur le processeur, dans une cinquantaine de langues, jusqu’à 256 textes par appel. Une source unique de vecteurs pour la recherche, le graphe et la mémoire rend leurs résultats comparables. Les nombres sont identiques sous Linux, macOS et Windows. Le prix : environ 0,8 Go de mémoire.",
-   "ask": "Branche un modèle à 768 dimensions et compare la précision"
+  "store": {
+    "title": "Les starters du magasin",
+    "gold": "Écrits à part, avec leur prix bien en vue.",
+    "all": "Tous les starters du magasin"
   },
-  "vectors": {
-   "name": "Vecteurs",
-   "title": "Recherche vectorielle : par le sens, sur sqlite-vec",
-   "gold": "Recherche sémantique sur sqlite-vec, avec des collections par app.",
-   "text": "Une app envoie du texte, le service obtient lui-même les vecteurs. La recherche reste dans les collections de l’app et note par cosinus exact. Si l’index est abîmé, le service passe à un parcours complet et donne la raison au lieu de répondre vide. Conçu pour des dizaines de milliers d’enregistrements, non mesuré sur des millions.",
-   "ask": "Ajoute une recherche hybride : BM25 avec les vecteurs"
-  },
-  "graph": {
-   "name": "Graphe",
-   "title": "Graphe LightRAG : des relations sans appel à un LLM",
-   "gold": "LightRAG sans un seul appel à un modèle de langage.",
-   "text": "L’agent remet des entités et des relations toutes prêtes, et le moteur ne calcule que des vecteurs locaux : chaque réponse porte llmCalls: 0. Le seuil de proximité a été mesuré sur 21 questions : 12 connues sur 12 trouvées, 9 étrangères sur 9 revenues vides. Le processus vit environ deux secondes par appel et n’occupe aucune mémoire entre-temps. Un fait isolé ne peut pas encore être supprimé.",
-   "ask": "Ajoute la modification et la suppression d’un seul fait"
-  },
-  "memory": {
-   "name": "Mémoire",
-   "title": "Mémoire à long terme des agents : quatre stockages, un contrat",
-   "gold": "Une mémoire pour tous les agents : réponse avec date, source et certitude.",
-   "text": "Une entrée est répartie dans quatre stockages : ligne, vecteur, graphe et fichier d’origine. Un modèle la lit une fois à l’entrée, et une réponse demande un appel au plus. Elle accepte texte, photos, PDF et voix ; les rappels partent à l’heure, sans modèle. Pour cette lecture, l’entrée va chez OpenAI ou Anthropic. Une entrée isolée ne peut pas encore être oubliée complètement.",
-   "ask": "Lis les pages derrière les liens et garde les faits avec leur source"
-  },
-  "config": {
-   "name": "Réglages",
-   "title": "Réglages des sites : la configuration par signal, sans build",
-   "gold": "La configuration de tous les sites du nœud, sans nouveau build.",
-   "text": "Trois ensembles, APP, PLATFORM et DESIGN, douze interrupteurs et un numéro de version. Un site reçoit un signal et prend le changement en quelques secondes ; service éteint, il tourne sur sa copie. Vos modifications sont gardées à part des valeurs par défaut et survivent aux mises à jour. Les agents lisent les mêmes données par MCP. Ni groupes d’utilisateurs ni déploiement en pourcentage.",
-   "ask": "Ajoute un historique des versions et le retour à chacune d’elles"
-  },
-  "market": {
-   "name": "Marketplace",
-   "title": "Marketplace : un service prêt plutôt qu’un nouveau développement",
-   "gold": "Chercher un service prêt avant que l’agent n’écrive le sien.",
-   "text": "L’agent décrit la tâche avec des mots et reçoit les starters adaptés, avec la raison et le prix. Il ne peut pas acheter sans la confirmation d’une personne. Un service est installé une fois par nœud et sert toutes les apps, et le code reste chez vous. Le catalogue vient d’ouvrir : un starter est en vente, une recherche web sur Exa.",
-   "ask": "Exige une seconde validation pour les achats de plus de 100 dollars"
-  },
-  "projects": {
-   "name": "Projets",
-   "title": "Projets : la décomposition des tâches et le choix du modèle",
-   "gold": "Un message devient des affaires indépendantes, chacune avec son modèle.",
-   "text": "L’agent extrait les affaires du message et attribue à chacune un modèle selon sa difficulté : Haiku, Sonnet ou Opus. Une affaire a ses étapes, son délai, son résultat et une conversation à part, les contextes ne se mélangent donc pas. Les actions irréversibles attendent votre confirmation.",
-   "ask": "Ajoute un tableau d’équipe avec responsables et délais"
-  },
-  "geochron": {
-   "name": "Geochron",
-   "title": "Geochron : la planification par le temps et le trajet",
-   "gold": "Une planification de journée qui compte le temps de trajet.",
-   "text": "Affaires, lieux et personnes sont réunis sur une seule ligne de temps. Geochron calcule la route entre les adresses, regroupe les courses du même trajet et repère les rendez-vous incompatibles. L’ordre se modifie à la main.",
-   "ask": "Calcule les trajets à vélo et en transports publics"
-  },
-  "design": {
-   "name": "Design",
-   "title": "Design : choisir un skill sur son résultat fini",
-   "gold": "Plus de cent skills de design pour Claude Code, chacun avec une page en ligne.",
-   "text": "La même page est construite avec différents skills, pour téléphone et ordinateur. Vous comparez un résultat fini plutôt qu’une description et validez un skill. Ses couleurs, ses polices et ses espacements deviennent les tokens du site, et l’agent construit les autres pages avec. Le catalogue est ouvert et gratuit.",
-   "ask": "Construis ma page avec ce skill aux couleurs de notre marque"
-  },
-  "stripe": {
-   "name": "Paiements",
-   "title": "Paiements Stripe : les clés dans un seul service",
-   "gold": "Un service garde les clés Stripe, les apps ne les voient jamais.",
-   "text": "Une app transmet le montant et le numéro de commande et reçoit un lien Stripe Checkout. Les webhooks sont vérifiés par leur signature, et un événement répété n’est pas inscrit deux fois. L’argent va sur votre compte Stripe, Fractera ne prend aucune commission, et les données de carte n’atteignent pas le nœud. Paiements uniques seulement : ni abonnements, ni Stripe Connect, ni calcul des taxes.",
-   "ask": "Ajoute des abonnements et un reçu par e-mail après le paiement"
-  },
-  "cache": {
-   "name": "Cache rapide",
-   "title": "Cache Redis : le contrat est prêt, le moteur est prévu",
-   "gold": "Le contrat et la place dans le nœud sont prêts, le moteur n’est pas branché.",
-   "text": "Le service est destiné aux compteurs et aux files d’attente : accumuler de petites écritures en mémoire et remettre les totaux à la base par lots. Sont construits aujourd’hui le passeport, le contrat et l’interrupteur. Redis, ou Valkey qui lui est compatible, n’est pas encore branché ; le service est éteint et ne prend aucune ressource.",
-   "slot": [
-    "moteur",
-    "à venir"
-   ],
-   "ask": "Branche Valkey et ouvre des portes pour les compteurs"
-  },
-  "native": {
-   "name": "Modèle",
-   "title": "Modèle de service : la base d’un outil commun",
-   "gold": "Un modèle de service commun : portes, clés, file de travaux et agent.",
-   "text": "L’appelant est reconnu à sa clé et non aux mots de la requête. Un fournisseur payant est appelé avec la clé de l’app qui a demandé. Un travail portant la même clé s’exécute une fois et survit à un redémarrage. Plus de cinquante contrôles passent avant un build. Seul, le modèle ne fait aucun travail ; il en existe un autre pour les sites et les produits, d’où vient le QG personnel.",
-   "ask": "Construis un générateur de couvertures qui utilise la clé de chaque app"
+  "final": {
+    "title": "Commencez par une installation",
+    "text": "Une installation déploie le noyau, le QG personnel et onze services sur votre ordinateur ou votre serveur. Projets, Geochron et Design s’installent depuis leurs propres dépôts.",
+    "get": "Obtenir Fractera",
+    "code": "Code sur GitHub"
   }
- },
- "store": {
-  "title": "Les starters du magasin",
-  "gold": "Écrits à part, avec leur prix bien en vue.",
-  "all": "Tous les starters du magasin"
- },
- "final": {
-  "title": "Commencez par une installation",
-  "text": "Une installation déploie le noyau, le QG personnel et onze services sur votre ordinateur ou votre serveur. Projets, Geochron et Design s’installent depuis leurs propres dépôts.",
-  "get": "Obtenir Fractera",
-  "code": "Code sur GitHub"
- }
 }

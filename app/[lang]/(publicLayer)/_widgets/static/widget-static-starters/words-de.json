@@ -1,207 +1,257 @@
 {
- "title": "KI-Agenten-Starter: jeder Teil deines Knotens, Open Source",
- "description": "Alle KI-Agenten-Starter von Fractera auf einer Seite: Zentrale, Kern, Anmeldung, Datenbank, Dateien, Gedächtnis, Graph, Einstellungen, Zahlungen. Mit Code.",
- "keywords": "KI-Agenten-Starter, Starter-Kit für KI-Agenten, Open-Source-KI-Agent, Vorlagen für KI-Agenten, selbst gehostete Starter, Fractera",
- "hero": {
-  "brand": "Fractera Starter",
-  "open": "Offener Code, MIT",
-  "h1": "KI-Agenten-Starter: die Teile, aus denen dein Knoten besteht",
-  "gold": "Siebzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
-  "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle siebzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
-  "facts": [
-   "17 Starter",
-   "11 Dienste kommen sofort mit",
-   "kostenlos"
-  ],
-  "get": "Fractera holen",
-  "code": "Code auf GitHub",
-  "note": "Die Platine ist gezeichnet. Video, Foto, Musik, Handel und Verkauf darauf sind Beispiele für das, was du selbst ergänzen kannst."
- },
- "why": {
-  "title": "Warum der Knoten in 17 Starter aufgeteilt ist",
-  "gold": "Eine Verantwortung pro Dienst, ein Vertrag zwischen den Diensten.",
-  "text": [
-   "In einem Monolithen bringt jede neue App ihre eigene Anmeldung, ihren Speicher, ihre Suche und ihre Zahlungen mit. Fractera lagert sie in eigene Dienste aus. Apps rufen sie über HTTP auf, jede mit eigenem Schlüssel."
-  ],
-  "points": [
-   [
-    "Der Code wird einmal geschrieben.",
-    "Elf gemeinsame Dienste arbeiten für alle Apps des Knotens. Die zehnte App bringt nur ihre eigene Logik mit: Anmeldung, Datenbank, Suche und Zahlungen sind schon da."
-   ],
-   [
-    "Ein Ausfall bleibt örtlich.",
-    "Jeder Dienst hat seinen eigenen Prozess. Ein ausgefallener wird einzeln neu gestartet oder zurückgesetzt, und Apps, die ihn nicht aufrufen, laufen weiter."
-   ],
-   [
-    "Ein Agent ist auf seinen Dienst begrenzt.",
-    "Er ändert Code nur in seinem eigenen Ordner. Datenbanken, Vektoren und Graph sind zwischen den Apps durch einen HMAC-SHA256-Schlüssel getrennt, eine falsche Abfrage beschädigt also nur die Daten einer App."
-   ],
-   [
-    "Eine Implementierung lässt sich ersetzen.",
-    "Ein Dienst ist mit den anderen nur über seinen HTTP-Vertrag verbunden. Der Motor wechselt, ohne dass Apps umgeschrieben werden."
-   ],
-   [
-    "Vier Dienste sind Pflicht.",
-    "Der Kern führt das Register, die Anmeldung prüft den Besucher, die Datenbank hält die Datensätze, der Dateispeicher die Dateien. Ohne sie läuft der Knoten nicht. Die übrigen schaltest du nach Bedarf ein."
-   ],
-   [
-    "Leerlauf kostet fast nichts.",
-    "Agenten schlafen standardmäßig und verbrauchen keine Tokens. Der Knoten hat Platz für tausend Dienste, die tatsächliche Grenze setzt der Arbeitsspeicher des Computers."
-   ]
-  ],
-  "list": "Alle Starter der Reihe nach",
-  "still": "Animation anhalten"
- },
- "labels": {
-  "more": "Mehr erfahren",
-  "code": "Code auf GitHub",
-  "repo": "Repository",
-  "inside": "Im Inneren lebt ein Agent mit Claude Code. Es ist ein Starter, mach ihn zu deinem:"
- },
- "groups": {
-  "yours": "Dein erster",
-  "base": "Fundament",
-  "keep": "Speicher",
-  "think": "Gedächtnis und Suche",
-  "run": "Steuerung",
-  "ready": "Fertige Produkte",
-  "later": "Warten auf ihren Einsatz",
-  "make": "Für neue Dienste"
- },
- "parts": {
-  "hq": {
-   "name": "Persönliche Zentrale",
-   "title": "Persönliche Zentrale: Produktvorlage mit Agent und Mini App",
-   "gold": "Eine Web-App und eine Telegram Mini App mit eigenem Agenten.",
-   "text": "Produktvorlage auf Next.js 16 und React 19: öffentliche Website, geschützter Bereich mit Rollen, Projektverwaltung, Zahlungen und ein Agent mit Claude Code. Der Agent zerlegt eine Nachricht in Aufgaben mit eigenen Schritten, Fristen und Modellen. Jede weitere App des Knotens entsteht aus dieser Vorlage. Mehrere Zentralen sind möglich, ihre Daten sind getrennt.",
-   "ask": "Füge einen Umsatzbericht hinzu, den nur die Buchhaltung öffnen kann"
+  "title": "KI-Agenten-Starter: jeder Teil deines Knotens, Open Source",
+  "description": "Alle KI-Agenten-Starter von Fractera auf einer Seite: Zentrale, Kern, Anmeldung, Datenbank, Dateien, Gedächtnis, Graph, Einstellungen, Zahlungen. Mit Code.",
+  "keywords": "KI-Agenten-Starter, Starter-Kit für KI-Agenten, Open-Source-KI-Agent, Vorlagen für KI-Agenten, selbst gehostete Starter, Fractera",
+  "hero": {
+    "brand": "Fractera Starter",
+    "open": "Offener Code, MIT",
+    "h1": "KI-Agenten-Starter: die Teile, aus denen dein Knoten besteht",
+    "gold": "Siebzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
+    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle siebzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
+    "facts": [
+      "17 Starter",
+      "11 Dienste kommen sofort mit",
+      "kostenlos"
+    ],
+    "get": "Fractera holen",
+    "code": "Code auf GitHub",
+    "note": "Die Platine ist gezeichnet. Video, Foto, Musik, Handel und Verkauf darauf sind Beispiele für das, was du selbst ergänzen kannst."
   },
-  "core": {
-   "name": "Kern",
-   "title": "Der Kern: Orchestrierung von Diensten und Agenten",
-   "gold": "Register, Orchestrierung und Build-Kontrolle für alle Dienste.",
-   "text": "Der Kern vergibt Port, Adresse und Schlüssel, erzeugt neue Dienste aus einer Vorlage mit fester Version, startet ausgefallene neu und leitet Aufträge zwischen Agenten weiter. Ein Build des Kerns durchläuft 198 Prüfungen, eine rote hält ihn an. Startet der Kern neu, laufen die Prozesse der Websites weiter; die Agenten halten an und kehren in ihre Gespräche zurück.",
-   "ask": "Füge dir einen Skill hinzu: jeden Morgen eine Übersicht fehlgeschlagener Builds"
+  "why": {
+    "title": "Warum Fractera auf Microservices aufbaut",
+    "reasons": [
+      [
+        "Die Ausgangsbedingung",
+        "Den Code in Fractera schreiben Agenten, und die Anforderungen jedes Betreibers sind einzigartig. Der Funktionsumfang eines solchen Systems lässt sich nicht im Voraus beschreiben. Festlegen lässt sich nur, wie es erweitert wird: durch einen isolierten Dienst mit standardisiertem Vertrag."
+      ],
+      [
+        "Warum kein Monolith",
+        "Was eine Änderung einen Agenten kostet, bestimmt die Menge an Code, die er lesen muss. Im Monolithen wächst diese Menge mit dem Produkt, parallele Agenten geraten in einem Repository in Konflikt, und ein Defekt in einem Modul hält den ganzen Prozess an. Die Dienstgrenze hebt alle drei Einschränkungen auf: Der Kontext des Agenten ist auf ein Repository begrenzt, Agenten arbeiten parallel, ein Ausfall bleibt im Prozess."
+      ],
+      [
+        "Wie es aufgebaut ist",
+        "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
+      ],
+      [
+        "Wozu siebzehn Starter",
+        "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
+      ],
+      [
+        "Was das bringt",
+        "• Unabhängiges Release und Rollback für jeden Dienst.",
+        "• Austausch einer Implementierung ohne Änderung bei den Abnehmern, solange der Vertrag bestehen bleibt.",
+        "• Deterministische Operationen im Code: Embeddings und Graph werden lokal berechnet, llmCalls: 0.",
+        "• Bis zu tausend Dienste pro Knoten. Agenten sind standardmäßig gestoppt und verbrauchen weder Speicher noch Tokens."
+      ],
+      [
+        "Der Preis der Entscheidung",
+        "Anmeldung, Datenbank und Dateien sind gemeinsam, ihr Ausfall trifft alle Apps. Ein Aufruf zwischen Diensten ist teurer als ein Funktionsaufruf. Auf dem Heimcomputer beruht die Isolation auf Schlüsseln, auf dem Server kommen getrennte Linux-Benutzer hinzu."
+      ]
+    ],
+    "list": "Alle Starter der Reihe nach",
+    "still": "Animation anhalten"
   },
-  "auth": {
-   "name": "Anmeldung",
-   "title": "Anmeldung: Single Sign-on und 14 Rollen",
-   "gold": "Eine Anmeldung für alle Apps, ohne Preis pro Nutzer.",
-   "text": "NextAuth 5 und SQLite. Eine App übergibt das Cookie des Besuchers und bekommt eine Person mit Rollen oder 401, sie selbst enthält keinen Login-Code. 14 Rollen, Gäste mit Ratenbegrenzung, Formulare in 82 Sprachen. E-Mail mit Passwort läuft sofort, Google und Anmeldung per Link brauchen deine Schlüssel. Passwort-Reset und zweiter Faktor fehlen noch.",
-   "ask": "Füge einen zweiten Faktor per TOTP hinzu"
+  "labels": {
+    "more": "Mehr erfahren",
+    "code": "Code auf GitHub",
+    "repo": "Repository",
+    "inside": "Im Inneren lebt ein Agent mit Claude Code. Es ist ein Starter, mach ihn zu deinem:"
   },
-  "data": {
-   "name": "Datenbank",
-   "title": "SQLite-Datenbank: Isolation auf Dateiebene",
-   "gold": "Eine eigene SQLite-Datei pro App, SQL über HTTP.",
-   "text": "Der Schlüssel einer App wird als HMAC-SHA256 berechnet und öffnet nur ihre Datei. Befehle, die aus der Datei hinausführen (ATTACH, VACUUM INTO), werden vor dem Motor abgelehnt. Anfragen aus dem öffentlichen Tunnel bekommen 404, auch mit richtigem Schlüssel. Eine Sicherung ist eine Kopie der Datei. Die Grenze: SQLite schreibt nacheinander.",
-   "ask": "Mach einen Nur-Lese-Schlüssel und eine nächtliche Kopie auf die zweite Festplatte"
+  "groups": {
+    "yours": "Dein erster",
+    "base": "Fundament",
+    "keep": "Speicher",
+    "think": "Gedächtnis und Suche",
+    "run": "Steuerung",
+    "ready": "Fertige Produkte",
+    "later": "Warten auf ihren Einsatz",
+    "make": "Für neue Dienste"
   },
-  "storage": {
-   "name": "Dateien",
-   "title": "Dateispeicher: feste Adressen und Zugriffsschutz",
-   "gold": "Dateien bis 200 MB, Zugriffsschutz und Verarbeitung in einem Dienst.",
-   "text": "Die Adresse einer Datei hängt nicht vom Build einer App ab. Der Besitzer steht in den Metadaten, eine private Datei antwortet ohne seinen Schlüssel mit 404. Enthalten sind Vorschaubilder und Zuschnitt mit sharp, ein Icon-Satz für eine Website und Videokürzung über ffmpeg. Keine Gebühr für Volumen oder Datenverkehr. Es gibt eine Kopie, auf deiner Festplatte.",
-   "ask": "Liefere Bilder als WebP aus und setze ein Wasserzeichen"
+  "parts": {
+    "hq": {
+      "name": "Persönliche Zentrale",
+      "title": "Persönliche Zentrale: Produktvorlage mit Agent und Mini App",
+      "gold": "Eine Web-App und eine Telegram Mini App mit eigenem Agenten.",
+      "text": [
+        "Jedes Produkt beginnt mit demselben Umfang: öffentliche Website, geschützter Bereich, Rollen, Zahlungen, Oberfläche in Telegram. Baut ein Agent diese Schicht erneut, fließen Tokens in Code, der bereits geschrieben und geprüft ist. Deshalb liegt sie in einer Vorlage, und die Entwicklung beginnt bei der Geschäftslogik.",
+        "Die Vorlage basiert auf Next.js 16 und React 19 und enthält Website, Rollen, Projektverwaltung, Zahlungen, Mini App und einen Agenten mit Claude Code. Der Agent zerlegt eine Nachricht in Aufgaben mit eigenen Schritten, Fristen und Modellen. Jede weitere App des Knotens entsteht aus dieser Vorlage, die Daten der Apps sind getrennt."
+      ],
+      "ask": "Füge einen Umsatzbericht hinzu, den nur die Buchhaltung öffnen kann"
+    },
+    "core": {
+      "name": "Kern",
+      "title": "Der Kern: Orchestrierung von Diensten und Agenten",
+      "gold": "Register, Orchestrierung und Build-Kontrolle für alle Dienste.",
+      "text": [
+        "Unabhängige Dienste brauchen einen gemeinsamen Punkt: welche Dienste existieren, auf welchem Port, in welcher Version und wer einen Auftrag erhält. Diese Funktion übernimmt der Kern. Die Logik der Produkte bleibt in deren eigenen Diensten.",
+        "Der Kern vergibt Port, Adresse und Schlüssel, erzeugt neue Dienste aus einer Vorlage mit fester Version, startet nicht antwortende neu und leitet Aufträge zwischen Agenten weiter. Einem Build des Kerns gehen 198 Prüfungen voraus, eine rote hält ihn an. Beim Neustart des Kerns laufen die Prozesse der Websites weiter, die Agenten halten an und kehren danach in ihre Gespräche zurück."
+      ],
+      "ask": "Füge dir einen Skill hinzu: jeden Morgen eine Übersicht fehlgeschlagener Builds"
+    },
+    "auth": {
+      "name": "Anmeldung",
+      "title": "Anmeldung: Single Sign-on und 14 Rollen",
+      "gold": "Eine Anmeldung für alle Apps, ohne Preis pro Nutzer.",
+      "text": [
+        "Anmeldung in jeder einzelnen App bedeutet ebenso viele Kopien kritischen Codes und ebenso viele Benutzerdatenbanken. In Fractera prüft ein Dienst Sitzung und Rollen: Eine Schwachstelle wird an einer Stelle behoben, die App selbst enthält keinen Login-Code.",
+        "Der Dienst basiert auf NextAuth 5 und SQLite. Eine App übergibt das Cookie des Besuchers und erhält einen Benutzer mit Rollen oder 401. Vorgesehen sind 14 Rollen, Gäste mit Ratenbegrenzung und Formulare in 82 Sprachen. E-Mail mit Passwort funktioniert sofort, Google und Anmeldung per Link werden mit deinen Schlüsseln verbunden. Die Grenze: Passwort-Wiederherstellung und zweiter Faktor fehlen noch."
+      ],
+      "ask": "Füge einen zweiten Faktor per TOTP hinzu"
+    },
+    "data": {
+      "name": "Datenbank",
+      "title": "SQLite-Datenbank: Isolation auf Dateiebene",
+      "gold": "Eine eigene SQLite-Datei pro App, SQL über HTTP.",
+      "text": [
+        "SQL für die Apps schreiben Agenten, deshalb muss die Architektur die Folgen einer fehlerhaften Abfrage begrenzen und nicht eine Anweisung. Die Einheit der Isolation ist die Datei: Jede App hat ihre eigene SQLite-Datenbank, Tabellen anderer Apps sind von dort nicht erreichbar.",
+        "SQL wird per HTTP übertragen. Der Schlüssel einer App wird mit HMAC-SHA256 berechnet und öffnet nur ihre Datei. Befehle, die aus der Datei hinausführen (ATTACH, VACUUM INTO), werden vor der Engine abgelehnt. Eine Anfrage aus dem öffentlichen Tunnel erhält 404, auch mit gültigem Schlüssel. Eine Sicherung ist eine Kopie der Datei. Die Grenze: SQLite führt Schreibvorgänge nacheinander aus."
+      ],
+      "ask": "Mach einen Nur-Lese-Schlüssel und eine nächtliche Kopie auf die zweite Festplatte"
+    },
+    "storage": {
+      "name": "Dateien",
+      "title": "Dateispeicher: feste Adressen und Zugriffsschutz",
+      "gold": "Dateien bis 200 MB, Zugriffsschutz und Verarbeitung in einem Dienst.",
+      "text": [
+        "Dateien leben länger als der Build einer App. Liegen sie in der App, betreffen Update und Rollback auch die Inhalte. Ein eigener Dienst trennt diese Lebenszyklen: Die App wird neu gebaut, die Adresse der Datei bleibt gleich.",
+        "Der Dienst nimmt Dateien bis 200 MB an. Der Eigentümer steht in den Metadaten, eine private Datei liefert ohne seinen Schlüssel 404. Die Verarbeitung ist eingebaut: Vorschaubilder und Zuschnitt mit sharp, Icon-Satz für eine Website, Videoschnitt mit ffmpeg. Volumen und Traffic kosten nichts. Die Grenze: Es gibt eine Kopie der Datei, auf deiner Festplatte."
+      ],
+      "ask": "Liefere Bilder als WebP aus und setze ein Wasserzeichen"
+    },
+    "embeddings": {
+      "name": "Eigene Vektoren",
+      "title": "Lokale Embeddings: Vektoren ohne externe API",
+      "gold": "384 Zahlen pro Text in 6 bis 25 ms, ohne API-Schlüssel.",
+      "text": [
+        "Vektoren aus verschiedenen Modellen sind nicht miteinander vergleichbar. Deshalb gibt es auf dem Knoten eine einzige Quelle für Suche, Graph und Gedächtnis. Gerechnet wird lokal: Texte verlassen die Maschine nicht, und die Kosten wachsen nicht mit der Zahl der Aufrufe.",
+        "Das Modell multilingual MiniLM-L12 läuft über ONNX Runtime auf dem Prozessor: 384 Zahlen pro Text, 6 bis 25 ms, etwa 50 Sprachen, bis zu 256 Texte pro Aufruf. Unter Linux, macOS und Windows sind die Zahlen identisch. Der Preis: etwa 0,8 GB Arbeitsspeicher."
+      ],
+      "ask": "Binde ein Modell mit 768 Dimensionen ein und vergleiche die Genauigkeit"
+    },
+    "vectors": {
+      "name": "Vektoren",
+      "title": "Vektorsuche: Suche nach Bedeutung mit sqlite-vec",
+      "gold": "Semantische Suche auf sqlite-vec, mit Sammlungen pro App.",
+      "text": [
+        "Die Suche nach dem exakten Wort übersieht einen anders formulierten Eintrag. Semantische Suche löst das, doch ein eigener Index in jeder App würde eine eigene Engine und ein eigenes Modell verlangen. Hier ist die Engine gemeinsam, die Sammlungen sind getrennt.",
+        "Die App sendet Text, die Vektoren holt der Dienst selbst. Die Suche mit sqlite-vec läuft nur in der Sammlung der App, bewertet wird mit dem exakten Kosinus. Ist der Index beschädigt, führt der Dienst einen vollständigen Durchlauf aus und nennt den Grund, statt leer zu antworten. Die Grenze: ausgelegt auf Zehntausende Einträge, mit Millionen nicht gemessen."
+      ],
+      "ask": "Füge hybride Suche hinzu: BM25 zusammen mit Vektoren"
+    },
+    "graph": {
+      "name": "Graph",
+      "title": "LightRAG-Graph: Beziehungen ohne LLM-Aufrufe",
+      "gold": "LightRAG ohne einen einzigen Aufruf eines Sprachmodells.",
+      "text": [
+        "Vektorsuche liefert ähnlichen Text, aber keine Beziehungen zwischen Objekten. Beziehungen hält ein Graph, und den füllt üblicherweise ein Sprachmodell, sodass jeder Eintrag Tokens verbraucht. Hier ist die Extraktion vom Speichern getrennt: Entitäten und Beziehungen übergibt der Agent, die Engine ruft kein Modell auf.",
+        "Die LightRAG-Engine nutzt nur lokale Vektoren, jede Antwort enthält llmCalls: 0. Der Ähnlichkeitsschwellenwert wurde an 21 Fragen gemessen: 12 von 12 bekannten gefunden, 9 von 9 fremden leer beantwortet. Der Prozess lebt etwa zwei Sekunden pro Aufruf und belegt dazwischen keinen Speicher. Die Grenze: Einen einzelnen Fakt kann man noch nicht löschen."
+      ],
+      "ask": "Füge das Ändern und Löschen einzelner Fakten hinzu"
+    },
+    "memory": {
+      "name": "Gedächtnis",
+      "title": "Langzeitgedächtnis der Agenten: vier Speicher, ein Vertrag",
+      "gold": "Ein Gedächtnis für alle Agenten: Antwort mit Datum, Quelle und Sicherheit.",
+      "text": [
+        "Der Kontext eines Modells endet mit der Sitzung, und das erneute Lesen der ganzen Historie kostet jedes Mal. Das Gedächtnis verlagert den Aufwand auf den Moment des Speicherns: Das Modell zerlegt ein Dokument einmal, danach entstehen Antworten aus fertigen Fakten.",
+        "Ein Eintrag wird auf vier Speicher verteilt: Zeile, Vektor, Graph und Originaldatei. Eine Antwort braucht höchstens einen Modellaufruf und nennt Datum, Quelle und Grad der Sicherheit. Angenommen werden Text, Fotos, PDF und Sprache, Erinnerungen laufen nach der Uhr ohne Modell. Die Grenze: Während der Zerlegung geht der Eintrag an OpenAI oder Anthropic, und vollständig aus dem Gedächtnis löschen lässt er sich noch nicht."
+      ],
+      "ask": "Lies die Seiten hinter Links und bewahre die Fakten mit Quelle auf"
+    },
+    "config": {
+      "name": "Einstellungen",
+      "title": "Website-Einstellungen: Konfiguration per Signal, ohne Build",
+      "gold": "Konfiguration aller Websites des Knotens ohne neuen Build.",
+      "text": [
+        "Name, Menü, Sprachen und Schalter ändern sich häufiger als der Code. Stehen sie in der App selbst, verlangt jede Änderung einen Build und ein Release. Hier ist die Konfiguration vom Code getrennt und wird ohne Build übernommen.",
+        "Die Konfiguration besteht aus den Sätzen APP, PLATFORM und DESIGN mit zwölf Schaltern und einer Versionsnummer. Eine Website erhält ein Signal und holt die Änderung innerhalb weniger Sekunden, bei ausgeschaltetem Dienst arbeitet sie mit ihrer Kopie. Änderungen des Betreibers liegen getrennt von den Standardwerten und überstehen Updates. Agenten lesen dieselben Daten über MCP. Die Grenze: keine Benutzergruppen und kein prozentualer Rollout."
+      ],
+      "ask": "Füge eine Versionshistorie und das Zurücksetzen auf jede Version hinzu"
+    },
+    "market": {
+      "name": "Marktplatz",
+      "title": "Marktplatz: fertiger Dienst statt neuer Entwicklung",
+      "gold": "Die Suche nach einem fertigen Dienst, bevor der Agent selbst schreibt.",
+      "text": [
+        "Ein Agent, dem eine Funktion fehlt, schreibt sie standardmäßig selbst. Gibt es einen solchen Dienst schon, sind das überflüssige Tokens und zusätzlicher Code in der Wartung. Der Marktplatz stellt die Suche nach einer fertigen Lösung vor die Entwicklung.",
+        "Der Agent beschreibt die Aufgabe in Worten und erhält passende Starter mit Begründung und Preis. Ein Kauf erfordert die Bestätigung eines Menschen. Der Dienst wird einmal auf dem Knoten installiert und steht allen Apps offen, der Code bleibt bei dir. Die Grenze: Der Katalog ist gerade erst geöffnet und verkauft einen Starter, die Websuche mit Exa."
+      ],
+      "ask": "Verlange eine zweite Freigabe für Käufe über 100 Dollar"
+    },
+    "projects": {
+      "name": "Projekte",
+      "title": "Projekte: Aufgaben zerlegen und das Modell wählen",
+      "gold": "Aus einer Nachricht werden unabhängige Aufgaben mit passendem Modell.",
+      "text": [
+        "Ein langer Dialog mit einem Agenten vermischt Aufgaben: Der Kontext wächst, und jede weitere Antwort wird teurer. Die Arbeitseinheit ist hier eine Aufgabe mit eigenem Dialog, eigener Frist und eigenem Modell.",
+        "Der Agent löst die Aufgaben aus einer Nachricht heraus und weist jeder nach Komplexität ein Modell zu: Haiku, Sonnet oder Opus. Schritte und Ergebnis bleiben in der Aufgabe, die Kontexte überschneiden sich nicht. Unumkehrbare Aktionen warten auf deine Bestätigung."
+      ],
+      "ask": "Füge eine Teamtafel mit Zuständigen und Fristen hinzu"
+    },
+    "geochron": {
+      "name": "Geochron",
+      "title": "Geochron: Planung nach Zeit und Route",
+      "gold": "Tagesplanung, die die Fahrzeit einrechnet.",
+      "text": [
+        "Ein Kalender speichert die Uhrzeit eines Termins, prüft aber nicht, ob er erreichbar ist. Geochron behandelt Zeit und Ort als eine gemeinsame Bedingung: Der Weg zwischen den Aufgaben geht in die Berechnung ein.",
+        "Aufgaben, Orte und Personen laufen in einer Zeitachse zusammen. Geochron berechnet die Wege zwischen Adressen, fasst Aufgaben auf derselben Strecke zusammen und findet Termine, die zeitlich unvereinbar sind. Die Reihenfolge lässt sich von Hand ändern."
+      ],
+      "ask": "Berechne Routen für Fahrrad und öffentlichen Verkehr"
+    },
+    "design": {
+      "name": "Design",
+      "title": "Design: einen Skill am fertigen Ergebnis auswählen",
+      "gold": "Mehr als hundert Design-Skills für Claude Code, jeder mit einer Live-Seite.",
+      "text": [
+        "Einen Design-Skill kann man nicht nach seiner Beschreibung beurteilen, das Ergebnis zeigt sich erst auf der fertigen Seite. Der Katalog vergleicht Skills mit identischem Inhalt, der Unterschied zwischen den Seiten liegt also allein im Design.",
+        "Der Katalog enthält mehr als hundert Skills für Claude Code, jeder mit einer Live-Seite für Telefon und Computer. Ein freigegebener Skill übergibt der Website Farben, Schriften und Abstände als Tokens, nach denen der Agent die übrigen Seiten baut. Der Katalog ist offen und kostenlos."
+      ],
+      "ask": "Bau meine Seite mit diesem Skill in unseren Markenfarben"
+    },
+    "stripe": {
+      "name": "Zahlungen",
+      "title": "Stripe-Zahlungen: die Schlüssel in einem Dienst",
+      "gold": "Ein Dienst hält die Stripe-Schlüssel, die Apps sehen sie nie.",
+      "text": [
+        "Ein geheimer Stripe-Schlüssel in jeder App vervielfacht die Stellen, an denen er nach außen gelangen kann. Hier hält ein Dienst die Schlüssel, die App erhält nur den Zahlungslink und das Ergebnis.",
+        "Die App übergibt Betrag und Bestellnummer und erhält einen Link zu Stripe Checkout. Webhooks werden anhand der Signatur geprüft, ein wiederholtes Ereignis wird nicht doppelt erfasst. Das Geld geht auf dein Stripe-Konto, Fractera nimmt keine Provision, Kartendaten erreichen den Knoten nicht. Die Grenze: nur Einmalzahlungen, ohne Abonnements, Stripe Connect und Steuerberechnung."
+      ],
+      "ask": "Füge Abos und einen Beleg per E-Mail nach der Zahlung hinzu"
+    },
+    "cache": {
+      "name": "Schneller Cache",
+      "title": "Redis-Cache: Vertrag fertig, Motor geplant",
+      "gold": "Vertrag und Platz im Knoten sind fertig, der Motor ist nicht angeschlossen.",
+      "text": [
+        "SQLite führt Schreibvorgänge nacheinander aus, deshalb werden häufige kleine Schreibvorgänge, etwa Aufrufzähler, zum Engpass. Dafür sieht die Architektur einen eigenen Dienst vor: Er sammelt Werte im Arbeitsspeicher und gibt die Summen gebündelt an die Datenbank weiter.",
+        "Heute existieren Pass, Vertrag und Schalter. Redis oder das kompatible Valkey ist noch nicht angebunden, der Dienst ist ausgeschaltet und belegt keine Ressourcen."
+      ],
+      "slot": [
+        "Motor",
+        "folgt"
+      ],
+      "ask": "Binde Valkey ein und öffne Türen für Zähler"
+    },
+    "native": {
+      "name": "Vorlage",
+      "title": "Dienst-Vorlage: Grundlage für ein gemeinsames Werkzeug",
+      "gold": "Vorlage für einen gemeinsamen Dienst: Türen, Schlüssel, Auftragswarteschlange und Agent.",
+      "text": [
+        "Eine Funktion, die mehrere Apps brauchen, wird in einen gemeinsamen Dienst ausgelagert. Die Anforderungen an solche Dienste sind gleich: Prüfung des Aufrufers, Umgang mit fremden Schlüsseln, Idempotenz, Auftragswarteschlange. Die Vorlage setzt sie einmal um.",
+        "Der Aufrufer wird an seinem Schlüssel erkannt, nicht am Inhalt der Anfrage. Ein kostenpflichtiger Anbieter wird mit dem Schlüssel der App aufgerufen, die angefragt hat. Ein Auftrag mit demselben Schlüssel läuft einmal und übersteht einen Neustart. Einem Build gehen mehr als fünfzig Prüfungen voraus. Die Grenze: Die Vorlage selbst leistet keine Arbeit. Für Produkte gibt es eine andere, aus ihr entsteht die Persönliche Zentrale."
+      ],
+      "ask": "Bau einen Generator für Titelbilder, der den Schlüssel jeder App nutzt"
+    }
   },
-  "embeddings": {
-   "name": "Eigene Vektoren",
-   "title": "Lokale Embeddings: Vektoren ohne externe API",
-   "gold": "384 Zahlen pro Text in 6 bis 25 ms, ohne API-Schlüssel.",
-   "text": "Das mehrsprachige Modell MiniLM-L12 läuft lokal über ONNX Runtime auf dem Prozessor, in rund 50 Sprachen, mit bis zu 256 Texten pro Aufruf. Eine Quelle der Vektoren für Suche, Graph und Gedächtnis macht deren Ergebnisse vergleichbar. Die Zahlen stimmen unter Linux, macOS und Windows überein. Der Preis: etwa 0,8 GB Arbeitsspeicher.",
-   "ask": "Binde ein Modell mit 768 Dimensionen ein und vergleiche die Genauigkeit"
+  "store": {
+    "title": "Starter aus dem Laden",
+    "gold": "Einzeln geschrieben, mit offenem Preis.",
+    "all": "Alle Starter des Ladens"
   },
-  "vectors": {
-   "name": "Vektoren",
-   "title": "Vektorsuche: Suche nach Bedeutung mit sqlite-vec",
-   "gold": "Semantische Suche auf sqlite-vec, mit Sammlungen pro App.",
-   "text": "Eine App schickt Text, die Vektoren holt sich der Dienst selbst. Gesucht wird nur in den Sammlungen der App, bewertet mit exaktem Kosinus. Ist der Index beschädigt, wechselt der Dienst zum vollen Durchlauf und nennt den Grund, statt leer zu antworten. Ausgelegt auf Zehntausende Datensätze, mit Millionen nicht gemessen.",
-   "ask": "Füge hybride Suche hinzu: BM25 zusammen mit Vektoren"
-  },
-  "graph": {
-   "name": "Graph",
-   "title": "LightRAG-Graph: Beziehungen ohne LLM-Aufrufe",
-   "gold": "LightRAG ohne einen einzigen Aufruf eines Sprachmodells.",
-   "text": "Der Agent übergibt fertige Entitäten und Beziehungen, der Motor berechnet nur lokale Vektoren: In jeder Antwort steht llmCalls: 0. Die Schwelle der Nähe wurde an 21 Fragen gemessen: 12 von 12 bekannten gefunden, 9 von 9 fremden leer beantwortet. Der Prozess lebt etwa zwei Sekunden pro Aufruf und belegt dazwischen keinen Speicher. Ein einzelner Fakt lässt sich noch nicht löschen.",
-   "ask": "Füge das Ändern und Löschen einzelner Fakten hinzu"
-  },
-  "memory": {
-   "name": "Gedächtnis",
-   "title": "Langzeitgedächtnis der Agenten: vier Speicher, ein Vertrag",
-   "gold": "Ein Gedächtnis für alle Agenten: Antwort mit Datum, Quelle und Sicherheit.",
-   "text": "Ein Eintrag wird auf vier Speicher verteilt: Zeile, Vektor, Graph und Originaldatei. Ein Modell liest ihn einmal beim Eingang, eine Antwort braucht höchstens einen Aufruf. Angenommen werden Text, Fotos, PDFs und Sprache, Erinnerungen laufen nach der Uhr ohne Modell. Für das Lesen geht ein Eintrag an OpenAI oder Anthropic. Ein einzelner Eintrag lässt sich noch nicht vollständig vergessen.",
-   "ask": "Lies die Seiten hinter Links und bewahre die Fakten mit Quelle auf"
-  },
-  "config": {
-   "name": "Einstellungen",
-   "title": "Website-Einstellungen: Konfiguration per Signal, ohne Build",
-   "gold": "Konfiguration aller Websites des Knotens ohne neuen Build.",
-   "text": "Drei Sätze, APP, PLATFORM und DESIGN, zwölf Schalter und eine Versionsnummer. Eine Website bekommt ein Signal und übernimmt die Änderung in Sekunden, bei ausgeschaltetem Dienst läuft sie mit ihrer Kopie. Deine Änderungen liegen getrennt von den Standardwerten und überstehen Updates. Agenten lesen dieselben Daten über MCP. Nutzergruppen und prozentuale Ausrollung gibt es nicht.",
-   "ask": "Füge eine Versionshistorie und das Zurücksetzen auf jede Version hinzu"
-  },
-  "market": {
-   "name": "Marktplatz",
-   "title": "Marktplatz: fertiger Dienst statt neuer Entwicklung",
-   "gold": "Die Suche nach einem fertigen Dienst, bevor der Agent selbst schreibt.",
-   "text": "Der Agent beschreibt die Aufgabe in Worten und bekommt passende Starter mit Begründung und Preis. Ohne Bestätigung eines Menschen kann er nicht kaufen. Ein Dienst wird einmal pro Knoten installiert und dient allen Apps, der Code bleibt bei dir. Der Katalog hat gerade eröffnet: Ein Starter ist im Verkauf, eine Websuche über Exa.",
-   "ask": "Verlange eine zweite Freigabe für Käufe über 100 Dollar"
-  },
-  "projects": {
-   "name": "Projekte",
-   "title": "Projekte: Aufgaben zerlegen und das Modell wählen",
-   "gold": "Aus einer Nachricht werden unabhängige Aufgaben mit passendem Modell.",
-   "text": "Der Agent löst die Aufgaben aus der Nachricht und weist jeder nach Schwierigkeit ein Modell zu: Haiku, Sonnet oder Opus. Jede Aufgabe hat eigene Schritte, Frist, Ergebnis und ein eigenes Gespräch, Kontexte vermischen sich also nicht. Unumkehrbare Schritte warten auf deine Bestätigung.",
-   "ask": "Füge eine Teamtafel mit Zuständigen und Fristen hinzu"
-  },
-  "geochron": {
-   "name": "Geochron",
-   "title": "Geochron: Planung nach Zeit und Route",
-   "gold": "Tagesplanung, die die Fahrzeit einrechnet.",
-   "text": "Aufgaben, Orte und Menschen kommen auf eine gemeinsame Zeitachse. Geochron berechnet die Route zwischen Adressen, bündelt Erledigungen auf derselben Strecke und erkennt Termine, die sich zeitlich ausschließen. Die Reihenfolge lässt sich von Hand ändern.",
-   "ask": "Berechne Routen für Fahrrad und öffentlichen Verkehr"
-  },
-  "design": {
-   "name": "Design",
-   "title": "Design: einen Skill am fertigen Ergebnis auswählen",
-   "gold": "Mehr als hundert Design-Skills für Claude Code, jeder mit einer Live-Seite.",
-   "text": "Dieselbe Seite ist mit verschiedenen Skills gebaut, für Telefon und Computer. Du vergleichst ein fertiges Ergebnis statt einer Beschreibung und gibst einen Skill frei. Seine Farben, Schriften und Abstände werden zu den Tokens der Website, und der Agent baut damit die übrigen Seiten. Der Katalog ist offen und kostenlos.",
-   "ask": "Bau meine Seite mit diesem Skill in unseren Markenfarben"
-  },
-  "stripe": {
-   "name": "Zahlungen",
-   "title": "Stripe-Zahlungen: die Schlüssel in einem Dienst",
-   "gold": "Ein Dienst hält die Stripe-Schlüssel, die Apps sehen sie nie.",
-   "text": "Eine App übergibt Betrag und Bestellnummer und bekommt einen Link zu Stripe Checkout. Webhooks werden an der Signatur geprüft, ein wiederholtes Ereignis wird nicht doppelt verbucht. Das Geld geht auf dein Stripe-Konto, Fractera nimmt keine Gebühr, Kartendaten erreichen den Knoten nicht. Nur einmalige Zahlungen: keine Abos, kein Stripe Connect, keine Steuerberechnung.",
-   "ask": "Füge Abos und einen Beleg per E-Mail nach der Zahlung hinzu"
-  },
-  "cache": {
-   "name": "Schneller Cache",
-   "title": "Redis-Cache: Vertrag fertig, Motor geplant",
-   "gold": "Vertrag und Platz im Knoten sind fertig, der Motor ist nicht angeschlossen.",
-   "text": "Der Dienst ist für Zähler und Warteschlangen gedacht: kleine Schreibvorgänge im Speicher sammeln und Summen gebündelt an die Datenbank geben. Gebaut sind heute Passport, Vertrag und Schalter. Redis oder das kompatible Valkey ist noch nicht angeschlossen, der Dienst ist aus und belegt keine Ressourcen.",
-   "slot": [
-    "Motor",
-    "folgt"
-   ],
-   "ask": "Binde Valkey ein und öffne Türen für Zähler"
-  },
-  "native": {
-   "name": "Vorlage",
-   "title": "Dienst-Vorlage: Grundlage für ein gemeinsames Werkzeug",
-   "gold": "Vorlage für einen gemeinsamen Dienst: Türen, Schlüssel, Auftragswarteschlange und Agent.",
-   "text": "Der Aufrufer wird am Schlüssel erkannt und nicht an den Worten der Anfrage. Ein bezahlter Anbieter wird mit dem Schlüssel der anfragenden App aufgerufen. Ein Auftrag mit demselben Schlüssel läuft einmal und übersteht einen Neustart. Vor einem Build laufen mehr als fünfzig Prüfungen. Allein erledigt die Vorlage keine Arbeit; für Websites und Produkte gibt es eine andere, aus ihr entstand die Persönliche Zentrale.",
-   "ask": "Bau einen Generator für Titelbilder, der den Schlüssel jeder App nutzt"
+  "final": {
+    "title": "Beginne mit einer Installation",
+    "text": "Eine Installation richtet den Kern, die Persönliche Zentrale und elf Dienste auf deinem Computer oder Server ein. Projekte, Geochron und Design kommen aus eigenen Repositories.",
+    "get": "Fractera holen",
+    "code": "Code auf GitHub"
   }
- },
- "store": {
-  "title": "Starter aus dem Laden",
-  "gold": "Einzeln geschrieben, mit offenem Preis.",
-  "all": "Alle Starter des Ladens"
- },
- "final": {
-  "title": "Beginne mit einer Installation",
-  "text": "Eine Installation richtet den Kern, die Persönliche Zentrale und elf Dienste auf deinem Computer oder Server ein. Projekte, Geochron und Design kommen aus eigenen Repositories.",
-  "get": "Fractera holen",
-  "code": "Code auf GitHub"
- }
 }

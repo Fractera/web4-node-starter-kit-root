@@ -1,207 +1,257 @@
 {
- "title": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün her parçası",
- "description": "Fractera’nın tüm yapay zekâ ajanı başlangıç paketleri tek sayfada: karargâh, çekirdek, giriş, veritabanı, dosyalar, bellek, graf, ayarlar, ödemeler.",
- "keywords": "yapay zekâ ajanı başlangıç paketleri, yapay zekâ ajanı başlangıç seti, açık kaynak yapay zekâ ajanı, yapay zekâ ajanı şablonları, kendi sunucunda çalışan paketler, Fractera",
- "hero": {
-  "brand": "Fractera başlangıç paketleri",
-  "open": "Açık kod, MIT",
-  "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
-  "gold": "On yedi bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
-  "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On yedisi de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
-  "facts": [
-   "17 başlangıç paketi",
-   "11 servis hemen gelir",
-   "ücretsiz"
-  ],
-  "get": "Fractera’yı alın",
-  "code": "GitHub’daki kod",
-  "note": "Kart bir çizimdir. Üzerindeki video, fotoğraf, müzik, alım satım ve satış, kendinizin ekleyebileceklerine örnektir."
- },
- "why": {
-  "title": "Düğüm neden 17 başlangıç paketine bölündü",
-  "gold": "Servis başına tek sorumluluk, servisler arasında tek sözleşme.",
-  "text": [
-   "Monolitte her yeni uygulama kendi girişini, deposunu, aramasını ve ödemelerini taşır. Fractera bunları ayrı servislere çıkarır. Uygulamalar onları HTTP üzerinden, her biri kendi anahtarıyla çağırır."
-  ],
-  "points": [
-   [
-    "Kod bir kez yazılır.",
-    "On bir ortak servis düğümün bütün uygulamaları için çalışır. Onuncu uygulama yalnızca kendi mantığını ekler: giriş, veritabanı, arama ve ödemeler hazırdır."
-   ],
-   [
-    "Arıza yayılmaz.",
-    "Her servisin kendi süreci vardır. Düşen servis tek başına yeniden başlatılır ya da geri alınır, onu çağırmayan uygulamalar çalışmaya devam eder."
-   ],
-   [
-    "Ajan kendi servisiyle sınırlıdır.",
-    "Kodu yalnızca kendi klasöründe değiştirir. Veritabanları, vektörler ve graf uygulamalar arasında HMAC-SHA256 anahtarıyla ayrılmıştır; yanlış bir sorgu tek uygulamanın verisini bozar."
-   ],
-   [
-    "Uygulama biçimi değiştirilebilir.",
-    "Bir servis ötekilere yalnızca HTTP sözleşmesiyle bağlıdır. Motor, uygulamalar yeniden yazılmadan değişir."
-   ],
-   [
-    "Dört servis zorunludur.",
-    "Çekirdek kaydı tutar, giriş ziyaretçiyi denetler, veritabanı kayıtları, dosya deposu dosyaları saklar. Onlar olmadan düğüm çalışmaz. Ötekiler gerektikçe açılır."
-   ],
-   [
-    "Boşta durmak neredeyse bedavadır.",
-    "Ajanlar varsayılan olarak uyur ve token harcamaz. Düğümde bin servislik yer vardır; gerçek sınırı bilgisayarın belleği belirler."
-   ]
-  ],
-  "list": "Bütün paketler sırayla",
-  "still": "Animasyonu durdur"
- },
- "labels": {
-  "more": "Devamını okuyun",
-  "code": "GitHub’daki kod",
-  "repo": "depo",
-  "inside": "İçinde bir Claude Code ajanı yaşıyor. Bu bir başlangıç paketi, kendinize göre tamamlayın:"
- },
- "groups": {
-  "yours": "İlki, sizinki",
-  "base": "Temel",
-  "keep": "Depolar",
-  "think": "Bellek ve arama",
-  "run": "Yönetim",
-  "ready": "Bitmiş ürünler",
-  "later": "Sırasını bekleyenler",
-  "make": "Yeni servisler için"
- },
- "parts": {
-  "hq": {
-   "name": "Kişisel Karargâh",
-   "title": "Kişisel Karargâh: ajanlı ve Mini App’li ürün şablonu",
-   "gold": "Kendi ajanı olan bir web uygulaması ve Telegram Mini App.",
-   "text": "Next.js 16 ve React 19 üzerinde ürün şablonu: açık site, rollerle korunan bölüm, proje yönetimi, ödemeler ve bir Claude Code ajanı. Ajan bir mesajı işlere böler; her işin adımları, süresi ve modeli ayrıdır. Düğümün sonraki her uygulaması bu şablondan doğar. Birden çok karargâh olabilir, her birinin verisi ayrıdır.",
-   "ask": "Yalnızca muhasebenin açabildiği bir gelir raporu ekle"
+  "title": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün her parçası",
+  "description": "Fractera’nın tüm yapay zekâ ajanı başlangıç paketleri tek sayfada: karargâh, çekirdek, giriş, veritabanı, dosyalar, bellek, graf, ayarlar, ödemeler.",
+  "keywords": "yapay zekâ ajanı başlangıç paketleri, yapay zekâ ajanı başlangıç seti, açık kaynak yapay zekâ ajanı, yapay zekâ ajanı şablonları, kendi sunucunda çalışan paketler, Fractera",
+  "hero": {
+    "brand": "Fractera başlangıç paketleri",
+    "open": "Açık kod, MIT",
+    "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
+    "gold": "On yedi bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
+    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On yedisi de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
+    "facts": [
+      "17 başlangıç paketi",
+      "11 servis hemen gelir",
+      "ücretsiz"
+    ],
+    "get": "Fractera’yı alın",
+    "code": "GitHub’daki kod",
+    "note": "Kart bir çizimdir. Üzerindeki video, fotoğraf, müzik, alım satım ve satış, kendinizin ekleyebileceklerine örnektir."
   },
-  "core": {
-   "name": "Çekirdek",
-   "title": "Çekirdek: servislerin ve ajanların orkestrasyonu",
-   "gold": "Bütün servisler için kayıt, orkestrasyon ve derleme denetimi.",
-   "text": "Çekirdek servise port, adres ve anahtar verir, sürümü sabitlenmiş şablondan yenilerini üretir, düşenleri yeniden başlatır ve görevleri ajanlar arasında yönlendirir. Çekirdeğin derlemesi 198 denetimden geçer, tek kırmızı onu durdurur. Çekirdek yeniden başlarken sitelerin süreçleri çalışır; ajanlar durur, sonra konuşmalarına döner.",
-   "ask": "Kendine bir beceri ekle: her sabah başarısız derlemelerin özeti"
+  "why": {
+    "title": "Fractera neden mikroservisler üzerine kurulu",
+    "reasons": [
+      [
+        "Başlangıç koşulu",
+        "Fractera’da kodu ajanlar yazar ve her sahibin gereksinimleri kendine özgüdür. Böyle bir sistemin işlevleri önceden tanımlanamaz. Yalnızca nasıl genişleyeceği belirlenebilir: standart sözleşmesi olan yalıtılmış bir servis."
+      ],
+      [
+        "Neden monolit değil",
+        "Bir ajan için değişikliğin maliyetini, okumak zorunda olduğu kod miktarı belirler. Monolitte bu miktar ürünle birlikte büyür, paralel çalışan ajanlar aynı depoda çakışır, tek bir modüldeki hata bütün süreci durdurur. Servis sınırı bu üç kısıtı kaldırır: ajanın bağlamı tek depoyla sınırlıdır, ajanlar paralel çalışır, arıza kendi sürecinin içinde kalır."
+      ],
+      [
+        "Nasıl kurulu",
+        "Her servisin kendi deposu, süreci, portu, sürümü ve Claude Code ajanı vardır. Servisler yayımlanmış sözleşmeler üzerinden HTTP ile haberleşir, her uygulamanın anahtarı HMAC-SHA256 ile hesaplanır. Başkasının koduna ve tablolarına erişim yoktur. Çekirdek kayıt defterini tutar, sürümü sabitlenmiş şablondan servis üretir, 30 saniyede bir erişilebilirliklerini denetler ve yanıt vermeyenleri yeniden başlatır. Bu işe hiçbir model katılmaz."
+      ],
+      [
+        "Neden on yedi başlangıç paketi",
+        "Altyapı katmanı ürünlerin dışına alınmıştır: kimlik doğrulama, uygulama başına ayrı dosyayla SQLite, dosya deposu, embedding, vektör araması, LightRAG grafı, bellek, yapılandırma, ödemeler. Yeni ürün bu katmanı oluşturulurken alır ve yalnızca iş mantığını içerir. Ajan bu katmanı yeniden üretmez, ona token harcamaz."
+      ],
+      [
+        "Ne sağlar",
+        "• Her servis için bağımsız yayın ve geri alma.",
+        "• Sözleşme korunduğu sürece, tüketicileri değiştirmeden uygulamanın yenisiyle değiştirilmesi.",
+        "• Kodda belirlenimci işlemler: embedding ve graf yerelde hesaplanır, llmCalls: 0.",
+        "• Düğüm başına bine kadar servis. Ajanlar varsayılan olarak durdurulmuştur, ne bellek ne token harcar."
+      ],
+      [
+        "Kararın bedeli",
+        "Kimlik doğrulama, veritabanı ve dosyalar ortaktır, arızaları bütün uygulamaları etkiler. Servisler arası çağrı, fonksiyon çağrısından pahalıdır. Ev bilgisayarında yalıtımı anahtarlar sağlar, sunucuda bunlara ayrı Linux kullanıcıları eklenir."
+      ]
+    ],
+    "list": "Bütün paketler sırayla",
+    "still": "Animasyonu durdur"
   },
-  "auth": {
-   "name": "Giriş",
-   "title": "Giriş: tek oturum açma ve 14 rol",
-   "gold": "Bütün uygulamalara tek giriş, kullanıcı başına ücret yok.",
-   "text": "NextAuth 5 ve SQLite. Uygulama ziyaretçinin çerezini iletir, rolleriyle bir kişi ya da 401 alır; uygulamanın kendisinde giriş kodu yoktur. 14 rol, sıklığı sınırlı misafirler, 82 dilde formlar. Parolalı e-posta hemen çalışır, Google ve bağlantıyla giriş anahtarlarınızı ister. Parola yenileme ve ikinci doğrulama adımı henüz yok.",
-   "ask": "TOTP ile ikinci doğrulama adımı ekle"
+  "labels": {
+    "more": "Devamını okuyun",
+    "code": "GitHub’daki kod",
+    "repo": "depo",
+    "inside": "İçinde bir Claude Code ajanı yaşıyor. Bu bir başlangıç paketi, kendinize göre tamamlayın:"
   },
-  "data": {
-   "name": "Veritabanı",
-   "title": "SQLite veritabanı: dosya düzeyinde yalıtım",
-   "gold": "Uygulama başına ayrı SQLite dosyası, HTTP üzerinden SQL.",
-   "text": "Uygulamanın anahtarı HMAC-SHA256 olarak hesaplanır ve yalnızca kendi dosyasını açar. Dosyanın dışına çıkan komutlar (ATTACH, VACUUM INTO) motordan önce reddedilir. Açık tünelden gelen istek doğru anahtarla bile 404 alır. Yedek, dosyanın kopyasıdır. Sınırı: SQLite yazmaları teker teker yürütür.",
-   "ask": "Salt okunur bir anahtar ve ikinci diske gece kopyası yap"
+  "groups": {
+    "yours": "İlki, sizinki",
+    "base": "Temel",
+    "keep": "Depolar",
+    "think": "Bellek ve arama",
+    "run": "Yönetim",
+    "ready": "Bitmiş ürünler",
+    "later": "Sırasını bekleyenler",
+    "make": "Yeni servisler için"
   },
-  "storage": {
-   "name": "Dosyalar",
-   "title": "Dosya deposu: kalıcı adresler ve gizlilik",
-   "gold": "200 MB’a kadar dosya, gizlilik ve işleme tek serviste.",
-   "text": "Dosyanın adresi bir uygulamanın derlemesine bağlı değildir. Sahibi üst veride yazılıdır; özel dosya onun anahtarı olmadan 404 döner. İçinde sharp ile küçük resim ve kesme, site için ikon takımı ve ffmpeg ile video kırpma vardır. Hacim ve trafik ücreti yoktur. Tek kopya vardır, o da diskinizdedir.",
-   "ask": "Resimleri WebP olarak sun ve filigran ekle"
+  "parts": {
+    "hq": {
+      "name": "Kişisel Karargâh",
+      "title": "Kişisel Karargâh: ajanlı ve Mini App’li ürün şablonu",
+      "gold": "Kendi ajanı olan bir web uygulaması ve Telegram Mini App.",
+      "text": [
+        "Her ürün aynı şeylerle başlar: herkese açık site, korumalı bölüm, roller, ödemeler, Telegram arayüzü. Ajan bu katmanı yeniden kurduğunda token’lar zaten yazılmış ve denetlenmiş koda gider. Bu yüzden katman bir şablona alınmıştır, geliştirme iş mantığından başlar.",
+        "Şablon Next.js 16 ve React 19 üzerine kuruludur; site, roller, proje yönetimi, ödemeler, Mini App ve Claude Code ajanını içerir. Ajan bir mesajı işlere böler, her birinin adımları, süresi ve modeli ayrıdır. Düğümün sonraki her uygulaması bu şablondan oluşturulur, uygulamaların verileri birbirinden ayrıdır."
+      ],
+      "ask": "Yalnızca muhasebenin açabildiği bir gelir raporu ekle"
+    },
+    "core": {
+      "name": "Çekirdek",
+      "title": "Çekirdek: servislerin ve ajanların orkestrasyonu",
+      "gold": "Bütün servisler için kayıt, orkestrasyon ve derleme denetimi.",
+      "text": [
+        "Bağımsız servislerin ortak bir noktaya ihtiyacı vardır: hangi servisler var, hangi portta, hangi sürümde ve görev kime verilecek. Bu işlevi çekirdek üstlenir. Ürünlerin mantığı kendi servislerinde kalır.",
+        "Çekirdek servise port, adres ve anahtar verir, sürümü sabitlenmiş şablondan yenilerini üretir, yanıt vermeyenleri yeniden başlatır ve görevleri ajanlar arasında yönlendirir. Çekirdeğin derlemesinden önce 198 denetim çalışır, tek kırmızı onu durdurur. Çekirdek yeniden başlarken sitelerin süreçleri çalışmayı sürdürür; ajanlar durur, sonra konuşmalarına döner."
+      ],
+      "ask": "Kendine bir beceri ekle: her sabah başarısız derlemelerin özeti"
+    },
+    "auth": {
+      "name": "Giriş",
+      "title": "Giriş: tek oturum açma ve 14 rol",
+      "gold": "Bütün uygulamalara tek giriş, kullanıcı başına ücret yok.",
+      "text": [
+        "Her uygulamanın içinde ayrı kimlik doğrulama, o kadar kritik kod kopyası ve o kadar kullanıcı veritabanı demektir. Fractera’da oturumu ve rolleri tek bir servis doğrular: güvenlik açığı tek yerde kapatılır, uygulamanın kendisinde giriş kodu bulunmaz.",
+        "Servis NextAuth 5 ve SQLite üzerine kuruludur. Uygulama ziyaretçinin çerezini iletir, rolleriyle birlikte kullanıcıyı ya da 401 alır. 14 rol, sıklık sınırı olan misafirler ve 82 dilde form vardır. E-posta ve parola hemen çalışır; Google ve bağlantıyla giriş sizin anahtarlarınızla bağlanır. Sınırı: parola kurtarma ve ikinci faktör henüz yok."
+      ],
+      "ask": "TOTP ile ikinci doğrulama adımı ekle"
+    },
+    "data": {
+      "name": "Veritabanı",
+      "title": "SQLite veritabanı: dosya düzeyinde yalıtım",
+      "gold": "Uygulama başına ayrı SQLite dosyası, HTTP üzerinden SQL.",
+      "text": [
+        "Uygulamaların SQL’ini ajanlar yazar, bu yüzden hatalı bir sorgunun sonuçlarını talimat değil, mimari sınırlamalıdır. Yalıtım birimi dosyadır: her uygulamanın kendi SQLite veritabanı vardır, diğerlerinin tablolarına buradan ulaşılamaz.",
+        "SQL, HTTP ile iletilir. Uygulamanın anahtarı HMAC-SHA256 ile hesaplanır ve yalnızca kendi dosyasını açar. Dosyanın dışına çıkan komutlar (ATTACH, VACUUM INTO) motora varmadan reddedilir. Herkese açık tünelden gelen istek doğru anahtarla bile 404 alır. Yedek, dosyanın kopyasıdır. Sınırı: SQLite yazmaları birer birer yürütür."
+      ],
+      "ask": "Salt okunur bir anahtar ve ikinci diske gece kopyası yap"
+    },
+    "storage": {
+      "name": "Dosyalar",
+      "title": "Dosya deposu: kalıcı adresler ve gizlilik",
+      "gold": "200 MB’a kadar dosya, gizlilik ve işleme tek serviste.",
+      "text": [
+        "Dosyalar uygulamanın derlemesinden uzun yaşar. Uygulamanın içinde durduklarında güncelleme ve geri alma içeriği de etkiler. Ayrı bir servis bu yaşam döngülerini birbirinden ayırır: uygulama yeniden derlenir, dosyanın adresi aynı kalır.",
+        "Servis 200 MB’a kadar dosya kabul eder. Sahibi üst verilerde yazılıdır, özel dosya onun anahtarı olmadan 404 döndürür. İşleme servisin içindedir: sharp ile küçük resim ve kırpma, site için simge seti, ffmpeg ile video kesme. Hacim ve trafik için ücret yoktur. Sınırı: dosyanın tek kopyası vardır, o da sizin diskinizdedir."
+      ],
+      "ask": "Resimleri WebP olarak sun ve filigran ekle"
+    },
+    "embeddings": {
+      "name": "Kendi vektörleri",
+      "title": "Yerel embedding: dış API olmadan vektörler",
+      "gold": "Metin başına 384 sayı, 6–25 ms, API anahtarı yok.",
+      "text": [
+        "Farklı modellerin ürettiği vektörler birbiriyle karşılaştırılamaz. Bu yüzden düğümde arama, graf ve bellek için tek bir vektör kaynağı vardır. Hesaplama yereldir: metinler makineden çıkmaz, maliyet çağrı sayısıyla artmaz.",
+        "multilingual MiniLM-L12 modeli ONNX Runtime ile işlemcide çalışır: metin başına 384 sayı, 6–25 ms, yaklaşık 50 dil, çağrı başına 256 metne kadar. Linux, macOS ve Windows’ta sayılar aynıdır. Bedeli: yaklaşık 0,8 GB RAM."
+      ],
+      "ask": "768 boyutlu bir model bağla ve doğruluğu karşılaştır"
+    },
+    "vectors": {
+      "name": "Vektörler",
+      "title": "Vektör arama: sqlite-vec üzerinde anlama göre",
+      "gold": "sqlite-vec üzerinde anlamsal arama, her uygulamaya ayrı koleksiyon.",
+      "text": [
+        "Tam sözcükle arama, başka türlü yazılmış bir kaydı bulamaz. Anlamsal arama bunu çözer, ancak her uygulamada ayrı dizin, ayrı motor ve ayrı model gerektirirdi. Burada motor ortak, koleksiyonlar ayrıdır.",
+        "Uygulama metni gönderir, vektörleri servis kendisi alır. sqlite-vec ile arama yalnızca uygulamanın kendi koleksiyonunda yapılır, puan tam kosinüsle hesaplanır. Dizin bozulduğunda servis tam tarama yapar ve boş yanıt yerine nedeni bildirir. Sınırı: on binlerce kayıt için tasarlandı, milyonlarda ölçülmedi."
+      ],
+      "ask": "Karma arama ekle: vektörlerle birlikte BM25"
+    },
+    "graph": {
+      "name": "Graf",
+      "title": "LightRAG grafı: LLM çağrısı olmadan ilişkiler",
+      "gold": "Tek bir dil modeli çağrısı yapmayan LightRAG.",
+      "text": [
+        "Vektör araması benzer metni döndürür, nesneler arasındaki ilişkileri döndürmez. İlişkiler bir grafta tutulur; grafı genellikle bir dil modeli doldurur ve her kayıt token harcar. Burada çıkarım, saklamadan ayrılmıştır: varlıkları ve ilişkileri ajan iletir, motor hiçbir modeli çağırmaz.",
+        "LightRAG motoru yalnızca yerel vektörleri kullanır, her yanıtta llmCalls: 0 yer alır. Benzerlik eşiği 21 soruyla ölçüldü: bilinen 12 sorunun 12’si bulundu, ilgisiz 9 sorunun 9’u boş döndü. Süreç çağrı başına yaklaşık iki saniye yaşar, arada bellek tutmaz. Sınırı: tek bir bilgi henüz silinemiyor."
+      ],
+      "ask": "Tek bir bilgiyi düzenlemeyi ve silmeyi ekle"
+    },
+    "memory": {
+      "name": "Bellek",
+      "title": "Ajanların uzun süreli belleği: dört depo, tek sözleşme",
+      "gold": "Bütün ajanlara tek bellek: tarihli, kaynaklı ve kesinlik dereceli yanıt.",
+      "text": [
+        "Modelin bağlamı oturumla birlikte biter ve bütün geçmişi yeniden okumanın bedeli her seferinde ödenir. Bellek bu harcamayı kayıt anına taşır: model belgeyi bir kez çözümler, yanıtlar sonra hazır bilgilerden kurulur.",
+        "Kayıt dört depoya dağıtılır: satır, vektör, graf ve özgün dosya. Yanıt en çok bir model çağrısı ister; tarihi, kaynağı ve kesinlik derecesini belirtir. Metin, fotoğraf, PDF ve ses kabul edilir, hatırlatmalar modelsiz, saate göre çalışır. Sınırı: çözümleme sırasında kayıt OpenAI’a ya da Anthropic’e gider ve bellekten henüz tamamen silinemez."
+      ],
+      "ask": "Bağlantıların ardındaki sayfaları oku, bilgileri kaynağıyla sakla"
+    },
+    "config": {
+      "name": "Ayarlar",
+      "title": "Site ayarları: sinyalle yapılandırma, derleme yok",
+      "gold": "Düğümdeki bütün sitelerin yapılandırması, yeniden derlemeden.",
+      "text": [
+        "Ad, menü, diller ve anahtarlar koddan daha sık değişir. Uygulamanın içine yazıldıklarında her değişiklik derleme ve yayın ister. Burada yapılandırma koddan ayrıdır ve derleme olmadan uygulanır.",
+        "Yapılandırma APP, PLATFORM ve DESIGN kümelerinden oluşur, on iki anahtarı ve bir sürüm numarası vardır. Site bir sinyal alır ve değişikliği birkaç saniyede çeker; servis kapalıyken kendi kopyasıyla çalışır. Sahibin değişiklikleri varsayılanlardan ayrı tutulur ve güncellemelerden sonra da korunur. Ajanlar aynı veriyi MCP ile okur. Sınırı: kullanıcı grupları ve yüzdeli yayın yoktur."
+      ],
+      "ask": "Sürüm geçmişi ve herhangi bir sürüme dönüş ekle"
+    },
+    "market": {
+      "name": "Pazar yeri",
+      "title": "Pazar yeri: yeni geliştirme yerine hazır servis",
+      "gold": "Ajan kendi servisini yazmadan önce hazır olanı aramak.",
+      "text": [
+        "Bir işlevi eksik olan ajan onu varsayılan olarak kendisi yazar. Böyle bir servis zaten varsa bu, fazladan token ve bakımı yapılacak fazladan kod demektir. Pazar yeri, hazır çözüm aramasını geliştirmenin önüne koyar.",
+        "Ajan görevi sözcüklerle anlatır, uygun başlangıç paketlerini gerekçesi ve fiyatıyla alır. Satın alma bir insanın onayını gerektirir. Servis düğüme bir kez kurulur ve bütün uygulamalara açıktır, kod sizde kalır. Sınırı: katalog yeni açıldı, tek bir paket satılıyor, Exa ile web araması."
+      ],
+      "ask": "100 doları aşan alımlarda ikinci onay iste"
+    },
+    "projects": {
+      "name": "Projeler",
+      "title": "Projeler: görev ayrıştırma ve model seçimi",
+      "gold": "Tek mesaj, her birinin modeli ayrı bağımsız işlere dönüşür.",
+      "text": [
+        "Ajanla uzun bir diyalog görevleri birbirine karıştırır: bağlam büyür, her yeni yanıt bir öncekinden pahalıya gelir. Burada çalışma birimi, kendi diyaloğu, süresi ve modeli olan bir iştir.",
+        "Ajan işleri tek bir mesajdan ayırır ve her birine zorluğuna göre model atar: Haiku, Sonnet ya da Opus. Adımlar ve sonuç işin içinde kalır, bağlamlar kesişmez. Geri alınamaz işlemler onayınızı bekler."
+      ],
+      "ask": "Sorumluları ve süreleri olan bir ekip panosu ekle"
+    },
+    "geochron": {
+      "name": "Geochron",
+      "title": "Geochron: zamana ve güzergâha göre planlama",
+      "gold": "Yol süresini hesaba katan gün planlaması.",
+      "text": [
+        "Takvim görüşmenin saatini saklar, ama oraya yetişilip yetişilemeyeceğini denetlemez. Geochron zamanı ve yeri tek bir kısıt olarak ele alır: işler arasındaki yol da hesaba katılır.",
+        "İşler, yerler ve kişiler tek bir zaman çizgisinde toplanır. Geochron adresler arasındaki yolu hesaplar, aynı güzergâhtaki işleri birleştirir ve zaman açısından bağdaşmayan görüşmeleri bulur. Sıra elle değiştirilebilir."
+      ],
+      "ask": "Bisiklet ve toplu taşıma için güzergâh hesapla"
+    },
+    "design": {
+      "name": "Tasarım",
+      "title": "Tasarım: beceriyi bitmiş sonucuna göre seçmek",
+      "gold": "Claude Code için yüzden fazla tasarım becerisi, her biri canlı bir sayfayla.",
+      "text": [
+        "Bir tasarım becerisi açıklamasına bakılarak değerlendirilemez, sonuç ancak bitmiş sayfada görülür. Katalog becerileri aynı içerik üzerinde karşılaştırır, sayfalar arasındaki fark yalnızca tasarımdan gelir.",
+        "Katalogda Claude Code için yüzden fazla beceri vardır, her birinin telefon ve bilgisayar için canlı sayfası bulunur. Onaylanan beceri renkleri, yazı tiplerini ve boşlukları siteye token olarak aktarır, ajan kalan sayfaları bunlara göre kurar. Katalog açık ve ücretsizdir."
+      ],
+      "ask": "Sayfamı bu beceriyle, markamızın renkleriyle kur"
+    },
+    "stripe": {
+      "name": "Ödemeler",
+      "title": "Stripe ödemeleri: anahtarlar tek serviste",
+      "gold": "Stripe anahtarlarını tek servis tutar, uygulamalar onları hiç görmez.",
+      "text": [
+        "Her uygulamada gizli bir Stripe anahtarı, sızabileceği yerlerin sayısını artırır. Burada anahtarları tek bir servis tutar, uygulama yalnızca ödeme bağlantısını ve sonucunu alır.",
+        "Uygulama tutarı ve sipariş numarasını iletir, Stripe Checkout bağlantısı alır. Webhook’lar imzayla doğrulanır, yinelenen olay iki kez kaydedilmez. Para sizin Stripe hesabınıza gider, Fractera komisyon almaz, kart verileri düğüme ulaşmaz. Sınırı: yalnızca tek seferlik ödemeler; abonelik, Stripe Connect ve vergi hesabı yoktur."
+      ],
+      "ask": "Abonelikleri ve ödemeden sonra e-posta makbuzunu ekle"
+    },
+    "cache": {
+      "name": "Hızlı önbellek",
+      "title": "Redis önbellek: sözleşme hazır, motor planda",
+      "gold": "Sözleşmesi ve düğümdeki yeri hazır, motoru bağlı değil.",
+      "text": [
+        "SQLite yazmaları birer birer yürütür, bu yüzden görüntülenme sayaçları gibi sık ve küçük yazmalar darboğaza dönüşür. Mimari bunlar için ayrı bir servis öngörür: değerleri bellekte biriktirir, toplamları veritabanına toplu olarak aktarır.",
+        "Bugün pasaport, sözleşme ve anahtar hazırdır. Redis ya da onunla uyumlu Valkey henüz bağlı değildir; servis kapalıdır ve kaynak kullanmaz."
+      ],
+      "slot": [
+        "motor",
+        "yolda"
+      ],
+      "ask": "Valkey’i bağla ve sayaçlar için kapılar aç"
+    },
+    "native": {
+      "name": "Şablon",
+      "title": "Servis şablonu: ortak bir aracın temeli",
+      "gold": "Ortak servis şablonu: kapılar, anahtarlar, iş kuyruğu ve ajan.",
+      "text": [
+        "Birden çok uygulamanın gereksindiği işlev ortak bir servise taşınır. Bu servislerden beklenenler aynıdır: çağıranı doğrulama, başkalarının anahtarlarını yönetme, idempotentlik, iş kuyruğu. Şablon bunları bir kez uygular.",
+        "Çağıran, isteğin içeriğinden değil, anahtarından tanınır. Ücretli sağlayıcı, isteği yapan uygulamanın anahtarıyla çağrılır. Aynı anahtarlı iş bir kez yürütülür ve yeniden başlatmadan sonra da korunur. Derlemeden önce elliden fazla denetim çalışır. Sınırı: şablon kendi başına iş yapmaz. Ürünler için başka bir şablon vardır, Kişisel Karargâh ondan oluşturulur."
+      ],
+      "ask": "Her uygulamanın kendi anahtarını kullanan bir kapak üreteci kur"
+    }
   },
-  "embeddings": {
-   "name": "Kendi vektörleri",
-   "title": "Yerel embedding: dış API olmadan vektörler",
-   "gold": "Metin başına 384 sayı, 6–25 ms, API anahtarı yok.",
-   "text": "Çok dilli MiniLM-L12 modeli ONNX Runtime ile yerelde, işlemcide çalışır; yaklaşık 50 dil, çağrı başına 256 metne kadar. Arama, graf ve bellek için tek vektör kaynağı sonuçları karşılaştırılabilir kılar. Sayılar Linux, macOS ve Windows’ta aynıdır. Bedeli: yaklaşık 0,8 GB bellek.",
-   "ask": "768 boyutlu bir model bağla ve doğruluğu karşılaştır"
+  "store": {
+    "title": "Mağazadaki paketler",
+    "gold": "Ayrı yazılmış, fiyatı göz önünde.",
+    "all": "Mağazanın bütün paketleri"
   },
-  "vectors": {
-   "name": "Vektörler",
-   "title": "Vektör arama: sqlite-vec üzerinde anlama göre",
-   "gold": "sqlite-vec üzerinde anlamsal arama, her uygulamaya ayrı koleksiyon.",
-   "text": "Uygulama metin gönderir, vektörleri servis kendisi alır. Arama yalnızca uygulamanın koleksiyonlarında yapılır ve kesin kosinüsle puanlanır. Dizin bozulursa servis boş yanıt vermez, tam taramaya geçer ve nedenini söyler. On binlerce kayıt için tasarlandı, milyonlarla ölçülmedi.",
-   "ask": "Karma arama ekle: vektörlerle birlikte BM25"
-  },
-  "graph": {
-   "name": "Graf",
-   "title": "LightRAG grafı: LLM çağrısı olmadan ilişkiler",
-   "gold": "Tek bir dil modeli çağrısı yapmayan LightRAG.",
-   "text": "Ajan hazır varlıkları ve ilişkileri verir, motor yalnızca yerel vektörleri hesaplar: her yanıtta llmCalls: 0 yazar. Yakınlık eşiği 21 soruyla ölçüldü: bilinen 12 sorunun 12’si bulundu, yabancı 9 sorunun 9’u boş döndü. Süreç çağrı başına yaklaşık iki saniye yaşar, arada bellek tutmaz. Tek bir bilgi henüz silinemiyor.",
-   "ask": "Tek bir bilgiyi düzenlemeyi ve silmeyi ekle"
-  },
-  "memory": {
-   "name": "Bellek",
-   "title": "Ajanların uzun süreli belleği: dört depo, tek sözleşme",
-   "gold": "Bütün ajanlara tek bellek: tarihli, kaynaklı ve kesinlik dereceli yanıt.",
-   "text": "Kayıt dört depoya dağılır: satır, vektör, graf ve özgün dosya. Model onu girişte bir kez okur, yanıt en çok bir çağrı ister. Metin, fotoğraf, PDF ve ses kabul eder; hatırlatmalar modelsiz, saate göre çalışır. Bu okuma için kayıt OpenAI’a ya da Anthropic’e gider. Tek bir kayıt henüz tamamen unutulamıyor.",
-   "ask": "Bağlantıların ardındaki sayfaları oku, bilgileri kaynağıyla sakla"
-  },
-  "config": {
-   "name": "Ayarlar",
-   "title": "Site ayarları: sinyalle yapılandırma, derleme yok",
-   "gold": "Düğümdeki bütün sitelerin yapılandırması, yeniden derlemeden.",
-   "text": "Üç küme: APP, PLATFORM ve DESIGN; on iki anahtar ve bir sürüm numarası. Site bir sinyal alır ve değişikliği saniyeler içinde uygular; servis kapalıyken kendi kopyasıyla çalışır. Değişiklikleriniz varsayılanlardan ayrı tutulur ve güncellemelerden sağ çıkar. Ajanlar aynı veriyi MCP ile okur. Kullanıcı grupları ve yüzdeli yayın yoktur.",
-   "ask": "Sürüm geçmişi ve herhangi bir sürüme dönüş ekle"
-  },
-  "market": {
-   "name": "Pazar yeri",
-   "title": "Pazar yeri: yeni geliştirme yerine hazır servis",
-   "gold": "Ajan kendi servisini yazmadan önce hazır olanı aramak.",
-   "text": "Ajan görevi sözle anlatır, uygun paketleri gerekçesi ve fiyatıyla alır. İnsan onayı olmadan satın alamaz. Servis düğüme bir kez kurulur ve bütün uygulamalara hizmet eder, kod sizde kalır. Katalog yeni açıldı: satışta bir paket var, Exa ile web araması.",
-   "ask": "100 doları aşan alımlarda ikinci onay iste"
-  },
-  "projects": {
-   "name": "Projeler",
-   "title": "Projeler: görev ayrıştırma ve model seçimi",
-   "gold": "Tek mesaj, her birinin modeli ayrı bağımsız işlere dönüşür.",
-   "text": "Ajan mesajdan işleri çıkarır ve zorluğuna göre her birine bir model verir: Haiku, Sonnet ya da Opus. Her işin adımları, süresi, sonucu ve ayrı konuşması vardır, bağlamlar karışmaz. Geri alınamayan işlemler onayınızı bekler.",
-   "ask": "Sorumluları ve süreleri olan bir ekip panosu ekle"
-  },
-  "geochron": {
-   "name": "Geochron",
-   "title": "Geochron: zamana ve güzergâha göre planlama",
-   "gold": "Yol süresini hesaba katan gün planlaması.",
-   "text": "İşler, yerler ve insanlar tek zaman çizgisinde toplanır. Geochron adresler arasındaki güzergâhı hesaplar, aynı yoldaki işleri birleştirir ve zamanı çakışan buluşmaları bulur. Sıra elle değiştirilebilir.",
-   "ask": "Bisiklet ve toplu taşıma için güzergâh hesapla"
-  },
-  "design": {
-   "name": "Tasarım",
-   "title": "Tasarım: beceriyi bitmiş sonucuna göre seçmek",
-   "gold": "Claude Code için yüzden fazla tasarım becerisi, her biri canlı bir sayfayla.",
-   "text": "Aynı sayfa farklı becerilerle, telefon ve bilgisayar için kurulur. Bir açıklamayı değil bitmiş sonucu karşılaştırır ve bir beceriyi onaylarsınız. Onun renkleri, yazı tipleri ve boşlukları sitenin token’ları olur, ajan öteki sayfaları bunlarla kurar. Katalog açık ve ücretsizdir.",
-   "ask": "Sayfamı bu beceriyle, markamızın renkleriyle kur"
-  },
-  "stripe": {
-   "name": "Ödemeler",
-   "title": "Stripe ödemeleri: anahtarlar tek serviste",
-   "gold": "Stripe anahtarlarını tek servis tutar, uygulamalar onları hiç görmez.",
-   "text": "Uygulama tutarı ve sipariş numarasını iletir, Stripe Checkout bağlantısı alır. Webhook’lar imzayla doğrulanır, yinelenen olay iki kez kaydedilmez. Para Stripe hesabınıza gider, Fractera pay almaz, kart verileri düğüme ulaşmaz. Yalnızca tek seferlik ödemeler: abonelik, Stripe Connect ve vergi hesabı yok.",
-   "ask": "Abonelikleri ve ödemeden sonra e-posta makbuzunu ekle"
-  },
-  "cache": {
-   "name": "Hızlı önbellek",
-   "title": "Redis önbellek: sözleşme hazır, motor planda",
-   "gold": "Sözleşmesi ve düğümdeki yeri hazır, motoru bağlı değil.",
-   "text": "Servis sayaçlar ve kuyruklar içindir: küçük yazmaları bellekte toplar, toplamları veritabanına topluca aktarır. Bugün pasaport, sözleşme ve anahtar hazır. Redis ya da onunla uyumlu Valkey henüz bağlı değil; servis kapalıdır ve kaynak kullanmaz.",
-   "slot": [
-    "motor",
-    "yolda"
-   ],
-   "ask": "Valkey’i bağla ve sayaçlar için kapılar aç"
-  },
-  "native": {
-   "name": "Şablon",
-   "title": "Servis şablonu: ortak bir aracın temeli",
-   "gold": "Ortak servis şablonu: kapılar, anahtarlar, iş kuyruğu ve ajan.",
-   "text": "Çağıran, isteğin sözlerinden değil anahtarından tanınır. Ücretli sağlayıcı, isteyen uygulamanın anahtarıyla çağrılır. Aynı anahtarlı iş bir kez yürütülür ve yeniden başlatmadan sağ çıkar. Derlemeden önce elliden fazla denetim çalışır. Şablon kendi başına iş yapmaz; siteler ve ürünler için başka bir şablon var, Kişisel Karargâh ondan yapıldı.",
-   "ask": "Her uygulamanın kendi anahtarını kullanan bir kapak üreteci kur"
+  "final": {
+    "title": "Tek bir kurulumla başlayın",
+    "text": "Tek kurulum çekirdeği, Kişisel Karargâhı ve on bir servisi bilgisayarınıza ya da sunucunuza kurar. Projeler, Geochron ve Tasarım kendi depolarından kurulur.",
+    "get": "Fractera’yı alın",
+    "code": "GitHub’daki kod"
   }
- },
- "store": {
-  "title": "Mağazadaki paketler",
-  "gold": "Ayrı yazılmış, fiyatı göz önünde.",
-  "all": "Mağazanın bütün paketleri"
- },
- "final": {
-  "title": "Tek bir kurulumla başlayın",
-  "text": "Tek kurulum çekirdeği, Kişisel Karargâhı ve on bir servisi bilgisayarınıza ya da sunucunuza kurar. Projeler, Geochron ve Tasarım kendi depolarından kurulur.",
-  "get": "Fractera’yı alın",
-  "code": "GitHub’daki kod"
- }
 }

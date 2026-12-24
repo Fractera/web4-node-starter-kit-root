@@ -1,0 +1,133 @@
+{
+  "title": "AI Microservices Marketplace: Starters for Your Node",
+  "description": "A marketplace of microservices for AI agents: how a starter joins your node, who pays, what you see before buying and how to offer a service of your own.",
+  "keywords": "AI microservices marketplace, microservices for AI agents store, AI agent starters, buy a microservice",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "If every microservice is a starter, it can be passed on to someone else. There is a store for that: one developer publishes a finished service, another sets it beside their own.",
+      "bid": "m0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A starter from the store joins the node and serves every service that is already there.",
+      "bid": "m0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What happens during an installation",
+      "bid": "m0002"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "You or your agent find a starter in the store.",
+        "You look at the price, the contents and what it needs, for example a key to an outside service.",
+        "You make the payment yourself, the agent does not handle money.",
+        "The core installs the starter as one more [microservice](/en/ai-workspace-architect/microservices-for-ai-agents) with its own agent.",
+        "The agents agree on the call, and from then on code calls code."
+      ],
+      "bid": "m0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "An installed service serves the whole node. Buy a web search once, and the site, the memory and an employee's headquarters all use it.",
+      "bid": "m0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The card of a starter",
+      "bid": "m0005"
+    },
+    {
+      "kind": "text-code",
+      "text": "Exa web search\n  price     $7, once\n  gives     web search for any service of the node\n  needs     your Exa key\n  in store  since 29 November 2026",
+      "bid": "m0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is a real card, taken on 24 December 2026. All starters can be seen on the page of the [store](/en/starters) before you buy. Check the price there before paying: the author may change it.",
+      "bid": "m0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why the agent looks before it buys",
+      "bid": "m0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent that lacks something climbs a ladder. First it checks whether a neighbour in the node already has it. Then the store. Only then it offers to build, and names both prices: to buy or to make.",
+      "bid": "m0009"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. The ladder: a neighbour, the store, a build. The decision on every step is yours.",
+      "bid": "m0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Inside a node this already works as an [AI marketplace of real products](/en): you buy code you can open and rework.",
+      "bid": "m0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How to offer your own service",
+      "bid": "m0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Your service is built as a starter from the first day: it has a passport, a contract and a repository of its own. For others to use it, remove your data and keys, describe what it gives and set a price. The [agent of the service](/en/ai-workspace-architect/claude-code-agents) helps with this.",
+      "bid": "m0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "m0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "The buyer's side is open: [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter). It stands in every node from the first start and holds the basket, the agents' recommendations and the installation.",
+      "bid": "m0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "m0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "One paid starter is on sale now.",
+        "We installed a free starter from beginning to end. We have not yet seen a paid purchase go all the way.",
+        "The code you bought becomes your copy. The author does not have to update it for ever, so ask about it.",
+        "On a home computer someone else's code runs as your own user. It is safer to install starters [on a server, where services have a wall](/en/ai-workspace-architect/ai-agent-security)."
+      ],
+      "bid": "m0017"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Who gets the money for a starter?",
+          "a": "The author sets the price. Payment goes through the store on fractera.ai."
+        },
+        {
+          "q": "Can I change a starter I bought?",
+          "a": "Yes. After the installation it is a service of your node, and its agent works for you."
+        },
+        {
+          "q": "Will a starter work with all my services at once?",
+          "a": "After the installation it is given a key if it needs one, and then the agents agree on the call. It is a short piece of work, but it is there."
+        }
+      ],
+      "bid": "m0018"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "m0019"
+    }
+  ]
+}

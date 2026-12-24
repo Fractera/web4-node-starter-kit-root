@@ -10,7 +10,7 @@ import a from "./apps-duo.module.css"
 import { AppsMotion } from "./apps-motion.client"
 import { backBand } from "./back"
 import { Cherry } from "./cherry"
-import { FilmScene } from "./film-stage/scene"
+import { FilmScene, VideoScene, videoBand } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
@@ -68,8 +68,8 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
 /** The marketplace of ready products (Roma to the core, Telegram 1604) with its film (1609, 1615): `market/`. Behind it a shopping centre of five storeys under a glass vault, drawn as the streets of London behind «planning the day». */
 export function Market({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, backBand("l"))} side="l" back="mall">
-      <SceneStage fills caption={w.market.caption}><FilmScene film="market" lang={lang} words={w.marketFilm} control={w.architecture.board.control} /></SceneStage>
+    <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, backBand("l"), videoBand)} side="l">
+      <SceneStage fills caption={w.market.caption}><VideoScene film="market" lang={lang} alt={w.marketFilm.alt} spoken={w.marketFilm.shots} hall="mall-film" control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
     </StepScreen>
   )
@@ -88,7 +88,7 @@ export function Talk({ lang, w }: { lang: string; w: HomeWords }) {
  *  server: it watches the Personal HQs of several people from the side, judges the work and finds cheaper AI requests. */
 export function Apps({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="two-apps" addr={["hs700", "hs701"]} band={cn(h.sec, a.sky)} side="l">
+    <StepScreen id="two-apps" addr={["hs700", "hs701"]} band={cn(h.sec, backBand("l"), a.sky)} side="l" back="team">
       <AppsDuo lang={lang} w={w.apps} />
       <Copy labels={w.screens} step={w.apps} icon={<Smartphone />} />
       <AppsMotion id="two-apps" />

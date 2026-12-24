@@ -4,7 +4,7 @@
     "tool": 3,
     "composite": 20,
     "primitive": 38,
-    "section": 4
+    "section": 5
   },
   "parts": [
     {
@@ -515,7 +515,8 @@
         "app/[lang]/(publicLayer)/blog/_components/post-hero.tsx",
         "app/[lang]/(publicLayer)/blog/_widgets/static/widget-static-blog-list/index.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starter-cover.tsx",
-        "components/content-page/page-cover.server.tsx"
+        "components/content-page/page-cover.server.tsx",
+        "components/sections/section-figure/index.tsx"
       ]
     },
     {
@@ -939,6 +940,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/scene.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/tour.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/film-stage/player.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/film-stage/video.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/get-fractera.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/hero.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-projects/geochron-screen.tsx",
@@ -1986,6 +1988,27 @@
         ],
         "ru": [
           "faq"
+        ]
+      },
+      "usedBy": []
+    },
+    {
+      "id": "section-figure",
+      "kind": "section",
+      "path": "components/sections/section-figure/index.tsx",
+      "export": "section-figure",
+      "what": {
+        "en": "A picture of a document with its caption. Without `src` it is a quiet place for the picture, the same on every page.",
+        "ru": "A picture of a document with its caption. Without `src` it is a quiet place for the picture, the same on every page."
+      },
+      "how": "A page lists { kind: \"section-figure\", …fields } and PageBody renders it from this element's set (components/sections/index.ts).",
+      "words": {
+        "en": [
+          "figure",
+          "section-figure"
+        ],
+        "ru": [
+          "figure"
         ]
       },
       "usedBy": []

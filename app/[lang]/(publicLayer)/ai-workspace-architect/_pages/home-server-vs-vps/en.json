@@ -1,0 +1,178 @@
+{
+  "title": "Home Server vs VPS for AI Agents: Which to Choose",
+  "description": "Home server vs VPS for AI agents: memory, cost, the wall between services, work around the clock. How to launch a server from the panel, what will not move.",
+  "keywords": "home server vs VPS, VPS for AI agents, self-hosted AI server, run Claude Code on a VPS",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A Fractera node stands equally well on a home computer and on a rented server. The code is the same, the life is different. Here is an honest comparison.",
+      "bid": "o0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. Two homes for one code: a laptop on a desk and a server in a data centre.",
+      "bid": "o0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The comparison",
+      "bid": "o0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "At home",
+        "On a server"
+      ],
+      "rows": [
+        [
+          "To begin",
+          "At once, on what you have",
+          "You rent a server and need a domain"
+        ],
+        [
+          "Works",
+          "While the computer is on",
+          "Around the clock"
+        ],
+        [
+          "Installation",
+          "15 to 25 minutes, about 30 with 8 GB",
+          "About 40 minutes"
+        ],
+        [
+          "Memory",
+          "From 8 GB, better 16",
+          "From 8 GB and 4 cores"
+        ],
+        [
+          "Way to the internet",
+          "A Cloudflare tunnel, ports closed",
+          "Its own address and certificates"
+        ],
+        [
+          "Wall between services",
+          "None, all runs as your user",
+          "Yes, each has its own Linux user"
+        ],
+        [
+          "To extend",
+          "Buy more memory or a disk",
+          "Change the plan"
+        ],
+        [
+          "Physical access",
+          "Only you",
+          "The hosting company too"
+        ]
+      ],
+      "bid": "o0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The home installation time comes from the project's README, the server one from the log of a single installation.",
+      "bid": "o0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When home is enough",
+      "bid": "o0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "You are trying things out, building a prototype, working alone. The computer is on during the day anyway. A node gets a temporary address free of charge, but it changes, so connect a domain of your own at once for links you give away.",
+      "bid": "o0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When you need a server",
+      "bid": "o0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Customers write at night, reminders must always come, employees live in different time zones. Or you install other people's starters and want a [wall between services](/en/ai-workspace-architect/ai-agent-security).",
+      "bid": "o0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a server is launched",
+      "bid": "o0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The panel has a page for a dedicated server. You enter the address and the password, and the node takes seven steps without a model: it checks the server, connects the domain, installs a fresh node from your copy of the code and issues certificates.",
+      "bid": "o0010"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. Seven steps of a launch: from checking the server to the certificates.",
+      "bid": "o0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Your computer goes on working as before. The server is a new node with its own keys and accounts. You can launch a second and a third.",
+      "bid": "o0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Privacy",
+      "bid": "o0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "In both cases the database, files, vectors and graph lie on a machine you control. The model works in the cloud meanwhile: to the question of [private or cloud AI](/en) the honest answer is \"the data is with you, the thinking is at Anthropic\".",
+      "bid": "o0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "o0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The launch scripts are open: [scripts/dedicated-server](https://github.com/Fractera/web4-node-starter-kit/tree/main/scripts/dedicated-server). Your copy of the code lies in your GitHub, and a new node starts from it both at home and on a server.",
+      "bid": "o0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "o0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Data does not move between two nodes by itself. A server starts with an empty database.",
+        "There is no ready button to download all data.",
+        "A server has to be paid for, and its address and password kept safe.",
+        "Home internet and power fail sometimes. A copy of the pages saves the readers but not the orders."
+      ],
+      "bid": "o0018"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Which server should I take?",
+          "a": "You need Ubuntu, at least 8 GB of memory and 4 cores. With 16 GB builds are calmer. Look at the prices of the hosting on the day you buy."
+        },
+        {
+          "q": "Can I start at home and launch a server later?",
+          "a": "Yes. The code comes from your copy, and the data has to be entered anew."
+        },
+        {
+          "q": "Do I need to know Linux?",
+          "a": "Not for a launch, the panel does everything. For a rare manual repair the main agent helps."
+        }
+      ],
+      "bid": "o0019"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "o0020"
+    }
+  ]
+}

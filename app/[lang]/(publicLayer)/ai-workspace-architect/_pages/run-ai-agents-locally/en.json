@@ -1,0 +1,158 @@
+{
+  "title": "Run AI Agents Locally: Room for 1,000 Sleeping Services",
+  "description": "How to run many AI agents locally: room for a thousand services, sleep without memory or tokens, waking at a call. Measurements and honest limits.",
+  "keywords": "run AI agents locally, local AI server, self-hosted AI agents, run Claude Code agents at home",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A thousand servers on a home computer sounds like an exaggeration. The secret is that almost all of them sleep and wake one at a time, when they are needed.",
+      "bid": "n0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A thousand places as dots, only a few of them lit: these are working now.",
+      "bid": "n0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What \"room for a thousand\" means",
+      "bid": "n0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "A range of about a thousand addresses inside the machine is set aside for services. This is the border up to which a node can grow. How many services work in one minute is decided by memory.",
+      "bid": "n0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who sleeps and what it costs",
+      "bid": "n0004"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Who",
+        "Asleep",
+        "What wakes it"
+      ],
+      "rows": [
+        [
+          "Agent",
+          "A conversation on disk, no memory and no tokens",
+          "Your message, a task from the core, its calendar"
+        ],
+        [
+          "Site",
+          "Files on disk, no process",
+          "A call from another service or a calendar entry"
+        ],
+        [
+          "Sign-in, database, files",
+          "Never sleep",
+          ""
+        ]
+      ],
+      "bid": "n0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Agents sleep by default. Sites are awake by default, since visitors come to them. When memory runs short, the node first offers to put the heaviest to sleep, and in real danger does it by itself and tells you at once.",
+      "bid": "n0006"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. A sleeping service gets a call, wakes and answers.",
+      "bid": "n0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "We measured waking once, on another computer: a site answered after 2.9 seconds.",
+      "bid": "n0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How much memory you need",
+      "bid": "n0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Usually 8 GB is enough if the computer is not busy with something else. With 16 GB life is calmer: building a new service takes a lot of memory for a short time. The heaviest constant neighbour is the vectors service, about 0.8 GB. It and the [deep memory](/en/ai-workspace-architect/ai-agent-memory) need the room first.",
+      "bid": "n0010"
+    },
+    {
+      "kind": "text-code",
+      "text": "npm run serve:status    who works, who sleeps\nnpm run power           wake a service or put it to sleep",
+      "bid": "n0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "The commands are for the curious. In practice you write to the agent: \"put the shop to sleep until Monday\".",
+      "bid": "n0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why so many services",
+      "bid": "n0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every task gets its own tool: one edits video, another searches the web, a third watches the invoices. They do not disturb each other and do not swell one common project. When the task is gone, the service falls asleep with its agent and waits.",
+      "bid": "n0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is how a home computer becomes a [local AI server](/en) that grows one service at a time. If you need it around the clock, see the comparison of a [computer and a VPS](/en/ai-workspace-architect/home-server-vs-vps).",
+      "bid": "n0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "n0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "There is a free place, and the template is open: [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter). The range of places is set in the file [server-port.cjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/server-port.cjs), which you can read.",
+      "bid": "n0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "n0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Nobody has run a thousand services at once.",
+        "The agents share the limit of a Claude subscription too. Ten agents awake use it up faster than one.",
+        "The first call to a sleeping site waits until it wakes.",
+        "Every service takes disk space even when it sleeps."
+      ],
+      "bid": "n0019"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Must the computer always be on?",
+          "a": "For the agents and orders, yes. Public pages with a domain of your own open without it, from a copy."
+        },
+        {
+          "q": "Can I forbid a service to fall asleep?",
+          "a": "Yes, tell the agent. The node never puts sign-in, the database and the files to sleep."
+        },
+        {
+          "q": "Does it work on a Mac and Windows?",
+          "a": "Yes, a node installs on macOS, Windows and Linux."
+        }
+      ],
+      "bid": "n0020"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "n0021"
+    }
+  ]
+}

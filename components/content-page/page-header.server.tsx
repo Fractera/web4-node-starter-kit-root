@@ -72,6 +72,12 @@ export type PageHeaderProps = {
   actions?: ReactNode
 }
 
+/** A short compound («ИИ-агента», «AI-ready») stays on one line of the title: the browser breaks after every hyphen, and «ИИ-» alone at the end of a line reads as a cut word. */
+function unbroken(title: ReactNode): ReactNode {
+  if (typeof title !== 'string' || !title.includes('-')) return title
+  return title.split(/(\S+-\S+)/).map((w, i) => (i % 2 && w.length <= 16 ? <span key={i} className="whitespace-nowrap">{w}</span> : w))
+}
+
 export function PageHeader({
   lang,
   breadcrumbs,
@@ -130,7 +136,7 @@ export function PageHeader({
             <h1></h1> в разметке хуже отсутствующего: это единственный заголовок
             первого уровня на странице, и поисковик читает его как заявленный и
             не заполненный. */}
-        {title ? <H1>{title}</H1> : null}
+        {title ? <H1>{unbroken(title)}</H1> : null}
 
         {/* Подзаголовок — всегда `Lead`. Четыре размера, что были на пяти
             страницах, различались не смыслом, а тем, кто их писал. */}

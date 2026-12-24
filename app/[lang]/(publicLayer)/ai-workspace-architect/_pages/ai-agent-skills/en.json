@@ -1,0 +1,151 @@
+{
+  "title": "AI Agent Skills: A Catalog of 3,240 Checked Ones",
+  "description": "AI agent skills for Claude Code: 5,330 read, 3,240 on offer. How an agent picks a skill, when it writes its own and why nothing is installed without you.",
+  "keywords": "AI agent skills, Claude Code skills catalog, skills.sh, checked agent skills, AI content creation",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A skill is recorded experience: how to do one task well. Thousands of developers write them. A Fractera agent does not have to discover everything anew, it first looks at who has already solved this.",
+      "bid": "k0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A funnel: 5,330 read, 3,240 on offer, up to seven for a task, one after your consent.",
+      "bid": "k0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The catalog in numbers",
+      "bid": "k0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "How many"
+      ],
+      "rows": [
+        [
+          "Skills read from skills.sh",
+          "5,330"
+        ],
+        [
+          "Can be installed as they are",
+          "1,653"
+        ],
+        [
+          "Need an outside service or a key",
+          "669"
+        ],
+        [
+          "Worth taking only as an idea",
+          "918"
+        ],
+        [
+          "Of no use to a node, not offered",
+          "2,090"
+        ]
+      ],
+      "bid": "k0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each has a card: what the skill does, what it needs, which licence it has, whether there are scripts inside. The whole catalog is one file, [cards.jsonl](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/agent-kit/skills/catalog/cards.jsonl), and it arrives with the node. The numbers were taken from it on 24 December 2026.",
+      "bid": "k0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How the agent chooses",
+      "bid": "k0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "You say what you want to do. The agent searches the catalog by meaning, right on your machine, and gets up to seven cards. It reads them and shows you the fitting ones: what each can do and which it would take itself.",
+      "bid": "k0006"
+    },
+    {
+      "kind": "text-code",
+      "text": "task: \"a page that looks like a paper document\"\n→ kami               document layout, MIT\n→ web-typography     fonts and the rhythm of text\n→ article-writing    the structure of an article\nkami is chosen, its layout rules are taken",
+      "bid": "k0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is a real choice: the page you are reading is laid out by the rules of the skill [kami](https://github.com/tw93/kami). The names in the example are shortened.",
+      "bid": "k0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When no skill fits whole",
+      "bid": "k0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then the agent writes its own. It takes the best of what it found, if the licence allows it, adds the rules of your project and keeps the skill in your node. A skill can also be made from a post you sent as text.",
+      "bid": "k0010"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. Three skills of others give one strong thought each, and one of your own comes out.",
+      "bid": "k0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What they are used for",
+      "bid": "k0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Skills help with building, texts, research and design. For [AI content creation](/en) there are skills of editing and voice, and for sites there is a separate [showcase of design skills](/en/design): 14 of them can be seen live on one and the same page.",
+      "bid": "k0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "k0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "The design showcase is open: [fractera-design](https://github.com/Fractera/fractera-design). You can put a skill of your own into a service as a folder with a `SKILL.md` file, and the [agent of that service](/en/ai-workspace-architect/claude-code-agents) will start using it.",
+      "bid": "k0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "k0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A model wrote the cards and the marks. It helps to choose and does not replace a security check.",
+        "A skill is installed only after your yes, and a skill with scripts after a separate one.",
+        "The agent does not watch videos by a link. Send the text or tell it in your own words."
+      ],
+      "bid": "k0017"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Are these skills by Anthropic?",
+          "a": "Some of them are, but independent developers wrote most. The author and the licence are on the card."
+        },
+        {
+          "q": "Do skills work without the internet?",
+          "a": "The catalog and the search are with you. The skill itself is downloaded from GitHub when it is installed."
+        },
+        {
+          "q": "Can I add a skill that is not in the catalog?",
+          "a": "Yes. Give the agent a link, it will read the skill and say whether it fits."
+        }
+      ],
+      "bid": "k0018"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "k0019"
+    }
+  ]
+}

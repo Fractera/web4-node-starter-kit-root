@@ -1,22 +1,49 @@
 // @local — the picture of a screen that is a film: «sales and the talk with clients» (Roma to the core, Telegram 1495, 1519), «the agent in the browser» (1540, 1571). It is drawn
-// live in HTML, never a video (1469). The
+// live in HTML (1469); the marketplace is a video since 1805, `VideoScene`. The
 // server sends two still pictures of it and the browser takes one: a computer with a mouse whose person allows motion — the film's own first moment, so the
 // film begins where the picture stood; a phone, a touch screen, «reduce motion» — the moment when the whole story is on the stage.
 // No blurred preview: the pictures are transparent, and next/image draws the preview of such a picture as a grey stain (seen on the live page, 2026-12-23).
 import Image from "next/image"
+import { NO_PICTURE } from "../back"
 import type { ControlWords } from "../words"
 import type { FilmWords } from "./films"
 import { FilmPlayer } from "./player.client"
+import { FilmVideo } from "./video.client"
 import p from "./player.module.css"
+import v from "./video.module.css"
 
 const SIZES = "(max-width: 44rem) 92vw, (max-width: 68rem) 86vw, 44vw"
 
-/** `film` — the name of the film and of the folder of its pictures: `public/home/<film>/{first,whole}-<lang>.webp`. */
-export function FilmScene<K extends keyof FilmWords>({ film, lang, words, control }: { film: K; lang: string; words: FilmWords[K]; control: ControlWords }) {
+type Stills = { film: string; lang: string; alt: string }
+
+/** The two still pictures: `public/home/<film>/{first,whole}-<lang>.webp`. */
+function StillPair({ film, lang, alt }: Stills) {
   return (
-    <FilmPlayer film={film} words={words} control={control}>
+    <>
       <div data-block="bu001" className={p.first}><Image src={`/home/${film}/first-${lang}.webp`} alt="" width={1245} height={1440} sizes={SIZES} className={p.picture} /></div>
-      <div data-block="bu002" className={p.whole}><Image src={`/home/${film}/whole-${lang}.webp`} alt={words.alt} width={1245} height={1440} sizes={SIZES} className={p.picture} /></div>
-    </FilmPlayer>
+      <div data-block="bu002" className={p.whole}><Image src={`/home/${film}/whole-${lang}.webp`} alt={alt} width={1245} height={1440} sizes={SIZES} className={p.picture} /></div>
+    </>
   )
 }
+
+/** A live film; `film` — its name and the folder of its pictures. */
+export function FilmScene<K extends keyof FilmWords>({ film, lang, words, control }: { film: K; lang: string; words: FilmWords[K]; control: ControlWords }) {
+  return <FilmPlayer film={film} words={words} control={control}><StillPair film={film} lang={lang} alt={words.alt} /></FilmPlayer>
+}
+
+/** A film that is a video: `public/home/<film>/<spoken>.mp4`, and behind it `hall`, the picture of `public/home/back/` it carries inside. */
+export function VideoScene({ film, lang, alt, spoken, hall, control }: Stills & { spoken: string; hall: string; control: ControlWords }) {
+  return (
+    <FilmVideo src={`/home/${film}/${spoken}.mp4`} control={control}>
+      <picture>
+        <source media="(max-width: 68rem)" srcSet={NO_PICTURE} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/home/back/${hall}.avif`} alt="" loading="lazy" fetchPriority="low" decoding="async" className={v.hall} />
+      </picture>
+      <StillPair film={film} lang={lang} alt={alt} />
+    </FilmVideo>
+  )
+}
+
+/** The band of a screen with such a film. */
+export const videoBand = v.band

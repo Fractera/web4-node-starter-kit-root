@@ -1,0 +1,162 @@
+{
+  "title": "Which AI Model for Which Task: Opus, Sonnet, Haiku",
+  "description": "Which AI model for which task: Opus writes code, Sonnet texts, Haiku reminds. What your own machine counts, and where the rule is written in code.",
+  "keywords": "which AI model for which task, Claude Opus vs Sonnet vs Haiku, choose AI model, cheaper model for classification",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "One model for everything is expensive: a strong one spends the limit on trifles, a weak one spoils what is hard. In Fractera the model follows the work.",
+      "bid": "e0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The work on the left, the model on the right: from a reminder to building a service.",
+      "bid": "e0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who does what",
+      "bid": "e0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Work",
+        "Done by",
+        "Paid by"
+      ],
+      "rows": [
+        [
+          "Writing code, leading a build",
+          "Claude Opus",
+          "Your Claude subscription"
+        ],
+        [
+          "Writing texts, running processes",
+          "Claude Sonnet",
+          "Your Claude subscription"
+        ],
+        [
+          "A simple action, a reminder",
+          "Claude Haiku",
+          "Your Claude subscription"
+        ],
+        [
+          "Transcribing voice, translating",
+          "OpenAI models",
+          "Your OpenAI key"
+        ],
+        [
+          "Reading a new memory entry",
+          "OpenAI with a key, Claude without one",
+          "The key or the subscription"
+        ],
+        [
+          "Counting vectors",
+          "MiniLM on your machine",
+          "Free, no key needed"
+        ]
+      ],
+      "bid": "e0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The rule is in the code",
+      "bid": "e0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "A build has passes: main, design, texts and the study of someone else's product. Each pass has a model of its own, and this is no advice to the agent but two lines in the file [modes.cjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/agent-kit/modes.cjs).",
+      "bid": "e0005"
+    },
+    {
+      "kind": "text-code",
+      "text": "PASS_MODEL = { main: 'opus', design: 'opus',\n               texts: 'sonnet', study: 'opus' }\nMODEL      = { build: 'opus', work: 'sonnet' }",
+      "bid": "e0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can also change the model with a word: write \"switch to Haiku\" to the agent, and it restarts while the conversation stays.",
+      "bid": "e0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A model for every matter",
+      "bid": "e0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "In [Projects](/en/projects) the choice is finer still. The agent weighs each matter and gives it a model, whose name is on the card. One tap raises it to a stronger one. This way a [proactive AI agent](/en) reminds you of a meeting on a cheap model and builds a page on a strong one.",
+      "bid": "e0009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When no model is needed",
+      "bid": "e0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "The cheapest request is the one that was never made. If the work repeats, it moves to [code without tokens](/en/ai-workspace-architect/zero-token-architecture). If you need to find something similar, [vectors and a graph](/en/ai-workspace-architect/knowledge-graph-without-llm) are enough.",
+      "bid": "e0011"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. The ladder of choice: code, your own machine, Haiku, Sonnet, Opus.",
+      "bid": "e0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "There are very narrow models too. Jev by TypeSafe, for example, writes no text: it picks an answer or gives a score. On its [price page](https://docs.typesafe.ai/models) a million input tokens cost $0.042 and the output was free (we looked on 22 December 2026). Fractera does not include it, but your service can call such a model for validation if you have a key.",
+      "bid": "e0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the rule for yourself",
+      "bid": "e0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open your service, tell the agent which work is the most frequent for you and which model should do it. The rule lives in your copy of the code and can be changed for your business.",
+      "bid": "e0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "e0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The agents run on Claude only. A ChatGPT subscription will not start them.",
+        "The limit of a subscription is shared by the agents that run on it.",
+        "Nobody guarantees the best model for a task. We wrote down the rule we use ourselves."
+      ],
+      "bid": "e0017"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Why does Sonnet write the texts and not Opus?",
+          "a": "Sonnet is enough for our texts, and the limit of the strong model is left for code. You can change the rule for your service."
+        },
+        {
+          "q": "Do I need an OpenAI key?",
+          "a": "Only for voice, translation and reading memory entries. The agents run without it."
+        },
+        {
+          "q": "Can I connect a local language model?",
+          "a": "Not for the agents. Inside your own service you call whatever you like, a model on your machine included."
+        }
+      ],
+      "bid": "e0018"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "e0019"
+    }
+  ]
+}

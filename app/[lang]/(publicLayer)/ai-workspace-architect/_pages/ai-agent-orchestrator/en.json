@@ -1,0 +1,157 @@
+{
+  "title": "AI Agent Orchestrator: What the Fractera Core Does",
+  "description": "An AI agent orchestrator on your own server: a registry of services, one standard, 198 steps before a build and a main agent that hands out the work.",
+  "keywords": "AI agent orchestrator, agentic AI, self-hosted agent orchestration, Claude Code orchestrator",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The core is the centre of a node. It knows every service, hands work to the agents and makes sure all of them keep the same rules. It builds no products itself: every service has an agent of its own for that.",
+      "bid": "b0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The core in the centre, services with their agents around it, a gate of checks before a build.",
+      "bid": "b0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Four duties of the core",
+      "bid": "b0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Duty",
+        "What it looks like"
+      ],
+      "rows": [
+        [
+          "Registry",
+          "One file names every service, its repository and its pinned version."
+        ],
+        [
+          "Birth",
+          "The core creates a service from a template and gives it an address, a key and an agent."
+        ],
+        [
+          "Introduction",
+          "It shows an agent which neighbour already does what is needed."
+        ],
+        [
+          "Standard",
+          "Checks written in code keep out of a build whatever breaks the rules."
+        ]
+      ],
+      "bid": "b0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The main agent",
+      "bid": "b0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "A main agent on Claude Code lives in the core. You write one phrase to it in Telegram, it decides whose work this is and hands it to the right service. If there is no such service yet, the agent looks for a ready one in the [store](/en/ai-workspace-architect/ai-microservices-marketplace) or offers to build your own from the template.",
+      "bid": "b0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "This approach is called [agentic AI](/en): the model chooses the steps and tools itself, while a person sets the goal and confirms what matters. In Fractera a build, a publication, a purchase and any secret matter.",
+      "bid": "b0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "The main agent does not read other agents' code. It sees the cards of the services and their reports, so its window is not filled with details and the services work in parallel.",
+      "bid": "b0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Code holds the standard",
+      "bid": "b0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "A rule written in words is forgotten one day. So 198 steps run before every build of the core: checks, tests and file preparation. Types, links, search markup, contrast, translations and the borders between services are among them.",
+      "bid": "b0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "One red step stops the build. The previous version keeps working meanwhile, and visitors notice nothing.",
+      "bid": "b0010"
+    },
+    {
+      "kind": "text-code",
+      "text": "npm run check:static       pages are ready in advance\nnpm run check:contrast     the text is readable\nnpm run check:api          doors are closed to strangers\nnpm run check:microservices  the registry tells the truth",
+      "bid": "b0011"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. An edit passes the steps in turn: green lets it through, red returns it to the agent.",
+      "bid": "b0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can read the steps yourself: they are the `prebuild` line of [package.json](https://github.com/Fractera/web4-node-starter-kit/blob/main/package.json).",
+      "bid": "b0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What happens when the core restarts",
+      "bid": "b0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "On 22 December 2026 the core was restarted on a working node. The site processes kept their numbers, and the addresses answered after the restart. The agents stopped together with the core, because their conversations live in it. After the start the node brings interrupted conversations back by itself.",
+      "bid": "b0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take the core for yourself",
+      "bid": "b0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The core is open under the MIT licence, in the repository [web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit). The registry, the panel, the rules and the main agent are there. Make your own copy, install a node and add [your microservices](/en/ai-workspace-architect/microservices-for-ai-agents).",
+      "bid": "b0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "b0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The main agent is not awake all the time. It works when somebody writes to it, when a service reports or asks for help.",
+        "The core imposes no single design: every service has its own look.",
+        "There is one core per node. If it stops, the agents are silent until it is started again."
+      ],
+      "bid": "b0019"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How is it different from agent frameworks?",
+          "a": "A framework gives you a library to assemble agents from. Fractera gives a working node: services, sign-in, memory and a panel already stand, and the agent is connected."
+        },
+        {
+          "q": "Can the core publish something by itself?",
+          "a": "The agent's rules require your explicit yes to a build, a publication and a purchase."
+        },
+        {
+          "q": "Does the core need an API key?",
+          "a": "Not for the agents, they run on a Claude subscription. Which model does what is told in the part [about models](/en/ai-workspace-architect/which-ai-model-for-which-task)."
+        }
+      ],
+      "bid": "b0020"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "b0021"
+    }
+  ]
+}

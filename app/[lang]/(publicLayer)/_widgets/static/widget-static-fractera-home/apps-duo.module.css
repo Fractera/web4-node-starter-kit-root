@@ -2,31 +2,7 @@
    stars, «screen 2: two phones, a small overlap, a callout over each», its phone and touch sizes), moved to the home (Roma, Telegram
    1228). The phones are the home's RealPhone, itself Projects' Phone 1:1: their sizes go in through its variables. */
 
-/* the band: Projects' second sky with its stars */
-.sky {
-  background:
-    radial-gradient(62rem 40rem at 30% 50%, rgb(110 74 255 / 0.6), transparent 70%),
-    linear-gradient(#0d1140, #171a5c);
-}
-.sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.6px 1.6px at 8% 14%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 21% 71%, #fff, transparent),
-    radial-gradient(1.8px 1.8px at 34% 33%, #ffd9a4, transparent),
-    radial-gradient(1.2px 1.2px at 47% 88%, #fff, transparent),
-    radial-gradient(1.6px 1.6px at 58% 9%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 69% 52%, #fff, transparent),
-    radial-gradient(1.8px 1.8px at 81% 24%, #ffd9a4, transparent),
-    radial-gradient(1.2px 1.2px at 92% 79%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 14% 44%, #fff, transparent),
-    radial-gradient(1.6px 1.6px at 76% 93%, #fff, transparent);
-}
-
+/* the band is the home's own with Roma's picture behind it (1806, back.tsx); `.sky` stays as the hook of the motion below */
 /* the two phones and their caption, centred under them */
 .duoBox { min-width: 0; }
 @media (hover: hover) and (min-width: 68.01rem) { .duoBox { zoom: var(--home-pic, 1); } }
@@ -53,8 +29,6 @@
 @keyframes phoneIn { from { translate: 0 3rem; scale: 0.94; } to { translate: 0 0; scale: 1; } }
 
 /* mobile and touch: a finished picture */
-/* one column: one flat colour, no stars (Roma, 1709) */
-@media (max-width: 68rem) { .sky::before { display: none; } }
 @media (hover: none), (max-width: 68rem) {
   .duoBox { order: 2; }
   .stage {

@@ -1,0 +1,173 @@
+{
+  "title": "AI Agent Security: a Wall, Keys and Your Yes",
+  "description": "AI agent security on your own server: every service has its own Linux user and key, and a script of attacks tests the wall. What is closed and what is not.",
+  "keywords": "AI agent security, AI agent isolation, sandbox for AI agents, open source AI agent, human approval for AI agents",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "An agent with access to your data is dangerous in two ways: it can make a mistake, and it can be deceived by someone else's text. So Fractera limits what it can reach and leaves the important decisions to you.",
+      "bid": "p0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. Three circles of protection: the wall around a service, the keys to the stores, your confirmation.",
+      "bid": "p0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The wall around a service",
+      "bid": "p0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "On a server each of your services runs as a separate Linux user. Other services' files, the settings of the node and the neighbours' processes are closed to it by the system itself, whatever words may have convinced the agent.",
+      "bid": "p0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "We test the wall the way a burglar would. A script starts inside a service and tries to get out. To every attempt it answers with one word: HOLDS if the wall held, HOLE if there was a hole.",
+      "bid": "p0004"
+    },
+    {
+      "kind": "text-code",
+      "text": "HOLDS  cannot read /etc/shadow\nHOLDS  no sudo\nHOLDS  no docker socket\nHOLDS  data without a key refused\nHOLDS  a neighbour's key forged from own mac refused",
+      "bid": "p0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is the format of the answer from the script [redteam.sh](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/dedicated-server/redteam.sh). Run it on your own server and read your own result.",
+      "bid": "p0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A key opens only its own",
+      "bid": "p0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The database, files, vectors, graph and memory ask for the key of the service. By it a store knows whose place this is and shows no other. A neighbour's key cannot be forged from your own: this is one of the attacks in the script.",
+      "bid": "p0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The doors between services are closed to the internet: a request from outside is refused even with a key.",
+      "bid": "p0009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What waits for your yes",
+      "bid": "p0010"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Action",
+        "Who decides"
+      ],
+      "rows": [
+        [
+          "Build and publish a new version",
+          "You"
+        ],
+        [
+          "Publish a text in your name",
+          "You"
+        ],
+        [
+          "Buy a starter or pay",
+          "You, with your own hand"
+        ],
+        [
+          "Enter a password or a key",
+          "You, in a protected form"
+        ],
+        [
+          "Step outside the folder of a service",
+          "The main agent of the core, by the rules"
+        ]
+      ],
+      "bid": "p0011"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. An agent's request stops at the gate until a person answers.",
+      "bid": "p0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "When an agent [works in your browser](/en), the same rule holds: it fills in, and you confirm the button that sends or pays.",
+      "bid": "p0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Letters between agents",
+      "bid": "p0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "Plain functions, with no model, check everything that goes to someone else's agent. They let no card numbers or keys through and hide phones and e-mail addresses. Text from a page or a letter is material for the agent, never an order.",
+      "bid": "p0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What happens in a failure",
+      "bid": "p0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "A mistake in the code of one service does not stop the others, since each has [its own process](/en/ai-workspace-architect/microservices-for-ai-agents). One press brings a failed version back, and the database stays as it was.",
+      "bid": "p0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "p0018"
+    },
+    {
+      "kind": "text-p",
+      "text": "The whole wall is in open code: [fractera-element.sh](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/dedicated-server/fractera-element.sh) starts services as their own users, and the script of attacks tests it. Both can be adapted to your own server.",
+      "bid": "p0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "p0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This is not a virtual machine: the processor, memory and disk are shared, with no quota for a service.",
+        "A home computer has no such wall, services run there as your own user.",
+        "The way out to the internet is open to services.",
+        "The core and Fractera's built-in services stand outside the wall, the node trusts them.",
+        "There was no outside audit. The code is open, and any specialist can examine it."
+      ],
+      "bid": "p0021"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can an agent delete my data?",
+          "a": "In its own service, technically yes, so a deletion and other important actions require your consent, and it is wise to keep copies of what matters."
+        },
+        {
+          "q": "Does it protect from harmful instructions on websites?",
+          "a": "Partly. The rules tell the agent to treat other people's text as data, and the wall and the confirmations limit the damage if a rule fails."
+        },
+        {
+          "q": "Does Fractera see my data?",
+          "a": "The node stands with you, and no Fractera server is between you and your visitors. The model gets what it needs for a task."
+        }
+      ],
+      "bid": "p0022"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "p0023"
+    }
+  ]
+}

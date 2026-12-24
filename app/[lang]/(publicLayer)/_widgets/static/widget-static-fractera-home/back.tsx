@@ -5,7 +5,7 @@ import s from "./back.module.css"
 /** Stands in place of a background where none is shown, so a phone downloads nothing. */
 export const NO_PICTURE = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
-export type BackName = "mall" | "line" | "flow" | "studio" | "crawl" | "street" | "city" | "start" | "sales" | "servers" | "banks" | "liberty"
+export type BackName = "line" | "flow" | "studio" | "crawl" | "street" | "city" | "start" | "sales" | "servers" | "banks" | "liberty" | "team"
 
 /** The band of the screen: `side` — where its picture stands. */
 export const backBand = (side: "l" | "r") => (side === "l" ? s.left : s.right)

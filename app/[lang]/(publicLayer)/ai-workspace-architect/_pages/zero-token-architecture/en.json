@@ -1,0 +1,173 @@
+{
+  "title": "Zero Token Architecture: Code Runs What Repeats",
+  "description": "Zero token architecture in practice: the model solves a task once and a script repeats it. A worked calculation for 50 pages read every morning.",
+  "keywords": "zero token architecture, what is zero token architecture, reduce AI costs, save Claude tokens, Claude Code",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A model is needed to understand a task. To repeat what is understood, a program is enough. The economics of Fractera rest on this rule.",
+      "bid": "d0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The model solves a task the first time, a script runs it from the second time on.",
+      "bid": "d0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where the name comes from",
+      "bid": "d0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Kelsey Hightower introduced the term zero token architecture. The idea is simple: use a model to write ordinary code, then run that code without the model. We took it as a law for all agents of a node.",
+      "bid": "d0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Three ways to do without a model",
+      "bid": "d0004"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Way",
+        "What it is",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Script",
+          "A chain of actions written in code",
+          "Collect the figures every morning and put them in a table"
+        ],
+        [
+          "Door",
+          "A call two agents agreed on once",
+          "A site asks the vectors service for the numbers of a search"
+        ],
+        [
+          "Clock",
+          "An entry in the calendar of a service",
+          "At nine in the morning remind about an invoice"
+        ]
+      ],
+      "bid": "d0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "When the same request comes back, the agent answers first and then offers once to turn it into a script, with the price. You decide. The rule itself is open: [repeated-work-to-scripts](https://github.com/Fractera/web4-node-starter-kit/blob/main/.claude/skills/repeated-work-to-scripts/SKILL.md).",
+      "bid": "d0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A worked example",
+      "bid": "d0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say you want to know every morning what changed at ten competitors, five pages each. An average page weighs about 2,500 tokens, an estimate from Anthropic's documentation.",
+      "bid": "d0008"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "The model reads everything",
+        "Code compares, the model reads the changes"
+      ],
+      "rows": [
+        [
+          "One morning",
+          "125,000 tokens",
+          "about 250 tokens"
+        ],
+        [
+          "30 days",
+          "3,750,000 tokens",
+          "about 7,500 tokens"
+        ],
+        [
+          "At the price of Claude Opus, $4 per million",
+          "$15",
+          "3 cents"
+        ]
+      ],
+      "bid": "d0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is a calculation, and it covers the reading only. The model's answer costs the same in both cases, and building such a service spends tokens once. On a subscription you do not pay per token, but the limit lasts longer. Pages may be collected only where the rules of the site allow it.",
+      "bid": "d0010"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. Two bars of reading per month: 3,750,000 tokens and 7,500.",
+      "bid": "d0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where the model stays",
+      "bid": "d0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "A script will not understand a letter from an unhappy customer or think up a headline. Where judgement is needed, the [right model](/en/ai-workspace-architect/which-ai-model-for-which-task) works. Your [personal AI assistant](/en) does not get any duller: it spends attention on what really needs thought.",
+      "bid": "d0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "Finding what is similar in meaning also does without a language model, see the part [about the graph and vectors](/en/ai-workspace-architect/knowledge-graph-without-llm).",
+      "bid": "d0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it",
+      "bid": "d0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The template of a utility service is in [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter): the door, the key and the sign-in check are written. Put your script there, and every service of the node can use it.",
+      "bid": "d0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "d0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The node rewrites nothing by itself. A script appears after your consent.",
+        "A script breaks when someone else's page or format changes. Then the agent is needed again.",
+        "We have not measured the saving for a whole node and give no such number."
+      ],
+      "bid": "d0018"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "So does a node work with no AI at all?",
+          "a": "What repeats works without a model: sites, doors, reminders, search by meaning. The new, the disputed and the human still goes to the model."
+        },
+        {
+          "q": "How much will it save me?",
+          "a": "It depends on how often your tasks repeat. Take one of them and count it as in the table above."
+        },
+        {
+          "q": "Who writes the script?",
+          "a": "The agent of your service. You describe the task in words and confirm the result."
+        }
+      ],
+      "bid": "d0019"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "d0020"
+    }
+  ]
+}

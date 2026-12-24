@@ -1,0 +1,158 @@
+{
+  "title": "Knowledge Graph Without an LLM: LightRAG and Local Vectors",
+  "description": "A knowledge graph and vectors on your own machine without an LLM: LightRAG, MiniLM, 384 numbers, 6 to 25 ms a phrase. A ready door, code and limits.",
+  "keywords": "knowledge graph without LLM, LightRAG knowledge graph, local embeddings, self-hosted vector search, semantic search",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A knowledge graph is usually built like this: a language model reads every document and draws the links, and an outside service counts the vectors for money. Here your own processor counts the vectors, and the graph takes ready links and answers by keywords.",
+      "bid": "g0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A graph of links and a vector beside it: two ways to find the same thing.",
+      "bid": "g0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Vectors: meaning in numbers",
+      "bid": "g0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The vectors service turns a text into 384 numbers. Texts close in meaning get close numbers, even when the words or the language differ. A small MiniLM model does it, and it knows about 50 languages.",
+      "bid": "g0003"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "What",
+        "How much"
+      ],
+      "rows": [
+        [
+          "Size of the model file",
+          "235 MB"
+        ],
+        [
+          "Memory of the service",
+          "about 0.8 GB, up to 1 GB under load"
+        ],
+        [
+          "A short phrase",
+          "6 to 25 milliseconds"
+        ],
+        [
+          "Length of one text",
+          "the first 128 tokens"
+        ]
+      ],
+      "bid": "g0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "The measurements were made on a laptop with an Intel i7 and are in the [README of the service](https://github.com/Fractera/fractera-embeddings-starter#the-price-in-memory).",
+      "bid": "g0005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The graph: who is tied to what",
+      "bid": "g0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "The graph runs on the open LightRAG engine. It keeps entities, the links between them and the pieces of text they come from. You bring a ready graph and then ask by keywords.",
+      "bid": "g0007"
+    },
+    {
+      "kind": "text-code",
+      "text": "supplier \"Clay & Co\"\n  ├─ supplies     → white clay\n  ├─ mentioned in → invoice 214\n  └─ delivery     → 12 December",
+      "bid": "g0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The graph has no process running all the time. Every call starts one operation, which takes about two seconds and some 200 MB of memory, and then everything is released.",
+      "bid": "g0009"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. A call to the graph: start, one operation, answer, memory free.",
+      "bid": "g0010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where the links come from",
+      "bid": "g0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "There are two ways. If the data already lies in fields, like invoices, orders or a catalog, an ordinary script draws the links and no model is needed at all. If it is free text, a language model reads it once. This is what the [deep memory](/en/ai-workspace-architect/ai-agent-memory) does: it reads an entry, puts the links into the graph and later searches without reading again.",
+      "bid": "g0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why your product needs it",
+      "bid": "g0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "Imagine a catalog of a thousand goods. To answer \"what goes with this vase\" you do not have to give the model the whole catalog. Vectors find a dozen similar ones, the graph shows what was bought together, and the model gets only these lines. That is [zero token architecture](/en/ai-workspace-architect/zero-token-architecture) at work.",
+      "bid": "g0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "Everything is counted on your side. For [self-hosted AI](/en) this matters: the catalog, the invoices and the letters do not go to an embeddings service.",
+      "bid": "g0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "g0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two separate repositories under MIT: [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter) counts the vectors, [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter) keeps the graph. The model is downloaded once and checked by its checksum.",
+      "bid": "g0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "g0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Free text without a language model gives similar pieces, not links.",
+        "A long text has to be cut: the model reads the first 128 tokens.",
+        "Calls to the graph go in turn, one at a time. It is not meant for hundreds of requests a second.",
+        "We have not measured the speed of the whole search by meaning."
+      ],
+      "bid": "g0019"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I need a graphics card?",
+          "a": "No, the measurements above were made on an ordinary processor."
+        },
+        {
+          "q": "Can I use another embedding model?",
+          "a": "You can, but old vectors cannot be compared with new ones. A graph counted by another model is set aside whole, and the new one starts empty."
+        },
+        {
+          "q": "How is it different from plain LightRAG?",
+          "a": "The engine is the same, with a pinned version. We do not call a language model inside it: whoever writes brings the links."
+        }
+      ],
+      "bid": "g0020"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "g0021"
+    }
+  ]
+}

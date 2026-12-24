@@ -1,8 +1,8 @@
 // @local — the film of the marketplace screen (Roma to the core, Telegram 1609, 1612, 2026-12-23): the Personal HQ on a phone, a person asks for a fishing shop, ten templates drop down, and every template
 // that is pressed sends its screens flying to the left of the phone; from there they fly one by one into its glass and make one long page, come out together and leave (1615). No library: `seek` draws any second. A stage of 750 × 880 pixels, scaled as one by the player (film-stage/). The screens of the shops
 // are pictures drawn by the core's data/main-agent/market-section/shops.mjs with Roma's photographs; `words.shots` is the folder of their language.
-import type { Film } from "../film-stage/films"
-import type { MarketFilmWords } from "../words"
+import type { Film } from "../../app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/film-stage/films"
+import type { MarketFilmWords } from "../../app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/words"
 import "./film.css"
 
 type El = HTMLElement

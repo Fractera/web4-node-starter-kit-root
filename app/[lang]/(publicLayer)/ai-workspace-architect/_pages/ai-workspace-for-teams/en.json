@@ -1,0 +1,163 @@
+{
+  "title": "AI Workspace for Teams: an Agent for Every Employee",
+  "description": "An AI workspace for teams: every employee gets an agent, memory, a bot and projects. How a place is made in minutes and what the owner can and cannot see.",
+  "keywords": "AI workspace for teams, self-hosted AI workspace, AI agent for employees, AI for teams, sales automation",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A new employee is usually given access to a dozen programs. Here they get one place that already has an agent, tasks, a calendar and pages for their customers. We call it a personal headquarters.",
+      "bid": "l0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The owner and three employees: each has an agent, memory, a bot and projects.",
+      "bid": "l0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a headquarters appears",
+      "bid": "l0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the main agent: \"Make a workplace for Anna, she runs sales.\" The agent creates a new service from the template and gives it an address and a name. Three such births on our node took five to eight minutes. Then the employee signs in to their own Claude subscription and creates a bot, a few minutes more.",
+      "bid": "l0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who has what",
+      "bid": "l0004"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "The employee",
+        "The owner"
+      ],
+      "rows": [
+        [
+          "An agent and a conversation with it",
+          "yes",
+          "yes"
+        ],
+        [
+          "Memory and files",
+          "yes",
+          "yes"
+        ],
+        [
+          "Projects, matters, a calendar",
+          "yes",
+          "yes"
+        ],
+        [
+          "Pages and roles for customers",
+          "yes",
+          "yes"
+        ],
+        [
+          "Keys of the node",
+          "no",
+          "yes"
+        ],
+        [
+          "Other people's data",
+          "no",
+          "kept by the node, open to the owner of the computer"
+        ],
+        [
+          "Right to create new services",
+          "asks the agent, the owner decides",
+          "yes"
+        ]
+      ],
+      "bid": "l0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Everything is built the same way, so nobody has to be taught twice. What you have learned, an employee will do at their own place.",
+      "bid": "l0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it changes in the work",
+      "bid": "l0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "A person who runs sales describes the process to the agent, and it puts together a page of requests, answers to frequent questions and reminders. So [sales automation](/en) begins with one person and their habits, without one program for everybody.",
+      "bid": "l0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "When a tool is missing, the employee's agent asks the core. The core looks among the neighbours, then in the [store](/en/ai-workspace-architect/ai-microservices-marketplace), and you confirm the purchase.",
+      "bid": "l0009"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. An employee's request: their agent, the core, the neighbours, the store, your decision.",
+      "bid": "l0010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Subscriptions and limits",
+      "bid": "l0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Everyone works on their own Claude subscription. The provider's rules require it: one subscription may not be shared among several people. In return the limits do not mix, and a busy employee does not leave the others without an agent. The owner sees how full the window of each subscription is and a ledger of paid calls by service.",
+      "bid": "l0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "l0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "A headquarters is born from the same open template as any service: [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter). [Projects](/en/projects), sign-in and the agent are already inside. The rules by which the agent sets up a place for a person are open too: [integrator](https://github.com/Fractera/web4-node-starter-kit/blob/main/.claude/skills/integrator/SKILL.md).",
+      "bid": "l0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "l0015"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "We set up headquarters for people close to us, as a test. A whole company has not worked on this yet.",
+        "How many headquarters work at once is decided by the memory of the computer.",
+        "The node does not add up spending per person and does not compare people's results.",
+        "The owner of the computer can technically read everything that lies on it. Tell your employees so."
+      ],
+      "bid": "l0016"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Does an employee need a computer?",
+          "a": "A phone with Telegram is enough to talk to the agent. The node runs on your computer or server."
+        },
+        {
+          "q": "What happens to a headquarters when a person leaves?",
+          "a": "The service stays on the node. You can hand it to someone else or delete it, and before that the node shows what will be lost."
+        },
+        {
+          "q": "Can an employee make an app for customers?",
+          "a": "Yes, it is an ordinary page of their headquarters with [roles](/en/ai-workspace-architect/auth-and-roles). A separate product with its own people is set up as a new service."
+        }
+      ],
+      "bid": "l0017"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "l0018"
+    }
+  ]
+}

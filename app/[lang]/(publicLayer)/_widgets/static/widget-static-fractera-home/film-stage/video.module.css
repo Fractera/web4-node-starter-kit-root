@@ -1,0 +1,17 @@
+/* A film that is a video (video.client.tsx; Roma, 1805) and the hall behind it. The video cannot be seen through, so it carries its piece of the hall inside; the page lays the very same picture by the units of the stage
+   (750 × 880, player.module.css) and not by the section, and the two are one ground at every width. Made by the core's data/main-agent/market-section/video/ (ground.mjs, film.mjs): a change of a number here asks for the film again. */
+
+/* the recording: 970 × 1140 units, its corner at -160, -130; the thin fade of its edges takes the last trace of the codec away */
+.film { position: absolute; left: -21.3333%; top: -14.7727%; width: 129.3333%; height: 129.5455%; max-width: none; object-fit: fill; opacity: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 96%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 96%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+:global([data-on]) > .film { opacity: 1; }
+
+/* one column has no picture behind it (Roma, 1709) */
+.hall { display: none; }
+@media (min-width: 68.01rem) {
+  .hall { display: block; position: absolute; z-index: -1; left: -115.28%; top: -28.1818%; width: 374.88%; height: 162.5%; max-width: none; pointer-events: none; }
+  /* the glow of back.module.css under the hall, and over everything the soft ends of the band, as `.back` has them by its mask */
+  .band::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42% 62% at 30% 50%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%); }
+  .band::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: inherit; -webkit-mask: linear-gradient(#000 0, transparent 9%, transparent 91%, #000 100%); mask: linear-gradient(#000 0, transparent 9%, transparent 91%, #000 100%); }
+}

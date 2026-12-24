@@ -1,0 +1,146 @@
+{
+  "title": "Next.js Boilerplate for AI Apps: Pages Ready in Advance",
+  "description": "A Next.js 16 boilerplate for AI apps: pages built in advance, languages, search, private areas. How a folder becomes a page and why a build may refuse.",
+  "keywords": "Next.js boilerplate for AI apps, Next.js 16 starter, static pages, open source Next.js starter, React 19",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The same engine lies under every Fractera service: Next.js 16, React 19, TypeScript and Tailwind. Its main habit is to build a page in advance, so that a visitor waits for nothing.",
+      "bid": "i0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A page is built once and handed out as many times as needed.",
+      "bid": "i0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why a public page does not go to the database",
+      "bid": "i0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "When a page is built on every request, every visitor costs processor work and a trip to the database. Here a public page is a finished file. It opens without JavaScript, a search engine sees the whole text, and a stopped database does not disturb it.",
+      "bid": "i0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The check [check-static.mjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/check-static.mjs) watches over this. One line is enough to make a page dynamic without anyone noticing, so a build does not let such a line through.",
+      "bid": "i0004"
+    },
+    {
+      "kind": "text-code",
+      "text": "app/\n  [lang]/            the language in the address\n    (publicLayer)/   ready pages, seen by all\n    (protectedLayer)/ private areas, by role\n  api/               doors that check",
+      "bid": "i0005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A new page is a folder of data",
+      "bid": "i0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "To add an article, the agent puts a file of words for each language into a folder. The code does not change, the route is already there. The page you are reading is made this way too.",
+      "bid": "i0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The sitemap, the search markup and the copy of the text for AI agents come from the same place. Nobody has to keep them by hand.",
+      "bid": "i0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A private area, where the data is live",
+      "bid": "i0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a private area everyone has their own data. The frame of the page is ready in advance there as well, and the data comes through a door that checks the [role of the person](/en/ai-workspace-architect/auth-and-roles). Someone else's data cannot get into a ready page: it is simply not there.",
+      "bid": "i0010"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. The frame is ready in advance, private data comes through a door with a lock.",
+      "bid": "i0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is already inside",
+      "bid": "i0012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Languages: the language code in the address, translation as a separate pass.",
+        "Search: titles, a sitemap, schema.org markup, a picture for social networks.",
+        "Look: colours and fonts in one place, with samples in [Design](/en/design).",
+        "Checks before a build: types, links, contrast, static pages."
+      ],
+      "bid": "i0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "So an [AI website builder](/en) does not begin with an empty sheet. You tell about your business, and the agent fills a ready engine.",
+      "bid": "i0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When the computer is off",
+      "bid": "i0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "If the node has its own domain, a copy of the public pages lies in your Cloudflare account and opens while the computer sleeps. Orders, sign-in and the agents wait until it is on. A temporary address has no such copy.",
+      "bid": "i0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "i0017"
+    },
+    {
+      "kind": "text-p",
+      "text": "The engine is in the template [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) under the MIT licence. It is a whole project and can be installed without a node, as shown in the part [about microservices](/en/ai-workspace-architect/microservices-for-ai-agents).",
+      "bid": "i0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "i0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "We have not measured the load. Ready pages are easy to hand out, but we promise no number of visitors.",
+        "A project for the whole planet cannot be built on one computer. For your own audience the foundation is enough.",
+        "The first build needs memory: on a computer with 8 GB it takes longer."
+      ],
+      "bid": "i0020"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I use another framework?",
+          "a": "For your own service, yes, if it keeps the node's contract. The ready checks and the agent's skills are made for Next.js."
+        },
+        {
+          "q": "Is it suitable for a shop?",
+          "a": "Yes, the catalog is built in advance, and the basket and orders go through doors. Payment is taken by a separate Stripe service, which needs your keys."
+        },
+        {
+          "q": "How many languages are supported?",
+          "a": "You set the languages yourself. The home page of fractera.ai, for example, came out in nine."
+        }
+      ],
+      "bid": "i0021"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "i0022"
+    }
+  ]
+}

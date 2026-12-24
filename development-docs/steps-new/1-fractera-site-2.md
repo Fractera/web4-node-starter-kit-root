@@ -249,3 +249,14 @@ Status: APPROVED by the core 2026-12-07 with three amendments (below). Build of 
 
 - Roma to the core, Telegram 1737 and 1743, 2026-12-24. The words of the page are translated into de, es, fr, it, pt, tr, zh (written with the skill `humanizer`, in the voice of the home: its «you» and its names of things); what is drawn inside pictures, phones, scenes and films stays English on every page but the Russian one, by his word. Each widget has `i18n/<lang>.json` laid over the English words by `lib/i18n/over.ts`; the Design drawing gets its words in `say.ts`; the letters of Turkish and French come from two latin-ext font files. The pages of the design skills are English (they open under /ru too): the seven other languages are led to /en by `next.config.ts`, not permanently. Search is unchanged: English only. The film of the first screen of Projects was Russian on the seven languages, now it is English. All of it is written by the core's script (data/main-agent/pages-port), a word changed by hand here would be lost at its next run.
 - 1-66: the machine copy of the page «Design» (`/<lang>/design/index.md`) answers again: the folder `design/[slug]` of 1-63 had taken its address, and the check of that release did not look at it. Eight titles made shorter, so that with «| Fractera» they fit 70 signs.
+
+### 1-68 The page «Architecture» · Pass: main · by the core's main agent
+
+- Roma to the core, Telegram 1751–1795, 2026-12-24: `/<lang>/ai-workspace-architect`, sixteen parts of the node in theses, a technical page without a story; in Russian and English, the other seven languages lead to English. A button in the header and the footer.
+
+### 1-69 Sixteen documents inside «Architecture», the marketplace's film as a video, a team behind the two Mini Apps · Pass: main · by the core's main agent
+
+- `/<lang>/ai-workspace-architect/<slug>`: one document for each part (Telegram 1753, 1771, 1801), in Russian and English, one look (`_components/document.module.css`, after the design skill kami, MIT): two figures each (places for Roma's pictures), limits, questions, the footnote that these are starters. What Geochron does not do yet is said on the page.
+- The film of `#marketplace` is a video (1805): `film-stage/video.client.tsx`, `VideoScene`; its source is in `development-docs/home-market/`. The hall behind it is laid by the units of the film, so the video and the page show one picture.
+- Roma's picture of a meeting behind `#two-apps` (1806), a computer only.
+- A short compound («ИИ-агента») is no longer cut after its hyphen in the title of a page (`components/content-page/page-header.server.tsx`).

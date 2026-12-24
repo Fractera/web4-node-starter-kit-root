@@ -1,0 +1,34 @@
+/* THE LOOK OF A DOCUMENT (root 1-69; Roma to the core, Telegram 1795, 2026-12-24: «минимальный дизайн но не уродство», one skill for all sixteen pages). Taken from the design
+   skill «kami» by tw93 (https://github.com/tw93/kami, MIT): the parchment page, one ink blue, warm greys, a book serif at weight 500 and no bolder, flat surfaces,
+   four sizes, a line of about 66 characters. It re-tones the site's own tokens inside this page, so every part of it is the site's own component. */
+.paper {
+  --background: #f5f4ed; --foreground: #141413; --card: #faf9f5; --card-foreground: #141413; --popover: #faf9f5; --popover-foreground: #141413;
+  --muted: #faf9f5; --muted-foreground: #504e49; --accent: #eef2f7; --accent-foreground: #1b365d; --secondary: #e4ecf5; --secondary-foreground: #1b365d;
+  --border: #d8d5c8; --input: #d8d5c8; --primary: #1b365d; --primary-foreground: #faf9f5; --ring: #1b365d; --destructive: #8b4513;
+  --font-body: "Source Serif 4 Variable", Charter, Georgia, serif; --font-heading: "Source Serif 4 Variable", Charter, Georgia, serif; --heading-weight: 500;
+  --app-w: 50rem; /* the column of the page inside this sheet only: about 70 characters of text */
+  color-scheme: light; background: var(--background); color: var(--foreground); font-family: var(--font-body); font-size: 1.125rem; font-optical-sizing: auto;
+}
+.paper :is(h1, h2, h3, h4) { font-family: var(--font-heading); font-weight: 500; color: var(--foreground); text-wrap: balance; }
+.paper h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.12; letter-spacing: -0.012em; }
+.paper h2 { font-size: clamp(1.6rem, 3vw, 1.95rem); line-height: 1.25; letter-spacing: -0.006em; margin-top: 3.5rem; margin-bottom: 0.9rem; }
+.paper :is(p, li) { text-wrap: pretty; }
+/* the text is read in the first ink, greys are for captions and notes */
+.paper :is(p, li, td):not(figcaption *, nav *, header *) { color: var(--foreground); }
+.paper p { line-height: 1.68; }
+/* the contents and the questions are plain lists on hairlines, no boxes */
+.paper article > nav[data-block="tc458"] { margin: 2rem 0 2.5rem; padding: 0 0 1.75rem; border-width: 0 0 1px; border-radius: 0; background: none; }
+.paper section dl { gap: 0; }
+.paper section dl > div { padding: 1.15rem 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+.paper section dd { font-size: 1.0625rem; line-height: 1.6; color: #3d3d3a; }
+.paper :is(strong, b) { font-weight: 600; }
+.paper li::marker { color: var(--primary); }
+.paper :is(pre, code) { font-family: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace; }
+.paper :is(p, li, td, dd) code { background: #f0eee6; border-radius: 3px; padding: 0.1em 0.32em; font-size: 0.84em; overflow-wrap: anywhere; }
+.paper pre { font-size: 0.875rem; line-height: 1.6; }
+.paper table { font-size: 1rem; }
+.paper th { font-weight: 600; color: #3d3d3a; }
+@media (max-width: 40rem) { .paper { font-size: 1.0625rem; } .paper pre { font-size: 0.75rem; padding: 0.9rem; } .paper h2 { margin-top: 2.75rem; }
+  .paper table { font-size: 0.875rem; line-height: 1.45; } .paper :is(th, td) { padding-inline: 0.35rem; hyphens: auto; hyphenate-limit-chars: 10 4 4; } }
+.paper aside[role="note"] { margin: 3rem 0 0; border-radius: 8px; background: #f0e0d8; border-color: #dcc3b6; }
+.paper aside[role="note"] :is(p, small) { font-size: 1.0625rem; line-height: 1.6; font-weight: 400; }

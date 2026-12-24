@@ -82,6 +82,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Root 1-69: the nested pages of the architecture.
+  for (const page of branchChildren("(publicLayer)", "ai-workspace-architect")) {
+    for (const lang of indexableLanguages(page)) {
+      out.push({ url: urlFor(lang, `/ai-workspace-architect/${page.slug}`), changeFrequency: "weekly", priority: 0.8 })
+    }
+  }
+
   // Root 1-63: the pages of the design skills.
   for (const page of branchChildren("(publicLayer)", "design")) {
     for (const lang of indexableLanguages(page)) {

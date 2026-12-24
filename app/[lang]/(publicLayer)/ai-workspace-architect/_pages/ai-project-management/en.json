@@ -1,0 +1,167 @@
+{
+  "title": "AI Project Management: Matters by Time and Place",
+  "description": "AI project management on your own computer: one phrase becomes matters with steps and a calendar. What works today and what Geochron is still being built for.",
+  "keywords": "AI project management, self-hosted AI project management, AI planner, Claude Duet alternative, tasks in Telegram",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You write one phrase, and there are three matters in it. The agent takes it apart, gives each matter its steps, a model and a time, and carries it to the end. This part of the architecture is called Projects.",
+      "bid": "j0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. One phrase splits into three matters, each with its steps and its hour.",
+      "bid": "j0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A matter lives in a tree",
+      "bid": "j0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Inside a service projects lie as ordinary folders: a section, a group, a matter. The agent adds a new section without a build, because it is data and not code.",
+      "bid": "j0003"
+    },
+    {
+      "kind": "text-code",
+      "text": "Business\n  Sales\n    Catalog for spring     step 2 of 5\n  Customers\n    Answer Marina          today, 12:00\nLife\n  Home\n    Repair the window      waits for the master",
+      "bid": "j0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every matter has its own history and its own chat. You write into one common chat, and the agent carries each part to where it belongs.",
+      "bid": "j0005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Time",
+      "bid": "j0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say \"tomorrow at 11\", and the matter takes that time. Say nothing, and the agent comes back to it tomorrow at ten by itself, and then after 1, 3, 7 and 30 days if there is nothing new. A reminder comes to Telegram without a model.",
+      "bid": "j0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page [Projects](/en/projects) shows what this looks like on a phone. An honest comparison is there too: if you are looking for a Claude Duet alternative, start with it.",
+      "bid": "j0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Place: Geochron",
+      "bid": "j0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "An ordinary calendar believes you can teleport. The plumber is at your home until 16:00, the film starts at 16:00 across town, and the calendar is calm.",
+      "bid": "j0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Geochron is meant to see this. It gathers matters around places, counts the road and checks by Wickens' theory what can be done at the same time: you can listen to a course while driving, and you cannot talk on two phones. One such day is taken apart hour by hour on the page [Geochron](/en/geochron).",
+      "bid": "j0011"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. A day as one line: level while you are at a place, slanted while you are on the road.",
+      "bid": "j0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is ready and what is being built",
+      "bid": "j0013"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "State"
+      ],
+      "rows": [
+        [
+          "Matters, steps, models, calendar, reminders",
+          "Works"
+        ],
+        [
+          "The Mini App with the matters in Telegram",
+          "Works"
+        ],
+        [
+          "The description of Geochron, its method, a sample day",
+          "Published"
+        ],
+        [
+          "Counting a day by Geochron inside a node",
+          "Being built"
+        ]
+      ],
+      "bid": "j0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "We say it plainly, because the sample day on the page of Geochron looks like a finished product. For now it shows where the work is going.",
+      "bid": "j0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who decides",
+      "bid": "j0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent runs the matters by itself, but you confirm a letter, a payment and a publication. With your permission it works in your browser: answers letters and fills in forms. Such an [AI helper](/en) frees your hands and leaves the last word to you.",
+      "bid": "j0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take it for yourself",
+      "bid": "j0018"
+    },
+    {
+      "kind": "text-p",
+      "text": "Both repositories are open under MIT: [fractera-projects](https://github.com/Fractera/fractera-projects) and [fractera-geochron](https://github.com/Fractera/fractera-geochron). Projects come with every service born from the template, so [an employee](/en/ai-workspace-architect/ai-workspace-for-teams) has the same ones as you.",
+      "bid": "j0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "j0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Geochron will count the road from maps and timetables. The plan will not see a traffic jam they do not know about.",
+        "While the computer is off, reminders do not come. On a server a node works around the clock.",
+        "The agent carries a matter as far as the access you gave it."
+      ],
+      "bid": "j0021"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I have to move my old tasks here?",
+          "a": "No. Write to the agent what you have in progress, and it will lay it out into matters."
+        },
+        {
+          "q": "How is it different from an ordinary planner?",
+          "a": "A planner keeps a list. Here a matter has a doer who comes back to it."
+        },
+        {
+          "q": "Can I change the sections?",
+          "a": "Yes, a section is a folder of data. Ask the agent, no build is needed."
+        }
+      ],
+      "bid": "j0022"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "j0023"
+    }
+  ]
+}

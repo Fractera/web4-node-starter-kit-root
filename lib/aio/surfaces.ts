@@ -91,6 +91,18 @@ export function publicSurfaces(lang: string): Surface[] {
     })
   }
 
+  // Root 1-69: the nested pages of the architecture, children of /ai-workspace-architect.
+  if (SKILL_PAGE_LANGS.includes(lang)) for (const child of branchChildren('(publicLayer)', 'ai-workspace-architect')) {
+    const page = wordsIn(child, lang)
+    surfaces.push({
+      subPath: `/ai-workspace-architect/${child.slug}`,
+      title: page.title,
+      description: page.description,
+      section: 'articles',
+      body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim(),
+    })
+  }
+
   // Root 1-63: the pages of the design skills, children of /design.
   if (SKILL_PAGE_LANGS.includes(lang)) for (const child of branchChildren('(publicLayer)', 'design')) {
     const page = wordsIn(child, lang)

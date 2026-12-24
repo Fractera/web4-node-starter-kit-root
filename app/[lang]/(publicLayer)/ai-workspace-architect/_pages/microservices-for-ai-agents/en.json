@@ -1,0 +1,226 @@
+{
+  "title": "Microservices for AI Agents: Anatomy of One Service",
+  "description": "Microservices for AI agents, each a server with its own code, process and Claude Code agent: what is inside, how services talk, and how to take one.",
+  "keywords": "microservices for AI agents, AI agent microservice, Claude Code microservices, open source AI agent starter, self-hosted AI agents",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A microservice in Fractera is a whole server: with its own code, process, address and a Claude Code agent that builds and repairs it. This page shows what it is made of, how it talks to its neighbours and how to take one for yourself.",
+      "bid": "a0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. One service whole: code, process, agent, data and the doors to the outside.",
+      "bid": "a0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What every service gets",
+      "bid": "a0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Fractera is a [multi-agent AI workspace](/en), and a site, a shop, a search, the memory and sign-in are built the same way in it. [The core](/en/ai-workspace-architect/ai-agent-orchestrator) gives each of them six things, and a service shares none of these with a neighbour.",
+      "bid": "a0003"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "What",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Folder and repository",
+          "A history of its own. The service can be cloned, run and developed apart from the node."
+        ],
+        [
+          "Process",
+          "A restart or a failure of one does not stop the others."
+        ],
+        [
+          "Address",
+          "A subdomain of the node or a domain of its own."
+        ],
+        [
+          "Agent",
+          "Its own conversation, instruction and skills. It does not see anyone else’s code."
+        ],
+        [
+          "Key to the stores",
+          "Opens only its own space in the database, files, vectors, graph and memory."
+        ],
+        [
+          "Version",
+          "Pinned by a tag. A new one is installed by a button, the previous one comes back with one press."
+        ]
+      ],
+      "bid": "a0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why a separate server and not a folder in one project",
+      "bid": "a0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Reading what it does not need costs an agent dearly. In one large project it keeps the shop’s code in mind even while repairing a newsletter, and any edit may touch a neighbour. A separate service narrows the field: the agent reads one folder, checks one build and publishes one part.",
+      "bid": "a0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is easier with people too. You can hand a service to someone else together with its agent, and other keys and data stay closed.",
+      "bid": "a0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The price is disk space: every service carries the full set of files of an application. Of the 1.19 million lines in a fresh install about 280,000 are distinct, and the rest repeats on purpose, so that a part can be taken out and run alone.",
+      "bid": "a0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is in the folder of a service",
+      "bid": "a0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "All new services are born from one open template, [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter). An agent that knows one finds its way in another.",
+      "bid": "a0010"
+    },
+    {
+      "kind": "text-code",
+      "text": "my-service/\n├─ CLAUDE.md           the agent’s instruction\n├─ .claude/skills/     the agent’s skills\n├─ OWN-SERVICE-PROPS/  passport and doors\n├─ NODE-CONTRACT.json  needs from the node\n├─ app/                pages and doors\n├─ lib/  components/   the product’s code\n├─ scripts/            checks of a build\n└─ development-docs/   plans and decisions",
+      "bid": "a0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How services talk to each other",
+      "bid": "a0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each has a passport. From it the core and the neighbours learn what the service can do and which doors it has opened. When one needs another, their agents agree on the call once, and from then on code calls code directly. This is how a [zero token architecture](/en/ai-workspace-architect/zero-token-architecture) works.",
+      "bid": "a0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "Here is a real door of the [vectors](https://github.com/Fractera/fractera-embeddings-starter) service. It takes a text and returns the numbers by which similar meaning is found later.",
+      "bid": "a0014"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/embed\nX-Node-Key: <the node key>\n{ \"texts\": [\"Hello\"] }\n\n200\n{\n  \"model\": \"paraphrase-multilingual-MiniLM-L12-v2\",\n  \"dims\": 384,\n  \"vectors\": [[0.0123, …]]\n}",
+      "bid": "a0015"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. Services call each other’s doors, and nobody enters another’s code or tables.",
+      "bid": "a0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The doors between services work inside the machine and are closed to the internet. Only the pages you published are visible from outside.",
+      "bid": "a0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What happens when a service goes down",
+      "bid": "a0018"
+    },
+    {
+      "kind": "text-p",
+      "text": "A process that fell is started again at once. A watcher also asks the services every 30 seconds whether they are alive and restarts one that is silent, at most once in two minutes. No model takes part, so it costs no tokens.",
+      "bid": "a0019"
+    },
+    {
+      "kind": "text-p",
+      "text": "The watcher cures a stop. A mistake in the code waits for the agent or for a return to the previous version.",
+      "bid": "a0020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The contract a service keeps",
+      "bid": "a0021"
+    },
+    {
+      "kind": "text-p",
+      "text": "A service can be replaced whole if the new one meets five conditions. The node refuses a repository that breaks them.",
+      "bid": "a0022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The passport answers at `GET /api/own-service-props`, and `NODE-CONTRACT.json` says what the installation needs.",
+        "The port comes from the `PORT` variable.",
+        "`GET /api/health` answers 200 without a sign-in.",
+        "Sign-in goes only through the sign-in service, and data only through the data service.",
+        "Public pages stay static."
+      ],
+      "bid": "a0023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take a service for yourself",
+      "bid": "a0024"
+    },
+    {
+      "kind": "text-p",
+      "text": "The template is open under the MIT licence and runs without a node:",
+      "bid": "a0025"
+    },
+    {
+      "kind": "text-code",
+      "text": "git clone gh:fractera-custom-item-starter my-service\ncd my-service\nnpm install\nnpm run build\nPORT=8080 node .next/standalone/server.js",
+      "bid": "a0026"
+    },
+    {
+      "kind": "text-p",
+      "text": "Without a node you do not have the sign-in, the database and the agent that it gives. With a node all of this is connected for you: tell the main agent what you want to make, and it creates a service from this same template.",
+      "bid": "a0027"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "a0028"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Sign-in, the database and the files are shared. Every service notices when the database stops.",
+        "Services share one processor, memory and disk. A greedy neighbour gets in the way of the rest.",
+        "The agents live in the core: while it restarts they are silent, and the sites work.",
+        "A service gets its own Linux user only on a server, a home computer has no such wall."
+      ],
+      "bid": "a0029"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Is this the same as Docker containers?",
+          "a": "No. Fractera services run as ordinary Node.js processes. On a server [the border between them](/en/ai-workspace-architect/ai-agent-security) is held by Linux users and separate keys to the stores."
+        },
+        {
+          "q": "How many services can I run?",
+          "a": "There is room for about a thousand. How many of them work at the same time is decided by the memory of your machine, see [services that sleep](/en/ai-workspace-architect/run-ai-agents-locally). Nobody has run a thousand at once."
+        },
+        {
+          "q": "Must a service be written in Next.js?",
+          "a": "The template is written in Next.js. The contract asks only for a passport, a port, a health answer and the shared sign-in and data. How you provide them inside is up to you."
+        },
+        {
+          "q": "Can I sell my service?",
+          "a": "Yes, a finished service can be offered to other nodes in the [store of starters](/en/starters)."
+        }
+      ],
+      "bid": "a0030"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "a0031"
+    }
+  ]
+}

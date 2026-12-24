@@ -3,6 +3,7 @@ import * as sectionHead from './section-head'
 import * as sectionWarningCard from './section-warning-card'
 import * as sectionFaq from './section-faq'
 import * as sectionDesignPreview from './section-design-preview'
+import * as sectionFigure from './section-figure'
 
 // THE SECTIONS OF THIS ELEMENT (node step 717-2). A section is one folder named by its kind: its component and its fields in page
 // data (`index.tsx`), its words in the Markdown twin (`markdown.ts`) and its README. A new section — its folder here and its line
@@ -21,6 +22,7 @@ export const SECTIONS = {
   'section-warning-card': sectionWarningCard,
   'section-faq': sectionFaq,
   'section-design-preview': sectionDesignPreview,
+  'section-figure': sectionFigure,
 } satisfies Record<`section-${string}`, SectionModule>
 
 /** A section in a page's body: its kind and its fields. */

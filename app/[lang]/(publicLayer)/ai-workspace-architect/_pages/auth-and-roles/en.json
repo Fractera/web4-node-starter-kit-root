@@ -1,0 +1,172 @@
+{
+  "title": "Auth and Roles for AI Apps: One Sign-in, 14 Roles",
+  "description": "Auth and roles for AI apps: one sign-in service for all products, 14 roles, single sign-on for your own domain. What is ready at once and what is missing.",
+  "keywords": "auth and roles for AI apps, role-based access, single sign-on, Auth.js roles, self-hosted authentication",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Almost every product needs a private area, and almost every time it is written anew. In Fractera sign-in is written once and runs as a separate service, and the others simply ask it who came.",
+      "bid": "h0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. One sign-in service, and around it a site, a shop and a private area that ask it one question.",
+      "bid": "h0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "One question instead of an auth of your own",
+      "bid": "h0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "A new service keeps no passwords and draws no forms. It passes the request to the sign-in service and gets a person with their roles, or a refusal.",
+      "bid": "h0003"
+    },
+    {
+      "kind": "text-code",
+      "text": "GET /api/session\n→ 200  the person and their roles\n→ 401  nobody is signed in",
+      "bid": "h0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "So the agent that builds you a new product spends neither time nor tokens on sign-in.",
+      "bid": "h0005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Roles",
+      "bid": "h0006"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Group",
+        "Roles"
+      ],
+      "rows": [
+        [
+          "Access tiers",
+          "user, architect"
+        ],
+        [
+          "Customers",
+          "buyer, VIP, subscriber of three levels"
+        ],
+        [
+          "Staff",
+          "manager, senior manager, support, delivery, finance, editor"
+        ],
+        [
+          "Administration",
+          "administrator"
+        ]
+      ],
+      "bid": "h0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "That makes 14 roles, and whoever is not signed in is a guest. The first registered person gets all the roles, everyone after is an ordinary user until you give them more. The list is in the file [roles.ts](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/roles.ts).",
+      "bid": "h0008"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 2. Pages in columns, roles in rows: a dot stands where the door is open.",
+      "bid": "h0009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where the real lock is",
+      "bid": "h0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "A page can politely explain that you may not enter. That protects only from accidents. The real lock is on the door that gives out the data: the door checks the role on the server itself, and the address bar is no way round it.",
+      "bid": "h0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which ways in are ready",
+      "bid": "h0012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "E-mail with a password works from the first minute.",
+        "Sign-in with Google turns on when you add your Google keys.",
+        "A link by e-mail works through Resend, with your key too."
+      ],
+      "bid": "h0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "Inside is the open library Auth.js. It [comes with over 80 providers](https://authjs.dev/getting-started/authentication/oauth), and the agent of the sign-in service can connect the one you need. That is a separate task whose time we have not measured.",
+      "bid": "h0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Your own domain and Telegram",
+      "bid": "h0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "If your service has a domain of its own, sign-in is still shared: a person signs in once, and the service gets a one-time code and exchanges it for a ticket. [Telegram Mini Apps](/en) recognise the owner by the signature of Telegram itself.",
+      "bid": "h0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "An application can also be fully separate, with its own people. Then the accounts of your node do not work in it.",
+      "bid": "h0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Take sign-in for yourself",
+      "bid": "h0018"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service is open under MIT: [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter). The accounts lie in a database file on your disk. You can read the whole code and give it for examination to someone you trust.",
+      "bid": "h0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "h0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "There is no password recovery and no two-factor sign-in.",
+        "An e-mail address is not confirmed by a letter.",
+        "If the owner loses the only account, there is no ready way back.",
+        "There was no outside security audit."
+      ],
+      "bid": "h0021"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I add a role of my own?",
+          "a": "The list of roles lives in the code. You can extend it in your copy, but the services have to learn about the new role."
+        },
+        {
+          "q": "Where are the users kept?",
+          "a": "In an SQLite database on your machine. With Google or a letter those companies see the fact of the sign-in."
+        },
+        {
+          "q": "How do I tie a manager to their customers?",
+          "a": "The roles are ready, and the agent builds such a tie for your process. It helps when everyone has [a workplace of their own](/en/ai-workspace-architect/ai-workspace-for-teams)."
+        }
+      ],
+      "bid": "h0022"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "h0023"
+    }
+  ]
+}

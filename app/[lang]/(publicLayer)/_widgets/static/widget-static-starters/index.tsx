@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import "@fontsource-variable/geologica/wght.css"
 import Link from "next/link"
-import { ArrowRight, Github } from "lucide-react"
+import { ArrowRight, Bot, Github } from "lucide-react"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { H2, H3, P } from "@/components/ui/typography"
@@ -48,6 +48,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
           <H2 data-block="su035" className={cn("font-sans", s.title)}>{t.title}</H2>
           <p data-block="su036" className={home.goldLine}>{t.gold}</p>
           <P data-block="su037" className={s.body}>{t.text}</P>
+          <p data-block="su041" className={s.inside}><Bot aria-hidden /><span data-block="su042"><strong>{w.labels.inside}</strong> {lang === "ru" ? `«${t.ask}»` : `“${t.ask}”`}</span></p>
           <div data-block="su038" className={s.ways}>
             <Link data-block="su039" href={partHref(p, lang)} aria-label={`${w.labels.more}: ${t.name}`}>{w.labels.more}<ArrowRight aria-hidden /></Link>
             <a data-block="su040" href={GIT + p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${w.labels.code}: ${p.repo}`} className={s.code}><Github aria-hidden />{w.labels.code}</a>

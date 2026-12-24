@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "js012"
     },
     {
@@ -204,8 +204,24 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Lemon Squeezy and your own code",
+      "text": "What it works together with",
       "bid": "js020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[One sign-in for every app](/en/starters/auth): the shop knows from it whose order it is. The payment service itself keeps no names.",
+        "[Orders in SQLite](/en/starters/database): the app writes the order there and marks it paid when this service says so.",
+        "[The marketplace of ready services](/en/starters/marketplace): it has a checkout of its own. What you buy there does not pass through your Stripe.",
+        "[Name, footer and contacts of the site](/en/starters/settings): a buyer looks for them before paying, and they are the same on all your sites.",
+        "How keys are kept away from an agent that writes code is told in [AI agent security](/en/ai-workspace-architect/ai-agent-security)."
+      ],
+      "bid": "js021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Lemon Squeezy and your own code",
+      "bid": "js022"
     },
     {
       "kind": "text-table",
@@ -253,17 +269,17 @@
           "one in every app"
         ]
       ],
-      "bid": "js021"
+      "bid": "js023"
     },
     {
       "kind": "text-p",
       "text": "Paddle works like Lemon Squeezy and asks the same 5% and 50 cents. The facts were read on the companies' own pages on 24 December 2026.",
-      "bid": "js022"
+      "bid": "js024"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "js023"
+      "bid": "js025"
     },
     {
       "kind": "text-list",
@@ -272,12 +288,12 @@
         "Lemon Squeezy or Paddle: you sell software to many countries and want somebody else to answer for taxes.",
         "Your own code: one app with subscriptions and rules that no ready service knows."
       ],
-      "bid": "js024"
+      "bid": "js026"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "js025"
+      "bid": "js027"
     },
     {
       "kind": "text-list",
@@ -286,7 +302,7 @@
         "A refund is made in Stripe.",
         "For real sales the server needs an address that does not change, so a domain of your own."
       ],
-      "bid": "js026"
+      "bid": "js028"
     },
     {
       "kind": "section-faq",
@@ -305,13 +321,13 @@
           "a": "It comes with Fractera, switched off. Enter the keys and turn it on."
         }
       ],
-      "bid": "js027"
+      "bid": "js029"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "js028"
+      "bid": "js030"
     }
   ]
 }

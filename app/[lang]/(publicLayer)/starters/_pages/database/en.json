@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "bs012"
     },
     {
@@ -209,8 +209,24 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Supabase and Turso",
+      "text": "What it works together with",
       "bid": "bs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[File storage](/en/starters/file-storage): the row of an order lives here, the photo of the order lies there, and one address leads to both.",
+        "[Search by meaning](/en/starters/vector-database): a text found there comes back with the number of its row in your table.",
+        "[Long-term memory](/en/starters/memory): every message and answer it keeps is a row of this database.",
+        "[Counters in memory](/en/starters/cache), still in the plan: likes and views will be added up there and arrive here in batches.",
+        "Where these files should lie, at home or in a data centre, is weighed in [home server vs VPS](/en/ai-workspace-architect/home-server-vs-vps)."
+      ],
+      "bid": "bs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Supabase and Turso",
+      "bid": "bs022"
     },
     {
       "kind": "text-table",
@@ -252,17 +268,17 @@
           "from $4.99 a month"
         ]
       ],
-      "bid": "bs021"
+      "bid": "bs023"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "bs022"
+      "bid": "bs024"
     },
     {
       "kind": "text-h2",
       "text": "Which database to take",
-      "bid": "bs023"
+      "bid": "bs025"
     },
     {
       "kind": "text-list",
@@ -272,12 +288,12 @@
         "Turso: SQLite in the cloud, thousands of databases, restoration to a chosen moment.",
         "PocketBase: one backend in one file for one app. Its authors do not yet recommend it for critical production."
       ],
-      "bid": "bs024"
+      "bid": "bs026"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "bs025"
+      "bid": "bs027"
     },
     {
       "kind": "text-list",
@@ -286,7 +302,7 @@
         "If this service stops, every app that keeps data feels it.",
         "On a home computer the files belong to one user of the system, and the border is held by keys. On a server each app also runs as a user of its own."
       ],
-      "bid": "bs026"
+      "bid": "bs028"
     },
     {
       "kind": "section-faq",
@@ -305,13 +321,13 @@
           "a": "It comes with Fractera and runs from the first start. An app gets its key at birth."
         }
       ],
-      "bid": "bs027"
+      "bid": "bs029"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "bs028"
+      "bid": "bs030"
     }
   ]
 }

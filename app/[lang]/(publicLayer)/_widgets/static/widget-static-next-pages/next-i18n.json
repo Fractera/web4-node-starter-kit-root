@@ -1,7 +1,7 @@
 {
  "de": {
   "title": "Wie es weitergeht",
-  "sub": "Ein System, von vier Seiten erzählt.",
+  "sub": "Ein System, von mehreren Seiten erzählt.",
   "cards": {
    "start": {
     "name": "Start",
@@ -22,12 +22,22 @@
     "name": "Design",
     "title": "Design-Skills für Claude Code",
     "text": "Sieh dir fertige Stile an und wähle einen für deine Website."
+   },
+   "architecture": {
+    "name": "Architektur",
+    "title": "Architektur für KI-Agenten auf dem eigenen Server",
+    "text": "Wie der Knoten aufgebaut ist, Teil für Teil, und wo sich jede Aussage prüfen lässt."
+   },
+   "starters": {
+    "name": "Starter",
+    "title": "KI-Agenten-Starter mit offenem Code",
+    "text": "Anmeldung, Datenbank, Gedächtnis, Zahlungen: jeder Teil des Knotens und sein Repository."
    }
   }
  },
  "es": {
   "title": "Qué ver después",
-  "sub": "Un mismo sistema contado desde cuatro lados.",
+  "sub": "Un mismo sistema contado desde varios lados.",
   "cards": {
    "start": {
     "name": "Inicio",
@@ -48,12 +58,22 @@
     "name": "Diseño",
     "title": "Skills de diseño para Claude Code",
     "text": "Mira estilos ya hechos y elige uno para tu web."
+   },
+   "architecture": {
+    "name": "Arquitectura",
+    "title": "Arquitectura de agentes de IA en tu propio servidor",
+    "text": "Cómo funciona el nodo, parte por parte, y dónde comprobar cada afirmación."
+   },
+   "starters": {
+    "name": "Starters",
+    "title": "Starters de agentes de IA con código abierto",
+    "text": "Acceso, base de datos, memoria, pagos: cada parte del nodo y su repositorio."
    }
   }
  },
  "fr": {
   "title": "Que voir ensuite",
-  "sub": "Un même système, raconté de quatre côtés.",
+  "sub": "Un même système, raconté sous plusieurs angles.",
   "cards": {
    "start": {
     "name": "Départ",
@@ -74,12 +94,22 @@
     "name": "Design",
     "title": "Des skills de design pour Claude Code",
     "text": "Regardez des styles tout prêts et choisissez-en un pour votre site."
+   },
+   "architecture": {
+    "name": "Architecture",
+    "title": "L’architecture d’agents IA sur votre propre serveur",
+    "text": "Comment le nœud est fait, partie par partie, et où vérifier chaque affirmation."
+   },
+   "starters": {
+    "name": "Starters",
+    "title": "Des starters d’agents IA à code ouvert",
+    "text": "Connexion, base de données, mémoire, paiements : chaque partie du nœud et son dépôt."
    }
   }
  },
  "it": {
   "title": "Cosa vedere dopo",
-  "sub": "Un solo sistema, raccontato da quattro lati.",
+  "sub": "Un solo sistema, raccontato da più lati.",
   "cards": {
    "start": {
     "name": "Inizio",
@@ -100,12 +130,22 @@
     "name": "Design",
     "title": "Skill di design per Claude Code",
     "text": "Guarda gli stili già pronti e scegline uno per il tuo sito."
+   },
+   "architecture": {
+    "name": "Architettura",
+    "title": "L’architettura degli agenti IA sul tuo server",
+    "text": "Com’è fatto il nodo, parte per parte, e dove verificare ogni affermazione."
+   },
+   "starters": {
+    "name": "Starter",
+    "title": "Starter per agenti IA con codice aperto",
+    "text": "Accesso, database, memoria, pagamenti: ogni parte del nodo e il suo repository."
    }
   }
  },
  "pt": {
   "title": "O que ver em seguida",
-  "sub": "Um só sistema, contado de quatro lados.",
+  "sub": "Um só sistema, contado de vários lados.",
   "cards": {
    "start": {
     "name": "Início",
@@ -126,12 +166,22 @@
     "name": "Design",
     "title": "Skills de design para o Claude Code",
     "text": "Veja estilos prontos e escolha um para o seu site."
+   },
+   "architecture": {
+    "name": "Arquitetura",
+    "title": "Arquitetura de agentes de IA no seu próprio servidor",
+    "text": "Como o nó funciona, parte por parte, e onde conferir cada afirmação."
+   },
+   "starters": {
+    "name": "Starters",
+    "title": "Starters de agentes de IA com código aberto",
+    "text": "Login, banco de dados, memória, pagamentos: cada parte do nó e o seu repositório."
    }
   }
  },
  "tr": {
   "title": "Sırada ne var",
-  "sub": "Tek bir sistem, dört yandan anlatıldı.",
+  "sub": "Tek bir sistem, farklı yönlerden anlatıldı.",
   "cards": {
    "start": {
     "name": "Başla",
@@ -152,12 +202,22 @@
     "name": "Tasarım",
     "title": "Claude Code için tasarım becerileri",
     "text": "Hazır stillere bakın ve siteniz için birini seçin."
+   },
+   "architecture": {
+    "name": "Mimari",
+    "title": "Kendi sunucunuzda yapay zekâ ajanı mimarisi",
+    "text": "Düğüm parça parça nasıl çalışır ve her iddia nerede doğrulanır."
+   },
+   "starters": {
+    "name": "Başlangıç paketleri",
+    "title": "Açık kodlu yapay zekâ ajanı başlangıç paketleri",
+    "text": "Giriş, veritabanı, bellek, ödeme: düğümün her parçası ve deposu."
    }
   }
  },
  "zh": {
   "title": "接下来看什么",
-  "sub": "同一个系统，从四个方面来讲。",
+  "sub": "同一个系统，从多个方面来讲。",
   "cards": {
    "start": {
     "name": "开始",
@@ -178,6 +238,16 @@
     "name": "设计",
     "title": "Claude Code 设计技能",
     "text": "看看现成的风格，为你的网站选一个。"
+   },
+   "architecture": {
+    "name": "架构",
+    "title": "自托管 AI 智能体架构",
+    "text": "逐个部分了解节点如何运作，以及每个说法在哪里可以验证。"
+   },
+   "starters": {
+    "name": "启动包",
+    "title": "开源 AI 智能体启动包",
+    "text": "登录、数据库、记忆、支付：节点的每个部分及其代码仓库。"
    }
   }
  }

@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "as012"
     },
     {
@@ -204,8 +204,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Clerk and Auth0",
+      "text": "What it works together with",
       "bid": "as019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Settings for all your sites](/en/starters/settings): one of the twelve switches there shows or hides the sign-in button, and only a signed-in owner may turn it.",
+        "[Payments through Stripe](/en/starters/payments): the shop asks here who the buyer is, and there how much was paid.",
+        "[The template of a new service](/en/starters/service-template): whatever is born from it asks this same sign-in and needs no accounts of its own.",
+        "How fourteen roles divide the apps of one person, a family and a team is told in [auth and roles for AI apps](/en/ai-workspace-architect/auth-and-roles)."
+      ],
+      "bid": "as020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Clerk and Auth0",
+      "bid": "as021"
     },
     {
       "kind": "text-table",
@@ -253,17 +268,17 @@
           "yes"
         ]
       ],
-      "bid": "as020"
+      "bid": "as022"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "as021"
+      "bid": "as023"
     },
     {
       "kind": "text-h2",
       "text": "Which sign-in to take",
-      "bid": "as022"
+      "bid": "as024"
     },
     {
       "kind": "text-list",
@@ -274,12 +289,12 @@
         "Better Auth: you are a TypeScript developer and want the sign-in inside your app, with a second factor and passkeys.",
         "Keycloak: a large organization with OpenID Connect and SAML, and an administrator to look after it."
       ],
-      "bid": "as023"
+      "bid": "as025"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "as024"
+      "bid": "as026"
     },
     {
       "kind": "text-list",
@@ -288,7 +303,7 @@
         "There is no second factor, and nobody outside has audited the code.",
         "After a restart of the service, people on apps with their own domain sign in again."
       ],
-      "bid": "as025"
+      "bid": "as027"
     },
     {
       "kind": "section-faq",
@@ -307,13 +322,13 @@
           "a": "With Fractera: one installation brings it running, together with the core and the other services."
         }
       ],
-      "bid": "as026"
+      "bid": "as028"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "as027"
+      "bid": "as029"
     }
   ]
 }

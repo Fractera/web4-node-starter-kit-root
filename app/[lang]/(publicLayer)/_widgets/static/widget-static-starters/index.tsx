@@ -7,6 +7,7 @@ import { ArrowRight, Bot, Github } from "lucide-react"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { H2, H3, P } from "@/components/ui/typography"
+import { brand } from "@/lib/brand"
 import { pictureAlt } from "@/lib/picture-alt"
 import { cn } from "@/lib/utils"
 import { Buttons, First } from "../widget-static-architecture"
@@ -61,7 +62,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
 
 export function StartersHub({ lang, store }: { lang: string; store?: ReactNode }) {
   const w = hubWords(lang)
-  const list = { "@context": "https://schema.org", "@type": "ItemList", name: w.hero.h1, numberOfItems: PARTS.length, itemListElement: PARTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "SoftwareSourceCode", name: w.parts[p.id].name, description: w.parts[p.id].gold, codeRepository: GIT + p.repo, license: "https://opensource.org/license/mit" } })) }
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: w.hero.h1, numberOfItems: PARTS.length, itemListElement: PARTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${brand().siteUrl}${partHref(p, lang)}`, item: { "@type": "SoftwareSourceCode", url: `${brand().siteUrl}${partHref(p, lang)}`, name: w.parts[p.id].name, description: w.parts[p.id].gold, codeRepository: GIT + p.repo, license: "https://opensource.org/license/mit" } })) }
   return (
     <div data-block="su001" className={cn("dark", home.page, s.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />

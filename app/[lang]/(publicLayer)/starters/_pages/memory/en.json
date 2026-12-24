@@ -78,7 +78,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "gs012"
     },
     {
@@ -215,8 +215,24 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Mem0 and Zep",
+      "text": "What it works together with",
       "bid": "gs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A database with a file per app](/en/starters/database): the rows with who said what and when.",
+        "[Private files](/en/starters/file-storage): the originals of your photos, PDFs and recordings.",
+        "[Text to vectors on your computer](/en/starters/embeddings): the reason a question in other words still finds the entry.",
+        "[A graph of people and things](/en/starters/knowledge-graph): the reason it knows that Anna is the accountant of that very shop.",
+        "The seven layers of remembering, from a file to a conversation, are laid out in [AI agent memory](/en/ai-workspace-architect/ai-agent-memory)."
+      ],
+      "bid": "gs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Mem0 and Zep",
+      "bid": "gs022"
     },
     {
       "kind": "text-table",
@@ -264,17 +280,17 @@
           "SOC 2 Type II, HIPAA"
         ]
       ],
-      "bid": "gs021"
+      "bid": "gs023"
     },
     {
       "kind": "text-p",
       "text": "ChatGPT has a memory too. It chooses by itself what to keep, and by OpenAI's own description it does not hold every detail. The facts were read on the companies' own pages on 24 December 2026.",
-      "bid": "gs022"
+      "bid": "gs024"
     },
     {
       "kind": "text-h2",
       "text": "Which memory to take",
-      "bid": "gs023"
+      "bid": "gs025"
     },
     {
       "kind": "text-list",
@@ -284,12 +300,12 @@
         "Zep: a company product where facts change over time and an auditor asks for papers.",
         "ChatGPT: you talk only to ChatGPT and want nothing to install."
       ],
-      "bid": "gs024"
+      "bid": "gs026"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "gs025"
+      "bid": "gs027"
     },
     {
       "kind": "text-list",
@@ -299,7 +315,7 @@
         "Links to web pages and YouTube are kept as links and are not read.",
         "For that one reading a new entry goes to OpenAI or Anthropic."
       ],
-      "bid": "gs026"
+      "bid": "gs028"
     },
     {
       "kind": "section-faq",
@@ -318,13 +334,13 @@
           "a": "It comes with Fractera, connected to its four stores."
         }
       ],
-      "bid": "gs027"
+      "bid": "gs029"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "gs028"
+      "bid": "gs030"
     }
   ]
 }

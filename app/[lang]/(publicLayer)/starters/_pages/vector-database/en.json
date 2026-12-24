@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "es012"
     },
     {
@@ -204,8 +204,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Pinecone and Qdrant",
+      "text": "What it works together with",
       "bid": "es020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Local embeddings](/en/starters/embeddings): the service that turns your text into 384 numbers. This store calls it by itself.",
+        "[Knowledge graph](/en/starters/knowledge-graph): the store finds what is alike, the graph shows what is linked. An agent often needs both.",
+        "[One database file for each app](/en/starters/database): the text is here, the whole record with its price and date is there.",
+        "How the two kinds of search divide the work is shown in [knowledge graph without an LLM](/en/ai-workspace-architect/knowledge-graph-without-llm)."
+      ],
+      "bid": "es021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Pinecone and Qdrant",
+      "bid": "es022"
     },
     {
       "kind": "text-table",
@@ -259,17 +274,17 @@
           "made for it"
         ]
       ],
-      "bid": "es021"
+      "bid": "es023"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "es022"
+      "bid": "es024"
     },
     {
       "kind": "text-h2",
       "text": "Which vector database to take",
-      "bid": "es023"
+      "bid": "es025"
     },
     {
       "kind": "text-list",
@@ -279,12 +294,12 @@
         "Qdrant: millions of vectors, filters, your own cluster or theirs. The engine is open.",
         "Chroma: a Python project that wants an open store inside its own code."
       ],
-      "bid": "es024"
+      "bid": "es026"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "es025"
+      "bid": "es027"
     },
     {
       "kind": "text-list",
@@ -293,7 +308,7 @@
         "The quality depends on how you cut the texts: a paragraph with one thought is found well, a whole contract in one piece is not.",
         "We have not measured it on millions of records."
       ],
-      "bid": "es026"
+      "bid": "es028"
     },
     {
       "kind": "section-faq",
@@ -312,13 +327,13 @@
           "a": "It comes with Fractera together with the service that counts the numbers."
         }
       ],
-      "bid": "es027"
+      "bid": "es029"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "es028"
+      "bid": "es030"
     }
   ]
 }

@@ -31,7 +31,7 @@ export type Surface = {
   title: string
   description: string
   /** Раздел карты, в который попадает ссылка. */
-  section: 'main' | 'skills' | 'articles' | 'legal'
+  section: 'main' | 'starters' | 'architecture' | 'skills' | 'articles' | 'legal'
   /** Полный текст в markdown — считается лениво, он нужен не всем читателям. */
   body: () => string
 }
@@ -100,7 +100,7 @@ export function publicSurfaces(lang: string): Surface[] {
     // the pages of the single starters (1987)
     for (const child of branchChildren('(publicLayer)', 'starters')) {
       const page = wordsIn(child, lang)
-      surfaces.push({ subPath: `/starters/${child.slug}`, title: page.title, description: page.description, section: 'articles', body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim() })
+      surfaces.push({ subPath: `/starters/${child.slug}`, title: page.title, description: page.description, section: 'starters', body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim() })
     }
   }
 
@@ -111,7 +111,7 @@ export function publicSurfaces(lang: string): Surface[] {
       subPath: `/ai-workspace-architect/${child.slug}`,
       title: page.title,
       description: page.description,
-      section: 'articles',
+      section: 'architecture',
       body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim(),
     })
   }

@@ -21,7 +21,7 @@ import screen from "../widget-static-fractera-home/screens.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords, installWords } from "../widget-static-fractera-home/words"
 import { MoreLink } from "../widget-static-next-pages/more-link"
-import { PARTS, REPO, type Place } from "./parts"
+import { PARTS, placeLabel, REPO, type Place } from "./parts"
 import pictures from "./pictures.json"
 import { archWords, type ArchWords } from "./words"
 import s from "./architecture.module.css"
@@ -33,7 +33,7 @@ function Places({ lang, list }: { lang: string; list: Place[] }) {
     <span data-block="ar031" className={s.places}>
       {list.map(([label, to]) => {
         const href = to.replace("{lang}", lang), out = href.startsWith("http")
-        return <a data-block="ar032" key={href} href={href} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
+        return <a data-block="ar032" key={href} href={href} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{placeLabel(label, lang)}</a>
       })}
     </span>
   )

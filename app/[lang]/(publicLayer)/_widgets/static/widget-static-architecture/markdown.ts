@@ -1,10 +1,10 @@
-import { PARTS, type Place } from "./parts"
+import { PARTS, placeLabel, type Place } from "./parts"
 import { archLang, archWords } from "./words"
 
 // The same page for machines (the Markdown copy and llms-full.txt): the words in reading order, every link whole.
 export function markdown(lang: string): string {
   const l = archLang(lang), w = archWords(l), L = w.labels
-  const links = (list: Place[]) => list.map(([label, to]) => `[${label}](${to.startsWith("http") ? to : `https://fractera.ai${to.replace("{lang}", l)}`})`).join(", ")
+  const links = (list: Place[]) => list.map(([label, to]) => `[${placeLabel(label, l)}](${to.startsWith("http") ? to : `https://fractera.ai${to.replace("{lang}", l)}`})`).join(", ")
   return [
     `# ${w.hero.h1}`, "", `**${w.hero.gold}**`, "", w.hero.lead, "", ...w.hero.facts.map((f) => `- ${f}`), "", w.hero.note, "",
     ...PARTS.flatMap((p) => {

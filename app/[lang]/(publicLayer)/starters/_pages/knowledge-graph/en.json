@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "fs012"
     },
     {
@@ -199,8 +199,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with stock LightRAG and GraphRAG",
+      "text": "What it works together with",
       "bid": "fs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Embeddings without an API key](/en/starters/embeddings): they give the graph its numbers, so filling it costs nothing.",
+        "[Vector store for likeness](/en/starters/vector-database): put help pages and descriptions there, and keep who depends on whom here.",
+        "[Deep memory](/en/starters/memory): the people, things and places from your notes become links of this graph.",
+        "The road from a phrase to a link, step by step, is in [LightRAG with your own vectors](/en/ai-workspace-architect/knowledge-graph-without-llm)."
+      ],
+      "bid": "fs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with stock LightRAG and GraphRAG",
+      "bid": "fs022"
     },
     {
       "kind": "text-table",
@@ -254,17 +269,17 @@
           "no such page in the README"
         ]
       ],
-      "bid": "fs021"
+      "bid": "fs023"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read in their own repositories on 24 December 2026.",
-      "bid": "fs022"
+      "bid": "fs024"
     },
     {
       "kind": "text-h2",
       "text": "Which knowledge graph to take",
-      "bid": "fs023"
+      "bid": "fs025"
     },
     {
       "kind": "text-list",
@@ -274,12 +289,12 @@
         "GraphRAG: research over a large body of texts, with a budget for indexing.",
         "Graphiti: an agent that must know how a fact changed over time. It needs a graph database and a model."
       ],
-      "bid": "fs024"
+      "bid": "fs026"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "fs025"
+      "bid": "fs027"
     },
     {
       "kind": "text-list",
@@ -288,7 +303,7 @@
         "One fact cannot be corrected or deleted yet, only a whole space.",
         "About two seconds a call: fine for an agent, slow for a search box on a site."
       ],
-      "bid": "fs026"
+      "bid": "fs028"
     },
     {
       "kind": "section-faq",
@@ -307,13 +322,13 @@
           "a": "It comes with Fractera. The first build installs Python and the engine by itself."
         }
       ],
-      "bid": "fs027"
+      "bid": "fs029"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "fs028"
+      "bid": "fs030"
     }
   ]
 }

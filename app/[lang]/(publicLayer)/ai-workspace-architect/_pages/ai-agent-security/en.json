@@ -119,7 +119,7 @@
     },
     {
       "kind": "text-p",
-      "text": "A mistake in the code of one service does not stop the others, since each has [its own process](/en/ai-workspace-architect/microservices-for-ai-agents). One press brings a failed version back, and the database stays as it was.",
+      "text": "A mistake in the code of one service does not stop the others, since each has [its own process](/en/ai-workspace-architect/microservices-for-ai-agents). One press brings a failed version back, and the [database, a separate file for each service](/en/starters/database), stays as it was. The secret key of your cash desk never reaches the agents of your shops: it lies only in the [payment service](/en/starters/payments).",
       "bid": "p0017"
     },
     {

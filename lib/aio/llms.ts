@@ -28,20 +28,17 @@ const LLMS_EXTRA = LLMS_EXTRA_JSON as Record<string, { file: string; text: strin
 //
 // Назначение формата по спецификации — ВЫВОД модели (inference), а не обучение.
 
-const SECTION_TITLES: Record<Surface['section'], { en: string; ru: string }> = {
-  main: { en: 'Pages', ru: 'Страницы' },
-  skills: { en: 'Design skills for Claude Code', ru: 'Навыки дизайна для Claude Code' },
-  articles: { en: 'Articles', ru: 'Статьи' },
-  legal: { en: 'Optional', ru: 'Optional' },
+const SECTION_TITLES: Record<Surface['section'], { en: string } & Record<string, string>> = {
+  main: { en: "Pages", ru: "Страницы", de: "Seiten", es: "Páginas", fr: "Pages", it: "Pagine", pt: "Páginas", tr: "Sayfalar", zh: "页面" },
+  starters: { en: "AI agent starters, open source", ru: "Стартеры ИИ-агентов с открытым кодом", de: "KI-Agenten-Starter mit offenem Code", es: "Starters de agentes de IA con código abierto", fr: "Starters d’agents IA à code ouvert", it: "Starter per agenti IA con codice aperto", pt: "Starters de agentes de IA com código aberto", tr: "Açık kodlu yapay zekâ ajanı başlangıç paketleri", zh: "开源 AI 智能体启动包" },
+  architecture: { en: "Architecture, part by part", ru: "Архитектура по частям" },
+  skills: { en: "Design skills for Claude Code", ru: "Навыки дизайна для Claude Code" },
+  articles: { en: "Articles", ru: "Статьи", de: "Artikel", es: "Artículos", fr: "Articles", it: "Articoli", pt: "Artigos", tr: "Yazılar", zh: "文章" },
+  legal: { en: "Optional" },
 }
 
-function sectionTitle(section: Surface['section'], lang: string): string {
-  const t = SECTION_TITLES[section]
-  // `Optional` — служебное имя раздела из спецификации, оно не переводится:
-  // по нему агент узнаёт, что эти ссылки можно пропустить.
-  if (section === 'legal') return t.en
-  return lang === 'ru' ? t.ru : t.en
-}
+// `Optional` — служебное имя раздела из спецификации, оно не переводится: по нему агент узнаёт, что эти ссылки можно пропустить.
+const sectionTitle = (section: Surface['section'], lang: string): string => SECTION_TITLES[section][lang] ?? SECTION_TITLES[section].en
 
 /** Карта сайта для модели: H1, цитата, разделы со ссылками. */
 export function buildLlmsTxt(lang: string): string {
@@ -94,7 +91,7 @@ export function buildLlmsTxt(lang: string): string {
     '',
   )
 
-  for (const section of ['main', 'skills', 'articles', 'legal'] as const) {
+  for (const section of ['main', 'starters', 'architecture', 'skills', 'articles', 'legal'] as const) {
     const rows = surfaces.filter(s => s.section === section)
     if (!rows.length) continue
     out.push(`## ${sectionTitle(section, lang)}`, '')

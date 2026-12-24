@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "cs012"
     },
     {
@@ -204,8 +204,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Amazon S3 and Cloudinary",
+      "text": "What it works together with",
       "bid": "cs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[SQLite database](/en/starters/database): keep the lasting address of a file in a row next to the order or the client it belongs to.",
+        "[The memory of your agents](/en/starters/memory): the photos, PDFs and voice notes you ask it to remember lie here and stay private.",
+        "[A service of your own from the template](/en/starters/service-template): what it draws or records needs a place, and this store is that place.",
+        "What else lives on the same machine, and how many services fit there, is counted in [running AI agents locally](/en/ai-workspace-architect/run-ai-agents-locally)."
+      ],
+      "bid": "cs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Amazon S3 and Cloudinary",
+      "bid": "cs021"
     },
     {
       "kind": "text-table",
@@ -253,17 +268,17 @@
           "yes"
         ]
       ],
-      "bid": "cs020"
+      "bid": "cs022"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "cs021"
+      "bid": "cs023"
     },
     {
       "kind": "text-h2",
       "text": "Which storage to take",
-      "bid": "cs022"
+      "bid": "cs024"
     },
     {
       "kind": "text-list",
@@ -272,12 +287,12 @@
         "Amazon S3: files that must never be lost, volumes that outgrow any disk.",
         "Cloudinary: a site that lives on photos and video, with visitors on all continents."
       ],
-      "bid": "cs023"
+      "bid": "cs025"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "cs024"
+      "bid": "cs026"
     },
     {
       "kind": "text-list",
@@ -286,7 +301,7 @@
         "Trimming needs ffmpeg installed on the computer.",
         "Other formats of pictures are not made, apart from thumbnails and icons."
       ],
-      "bid": "cs025"
+      "bid": "cs027"
     },
     {
       "kind": "section-faq",
@@ -305,13 +320,13 @@
           "a": "It comes with Fractera and runs from the first start."
         }
       ],
-      "bid": "cs026"
+      "bid": "cs028"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "cs027"
+      "bid": "cs029"
     }
   ]
 }

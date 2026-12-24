@@ -31,6 +31,17 @@ export const revalidate = 86_400;
 // описание продукта молча исчезло бы из индекса.
 const SERVICE_DISALLOW = ["/architect"];
 
+// The robots of the AI services by name, all let in (the owner 2026-10-07: «Разрешить, как другим»; Roma to the core, 2004, 2026-12-24: the list of today). A robot that finds its own name follows only
+// that group, so they share one with the same rules. Training: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Amazonbot, anthropic-ai (the old name). Search and
+// answers to a person's question: the others.
+const AI_BOTS = [
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+  "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+  "PerplexityBot", "Perplexity-User",
+  "Google-Extended", "Applebot", "Applebot-Extended",
+  "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "MistralAI-User", "CCBot",
+];
+
 // 🪦 КАРТА ТОВАРОВ УДАЛЕНА ВМЕСТЕ С МАГАЗИНОМ (229-3, 2026-09-18). Здесь
 // перечислялись порции /products/sitemap/<N>.xml — предмета у них больше нет.
 export default async function robots(): Promise<MetadataRoute.Robots> {
@@ -81,17 +92,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
   return {
     rules: [
-      { userAgent: "Googlebot", allow, disallow },
-      { userAgent: "Bingbot", allow, disallow, crawlDelay: 1 },
-      { userAgent: "GPTBot", allow, disallow, crawlDelay: 1 },
-      // 431 (владелец 2026-10-07: «Разрешить, как другим»): токен Google — учится ли Gemini на страницах; на поиск не влияет.
-      { userAgent: "Google-Extended", allow, disallow },
-      { userAgent: "OAI-SearchBot", allow, disallow },
-      { userAgent: "ChatGPT-User", allow, disallow },
-      { userAgent: "anthropic-ai", allow, disallow, crawlDelay: 1 },
-      { userAgent: "ClaudeBot", allow, disallow, crawlDelay: 1 },
-      { userAgent: "PerplexityBot", allow, disallow, crawlDelay: 1 },
-      { userAgent: "*", allow, disallow, crawlDelay: 1 },
+      { userAgent: ["Googlebot", ...AI_BOTS], allow, disallow },
+      { userAgent: ["Bingbot", "*"], allow, disallow, crawlDelay: 1 },
     ],
     sitemap: sitemapUrl,
     host: cfg.url,

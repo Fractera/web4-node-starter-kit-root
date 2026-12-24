@@ -78,7 +78,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "ls012"
     },
     {
@@ -210,8 +210,25 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with FastMCP, Mastra and ShipFast",
+      "text": "What it works together with",
       "bid": "ls019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Self-hosted sign-in](/en/starters/auth): a new service asks it who came and writes no login code.",
+        "[A table of its own](/en/starters/database): the service gets its key at birth and keeps its records there.",
+        "[The store of ready services](/en/starters/marketplace): look there first. The blank is for what nobody has made yet.",
+        "[Settings the sites listen to](/en/starters/settings): the pages of a new service take their name and languages from there.",
+        "[Fast counters](/en/starters/cache): the one neighbour that is not built yet, and an example of a service that stands as a blank.",
+        "Why one job deserves a server of its own is argued in [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents)."
+      ],
+      "bid": "ls020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with FastMCP, Mastra and ShipFast",
+      "bid": "ls021"
     },
     {
       "kind": "text-table",
@@ -266,17 +283,17 @@
           "from $199 once"
         ]
       ],
-      "bid": "ls020"
+      "bid": "ls022"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "ls021"
+      "bid": "ls023"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "ls022"
+      "bid": "ls024"
     },
     {
       "kind": "text-list",
@@ -286,12 +303,12 @@
         "Mastra: the logic of agents and workflows inside your own TypeScript product.",
         "ShipFast: one product for customers with a sign-in and payments."
       ],
-      "bid": "ls023"
+      "bid": "ls025"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "ls024"
+      "bid": "ls026"
     },
     {
       "kind": "text-list",
@@ -300,7 +317,7 @@
         "It lives in a node: the sign-in and the stores come from the neighbours.",
         "Work for agents of other nodes is not open yet."
       ],
-      "bid": "ls025"
+      "bid": "ls027"
     },
     {
       "kind": "section-faq",
@@ -319,13 +336,13 @@
           "a": "Tell the main agent in Telegram what you miss. The core makes the copy and wakes its agent."
         }
       ],
-      "bid": "ls026"
+      "bid": "ls028"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "ls027"
+      "bid": "ls029"
     }
   ]
 }

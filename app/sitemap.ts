@@ -7,6 +7,10 @@ import { branchRoot, branchChildren } from "@/lib/page-tree"
 import { allPosts } from "@/app/[lang]/(publicLayer)/blog/_libs/posts"
 import { allStarters, liveSections, pageCount } from "@/lib/starters/store"
 import { INDEXED_LANGUAGES } from "@/config/translations/translations.config"
+import LASTMOD from "@/lib/seo/lastmod.json"
+
+// The day the words of a page last changed (scripts/lastmod.mjs, Roma to the core, 2004, 2026-12-24).
+const changed = (sub: string) => { const at = (LASTMOD as Record<string, { date: string }>)[sub]?.date; return at ? { lastModified: at } : {} }
 
 // ГЛАВНАЯ КАРТА САЙТА — страницы, множество которых конечно и авторское.
 //
@@ -73,33 +77,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // потерял предмет.
   const home = branchRoot("(publicLayer)")
   if (home) for (const lang of indexableLanguages(home)) {
-    out.push({ url: urlFor(lang, ""), changeFrequency: "daily", priority: 1 })
+    out.push({ url: urlFor(lang, ""), ...changed(""), changeFrequency: "daily", priority: 1 })
   }
 
   for (const page of branchChildren("(publicLayer)")) {
     for (const lang of indexableLanguages(page)) {
-      out.push({ url: urlFor(lang, `/${page.slug}`), changeFrequency: "weekly", priority: page.meta.main ? 0.9 : 0.5 })
+      out.push({ url: urlFor(lang, `/${page.slug}`), ...changed(`/${page.slug}`), changeFrequency: "weekly", priority: page.meta.main ? 0.9 : 0.5 })
     }
   }
 
   // Root 1-69: the nested pages of the architecture.
   for (const page of branchChildren("(publicLayer)", "ai-workspace-architect")) {
     for (const lang of indexableLanguages(page)) {
-      out.push({ url: urlFor(lang, `/ai-workspace-architect/${page.slug}`), changeFrequency: "weekly", priority: 0.8 })
+      out.push({ url: urlFor(lang, `/ai-workspace-architect/${page.slug}`), ...changed(`/ai-workspace-architect/${page.slug}`), changeFrequency: "weekly", priority: 0.8 })
     }
   }
 
   // Roma to the core, 1987: the pages of the single starters.
   for (const page of branchChildren("(publicLayer)", "starters")) {
     for (const lang of indexableLanguages(page)) {
-      out.push({ url: urlFor(lang, `/starters/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
+      out.push({ url: urlFor(lang, `/starters/${page.slug}`), ...changed(`/starters/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
     }
   }
 
   // Root 1-63: the pages of the design skills.
   for (const page of branchChildren("(publicLayer)", "design")) {
     for (const lang of indexableLanguages(page)) {
-      out.push({ url: urlFor(lang, `/design/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
+      out.push({ url: urlFor(lang, `/design/${page.slug}`), ...changed(`/design/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
     }
   }
 
@@ -120,7 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sections = await liveSections("en").catch(() => [])
   for (const lang of INDEXED_LANGUAGES) {
     for (let n = 1; n <= (starters.length ? pageCount(starters.length) : 0); n++) {
-      out.push({ url: urlFor(lang, n === 1 ? "/starters" : `/starters/page/${n}`), changeFrequency: "daily", priority: n === 1 ? 0.8 : 0.4 })
+      out.push({ url: urlFor(lang, n === 1 ? "/starters" : `/starters/page/${n}`), ...(n === 1 ? changed("/starters") : {}), changeFrequency: "daily", priority: n === 1 ? 0.8 : 0.4 })
     }
     for (const sec of sections) {
       for (let n = 1; n <= pageCount(sec.count); n++) {

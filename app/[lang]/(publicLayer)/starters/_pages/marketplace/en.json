@@ -78,7 +78,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "is012"
     },
     {
@@ -200,8 +200,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with the MCP Registry and n8n templates",
+      "text": "What it works together with",
       "bid": "is019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[AI microservice template](/en/starters/service-template): the store had nothing that fits, so the core makes a new service from this blank.",
+        "[Database of the node](/en/starters/database): what you took, bought and refused is written there, and the same offer does not come twice.",
+        "[Stripe for your own customers](/en/starters/payments): this page is about what you buy, that one is about what you sell.",
+        "The seller's side, the prices and the way of a purchase are in [AI microservices marketplace](/en/ai-workspace-architect/ai-microservices-marketplace)."
+      ],
+      "bid": "is020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with the MCP Registry and n8n templates",
+      "bid": "is021"
     },
     {
       "kind": "text-table",
@@ -249,17 +264,17 @@
           "works"
         ]
       ],
-      "bid": "is020"
+      "bid": "is022"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "is021"
+      "bid": "is023"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "is022"
+      "bid": "is024"
     },
     {
       "kind": "text-list",
@@ -268,12 +283,12 @@
         "MCP Registry: you need a tool for Claude or another client today, and there are thousands to choose from.",
         "n8n: the task is a chain of known services, a form, a table and a letter."
       ],
-      "bid": "is023"
+      "bid": "is025"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "is024"
+      "bid": "is026"
     },
     {
       "kind": "text-list",
@@ -282,7 +297,7 @@
         "A free service was installed from the first click to the last. A paid purchase has not yet been watched all the way.",
         "A ready service is a beginning. It may need work for your case."
       ],
-      "bid": "is025"
+      "bid": "is027"
     },
     {
       "kind": "section-faq",
@@ -301,13 +316,13 @@
           "a": "It comes with every installation of Fractera, connected to the store."
         }
       ],
-      "bid": "is026"
+      "bid": "is028"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "is027"
+      "bid": "is029"
     }
   ]
 }

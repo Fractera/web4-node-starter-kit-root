@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "ks012"
     },
     {
@@ -159,8 +159,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with Upstash, Redis and Valkey",
+      "text": "What it works together with",
       "bid": "ks017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Database for small apps](/en/starters/database): it counts your views today, and in the plan it receives the totals from here.",
+        "The other kinds of memory already work: [files with a lasting address](/en/starters/file-storage), [vectors](/en/starters/vector-database) and [links between facts](/en/starters/knowledge-graph).",
+        "[The mould this service came from](/en/starters/service-template): it has a queue for long jobs that works now, so letters and pictures need not wait for the cache.",
+        "Who wakes the services of a node and lets them sleep is told in [AI agent orchestrator](/en/ai-workspace-architect/ai-agent-orchestrator)."
+      ],
+      "bid": "ks018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Upstash, Redis and Valkey",
+      "bid": "ks019"
     },
     {
       "kind": "text-table",
@@ -208,17 +223,17 @@
           "Redis: one of three licences, Valkey: BSD"
         ]
       ],
-      "bid": "ks018"
+      "bid": "ks020"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "ks019"
+      "bid": "ks021"
     },
     {
       "kind": "text-h2",
       "text": "What to take meanwhile",
-      "bid": "ks020"
+      "bid": "ks022"
     },
     {
       "kind": "text-list",
@@ -227,12 +242,12 @@
         "Upstash: you have a wave right now and no wish to run a server for it.",
         "Valkey: you want an open engine at home and can write the transfer of totals."
       ],
-      "bid": "ks021"
+      "bid": "ks023"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "ks022"
+      "bid": "ks024"
     },
     {
       "kind": "text-list",
@@ -241,7 +256,7 @@
         "There is no date. When it works, this page will say so.",
         "Redis is not made for Windows, so the service is meant for macOS and Linux."
       ],
-      "bid": "ks023"
+      "bid": "ks025"
     },
     {
       "kind": "section-faq",
@@ -260,13 +275,13 @@
           "a": "It comes with Fractera, switched off."
         }
       ],
-      "bid": "ks024"
+      "bid": "ks026"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a foundation",
       "text": "It has no engine yet. You can build one together with the agent that lives inside.",
-      "bid": "ks025"
+      "bid": "ks027"
     }
   ]
 }

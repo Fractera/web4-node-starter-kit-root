@@ -77,7 +77,7 @@
     },
     {
       "kind": "text-p",
-      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription.",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
       "bid": "hs012"
     },
     {
@@ -199,8 +199,23 @@
     },
     {
       "kind": "text-h2",
-      "text": "Compared with LaunchDarkly and Flagsmith",
+      "text": "What it works together with",
       "bid": "hs019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Next.js auth](/en/starters/auth): it tells the settings who came, and nobody but the owner can save a change.",
+        "[Card payments](/en/starters/payments): the currency of your sites is chosen here, and an app names it when it asks there for a link to pay.",
+        "[The blank for new services](/en/starters/service-template): what is born from it opens with your name and languages.",
+        "Why a finished page takes a new setting without a build is explained in [Next.js boilerplate for AI apps](/en/ai-workspace-architect/nextjs-boilerplate)."
+      ],
+      "bid": "hs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with LaunchDarkly and Flagsmith",
+      "bid": "hs021"
     },
     {
       "kind": "text-table",
@@ -248,17 +263,17 @@
           "to be built as flags"
         ]
       ],
-      "bid": "hs020"
+      "bid": "hs022"
     },
     {
       "kind": "text-p",
       "text": "The facts about the others were read on their own pages on 24 December 2026.",
-      "bid": "hs021"
+      "bid": "hs023"
     },
     {
       "kind": "text-h2",
       "text": "Which settings service to take",
-      "bid": "hs022"
+      "bid": "hs024"
     },
     {
       "kind": "text-list",
@@ -267,12 +282,12 @@
         "LaunchDarkly: a team that releases a feature to 5% of users and rolls it back by a graph.",
         "Flagsmith: the same kind of work with open code and your own server."
       ],
-      "bid": "hs023"
+      "bid": "hs025"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "hs024"
+      "bid": "hs026"
     },
     {
       "kind": "text-list",
@@ -281,7 +296,7 @@
         "Only the owner of the node changes them, after signing in.",
         "It serves the apps of one node."
       ],
-      "bid": "hs025"
+      "bid": "hs027"
     },
     {
       "kind": "section-faq",
@@ -300,13 +315,13 @@
           "a": "It comes with Fractera, and the first site is connected to it at once."
         }
       ],
-      "bid": "hs026"
+      "bid": "hs028"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
-      "bid": "hs027"
+      "bid": "hs029"
     }
   ]
 }

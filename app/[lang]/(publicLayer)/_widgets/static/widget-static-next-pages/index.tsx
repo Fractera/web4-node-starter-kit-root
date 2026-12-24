@@ -26,7 +26,7 @@ export function NextPages({ lang, current }: { lang: string; current: OwnPage })
           {cards.map((x) => (
             <li data-block="np006" key={x} className={s.card}>
               <p data-block="np007" className={s.name}>{w.cards[x].name}</p>
-              <H3 data-block="np008" className={s.cardTitle}><Link data-block="np009" href={x === "start" ? `/${lang}` : ownPageHref(x, lang)}>{w.cards[x].title}<ArrowRight aria-hidden /></Link></H3>
+              <H3 data-block="np008" className={s.cardTitle}><Link data-block="np009" href={x === "start" ? `/${lang}` : ownPageHref(x, lang)}>{w.cards[x].title}{"\u00a0"}<ArrowRight aria-hidden /></Link></H3>
               <P data-block="np010" className={s.text}>{w.cards[x].text}</P>
             </li>
           ))}

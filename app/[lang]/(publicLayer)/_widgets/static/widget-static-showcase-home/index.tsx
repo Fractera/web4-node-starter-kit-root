@@ -86,7 +86,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
       <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length)}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dsp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n).replace(LIVE, liveCount(all)) }} />
-      <div data-block="hm003" data-app-column style={{ '--font-sans': 'Geologica, system-ui, sans-serif', '--font-serif': 'Geologica, system-ui, sans-serif', '--heading-weight': 740, fontWeight: 350 } as React.CSSProperties} className="font-sans"><div data-block="hm004" className="mx-auto w-full max-w-3xl px-6 pb-16"><Faq title={faqOf(l).title} items={faqOf(l).items} /></div></div>
+      <div data-block="hm003" data-app-column style={{ '--font-body': 'Geologica', '--font-heading': 'Geologica', '--heading-weight': 740, fontWeight: 350 } as React.CSSProperties} className="font-sans"><div data-block="hm004" className="mx-auto w-full max-w-3xl px-6 pb-16"><Faq title={faqOf(l).title} items={faqOf(l).items} /></div></div>
       <HomeIsland searchSrc={versioned('/design-page/search.js')} />
     </>
   )

@@ -76,7 +76,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
     mentions: { "@type": "Thing", name: "Claude Duet", sameAs: "https://claude.com/product/claude-duet" },
   })
   return (
-    <div data-block="fp001" className={`${s.root} dark`} data-landing style={{ "--font-sans": "var(--font-geist-sans), system-ui, sans-serif", "--font-serif": "Georgia, 'Times New Roman', serif" } as React.CSSProperties}>
+    <div data-block="fp001" className={`${s.root} dark`} data-landing style={{ "--font-body": "var(--font-geist-sans)", "--font-heading": "Georgia, 'Times New Roman', serif" } as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: w.faq.items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a.join("") } })) }) }} />
       <StageMotion />

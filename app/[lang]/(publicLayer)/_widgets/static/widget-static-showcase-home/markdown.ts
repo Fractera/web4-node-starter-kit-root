@@ -1,6 +1,6 @@
 import words from './words.json'
 import { cards, liveCount, LIVE, type Lang } from './cards'
-import { addSkillLine } from './add-skill'
+import { addSkillLine } from './cta'
 import { faqOf } from './faq'
 
 // The machine copy of the showcase's home (`/<lang>/index.md`, llms-full.txt): the same words the drawing shows, as plain Markdown —

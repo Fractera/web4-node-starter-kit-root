@@ -37,6 +37,23 @@ export type PageMeta = {
   /** 431: страница предлагает услугу — разметка schema.org `Service` вместо `Article`. Название и описание — слова страницы
    *  на её языке; здесь только то, что не переводится. Нет поля — обычная статья. */
   service?: ServiceMeta
+  /** Root 1-63: the picture under the title of a page of a design skill and its alt text. */
+  heroImage?: string
+  heroAlt?: string
+  /** Root 1-63: the page describes source code (a design skill) — schema.org `SoftwareSourceCode` instead of `Article`. */
+  sourceCode?: SourceCodeMeta
+}
+
+export type SourceCodeMeta = {
+  /** The catalogue id, «owner/repo@skill». */
+  id: string
+  codeRepository?: string
+  /** SPDX id of the licence. */
+  license?: string
+  /** The skill's page in a public catalogue. */
+  listing?: string
+  /** The author's handle (the owner of the repository). */
+  author?: string
 }
 
 export type ServiceMeta = {

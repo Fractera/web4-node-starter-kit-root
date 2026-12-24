@@ -42,6 +42,8 @@ const ALLOWED = new Map([
   ['app/[lang]/(publicLayer)/blog/[slug]/index.md/route.ts', 'root step 1-3: a post for agents'],
   ['app/[lang]/(publicLayer)/blog/snippet.png/route.ts', 'root step 1-3: the blog root snippet'],
   ['app/[lang]/(publicLayer)/blog/[slug]/snippet.png/route.ts', 'root step 1-3: a post snippet'],
+  ['app/[lang]/(publicLayer)/design/[slug]/page.tsx', 'root 1-63: every page of a design skill, design/_pages/<slug>/ (Roma to the core, 1732)'],
+  ['app/[lang]/(publicLayer)/design/[slug]/index.md/route.ts', 'root 1-63: a page of a design skill for agents'],
   ['app/[lang]/(publicLayer)/starters/page.tsx', 'root step 1-4: every starter of the store, newest first, page 1'],
   ['app/[lang]/(publicLayer)/starters/page/[n]/page.tsx', 'root step 1-4: every starter, page n — the template starters/_libs/template.tsx'],
   ['app/[lang]/(publicLayer)/starters/[section]/page.tsx', 'root step 1-4: a section of the store, page 1'],

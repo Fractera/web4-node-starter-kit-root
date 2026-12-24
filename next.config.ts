@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
 
   // Old addresses live in other people's bookmarks: they answer with a permanent
   // redirect, not a 404.
+  // Root 1-63 (Roma 2026-12-12, Telegram 24: «дизайнерскую часть страницы нужно заблокировать индексацию»): the live previews of the design skills are
+  // one sample landing in many styles, so they stay out of search; their first screens, the pictures of the skill pages, stay open.
+  async headers() {
+    return [{ source: "/design-live/:path((?!.*(?:desktop|phone|og)\\.png$).*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+  },
+
   async redirects() {
     return [
       { source: "/:lang/architecture", destination: "/:lang/m2m", permanent: true },

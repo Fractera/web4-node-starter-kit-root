@@ -4,7 +4,7 @@
     "tool": 3,
     "composite": 20,
     "primitive": 38,
-    "section": 3
+    "section": 4
   },
   "parts": [
     {
@@ -957,6 +957,9 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/pause-button.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/today.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/install-actions.client.tsx",
+        "app/[lang]/(publicLayer)/design/_components/showcase-add-skill.server.tsx",
+        "app/[lang]/(publicLayer)/design/_components/showcase-copy-line.client.tsx",
+        "app/[lang]/(publicLayer)/design/_components/showcase-cta.server.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starters-view.tsx",
         "app/[lang]/_components/cookie-banner/cookie-banner.client.tsx",
         "app/[lang]/error.tsx",
@@ -971,6 +974,7 @@
         "components/auth/resend-setup.client.tsx",
         "components/auth/setup-ladder.client.tsx",
         "components/block-highlight/block-highlight.client.tsx",
+        "components/media/design-preview.client.tsx",
         "components/media/video-cover.client.tsx",
         "components/menu/footer/admin-link.client.tsx",
         "components/menu/footer/cookie-settings-button.client.tsx",
@@ -1265,7 +1269,9 @@
           "ничего нет"
         ]
       },
-      "usedBy": []
+      "usedBy": [
+        "components/sections/section-design-preview/index.tsx"
+      ]
     },
     {
       "id": "ui-field",
@@ -1923,6 +1929,8 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-next-pages/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-policy-analytics/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-reference-title/index.tsx",
+        "app/[lang]/(publicLayer)/design/_components/showcase-add-skill.server.tsx",
+        "app/[lang]/(publicLayer)/design/_components/showcase-cta.server.tsx",
         "app/[lang]/(publicLayer)/starters/_components/starters-view.tsx",
         "app/[lang]/error.tsx",
         "components/auth/google-setup.client.tsx",
@@ -1937,6 +1945,27 @@
         "components/sections/section-warning-card/index.tsx",
         "lib/content/text-set.tsx"
       ]
+    },
+    {
+      "id": "section-design-preview",
+      "kind": "section",
+      "path": "components/sections/section-design-preview/index.tsx",
+      "export": "section-design-preview",
+      "what": {
+        "en": "The design part of a skill page (step 3): with `page` — a wide «View design» button that unfolds the preview below in an iframe only",
+        "ru": "The design part of a skill page (step 3): with `page` — a wide «View design» button that unfolds the preview below in an iframe only"
+      },
+      "how": "A page lists { kind: \"section-design-preview\", …fields } and PageBody renders it from this element's set (components/sections/index.ts).",
+      "words": {
+        "en": [
+          "design preview",
+          "section-design-preview"
+        ],
+        "ru": [
+          "design preview"
+        ]
+      },
+      "usedBy": []
     },
     {
       "id": "section-faq",

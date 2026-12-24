@@ -82,6 +82,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Root 1-63: the pages of the design skills.
+  for (const page of branchChildren("(publicLayer)", "design")) {
+    for (const lang of indexableLanguages(page)) {
+      out.push({ url: urlFor(lang, `/design/${page.slug}`), changeFrequency: "weekly", priority: 0.7 })
+    }
+  }
+
   // Root step 1-3: the blog's list and its posts, each on the languages it is really written in.
   const blog = branchRoot("(publicLayer)", "blog")
   if (blog) for (const lang of indexableLanguages(blog)) {

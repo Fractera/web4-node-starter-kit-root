@@ -253,7 +253,9 @@
       "нижний блок с информации",
       "прокручиваемого блока выпавший",
       "^// блоком, и он выходит из прокрутки",
-      "building blocks"
+      "building blocks",
+      "which blocks release",
+      "\\bsomething blocks you\\b"
     ],
     "files": [
       "components/block-highlight/"

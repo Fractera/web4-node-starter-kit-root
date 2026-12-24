@@ -131,6 +131,10 @@ export type StandardContentPageProps = {
    * the last section regardless (only the global footer is below it).
    */
   sections?: ReactNode
+  /** Root 1-63: actions inside the header; a part right before the body's questions (after the body when it has none); a card before «back». */
+  headerActions?: ReactNode
+  beforeFaq?: ReactNode
+  beforeBack?: ReactNode
 }
 
 export function StandardContentPage({
@@ -156,6 +160,9 @@ export function StandardContentPage({
   backLabel,
   next,
   sections,
+  headerActions,
+  beforeFaq,
+  beforeBack,
 }: StandardContentPageProps) {
   // Словарь подписей МЕХАНИЗМА — им пользуются рендереры видов: кнопка `docref`,
   // заголовок оглавления, заголовок раздела вопросов. Своих слов у фабрики не
@@ -192,6 +199,9 @@ export function StandardContentPage({
   // 458-8: у заголовков ленты — адреса, по ним строится оглавление (оглавление `toc.tsx`, список считает шаблон, а не автор).
   const bodyItems = withHeadingIds(body.filter(b => b !== heroItem))
   const toc = tocOf(bodyItems)
+  // root 1-63: a part of the branch stands right before the questions of the body; without it the body is drawn whole
+  const cut = beforeFaq ? bodyItems.findIndex((b) => b.kind === 'section-faq') : -1
+  const beforeQuestions = cut < 0 ? bodyItems : bodyItems.slice(0, cut), questions = cut < 0 ? [] : bodyItems.slice(cut)
 
   return (
     /* 🔒 ОБОЛОЧКА — ОБЩАЯ, А НЕ СВОЯ (2026-08-19). Здесь стоял собственный
@@ -237,6 +247,7 @@ export function StandardContentPage({
             subtitle={subtitle}
             metaItems={metaItems}
             author={author}
+            actions={headerActions}
           />
         )}
 
@@ -255,7 +266,9 @@ export function StandardContentPage({
         {/* 4–7, 9. Body body (callout, H2/H3, quote, CTA, docref download, …).
             Без первого экрана и завершающей секции: они нарисованы снаружи этой
             колонки, потому что подчиняются другой ширине. */}
-        <PostBody body={bodyItems} lang={lang} widgets={widgets} moreSections={moreSections} />
+        <PostBody body={beforeQuestions} lang={lang} widgets={widgets} moreSections={moreSections} />
+        {beforeFaq}
+        {questions.length > 0 && <PostBody body={questions} lang={lang} widgets={widgets} moreSections={moreSections} />}
 
         {/* Open sections slot — page-specific sections injected by the route entry
             (e.g. the VPS deploy form / the MCP connector + the founder quote). The
@@ -273,6 +286,7 @@ export function StandardContentPage({
         {/* Ссылка «назад» — ПРИМИТИВ `BackLink`, последний элемент страницы.
             Ведёт на уровень выше; у корня сайта такого уровня нет, поэтому её
             может не быть вовсе (шаг 508). */}
+        {beforeBack}
         {backHref && <BackLink href={backHref} label={backLabel} next={next} />}
 
     </PageShell>

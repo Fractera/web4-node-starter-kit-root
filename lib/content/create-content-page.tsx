@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import type { ServiceMeta } from '@/lib/page-tree'
+import type { ServiceMeta, SourceCodeMeta } from '@/lib/page-tree'
 import type { ReactNode } from 'react'
 import type { PageItem, FaqPair } from '@/lib/content/page-items'
 import { buildAlternates } from '@/lib/seo/alternates'
@@ -51,6 +51,8 @@ export type ContentPageChrome = {
   breadcrumbs?: Breadcrumb[]
   backHref?: string
   backLabel?: string
+  /** The next page in the order, beside «back». */
+  next?: { href: string; label: string; title: string }
 }
 
 export type ContentPageConfig<C extends ContentPageContent> = {
@@ -102,7 +104,13 @@ export type ContentPageConfig<C extends ContentPageContent> = {
     tags?: readonly string[]
     /** 431: страница-услуга (`meta.json` → `service`) — разметка `Service` вместо `Article`. */
     service?: ServiceMeta
+    /** Root 1-63: the picture's alt text; the page's title when absent. */
+    heroAlt?: string
+    /** Root 1-63: `SoftwareSourceCode` instead of `Article`. */
+    sourceCode?: SourceCodeMeta
   }
+  /** Root 1-63: what a branch adds to its pages — actions under the title, a part before the questions, a card before «back». */
+  slots?: (lang: string) => { headerActions?: ReactNode; beforeFaq?: ReactNode; beforeBack?: ReactNode }
   /** Structured-data type for the primary entity. Defaults to 'Article'. */
   jsonLdType?: 'Article' | 'NewsArticle'
   /**
@@ -206,7 +214,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
   async function Page({ params }: { params: Promise<{ lang: string }> }) {
     const { lang } = await params
     const c = resolve(lang)
-    const { breadcrumbs, backHref, backLabel } = chrome?.(lang, c) ?? {}
+    const { breadcrumbs, backHref, backLabel, next } = chrome?.(lang, c) ?? {}
     const url = `${SITE}/${lang}${meta.subPath}`
     const ogImageUrl = abs(meta.ogImage.replace('{lang}', lang))
 
@@ -277,6 +285,27 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
       }
     }
 
+    if (meta.sourceCode) {
+      const sc = meta.sourceCode
+      jsonLd[0] = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: c.title,
+        description: c.description,
+        url,
+        identifier: sc.id,
+        ...(sc.codeRepository ? { codeRepository: sc.codeRepository } : {}),
+        ...(sc.license ? { license: `https://spdx.org/licenses/${sc.license}` } : {}),
+        ...(sc.listing ? { sameAs: [sc.listing] } : {}),
+        ...(sc.author ? { author: { '@type': 'Person', name: sc.author } } : {}),
+        applicationCategory: 'Design skill for AI coding agents',
+        keywords: c.keywords,
+        inLanguage: lang,
+        isPartOf: { '@type': 'WebSite', name: brand().name, url: SITE },
+        image: ogImageUrl,
+      }
+    }
+
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -288,7 +317,8 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
           subtitle={c.subtitle}
           titleInBody={titleInBody}
           heroImage={meta.heroImage}
-          heroAlt={c.title}
+          heroAlt={meta.heroAlt ?? c.title}
+          {...config.slots?.(lang)}
           hero={hero?.(lang)}
           afterHero={afterHero?.(lang)}
           afterHeader={afterHeader?.(lang)}
@@ -299,6 +329,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
           faq={faq}
           backHref={backHref}
           backLabel={backLabel}
+          next={next}
           sections={sections?.(lang)}
         />
       </>

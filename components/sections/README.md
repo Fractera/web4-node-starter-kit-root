@@ -16,6 +16,7 @@ does not compile. `page-body.tsx` draws a page's `body` in its order — section
 |---|---|
 | `section-head/` | heading of a section with an anchor and a badge |
 | `section-warning-card/` | a warning card |
+| `section-design-preview/` | the live preview of a design skill, opened by a press (root 1-63) |
 | `section-faq/` | questions and answers (from the page's `faq`), with `FAQPage` structured data |
 
 Add one (the design pass writes them from the element's brief, `.claude/modes/build-design.md`): its folder — the component (words from

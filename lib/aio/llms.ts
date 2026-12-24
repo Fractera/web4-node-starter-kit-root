@@ -30,6 +30,7 @@ const LLMS_EXTRA = LLMS_EXTRA_JSON as Record<string, { file: string; text: strin
 
 const SECTION_TITLES: Record<Surface['section'], { en: string; ru: string }> = {
   main: { en: 'Pages', ru: 'Страницы' },
+  skills: { en: 'Design skills for Claude Code', ru: 'Навыки дизайна для Claude Code' },
   articles: { en: 'Articles', ru: 'Статьи' },
   legal: { en: 'Optional', ru: 'Optional' },
 }
@@ -95,7 +96,7 @@ export function buildLlmsTxt(lang: string): string {
     '',
   )
 
-  for (const section of ['main', 'articles', 'legal'] as const) {
+  for (const section of ['main', 'skills', 'articles', 'legal'] as const) {
     const rows = surfaces.filter(s => s.section === section)
     if (!rows.length) continue
     out.push(`## ${sectionTitle(section, lang)}`, '')

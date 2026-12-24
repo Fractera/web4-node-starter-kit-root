@@ -28,7 +28,7 @@ export type Surface = {
   title: string
   description: string
   /** Раздел карты, в который попадает ссылка. */
-  section: 'main' | 'articles' | 'legal'
+  section: 'main' | 'skills' | 'articles' | 'legal'
   /** Полный текст в markdown — считается лениво, он нужен не всем читателям. */
   body: () => string
 }
@@ -87,6 +87,18 @@ export function publicSurfaces(lang: string): Surface[] {
         const [first, ...rest] = text.trim().split('\n')
         return (first.startsWith('# ') ? [first, '', lead, ...rest] : [`# ${page.title.split("%SITE%").join(home.siteName)}`, '', lead, '', text]).join('\n').trim()
       },
+    })
+  }
+
+  // Root 1-63: the pages of the design skills, children of /design.
+  for (const child of branchChildren('(publicLayer)', 'design')) {
+    const page = wordsIn(child, lang)
+    surfaces.push({
+      subPath: `/design/${child.slug}`,
+      title: page.title,
+      description: page.description,
+      section: 'skills',
+      body: () => [`# ${page.title}`, '', `> ${page.description}`, '', pageToMarkdown(page.body, home.siteName, () => '')].join('\n').trim(),
     })
   }
 

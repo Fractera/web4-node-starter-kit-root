@@ -1,0 +1,53 @@
+/* The one source of this page. Three levels, by the skill's «Design Token Hierarchy»: brand, meaning, part.
+   A value is written once, at the first level; the other two only point. Compiled by Tailwind 4 (build.mjs). */
+@theme static {
+  --*: initial;
+
+  /* 1. Brand: what there is */
+  --color-brand-paper: oklch(100% 0 0);
+  --color-brand-ink: oklch(19% 0.045 268);
+  --color-brand-magenta: oklch(56% 0.227 356);
+  --color-brand-wine: oklch(28% 0.1 355);
+  --color-brand-tint: oklch(95% 0.025 355);
+  --radius-brand-round: 999px;
+  --radius-brand-soft: 10px;
+  --transition-duration-brand-slow: 600ms;
+  --transition-duration-brand-quick: 180ms;
+  --ease-brand-even: cubic-bezier(0.45, 0, 0.3, 1);
+
+  /* 2. Meaning: what it stands for */
+  --color-ground: var(--color-brand-paper);
+  --color-field: var(--color-brand-tint);
+  --color-words: var(--color-brand-ink);
+  --color-line: var(--color-brand-ink);
+  --color-ready: var(--color-brand-magenta);
+  --color-ready-at-night: var(--color-brand-wine);
+  --color-waits: var(--color-brand-ink);
+  --color-not-yet: var(--color-brand-paper);
+  --color-words-on-strong: var(--color-brand-paper);
+  --radius-press: var(--radius-brand-round);
+  --radius-panel: var(--radius-brand-soft);
+  --transition-duration-work: var(--transition-duration-brand-slow);
+  --transition-duration-answer: var(--transition-duration-brand-quick);
+  --ease-work: var(--ease-brand-even);
+
+  /* 3. Part: where it lands */
+  --color-pipe-full: var(--color-ready);
+  --color-pipe-night: var(--color-ready-at-night);
+  --color-pipe-empty: var(--color-not-yet);
+  --color-pipe-outline: var(--color-line);
+  --color-valve-open: var(--color-ready);
+  --color-valve-shut: var(--color-waits);
+  --color-valve-ring: var(--color-line);
+  --color-valve-words: var(--color-words-on-strong);
+  --color-button: var(--color-waits);
+  --color-button-words: var(--color-words-on-strong);
+  --color-button-over: var(--color-ready);
+  --color-focus: var(--color-ready);
+  --radius-button: var(--radius-press);
+  --radius-valve: var(--radius-press);
+  --radius-skip: var(--radius-panel);
+  --transition-duration-pipe-fill: var(--transition-duration-work);
+  --transition-duration-valve-near: var(--transition-duration-answer);
+  --ease-pipe-fill: var(--ease-work);
+}

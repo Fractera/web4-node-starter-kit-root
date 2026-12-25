@@ -229,6 +229,17 @@
    "repo": "https://github.com/emilkowalski/skills"
   },
   {
+   "id": "wshobson/agents@tailwind-design-system",
+   "name": "Tailwind Design System",
+   "by": "wshobson/agents",
+   "href": "/en/design/wshobson-tailwind-design-system-skill",
+   "ready": true,
+   "preview": "wshobson-tailwind-design-system",
+   "note": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based…",
+   "stars": 42117,
+   "repo": "https://github.com/wshobson/agents"
+  },
+  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -473,16 +484,6 @@
    "note": "Guides an agent to recreate a screenshot, mockup, or visual reference as a faithful 1:1 UI implementation in the project's existing stack.",
    "stars": 81,
    "repo": "https://github.com/uizze/uizze"
-  },
-  {
-   "id": "wshobson/agents@tailwind-design-system",
-   "name": "Tailwind Design System",
-   "by": "wshobson/agents",
-   "href": "https://design.fractera.ai/en/wshobson-tailwind-design-system-skill",
-   "ready": false,
-   "note": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based…",
-   "stars": 42117,
-   "repo": "https://github.com/wshobson/agents"
   },
   {
    "id": "google-labs-code/stitch-skills@enhance-prompt",

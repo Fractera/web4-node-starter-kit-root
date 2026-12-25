@@ -1,0 +1,226 @@
+{
+  "title": "Tailwind Design System — design skill by wshobson",
+  "description": "Tailwind Design System by wshobson has an agent keep colours, shapes and motion in one Tailwind 4 stylesheet. It brings order, and the look stays yours.",
+  "keywords": "tailwind-design-system, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Your site has one pink in the button, a slightly different one in the menu and a third in a card, and changing the brand colour means hunting through files. Tailwind Design System tells an agent to write each value once, in the stylesheet, and to have every part read it from there.",
+      "bid": "hnkez"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Tailwind Design System skill is",
+      "bid": "qzboq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules for a design system in Tailwind 4",
+      "bid": "t66u7"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a skill by wshobson, part of the plugin `frontend-mobile-development` in the collection `wshobson/agents`, under the MIT licence. It helps an agent build a design system with Tailwind CSS version 4: the named values for colour, shape and motion, the variants of a component, layouts that respond to the screen, and accessibility. By its own list it is for a component library, for themes and dark mode, for one standard across a codebase, and for moving a project from version 3 to version 4. If your project stays on version 3, it sends you to the official upgrade guide.",
+      "bid": "y5g1x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from its neighbours",
+      "bid": "wo1ue"
+    },
+    {
+      "kind": "text-p",
+      "text": "`uupm-design-system` also sorts its tokens into three layers, adds scripts and uses them for slides and pages. This skill keeps them inside Tailwind's stylesheet, for the code of an application. Read [the description of the first](/en/design/uupm-design-system-skill) or open [its preview](/design-live/uupm-design-system/index.html). `shadcn` gives you the parts themselves, such as buttons and forms, while this skill says how the values under those parts are kept in one place. See [the shadcn description](/en/design/shadcn-ui-shadcn-skill) and [its preview](/design-live/shadcn-ui-shadcn/index.html). Another skill in the catalog, by giuseppe-trisciuoglio, has the same name. This page is about the one by wshobson.",
+      "bid": "yc25l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "gjfmm"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Settings in the stylesheet",
+      "bid": "i8nx9"
+    },
+    {
+      "kind": "text-p",
+      "text": "The central rule is that configuration lives in CSS. An `@theme` rule in the stylesheet takes the place of the `tailwind.config` file, and colours are written in oklch. The values form three levels. The first holds the brand, such as the magenta itself. The second says what a colour means, such as ready or waiting. The third names the part that takes it, such as a button. A component is then built from base styles, variants, sizes, states and overrides.",
+      "bid": "lebqy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Short overview, long references",
+      "bid": "cih5i"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is three files of about 24 KB together. The main one is a short overview. The first reference has worked examples of a button, a card made of joined parts, a form field with an error, a grid and a few helper functions. They are written for React 19 and use Radix, Class Variance Authority, `clsx` and `tailwind-merge`, and the sample form uses React Hook Form and Zod. The second reference covers animation in CSS, a popover, a theme switch between light, dark and system, your own utilities, a checklist of ten points for leaving version 3 and a list of things to do and avoid.",
+      "bid": "cpyjh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "sgnzy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Developers who want order in their styles",
+      "bid": "kke8r"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits someone who writes an application or a set of shared components and wants every colour and corner decided in one file. It suits a team that is moving to Tailwind 4. It is a poor fit if you are looking for a look. The skill chooses no brand, no palette and no typeface, asks you no questions and draws no page. Its sample palette is neutral: black and white with a slight blue. It gives order, and the taste has to come from you.",
+      "bid": "xgsp7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to have ready",
+      "bid": "rd756"
+    },
+    {
+      "kind": "text-p",
+      "text": "You need a project on Tailwind CSS 4, your own colours and fonts, and someone who can read CSS. The React examples assume React. The skill has no scripts and no checks of its own, so nothing in it will tell you that a colour is hard to read or that a value slipped back into a component. Check contrast yourself, or ask the agent to write a check.",
+      "bid": "f7uqy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "rv0vl"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "t0l1k"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "mkw72"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "vvh63"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. Since this skill brings no look of its own, expect it to organise a design more than to invent one.",
+      "bid": "qw22f"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "jlr2n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Its own code breaks some of its rules",
+      "bid": "kank4"
+    },
+    {
+      "kind": "text-p",
+      "text": "The Quick Start compiles with Tailwind 4.3.1. Reading the files, we still found eight mistakes, all listed with evidence in the notes of our preview. A user meets five of them first. The example does not follow the three levels the text describes. The error text of a form field in the dark theme has a contrast of 2.17 to 1, where 4.5 is needed. The focus ring of the button gets a white gap in the dark. The theme provider writes two colours by hand. One sample utility, `line-t`, stops the build after you follow the skill's advice to clear Tailwind's default palette.",
+      "bid": "p9r2g"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What a static page cannot take",
+      "bid": "voimr"
+    },
+    {
+      "kind": "text-p",
+      "text": "On a page without React, much of the reference material has no place. We did not use Class Variance Authority, Radix, the helper `cn`, the theme provider with its light and dark switch, forms or dialogs. Our preview has one look and no dark theme. What the page did keep is the idea of the three levels. Change the magenta in one line, build again, and the pipe, the open valves and the button under the mouse change together.",
+      "bid": "co2k8"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "l17nf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "fsaag"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@tailwind-design-system`"
+        ],
+        [
+          "Skill folder",
+          "[tailwind-design-system](https://github.com/wshobson/agents/tree/main/plugins/frontend-mobile-development/skills/tailwind-design-system)"
+        ],
+        [
+          "Author",
+          "wshobson"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "GitHub stars",
+          "44,107 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "h6888"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "picsc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill gave the preview its structure: 42 variables in three levels and five colours, in one `@theme static` rule. The idea of the drawing, one pipe that runs through the whole page and is full up to the valve that is your yes, came with our task and not from the skill. The words are the Fractera landing page. A script of ours, not the skill, refuses a colour, a corner or a duration written anywhere else and checks the contrast of the pairs.",
+      "bid": "puv09"
+    },
+    {
+      "kind": "text-p",
+      "text": "The scene sits on the first screen, where one post about a plum cake recipe is ready. Press Yes on the valve and the pipe fills to the edge of the window. Undo empties it, and so does Escape. The filling takes 0.6 seconds on a computer and happens at once on a phone, and the valve reacts to a moving mouse only on a computer. Further down, three of the six jobs have an open valve. The link \"Read how the page is made\" on that page leads to the notes on tokens and mistakes.",
+      "bid": "b47jo"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Tailwind Design System",
+      "page": "/design-live/wshobson-tailwind-design-system/index.html",
+      "shot": "/design-live/wshobson-tailwind-design-system/desktop.png",
+      "bid": "xs06t"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Tailwind Design System skill by wshobson?",
+          "a": "A skill that guides an agent in building a design system with Tailwind CSS 4, with every value kept in the stylesheet."
+        },
+        {
+          "q": "Will it make my site look good?",
+          "a": "No. It brings no brand, palette or typeface. It keeps the choices you make in one place."
+        },
+        {
+          "q": "Do I need a tailwind.config file?",
+          "a": "No. The skill is written for Tailwind 4, where the settings go into an `@theme` rule in the stylesheet."
+        },
+        {
+          "q": "Can I use it on a plain static site?",
+          "a": "The tokens, yes. The examples written for React, the theme switch, the forms and the dialogs do not fit there."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, the skill is under the MIT licence."
+        }
+      ],
+      "bid": "tmn60"
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets the work ready and waits for your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/hubot-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */
+@layer theme, base, components, utilities;@layer theme{:root, :host{--color-brand-paper:oklch(100% 0 0);--color-brand-ink:oklch(19% 0.045 268);--color-brand-magenta:oklch(56% 0.227 356);--color-brand-wine:oklch(28% 0.1 355);--color-brand-tint:oklch(95% 0.025 355);--radius-brand-round:999px;--radius-brand-soft:10px;--transition-duration-brand-slow:600ms;--transition-duration-brand-quick:180ms;--ease-brand-even:cubic-bezier(0.45, 0, 0.3, 1);--color-ground:var(--color-brand-paper);--color-field:var(--color-brand-tint);--color-words:var(--color-brand-ink);--color-line:var(--color-brand-ink);--color-ready:var(--color-brand-magenta);--color-ready-at-night:var(--color-brand-wine);--color-waits:var(--color-brand-ink);--color-not-yet:var(--color-brand-paper);--color-words-on-strong:var(--color-brand-paper);--radius-press:var(--radius-brand-round);--radius-panel:var(--radius-brand-soft);--transition-duration-work:var(--transition-duration-brand-slow);--transition-duration-answer:var(--transition-duration-brand-quick);--ease-work:var(--ease-brand-even);--color-pipe-full:var(--color-ready);--color-pipe-night:var(--color-ready-at-night);--color-pipe-empty:var(--color-not-yet);--color-pipe-outline:var(--color-line);--color-valve-open:var(--color-ready);--color-valve-shut:var(--color-waits);--color-valve-ring:var(--color-line);--color-valve-words:var(--color-words-on-strong);--color-button:var(--color-waits);--color-button-words:var(--color-words-on-strong);--color-button-over:var(--color-ready);--color-focus:var(--color-ready);--radius-button:var(--radius-press);--radius-valve:var(--radius-press);--radius-skip:var(--radius-panel);--transition-duration-pipe-fill:var(--transition-duration-work);--transition-duration-valve-near:var(--transition-duration-answer);--ease-pipe-fill:var(--ease-work);}}
+@layer base{*, ::after, ::before, ::backdrop, ::file-selector-button{box-sizing:border-box;margin:0;padding:0;border:0 solid;}
+html, :host{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent;}
+hr{height:0;color:inherit;border-top-width:1px;}
+abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted;}
+h1, h2, h3, h4, h5, h6{font-size:inherit;font-weight:inherit;}
+a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit;}
+b, strong{font-weight:bolder;}
+code, kbd, samp, pre{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em;}
+small{font-size:80%;}
+sub, sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}
+sub{bottom:-0.25em;}
+sup{top:-0.5em;}
+table{text-indent:0;border-color:inherit;border-collapse:collapse;}
+:-moz-focusring{outline:auto;}
+progress{vertical-align:baseline;}
+summary{display:list-item;}
+ol, ul, menu{list-style:none;}
+img, svg, video, canvas, audio, iframe, embed, object{display:block;vertical-align:middle;}
+img, video{max-width:100%;height:auto;}
+button, input, select, optgroup, textarea, ::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;border-radius:0;background-color:transparent;opacity:1;}
+:where(select:is([multiple], [size])) optgroup{font-weight:bolder;}
+:where(select:is([multiple], [size])) optgroup option{padding-inline-start:20px;}
+::file-selector-button{margin-inline-end:4px;}
+::placeholder{opacity:1;}
+@supports (not (-webkit-appearance:-apple-pay-button))  or (contain-intrinsic-size:1px){::placeholder{color:currentcolor;@supports (color:color-mix(in lab, red, red)){color:color-mix(in oklab, currentcolor 50%, transparent);}}}
+textarea{resize:vertical;}
+::-webkit-search-decoration{-webkit-appearance:none;}
+::-webkit-date-and-time-value{min-height:1lh;text-align:inherit;}
+::-webkit-datetime-edit{display:inline-flex;}
+::-webkit-datetime-edit-fields-wrapper{padding:0;}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field{padding-block:0;}
+::-webkit-calendar-picker-indicator{line-height:1;}
+:-moz-ui-invalid{box-shadow:none;}
+button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button{appearance:button;}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button{height:auto;}
+[hidden]:where(:not([hidden="until-found"])){display:none !important;}}
+@layer utilities;@font-face{font-family:"Pipe Zero";src:url(data:font/woff2;base64,d09GMgABAAAAAAKgAAoAAAAABSgAAAJWAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANApwgQ8BNgIkAwgLBgAEIAWFQQcmG4sEYC4G7HZiCCn1uqbKwT9Dh600DIaPh/qle7v3U4tLp+koWpeaOOY0UQiF0jiB5a+13+7dRzzU91X2Iia+J7b3XRIpUMk0iBYZppOYbg2QQ3Ym1S4louuTuvp64ly6aB/Q2jaxN4/O8yixgb3wA3X6P/iDVA1jFzmEZ1TlIn7VUATNAD4BSMu92Cb/HlBb/RMV5niRI7XZQgoY2f3/mSlwCU6WoCBxAbmDQAHk3MXNO5DhqH/PsXqkfrN7LDSXM1UQd3+B1BustydV99KCT5q435srN6b2JoqRxYmz5frU7ubgpj+4RH6F4GJep8HBLX9oUfgloSVwPEIQCL4Xv7izgeE7ef4T/j5Oa+Sw6H8zzn2gkiAYM6H8qUyIJBGGiHh8wb9gpAscSKHY9dmC/AEq4ELHgUtFzQ2caC0fWrhFvChdiH+/gAvT3HGpHY/cwHuevhi6bN+aSUHS85a8m33JfPqSpWDrwkyGriRZdrlat2Va3bGzYr89SOX76dcmSUnJ6cvlx64iUbkxMpz0+M/JWu70s8y0ma2F5cfWLefy7J+ste9KF0iEtNQyd1sWePviaFkrnxlaY6KARJdnkYFrVIIig7oGRAmMAcxLu8SkgC0XTEkhYApjycOsRK7h74IYAQG2yajGJcC6RElFXVXqNyEtRcYkUMSnhfNSLEmDoqIkirW0Lhtx1XP20ohilNwxOiwJ+rMKq2eYQ1RiHpWTsmXBMrBWg9IEZjFmM1imuMJ9JFEhYLfxbJJSU/uAiCA96mct84tMrbMniGASJJxgqcEzAwAA) format("woff2");font-weight:100 799;font-stretch:75% 125%;unicode-range:U+30;}
+@font-face{font-family:"Pipe Zero";src:url(data:font/woff2;base64,d09GMgABAAAAAAKkAAoAAAAABSQAAAJZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANApwgQoBNgIkAwgLBgAEIAWFPgcmG4MEAC4G7HZieLK9ya6pxj91cFhLw2D4eOj/XrszL7VZaxyKdvRYzleNrcnq2v7vmuYGhH8AqIAxcIXkAN1ItXJAem+uQlf54fObBMTB7RVgBolbzfNlHM3OZtMqQg5Kgvb5/Pk8l9M7PNvPx7SrRCKN2785/IafnQV43BQIKLDp2QQMZGzThrHL2nxFpW71UupqRHwgrwRK8qx1hv7CzreBkCiYiRSYibKB1NQEzv9vc1BdgCZtarkdTpALBGqA3Mlh4AcWSTojE4M3iFTAWpBbfIR5CQEUUvU9dVaDcbza5U5v4d2rXNDWAn6y1llEn+xeL1VDNlCUVfFSUfHb2DBQ3IGrnXZ/hCAQfHVaMpX/uMjIL/i1Kk7Nlu3/lNx8RZGaLI4Xr5yyMGHnkrAz33XESkgnEUOScjs+7bDfUF4NbW81FZXat3OxfWDuWYqYeMQf+gFqmCSkpkbCat8r/TBwqYR5joH6XIXtZF8zYR4JA5YPud54HQk7XLMrDNdS3lUp3RwUqv3l1wCVDWYeLT0l1W9hTVJNer3ujCzu8wscyXR5cuaZdZzIK22vSl/Rctqa21qLWRtLe2lZxCr5wtA8DgOUj0vBgBOYRmbBTgBCI/iBCaYjggEsO8TpGoFhgsKFIsUY5nat2rXNs4LBbRDBAs33wI6tN8hkfUbQ6unXaudSg0LXr0ULSmZhFtLsmOCv4rZg3ROa6GTd/y5TYGALphGOyKhlk2aAeQqMA2MEzgBmyI5hnA5rBNZgGp1M4ECbZm192hLtaxEW9rEXaCZoqAgB6qlPAQAAAA==) format("woff2");font-weight:800 1000;font-stretch:75% 125%;unicode-range:U+30;}
+@font-face{font-family:"Hubot Spare";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 650;font-stretch:100%;size-adjust:102.51%;ascent-override:106.33%;descent-override:31.22%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare Roboto";src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");font-weight:100 650;font-stretch:100%;size-adjust:103.22%;ascent-override:105.6%;descent-override:31%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:651 799;font-stretch:100%;size-adjust:102.42%;ascent-override:106.42%;descent-override:31.24%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare Roboto";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");font-weight:651 799;font-stretch:100%;size-adjust:109.42%;ascent-override:99.62%;descent-override:29.25%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800 1000;font-stretch:125%;size-adjust:126.45%;ascent-override:86.2%;descent-override:25.31%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare Roboto";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");font-weight:800 1000;font-stretch:125%;size-adjust:134.92%;ascent-override:80.79%;descent-override:23.72%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:800 1000;font-stretch:100%;size-adjust:111.56%;ascent-override:97.71%;descent-override:28.68%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Spare Roboto";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");font-weight:800 1000;font-stretch:100%;size-adjust:118.49%;ascent-override:91.99%;descent-override:27.01%;line-gap-override:0%;}
+@font-face{font-family:"Hubot Sans";src:url(../assets/fonts/hubot-sans-latin-wdth-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;}
+:root{--gap:clamp(80px,8vw,150px);}
+*{box-sizing:border-box;}
+html{font-size:19px;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{margin:0;background:var(--color-ground);color:var(--color-words);font-family:"Pipe Zero","Hubot Sans","Hubot Spare","Hubot Spare Roboto",sans-serif;font-weight:460;line-height:1.45;word-spacing:.06em;overflow-x:hidden;overflow-x:clip;}
+main{container-type:inline-size;overflow-x:clip;}
+main>*{--u:calc(100cqw/1440);}
+h1,h2,h3,p,ol,table{margin:0;padding:0;}
+ol{list-style:none;}
+h1,h2,h3,.big,.btn,.valve,.quote,summary,thead th{font-family:"Pipe Zero","Hubot Sans","Hubot Spare","Hubot Spare Roboto",sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.025em;}
+h1,h2{line-height:1;text-wrap:balance;}
+h1 span,#t-last span{display:block;white-space:nowrap;}
+h2{font-size:clamp(2.6rem,5cqw,5.4rem);}
+h3{font-size:1.3rem;line-height:1.14;letter-spacing:-.015em;}
+p{text-wrap:pretty;}
+a{color:inherit;}
+:focus-visible{outline:4px solid var(--color-focus);outline-offset:4px;}
+[hidden]{display:none !important;}
+.band{display:block;width:100%;height:auto;overflow:visible;}
+.over{position:relative;}
+.by{position:relative;}
+.by>*{position:relative;}
+.by>.run{position:absolute;left:0;top:-1px;width:100%;height:calc(100% + 2px);pointer-events:none;}
+.band.t,.band.p,.run.t,.run.p{display:none;}
+.pf,.pn,.pl,.pe{fill:none;}
+.pf{stroke:var(--color-pipe-full);}
+.pn{stroke:var(--color-pipe-night);}
+.pl{stroke:var(--color-pipe-outline);}
+.pe{stroke:var(--color-pipe-empty);}
+.pff,.m{fill:var(--color-pipe-full);}
+.i{fill:var(--color-line);}
+.q{fill:var(--color-ground);}
+.n{fill:var(--color-field);}
+.l{stroke:var(--color-line);stroke-width:4;stroke-linejoin:round;}
+.l0{stroke:var(--color-line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}
+.l0{fill:none;}
+.wall{stroke:var(--color-line);stroke-linejoin:round;}
+.s8{fill:none;stroke:var(--color-line);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;}
+.vo{fill:var(--color-valve-open);stroke:var(--color-valve-ring);}
+.vs{fill:var(--color-valve-shut);stroke:var(--color-valve-ring);}
+.vb{fill:var(--color-valve-words);}
+.lb{fill:var(--color-words);}
+.lb.big{letter-spacing:-.025em;}
+.lb.w{fill:var(--color-words-on-strong);}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 26px;border:3px solid var(--color-button);border-radius:var(--radius-button);background-color:var(--color-button);color:var(--color-button-words);font-size:1rem;line-height:1.1;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;}
+.btn.quiet{background:var(--color-ground);color:var(--color-words);}
+.acts{display:flex;flex-wrap:wrap;gap:12px;}
+.skip{position:absolute;left:12px;top:-140px;z-index:3;border-radius:var(--radius-skip);}
+.skip:focus{top:12px;}
+.hero{--h:min(calc(100cqw/1440),max(calc(100svh/900),.62px));display:flex;flex-direction:column;min-height:min(100svh,1240px);}
+.say{flex:1;display:flex;flex-direction:column;padding:0 calc(60*var(--u)) calc(10*var(--h)) calc(236*var(--u));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:calc(76*var(--h));font-weight:600;}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;}
+.top nav{display:flex;gap:26px;}
+.top nav a{justify-content:center;min-width:46px;}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;}
+.mark{gap:10px;font-weight:900;}
+.mark img{display:block;width:36px;height:36px;}
+h1{margin:auto 0;font-size:calc(119*var(--h));line-height:.95;letter-spacing:-.035em;}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;margin-top:calc(25*var(--h));}
+.lead{font-size:max(1.12rem,calc(27*var(--h)));line-height:1.3;max-width:20em;}
+.facts{grid-column:1/-1;margin-top:calc(10*var(--h));font-size:.9rem;}
+.facts span{white-space:nowrap;}
+.valve{position:absolute;left:var(--vx);top:var(--vy);width:var(--vd);height:var(--vd);margin:calc(var(--vd)/-2) 0 0 calc(var(--vd)/-2);padding:0;border:calc(var(--vd)*.07) solid var(--color-valve-ring);border-radius:var(--radius-valve);background-color:var(--color-valve-shut);color:var(--color-valve-words);font-size:calc(var(--vd)*.31);line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.yes .valve{background:var(--color-valve-open);cursor:default;}
+.fill{stroke-dasharray:1 1;stroke-dashoffset:1;}
+.yes .fill{stroke-dashoffset:0;}
+.under{display:grid;grid-template-columns:calc(410*var(--u)) minmax(0,1fr);column-gap:calc(124*var(--u));padding:0 calc(50*var(--u)) 8px calc(545*var(--u));}
+.ask{font-weight:700;font-size:max(1.05rem,calc(23*var(--h)));line-height:1.22;}
+.then{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-height:104px;font-size:1rem;line-height:1.3;}
+.then .btn{min-height:48px;padding:6px 20px;}
+@media (max-width:1300px){.then{min-height:128px;}}
+html:not(.js) .then{visibility:hidden;}
+.head{padding:var(--gap) calc(60*var(--u)) calc(48*var(--u)) calc(580*var(--u));}
+.head p{margin-top:1.1rem;max-width:36em;font-size:1.12rem;}
+.foot{padding:calc(36*var(--u)) calc(60*var(--u)) 0 calc(260*var(--u));}
+#jobs .head{padding-top:calc(var(--gap)*.9);}
+#hours .head,#steps .head{padding-left:calc(260*var(--u));}
+#asks .head,#versus .head,#open .head,#hours .foot,#asks .foot{padding-left:calc(64*var(--u));padding-right:calc(230*var(--u));}
+#asks .foot p,#memory .foot p{font-size:1.24rem;font-weight:700;line-height:1.3;}
+.six{display:grid;row-gap:calc(64*var(--u));}
+.job{grid-column:1;display:grid;}
+.job.right:nth-of-type(1),.job.left:nth-of-type(2){grid-row:1;}
+.job:nth-of-type(3),.job:nth-of-type(4){grid-row:2;}
+.job:nth-of-type(5),.job:nth-of-type(6){grid-row:3;}
+.job>*{grid-area:1/1;align-self:start;}
+.job p{margin-top:.4rem;line-height:1.35;}
+.job>div{position:relative;}
+.right>div{margin:calc(200*var(--u)) 0 0 calc(560*var(--u));width:calc(420*var(--u));}
+.beside>div{margin:calc(40*var(--u)) 0 0 calc(1070*var(--u));width:calc(330*var(--u));}
+.left>div{margin:calc(342*var(--u)) 0 0 calc(64*var(--u));width:calc(360*var(--u));}
+.quote{position:absolute;left:var(--qx);top:var(--qy);width:var(--qw);font-size:calc(58*var(--u));line-height:1.06;text-wrap:balance;}
+#memory .foot{padding-left:calc(610*var(--u));padding-top:max(28px,calc(30*var(--u)));}
+.field{margin-top:0;background:var(--color-field);}
+#memory .foot,#home .foot{padding-bottom:var(--gap);}
+.cols,.three{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(64*var(--u));}
+.cols p,.three p{margin-top:.6rem;max-width:33em;}
+.note{max-width:46em;font-size:1.12rem;}
+.three{grid-template-columns:5fr 6fr 5fr;margin-top:3rem;}
+.wrap,.steps li{position:relative;}
+.wrap>.run{position:absolute;left:0;top:-1px;width:100%;height:calc(100% + 2px);}
+.steps{position:relative;display:grid;grid-template-columns:calc(326*var(--u)) calc(394*var(--u)) minmax(0,1fr);margin-top:calc(-26*var(--u));padding:0 calc(226*var(--u)) 0 calc(260*var(--u));}
+.steps li{padding-right:24px;}
+.steps p{margin-top:.4rem;line-height:1.35;}
+.wrap>.acts{position:relative;padding:2.2rem 0 0 calc(260*var(--u));}
+table{border-collapse:collapse;width:100%;font-size:1.08rem;}
+th,td{padding:15px 24px 15px 0;text-align:left;vertical-align:top;border-top:2px solid var(--color-line);font-weight:460;}
+thead th,thead td{border-top:0;font-size:1.24rem;}
+thead th{font-weight:900;letter-spacing:-.015em;}
+tbody th{width:22%;}
+tbody td:nth-child(2){width:42%;font-weight:750;}
+#open .foot p:not(.acts){max-width:40em;}
+#open .foot .acts{margin-top:1.6rem;}
+.qa{display:grid;grid-template-columns:calc(300*var(--u)) minmax(0,1fr);padding-top:var(--gap);}
+details{border-top:2px solid var(--color-line);}
+details:first-child{border-top:0;}
+summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:10px 0;font-size:1.2rem;letter-spacing:-.015em;line-height:1.2;cursor:pointer;list-style:none;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"";flex:none;width:30px;height:30px;border:5px solid var(--color-valve-ring);border-radius:var(--radius-valve);background:var(--color-valve-shut);}
+summary::before{content:"";position:absolute;right:12px;top:calc(50% - 7px);width:6px;height:14px;background:var(--color-valve-words);}
+details[open] summary::after{background:var(--color-valve-open);}
+details[open] summary::before{right:8px;top:calc(50% - 3px);width:14px;height:6px;}
+details p{padding:0 60px 20px 0;max-width:40em;}
+.gap{height:calc(60*var(--u));}
+.out{position:absolute;left:var(--ox);top:var(--oy);width:var(--ow);height:var(--oh);padding:0 calc(24*var(--u));font-size:calc(46*var(--u));line-height:1.02;letter-spacing:-.025em;}
+#last h2{padding:calc(30*var(--u)) calc(40*var(--u)) var(--gap) calc(64*var(--u));font-size:calc(140*var(--u));letter-spacing:-.035em;}
+@media (min-width:68.01rem) and (hover:hover) and (prefers-reduced-motion:no-preference){.fill{transition:stroke-dashoffset var(--transition-duration-pipe-fill) var(--ease-pipe-fill);}
+.valve{transition:scale var(--transition-duration-valve-near) var(--ease-pipe-fill);}
+.near:not(.yes) .valve{scale:1.06;}}
+@media (hover:hover){.btn:hover{background:var(--color-button-over);border-color:var(--color-button-over);color:var(--color-button-words);}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;}}
+@media (max-width:68rem),(hover:none){*,*::before,*::after{transition:none !important;animation:none !important;}}
+@media (max-width:1088px){main>*{--u:calc(100cqw/600);--pad:40px;--rest:calc(52*var(--u));}
+.band.d,.run.d{display:none;}
+.band.t,.run.t{display:block;}
+.hero{--h:var(--u);display:block;min-height:0;}
+.say{display:block;padding:0 var(--pad) 22px;}
+.top{min-height:72px;}
+h1{margin:16px 0 0;font-size:min(10.9cqw,7rem);}
+.pitch{display:block;margin-top:1.2rem;}
+.lead{font-size:1.25rem;max-width:none;}
+.hero .acts{margin-top:1.1rem;}
+.facts{margin-top:1.1rem;}
+.under{display:block;min-height:0;padding:10px var(--rest) 0 var(--pad);}
+.ask{font-size:1.2rem;}
+.then{min-height:80px;margin-top:10px;align-items:center;}
+.head,#hours .head,#steps .head,#asks .head,#versus .head,#open .head,.foot,#hours .foot,#asks .foot,#memory .foot,#home .foot{padding-left:var(--pad);padding-right:var(--rest);}
+.head{padding-bottom:36px;}
+.foot{padding-top:28px;}
+.six{display:block;}
+.job{display:block;}
+.job+.job{margin-top:40px;}
+.job>div,.right>div,.beside>div,.left>div{margin:8px 0 0;width:auto;padding:0 var(--rest) 0 var(--pad);}
+.quote{font-size:calc(34*var(--u));}
+.cols,.three{gap:32px;}
+.steps{display:block;margin:0;padding:0;}
+.steps li{padding:0;}
+.steps li>.by{padding:0 var(--rest) 22px var(--pad);}
+.wrap>.acts,.wrap>.by{padding:20px var(--rest) 0 var(--pad);}
+.qa{display:block;padding-top:var(--gap);}
+.qa h2{margin-bottom:24px;}
+.gap{height:var(--gap);}
+.out{padding:0 8px;font-size:calc(34*var(--u));}
+#last h2{padding:36px var(--pad) 90px;font-size:min(10cqw,7rem);}}
+@media (max-width:699px){html{font-size:17.5px;}
+main>*{--u:calc(100cqw/390);--pad:clamp(18px,5.128cqw,20px);--gap:88px;}
+.band.t,.run.t{display:none;}
+.band.p,.run.p{display:block;}
+.top{min-height:64px;}
+.far{display:none !important;}
+h1{margin-top:8px;font-size:10.6cqw;}
+h2{font-size:clamp(1.5rem,8.1cqw,3.4rem);}
+h3{font-size:1.2rem;}
+.lead{font-size:1.14rem;}
+.facts{font-size:.9rem;}
+.hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hero .acts .btn{padding:8px 2px;font-size:.92rem;font-stretch:100%;}
+.ask{font-size:1.1rem;}
+.quote{font-size:calc(27*var(--u));}
+.cols,.three{grid-template-columns:1fr;}
+.out{font-size:calc(25*var(--u));}
+table,tbody,thead{display:block;}
+thead tr,tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;}
+thead td{display:none;}
+thead th{padding:0 0 10px;font-size:1.02rem;}
+tbody tr{padding:12px 0 14px;border-top:2px solid var(--color-line);}
+tbody th,tbody td,tbody td:nth-child(2){width:auto;padding:0;border:0;line-height:1.3;}
+tbody th{grid-column:1/-1;font-size:.9rem;padding-bottom:4px;}
+details p{padding-right:16px;}}
+main>*{--vx:66.6667%;--vy:50%;--vd:14.4444cqw;--qx:39.5833%;--qy:29.6296%;--qw:47.9167%;--ox:53.8889%;--oy:28.125%;--ow:38.8889%;--oh:56.25%;}
+@media (max-width:1088px){main>*{--vx:36%;--vy:47.0588%;--vd:18.6667cqw;--qx:9.3333%;--qy:20.915%;--qw:82.3333%;--ox:3.3333%;--oy:21.0526%;--ow:71.3333%;--oh:54.7368%;}}
+@media (max-width:699px){main>*{--vx:35.8974%;--vy:47.0588%;--vd:28.7179cqw;--qx:14.359%;--qy:20.915%;--qw:72.8205%;--ox:5.1282%;--oy:21.0526%;--ow:55.8974%;--oh:54.7368%;}}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="btn skip" href="#jobs">Skip to the six jobs</a>
+<main>
+
+<section class="hero" aria-labelledby="t-hero">
+  <div class="by say">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="62" y="0" width="112" height="1"/></svg>
+    <header class="top">
+      <a class="mark" href="https://fractera.ai"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | Your personal AI assistant in Telegram" width="36" height="36" data-eager><span>Fractera</span></a>
+      <nav aria-label="Page">
+        <a class="far" href="#home">Your data</a>
+        <a class="far" href="#faq">Questions</a>
+        <a href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+      </nav>
+    </header>
+    <h1 id="t-hero"><span>Your personal</span> <span>AI assistant</span> <span>in Telegram</span></h1>
+    <div class="pitch">
+      <p class="lead">Fractera runs AI agents privately, on your own computer or server.</p>
+      <p class="acts"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn quiet" href="#jobs">See how it works</a></p>
+      <p class="facts"><span>Open source ·</span> <span>Your data stays yours ·</span> <span>Works with your Claude subscription ·</span> <span>Free</span></p>
+    </div>
+  </div>
+  <div class="scene" id="scene" data-scene role="group" aria-label="A post is ready and waits for your yes">
+    <div class="over">
+      <svg class="band d" viewBox="0 0 1440 240" role="img" aria-label="Fractera | Your personal AI assistant in Telegram"><path class="pl" d="M960 120L1440 120" stroke-width="112"/><path class="pe" d="M960 120L1440 120" stroke-width="102"/><path pathLength="1" class="pf fill" d="M960 120L1440 120" stroke-width="112"/><path class="pf" d="M118 0L118 10A110 110 0 0 0 228 120L960 120" stroke-width="112"/><path class="pf" d="M480 120L480 240" stroke-width="72"/></svg><svg class="band t" viewBox="0 0 600 136" role="img" aria-label="Fractera | Your personal AI assistant in Telegram"><path class="pl" d="M216 64L0 64" stroke-width="68"/><path class="pe" d="M216 64L0 64" stroke-width="60"/><path pathLength="1" class="pf fill" d="M216 64L0 64" stroke-width="68"/><path class="pf" d="M600 64L216 64" stroke-width="68"/><path class="pf" d="M576 64L576 136" stroke-width="24"/></svg><svg class="band p" viewBox="0 0 390 136" role="img" aria-label="Fractera | Your personal AI assistant in Telegram"><path class="pl" d="M140 64L0 64" stroke-width="68"/><path class="pe" d="M140 64L0 64" stroke-width="61"/><path pathLength="1" class="pf fill" d="M140 64L0 64" stroke-width="68"/><path class="pf" d="M390 64L140 64" stroke-width="68"/><path class="pf" d="M366 64L366 136" stroke-width="24"/></svg>
+      <button type="button" class="valve" id="yes" aria-describedby="ask">Yes</button>
+    </div>
+    <div class="by under">
+      <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="444" y="0" width="72" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+      <p class="ask" id="ask">The plum cake recipe is ready. Post it to your channel?</p>
+      <div class="then">
+        <p id="then" role="status"></p>
+        <button type="button" class="btn quiet" id="undo" hidden>Undo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="444" y="0" width="72" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <h2 id="t-jobs">What it does</h2>
+  </div>
+  <ol class="by six">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="444" y="0" width="72" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <li class="job right beside"><svg class="band d" viewBox="0 0 1440 260" role="img" aria-label="Fractera | What it does"><path class="pf" d="M480 130L650 130L800 130L815.4 130" stroke-width="44"/><circle class="vo" cx="650" cy="130" r="34.96" stroke-width="6.08"/><rect class="vb" x="613.9" y="124.3" width="72.2" height="11.4"/><svg x="800" y="10" width="240" height="240" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="48" class="m l"/><path class="s8" d="M50 20V50L74 64"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M576 62L446 62L327 62L320.7 62" stroke-width="18"/><circle class="vo" cx="446" cy="62" r="17.48" stroke-width="3.04"/><rect class="vb" x="427.95" y="59.15" width="36.1" height="5.7"/><svg x="223" y="10" width="104" height="104" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="48" class="m l"/><path class="s8" d="M50 20V50L74 64"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M366 62L276 62L197 62L190.7 62" stroke-width="18"/><circle class="vo" cx="276" cy="62" r="17.48" stroke-width="3.04"/><rect class="vb" x="257.95" y="59.15" width="36.1" height="5.7"/><svg x="93" y="10" width="104" height="104" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="48" class="m l"/><path class="s8" d="M50 20V50L74 64"/></svg></svg><div><h3>Reminds you at the right time and place</h3><p>At four o’clock, or when you open the app near the post office.</p></div></li>
+    <li class="job left"><svg class="band d" viewBox="0 0 1440 325" role="img" aria-label="Fractera | What it does"><path class="pf" d="M480 215L360 215L275 215L264.5 215" stroke-width="30"/><circle class="vo" cx="360" cy="215" r="27.6" stroke-width="4.8"/><rect class="vb" x="331.5" y="210.5" width="57" height="9"/><svg x="65" y="110" width="210" height="210" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><rect x="15" y="18" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 26.5H84"/><rect x="15" y="41" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 49.5H74"/><rect x="15" y="64" width="17" height="17" rx="3" class="q l"/><path class="s8" d="M44 72.5H80"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M576 62L361 62L157 62L152.8 62" stroke-width="12"/><circle class="vo" cx="361" cy="62" r="15.64" stroke-width="2.72"/><rect class="vb" x="344.85" y="59.45" width="32.3" height="5.1"/><svg x="53" y="10" width="104" height="104" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><rect x="15" y="18" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 26.5H84"/><rect x="15" y="41" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 49.5H74"/><rect x="15" y="64" width="17" height="17" rx="3" class="q l"/><path class="s8" d="M44 72.5H80"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M366 62L245 62L136 62L131.8 62" stroke-width="12"/><circle class="vo" cx="245" cy="62" r="15.64" stroke-width="2.72"/><rect class="vb" x="228.85" y="59.45" width="32.3" height="5.1"/><svg x="32" y="10" width="104" height="104" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><rect x="15" y="18" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 26.5H84"/><rect x="15" y="41" width="17" height="17" rx="3" class="m l"/><path class="s8" d="M44 49.5H74"/><rect x="15" y="64" width="17" height="17" rx="3" class="q l"/><path class="s8" d="M44 72.5H80"/></svg></svg><div><h3>Runs your projects and to-dos</h3><p>You see what is done and what is left.</p></div></li>
+    <li class="job right"><svg class="band d" viewBox="0 0 1440 260" role="img" aria-label="Fractera | What it does"><path class="pl" d="M730 130L1010 130L1032.4 130" stroke-width="64"/><path class="pe" d="M730 130L1010 130L1032.4 130" stroke-width="54"/><path class="pf" d="M480 130L730 130" stroke-width="64"/><circle class="vs" cx="730" cy="130" r="49.68" stroke-width="8.64"/><rect class="vb" x="721.9" y="98.68" width="16.2" height="62.64"/><svg x="1010" y="5" width="330" height="250" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="i" d="M2 8a6 6 0 0 1 6-6H92a6 6 0 0 1 6 6V20H2Z"/><path class="n l" d="M16 34H84L90 52H10Z"/><path class="l0" d="M18 52V98M82 52V98M40 98V66H60V98"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M349 62L134 62L124.9 62" stroke-width="26"/><path class="pe" d="M349 62L134 62L124.9 62" stroke-width="18"/><path class="pf" d="M576 62L349 62" stroke-width="26"/><circle class="vs" cx="349" cy="62" r="22.08" stroke-width="3.84"/><rect class="vb" x="345.4" y="48.08" width="7.2" height="27.84"/><svg x="20" y="5" width="114" height="114" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="i" d="M2 8a6 6 0 0 1 6-6H92a6 6 0 0 1 6 6V20H2Z"/><path class="n l" d="M16 34H84L90 52H10Z"/><path class="l0" d="M18 52V98M82 52V98M40 98V66H60V98"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M244 62L134 62L124.9 62" stroke-width="26"/><path class="pe" d="M244 62L134 62L124.9 62" stroke-width="19"/><path class="pf" d="M366 62L244 62" stroke-width="26"/><circle class="vs" cx="244" cy="62" r="22.08" stroke-width="3.84"/><rect class="vb" x="240.4" y="48.08" width="7.2" height="27.84"/><svg x="20" y="5" width="114" height="114" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="i" d="M2 8a6 6 0 0 1 6-6H92a6 6 0 0 1 6 6V20H2Z"/><path class="n l" d="M16 34H84L90 52H10Z"/><path class="l0" d="M18 52V98M82 52V98M40 98V66H60V98"/></svg></svg><div><h3>Builds sites and shops on your domain</h3><p>Say what you sell. The pages get ready, and you open the shop.</p></div></li>
+    <li class="job left"><svg class="band d" viewBox="0 0 1440 325" role="img" aria-label="Fractera | What it does"><path class="pf" d="M480 215L376 215L295 215L281.7 215" stroke-width="38"/><circle class="vo" cx="376" cy="215" r="29.44" stroke-width="5.12"/><rect class="vb" x="345.6" y="210.2" width="60.8" height="9.6"/><svg x="65" y="110" width="230" height="210" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M50 16C38 6 18 5 2 9V88C18 84 38 85 50 95C62 85 82 84 98 88V9C82 5 62 6 50 16Z"/><path class="l0" d="M50 16V95"/><path class="m l" d="M64 7V48L74 40L84 47V6"/><path class="s8" d="M14 32H36M14 48H36M14 64H30"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M576 62L420 62L276 62L270.4 62" stroke-width="16"/><circle class="vo" cx="420" cy="62" r="17.48" stroke-width="3.04"/><rect class="vb" x="401.95" y="59.15" width="36.1" height="5.7"/><svg x="164" y="6" width="112" height="112" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M50 16C38 6 18 5 2 9V88C18 84 38 85 50 95C62 85 82 84 98 88V9C82 5 62 6 50 16Z"/><path class="l0" d="M50 16V95"/><path class="m l" d="M64 7V48L74 40L84 47V6"/><path class="s8" d="M14 32H36M14 48H36M14 64H30"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pf" d="M366 62L268 62L182 62L176.4 62" stroke-width="16"/><circle class="vo" cx="268" cy="62" r="17.48" stroke-width="3.04"/><rect class="vb" x="249.95" y="59.15" width="36.1" height="5.7"/><svg x="70" y="6" width="112" height="112" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M50 16C38 6 18 5 2 9V88C18 84 38 85 50 95C62 85 82 84 98 88V9C82 5 62 6 50 16Z"/><path class="l0" d="M50 16V95"/><path class="m l" d="M64 7V48L74 40L84 47V6"/><path class="s8" d="M14 32H36M14 48H36M14 64H30"/></svg></svg><div><h3>Turns books into courses</h3><p>Send the book. Lessons come back.</p></div></li>
+    <li class="job right"><svg class="band d" viewBox="0 0 1440 260" role="img" aria-label="Fractera | What it does"><path class="pl" d="M970 130L1110 130L1122.6 130" stroke-width="36"/><path class="pe" d="M970 130L1110 130L1122.6 130" stroke-width="26"/><path class="pf" d="M480 130L970 130" stroke-width="36"/><circle class="vs" cx="970" cy="130" r="36.8" stroke-width="6.4"/><rect class="vb" x="964" y="106.8" width="12" height="46.4"/><svg x="1110" y="5" width="280" height="250" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="l0" d="M26 42L42 8M74 42L58 8"/><path class="n l" d="M20 42V20H42V42M56 42V28H80V42"/><path class="q l" d="M2 42H98L86 97H14Z"/><path class="l0" d="M34 56L38 84M50 56V84M66 56L62 84"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M373 62L182 62L175 62" stroke-width="20"/><path class="pe" d="M373 62L182 62L175 62" stroke-width="12"/><path class="pf" d="M576 62L373 62" stroke-width="20"/><circle class="vs" cx="373" cy="62" r="19.32" stroke-width="3.36"/><rect class="vb" x="369.85" y="49.82" width="6.3" height="24.36"/><svg x="72" y="7" width="110" height="110" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="l0" d="M26 42L42 8M74 42L58 8"/><path class="n l" d="M20 42V20H42V42M56 42V28H80V42"/><path class="q l" d="M2 42H98L86 97H14Z"/><path class="l0" d="M34 56L38 84M50 56V84M66 56L62 84"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M251 62L148 62L141 62" stroke-width="20"/><path class="pe" d="M251 62L148 62L141 62" stroke-width="13"/><path class="pf" d="M366 62L251 62" stroke-width="20"/><circle class="vs" cx="251" cy="62" r="19.32" stroke-width="3.36"/><rect class="vb" x="247.85" y="49.82" width="6.3" height="24.36"/><svg x="38" y="7" width="110" height="110" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="l0" d="M26 42L42 8M74 42L58 8"/><path class="n l" d="M20 42V20H42V42M56 42V28H80V42"/><path class="q l" d="M2 42H98L86 97H14Z"/><path class="l0" d="M34 56L38 84M50 56V84M66 56L62 84"/></svg></svg><div><h3>Shops for you, and you press the pay button</h3><p>The cart is full. The rest is up to you.</p></div></li>
+    <li class="job left"><svg class="band d" viewBox="0 0 1440 325" role="img" aria-label="Fractera | What it does"><path class="pl" d="M358 215L255 215L246.6 215" stroke-width="24"/><path class="pe" d="M358 215L255 215L246.6 215" stroke-width="14"/><path class="pf" d="M480 215L358 215" stroke-width="24"/><circle class="vs" cx="358" cy="215" r="25.76" stroke-width="4.48"/><rect class="vb" x="353.8" y="198.76" width="8.4" height="32.48"/><svg x="65" y="115" width="190" height="200" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="s8" d="M16 20H84M16 36H64"/><path class="n l" d="M18 84V66H34V84ZM42 84V54H58V84ZM66 84V60H82V84Z"/></svg></svg><svg class="band t" viewBox="0 0 600 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M491 62L418 62L413.8 62" stroke-width="12"/><path class="pe" d="M491 62L418 62L413.8 62" stroke-width="4"/><path class="pf" d="M576 62L491 62" stroke-width="12"/><circle class="vs" cx="491" cy="62" r="15.64" stroke-width="2.72"/><rect class="vb" x="488.45" y="52.14" width="5.1" height="19.72"/><svg x="322" y="14" width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="s8" d="M16 20H84M16 36H64"/><path class="n l" d="M18 84V66H34V84ZM42 84V54H58V84ZM66 84V60H82V84Z"/></svg></svg><svg class="band p" viewBox="0 0 390 124" role="img" aria-label="Fractera | What it does"><path class="pl" d="M292 62L229 62L224.8 62" stroke-width="12"/><path class="pe" d="M292 62L229 62L224.8 62" stroke-width="5"/><path class="pf" d="M366 62L292 62" stroke-width="12"/><circle class="vs" cx="292" cy="62" r="15.64" stroke-width="2.72"/><rect class="vb" x="289.45" y="52.14" width="5.1" height="19.72"/><svg x="133" y="14" width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="s8" d="M16 20H84M16 36H64"/><path class="n l" d="M18 84V66H34V84ZM42 84V54H58V84ZM66 84V60H82V84Z"/></svg></svg><div><h3>Writes posts, tracks competitors, crunches data</h3><p>You read the draft and the figures first.</p></div></li>
+  </ol>
+</section>
+
+<section id="memory" aria-labelledby="t-memory">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="444" y="0" width="72" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <h2 id="t-memory">Smart memory.</h2>
+    <p>Fractera comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. You see what it remembers, with the date and the source.</p>
+  </div>
+  <div class="over"><svg class="band d" viewBox="0 0 1440 540" role="img" aria-label="Fractera | Smart memory."><path class="pf" d="M480 0L480 200" stroke-width="72"/><path class="pff" d="M516 199.4L516 200L508 300L508 300.6L452 300.6L452 300L444 200L444 199.4Z"/><path class="pf" d="M480 300L480 540" stroke-width="56"/><path class="pf" d="M480 100L1250 100A90 90 0 0 1 1340 190L1340 346A90 90 0 0 1 1250 436L820 436L800.4 436" stroke-width="56"/><svg x="610" y="331" width="210" height="210" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><path class="m" d="M4 11a7 7 0 0 1 7-7H89a7 7 0 0 1 7 7V32H4Z"/><text x="50" y="25" class="lb big w" font-size="20" text-anchor="middle">June</text><text x="50" y="83" class="lb big" font-size="56" text-anchor="middle">14</text></svg></svg><svg class="band t" viewBox="0 0 600 306" role="img" aria-label="Fractera | Smart memory."><path class="pf" d="M576 0L576 200" stroke-width="24"/><path class="pff" d="M588 199.4L588 200L586 240L586 240.6L566 240.6L566 240L564 200L564 199.4Z"/><path class="pf" d="M576 240L576 306" stroke-width="20"/><path class="pf" d="M576 40L68 40A36 36 0 0 0 32 76L32 206A36 36 0 0 0 68 242L438 242L445 242" stroke-width="20"/><svg x="438" y="187" width="110" height="110" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><path class="m" d="M4 11a7 7 0 0 1 7-7H89a7 7 0 0 1 7 7V32H4Z"/><text x="50" y="25" class="lb big w" font-size="20" text-anchor="middle">June</text><text x="50" y="83" class="lb big" font-size="56" text-anchor="middle">14</text></svg></svg><svg class="band p" viewBox="0 0 390 306" role="img" aria-label="Fractera | Smart memory."><path class="pf" d="M366 0L366 200" stroke-width="24"/><path class="pff" d="M378 199.4L378 200L376 240L376 240.6L356 240.6L356 240L354 200L354 199.4Z"/><path class="pf" d="M366 240L366 306" stroke-width="20"/><path class="pf" d="M366 40L68 40A36 36 0 0 0 32 76L32 206A36 36 0 0 0 68 242L228 242L235 242" stroke-width="20"/><svg x="228" y="187" width="110" height="110" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="2" y="2" width="96" height="96" rx="9" class="q l"/><path class="m" d="M4 11a7 7 0 0 1 7-7H89a7 7 0 0 1 7 7V32H4Z"/><text x="50" y="25" class="lb big w" font-size="20" text-anchor="middle">June</text><text x="50" y="83" class="lb big" font-size="56" text-anchor="middle">14</text></svg></svg><p class="quote">“Where is the spare key?”</p></div>
+  <div class="by foot">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="452" y="0" width="56" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="566" y="0" width="20" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="356" y="0" width="20" height="1"/></svg>
+    <p>With Nina. You said so on 14&nbsp;June, in a voice note.</p>
+  </div>
+</section>
+
+<section id="home" class="field" aria-labelledby="t-home">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="452" y="0" width="56" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="566" y="0" width="20" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="356" y="0" width="20" height="1"/></svg>
+    <h2 id="t-home">Your assistant lives with you.</h2>
+    <p>Most AI assistants run in their company’s cloud. Fractera runs on yours: your home computer, or a server you rent.</p>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 650" role="img" aria-label="Fractera | Your assistant lives with you."><path class="q wall" stroke-width="5" d="M70 640L70 200L480 24L1000 200L1000 640Z"/><path class="pf" d="M480 0L480 190A80 80 0 0 1 400 270L230 270A80 80 0 0 0 150 350" stroke-width="56"/><path class="pff" d="M178 349.4L178 350L198 500L198 500.6L102 500.6L102 500L122 350L122 349.4Z"/><path class="pf" d="M150 500L150 650" stroke-width="96"/><path class="pf" d="M150 560L810 560A80 80 0 0 0 890 480L890 350A80 80 0 0 0 810 270L740 270L720.4 270" stroke-width="56"/><path class="pf" d="M890 370L1130 370L1134.9 370" stroke-width="14"/><path class="pf" d="M890 462L1130 462L1134.9 462" stroke-width="14"/><svg x="540" y="180" width="200" height="180" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="10" y="4" width="88" height="74" rx="7" class="q l"/><path class="m l" d="M30 24H50L56 32H78V60H30Z"/><path class="i" d="M0 84H100V90a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z"/></svg><svg x="1130" y="354" width="32" height="32" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><svg x="1130" y="446" width="32" height="32" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><text class="lb big" x="1182" y="380" font-size="36">Telegram</text><text class="lb" x="1182" y="405" font-size="20">what you send</text><text class="lb big" x="1182" y="472" font-size="36">Claude</text><text class="lb" x="1182" y="497" font-size="20">what a task needs</text></svg><svg class="band t" viewBox="0 0 600 330" role="img" aria-label="Fractera | Your assistant lives with you."><path class="q wall" stroke-width="4" d="M130 322L130 92L576 12L596 20L596 322Z"/><path class="pf" d="M576 0L576 150" stroke-width="20"/><path class="pff" d="M586 149.4L586 150L592 300L592 300.6L560 300.6L560 300L566 150L566 149.4Z"/><path class="pf" d="M576 300L576 330" stroke-width="32"/><path class="pf" d="M576 100L200 100A34 34 0 0 0 166 134L166 234A34 34 0 0 0 200 268L446 268L453 268" stroke-width="20"/><path class="pf" d="M166 150L38 150L35.55 150" stroke-width="7"/><path class="pf" d="M166 220L38 220L35.55 220" stroke-width="7"/><svg x="446" y="220" width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="10" y="4" width="88" height="74" rx="7" class="q l"/><path class="m l" d="M30 24H50L56 32H78V60H30Z"/><path class="i" d="M0 84H100V90a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z"/></svg><svg x="22" y="142" width="16" height="16" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><svg x="22" y="212" width="16" height="16" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><text class="lb big" x="22" y="130" font-size="18">Telegram</text><text class="lb big" x="22" y="200" font-size="18">Claude</text></svg><svg class="band p" viewBox="0 0 390 330" role="img" aria-label="Fractera | Your assistant lives with you."><path class="q wall" stroke-width="3.5" d="M130 322L130 92L366 12L386 20L386 322Z"/><path class="pf" d="M366 0L366 150" stroke-width="20"/><path class="pff" d="M376 149.4L376 150L382 300L382 300.6L350 300.6L350 300L356 150L356 149.4Z"/><path class="pf" d="M366 300L366 330" stroke-width="32"/><path class="pf" d="M366 100L200 100A34 34 0 0 0 166 134L166 234A34 34 0 0 0 200 268L236 268L243 268" stroke-width="20"/><path class="pf" d="M166 150L38 150L35.55 150" stroke-width="7"/><path class="pf" d="M166 220L38 220L35.55 220" stroke-width="7"/><svg x="236" y="220" width="96" height="96" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><rect x="10" y="4" width="88" height="74" rx="7" class="q l"/><path class="m l" d="M30 24H50L56 32H78V60H30Z"/><path class="i" d="M0 84H100V90a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z"/></svg><svg x="22" y="142" width="16" height="16" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><svg x="22" y="212" width="16" height="16" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><circle cx="50" cy="50" r="50" class="m"/></svg><text class="lb big" x="22" y="130" font-size="18">Telegram</text><text class="lb big" x="22" y="200" font-size="18">Claude</text></svg>
+  <div class="by foot cols">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="102" y="0" width="96" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="560" y="0" width="32" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="350" y="0" width="32" height="1"/></svg>
+    <div><h3 id="data">Your data stays yours.</h3><p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server, and Claude receives what a task needs. AI accounts and passwords stay with you.</p></div>
+    <div><h3 id="telegram">Lives in Telegram.</h3><p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it. Files, tasks and notes are one tap away. Telegram gets what you send in the chat.</p></div>
+  </div>
+</section>
+
+<section id="hours" aria-labelledby="t-hours">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="102" y="0" width="96" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="560" y="0" width="32" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="350" y="0" width="32" height="1"/></svg>
+    <h2 id="t-hours">Your best ideas don’t keep office hours.</h2>
+    <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. Fractera is built for that rhythm, so you can switch in a second and never lose the thread.</p>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 440" role="img" aria-label="Fractera | Your best ideas don’t keep office hours."><path class="pf" d="M150 0L150 110A110 110 0 0 0 260 220L330 220" stroke-width="96"/><path class="pn" d="M330 220L1060 220" stroke-width="96"/><path class="pf" d="M1060 220L1200 220A110 110 0 0 1 1310 330L1310 440" stroke-width="96"/><path class="pf" d="M1120 220L1120 300L1120 310.5" stroke-width="30"/><svg x="1035" y="300" width="170" height="140" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M2 2H72L98 28V98H2Z"/><path class="m l" d="M72 2V28H98Z"/><path class="s8" d="M18 30H52M18 50H80M18 70H66"/></svg><text class="lb big" x="330" y="142" font-size="120">23:40</text><text class="lb big" x="1060" y="142" font-size="120">7:00</text></svg><svg class="band t" viewBox="0 0 600 340" role="img" aria-label="Fractera | Your best ideas don’t keep office hours."><path class="pf" d="M576 0L576 60" stroke-width="32"/><path class="pn" d="M576 60L576 250" stroke-width="32"/><path class="pf" d="M576 250L576 340" stroke-width="32"/><path class="pf" d="M576 290L108 290L103.8 290" stroke-width="12"/><svg x="20" y="243" width="88" height="94" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M2 2H72L98 28V98H2Z"/><path class="m l" d="M72 2V28H98Z"/><path class="s8" d="M18 30H52M18 50H80M18 70H66"/></svg><text class="lb big" x="540" y="92" font-size="60" text-anchor="end">23:40</text><text class="lb big" x="540" y="256" font-size="60" text-anchor="end">7:00</text></svg><svg class="band p" viewBox="0 0 390 340" role="img" aria-label="Fractera | Your best ideas don’t keep office hours."><path class="pf" d="M366 0L366 60" stroke-width="32"/><path class="pn" d="M366 60L366 250" stroke-width="32"/><path class="pf" d="M366 250L366 340" stroke-width="32"/><path class="pf" d="M366 290L108 290L103.8 290" stroke-width="12"/><svg x="20" y="243" width="88" height="94" viewBox="0 0 100 100" preserveAspectRatio="none" class="th"><path class="q l" d="M2 2H72L98 28V98H2Z"/><path class="m l" d="M72 2V28H98Z"/><path class="s8" d="M18 30H52M18 50H80M18 70H66"/></svg><text class="lb big" x="330" y="92" font-size="60" text-anchor="end">23:40</text><text class="lb big" x="330" y="256" font-size="60" text-anchor="end">7:00</text></svg>
+  <div class="by foot">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1262" y="0" width="96" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="560" y="0" width="32" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="350" y="0" width="32" height="1"/></svg>
+    <p class="note">You send one sentence at 23:40 and go to bed. At 7:00 the talk is written. A home computer works while it is on; a rented server works day and night.</p>
+    <div class="three">
+      <div><h3>Think anywhere.</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+      <div><h3>Switch without friction.</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+      <div><h3>Carry less in your head.</h3><p>It remembers, so you can focus on creating.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1262" y="0" width="96" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="560" y="0" width="32" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="350" y="0" width="32" height="1"/></svg>
+    <h2 id="t-asks">Knows you. Acts for you.</h2>
+    <p>It learns your habits, people and priorities, and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 420" role="img" aria-label="Fractera | Knows you. Acts for you."><path class="pl" d="M1040 200L800 200" stroke-width="60"/><path class="pl" d="M800 200L580 200L568.1 200" stroke-width="34"/><path class="pl" d="M800 200L800 110A40 40 0 0 0 760 70L660 70L648.1 70" stroke-width="34"/><path class="pl" d="M800 200L800 290A40 40 0 0 1 760 330L610 330L598.1 330" stroke-width="34"/><path class="pe" d="M1040 200L800 200" stroke-width="50"/><path class="pe" d="M800 200L580 200L568.1 200" stroke-width="24"/><path class="pe" d="M800 200L800 110A40 40 0 0 0 760 70L660 70L648.1 70" stroke-width="24"/><path class="pe" d="M800 200L800 290A40 40 0 0 1 760 330L610 330L598.1 330" stroke-width="24"/><path class="pf" d="M1310 0L1310 240" stroke-width="96"/><path class="pff" d="M1358 239.4L1358 240L1330 410L1330 410.6L1290 410.6L1290 410L1262 240L1262 239.4Z"/><path class="pf" d="M1310 410L1310 420" stroke-width="40"/><path class="pf" d="M1310 200L1040 200" stroke-width="60"/><circle class="vs" cx="1040" cy="200" r="64.4" stroke-width="11.2"/><rect class="vb" x="1029.5" y="159.4" width="21" height="81.2"/><svg x="540" y="10" width="120" height="120" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><circle cx="50" cy="50" r="48" class="q l"/><circle cx="50" cy="50" r="32" class="n l"/><path class="s8" d="M50 38V62"/></svg><svg x="450" y="140" width="130" height="120" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="q l" d="M12 3H89a9 9 0 0 1 9 9V66a9 9 0 0 1-9 9H46L24 96V75H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z"/><path class="s8" d="M22 28H78M22 50H60"/></svg><svg x="460" y="275" width="150" height="110" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="n l" d="M4 5L50 56L96 5Z"/></svg><text class="lb big" x="512" y="88" font-size="52" text-anchor="end">paid</text><text class="lb big" x="422" y="218" font-size="52" text-anchor="end">posted</text><text class="lb big" x="432" y="348" font-size="52" text-anchor="end">sent</text></svg><svg class="band t" viewBox="0 0 600 290" role="img" aria-label="Fractera | Knows you. Acts for you."><path class="pl" d="M500 140L446 140" stroke-width="24"/><path class="pl" d="M446 140L388 140L383.1 140" stroke-width="14"/><path class="pl" d="M446 140L446 78A18 18 0 0 0 428 60L400 60L395.1 60" stroke-width="14"/><path class="pl" d="M446 140L446 202A18 18 0 0 1 428 220L394 220L389.1 220" stroke-width="14"/><path class="pe" d="M500 140L446 140" stroke-width="16"/><path class="pe" d="M446 140L388 140L383.1 140" stroke-width="6"/><path class="pe" d="M446 140L446 78A18 18 0 0 0 428 60L400 60L395.1 60" stroke-width="6"/><path class="pe" d="M446 140L446 202A18 18 0 0 1 428 220L394 220L389.1 220" stroke-width="6"/><path class="pf" d="M576 0L576 170" stroke-width="32"/><path class="pff" d="M592 169.4L592 170L588 280L588 280.6L564 280.6L564 280L560 170L560 169.4Z"/><path class="pf" d="M576 280L576 290" stroke-width="24"/><path class="pf" d="M576 140L500 140" stroke-width="24"/><circle class="vs" cx="500" cy="140" r="25.76" stroke-width="4.48"/><rect class="vb" x="495.8" y="123.76" width="8.4" height="32.48"/><svg x="328" y="24" width="72" height="72" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><circle cx="50" cy="50" r="48" class="q l"/><circle cx="50" cy="50" r="32" class="n l"/><path class="s8" d="M50 38V62"/></svg><svg x="312" y="104" width="76" height="72" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="q l" d="M12 3H89a9 9 0 0 1 9 9V66a9 9 0 0 1-9 9H46L24 96V75H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z"/><path class="s8" d="M22 28H78M22 50H60"/></svg><svg x="308" y="186" width="86" height="68" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="n l" d="M4 5L50 56L96 5Z"/></svg><text class="lb big" x="318" y="66" font-size="17" text-anchor="end">paid</text><text class="lb big" x="304" y="146" font-size="17" text-anchor="end">posted</text><text class="lb big" x="300" y="226" font-size="17" text-anchor="end">sent</text></svg><svg class="band p" viewBox="0 0 390 290" role="img" aria-label="Fractera | Knows you. Acts for you."><path class="pl" d="M290 140L236 140" stroke-width="24"/><path class="pl" d="M236 140L178 140L173.1 140" stroke-width="14"/><path class="pl" d="M236 140L236 78A18 18 0 0 0 218 60L190 60L185.1 60" stroke-width="14"/><path class="pl" d="M236 140L236 202A18 18 0 0 1 218 220L184 220L179.1 220" stroke-width="14"/><path class="pe" d="M290 140L236 140" stroke-width="17"/><path class="pe" d="M236 140L178 140L173.1 140" stroke-width="7"/><path class="pe" d="M236 140L236 78A18 18 0 0 0 218 60L190 60L185.1 60" stroke-width="7"/><path class="pe" d="M236 140L236 202A18 18 0 0 1 218 220L184 220L179.1 220" stroke-width="7"/><path class="pf" d="M366 0L366 170" stroke-width="32"/><path class="pff" d="M382 169.4L382 170L378 280L378 280.6L354 280.6L354 280L350 170L350 169.4Z"/><path class="pf" d="M366 280L366 290" stroke-width="24"/><path class="pf" d="M366 140L290 140" stroke-width="24"/><circle class="vs" cx="290" cy="140" r="25.76" stroke-width="4.48"/><rect class="vb" x="285.8" y="123.76" width="8.4" height="32.48"/><svg x="118" y="24" width="72" height="72" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><circle cx="50" cy="50" r="48" class="q l"/><circle cx="50" cy="50" r="32" class="n l"/><path class="s8" d="M50 38V62"/></svg><svg x="102" y="104" width="76" height="72" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><path class="q l" d="M12 3H89a9 9 0 0 1 9 9V66a9 9 0 0 1-9 9H46L24 96V75H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z"/><path class="s8" d="M22 28H78M22 50H60"/></svg><svg x="98" y="186" width="86" height="68" viewBox="0 0 100 100" preserveAspectRatio="none" class="th nil"><rect x="2" y="2" width="96" height="96" rx="6" class="q l"/><path class="n l" d="M4 5L50 56L96 5Z"/></svg><text class="lb big" x="108" y="66" font-size="17" text-anchor="end">paid</text><text class="lb big" x="94" y="146" font-size="17" text-anchor="end">posted</text><text class="lb big" x="90" y="226" font-size="17" text-anchor="end">sent</text></svg>
+  <div class="by foot">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1290" y="0" width="40" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <p>Asks first: nothing is paid, posted or sent without your yes.</p>
+  </div>
+</section>
+
+<section id="versus" aria-labelledby="t-versus">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1290" y="0" width="40" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <h2 id="t-versus">Why not a hosted assistant?</h2>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 230" role="img" aria-label="Fractera | Why not a hosted assistant?"><path class="pf" d="M1310 0L1310 40A70 70 0 0 1 1240 110L220 110A70 70 0 0 0 150 180L150 230" stroke-width="40"/></svg>
+  <div class="by foot">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="130" y="0" width="40" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <table role="table" aria-labelledby="t-versus">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Fractera</th><th scope="col" role="columnheader">Hosted assistants</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader">Your data</th><td role="cell">Stays with you</td><td role="cell">In their cloud</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Code</th><td role="cell">Open</td><td role="cell">Usually closed</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">AI model</th><td role="cell">Claude: Haiku, Sonnet or Opus, by the kind of task</td><td role="cell">What the service offers</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell">Free, on your own Claude subscription</td><td role="cell">Usually a monthly fee</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Your topics</th><td role="cell">Each in its own space</td><td role="cell">Depends on the service</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Access</th><td role="cell">Install today</td><td role="cell">An account with the company</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="130" y="0" width="40" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="564" y="0" width="24" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="354" y="0" width="24" height="1"/></svg>
+    <h2 id="t-steps">Ready in 3 steps.</h2>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 320" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M150 0L150 100A90 90 0 0 0 240 190L560 190" stroke-width="40"/><path class="pf" d="M560 190L950 190" stroke-width="76"/><path class="pf" d="M950 190L1195 190A115 115 0 0 1 1310 305L1310 320" stroke-width="112"/><rect class="i" x="552" y="137" width="16" height="106"/><rect class="i" x="942" y="119" width="16" height="142"/><text class="lb big" x="256" y="112" font-size="130">1</text><text class="lb big" x="586" y="112" font-size="130">2</text><text class="lb big" x="980" y="112" font-size="130">3</text></svg>
+  <div class="wrap">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1254" y="0" width="112" height="1"/></svg>
+    <ol class="steps">
+      <li><svg class="band t" viewBox="0 0 600 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M576 0L576 48" stroke-width="24"/><path class="pf" d="M576 48L576 96" stroke-width="28"/><rect class="i" x="556" y="44" width="40" height="8"/><text class="lb big" x="22" y="84" font-size="92">1</text></svg><svg class="band p" viewBox="0 0 390 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M366 0L366 48" stroke-width="24"/><path class="pf" d="M366 48L366 96" stroke-width="28"/><rect class="i" x="346" y="44" width="40" height="8"/><text class="lb big" x="22" y="84" font-size="92">1</text></svg><div class="by"><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="562" y="0" width="28" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="352" y="0" width="28" height="1"/></svg><h3>Install.</h3><p>Give Claude on your computer or server one link. It sets Fractera up.</p></div></li>
+      <li><svg class="band t" viewBox="0 0 600 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M576 0L576 48" stroke-width="28"/><path class="pf" d="M576 48L576 96" stroke-width="34"/><rect class="i" x="553" y="44" width="46" height="8"/><text class="lb big" x="22" y="84" font-size="92">2</text></svg><svg class="band p" viewBox="0 0 390 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M366 0L366 48" stroke-width="28"/><path class="pf" d="M366 48L366 96" stroke-width="34"/><rect class="i" x="343" y="44" width="46" height="8"/><text class="lb big" x="22" y="84" font-size="92">2</text></svg><div class="by"><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="559" y="0" width="34" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="349" y="0" width="34" height="1"/></svg><h3>Connect your AI.</h3><p>Your Claude subscription, Pro or higher.</p></div></li>
+      <li><svg class="band t" viewBox="0 0 600 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M576 0L576 48" stroke-width="34"/><path class="pf" d="M576 48L576 96" stroke-width="40"/><rect class="i" x="550" y="44" width="52" height="8"/><text class="lb big" x="22" y="84" font-size="92">3</text></svg><svg class="band p" viewBox="0 0 390 96" role="img" aria-label="Fractera | Ready in 3 steps."><path class="pf" d="M366 0L366 48" stroke-width="34"/><path class="pf" d="M366 48L366 96" stroke-width="40"/><rect class="i" x="340" y="44" width="52" height="8"/><text class="lb big" x="22" y="84" font-size="92">3</text></svg><div class="by"><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="556" y="0" width="40" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="346" y="0" width="40" height="1"/></svg><h3>Chat in Telegram.</h3><p>That’s it.</p></div></li>
+    </ol>
+    <div class="by acts"><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="556" y="0" width="40" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="346" y="0" width="40" height="1"/></svg><a class="btn" href="https://fractera.ai">Get the link</a></div>
+  </div>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <div class="by head">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="1254" y="0" width="112" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="556" y="0" width="40" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="346" y="0" width="40" height="1"/></svg>
+    <h2 id="t-open">Open code.</h2>
+    <p>Anyone can check what it does. Fractera is free, and you can change your own copy.</p>
+  </div>
+  <svg class="band d" viewBox="0 0 1440 290" role="img" aria-label="Fractera | Open code."><path class="pf" d="M1310 0L1310 30A115 115 0 0 1 1195 145L960 145" stroke-width="112"/><path class="pff" d="M960.6 89L960 89L870 109L869.4 109L869.4 181L870 181L960 201L960.6 201Z"/><path class="pf" d="M870 145L620 145" stroke-width="72"/><path class="pff" d="M620.6 109L620 109L550 127L549.4 127L549.4 163L550 163L620 181L620.6 181Z"/><path class="pf" d="M550 145L220 145A70 70 0 0 0 150 215L150 290" stroke-width="36"/><text class="lb big" x="960" y="62" font-size="44">Brand</text><text class="lb big" x="622" y="62" font-size="44">Meaning</text><text class="lb big" x="250" y="62" font-size="44">Part</text><text class="lb" x="960" y="236" font-size="21">--color-brand-magenta</text><text class="lb" x="622" y="236" font-size="21">--color-ready</text><text class="lb" x="250" y="236" font-size="21">--color-pipe-full</text></svg><svg class="band t" viewBox="0 0 600 310" role="img" aria-label="Fractera | Open code."><path class="pf" d="M576 0L576 92" stroke-width="40"/><path class="pff" d="M596 91.4L596 92L589 116L589 116.6L563 116.6L563 116L556 92L556 91.4Z"/><path class="pf" d="M576 116L576 196" stroke-width="26"/><path class="pff" d="M589 195.4L589 196L583 216L583 216.6L569 216.6L569 216L563 196L563 195.4Z"/><path class="pf" d="M576 216L576 310" stroke-width="14"/><text class="lb big" x="540" y="50" font-size="34" text-anchor="end">Brand</text><text class="lb" x="540" y="76" font-size="16.5" text-anchor="end">--color-brand-magenta</text><text class="lb big" x="540" y="158" font-size="34" text-anchor="end">Meaning</text><text class="lb" x="540" y="184" font-size="16.5" text-anchor="end">--color-ready</text><text class="lb big" x="540" y="262" font-size="34" text-anchor="end">Part</text><text class="lb" x="540" y="288" font-size="16.5" text-anchor="end">--color-pipe-full</text></svg><svg class="band p" viewBox="0 0 390 310" role="img" aria-label="Fractera | Open code."><path class="pf" d="M366 0L366 92" stroke-width="40"/><path class="pff" d="M386 91.4L386 92L379 116L379 116.6L353 116.6L353 116L346 92L346 91.4Z"/><path class="pf" d="M366 116L366 196" stroke-width="26"/><path class="pff" d="M379 195.4L379 196L373 216L373 216.6L359 216.6L359 216L353 196L353 195.4Z"/><path class="pf" d="M366 216L366 310" stroke-width="14"/><text class="lb big" x="330" y="50" font-size="34" text-anchor="end">Brand</text><text class="lb" x="330" y="76" font-size="16.5" text-anchor="end">--color-brand-magenta</text><text class="lb big" x="330" y="158" font-size="34" text-anchor="end">Meaning</text><text class="lb" x="330" y="184" font-size="16.5" text-anchor="end">--color-ready</text><text class="lb big" x="330" y="262" font-size="34" text-anchor="end">Part</text><text class="lb" x="330" y="288" font-size="16.5" text-anchor="end">--color-pipe-full</text></svg>
+  <div class="by foot">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="132" y="0" width="36" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="569" y="0" width="14" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="359" y="0" width="14" height="1"/></svg>
+    <p>This page is open too. Its five colours are written once, in one file, and every part takes them from there. One list draws the pipe: eight valves, and five of them stay shut until you say yes.</p>
+    <p class="acts"><a class="btn quiet" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn quiet" href="TOKENS.md">Read how the page is made</a></p>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <div class="by foot qa">
+    <svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="132" y="0" width="36" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="569" y="0" width="14" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="359" y="0" width="14" height="1"/></svg>
+    <h2 id="t-faq">FAQ</h2>
+    <div>
+      <details open><summary>Do I need a server?</summary><p>No. A home computer works. Rent a server if you want it awake day and night.</p></details>
+      <details><summary>Do I need to code?</summary><p>No. You give Claude one link to install it. After that you just talk in Telegram.</p></details>
+      <details><summary>Which AI does it use?</summary><p>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus take different kinds of task.</p></details>
+      <details><summary>What computer do I need?</summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+      <details><summary>Can my team use it?</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. You pay for your Claude subscription, and for a server if you rent one.</p></details>
+      <details><summary>What does Telegram see?</summary><p>What you send in the chat. Your files and memory are stored on your computer, and Claude receives what a task needs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="last" aria-labelledby="t-last">
+  <div class="by gap"><svg class="run d" viewBox="0 0 1440 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="132" y="0" width="36" height="1"/></svg><svg class="run t" viewBox="0 0 600 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="569" y="0" width="14" height="1"/></svg><svg class="run p" viewBox="0 0 390 1" preserveAspectRatio="none" aria-hidden="true"><rect class="m" x="359" y="0" width="14" height="1"/></svg></div>
+  <div class="over"><svg class="band d" viewBox="0 0 1440 320" role="img" aria-label="Fractera | Your assistant. Finally yours."><path class="pf" d="M150 0L150 90A90 90 0 0 0 240 180L280 180" stroke-width="36"/><path class="pff" d="M279.4 198L280 198L440 295L440.6 295L440.6 65L440 65L280 162L279.4 162Z"/><path class="pf" d="M440 180L760 180" stroke-width="230"/><rect class="i" x="752" y="45" width="16" height="270"/></svg><svg class="band t" viewBox="0 0 600 190" role="img" aria-label="Fractera | Your assistant. Finally yours."><path class="pf" d="M576 0L576 42A50 50 0 0 1 526 92L516 92" stroke-width="14"/><path class="pff" d="M516.6 85L516 85L472 24L471.4 24L471.4 160L472 160L516 99L516.6 99Z"/><path class="pf" d="M472 92L454 92" stroke-width="136"/><rect class="i" x="450" y="16" width="8" height="152"/></svg><svg class="band p" viewBox="0 0 390 190" role="img" aria-label="Fractera | Your assistant. Finally yours."><path class="pf" d="M366 0L366 42A50 50 0 0 1 316 92L306 92" stroke-width="14"/><path class="pff" d="M306.6 85L306 85L262 24L261.4 24L261.4 160L262 160L306 99L306.6 99Z"/><path class="pf" d="M262 92L244 92" stroke-width="136"/><rect class="i" x="240" y="16" width="8" height="152"/></svg><a class="btn out" href="https://fractera.ai">Get Fractera free</a></div>
+  <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+</section>
+
+</main>
+<script>(function () {
+  const scene = document.getElementById('scene'), yes = document.getElementById('yes'), undo = document.getElementById('undo'), then = document.getElementById('then'), ask = document.getElementById('ask')
+  const BEFORE = 'Nothing goes out before your yes.', AFTER = 'The recipe is going out to your channel now.'
+  then.textContent = BEFORE
+  function set(on) {
+    if (scene.classList.contains('yes') === on) return
+    scene.classList.toggle('yes', on)
+    scene.classList.remove('near')
+    yes.setAttribute('aria-disabled', on)
+    then.textContent = on ? AFTER : BEFORE
+    undo.hidden = !on
+    ;(on ? undo : yes).focus({ preventScroll: true })
+  }
+  yes.setAttribute('aria-disabled', false)
+  yes.addEventListener('click', () => set(true))
+  undo.addEventListener('click', () => set(false))
+  scene.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false) })
+  // The valve answers a mouse that really moves over the scene. A page scrolled under a still mouse sends the same place on the screen again.
+  let sx = null, sy = null
+  function near(e, over) {
+    const first = sx === null, moved = e.screenX !== sx || e.screenY !== sy
+    sx = e.screenX; sy = e.screenY
+    if (!first && moved) scene.classList.toggle('near', over)
+  }
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') near(e, scene.contains(e.target)) }, { passive: true })
+  document.documentElement.addEventListener('mouseleave', (e) => near(e, false))
+})()</script>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Tailwind Design System skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

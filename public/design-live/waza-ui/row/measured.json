@@ -1,0 +1,65 @@
+{
+ "key": "3c366b7a78e933fc",
+ "problems": [],
+ "pairs": [
+  {
+   "text": "#FFFBF0",
+   "ground": "#B3124F",
+   "ratio": 6.52,
+   "what": "hours «“We met in the wrong queue.”»"
+  },
+  {
+   "text": "#17123A",
+   "ground": "#5CCFC6",
+   "ratio": 9.46,
+   "what": "last «Finally yours.»"
+  },
+  {
+   "text": "#5CCFC6",
+   "ground": "#17123A",
+   "ratio": 9.46,
+   "what": "open «Read the code»"
+  },
+  {
+   "text": "#FFFBF0",
+   "ground": "#17123A",
+   "ratio": 17.15,
+   "what": "open «One thing. The row, when you s»"
+  },
+  {
+   "text": "#17123A",
+   "ground": "#FFFBF0",
+   "ratio": 17.15,
+   "what": "last «Get Fractera free»"
+  }
+ ],
+ "late": {
+  "320": 0.00032934570312500005,
+  "360": 0,
+  "390": 0.0009769806124335448,
+  "430": 0.00015871132402084107,
+  "820": 0.0008422306458054525,
+  "1440": 0.00025991941015089166
+ },
+ "fill": {
+  "end": 36,
+  "nearest": 30,
+  "ends390": 642,
+  "ends360": 607,
+  "yes390": 456,
+  "h1": 125,
+  "h2": 85,
+  "ratio": "1.46",
+  "press": 18,
+  "headings": 34,
+  "lowest": "6.52",
+  "late": "0.0010",
+  "moved": 0,
+  "jumped": 300,
+  "done": 739,
+  "rose": 29,
+  "things": 18,
+  "looks": 40,
+  "clicks": "| Link «Skip to the content» | scrolls to the section `#content` | PASS |\n| Link «Fractera» | leads to https://fractera.ai | PASS |\n| Link «Your data» | scrolls to the section `#home` | PASS |\n| Link «Questions» | scrolls to the section `#faq` | PASS |\n| Link «Code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «Get the link» | leads to https://fractera.ai | PASS |\n| Link «Read the code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Read the whole review» | opens `DIRECTION.md` beside the page | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Button «Yes» | the first plate leans on the second, the second on the third, to the edge; all turn milk; the line says «All five are set now.» | PASS |\n| Button «Undo» | the row stands up again, the question is asked again | PASS |\n| Keys on the scene: Enter, Space, Escape | Enter and Space say yes, Escape takes it back, at once and without a movement | PASS |\n| Question «Do I need a server?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Do I need to code?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Which AI models work?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What computer do I need?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Can my team use it?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Is it really free?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What does Telegram see?» | opens and closes, by mouse and by Enter | PASS |"
+ }
+}

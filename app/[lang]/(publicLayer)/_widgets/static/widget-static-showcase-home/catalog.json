@@ -241,6 +241,17 @@
    "repo": "https://github.com/jakubkrehel/skills"
   },
   {
+   "id": "jakubkrehel/skills@variant",
+   "name": "Variant",
+   "by": "jakubkrehel/skills",
+   "href": "/en/design/variant-skill",
+   "ready": true,
+   "preview": "variant",
+   "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…",
+   "stars": 10361,
+   "repo": "https://github.com/jakubkrehel/skills"
+  },
+  {
    "id": "wshobson/agents@design-system-patterns",
    "name": "Design System Patterns",
    "by": "wshobson/agents",
@@ -260,6 +271,17 @@
    "preview": "ecc-design-system",
    "note": "This skill lets an agent look at an existing codebase and produce a design system: tokens for colour, type, spacing, radius and shadows…",
    "repo": "https://github.com/affaan-m/ecc"
+  },
+  {
+   "id": "miqdadbadjuber/anti-slop@antislop",
+   "name": "Antislop",
+   "by": "miqdadbadjuber/anti-slop",
+   "href": "/en/design/antislop-skill",
+   "ready": true,
+   "preview": "antislop",
+   "note": "This skill is a design filter for AI coding agents building interfaces.",
+   "stars": 8024,
+   "repo": "https://github.com/miqdadbadjuber/anti-slop"
   },
   {
    "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
@@ -339,26 +361,14 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
-   "id": "jakubkrehel/skills@variant",
-   "name": "Variant",
-   "by": "jakubkrehel/skills",
-   "href": "/en/design/variant-skill",
+   "id": "tw93/waza@ui",
+   "name": "UI",
+   "by": "tw93/waza",
+   "href": "/en/design/waza-ui-skill",
    "ready": true,
-   "preview": "variant",
-   "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…",
-   "stars": 10361,
-   "repo": "https://github.com/jakubkrehel/skills"
-  },
-  {
-   "id": "miqdadbadjuber/anti-slop@antislop",
-   "name": "Antislop",
-   "by": "miqdadbadjuber/anti-slop",
-   "href": "/en/design/antislop-skill",
-   "ready": true,
-   "preview": "antislop",
-   "note": "This skill is a design filter for AI coding agents building interfaces.",
-   "stars": 8024,
-   "repo": "https://github.com/miqdadbadjuber/anti-slop"
+   "preview": "waza-ui",
+   "note": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual…",
+   "repo": "https://github.com/tw93/waza"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -982,15 +992,6 @@
    "note": "The skill guides an agent through building a design system on Tailwind CSS v4 and shadcn/ui: defining color and other design tokens as CSS…",
    "stars": 366,
    "repo": "https://github.com/giuseppe-trisciuoglio/developer-kit"
-  },
-  {
-   "id": "tw93/waza@ui",
-   "name": "UI",
-   "by": "tw93/waza",
-   "href": "https://design.fractera.ai/en/tw93-ui-skill",
-   "ready": false,
-   "note": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual…",
-   "repo": "https://github.com/tw93/waza"
   },
   {
    "id": "anthropics/knowledge-work-plugins@design-system",

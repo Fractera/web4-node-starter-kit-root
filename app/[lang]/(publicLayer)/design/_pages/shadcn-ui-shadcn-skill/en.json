@@ -1,0 +1,281 @@
+{
+  "title": "Shadcn — design skill by shadcn-ui",
+  "description": "The skill by the authors of shadcn/ui: an agent looks for a ready part first and builds the page from such parts. What it asks of you and where it falls short.",
+  "keywords": "shadcn, shadcn-ui/ui, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Shadcn is the skill of the authors of shadcn/ui, kept in the same repository as the components. It has an agent look for a ready part first, add that part's code to your project and put the page together from such parts.",
+      "bid": "sus01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Shadcn does with a page",
+      "bid": "sus02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It asks the project first",
+      "bid": "sus03"
+    },
+    {
+      "kind": "text-p",
+      "text": "When the skill loads, the agent runs one command that reports on your project: the framework, the import aliases, the icon set, the base library and the components already installed. Then it checks what you have, searches the registries, gets the documentation of the part and opens it, adds the part, and reads the files that were added. The components arrive as source code in your own project.",
+      "bid": "sus04"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its four principles are short. Use existing components first. Compose them instead of inventing new ones, so that a settings page is tabs, a card and form controls. Take a built-in variant before writing a custom style. Use semantic colours.",
+      "bid": "sus05"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules with wrong and right code",
+      "bid": "sus06"
+    },
+    {
+      "kind": "text-p",
+      "text": "Much of the skill is rules, each shown with code that breaks it and code that keeps it. Classes on a part set its place and leave its colours and type alone. Spacing uses gap, never space-x or space-y. Forms are made of FieldGroup and Field, a button inside a field needs InputGroup, and a choice between two and seven options is a ToggleGroup. A dialog, a sheet and a drawer always have a title. A chat is made of MessageScroller, Message and Bubble, and no bubble is a hand-styled box.",
+      "bid": "sus07"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Colours that change in one place",
+      "bid": "sus08"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every colour is a pair: the ground and the words on it, such as primary and primary-foreground. Change the variable and every part that reads it changes. To change a single part, the skill goes through four steps in order: a built-in variant, classes for its place, a new variant in its source, and last a wrapper around it.",
+      "bid": "sus09"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "sus10"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What sets it off",
+      "bid": "sus11"
+    },
+    {
+      "kind": "text-p",
+      "text": "You do not call this skill by hand. The agent loads it when a project works with shadcn/ui, for adding, searching, fixing, debugging, styling and composing interfaces, chat included. The only thing the skill is allowed to run is the shadcn command.",
+      "bid": "sus12"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Where it stops to ask",
+      "bid": "sus13"
+    },
+    {
+      "kind": "text-p",
+      "text": "If you ask for a ready piece of a page and name no registry, the agent asks which one and does not pick for you. It does not overwrite a part you have changed without a clear yes. The skill also covers presets of a whole look, a registry of your own, an MCP server with seven tools, and a road from a DESIGN.md brand file to a themed app with a page of its parts. There are four base libraries to stand on: Base UI, which is the default, Radix, React Aria and UI SDK, marked as beta.",
+      "bid": "sus14"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "sus15"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "sus16"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits a React project that already uses shadcn/ui, or is about to start, where you want screens built from parts you can open and edit. It helps most when the work is forms, settings, dialogs, lists and chat windows, because the rules speak about exactly those. It also suits a team that has a brand file and wants the parts themed to match it.",
+      "bid": "sus17"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "sus18"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is the wrong tool for a page of plain static HTML. Such a page cannot take the components, only their proportions and rules. It is also a weak choice if you hope a strong look will come out of it: without a preset or a DESIGN.md the parts come in whatever style the project already has.",
+      "bid": "sus19"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The other skill on the same parts",
+      "bid": "sus20"
+    },
+    {
+      "kind": "text-p",
+      "text": "[UI Styling](/en/design/ui-styling-skill) is another author's teaching text about these components, with code to copy for about twenty-five of them, Tailwind and a method for drawing on a canvas. Shadcn comes from the authors of the components: it holds rules, and takes the code and documentation from the registry at the moment of the work.",
+      "bid": "sus21"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "sus22"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A project, Node and a network",
+      "bid": "sus23"
+    },
+    {
+      "kind": "text-p",
+      "text": "You need a React project with a components.json file, or a new one the agent may create. The commands run through npx, so Node has to be installed, and reaching the registry takes a network connection.",
+      "bid": "sus24"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A decision about the look",
+      "bid": "sus25"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill does not choose a look for you. Bring a preset, a DESIGN.md or your own colour values, and say which registries the agent may use. Community registries bring third-party code into your project, so name the ones you trust and read what arrives.",
+      "bid": "sus26"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "sus27"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Searches that find nothing",
+      "bid": "sus28"
+    },
+    {
+      "kind": "text-p",
+      "text": "For our preview we ran the commands of shadcn 4.24.1: the project report, 20 searches, documentation for 15 parts and a view of nine. They only read, and the project had no changed file afterwards. The search answers with names, and a name can miss what you mean. «microphone», «key» and «puzzle» found nothing, and «house» found a sidebar.",
+      "bid": "sus29"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two parts without documentation links",
+      "bid": "sus30"
+    },
+    {
+      "kind": "text-p",
+      "text": "The documentation command had no links for bubble and message, although both parts exist and the skill's own rules tell the agent to use them. If your page has a chat, check those two parts by reading the added files.",
+      "bid": "sus31"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Shadcn is used in Fractera",
+      "bid": "sus32"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "sus33"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Shadcn is one of them.",
+      "bid": "sus34"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add a brief if you like, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You look at the pages on a computer and a phone, and the colours, fonts and shapes of the winner you approve become the element's design. The studio and its skills are free, and each test page is built on your own Claude subscription.",
+      "bid": "sus35"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "sus36"
+    },
+    {
+      "kind": "text-p",
+      "text": "Our preview is one static HTML page. No component was installed, and neither React nor Tailwind is on it. It borrows the proportions of the switch, the slider and the button from the code of those parts. The page is drawn as a model kit: a frame whose parts still hang by small bridges. There are 38 numbered parts from one list, 27 of them broken out, and the things further down the page are put together from those. Pressing «Yes» breaks that button off the frame.",
+      "bid": "sus37"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "sus38"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "sus39"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lives in the folder skills/shadcn of the repository shadcn-ui/ui, under the MIT licence. It holds the instructions, five references, seven files of rules, one script and a file of test questions. The repository had 131,574 GitHub stars on 25 December 2026, and they belong to the whole repository.",
+      "bid": "sus40"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`shadcn-ui/ui@shadcn`"
+        ],
+        [
+          "Source",
+          "[shadcn-ui/ui](https://github.com/shadcn-ui/ui)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "133,964"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "x4jrc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "sus41"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview and press «Yes» on the first screen, then scroll down the frame and watch which parts each section takes from it.",
+      "bid": "sus42"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Shadcn",
+      "page": "/design-live/shadcn-ui-shadcn/index.html",
+      "shot": "/design-live/shadcn-ui-shadcn/desktop.png",
+      "bid": "octw3"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Shadcn skill?",
+          "a": "A skill by the authors of shadcn/ui that guides an agent to add, find, fix and style their components in a project, by their rules."
+        },
+        {
+          "q": "Do I need React?",
+          "a": "Yes, to use the components. A static page can borrow their proportions and rules, as our preview does."
+        },
+        {
+          "q": "Will it change files I have edited?",
+          "a": "It does not overwrite a changed part without your clear yes. It does add new source files to your project, so read them."
+        },
+        {
+          "q": "Does it choose colours and fonts for me?",
+          "a": "No. Without a preset or a DESIGN.md the parts take the style the project already has."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The repository is under the MIT licence. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "sus43"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "what": "What the commands of the skill printed on 2026-12-25, CLI shadcn 4.24.1. All of them only read; the project had no changed file after them.",
+  "info": "Next.js 16.2.0 with server components, Tailwind v4, style new-york, base radix, icons lucide, registries @shadcn and @ai-elements, 33 components installed",
+  "search": [
+    ["switch", 8, "@shadcn/switch"], ["button", 33, "@shadcn/button"], ["bubble", 1, "@shadcn/bubble"], ["message", 2, "@shadcn/message, @shadcn/message-scroller"],
+    ["calendar", 5, "@shadcn/calendar"], ["slider", 6, "@shadcn/slider"], ["table", 18, "@shadcn/table"], ["accordion", 2, "@shadcn/accordion"], ["card", 60, "@shadcn/card"],
+    ["tabs", 16, "@shadcn/tabs"], ["settings", 1, "@shadcn/sidebar-01"], ["field", 13, "@shadcn/field"], ["alert", 12, "@shadcn/alert"], ["attachment", 1, "@shadcn/attachment"],
+    ["input otp", 9, "@shadcn/input-otp"], ["kbd", 8, "@shadcn/kbd"], ["house", 1, "@shadcn/sidebar-01, a sidebar and no house"], ["microphone", 0, "nothing"], ["key", 0, "nothing"], ["puzzle", 0, "nothing"]
+  ],
+  "docs": "Asked for 15 parts: links came for 13, and «No documentation links available» for bubble and message. The pages of switch, slider, button, calendar, accordion, table and card were opened.",
+  "view": "The code of nine parts was read with `view`: switch, slider, button, calendar, bubble, table, accordion, card, kbd."
+}

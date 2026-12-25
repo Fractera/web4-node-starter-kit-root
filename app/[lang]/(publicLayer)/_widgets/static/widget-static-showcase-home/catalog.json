@@ -186,6 +186,16 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
+   "id": "shadcn-ui/ui@shadcn",
+   "name": "Shadcn",
+   "by": "shadcn-ui/ui",
+   "href": "/en/design/shadcn-ui-shadcn-skill",
+   "ready": true,
+   "preview": "shadcn-ui-shadcn",
+   "note": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to…",
+   "repo": "https://github.com/shadcn-ui/ui"
+  },
+  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -430,15 +440,6 @@
    "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…",
    "stars": 53028,
    "repo": "https://github.com/emilkowalski/skills"
-  },
-  {
-   "id": "shadcn-ui/ui@shadcn",
-   "name": "Shadcn",
-   "by": "shadcn-ui/ui",
-   "href": "https://design.fractera.ai/en/shadcn-ui-shadcn-skill",
-   "ready": false,
-   "note": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to…",
-   "repo": "https://github.com/shadcn-ui/ui"
   },
   {
    "id": "arvindrk/extract-design-system@extract-design-system",

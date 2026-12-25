@@ -77,6 +77,17 @@
    "repo": "https://github.com/anthropics/skills"
   },
   {
+   "id": "jakubkrehel/skills@better-typography",
+   "name": "Better Typography",
+   "by": "jakubkrehel/skills",
+   "href": "/en/design/better-typography-skill",
+   "ready": true,
+   "preview": "better-typography",
+   "note": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height…",
+   "stars": 10361,
+   "repo": "https://github.com/jakubkrehel/skills"
+  },
+  {
    "id": "mattpocock/skills@grill-with-docs",
    "name": "Grill With Docs",
    "by": "mattpocock/skills",
@@ -219,6 +230,17 @@
    "repo": "https://github.com/wshobson/agents"
   },
   {
+   "id": "jakubkrehel/skills@better-colors",
+   "name": "Better Colors",
+   "by": "jakubkrehel/skills",
+   "href": "/en/design/better-colors-skill",
+   "ready": true,
+   "preview": "better-colors",
+   "note": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for…",
+   "stars": 10361,
+   "repo": "https://github.com/jakubkrehel/skills"
+  },
+  {
    "id": "wshobson/agents@design-system-patterns",
    "name": "Design System Patterns",
    "by": "wshobson/agents",
@@ -295,17 +317,6 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
-   "id": "jakubkrehel/skills@better-typography",
-   "name": "Better Typography",
-   "by": "jakubkrehel/skills",
-   "href": "/en/design/better-typography-skill",
-   "ready": true,
-   "preview": "better-typography",
-   "note": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height…",
-   "stars": 10361,
-   "repo": "https://github.com/jakubkrehel/skills"
-  },
-  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -328,13 +339,13 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
-   "id": "jakubkrehel/skills@better-colors",
-   "name": "Better Colors",
+   "id": "jakubkrehel/skills@variant",
+   "name": "Variant",
    "by": "jakubkrehel/skills",
-   "href": "/en/design/better-colors-skill",
+   "href": "/en/design/variant-skill",
    "ready": true,
-   "preview": "better-colors",
-   "note": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for…",
+   "preview": "variant",
+   "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…",
    "stars": 10361,
    "repo": "https://github.com/jakubkrehel/skills"
   },
@@ -581,16 +592,6 @@
    "note": "The skill guides an agent through setting up shadcn/ui in a Next.js project, adding components with the CLI, and building forms with React…",
    "stars": 366,
    "repo": "https://github.com/giuseppe-trisciuoglio/developer-kit"
-  },
-  {
-   "id": "jakubkrehel/skills@variant",
-   "name": "Variant",
-   "by": "jakubkrehel/skills",
-   "href": "https://design.fractera.ai/en/variant-skill",
-   "ready": false,
-   "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…",
-   "stars": 10361,
-   "repo": "https://github.com/jakubkrehel/skills"
   },
   {
    "id": "vercel/components.build@building-components",

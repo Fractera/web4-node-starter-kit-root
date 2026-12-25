@@ -1,0 +1,251 @@
+{
+  "title": "Variant — design skill by jakubkrehel",
+  "description": "Builds one piece of your page in three versions that differ on purpose, shows them in the real page, says what each costs and leaves the choice to you.",
+  "keywords": "variant, jakubkrehel/skills, design skill, UI variants, design options, component, compare versions, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You have a page, and one piece of it will not settle. This skill builds that piece three ways, puts the three where the piece will really stand, and tells you what each one costs. Then it stops, because the choice is yours.",
+      "bid": "n61sz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Variant skill is",
+      "bid": "srsv7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One piece, three answers",
+      "bid": "qa2ua"
+    },
+    {
+      "kind": "text-p",
+      "text": "It comes from the collection `jakubkrehel/skills` and consists of a main file and a second one about the picker, the small control that switches between the versions. A piece here means something like a single metric card. A whole dashboard is too much for one run, so if your request covers several pieces, the skill lists them and asks which one to take. An agent never starts it by itself. You have to call it by name.",
+      "bid": "xi4r6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the skills beside it",
+      "bid": "jpqhx"
+    },
+    {
+      "kind": "text-p",
+      "text": "A drawing skill gives you a page in its own look. This one takes a single piece of a page and gives you three answers to choose from, drawn with the colours and type your project already has. It also has a relative on this site, [Principle Exhaust the Design Space](/en/design/principle-exhaust-the-design-space-skill). That one lays whole first drafts side by side before any of them becomes the page. Variant shows its three one at a time, at full size, in the page itself.",
+      "bid": "xw7w0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "t94dg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One axis and a common floor",
+      "bid": "med65"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before writing any code the agent says the brief in one sentence and picks one axis: structure, density, emphasis, type or voice. Every version takes a different place on it, and no two may share one. That keeps you from getting the same card in three tints. The names say where each version stands, such as Quiet or Dense, never Option A.",
+      "bid": "awgr1"
+    },
+    {
+      "kind": "text-p",
+      "text": "All three also have to clear the same floor. It is a list of 13 faults kept in a neighbouring skill, `better-interface`: a button without a name, weak contrast, something cut off on a screen 320 pixels wide, and so on. A version that can only work by breaking the floor is dropped.",
+      "bid": "a3l0k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A picker, a table, and then your word",
+      "bid": "e7s8t"
+    },
+    {
+      "kind": "text-p",
+      "text": "The three versions carry real words and as many items as the page will really have. You flip through them with the arrow keys, and each has an address of its own, so you can send one to a colleague. The picker is dark and plain on purpose. If it looked like your product, you would end up judging it too.",
+      "bid": "wakdf"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then comes a table with four columns: the variant, its position on the axis, when it is right and what it costs. No favourite is marked. Once you have chosen, the agent builds that version properly and deletes the other two together with the picker. You can also ask for another round, and the new versions are placed around the one you leaned towards.",
+      "bid": "pr7k4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "suidz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A page that exists, and one doubt",
+      "bid": "h6ndf"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if the page is already there and you hesitate over one piece of it: a card, a form, a request that waits for an answer. It is a poor fit if you want a look for a whole site, because the skill brings no colours, no type and no layout. With no project to read, it works in neutral greys with one accent and says so.",
+      "bid": "x2f0v"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "n0e2h"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the piece described in one sentence, the page it stands on and the real words. And bring a person who will choose. The skill does not rank its versions. If you ask the agent directly what it thinks, it should answer from how often the piece is seen and from the character of your product. Several of the skills it refers to, for layout, colour, type and wording, live in the same collection but not in this folder.",
+      "bid": "qqgim"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "rxwku"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "usrc3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "h7g6a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "pa55b"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. Since this skill brings no look, name the colours, the kind of page and the piece you doubt in the brief.",
+      "bid": "i0i92"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "zd4r2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three requests under one lamp",
+      "bid": "mvgcz"
+    },
+    {
+      "kind": "text-p",
+      "text": "On our own preview page the piece was the request on the first screen: a post is ready, and it needs a yes. The axis was structure. Note puts the words and the question on one line. Poster sets one large sentence with the question under it. List has three short lines that say what, where and when.",
+      "bid": "hgf7t"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent built the page with no person beside it, so the main agent of our node chose in the place of a person. It took Poster. In Note the request gets lost beside the headline, and in List the reader has to put the lines together. Poster has its price, and the table says it: only a short request fits, and where the post goes is said only after the yes.",
+      "bid": "hst9h"
+    },
+    {
+      "kind": "text-p",
+      "text": "The table was the most useful part. Writing down what each version costs showed us that two of the three do not say where the post goes before you agree. The floor did not catch everything, though. On a phone the answer stood too near the request. The main agent noticed it after choosing, and we mended it.",
+      "bid": "hwmk1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow, and what nobody checked",
+      "bid": "f59mi"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill tells the agent to delete the two versions that lost. Ours are still there, because the page is meant to show the run. Our picker is part of the scene and wears the colours of the page, though the skill wants it dark and separate. The page also shows the three in small, and the skill warns that small pictures distort spacing, so judge them at full size.",
+      "bid": "zwppn"
+    },
+    {
+      "kind": "text-p",
+      "text": "A script opened the pages 72 times, at 18 widths from 320 to 1920 pixels. The lowest contrast between words and their ground is 7.78, where 4.5 is needed. Several things stayed \"Not verified\": a real telephone and a real tablet, Safari and Firefox, a screen reader, and a longer request. Nobody has tried by hand whether the ball on the cord is understood as a button. The choice itself was made from pictures.",
+      "bid": "dzayc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "ig3p3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "cv6mw"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@variant`"
+        ],
+        [
+          "Skill folder",
+          "[variant](https://github.com/jakubkrehel/skills/tree/main/skills/variant)"
+        ],
+        [
+          "Author",
+          "Jakub Krehel"
+        ],
+        [
+          "Licence",
+          "MIT, Copyright (c) 2026 Jakub Krehel"
+        ],
+        [
+          "GitHub stars",
+          "14,602 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "rul4t"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "em8es"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/variant/index.html) shows an unlit lamp with a finished post under it: \"Fresh bread at seven.\" and the question \"Post it?\" The idea of the lamp came with our task and not from the skill, and the words of the page are the Fractera landing page. The button \"Yes\" hangs at the end of the cord. Press it and the lamp lights up, and a line says \"It goes out to your channel now.\" \"Undo\" or Escape puts it out again.",
+      "bid": "k0wfd"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page opens with Poster. The buttons \"Previous\" and \"Next\" change the shade and the way the request is written. The left and right arrow keys do the same while the lamp has the focus or the mouse is over it. In the section \"Open code.\" the three stand beside one another on a computer, with their table. Press a name there to open that version on a page of its own, or \"Read about the variants\" for the full report.",
+      "bid": "p2f70"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Variant",
+      "page": "/design-live/variant/index.html",
+      "shot": "/design-live/variant/desktop.png",
+      "bid": "jcn02"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Variant skill by Jakub Krehel?",
+          "a": "A way of working for an agent. It builds one piece of an interface in three versions that differ on purpose, shows them in the real page and leaves the choice to a person."
+        },
+        {
+          "q": "Will it tell me which version is best?",
+          "a": "Not in its table. It writes when each version is right and what it costs. If you ask directly, it answers from the use of the piece and the character of the product."
+        },
+        {
+          "q": "Can I get more than three versions?",
+          "a": "Yes, five, if you ask for them. Three is the usual number."
+        },
+        {
+          "q": "What happens to the versions I do not choose?",
+          "a": "The agent deletes them together with the picker and checks that nothing of them is left in the code. On our preview page they stay, to show how the run went."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "yq4jb"
+    }
+  ]
+}

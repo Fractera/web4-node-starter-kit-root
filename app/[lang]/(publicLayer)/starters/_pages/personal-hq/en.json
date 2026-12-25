@@ -1,0 +1,352 @@
+{
+  "title": "Personal HQ: Telegram Mini App Starter with an AI Agent",
+  "description": "Telegram Mini App starter on Next.js: a site, accounts, 14 roles, projects and a Claude Code agent in one service. Compared with ShipFast and create-next-app.",
+  "keywords": "Telegram Mini App starter, Telegram Mini App template, Next.js starter with AI agent, ShipFast alternative, AI agent workspace",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Personal HQ combines a public site, a protected area with roles, a Telegram Mini App, project management and a Claude Code agent in one service. It is the first application of a node and also the template from which every further one is created.",
+      "bid": "ms000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Telegram Mini App starter solves",
+      "bid": "ms001"
+    },
+    {
+      "kind": "text-p",
+      "text": "A product for customers always needs the same layer: a site, sign-in, roles, a database, payments, an interface in Telegram, checks before a release. An agent can write this layer from scratch, but it comes out different each time, and tokens go into code that already exists.",
+      "bid": "ms002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The second problem is maintenance. A product has to be developed after its release, which usually takes a developer with access to the repository. Here changes are made by an agent that lives inside the service and receives its tasks in Telegram.",
+      "bid": "ms003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "ms004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The product and its developer share one service. The Claude Code agent knows the code, the instruction and the history of this very application, and changes only its folder.",
+        "The Mini App is the control panel. Projects, the plan of the day, builds and previews are visible from Telegram. A new version goes out after your approval.",
+        "A new project section or a new page is added as a folder of data. Routes and components stay unchanged.",
+        "One message is broken into tasks. Each task has its own steps, deadline, model and dialogue, so contexts do not mix."
+      ],
+      "bid": "ms005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "ms006"
+    },
+    {
+      "kind": "text-p",
+      "text": "A node needs a point where a person works: sets tasks, sees results, approves versions. The first HQ performs this function. It is installed together with the core.",
+      "bid": "ms007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same template then solves the problem of scale. An employee's workplace, a shop or a separate product is created from one tested base, so all of them are built alike, and an agent that knows one can find its way in any. Three such creations on our node took five to eight minutes each.",
+      "bid": "ms008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "ms009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The HQ works in full after the installation and is meant to be extended. A Claude Code agent is in its folder, knows the code of the application and makes changes on request.",
+      "bid": "ms010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ms011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add a revenue report that only the finance role can open\"",
+        "\"Build a page of requests and send each new one to Telegram\"",
+        "\"Add a Mini App screen with this week's project deadlines\""
+      ],
+      "bid": "ms012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "ms013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ms014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Public site",
+          "Next.js 16.2, React 19, TypeScript",
+          "pages are built in advance and open without a database call"
+        ],
+        [
+          "Protected area",
+          "14 roles and a guest",
+          "accounts and panels, the role is checked on the server"
+        ],
+        [
+          "Mini App",
+          "the /tg route",
+          "projects, the plan of the day, a chat with the agent, builds and releases"
+        ],
+        [
+          "Projects",
+          "folders of data",
+          "a section, a group, a task with steps and a calendar"
+        ],
+        [
+          "Agent",
+          "Claude Code, its own instruction and skills",
+          "builds and maintains the application"
+        ],
+        [
+          "Schedule",
+          "a clock inside the service",
+          "reminders without a model call"
+        ],
+        [
+          "Checks",
+          "128 steps before a build",
+          "an error stops the build"
+        ]
+      ],
+      "bid": "ms015"
+    },
+    {
+      "kind": "text-p",
+      "text": "The HQ receives sign-in, the database, files, memory and payments from neighbouring services over HTTP. It holds no copies of that code.",
+      "bid": "ms016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ms017"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "a message in Telegram",
+          "text or voice (voice needs an OpenAI key)",
+          "tasks with steps and deadlines, a question or a finished result"
+        ],
+        [
+          "`GET /api/health`",
+          "nothing",
+          "the state of the process and the version of the build"
+        ],
+        [
+          "`GET /.well-known/agent-card.json`",
+          "nothing",
+          "a description of its capabilities for other agents"
+        ],
+        [
+          "`POST /api/a2a`",
+          "a task in the A2A protocol and the node key",
+          "the state of the task and the answer"
+        ],
+        [
+          "`GET /llms.txt`",
+          "nothing",
+          "a list of pages for AI agents"
+        ]
+      ],
+      "bid": "ms018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ms019"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "A public page makes no database call",
+          "scripts/check-static.mjs rejects a dynamic page"
+        ],
+        [
+          "Applications' data is kept apart",
+          "a separate SQLite file, an HMAC-SHA256 key per application"
+        ],
+        [
+          "Nothing goes out without your approval",
+          "a preview, then Accept or Reject"
+        ],
+        [
+          "A reminder spends no tokens",
+          "the clock runs in the process of the service"
+        ],
+        [
+          "The code is yours",
+          "the MIT licence, a repository of your own"
+        ]
+      ],
+      "bid": "ms020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "ms021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Single sign-on with roles](/en/starters/auth): the HQ passes the visitor's cookie there and receives a user with roles or a 401.",
+        "[A SQLite file per application](/en/starters/database): the tables of this HQ live in its own file and cannot be reached from the others.",
+        "[Memory shared by agents](/en/starters/memory): the agent of the HQ keeps its facts there in a space of its own.",
+        "[Payments on your Stripe account](/en/starters/payments): the HQ passes an amount and an order number and receives a payment link.",
+        "How such a workplace is given to an employee is described in [AI workspace for teams](/en/ai-workspace-architect/ai-workspace-for-teams)."
+      ],
+      "bid": "ms022"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with ShipFast and create-next-app",
+      "bid": "ms023"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Personal HQ",
+        "ShipFast",
+        "create-next-app"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "an application with an agent and a Mini App",
+          "a boilerplate for one SaaS product",
+          "an empty Next.js project"
+        ],
+        [
+          "Sign-in and roles",
+          "14 roles, one sign-in for all applications",
+          "sign-in with Google and by link",
+          "none"
+        ],
+        [
+          "Database",
+          "SQLite, a separate file per application",
+          "MongoDB or Supabase",
+          "none"
+        ],
+        [
+          "Payments",
+          "one-time, through Stripe",
+          "Stripe or Lemon Squeezy, with subscriptions",
+          "none"
+        ],
+        [
+          "Telegram Mini App",
+          "included",
+          "not described on the page we read",
+          "none"
+        ],
+        [
+          "Developer inside",
+          "a Claude Code agent",
+          "your own AI editor",
+          "AGENTS.md instructions for your agent"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "from $199 once",
+          "free"
+        ]
+      ],
+      "bid": "ms024"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 and 25 December 2026.",
+      "bid": "ms025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "ms026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Personal HQ: an agent develops the application, you manage it from Telegram, and you plan several applications.",
+        "ShipFast: one SaaS with subscriptions, a developer writes the code.",
+        "create-next-app: a clean project without ready-made decisions."
+      ],
+      "bid": "ms027"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ms028"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A Claude subscription is required: the model runs at Anthropic, and without the internet the agent does not answer.",
+        "Without a node only the public pages remain. Sign-in, the database, memory and payments come from neighbouring services.",
+        "Load has not been measured. The computer's memory limits how many applications run at once.",
+        "Payments include no subscriptions and no tax calculation."
+      ],
+      "bid": "ms029"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How many HQs can I create?",
+          "a": "A node has places for a thousand services; the real limit is the computer's memory. The data of each HQ is kept apart."
+        },
+        {
+          "q": "How does it differ from the service template?",
+          "a": "The HQ is meant for a product that people use. The [microservice template](/en/starters/service-template) is meant for a tool that applications call."
+        },
+        {
+          "q": "Do I have to program?",
+          "a": "No. Changes are described in words in Telegram, and the agent writes the code. The repository is open, so a developer's changes are welcome too."
+        }
+      ],
+      "bid": "ms030"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "ms031"
+    }
+  ]
+}

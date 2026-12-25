@@ -12,7 +12,7 @@ export type Part = { id: PartId; group: GroupId; repo: string; hue: string; slug
 
 const ARCH = `/${ARCHITECTURE}`
 export const PARTS: Part[] = [
-  { id: "hq", group: "yours", repo: "fractera-custom-item-starter", hue: "#ffa14a", page: "" },
+  { id: "hq", group: "yours", repo: "fractera-custom-item-starter", hue: "#ffa14a", slug: "personal-hq", page: "" },
   { id: "core", group: "base", repo: "web4-node-starter-kit", hue: "#8fb6ff", page: ARCH },
   { id: "auth", group: "base", repo: "fractera-auth-starter", hue: "#58e6b0", slug: "auth", page: `${ARCH}/auth-and-roles` },
   { id: "data", group: "keep", repo: "fractera-data-starter", hue: "#58e6b0", slug: "database", page: ARCH },
@@ -31,6 +31,9 @@ export const PARTS: Part[] = [
   { id: "native", group: "make", repo: "fractera-native-item-starter", hue: "#5cc8ff", slug: "service-template", page: `${ARCH}/microservices-for-ai-agents` },
 ]
 
+/** Does the starter's own page stand in this language? */
+const written = (slug: string, lang: string) => { const page = branchChild(HUB_BRANCH, slug); return !!page && (lang === "en" || !!page.overrides[lang]?.body) }
+
 /** Where «Read more» leads: the starter's own page as soon as its folder stands, before that the page that tells of the same thing. */
 export const partHref = (p: Part, lang: string) =>
-  p.slug && branchChild(HUB_BRANCH, p.slug) ? `${startersHref(lang)}/${p.slug}` : p.page.startsWith(ARCH) ? architectureHref(lang) + p.page.slice(ARCH.length) : `/${lang}${p.page}`
+  p.slug && written(p.slug, lang) ? `${startersHref(lang)}/${p.slug}` : p.page.startsWith(ARCH) ? architectureHref(lang) + p.page.slice(ARCH.length) : `/${lang}${p.page}`

@@ -77,6 +77,16 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
+   "id": "shadcn-ui/ui@shadcn",
+   "name": "Shadcn",
+   "by": "shadcn-ui/ui",
+   "href": "/en/design/shadcn-ui-shadcn-skill",
+   "ready": true,
+   "preview": "shadcn-ui-shadcn",
+   "note": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to…",
+   "repo": "https://github.com/shadcn-ui/ui"
+  },
+  {
    "id": "anthropics/skills@canvas-design",
    "name": "Canvas Design",
    "by": "anthropics/skills",
@@ -186,14 +196,15 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "shadcn-ui/ui@shadcn",
-   "name": "Shadcn",
-   "by": "shadcn-ui/ui",
-   "href": "/en/design/shadcn-ui-shadcn-skill",
+   "id": "nexu-io/open-design@design-brief",
+   "name": "Design Brief",
+   "by": "nexu-io/open-design",
+   "href": "/en/design/nexu-io-design-brief-skill",
    "ready": true,
-   "preview": "shadcn-ui-shadcn",
-   "note": "This skill guides an agent through adding, finding, fixing and styling shadcn/ui components in a project, using the project's own config to…",
-   "repo": "https://github.com/shadcn-ui/ui"
+   "preview": "nexu-io-design-brief",
+   "note": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette…",
+   "stars": 105591,
+   "repo": "https://github.com/nexu-io/open-design"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
@@ -236,16 +247,6 @@
    "note": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens…",
    "stars": 42117,
    "repo": "https://github.com/wshobson/agents"
-  },
-  {
-   "id": "nexu-io/open-design@design-brief",
-   "name": "Design Brief",
-   "by": "nexu-io/open-design",
-   "href": "https://design.fractera.ai/en/nexu-io-design-brief-skill",
-   "ready": false,
-   "note": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette…",
-   "stars": 105591,
-   "repo": "https://github.com/nexu-io/open-design"
   },
   {
    "id": "tw93/waza@design",

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brief preview: earth tones, emerald, Space Grotesk and DM Sans</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFBEB;color:#451A03;font:400 1rem/1.6 "DM Sans",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 40px 72px}
+section{margin-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,5vw,3.5rem)}h2{font-size:1.5rem;margin-bottom:24px}
+p{margin:12px 0 0;max-width:40rem}
+a{color:inherit}
+:focus-visible{outline:3px solid #451A03;outline-offset:3px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid #92400E}
+.sw div{min-height:170px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{display:block}
+.dark{color:#FFFBEB}
+.spec{border-top:1px solid #92400E;padding:20px 0}
+.spec small,.bar small{font-size:.875rem;color:#92400E}
+.display{font:700 clamp(2rem,5vw,3.5rem)/1.1 "Space Grotesk",system-ui,sans-serif;max-width:none}
+.mono{font:400 .875rem/1.6 "JetBrains Mono",monospace}
+.bar{margin:0 0 16px}
+.bar i{display:block;height:28px;background:#451A03;margin-bottom:4px}
+.parts{display:grid;grid-template-columns:auto 1fr 1fr;gap:40px;align-items:start}
+.btn{min-height:48px;padding:10px 24px;border:3px solid #10B981;border-radius:6px;background:#10B981;color:#451A03;font:700 1rem/1.2 "DM Sans",sans-serif;cursor:pointer}
+.btn:hover{border-color:#451A03}
+.card{background:#FEF3C7;border-radius:12px;padding:24px}
+label{display:block;font-weight:700}
+input{width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:2px solid #451A03;background:transparent;color:#451A03;font:inherit}
+input::placeholder{color:#92400E;opacity:1}
+@media (max-width:760px){main{padding:24px 20px 72px}.sw{grid-template-columns:1fr 1fr}.sw div{min-height:110px}.parts{grid-template-columns:1fr}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<h1>The brief, resolved</h1>
+<p>What the design-brief skill made of eight words. <a href="BRIEF.md">The brief</a>, <a href="DESIGN.md">the design system</a> and <a href="index.html">the page drawn with it</a>.</p>
+
+<section aria-labelledby="a"><h2 id="a">Color palette</h2>
+<div class="sw">
+  <div style="background:#FFFBEB"><b>Background</b>#FFFBEB</div>
+  <div style="background:#FEF3C7"><b>Surface</b>#FEF3C7</div>
+  <div class="dark" style="background:#451A03"><b>Text</b>#451A03</div>
+  <div class="dark" style="background:#92400E"><b>Text secondary</b>#92400E</div>
+  <div style="background:#10B981"><b>Accent</b>#10B981</div>
+  <div style="background:#FFFBEB;border-left:28px solid #059669"><b>Accent hover</b>#059669</div>
+</div>
+<p>No words stand on the hover colour: neither the dark nor the pale text reaches 4.5 : 1 there.</p></section>
+
+<section aria-labelledby="b"><h2 id="b">Typography</h2>
+<div class="spec"><small>Display: Space Grotesk, 700, clamp(2rem, 5vw, 3.5rem)</small><p class="display">The quick brown fox jumps over the lazy dog</p></div>
+<div class="spec"><small>Body: DM Sans, 400, 1rem/1.6</small><p>The quick brown fox jumps over the lazy dog. It does so every Friday, and nobody has to remind it.</p></div>
+<div class="spec"><small>Mono: JetBrains Mono, 400, 0.875rem</small><p class="mono">The quick brown fox jumps over the lazy dog</p></div></section>
+
+<section aria-labelledby="c"><h2 id="c">Spacing</h2>
+<div class="bar"><i style="width:72px"></i><small>Section spacing: 72px</small></div>
+<div class="bar"><i style="width:40px"></i><small>Content padding, left and right: 40px</small></div>
+<div class="bar"><i style="width:24px"></i><small>Content padding, top and bottom: 24px</small></div></section>
+
+<section aria-labelledby="d"><h2 id="d">Components</h2>
+<div class="parts">
+  <button class="btn" type="button">Remind me</button>
+  <div class="card"><h3>Every Friday</h3><p>Call Anna. The time is still open.</p></div>
+  <div><label for="t">What time?</label><input id="t" type="text" placeholder="at 9:00" autocomplete="off"></div>
+</div></section>
+</main>
+</body>
+</html>

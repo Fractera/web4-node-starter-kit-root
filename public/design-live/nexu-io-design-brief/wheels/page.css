@@ -1,0 +1,210 @@
+/* The values of DESIGN.md. --v is one unit of a drum: 1/1440 of a wide window, 1/390 of a phone. */
+@font-face{font-family:"Space Grotesk";src:url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{
+  --text:"DM Sans","DM Sans Fallback","DM Sans Fallback Roboto",system-ui,sans-serif;
+  --head:"Space Grotesk","Space Grotesk Fallback","Space Grotesk Fallback Roboto",system-ui,sans-serif;
+  --ground:#FFFBEB;--surface:#FEF3C7;--ink:#451A03;--brown:#92400E;--accent:#10B981;--deep:#059669;
+  --space:72px;--pad:40px;--v:calc(100vw / 1440);--x:calc(var(--v) * 16);--thick:calc(var(--v) * 5);
+}
+*{box-sizing:border-box}
+html{background:var(--ground);font-size:112.5%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,table{margin:0;padding:0}
+ol{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04}
+h3{font-size:1.5rem;line-height:1.18;letter-spacing:-.02em}
+p{text-wrap:pretty}
+b{font-weight:700}
+.nb{white-space:nowrap}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:3px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--ink);font:700 1rem/1.2 var(--text);text-decoration:none;cursor:pointer}
+.btn.quiet{background:none;border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.skip{position:absolute;left:12px;top:-90px;z-index:9;background:var(--ground)!important}
+.skip:focus{top:12px}
+
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad) 0}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 1.1rem/1 var(--head);text-decoration:none}
+.mark img{border-radius:6px}
+.top nav{display:flex;gap:30px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px}
+.top nav a.far{text-decoration-color:transparent}
+
+/* wheels */
+.drum{display:block;width:calc(var(--v) * var(--w));height:auto;overflow:visible}
+.drum.p{display:none}
+.drum text{font-family:var(--head);text-anchor:middle;fill:var(--surface)}
+.b,.n,.mk{fill:var(--ink)}
+.day .b,.open .b,.noon .mk,.open .mk{fill:var(--brown)}
+.under{fill:var(--deep)}
+.ln{fill:var(--accent)}
+.open .ln{fill:var(--surface)}
+.open .wait{display:none}
+.day .ln{stroke:var(--ink);stroke-width:4;paint-order:stroke}
+/* the line opens round the tail of a letter */
+.on{fill:var(--ground);stroke:var(--ink);stroke-width:.13em;stroke-linejoin:round;paint-order:stroke}
+.open .on,.noon .on{stroke:var(--brown)}
+
+/* sections: one long line at the left, 72 px between them */
+main{position:relative;isolation:isolate}
+section{position:relative;padding-bottom:var(--space)}
+section::before{content:"";position:absolute;z-index:-1;left:var(--x);width:var(--thick);top:0;bottom:0;background:var(--deep)}
+.text{padding:0 var(--pad) 28px}
+.text h2{max-width:1200px}
+.text p{max-width:42rem;margin-top:14px}
+.text .acts{margin-top:22px;max-width:none}
+.cap{font-size:.95rem}
+.cap.wide{padding:20px var(--pad) 0;max-width:52rem}
+.pad{padding:26px var(--pad) 0}
+
+/* first screen */
+.hero{padding-top:72px}
+.hero::before{top:auto;height:var(--space);bottom:0}
+.hero .say{padding:0 var(--pad)}
+h1{font-size:min(7.1vw,12vh);line-height:.96;letter-spacing:-.045em}
+h1 .as{display:inline}
+h1 .ai::after{content:"";display:block}
+.lead{font-size:1.25rem;line-height:1.4;margin:calc(14px + .5vw) 0 16px}
+.facts{font-size:.95rem;margin:14px 0 0}
+.scene{position:relative;margin-top:26px}
+.ctl{position:absolute;right:var(--pad);bottom:calc(100% + 20px);width:22vw;min-width:270px}
+.ctl p{font-weight:700;line-height:1.35}
+.ctl .acts{margin-top:12px}
+.ctl .btn{padding:10px 16px;flex:1 1 118px}
+html:not(.js) .ctl .acts{display:none}
+#done{display:grid;gap:10px;justify-items:start}
+#done p{font-weight:500;font-size:.95rem;outline:0}
+#done .btn{min-height:44px;flex:none}
+
+/* six jobs: rows of unequal length */
+.six{display:grid;gap:26px}
+.six li{display:grid;grid-template-columns:auto 1fr;align-items:center}
+.six li>div{padding:0 var(--pad) 0 34px;max-width:32rem}
+.six h3{font-size:1.4rem}
+.six p{margin-top:6px}
+
+/* text over and under the line, the drum on it */
+.cross{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:36px}
+.cross .drum{grid-column:2;grid-row:1/3}
+.cross .over{align-self:end;padding:0 0 26px var(--pad)}
+.cross .over p{margin-top:14px;max-width:32rem}
+.cross .below{padding:26px 0 0 var(--pad);max-width:36rem}
+.cross{grid-template-rows:var(--up) auto}
+#memory{--up:calc(var(--v) * 347)}
+.low{--up:calc(var(--v) * 137)}
+#memory .below{font-size:1.25rem;line-height:1.45}
+.low .over h3{font-size:clamp(1.5rem,2.9vw,2.4rem)}
+#home{padding-bottom:36px}#telegram{padding-bottom:30px}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:36px var(--pad) 0;max-width:calc(1200px + var(--pad))}
+.three p{margin-top:6px}
+.under3{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0 0 calc(var(--v) * 34)}
+.under3 li{padding:0 28px 0 16px;max-width:26rem}
+
+/* quiet: the table and the questions */
+.card{margin:0 var(--pad);max-width:1200px;background:var(--surface);border-radius:12px;padding:10px 32px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:16px 24px 16px 0;vertical-align:top;font-weight:400}
+thead th,tbody th{font-weight:700}
+tbody tr{border-top:1px solid var(--brown)}
+tbody th{width:20%}
+tbody td:nth-child(2){font-weight:700;width:44%}
+#faq{display:grid;grid-template-columns:5fr 9fr;padding-left:var(--pad);padding-right:var(--pad)}
+.qa{max-width:760px}
+details{border-bottom:1px solid var(--brown)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:12px 0;font:700 1.15rem/1.3 var(--head);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 6px 0 0;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-top:8px}
+details p{padding:0 48px 20px 0}
+
+/* the page's own brief */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:12px 0 30px calc(var(--v) * 34);font-size:.9rem;line-height:1.4}
+.keys li{padding:0 18px 0 14px}
+.keys b{display:block;font-family:var(--head);font-size:1.05rem}
+#open{padding-bottom:42px}
+
+/* the end */
+#last::before{bottom:auto;height:20px}
+.stage{position:relative}
+.go{position:absolute;left:var(--gx);top:var(--gy);transform:translate(-50%,-50%);padding:.16em .42em .2em;font:700 calc(var(--v) * 80)/1 var(--head);letter-spacing:-.02em;white-space:nowrap}
+.go:focus-visible{outline-color:var(--ground)}
+#last h2{padding:44px var(--pad) 0;font-size:min(7.1vw,12vh);line-height:.98;letter-spacing:-.045em}
+
+@media (max-width:1099.98px){.lead{max-width:600px}}
+/* narrower than 992: the drums turn and become bands */
+@media (max-width:62rem){
+  :root{--v:calc(100vw / 390);--thick:calc(var(--v) * 5);--stub:calc(var(--v) * 14 + 12px)}
+  .drum.d{display:none}.drum.p{display:block;width:100vw}
+  section::before{left:calc(50% - var(--thick) / 2);top:auto;bottom:14px;height:calc(var(--space) - 28px)}
+  .hero{padding-top:84px}
+  .hero::before{bottom:14px;height:calc(var(--space) - 28px)}
+  h1{font-size:12.4vw}
+  h1 span{display:inline}h1 .ai::after{display:none}
+  .ctl{position:static;width:auto;padding:var(--stub) var(--pad) 0}
+  .six{gap:44px}
+  .six li{display:block}
+  .six li>div{padding:var(--stub) var(--pad) 0;max-width:none}
+  .cross{display:block}
+  .cross .over{padding:0 var(--pad) var(--stub)}
+  .cross .below{padding:var(--stub) var(--pad) 0}
+  #home,#telegram,#open{padding-bottom:var(--space)}
+  .text{padding-bottom:var(--stub)}
+  .cap.wide{padding-top:var(--stub)}
+  .scene{margin-top:26px}
+  #last h2{padding-top:var(--stub)}
+  .under3{padding:var(--stub) var(--pad) 0;gap:24px}
+  .under3 li{padding:0}
+  #faq{display:block}#faq h2{margin-bottom:14px}
+  .qa{max-width:none}
+  .keys{grid-template-columns:repeat(2,1fr);gap:14px 0;padding:var(--stub) var(--pad) 40px}
+  .keys li{padding:0 14px 0 0}
+  #last::before{display:none}
+  .go{left:var(--px);top:var(--py);font-size:calc(var(--v) * 27)}
+  #last h2{font-size:12.4vw}
+}
+@media (max-width:699.98px){
+  :root{--pad:clamp(18px,5.128vw,20px)}
+  html{font-size:106.25%}
+  .top{padding-top:12px}.top nav a.far{display:none}
+  .hero{padding-top:74px}
+  .lead{font-size:1.1rem;margin:12px 0 14px}
+  .hero .acts .btn{flex:1 1 150px;padding:10px 8px;white-space:nowrap}
+  .facts{font-size:.9rem;line-height:1.45}
+  .three,.under3{grid-template-columns:1fr;gap:24px}
+  #steps .btn{width:100%}
+  .card{padding:4px 16px}
+  table,tbody,tr,td,tbody th{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{padding:14px 0}tbody tr:first-child{border-top:0}
+  tbody th,tbody td{padding:2px 0;width:auto!important}
+  tbody th{font-size:1.1rem;margin-bottom:4px}
+  tbody td{display:grid;grid-template-columns:92px 1fr;gap:10px}
+  tbody td::before{font-weight:400}
+  tbody td:nth-child(2)::before{content:"Fractera"}
+  tbody td:nth-child(3)::before{content:"Hosted"}
+  details p{padding-right:0}
+}
+/* the first two buttons stay in one row: less padding first, and under 360 px two lines in each */
+@media (max-width:389.98px){
+  .hero .say .acts{gap:8px}
+  .hero .say .acts .btn{flex:1 1 auto;padding:10px 5px}
+}
+@media (max-width:359.98px){
+  .hero .say .acts{gap:12px;flex-wrap:nowrap}
+  .hero .say .acts .btn{flex:1 1 0;min-width:0;padding:6px 8px;white-space:normal;text-align:center}
+}
+@media (hover:hover){
+  .btn:hover{border-color:var(--ink)}
+  .btn.quiet:hover{background:var(--ink);color:var(--ground)}
+  .top nav a.far:hover{text-decoration-color:currentColor}
+}
+/* a wheel turns only after a hand has asked for it, and only on a computer: the script asks this same question */
+@media (max-width:68rem),(hover:none){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

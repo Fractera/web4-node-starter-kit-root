@@ -1,0 +1,251 @@
+{
+  "title": "Design Brief — design skill by nexu-io",
+  "description": "Design Brief from Open Design turns a vague request into eight fixed design choices, writes DESIGN.md and a preview, and reports every default it took.",
+  "keywords": "design-brief, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "\"Make it look professional\" means something different to everyone who says it. Design Brief, a skill from the nexu-io Open Design project, turns a request like that into eight exact choices, writes them down, and tells you which ones it made for you.",
+      "bid": "k3qzm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Design Brief skill is",
+      "bid": "w7d2a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A step before any layout",
+      "bid": "n4f8s"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill builds no website. It settles the look first and puts the decisions on paper, so that whoever draws the page afterwards starts from the same answers. The whole thing is one file of 259 lines, with no scripts and no reference folders, under the Apache-2.0 licence. You call it with words such as \"design brief\", \"create a design brief\", \"ilang brief\" or \"structured brief\".",
+      "bid": "p9c1v"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Not the same as its two neighbours",
+      "bid": "h2m6x"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same repository holds two other skills with previews on this site. [Frontend Design](/open-design-frontend-design/) asks for a strong visual direction and builds working interface code, and the [dithered preview](/open-design-dithered/) shows one ready look. Design Brief builds no page. It decides the choices and records them.",
+      "bid": "r5t0j"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "e8y3b"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What you give it",
+      "bid": "u1k9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can write a structured brief of keys and values in a format the skill calls I-Lang, or just plain English. A table of phrases translates the plain version: \"dark mode\" becomes the palette monochrome_dark, and \"clean\" becomes the mood professional_minimal. Where a phrase could mean two things, the first value is the default, and the agent takes the other only when your context clearly favours it.",
+      "bid": "a6z4n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Eight choices from a closed list",
+      "bid": "q0w7f"
+    },
+    {
+      "kind": "text-p",
+      "text": "The eight dimensions are palette, accent, typography, display font, layout, mood, density and exclude. The authors say they drew them from a study of 71 design systems in Open Design, and added mood and density because those two cause ambiguity most often. The values are a closed list. If you ask for something outside it, the agent asks you, offers the values it knows and does not guess. A table then gives each palette four hex colours, each accent two, each body font a size and a line height, and each density two distances.",
+      "bid": "j2v5c"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Defaults, and the report about them",
+      "bid": "s8b1g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Anything you leave open is filled by a rule. The palette follows the mood, the accent follows the palette and the display font follows the mood. Typography is always inter, layout always single_column, mood always professional_minimal, density always balanced and exclude always none. At the end the agent lists every dimension nobody specified, the default it took and the rule that chose it. For the preview on this page, density came out balanced and exclude none.",
+      "bid": "c4n8h"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two files at the end",
+      "bid": "l9x2p"
+    },
+    {
+      "kind": "text-p",
+      "text": "You get DESIGN.md, with nine sections whose colours and sizes come from the table alone, and brief-preview.html with colour swatches, type specimens, a spacing ruler and two or three working components. If a DESIGN.md already exists, the agent asks before overwriting it.",
+      "bid": "d7m3t"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "f1r6k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good when the request is vague",
+      "bid": "z3h9w"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits a person who knows the feeling they want but not the hex codes, and a team that wants one written answer before design work begins. Because every value comes from a list, two people can read the result and mean the same thing by it. The written file also gives you something to argue with: change one value and you know what you changed.",
+      "bid": "v5s0e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Less good for an unusual look",
+      "bid": "g6p4y"
+    },
+    {
+      "kind": "text-p",
+      "text": "The closed list also sets the limit. If your idea needs a colour, font or layout outside it, the skill stops to ask you. Someone who wants the agent to invent a striking direction will get more from a skill that designs freely. Design Brief also leaves animation timing, behaviour on small screens and accessibility contrast to other skills, so you should check those yourself.",
+      "bid": "m8a2q"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to have ready",
+      "bid": "x0c7u"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring a sentence about the mood and anything you already know you do not want. You can leave the rest open, because the defaults will fill it, and the closing report tells you where they did. Read that report before you accept the result. If a default is wrong for you, name your own value and run it again.",
+      "bid": "b2j5z"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "y4e1r"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "t9g3l"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "o6d8i"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "i3w0m"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design.",
+      "bid": "h7q2v"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "n1b9x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Gaps between its own tables",
+      "bid": "p4k6a"
+    },
+    {
+      "kind": "text-p",
+      "text": "We counted them in the skill file. The phrase table offers jetbrains_mono and playfair as body fonts, but the token table has no line for either, and by the skill's own rule a value without a line is not valid. It also turns \"mobile first\" into responsive=mobile_first, which is not one of the eight dimensions. The dimensions layout, mood and exclude have no tokens at all, eleven values between them: mood works through rules in the text, and what a layout looks like is left to whoever draws. The accent slate has the opposite problem, with tokens but no place in the list of dimensions.",
+      "bid": "w2f5n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "White text on the accents",
+      "bid": "r8t3c"
+    },
+    {
+      "kind": "text-p",
+      "text": "We measured white text on each accent against the usual 4.5 to 1. Only slate passes, at 4.76. Coral gives 2.80, electric blue 3.68, emerald 2.54 and muted sage 2.61. Electric blue does reach 5.17 on its darker hover colour. The text colours of its four palettes read well, the lowest pair being 4.55 to 1. So check any button that carries white words before you ship it.",
+      "bid": "e5h1s"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "a9u4d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "s3y7g"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nexu-io/open-design@design-brief`"
+        ],
+        [
+          "Source",
+          "[the skill folder](https://github.com/nexu-io/open-design/tree/main/skills/design-brief)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Repository stars",
+          "113,488 on 25 December 2026"
+        ],
+        [
+          "Skill last changed",
+          "18 August 2026"
+        ]
+      ],
+      "bid": "k0z2f"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "q7n5j"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page below was built from a brief of earth_tones, emerald, dm_sans, clash_display, an asymmetric layout and a professional_minimal mood. It shows a row of letter wheels with one green line through them, and what stands on the line reads as a sentence. On the first screen, press At 9:00 or At 18:00 and the last wheel turns to that time; Undo takes it back. It leaves the skill in two places: Space Grotesk stands in for Clash Display, whose licence does not allow giving the font away through a public repository, and the largest headlines and the full-width wheels go past the skill's 3.5rem and 1200px.",
+      "bid": "d1v8b"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design Brief",
+      "page": "/design-live/nexu-io-design-brief/index.html",
+      "shot": "/design-live/nexu-io-design-brief/desktop.png",
+      "bid": "y8d8h"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the nexu-io Design Brief skill?",
+          "a": "A skill from the Open Design project that turns a structured brief or a plain English request into eight design choices, then writes a DESIGN.md and a preview page."
+        },
+        {
+          "q": "Do I have to write in its special format?",
+          "a": "No. Plain English works. The skill translates common phrases into its keys and values with a table."
+        },
+        {
+          "q": "What happens if I leave something out?",
+          "a": "A rule fills it, and the agent lists every default it took and the rule that chose it at the end."
+        },
+        {
+          "q": "Can I ask for a colour or font that is not on the list?",
+          "a": "The agent will not guess. It asks you and offers the values it knows."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is open source under the Apache-2.0 licence. In the Fractera design studio the skills are free, and each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "m4c9r"
+    }
+  ]
+}

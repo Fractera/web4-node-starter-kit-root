@@ -1,0 +1,10 @@
+{
+  "palette": ["navy_and_white", "earth_tones", "monochrome_dark", "light_clean"],
+  "accent": ["coral", "electric_blue", "emerald", "muted_sage", "slate"],
+  "typography": ["inter", "system_ui", "dm_sans", "georgia"],
+  "display": ["space_grotesk", "clash_display", "same_as_body", "playfair"],
+  "layout": ["single_column", "two_column", "asymmetric"],
+  "mood": ["professional_minimal", "playful", "brutalist", "editorial"],
+  "density": ["compact", "balanced", "spacious"],
+  "exclude": ["animations", "gradients", "stock_photos", "carousel", "none"]
+}

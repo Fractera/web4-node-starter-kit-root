@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets things ready, asks about what is still open, and all of it belongs to you.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*css*/</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip btn quiet" href="#jobs">Skip to the six jobs</a>
+
+<header class="top">
+  <a class="mark" href="https://fractera.ai"><img src="../assets/fractera-mark.webp" alt="Fractera | Your personal AI assistant in Telegram" width="36" height="36" data-eager><span>Fractera</span></a>
+  <nav aria-label="Page">
+    <a class="far" href="#home">Your data</a>
+    <a class="far" href="#faq">Questions</a>
+    <a class="far" href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    <a href="https://fractera.ai">Get Fractera</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="say">
+    <h1 id="t-hero"><span>Your personal</span> <span class="ai">AI</span> <span class="as">assistant</span> <span>in Telegram</span></h1>
+    <p class="lead">Fractera runs AI agents privately, on your own computer or server.</p>
+    <div class="acts"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn quiet" href="#jobs">See how it works</a></div>
+    <p class="facts">Open source · Your data stays yours · Works with your Claude subscription · Free</p>
+  </div>
+  <div class="scene" id="scene" data-scene role="group" aria-label="A reminder on four letter wheels. The last wheel waits for you">
+    {{drum hero}}
+    <div class="ctl">
+      <p id="q">One wheel is still open. What time?</p>
+      <div class="acts" id="ask"><button class="btn quiet" type="button" data-to="3">At 9:00</button><button class="btn quiet" type="button" data-to="4">At 18:00</button></div>
+      <div id="done" hidden><p id="then" role="status" tabindex="-1"></p><button class="btn quiet" id="undo" type="button">Undo</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <div class="text">
+    <h2 id="t-jobs">What it does</h2>
+    <p class="cap">Every row is something you could send. The lighter wheel is a place you left open.</p>
+  </div>
+  <ol class="six">
+    <li>{{drum place}}<div><h3>Reminds you at the right time and place</h3><p>Open the app close by, and the stamps are there.</p></div></li>
+    <li>{{drum shop}}<div><h3>Builds sites and shops on your domain</h3><p>It asks about delivery before it draws the page.</p></div></li>
+    <li>{{drum todo}}<div><h3>Runs your projects and <span class="nb">to-dos</span></h3><p>Every topic keeps a list of its own, so the paint doesn’t land among the launch tasks.</p></div></li>
+    <li>{{drum book}}<div><h3>Turns books into courses</h3><p>Send the book. Ten lessons come back.</p></div></li>
+    <li>{{drum post}}<div><h3>Writes posts, tracks competitors, crunches data</h3><p>You read the draft and the figures. Then you decide.</p></div></li>
+    <li>{{drum basket}}<div><h3>Shops for you, and you press the pay button</h3><p>The basket is full when you look. Its last wheel never turns by itself.</p></div></li>
+  </ol>
+</section>
+
+<section id="memory" class="cross" aria-labelledby="t-memory">
+  <div class="over">
+    <h2 id="t-memory">Smart memory.</h2>
+    <p>Fractera comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. You see what it remembers, with the date and the source.</p>
+  </div>
+  {{drum memory}}
+  <p class="below">“Which tiles did we like for the hall?” The small sea-blue ones. You said so on 14 March, in a voice note.</p>
+</section>
+
+<section id="home" aria-labelledby="t-home">
+  <div class="text">
+    <h2 id="t-home">Your assistant lives with you.</h2>
+    <p>Most AI assistants run in their company’s cloud. Fractera runs on yours: your home computer, or a server you rent.</p>
+  </div>
+  {{drum where}}
+</section>
+
+<section id="telegram" class="cross low" aria-labelledby="t-telegram">
+  <div class="over"><h3 id="t-telegram">Lives in Telegram.</h3></div>
+  {{drum telegram}}
+  <p class="below">Text it or send a voice note. Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it. Files, tasks and notes are one tap away.</p>
+</section>
+
+<section id="data" class="cross low" aria-labelledby="t-data">
+  <div class="over"><h3 id="t-data">Your data stays yours.</h3></div>
+  {{drum claude}}
+  <p class="below">Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server. AI accounts and passwords stay with you.</p>
+</section>
+
+<section id="hours" aria-labelledby="t-hours">
+  <div class="text">
+    <h2 id="t-hours">Your best ideas don’t keep office hours.</h2>
+    <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. Fractera is built for that rhythm, so you can switch in a second and never lose the thread.</p>
+  </div>
+  {{drum hours}}
+  <p class="cap wide">You send it from bed at 23:40. The darker half of the wheel is the night. A home computer works while it is on; a rented server works day and night.</p>
+  <div class="three">
+    <div><h3>Think anywhere.</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+    <div><h3>Switch without friction.</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+    <div><h3>Carry less in your head.</h3><p>It remembers, so you can focus on creating.</p></div>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <div class="text"><h2 id="t-steps">Ready in 3 steps.</h2></div>
+  {{drum steps}}
+  <ol class="under3">
+    <li><p><b>1. Install.</b> Give Claude on your computer or server one link. It sets Fractera up.</p></li>
+    <li><p><b>2. Connect your AI.</b> Your Claude subscription, Pro or higher.</p></li>
+    <li><p><b>3. Chat in Telegram.</b> That’s it.</p></li>
+  </ol>
+  <p class="acts pad"><a class="btn" href="https://fractera.ai">Get the link</a></p>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <div class="text">
+    <h2 id="t-asks">Knows you. Acts for you.</h2>
+    <p>It learns your habits, people and priorities, and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p>
+  </div>
+  {{drum asks}}
+  <p class="cap wide">Nothing is paid, posted or sent without your yes.</p>
+</section>
+
+<section id="versus" aria-labelledby="t-versus">
+  <div class="text"><h2 id="t-versus">Why not a hosted assistant?</h2></div>
+  <div class="card">
+  <table aria-labelledby="t-versus">
+    <thead><tr><td></td><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by the kind of task</td><td>What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td>Free, on your own Claude subscription</td><td>Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+      <tr><th scope="row">Access</th><td>Install today</td><td>An account with the company</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">FAQ</h2>
+  <div class="qa">
+    <details open><summary>Do I need a server?</summary><p>No. A home computer works. Rent a server if you want it awake day and night.</p></details>
+    <details><summary>Do I need to code?</summary><p>No. You give Claude one link to install it. After that you just talk in Telegram.</p></details>
+    <details><summary>Which AI does it use?</summary><p>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus take different kinds of task.</p></details>
+    <details><summary>What computer do I need?</summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+    <details><summary>Can my team use it?</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. You pay for your Claude subscription, and for a server if you rent one.</p></details>
+    <details><summary>What does Telegram see?</summary><p>What you send in the chat. Your files and memory are stored on your computer, and Claude receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <div class="text">
+    <h2 id="t-open">Open code.</h2>
+    <p>Anyone can check what it does. Fractera is free, and you can change your own copy. This page is open too: it began as a wish with eight places. We set six of them. The two lighter ones were left open, and a rule turned them.</p>
+    <p class="acts"><a class="btn quiet" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn quiet" href="BRIEF.md">Read the brief</a><a class="btn quiet" href="DESIGN.md">Read the design</a></p>
+  </div>
+  {{drum brief-1}}
+  {{drum brief-2}}
+</section>
+
+<section id="last" aria-labelledby="t-last">
+  <div class="stage">
+    {{drum last}}
+    <a class="btn go" href="https://fractera.ai">Get Fractera free</a>
+  </div>
+  <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+</section>
+</main>
+<script>/*js*/</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+{
+  "title": "Creative Director — design skill by nexu-io",
+  "description": "Creative Director from Open Design has an agent find one insight, try many ideas, score them and drop the weak ones before anyone draws.",
+  "keywords": "creative-director, nexu-io/open-design, design skill, AI agent skill, Claude Code skill, creative brief, campaign ideas",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "An agent asked for a page will often draw the first thing that comes to mind. Creative Director makes it stop and think first: find what the audience really wants, try several ideas, score them and throw most of them away.",
+      "bid": "mh276"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Creative Director skill is",
+      "bid": "mhy7x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A short entry and a full skill behind it",
+      "bid": "k7d2m"
+    },
+    {
+      "kind": "text-p",
+      "text": "The entry in the nexu-io Open Design repository is one file of 68 lines. It adds a way of working for design tasks inside Open Design: say what good-looking means before changing anything, look at the page as it is, search the available resources, sort them into stages, offer a small choice when the aim is unclear, and say which tool is missing. The phases, methods and scoring are not in it. It sends the agent to the full skill by its author, Serge Shima, and tells the agent to install that. The full skill is published under the CC BY 4.0 licence, which asks you to name the author when you use, copy or adapt it.",
+      "bid": "imm7v"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from two neighbours",
+      "bid": "r3w9p"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same repository holds [Frontend Design](/en/design/nexu-io-frontend-design-skill), which asks for a strong visual direction and builds working interface code ([see its preview](/design-live/open-design-frontend-design/index.html)). Creative Director builds nothing: it finds, scores and drops ideas before anyone draws. [Design Brief](/en/design/nexu-io-design-brief-skill) is the other neighbour ([preview](/design-live/nexu-io-design-brief/index.html)). It fixes eight design choices and writes them down, while this skill looks for the idea those choices should serve.",
+      "bid": "x6q2l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "lhjst"
+    },
+    {
+      "kind": "text-h3",
+      "text": "First the brief, then the insight",
+      "bid": "b5n1c"
+    },
+    {
+      "kind": "text-p",
+      "text": "It starts by collecting the product, the audience, the aim, the limits, the rivals and the level of idea you need, on a scale of seven that runs from a business idea down to a single execution. If something is missing, it asks three to five exact questions. Before any idea it writes one insight in a fixed sentence: this audience wants something, something else stands in the way, and here is why.",
+      "bid": "v8h4t"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Ideas by method",
+      "bid": "g2s7f"
+    },
+    {
+      "kind": "text-p",
+      "text": "It then takes three methods from different categories and produces 8 to 12 ideas. The first three are marked as a warm-up, because the obvious ones tend to come first. The catalogue has 20 methods, among them SIT, SCAMPER, TRIZ, bisociation, synectics, reverse brainstorming and Provocation PO. The full skill also carries a library of past campaigns, 571 cards in its folder, which three small scripts maintain. Its instructions speak of 569.",
+      "bid": "n4j6y"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Scores that try not to flatter",
+      "bid": "c9a3e"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each idea answers eight pass-or-fail questions and then gets six weighted marks: originality, strategic fit, emotional response, feasibility, scalability and simplicity. A second scale asks what the idea means to people. Rules hold the marks down: ten ideas should average 5 to 6, an idea that still works with a rival's name on it gets no more than 5 for originality, and a common pattern is capped at 7. The best three are improved with another method. The skill keeps going until an idea reaches 9.0 with at least 7 on the human scale, or for five rounds, or until two rounds in a row change almost nothing. You receive the brief, the insight, three scored ideas, the list of what was dropped and a recommendation.",
+      "bid": "t1k8w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "ijx49"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Ideas and critique",
+      "bid": "p6e2r"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits a person who needs a campaign concept, one big idea, an honest critique of work that already exists, or a sharper reading of their customers. It also covers activations, stunts and useful things that are not advertising. It is the wrong tool for media planning, production budgets, logos and brand identity, final copy or collecting market data. If you already know what the page should say and only need it built, a skill that draws will serve you better.",
+      "bid": "h3z5q"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to have ready",
+      "bid": "w4m9d"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the product, who it is for, what you want them to do, the limits you cannot break and the names of rivals. Say how big an idea you want, because a new business and a single page call for different answers. Expect questions when you leave gaps, and expect to read through ideas that are rejected. The list of dropped ones is useful: it shows why an idea you might have liked did not survive, and you can disagree with that reason.",
+      "bid": "s7f1b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "y2c8n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "j5r4k"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "d9t6v"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "q8b3x"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design.",
+      "bid": "e1g7h"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "a6u2s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It grades its own ideas",
+      "bid": "z4p8j"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill asks for four judges, a creative director, a strategist, a customer and a jury, and all four are played by the same model that had the ideas. In our run no real person reacted to anything. The winning idea scored 6.55, then 7.00 after one round of improvement, and 6 on the human scale. The skill says an idea below 7 on that scale should not be presented. We did not raise the number towards the nine it asks for, and we show the score on the page. Treat that number as the agent's opinion of its own ideas, and make the decision yourself.",
+      "bid": "f2v5m"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules that pull apart",
+      "bid": "u9n3a"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its own limits make nine almost unreachable. With originality capped at 7, a ten in every other mark gives 9.25; capped at 6, it gives 9.00. Two instructions about the next round also disagree: one keeps two of the three methods, the other forbids using a method twice in a row. So read the final score as a comparison between the ideas in one run.",
+      "bid": "m5y7d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "o3k6t"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "i8d1q"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nexu-io/open-design@creative-director`"
+        ],
+        [
+          "Entry",
+          "[the skill folder in Open Design](https://github.com/nexu-io/open-design/tree/main/skills/creative-director), Apache-2.0"
+        ],
+        [
+          "Full skill",
+          "[smixs/creative-director-skill](https://github.com/smixs/creative-director-skill) by Serge Shima, CC BY 4.0"
+        ],
+        [
+          "Open Design stars",
+          "113,496 on 25 December 2026, for the whole repository"
+        ],
+        [
+          "Full skill stars",
+          "367 on 25 December 2026"
+        ],
+        [
+          "Entry last changed",
+          "18 August 2026"
+        ]
+      ],
+      "bid": "jj6tb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "l7w4f"
+    },
+    {
+      "kind": "text-p",
+      "text": "We ran the full skill by its phases on the brief of our own landing page: one insight, then 11 ideas by SIT, bisociation and Provocation PO, then one round with SCAMPER. The idea on the page is a stage curtain: everything is ready behind it, and it goes up when one person says yes. The curtain was given to us with the task and scored together with the others; the scoring did not find it. We looked through the names in the library's group of design ideas and searched the whole library for a curtain, and no campaign or brand from it appears on the page. On the first screen, press Yes and the curtain rises on a shop's new opening hours; Undo lowers it. On a computer, the curtains over the six jobs also rise when the mouse moves onto them.",
+      "bid": "h2x9c"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Creative Director",
+      "page": "/design-live/open-design-creative-director/index.html",
+      "shot": "/design-live/open-design-creative-director/desktop.png",
+      "bid": "lbw8p"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the nexu-io Creative Director skill?",
+          "a": "A short entry in the Open Design repository that leads the agent to Serge Shima's Creative Director Skill, which finds an insight, produces ideas, scores them and recommends one."
+        },
+        {
+          "q": "Does it design my website?",
+          "a": "No. It works out the idea and tests it. Drawing and building the page are a separate step."
+        },
+        {
+          "q": "How many ideas will I see?",
+          "a": "It produces 8 to 12 and presents three with their scores, together with what was dropped."
+        },
+        {
+          "q": "Can I trust the scores?",
+          "a": "Use them to compare ideas within one run. The same model that wrote the ideas judges them, so test the winner on real people."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The entry is Apache-2.0 and the full skill is CC BY 4.0, which asks you to credit its author. In the Fractera design studio the skills are free, and each test page is built by the element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "m4c9r"
+    }
+  ]
+}

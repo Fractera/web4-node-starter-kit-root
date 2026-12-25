@@ -1,0 +1,22 @@
+{
+  "weights": { "Originality": 0.25, "Strategic fit": 0.2, "Emotional response": 0.2, "Feasibility": 0.15, "Scalability": 0.1, "Simplicity": 0.1 },
+  "chosen": "The curtain",
+  "ideas": [
+    { "name": "The unsent message", "method": "SIT, subtraction", "warmup": true, "one": "Every message on the page is written to the last full stop, and the send button is missing.", "score": [4, 7, 5, 9, 5, 9], "human": 5, "killed": "Any messenger could run it tomorrow. It shows a text and nothing else, while half of the jobs are not texts." },
+    { "name": "The page is a chat list", "method": "SIT, task unification", "warmup": true, "one": "The list of chats does the work of the page: every benefit is one unread chat.", "score": [3, 6, 4, 9, 6, 8], "human": 4, "killed": "The first thing nine teams of ten would draw. It shows where the assistant lives and not that it waits." },
+    { "name": "The later, the fuller", "method": "SIT, attribute dependency", "warmup": true, "one": "The further down you read, the later the hour and the fuller the desk.", "score": [5, 5, 5, 7, 4, 6], "human": 5, "killed": "It sells night work. A home computer that is off at night does not do any, so the idea leans on a promise with a footnote." },
+    { "name": "The yes is cut out", "method": "SIT, division", "one": "Every sentence is finished except for one hole in the shape of a word, and the word is yours.", "score": [6, 6, 5, 9, 6, 8], "human": 5, "killed": "Second after one round. It says who decides and never shows what was prepared, so there is nothing to look at behind the hole." },
+    { "name": "The curtain", "method": "Bisociation, a stage", "one": "Everything is set in the dark, and it goes up when one person says so.", "score": [5, 7, 6, 8, 7, 8], "human": 5 },
+    { "name": "The pass", "method": "Bisociation, a restaurant kitchen", "one": "Finished plates stand on the counter until you ring the bell.", "score": [5, 7, 6, 7, 6, 8], "human": 5, "killed": "Third after one round. A plate that waits gets cold; prepared work does not. The picture says «hurry», the product says «when you like»." },
+    { "name": "Holding short", "method": "Bisociation, an airfield", "one": "A loaded plane stands at the line and waits for your clearance.", "score": [4, 6, 5, 6, 6, 7], "human": 4, "killed": "It makes a shopping list feel like a flight. People who don't want to code don't want a control tower either." },
+    { "name": "All signed but one line", "method": "Bisociation, a notary", "one": "Every page of the document is stamped, and the last line is empty.", "score": [5, 6, 3, 8, 4, 7], "human": 4, "killed": "Correct and cold. Nobody looks forward to a notary." },
+    { "name": "The page that refuses", "method": "Provocation PO: the assistant is forbidden to act", "one": "Nothing on the page works until you say yes to it, not even the next section.", "score": [6, 3, 5, 6, 3, 6], "human": 4, "killed": "Fails the first axis: a visitor who presses nothing never reads what Fractera is." },
+    { "name": "Sorry, it is finished", "method": "Provocation PO: the assistant apologises for its work", "one": "Every morning a note on the doormat says sorry for having got it all ready.", "score": [6, 5, 7, 7, 6, 6], "human": 6, "killed": "The warmest of the lot. The joke needs the assistant to have a character, and the facts on this page need a straight voice." },
+    { "name": "Almost nothing", "method": "Provocation PO: the product hides from its buyer", "one": "The page is empty but for a narrow strip along its lower edge, where everything goes on.", "score": [6, 4, 5, 8, 3, 7], "human": 4, "killed": "Too little room for ten sections of plain facts. Its strip went into the curtain as the gap under the hem." }
+  ],
+  "refined": [
+    { "name": "The curtain", "with": "SCAMPER, combine and substitute", "move": "The theatre was swapped for your own home. The stage stands in a room with two doors, the curtain has a gap you can look under, and it goes up over a shop page, a cart, a tent.", "score": [6, 8, 6, 8, 7, 8], "human": 6 },
+    { "name": "The yes is cut out", "with": "SCAMPER, magnify", "move": "One hole for the whole page in place of one for every sentence.", "score": [6, 6, 5, 9, 6, 9], "human": 5 },
+    { "name": "The pass", "with": "SCAMPER, adapt", "move": "The bell was given to the visitor and put on every counter.", "score": [5, 7, 6, 7, 7, 8], "human": 5 }
+  ]
+}

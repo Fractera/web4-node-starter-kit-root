@@ -229,6 +229,17 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
+   "id": "nexu-io/open-design@creative-director",
+   "name": "Creative Director",
+   "by": "nexu-io/open-design",
+   "href": "/en/design/creative-director-skill",
+   "ready": true,
+   "preview": "open-design-creative-director",
+   "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…",
+   "stars": 105591,
+   "repo": "https://github.com/nexu-io/open-design"
+  },
+  {
    "id": "cline/skills@frontend-design",
    "name": "Frontend Design",
    "by": "cline/skills",
@@ -1058,16 +1069,6 @@
    "note": "This skill guides an agent through writing Figma Code Connect parserless templates (.figma.ts files using figma.code tagged templates) that…",
    "stars": 2145,
    "repo": "https://github.com/figma/mcp-server-guide"
-  },
-  {
-   "id": "nexu-io/open-design@creative-director",
-   "name": "Creative Director",
-   "by": "nexu-io/open-design",
-   "href": "https://design.fractera.ai/en/creative-director-skill",
-   "ready": false,
-   "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…",
-   "stars": 105591,
-   "repo": "https://github.com/nexu-io/open-design"
   },
   {
    "id": "hamen/material-3-skill@material-3",

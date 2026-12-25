@@ -1,7 +1,8 @@
 // @local — the page «Launch», /ru/launch (Roma to the core, Telegram 2179, 2181, 2183, 2185, 2193, 2198-2223, 2026-12-25): six ways to launch Fractera, from one's own computer to an introduction in a company.
 // A draft for reading: «страницу в которой будет всё но без медиафайлов, пусть там будут квадраты». Every square says what will stand there. The bands, the type and the buttons are the home's and «Architecture's».
 import "@fontsource-variable/geologica/wght.css"
-import { ArrowDown, Building2, Check, CircleAlert, Clock, Eye, Gift, Globe, Image as ImageIcon, Infinity as NoLimit, ListChecks, Monitor, Package, Rocket, Server, Sparkles, type LucideIcon } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Building2, Check, CircleAlert, Clock, Eye, Gift, Globe, Image as ImageIcon, Infinity as NoLimit, ListChecks, Monitor, Package, Rocket, Server, Sparkles, type LucideIcon } from "lucide-react"
+import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { pictureAlt } from "@/lib/picture-alt"
@@ -12,14 +13,16 @@ import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { Prices } from "./prices"
+import { TelegramHelp } from "./telegram-help"
+import { StepWindow } from "./step-window.client"
 import { launchWords, type LaunchWords } from "./words"
 import s from "./launch.module.css"
 
 type Labels = LaunchWords["labels"]
 
 /** The square in the place of a picture: it says what will be drawn there. */
-function Square({ heading, what, here }: { heading: string; what: string; here: string }) {
-  return <div data-block="lc010" role="img" aria-label={pictureAlt(heading, what)} className={cn(a.picture, s.square)}><span data-block="lc011"><ImageIcon aria-hidden /><small data-block="lc012">{here}: {what}</small></span></div>
+function Square({ heading, what, here, big }: { heading: string; what: string; here: string; big?: boolean }) {
+  return <div data-block="lc010" role="img" aria-label={pictureAlt(heading, what)} className={cn(a.picture, s.square, big && s.big)}><span data-block="lc011"><ImageIcon aria-hidden /><small data-block="lc012">{here}: {what}</small></span></div>
 }
 
 function Head({ n, L, icon: Icon, t, soon }: { n: number; L: Labels; icon: LucideIcon; t: { kicker: string; title: string; gold: string; text: string }; soon?: boolean }) {
@@ -33,13 +36,31 @@ function Head({ n, L, icon: Icon, t, soon }: { n: number; L: Labels; icon: Lucid
   )
 }
 
-function Steps({ L, steps }: { L: Labels; steps: string[][] }) {
+/** The addresses of a step: a partner's link is marked for search engines as paid, its words say so to people. */
+export function Links({ items, inside }: { items: string[][]; inside?: boolean }) {
+  if (!items.length) return null
+  return <ul data-block="lc142" className={cn(s.links, inside && s.inside)}>{items.map(([name, href]) => <li data-block="lc143" key={href}><a data-block="lc144" href={href} target="_blank" rel={href.includes("anrdoezrs") ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{name}<ArrowUpRight aria-hidden /></a></li>)}</ul>
+}
+
+// Roma, 2235: under every step a button «Video guide» that opens a window in the middle of the screen, with a control for the full width; a drawing of the way through the site will play there, a picture until then.
+function Steps({ L, steps, links, telegram = [] }: { L: Labels; steps: string[][]; links: string[][][]; telegram?: number[] }) {
+  const { guide: g } = launchWords(), ui = appDialogUi("ru")
   return (
     <ol data-block="lc030" className={s.steps}>
       {steps.map(([name, text, what], i) => (
         <li data-block="lc031" key={name}>
           <Square heading={name} what={what} here={L.here} />
-          <div data-block="lc032"><H3 data-block="lc033" className={s.stepName}><span data-block="lc034" aria-hidden>{i + 1}</span>{name}</H3><p data-block="lc035">{text}</p></div>
+          <div data-block="lc032">
+            <H3 data-block="lc033" className={s.stepName}><span data-block="lc034" aria-hidden>{i + 1}</span>{name}</H3><p data-block="lc035">{text}</p>
+            <Links items={links[i]} />
+            <div data-block="lc145" className={s.actions}>
+              <StepWindow button={g.button} label={`${g.button}: ${name}`} title={`${g.step} ${i + 1}. ${name}`} description={text} ui={ui} wide={g.wide} narrow={g.narrow} picture={<Square heading={name} what={what} here={L.here} big />}>
+                <p data-block="lc146" className={s.guideNote}>{g.note}</p>
+                <Links items={links[i]} inside />
+              </StepWindow>
+              {telegram.includes(i) ? <TelegramHelp /> : null}
+            </div>
+          </div>
         </li>
       ))}
     </ol>
@@ -54,7 +75,7 @@ function Ends({ L, t }: { L: Labels; t: { need?: string; result: string; limit: 
 export function Launch() {
   const w = launchWords(), L = w.labels, way = (id: string, violet: boolean) => ({ id, className: cn(home.sec, violet ? home.bgViolet : home.bgNight, screen.screen) }), inner = cn(home.inner, s.column)
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: w.faq.items.map(([q, text]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text } })) }
-  const guided = [{ id: "computer", icon: Monitor, t: w.computer }, { id: "server", icon: Server, t: w.server }, { id: "domain", icon: Globe, t: w.domain }]
+  const guided = [{ id: "computer", icon: Monitor, t: w.computer, telegram: [3, 4] }, { id: "server", icon: Server, t: w.server }, { id: "domain", icon: Globe, t: w.domain }] as const
   return (
     <div data-block="lc050" className={cn("dark", home.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
@@ -72,8 +93,8 @@ export function Launch() {
           <Square heading={w.hero.h1} what={w.hero.picture} here={L.here} />
         </div>
       </section>
-      {guided.map(({ id, icon, t }, i) => (
-        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps L={L} steps={t.steps} /><Ends L={L} t={t} /></div></section>
+      {guided.map(({ id, icon, t, ...more }, i) => (
+        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps L={L} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} /></div></section>
       ))}
       <section data-block="lc064" {...way("ready", true)}><div data-block="lc065" className={inner}><Head n={4} L={L} icon={Package} t={w.ready} soon /><Ends L={L} t={w.ready} /><Prices /></div></section>
       <section data-block="lc066" {...way("all", false)}>
@@ -88,7 +109,7 @@ export function Launch() {
           <a data-block="lc074" href="#prices" className={cn(buttonVariants({ variant: "bare", size: "bare" }), s.jump)}>{w.prices.title}<ArrowDown aria-hidden className={s.up} /></a>
         </div>
       </section>
-      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={6} L={L} icon={Building2} t={w.team} soon /><Steps L={L} steps={w.team.steps} /><Ends L={L} t={w.team} /></div></section>
+      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={6} L={L} icon={Building2} t={w.team} soon /><Steps L={L} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /></div></section>
       <section data-block="lc080" {...way("compare", false)}>
         <div data-block="lc081" className={inner}>
           <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>

@@ -27,7 +27,7 @@ export type Words = {
   quality: Step & { schema: string; signals: [string, string][] }
   scripts: Step & { schema: string; runs: string[]; script: string }
   two: { kicker: string; title: string; lead: string; easy: { name: string; text: string }; thrifty: { name: string; text: string }; friend: string }
-  end: { title: string; text: string; cta: string; hint: string; lead: string; ways: { name: string; tag: string; text: string }[]; qr: { line: string; stores: { label: string; aria: string; href: string }[] }; note: string }
+  end: { title: string; text: string; cta: string; hint: string; lead: string; ways: { name: string; tag: string; text: string }[]; qr: { line: string; stores: { label: string; aria: string; href: string }[]; web: { line: string; links: { label: string; href: string }[] } }; note: string }
   library: { kicker: string; title: string; lead: string; chat: { title: string; sub: string; mark: string }; tallA: string; tallB: string; cards: { section: string; title: string; line: string }[]; foot: string }
   made: { title: string; steps: string[]; sign: string }
   alt: { project: string; core: string }
@@ -185,7 +185,7 @@ export const en: Words = {
     qr: { line: "No Telegram yet? Point your phone’s camera at a code or open the store.", stores: [
       { label: "App Store, for iPhone", aria: "QR code: Telegram on the App Store", href: "https://apps.apple.com/app/telegram-messenger/id686449807" },
       { label: "Google Play, for Android", aria: "QR code: Telegram on Google Play", href: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
-    ] },
+    ], web: { line: "Staying in the browser, no phone at hand?", links: [{ label: "Open Telegram in the browser", href: "https://web.telegram.org/" }, { label: "App for Windows, macOS and Linux", href: "https://desktop.telegram.org/" }] } },
     note: "A real screen: the node panel, with sample data.",
   },
   library: {
@@ -373,7 +373,7 @@ export const ru: Words = {
     qr: { line: "Telegram ещё нет? Наведите камеру телефона на код или откройте магазин.", stores: [
       { label: "App Store, для iPhone", aria: "QR-код: Telegram в App Store", href: "https://apps.apple.com/app/telegram-messenger/id686449807" },
       { label: "Google Play, для Android", aria: "QR-код: Telegram в Google Play", href: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
-    ] },
+    ], web: { line: "Остаётесь в браузере, без телефона?", links: [{ label: "Открыть Telegram в браузере", href: "https://web.telegram.org/" }, { label: "Приложение для Windows, macOS и Linux", href: "https://desktop.telegram.org/" }] } },
     note: "Настоящий экран: панель узла, с примерными данными.",
   },
   library: {

@@ -246,7 +246,18 @@
      "label": "Google Play，适用于 Android",
      "aria": "二维码：Google Play 上的 Telegram"
     }
-   ]
+   ],
+   "web": {
+    "line": "想留在浏览器里，手边没有手机？",
+    "links": [
+     {
+      "label": "在浏览器中打开 Telegram"
+     },
+     {
+      "label": "Windows、macOS 和 Linux 应用"
+     }
+    ]
+   }
   },
   "note": "真实的界面：节点面板，数据为示例。"
  },

@@ -246,7 +246,18 @@
      "label": "Google Play, para Android",
      "aria": "Código QR: Telegram en Google Play"
     }
-   ]
+   ],
+   "web": {
+    "line": "¿Prefieres seguir en el navegador, sin móvil?",
+    "links": [
+     {
+      "label": "Abrir Telegram en el navegador"
+     },
+     {
+      "label": "Aplicación para Windows, macOS y Linux"
+     }
+    ]
+   }
   },
   "note": "Una pantalla real: el panel del nodo, con datos de muestra."
  },

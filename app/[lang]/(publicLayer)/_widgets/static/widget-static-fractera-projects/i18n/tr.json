@@ -246,7 +246,18 @@
      "label": "Google Play, Android için",
      "aria": "QR kod: Google Play’de Telegram"
     }
-   ]
+   ],
+   "web": {
+    "line": "Telefonsuz, tarayıcıda mı kalacaksınız?",
+    "links": [
+     {
+      "label": "Telegram’ı tarayıcıda aç"
+     },
+     {
+      "label": "Windows, macOS ve Linux uygulaması"
+     }
+    ]
+   }
   },
   "note": "Gerçek bir ekran: düğümün paneli, örnek verilerle."
  },

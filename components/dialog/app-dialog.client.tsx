@@ -40,6 +40,8 @@ const SIZE = {
   md: "sm:max-w-lg",
   lg: "sm:max-w-2xl",
   xl: "sm:max-w-3xl",
+  /** The whole width of the screen: a film or a drawing a person opened wide. */
+  full: "max-h-[94vh] sm:max-w-[calc(100vw-2rem)]",
 } as const
 
 export type AppDialogSize = keyof typeof SIZE

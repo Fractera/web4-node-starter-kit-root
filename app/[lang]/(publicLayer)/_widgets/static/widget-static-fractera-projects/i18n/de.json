@@ -246,7 +246,18 @@
      "label": "Google Play, für Android",
      "aria": "QR-Code: Telegram bei Google Play"
     }
-   ]
+   ],
+   "web": {
+    "line": "Du bleibst im Browser, ohne Handy?",
+    "links": [
+     {
+      "label": "Telegram im Browser öffnen"
+     },
+     {
+      "label": "App für Windows, macOS und Linux"
+     }
+    ]
+   }
   },
   "note": "Ein echter Bildschirm: die Konsole des Knotens, mit Beispieldaten."
  },

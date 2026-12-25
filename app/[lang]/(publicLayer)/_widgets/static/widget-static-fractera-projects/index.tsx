@@ -245,6 +245,8 @@ export function FracteraProjects({ lang }: { lang: string }) {
               </div>
             ))}
           </div>
+          <p data-block="fp565" className={s.qrLine}>{w.end.qr.web.line}</p>
+          <div data-block="fp566" className={s.webLinks}>{w.end.qr.web.links.map((l) => <a data-block="fp567" key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={s.qrLink}>{l.label}</a>)}</div>
         </div>
         <Phone shot={core} alt={pictureAlt(w.end.title)} side="r" />
       </Screen>

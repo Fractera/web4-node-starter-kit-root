@@ -264,6 +264,8 @@
 .qr { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1rem; border-radius: 18px; background: rgb(255 255 255 / 0.72); }
 .qrLink { font-size: 0.85rem; font-weight: 600; text-align: center; color: var(--ink); text-underline-offset: 0.25em; }
 .qrLink:hover { color: var(--red); }
+.webLinks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.2rem; }
+.webLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.95rem; text-decoration: underline; }
 .btnGhost:hover { background: rgb(255 255 255 / 0.14); }
 .day .btnGhost { background: rgb(255 255 255 / 0.55); border-color: rgb(43 15 22 / 0.22); }
 

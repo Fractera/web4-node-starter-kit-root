@@ -33,6 +33,17 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
+   "id": "anthropics/skills@frontend-design",
+   "name": "Frontend Design",
+   "by": "anthropics/skills",
+   "href": "/en/design/anthropics-frontend-design-skill",
+   "ready": true,
+   "preview": "anthropics-frontend-design",
+   "note": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
+   "stars": 186767,
+   "repo": "https://github.com/anthropics/skills"
+  },
+  {
    "id": "mattpocock/skills@grill-with-docs",
    "name": "Grill With Docs",
    "by": "mattpocock/skills",
@@ -153,14 +164,14 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "anthropics/skills@frontend-design",
-   "name": "Frontend Design",
+   "id": "anthropics/skills@theme-factory",
+   "name": "Theme Factory",
    "by": "anthropics/skills",
-   "href": "/en/design/anthropics-frontend-design-skill",
+   "href": "/en/design/theme-factory-skill",
    "ready": true,
-   "preview": "anthropics-frontend-design",
-   "note": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
-   "stars": 186767,
+   "preview": "anthropics-theme-factory",
+   "note": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks…",
+   "stars": 186768,
    "repo": "https://github.com/anthropics/skills"
   },
   {
@@ -415,16 +426,6 @@
    "note": "Guides an agent to recreate a screenshot, mockup, or visual reference as a faithful 1:1 UI implementation in the project's existing stack.",
    "stars": 81,
    "repo": "https://github.com/uizze/uizze"
-  },
-  {
-   "id": "anthropics/skills@theme-factory",
-   "name": "Theme Factory",
-   "by": "anthropics/skills",
-   "href": "https://design.fractera.ai/en/theme-factory-skill",
-   "ready": false,
-   "note": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks…",
-   "stars": 186768,
-   "repo": "https://github.com/anthropics/skills"
   },
   {
    "id": "wshobson/agents@tailwind-design-system",

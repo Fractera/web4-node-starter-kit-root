@@ -1,0 +1,291 @@
+{
+  "title": "Theme Factory — design skill by anthropics",
+  "description": "Theme Factory puts one of ten colour and font themes on a finished deck, document or page. What it asks of you, where it fails, how to use it.",
+  "keywords": "theme-factory, anthropics/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Theme Factory is Anthropic's skill for giving a finished piece of work a set of colours and fonts. It holds ten ready themes, shows them to you, waits until you pick one and then applies it. The work can be a slide deck, a document, a report, an HTML landing page or something else of that kind.",
+      "bid": "atf01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Theme Factory does with a page",
+      "bid": "atf02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It dresses what you already have",
+      "bid": "atf03"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill draws no layout. You bring a thing that already exists, or that the agent has just made, and the skill changes how it looks. The page keeps its parts and its order, and gets four named colours, a typeface for headings and a typeface for body text.",
+      "bid": "atf04"
+    },
+    {
+      "kind": "text-p",
+      "text": "While applying a theme, the agent is told to keep the same colours and fonts all the way through, to hold proper contrast so the text can be read, and to keep the character of the theme on every slide.",
+      "bid": "atf05"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The ten themes",
+      "bid": "atf06"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each theme is a short file: a sentence about its character, four colours with their hex values and a use for each, two typefaces and a list of what it suits.",
+      "bid": "atf07"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Ocean Depths: calm and maritime, for corporate and financial work.",
+        "Sunset Boulevard: warm and energetic, for creative pitches and events.",
+        "Forest Canopy: earth tones, for sustainability and outdoor brands.",
+        "Modern Minimalist: grayscale, for architecture, technology and data.",
+        "Golden Hour: autumn colours, for restaurants and hospitality.",
+        "Arctic Frost: cool and wintry, for healthcare and clean technology.",
+        "Desert Rose: dusty and soft, for fashion, beauty, weddings and interiors.",
+        "Tech Innovation: high contrast, for start-ups and software launches.",
+        "Botanical Garden: garden colours, for food, garden centres and natural products.",
+        "Midnight Galaxy: deep purples, for entertainment, games and nightlife."
+      ],
+      "bid": "atf08"
+    },
+    {
+      "kind": "text-p",
+      "text": "The fonts they name are DejaVu Sans, DejaVu Serif, FreeSans and FreeSerif, which are free desktop families. The skill does not include the font files.",
+      "bid": "atf09"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "atf10"
+    },
+    {
+      "kind": "text-h3",
+      "text": "First you choose",
+      "bid": "atf11"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent shows you the showcase that comes with the skill, a PDF with one page for each theme. A page has the theme's name, its four colours, a sample heading, a sample paragraph and what the theme is best for. The agent is told to show the file unchanged, ask which theme you want and wait for a clear answer. Only then does it open that theme's file and apply it.",
+      "bid": "atf12"
+    },
+    {
+      "kind": "text-h3",
+      "text": "When none of the ten fits",
+      "bid": "atf13"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can describe what you want in your own words. The agent makes a new theme from the description, gives it a name in the manner of the other ten and shows it to you for review. It applies the new theme only after that.",
+      "bid": "atf14"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "atf15"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "atf16"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits someone who has the content and needs a consistent look for it: a presentation due this week, a report that should not look like a plain text file, a landing page whose colours were never decided. It also suits a person who finds it easier to point at one of ten samples than to describe a style from nothing.",
+      "bid": "atf17"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "atf18"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a weak choice if you want the structure of a page designed for you, since the skill only brings colours and fonts. A brand with fixed colours and fonts has little use for the ten, although the agent can build a new theme from a description of them. And if your project keeps its look in Tailwind or shadcn settings, the skill will not write those for you: it gives design values, and the agent has to carry them over.",
+      "bid": "atf19"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "atf20"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Something to apply it to",
+      "bid": "atf21"
+    },
+    {
+      "kind": "text-p",
+      "text": "Have the deck, document or page at hand, or ask the agent to make it first. Say who will read it and where, so that the list of what each theme suits can help you choose.",
+      "bid": "atf22"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One clear answer",
+      "bid": "atf23"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill stops at the showcase until you name a theme. Look at the sample heading and paragraph, not only at the four squares of colour, and say which one you mean. If you want something else, describe it and read the new theme before you agree to it.",
+      "bid": "atf24"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "atf25"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The contrast needs checking",
+      "bid": "atf26"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill asks for proper contrast, but some of its own samples fall short. In the Desert Rose one, small text in clay sits on burgundy, a pair our script measured at 3.18 to 1, under the 4.5 to 1 we hold text to. The Arctic Frost sample has pale headings on white, and the Tech Innovation sample has cyan text on white. Ask the agent to measure every pair of text and background, and keep the colours that fail for lines and shapes.",
+      "bid": "atf27"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Fonts and colour names",
+      "bid": "atf28"
+    },
+    {
+      "kind": "text-p",
+      "text": "The named typefaces are desktop families, so a web page needs the files supplied or a stand-in chosen. One colour name also disagrees with its value: the Deep Purple of Sunset Boulevard, #264653, is a dark blue-green. Go by the value and look at the result on the screen.",
+      "bid": "atf29"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Theme Factory is used in Fractera",
+      "bid": "atf30"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "atf31"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Theme Factory is one of them.",
+      "bid": "atf32"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick up to five skills, add an optional brief, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You compare the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design, and the others go to the archive. The studio and every skill in its library are free; each test page is built on your own Claude subscription.",
+      "bid": "atf33"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "atf34"
+    },
+    {
+      "kind": "text-p",
+      "text": "The node's main agent chose Desert Rose for the owner, so the owner was not asked about the theme. The page wears its four colours from the first line to the last, with no fifth colour and no tint. Clay only draws and carries no letters. FreeSans is not a web font here, so Arimo, a free family under the SIL Open Font License, stands in for it.",
+      "bid": "atf35"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first screen is one train window with ten stops along a rail, and each stop shows the same house and road in the colours of another theme. A script refuses a landscape that holds a fifth colour. The idea of the window came with the task; the landscapes, the words and the layout were made for this page.",
+      "bid": "atf36"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "atf37"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "atf38"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lives in the repository anthropics/skills. Its folder holds the instructions, the licence under Apache 2.0, the showcase PDF and ten theme files, with no scripts and no fonts. The repository had 211,960 stars on GitHub on 25 December 2026, and those stars belong to the whole repository, not to this one skill.",
+      "bid": "atf39"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/skills@theme-factory`"
+        ],
+        [
+          "Source",
+          "[anthropics/skills](https://github.com/anthropics/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "98,125"
+        ],
+        [
+          "GitHub stars",
+          "186,768"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "x4z0s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "atf41"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview to ride past the ten stops, press a theme and see the same landscape in its colours.",
+      "bid": "atf42"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Theme Factory",
+      "page": "/design-live/anthropics-theme-factory/index.html",
+      "shot": "/design-live/anthropics-theme-factory/desktop.png",
+      "bid": "ukaek"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Theme Factory skill?",
+          "a": "It is Anthropic's skill that applies a theme, four colours and two typefaces, to a deck, document, report or web page. It has ten ready themes and can make a new one."
+        },
+        {
+          "q": "Does it design the page for me?",
+          "a": "No. It works on something that already exists and changes its colours and fonts. The layout stays yours or the agent's."
+        },
+        {
+          "q": "Can I use my own colours?",
+          "a": "You can describe what you want. The agent makes a new theme from the description and shows it to you before applying it."
+        },
+        {
+          "q": "Will the text be readable in every theme?",
+          "a": "Check it. The skill asks for proper contrast, but some pairs in its own samples are faint, so have the agent measure each text and background pair."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill's folder is under the Apache License 2.0. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "atf44"
+    }
+  ]
+}

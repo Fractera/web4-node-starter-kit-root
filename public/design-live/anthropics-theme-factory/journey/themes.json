@@ -1,0 +1,282 @@
+[
+ {
+  "file": "ocean-depths.md",
+  "name": "Ocean Depths",
+  "colours": [
+   {
+    "name": "Deep Navy",
+    "hex": "#1a2332",
+    "use": "Primary background color"
+   },
+   {
+    "name": "Teal",
+    "hex": "#2d8b8b",
+    "use": "Accent color for highlights and emphasis"
+   },
+   {
+    "name": "Seafoam",
+    "hex": "#a8dadc",
+    "use": "Secondary accent for lighter elements"
+   },
+   {
+    "name": "Cream",
+    "hex": "#f1faee",
+    "use": "Text and light backgrounds"
+   }
+  ],
+  "headers": "DejaVu Sans Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "sunset-boulevard.md",
+  "name": "Sunset Boulevard",
+  "colours": [
+   {
+    "name": "Burnt Orange",
+    "hex": "#e76f51",
+    "use": "Primary accent color"
+   },
+   {
+    "name": "Coral",
+    "hex": "#f4a261",
+    "use": "Secondary warm accent"
+   },
+   {
+    "name": "Warm Sand",
+    "hex": "#e9c46a",
+    "use": "Highlighting and backgrounds"
+   },
+   {
+    "name": "Deep Purple",
+    "hex": "#264653",
+    "use": "Dark contrast and text"
+   }
+  ],
+  "headers": "DejaVu Serif Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "forest-canopy.md",
+  "name": "Forest Canopy",
+  "colours": [
+   {
+    "name": "Forest Green",
+    "hex": "#2d4a2b",
+    "use": "Primary dark green"
+   },
+   {
+    "name": "Sage",
+    "hex": "#7d8471",
+    "use": "Muted green accent"
+   },
+   {
+    "name": "Olive",
+    "hex": "#a4ac86",
+    "use": "Light accent color"
+   },
+   {
+    "name": "Ivory",
+    "hex": "#faf9f6",
+    "use": "Backgrounds and text"
+   }
+  ],
+  "headers": "FreeSerif Bold",
+  "body": "FreeSans"
+ },
+ {
+  "file": "modern-minimalist.md",
+  "name": "Modern Minimalist",
+  "colours": [
+   {
+    "name": "Charcoal",
+    "hex": "#36454f",
+    "use": "Primary dark color"
+   },
+   {
+    "name": "Slate Gray",
+    "hex": "#708090",
+    "use": "Medium gray for accents"
+   },
+   {
+    "name": "Light Gray",
+    "hex": "#d3d3d3",
+    "use": "Backgrounds and dividers"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff",
+    "use": "Text and clean backgrounds"
+   }
+  ],
+  "headers": "DejaVu Sans Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "golden-hour.md",
+  "name": "Golden Hour",
+  "colours": [
+   {
+    "name": "Mustard Yellow",
+    "hex": "#f4a900",
+    "use": "Bold primary accent"
+   },
+   {
+    "name": "Terracotta",
+    "hex": "#c1666b",
+    "use": "Warm secondary color"
+   },
+   {
+    "name": "Warm Beige",
+    "hex": "#d4b896",
+    "use": "Neutral backgrounds"
+   },
+   {
+    "name": "Chocolate Brown",
+    "hex": "#4a403a",
+    "use": "Dark text and anchors"
+   }
+  ],
+  "headers": "FreeSans Bold",
+  "body": "FreeSans"
+ },
+ {
+  "file": "arctic-frost.md",
+  "name": "Arctic Frost",
+  "colours": [
+   {
+    "name": "Ice Blue",
+    "hex": "#d4e4f7",
+    "use": "Light backgrounds and highlights"
+   },
+   {
+    "name": "Steel Blue",
+    "hex": "#4a6fa5",
+    "use": "Primary accent color"
+   },
+   {
+    "name": "Silver",
+    "hex": "#c0c0c0",
+    "use": "Metallic accent elements"
+   },
+   {
+    "name": "Crisp White",
+    "hex": "#fafafa",
+    "use": "Clean backgrounds and text"
+   }
+  ],
+  "headers": "DejaVu Sans Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "desert-rose.md",
+  "name": "Desert Rose",
+  "colours": [
+   {
+    "name": "Dusty Rose",
+    "hex": "#d4a5a5",
+    "use": "Soft primary color"
+   },
+   {
+    "name": "Clay",
+    "hex": "#b87d6d",
+    "use": "Earthy accent"
+   },
+   {
+    "name": "Sand",
+    "hex": "#e8d5c4",
+    "use": "Warm neutral backgrounds"
+   },
+   {
+    "name": "Deep Burgundy",
+    "hex": "#5d2e46",
+    "use": "Rich dark contrast"
+   }
+  ],
+  "headers": "FreeSans Bold",
+  "body": "FreeSans"
+ },
+ {
+  "file": "tech-innovation.md",
+  "name": "Tech Innovation",
+  "colours": [
+   {
+    "name": "Electric Blue",
+    "hex": "#0066ff",
+    "use": "Vibrant primary accent"
+   },
+   {
+    "name": "Neon Cyan",
+    "hex": "#00ffff",
+    "use": "Bright highlight color"
+   },
+   {
+    "name": "Dark Gray",
+    "hex": "#1e1e1e",
+    "use": "Deep backgrounds"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff",
+    "use": "Clean text and contrast"
+   }
+  ],
+  "headers": "DejaVu Sans Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "botanical-garden.md",
+  "name": "Botanical Garden",
+  "colours": [
+   {
+    "name": "Fern Green",
+    "hex": "#4a7c59",
+    "use": "Rich natural green"
+   },
+   {
+    "name": "Marigold",
+    "hex": "#f9a620",
+    "use": "Bright floral accent"
+   },
+   {
+    "name": "Terracotta",
+    "hex": "#b7472a",
+    "use": "Earthy warm tone"
+   },
+   {
+    "name": "Cream",
+    "hex": "#f5f3ed",
+    "use": "Soft neutral backgrounds"
+   }
+  ],
+  "headers": "DejaVu Serif Bold",
+  "body": "DejaVu Sans"
+ },
+ {
+  "file": "midnight-galaxy.md",
+  "name": "Midnight Galaxy",
+  "colours": [
+   {
+    "name": "Deep Purple",
+    "hex": "#2b1e3e",
+    "use": "Rich dark base"
+   },
+   {
+    "name": "Cosmic Blue",
+    "hex": "#4a4e8f",
+    "use": "Mystical mid-tone"
+   },
+   {
+    "name": "Lavender",
+    "hex": "#a490c2",
+    "use": "Soft accent color"
+   },
+   {
+    "name": "Silver",
+    "hex": "#e6e6fa",
+    "use": "Light highlights and text"
+   }
+  ],
+  "headers": "FreeSans Bold",
+  "body": "FreeSans"
+ }
+]

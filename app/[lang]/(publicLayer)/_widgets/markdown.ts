@@ -7,6 +7,7 @@ import { markdown as geochron } from "./static/widget-static-geochron/markdown"
 import { markdown as nextPages } from "./static/widget-static-next-pages/markdown"
 import { markdown as architecture } from "./static/widget-static-architecture/markdown"
 import { markdown as building } from "./static/widget-static-building/markdown"
+import { markdown as launch } from "./static/widget-static-launch/markdown"
 import { markdown as design } from "./static/widget-static-showcase-home/markdown"
 
 // ТЕКСТ ВИДЖЕТОВ ЭТОЙ ВЕТКИ ДЛЯ МАШИН (узел, шаг 428). Пара к `index.tsx`: там виджет рисуется для человека, здесь его текст
@@ -20,6 +21,7 @@ export const WIDGET_MARKDOWN: Record<string, (lang: string) => string> = {
   "widget-static-fractera-projects": (lang) => projects(lang) + nextPages("projects")(lang),
   "widget-static-geochron": (lang) => geochron(lang) + nextPages("geochron")(lang),
   "widget-static-architecture": (lang) => architecture(lang) + nextPages("architecture")(lang),
+  "widget-static-launch": () => launch(),
   "widget-static-building": (lang) => building(lang) + nextPages("building")(lang),
   "widget-static-showcase-home": (lang) => design(lang) + nextPages("design")(lang),
 }

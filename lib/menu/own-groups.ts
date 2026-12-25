@@ -1,6 +1,6 @@
 import "server-only"
 import type { ShellGroup } from "@/components/shell/shell-types"
-import { architectureHref, buildingHref, ownPageHref, startersHref } from "./own-pages"
+import { architectureHref, buildingHref, launchHref, ownPageHref, startersHref } from "./own-pages"
 
 // ROOT'S OWN HEADER AND FOOTER LINKS — the one place (root step 1-27; Roma, Telegram 913 and 915, 2026-12-17).
 // One header and one footer on the sites fractera.ai, projects.fractera.ai, geochron.fractera.ai and design.fractera.ai, the model
@@ -22,7 +22,7 @@ type Words = {
 
 const WORDS: Record<string, Words> = {
   en: { start: "Start", home: "Home", building: "Building", projects: "Projects", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Privacy", terms: "Terms", cookies: "Cookies", accessibility: "Accessibility" },
-  ru: { start: "Старт", home: "Начало", building: "Строительство", projects: "Проекты", geochron: "Геохрон", design: "Дизайн", architecture: "Архитектура", starters: "Стартеры", blog: "Блог", privacy: "Конфиденциальность", terms: "Условия", cookies: "Cookies", accessibility: "Доступность" },
+  ru: { start: "Запуск", home: "Начало", building: "Строительство", projects: "Проекты", geochron: "Геохрон", design: "Дизайн", architecture: "Архитектура", starters: "Стартеры", blog: "Блог", privacy: "Конфиденциальность", terms: "Условия", cookies: "Cookies", accessibility: "Доступность" },
   de: { start: "Start", home: "Startseite", building: "Entwicklung", projects: "Projekte", geochron: "Geochron", design: "Design", architecture: "Architektur", starters: "Starter", blog: "Blog", privacy: "Datenschutz", terms: "Bedingungen", cookies: "Cookies", accessibility: "Barrierefreiheit" },
   es: { start: "Inicio", home: "Portada", building: "Construcción", projects: "Proyectos", geochron: "Geochron", design: "Diseño", architecture: "Arquitectura", starters: "Starters", blog: "Blog", privacy: "Privacidad", terms: "Términos", cookies: "Cookies", accessibility: "Accesibilidad" },
   fr: { start: "Départ", home: "Accueil", building: "Construction", projects: "Projets", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Confidentialité", terms: "Conditions", cookies: "Cookies", accessibility: "Accessibilité" },
@@ -47,7 +47,8 @@ const link = (slug: string, label: string, href: string, order: number): ShellGr
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
-  return SITES.map((s, i) => link(s, label[s], siteHref(s, lang), i + 1))
+  // «Старт» only opened the home once more; in Russian it is «Запуск» and leads to its own page (Roma to the core, 2179, 2223). The other languages follow when he approves the words.
+  return SITES.map((s, i) => link(s, label[s], s === "start" && lang === "ru" ? launchHref() : siteHref(s, lang), i + 1))
 }
 
 /** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site. */

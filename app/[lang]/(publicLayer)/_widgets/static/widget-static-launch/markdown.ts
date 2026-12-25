@@ -1,0 +1,20 @@
+import { euro, launchWords, PLANS } from "./words"
+
+// The same page for machines: the words in reading order, the prices as a table.
+export function markdown(): string {
+  const w = launchWords(), L = w.labels, p = w.prices
+  const steps = (s: string[][]) => s.map(([name, text], i) => `${i + 1}. **${name}.** ${text}`)
+  const tail = (t: { need?: string; result: string; limit: string }) => ["", ...(t.need ? [`**${L.need}.** ${t.need}`, ""] : []), `**${L.result}.** ${t.result}`, "", `**${L.limit}.** ${t.limit}`, ""]
+  const head = (t: { title: string; gold: string; text: string }) => [`## ${t.title}`, "", `*${t.gold}*`, "", t.text, ""]
+  return [
+    `# ${w.hero.h1}`, "", `**${w.hero.gold}**`, "", w.hero.lead, "", ...w.hero.facts.map((f) => `- ${f}`), "",
+    ...[w.computer, w.server, w.domain].flatMap((t) => [...head(t), ...steps(t.steps), ...tail(t)]),
+    ...head(w.ready), ...tail(w.ready),
+    ...head(w.all), `**${w.all.freeTitle}.** ${w.all.free}`, "", `**${w.all.startersTitle}.** ${w.all.starters}`, "", `**${w.all.paidTitle}.** ${w.all.paid}`, "", `**${w.all.modelTitle}.** ${w.all.model}`, ...tail(w.all),
+    `### ${p.title}`, "", `| ${p.memory} | ${p.cores} | ${p.ssd} | ${w.ready.kicker}, ${p.year} | ${w.all.kicker}, ${p.month} |`, "|---|---|---|---|---|",
+    ...PLANS.map((x) => `| ${x.ram} ${p.gb} | ${x.cores} | ${x.ssd} ${p.gb} | ${euro(x.year[0])} (${euro(x.year[1])}) | ${euro(x.month[0])} (${euro(x.month[1])}) |`), "", `(${p.switch}). ${p.note}`, "",
+    ...head(w.team), ...steps(w.team.steps), ...tail(w.team),
+    `## ${w.compare.title}`, "", `| ${w.compare.head.join(" | ")} |`, `|${w.compare.head.map(() => "---").join("|")}|`, ...w.compare.rows.map((r) => `| ${r.join(" | ")} |`), "",
+    `## ${w.faq.title}`, "", ...w.faq.items.flatMap(([q, a]) => [`### ${q}`, "", a, ""]),
+  ].join("\n")
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, an assistant that asks in one place</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets things ready by itself and asks for you in one place.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/boldonse-ink-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/national-park-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*css*/</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="bg-background text-foreground font-sans">
+<svg id="ring" aria-hidden="true" focusable="false" width="1" height="1"><path fill="none"/></svg>
+<a class="skip btn" href="#jobs">Skip to the six jobs</a>
+
+<header class="top flex items-center justify-between">
+  <a class="mark flex items-center font-bold" href="https://fractera.ai"><img src="../assets/fractera-mark.webp" alt="Fractera | One thing waits for you." width="36" height="36" data-eager><span>Fractera</span></a>
+  <nav aria-label="Page" class="flex items-center">
+    <a class="only-wide" href="#home">Your data</a>
+    <a class="only-wide" href="#faq">Questions</a>
+    <a class="only-wide" href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    <a class="btn" href="https://fractera.ai">Get Fractera</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <h1 id="t-hero" class="font-display"><span class="hold" id="hold" data-bleed>One thing</span> <span class="rest"><span>waits for</span> <span>you.</span></span></h1>
+  <div class="lead">
+    <p>A personal AI assistant in Telegram. It works on your own computer or server, gets things ready by itself, and asks for you in one place.</p>
+    <div class="acts flex flex-wrap"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn quiet" href="#jobs">See how it works</a></div>
+  </div>
+
+  <div class="scene" data-scene role="group" aria-label="A request, three prepared answers and your yes">
+    <div class="ask" id="ask">
+      <div class="cmd">
+        <label for="req">You asked for</label>
+        <input id="req" type="text" value="A post about the bread class" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="drafts" aria-autocomplete="list" aria-activedescendant="d1">
+        <ul id="drafts" role="listbox" aria-label="Three prepared drafts">
+          <li id="d1" role="option" aria-selected="true" data-words="a post about the bread class short"><b>Short.</b> Bread class on Saturday. Bring an apron.</li>
+          <li id="d2" role="option" aria-selected="false" data-words="a post about the bread class warm"><b>Warm.</b> Come on Saturday and take your own loaf home.</li>
+          <li id="d3" role="option" aria-selected="false" data-words="a post about the bread class long"><b>Long.</b> What we bake, what to wear and how to find us.</li>
+        </ul>
+        <p class="none" id="none" role="status"></p>
+      </div>
+      <div class="say">
+        <label class="also" for="also"><span>Remind me on Friday to buy flour</span><input id="also" type="checkbox" role="switch"></label>
+        <button id="yes" class="yes font-display" type="button">Yes</button>
+        <p>Nothing is posted before you press it.</p>
+      </div>
+    </div>
+    <div class="done" id="done">
+      <p id="said" role="status" tabindex="-1" class="font-display"></p>
+      <p id="then" role="status" class="wide"></p>
+      <button id="again" class="btn quiet" type="button" hidden>Start again</button>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <h2 id="t-jobs" class="font-display">Six jobs, in your own words.</h2>
+  <div class="tabs">
+    <div role="tablist" aria-labelledby="t-jobs" aria-orientation="vertical" class="list">
+      <button role="tab" type="button" id="j1" aria-controls="p1" aria-selected="true" class="font-display">Remind</button>
+      <button role="tab" type="button" id="j2" aria-controls="p2" aria-selected="false" class="font-display">Build</button>
+      <button role="tab" type="button" id="j3" aria-controls="p3" aria-selected="false" class="font-display">Write</button>
+      <button role="tab" type="button" id="j4" aria-controls="p4" aria-selected="false" class="font-display">Run</button>
+      <button role="tab" type="button" id="j5" aria-controls="p5" aria-selected="false" class="font-display">Teach</button>
+      <button role="tab" type="button" id="j6" aria-controls="p6" aria-selected="false" class="font-display">Shop</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="j1" tabindex="0" class="bg-card"><p class="q">“Remind me about the stamps when I am near the post office.”</p><p>It keeps the time and the place, and brings the stamps up when you open the app close by.</p><p class="left"><b>Left for you:</b> buying them.</p></div>
+    <div role="tabpanel" id="p2" aria-labelledby="j2" tabindex="0" class="bg-card"><p class="q">“Make a site for my bakery, on my own domain.”</p><p>It builds the pages, or a whole shop, and shows them to you first.</p><p class="left"><b>Left for you:</b> the yes before it goes live.</p></div>
+    <div role="tabpanel" id="p3" aria-labelledby="j3" tabindex="0" class="bg-card"><p class="q">“Write about the bread class. And what are the other bakeries charging?”</p><p>It drafts the post, follows your competitors and works through the figures.</p><p class="left"><b>Left for you:</b> choosing a draft.</p></div>
+    <div role="tabpanel" id="p4" aria-labelledby="j4" tabindex="0" class="bg-card"><p class="q">“What is still open for the move?”</p><p>It runs your projects and to-dos, each topic in its own section of a Telegram mini app.</p><p class="left"><b>Left for you:</b> carrying the boxes.</p></div>
+    <div role="tabpanel" id="p5" aria-labelledby="j5" tabindex="0" class="bg-card"><p class="q">“Turn this book into a course for me.”</p><p>It reads the book you send and lays it out as lessons, in order.</p><p class="left"><b>Left for you:</b> the learning.</p></div>
+    <div role="tabpanel" id="p6" aria-labelledby="j6" tabindex="0" class="bg-card"><p class="q">“Order the groceries for Friday.”</p><p>It fills in the order, right up to the last step, and stops there.</p><p class="left"><b>Left for you:</b> the pay button.</p></div>
+  </div>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <h2 id="t-asks" class="font-display">What it may do without you.</h2>
+  <div class="row">
+    <div class="sw big"><input id="s0" type="checkbox" role="switch" aria-haspopup="dialog" aria-describedby="s0d"><label for="s0" class="font-display">Publish</label><p id="s0d">This one stays off. Whatever is posted, sent or paid waits for your yes, every time.</p></div>
+    <div class="sw"><input id="s1" type="checkbox" role="switch" checked><label for="s1">Draft</label></div>
+    <div class="sw"><input id="s2" type="checkbox" role="switch" checked><label for="s2">Look things up</label></div>
+    <div class="sw"><input id="s3" type="checkbox" role="switch" checked><label for="s3">Remember</label></div>
+    <div class="sw"><input id="s4" type="checkbox" role="switch" checked><label for="s4">Bring things up</label></div>
+  </div>
+  <p class="after" id="once" role="status"></p>
+  <dialog id="dlg" class="bg-card text-foreground" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+    <h3 id="dlg-t" class="font-display">Publish the bread class post?</h3>
+    <p id="dlg-d">Your yes counts for this post only. The next one will ask again.</p>
+    <form method="dialog"><button value="no" class="btn quiet" autofocus>Not now</button><button value="yes" class="btn">Yes, publish it</button></form>
+  </dialog>
+</section>
+
+<section id="memory" aria-labelledby="t-memory">
+  <h2 id="t-memory" class="font-display">You said it in May. It still knows.</h2>
+  <p class="wide">It keeps what matters, with the date and the source, and gives the AI only what the task needs. Ask, and see what it remembers.</p>
+  <div class="acc">
+    <details name="memory" open><summary><span class="font-display">3 May</span><span class="t">The dentist Mara liked</span></summary><p>Dr Lind, on Mill Street, closed on Mondays. From a voice note you sent on a walk.</p></details>
+    <details name="memory"><summary><span class="font-display">17 June</span><span class="t">The boiler guarantee</span></summary><p>It runs for two more summers, and the paper lies in the blue folder. From a photo of that paper.</p></details>
+    <details name="memory"><summary><span class="font-display">9 August</span><span class="t">What you promised Jonas</span></summary><p>The ladder, back before his roof is due. From a message you wrote in the chat.</p></details>
+    <details name="memory"><summary><span class="font-display">30 October</span><span class="t">The green of the shop door</span></summary><p>The painter’s own mix, with the name of his supplier. From the invoice, a PDF.</p></details>
+  </div>
+</section>
+
+<section id="home" aria-labelledby="t-home">
+  <h2 id="t-home" class="font-display">Your data stays with you.</h2>
+  <div class="yard">
+    <button type="button" id="house" class="house" aria-expanded="false" aria-controls="out" data-roof=".34" data-door>
+      <svg viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M300 0 600 217.6V640H0V217.6Z" class="fill-card"/></svg>
+      <span class="in font-display"><span>Memory</span><span>Files</span><span>Keys</span></span>
+      <span class="ask-door">What goes out of the door?</span>
+      <span class="door" data-rad="26" aria-hidden="true"></span>
+      <svg class="drawn" viewBox="0 0 600 640" aria-hidden="true" focusable="false"><path d="M233 661H3A24 24 0 0 1 -21 637V219.1A24 24 0 0 1 -11.1 199.7L285.9 -15.7A24 24 0 0 1 314.1 -15.7L611.1 199.7A24 24 0 0 1 621 219.1V637A24 24 0 0 1 597 661H367"/></svg>
+    </button>
+    <div class="beside">
+      <p class="wide">The assistant lives in your home computer, or in a server you rent. Your memory, your files, your AI accounts and your passwords are stored there.</p>
+      <div id="out" class="out">
+        <p><b>Out to Claude:</b> what a task needs.</p>
+        <p><b>Out to Telegram:</b> what you send in the chat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours" aria-labelledby="t-hours">
+  <h2 id="t-hours" class="font-display">Ideas don’t keep office hours.</h2>
+  <p class="wide">One comes on a walk, one over dinner, one long after midnight. Say it and let it go. Every topic keeps its own place, so you pick it up where you left it.</p>
+  <div class="night">
+    <p class="clock font-display" id="clock" aria-hidden="true">23:40</p>
+    <label for="hour">Move through one night</label>
+    <input id="hour" type="range" min="0" max="3" step="1" value="0" aria-valuetext="23:40. You ask from bed for a plan for the Sunday market.">
+    <ol id="stops">
+      <li class="on"><b>23:40</b> You ask from bed for a plan for the Sunday market.</li>
+      <li><b>00:10</b> It finds what you said about the market before.</li>
+      <li><b>02:30</b> The plan is written. Your phone stays quiet.</li>
+      <li><b>07:00</b> It is ready in Telegram, with one question for you.</li>
+    </ol>
+  </div>
+  <p class="wide">A home computer works while it is on, so leave it on for a night like this. A rented server works day and night.</p>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <h2 id="t-steps" class="font-display">Ready in three steps.</h2>
+  <div class="checks">
+    <div class="ck"><span class="bx font-display"><input id="c1" type="checkbox"><i aria-hidden="true">1</i></span><label for="c1"><b>Install.</b> Give Claude on your computer one link. It sets Fractera up.</label></div>
+    <div class="ck"><span class="bx font-display"><input id="c2" type="checkbox"><i aria-hidden="true">2</i></span><label for="c2"><b>Connect.</b> Use the Claude subscription you have, Pro or higher.</label></div>
+    <div class="ck"><span class="bx font-display"><input id="c3" type="checkbox"><i aria-hidden="true">3</i></span><label for="c3"><b>Say hello.</b> Write or talk to it in Telegram. That’s it.</label></div>
+  </div>
+  <p class="after" id="allset" role="status"></p>
+  <a class="btn" href="https://fractera.ai">Get the link at fractera.ai</a>
+</section>
+
+<section id="versus" class="bg-card" aria-labelledby="t-versus">
+  <h2 id="t-versus" class="font-display">Why not a hosted assistant?</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by the kind of task</td><td>What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td>Free, on your own Claude subscription</td><td>Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+      <tr><th scope="row">To begin</th><td>Install it today</td><td>An account with the company</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <h2 id="t-faq" class="font-display">Questions people ask.</h2>
+  <div class="qa">
+    <details><summary><span class="t">Do I need a server?</span></summary><p>No. A home computer works. Take a server if you want it awake day and night.</p></details>
+    <details><summary><span class="t">Do I need to code?</span></summary><p>No. You give Claude one link to install it, and after that you just talk in Telegram.</p></details>
+    <details><summary><span class="t">Which AI does it use?</span></summary><p>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus are used for different kinds of task.</p></details>
+    <details><summary><span class="t">What computer do I need?</span></summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+    <details><summary><span class="t">Can my team use it?</span></summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+    <details><summary><span class="t">Is it really free?</span></summary><p>Yes. You pay for your Claude subscription, and for a server if you rent one.</p></details>
+    <details><summary><span class="t">What does Telegram see?</span></summary><p>What you send in the chat. Your files and your memory are stored on your computer, and Claude receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <h2 id="t-open" class="font-display">Free, and open to read.</h2>
+  <p class="wide">Anyone can check what it does, line by line.</p>
+  <a class="code font-display" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a>
+  <p class="wide">This page is open too. It has <b>%CONTROLS%</b> real controls, and with the Tab key alone you pass <b>%STOPS%</b> places from its top to its last button. The ring stood at every one.</p>
+  <a class="btn quiet" href="PARTS.md">See every part and how it answers</a>
+</section>
+
+<section id="last" class="bg-ring text-ring-foreground" aria-labelledby="t-last" data-on-ring>
+  <h2 id="t-last">It has done the rest. This is the one thing left for you.</h2>
+  <div class="hole bg-background"><a class="font-display" href="https://fractera.ai">Get Fractera</a></div>
+  <p class="end font-display"><span>Your assistant.</span> <span>Finally yours.</span></p>
+</section>
+</main>
+<script>/*js*/</script>
+</body>
+</html>

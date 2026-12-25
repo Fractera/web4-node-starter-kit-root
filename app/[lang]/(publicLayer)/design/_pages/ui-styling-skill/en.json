@@ -1,0 +1,295 @@
+{
+  "title": "UI Styling — design skill by nextlevelbuilder",
+  "description": "UI Styling builds interfaces from shadcn/ui parts and Tailwind classes. What it asks of you, where it falls short and how it is used in Fractera.",
+  "keywords": "ui-styling, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "UI Styling is a skill by nextlevelbuilder that has an agent build an interface out of ready parts: shadcn/ui components, which stand on Radix UI, dressed with Tailwind classes. It also carries a second method for posters and other pictures on a canvas.",
+      "bid": "ust01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What UI Styling does with a page",
+      "bid": "ust02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Parts that arrive as code",
+      "bid": "ust03"
+    },
+    {
+      "kind": "text-p",
+      "text": "With shadcn/ui, the code of a part is copied into your own project, where you can read and change it. The skill's references give code for about twenty-five parts, among them buttons, inputs, a form with checks, a date picker, cards, tabs, an accordion, dialogs, a drawer, a command box, a table and a progress bar. Its practices start with composing small parts, using utility classes directly and designing for the phone first.",
+      "bid": "ust04"
+    },
+    {
+      "kind": "text-p",
+      "text": "Accessibility is high on that list. The Radix parts bring keyboard movement, focus that stays inside an open dialog and returns when it closes, and names and states that a screen reader can announce. The skill tells the agent never to remove a focus mark and asks for a contrast of 4.5 to 1 for text and 3 to 1 for large text.",
+      "bid": "ust05"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Colours, dark mode and small screens",
+      "bid": "ust06"
+    },
+    {
+      "kind": "text-p",
+      "text": "Colours live in CSS variables with names such as background, foreground, primary, muted, border and ring, and every part reads them. Dark mode is handled with next-themes. The Tailwind references cover utility classes, breakpoints, container queries, the @theme directive and custom utilities.",
+      "bid": "ust07"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A second job: pictures on a canvas",
+      "bid": "ust08"
+    },
+    {
+      "kind": "text-p",
+      "text": "For a poster or a piece of brand material the skill works in two steps. First the agent writes a short philosophy of four to six paragraphs and gives it a name. Then it draws the picture, mostly visual with about a tenth of it text, in two to five colours, with nothing falling off the page and nothing overlapping. The result is a note in Markdown and a PDF or PNG. The fonts for it come with the skill: 54 files of 27 families, each under the SIL Open Font License 1.1.",
+      "bid": "ust09"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "ust10"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What sets it off",
+      "bid": "ust11"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill asks to be used when there is an interface to build in a React framework such as Next.js, Vite, Remix or Astro: dialogs, forms, tables and navigation, layouts that fit several screens, dark mode, themes, data tables, charts, command palettes and quick prototypes. Posters and brand material are on the same list.",
+      "bid": "ust12"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two Python scripts",
+      "bid": "ust13"
+    },
+    {
+      "kind": "text-p",
+      "text": "One script writes a Tailwind config with your colours, fonts, spacing, breakpoints and plugins from the command line. It needs no packages and will not replace an existing config unless you force it. The other is a wrapper around the shadcn command that adds parts. When we ran it as a rehearsal in an empty folder, it stopped and asked for the shadcn setup command first.",
+      "bid": "ust14"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "ust15"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "ust16"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits someone building app screens or a site in React who wants dialogs, forms and tables that already work with a keyboard. It fits a project that already uses Tailwind and shadcn/ui, or is about to, and wants one set of habits for theming and small screens. A designer who makes marketing pictures gets the canvas method in the same folder.",
+      "bid": "ust17"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "ust18"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a weak choice if your pages are plain static HTML and you expect the parts to drop in, because shadcn/ui is React. It is also a weak choice if you want a strong look to come out of it by default. Its example dashboard is a grid of equal cards, so the character of a page has to come from your brief or from another source.",
+      "bid": "ust19"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Its neighbours in this catalog",
+      "bid": "ust20"
+    },
+    {
+      "kind": "text-p",
+      "text": "[ui-ux-pro-max](/en/design/nextlevelbuilder-ui-ux-pro-max-skill), from the same repository, chooses a style, colours and fonts for a product, while UI Styling builds the parts that the chosen look is put on.",
+      "bid": "ust21"
+    },
+    {
+      "kind": "text-p",
+      "text": "[Design System](/en/design/uupm-design-system-skill), also from that repository, orders values into three layers. UI Styling uses values without ordering them, and Design System names it as one of its two sibling skills.",
+      "bid": "ust22"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "ust23"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A project that can take the parts",
+      "bid": "ust24"
+    },
+    {
+      "kind": "text-p",
+      "text": "The parts are written TypeScript first and need a React project that has been set up for shadcn/ui. Say which framework you use and whether you need a dark theme. If your site is static, tell the agent early: it can copy the shape and behaviour of a part with the browser's own controls, and that is a different piece of work from installing it.",
+      "bid": "ust25"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Your colours and your own check",
+      "bid": "ust26"
+    },
+    {
+      "kind": "text-p",
+      "text": "Give the agent real colour values and the fonts you mean to use. Then ask someone, or a tool, to check the result. The accessibility reference has a list of fourteen points, from keyboard use and form errors to reduced motion, zoom at 200 per cent and skip links. It names Lighthouse, axe and NVDA as tools, and the skill has no script that runs these checks for you.",
+      "bid": "ust27"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "ust28"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A colour that stays a word",
+      "bid": "ust29"
+    },
+    {
+      "kind": "text-p",
+      "text": "The config script writes whatever value it is given. The example in the skill passes brand:blue, and the config then holds the word «blue» with no shades made from it. The script measures no contrast either. It also writes the older kind of config file, which Tailwind 4 reads only when the stylesheet names it with @config.",
+      "bid": "ust30"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two licences",
+      "bid": "ust31"
+    },
+    {
+      "kind": "text-p",
+      "text": "The LICENSE.txt in the skill's folder is the Apache License 2.0, while the head of SKILL.md says MIT, as the repository does. The two do not agree. We followed the file in the folder, and if the licence matters to your company, ask the author before you rely on either.",
+      "bid": "ust32"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How UI Styling is used in Fractera",
+      "bid": "ust33"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "ust34"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. UI Styling is one of them.",
+      "bid": "ust35"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add a brief if you like, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You look at the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design. The studio and its skills are free, and each test page is built on your own Claude subscription.",
+      "bid": "ust36"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "ust37"
+    },
+    {
+      "kind": "text-p",
+      "text": "Our preview is one static HTML page, so neither React nor the shadcn code is on it. We took the form and behaviour of each part and let the browser's own controls do the work: links and buttons, a checkbox for each switch and each step, a range input for the slider, a dialog for the question before publishing, and details elements for the accordions. The command box and the tabs needed our own script. Without scripts, all six tab panels stand open.",
+      "bid": "ust38"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page is built around one very thick focus ring, drawn in place of the browser's thin outline, that stands round the thing waiting for you. It has 45 controls and 6 panels. We walked it with the Tab key in Chrome: 38 stops, with the ring at every one. The automated checker axe-core failed no rule at desktop and phone width, although it could not judge the contrast of a few words. No screen reader was used. The palette was written by the skill's config script, and both fonts, Boldonse and National Park, come from its canvas folder.",
+      "bid": "ust39"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "ust40"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "ust41"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill sits in the repository nextlevelbuilder/ui-ux-pro-max-skill, and its file names claudekit as author, version 1.0.0. The folder holds the instructions, seven references, two Python scripts with their tests and the fonts. The repository had 170,622 GitHub stars on 25 December 2026. They belong to the whole repository, and the table below shows the catalog's older count.",
+      "bid": "ust42"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@ui-styling`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "44,844"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "mzx2e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "ust43"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview, pick one of the prepared requests and press Yes, or go through the page with the Tab key and watch the ring.",
+      "bid": "ust44"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "UI Styling",
+      "page": "/design-live/uupm-ui-styling/index.html",
+      "shot": "/design-live/uupm-ui-styling/desktop.png",
+      "bid": "p7b8s"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the UI Styling skill?",
+          "a": "A skill by nextlevelbuilder that guides an agent to build interfaces from shadcn/ui parts on Radix UI with Tailwind classes, and to draw posters and brand pictures on a canvas."
+        },
+        {
+          "q": "Do I need React?",
+          "a": "For the shadcn/ui parts themselves, yes. A static page can take their shape and behaviour with the browser's own controls, as our preview does."
+        },
+        {
+          "q": "Will it make my page accessible?",
+          "a": "It gives a good start through the Radix parts and a list of fourteen checks. Someone still has to run the checks."
+        },
+        {
+          "q": "Does it choose colours and fonts for me?",
+          "a": "Its main work is building parts. It has a script that writes your colours and fonts into a config, and choosing a look for a product is the job of ui-ux-pro-max in the same repository."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The folder carries the Apache License 2.0 and SKILL.md says MIT, both open licences. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "ust45"
+    }
+  ]
+}

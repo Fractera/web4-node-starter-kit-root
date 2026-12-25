@@ -68,5 +68,15 @@
    "en": "It sorts colours and sizes into three layers: raw values, purposes and parts.",
    "ru": "Раскладывает цвета и размеры по трём слоям: значения, назначения и части страницы."
   }
+ },
+ "uupm-ui-styling": {
+  "tone": [
+   "#d3dbd2",
+   "#4016ff"
+  ],
+  "line": {
+   "en": "It builds from parts that already answer the keyboard, then dresses them.",
+   "ru": "Собирает страницу из частей, которые уже слушаются клавиатуры, и одевает их."
+  }
  }
 }

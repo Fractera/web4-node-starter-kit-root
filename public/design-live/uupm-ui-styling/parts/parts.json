@@ -1,0 +1,182 @@
+{
+ "parts": [
+  {
+   "name": "Links and link buttons",
+   "count": 12,
+   "shadcn": "Button, `asChild` on a link",
+   "native": "`<a href>`",
+   "keys": "Enter",
+   "heard": "the words, «link»"
+  },
+  {
+   "name": "The request",
+   "count": 1,
+   "shadcn": "Command, `CommandInput`",
+   "native": "`<input type=\"text\">` with `role=\"combobox\"`",
+   "keys": "typing narrows the answers; Down and Up move through them, Down from the last goes on to the switch; Enter takes the answer and goes to «Yes»",
+   "heard": "«You asked for», the request, then the answer the ring is on, with its place in the list"
+  },
+  {
+   "name": "The yes",
+   "count": 1,
+   "shadcn": "Button",
+   "native": "`<button>`",
+   "keys": "Enter, Space; Up goes back to the switch",
+   "heard": "«Yes, button»; afterwards «Nothing is waiting for you.» and what happens with the post"
+  },
+  {
+   "name": "Start again",
+   "count": 1,
+   "shadcn": "Button, `variant=\"outline\"`",
+   "native": "`<button>`, there only after the yes",
+   "keys": "Enter, Space",
+   "heard": "«Start again, button»"
+  },
+  {
+   "name": "Reminder switch",
+   "count": 1,
+   "shadcn": "Switch",
+   "native": "`<input type=\"checkbox\" role=\"switch\">`",
+   "keys": "Space; Down goes on to «Yes», Up back to the answers",
+   "heard": "its label, «switch, off»"
+  },
+  {
+   "name": "Tabs of the six jobs",
+   "count": 6,
+   "shadcn": "Tabs, `TabsTrigger`",
+   "native": "`<button role=\"tab\">`",
+   "keys": "one Tab stop for all six; arrows, Home and End move and open",
+   "heard": "the word, «tab, selected, 1 of 6»"
+  },
+  {
+   "name": "Panels of the six jobs",
+   "count": 6,
+   "shadcn": "Tabs, `TabsContent`",
+   "native": "`role=\"tabpanel\"`, one open at a time; without the script all six stand open",
+   "keys": "Tab from the open tab",
+   "heard": "the tab's word, then the text"
+  },
+  {
+   "name": "Publish",
+   "count": 1,
+   "shadcn": "Switch that opens an Alert Dialog",
+   "native": "`<input type=\"checkbox\" role=\"switch\">`",
+   "keys": "Space opens the question; the switch never stays on",
+   "heard": "«Publish, switch, off», that it opens a dialog, and the sentence under it"
+  },
+  {
+   "name": "Not now · Yes, publish it",
+   "count": 2,
+   "shadcn": "Alert Dialog, cancel and action",
+   "native": "`<dialog>` opened as a modal, two `<button>`",
+   "keys": "the first has the keyboard when it opens; Tab stays inside; Escape is «Not now»; then back to the switch",
+   "heard": "the question, its explanation, the button"
+  },
+  {
+   "name": "Draft, Look things up, Remember, Bring things up",
+   "count": 4,
+   "shadcn": "Switch",
+   "native": "`<input type=\"checkbox\" role=\"switch\">`",
+   "keys": "Space",
+   "heard": "the label, «switch, on»"
+  },
+  {
+   "name": "Memory",
+   "count": 4,
+   "shadcn": "Accordion, `type=\"single\"`",
+   "native": "`<details name>` and `<summary>`; opening one closes the other",
+   "keys": "Enter, Space",
+   "heard": "the date and the line, «collapsed» or «expanded»"
+  },
+  {
+   "name": "The house",
+   "count": 1,
+   "shadcn": "Collapsible",
+   "native": "`<button aria-expanded>`",
+   "keys": "Enter, Space",
+   "heard": "«Memory Files Keys What goes out of the door?, button, collapsed»"
+  },
+  {
+   "name": "The night",
+   "count": 1,
+   "shadcn": "Slider",
+   "native": "`<input type=\"range\">`",
+   "keys": "arrows, Home, End",
+   "heard": "«Move through one night», then the hour and what happens in it"
+  },
+  {
+   "name": "The three steps",
+   "count": 3,
+   "shadcn": "Checkbox",
+   "native": "`<input type=\"checkbox\">`",
+   "keys": "Space",
+   "heard": "the step, «checkbox, not checked»; after the third «That was the whole setup.»"
+  },
+  {
+   "name": "Questions",
+   "count": 7,
+   "shadcn": "Accordion, `type=\"multiple\"`",
+   "native": "`<details>` and `<summary>`",
+   "keys": "Enter, Space",
+   "heard": "the question, «collapsed» or «expanded»"
+  }
+ ],
+ "list": [
+  [
+   "All interactive elements keyboard accessible.",
+   "Yes, walked above."
+  ],
+  [
+   "Focus indicators visible.",
+   "The page's one bold thing."
+  ],
+  [
+   "Screen reader announces all content correctly.",
+   "Names, roles and states are in the markup; not listened to."
+  ],
+  [
+   "Form errors announced.",
+   "The page has no form to send. A request that fits no answer is said aloud (`role=\"status\"`)."
+  ],
+  [
+   "Contrast meets WCAG AA.",
+   "The table below; the build refuses less."
+  ],
+  [
+   "Semantic HTML.",
+   "Header, nav, main, sections named by their headings, a real table."
+  ],
+  [
+   "Names for icon-only buttons.",
+   "There are none; the mark has its text beside it, or its alternative text on the narrowest screens."
+  ],
+  [
+   "Dialog focus trap.",
+   "The browser's modal dialog: Tab stays inside, the keyboard returns to the switch."
+  ],
+  [
+   "Live regions.",
+   "After the yes, after publishing, after the third step, and for a request with no answer."
+  ],
+  [
+   "Reduced motion.",
+   "The ring stands in the new place at once."
+  ],
+  [
+   "Works at 200 % zoom.",
+   "Measured as a window half as wide: 1440 px at 200 % is 720 px, inside the measured range."
+  ],
+  [
+   "Tab order logical.",
+   "It is the order of the text; no tabindex above 0."
+  ],
+  [
+   "Skip link.",
+   "The first stop."
+  ],
+  [
+   "Automated check.",
+   "axe-core on the page at 1440 and 390 px, before and after the yes: no rule failed; it could not judge the contrast of the headline's ringed words and of the words on the drawn house, and those pairs are in the table below."
+  ]
+ ]
+}

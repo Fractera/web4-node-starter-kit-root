@@ -121,6 +121,17 @@
    "repo": "https://github.com/alchaincyf/huashu-design"
   },
   {
+   "id": "nextlevelbuilder/ui-ux-pro-max-skill@design-system",
+   "name": "Design System",
+   "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "href": "/en/design/uupm-design-system-skill",
+   "ready": true,
+   "preview": "uupm-design-system",
+   "note": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for…",
+   "stars": 144274,
+   "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  {
    "id": "wshobson/agents@brand-landingpage",
    "name": "Brand Landingpage",
    "by": "wshobson/agents",
@@ -175,13 +186,13 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "nextlevelbuilder/ui-ux-pro-max-skill@design-system",
-   "name": "Design System",
+   "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
+   "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
-   "href": "/en/design/uupm-design-system-skill",
+   "href": "/en/design/ui-styling-skill",
    "ready": true,
-   "preview": "uupm-design-system",
-   "note": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for…",
+   "preview": "uupm-ui-styling",
+   "note": "This skill guides an agent through building user interfaces with shadcn/ui components on Radix primitives, Tailwind utility classes…",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
@@ -467,16 +478,6 @@
    "note": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source…",
    "stars": 8662,
    "repo": "https://github.com/google-labs-code/stitch-skills"
-  },
-  {
-   "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
-   "name": "UI Styling",
-   "by": "nextlevelbuilder/ui-ux-pro-max-skill",
-   "href": "https://design.fractera.ai/en/ui-styling-skill",
-   "ready": false,
-   "note": "This skill guides an agent through building user interfaces with shadcn/ui components on Radix primitives, Tailwind utility classes…",
-   "stars": 144274,
-   "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@banner-design",

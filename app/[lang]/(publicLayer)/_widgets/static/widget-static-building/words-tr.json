@@ -1,0 +1,139 @@
+{
+ "hero": {
+  "brand": "Geliştirme",
+  "open": "Açık kod, MIT",
+  "h1": "Web siteleri ve uygulamalar için yapay zekâ ajanları",
+  "gold": "İşin ağır kısmı hazır. Size hangi ürüne ihtiyacınız olduğunu söylemek kalıyor.",
+  "lead": "Giriş, veritabanı, dosyalar, roller, ödemeler ve bellek Fractera’nın parçasıdır ve ayrı servisler olarak çalışır. Yeni bir site oluşturulduğu anda bunlara bağlanır; ajan yalnızca ürününüzü farklı kılan kısmı yazar. Daha az yeni kod, daha az token, daha kısa süre ve daha ucuz değişiklik demektir.",
+  "facts": [
+   "Giriş ve 14 rol hazır",
+   "Veritabanı, dosyalar ve arama hazır",
+   "Önce tasarım, sonra kod",
+   "Her ürünün kendi ajanı var"
+  ],
+  "get": "Fractera’yı alın",
+  "code": "Kod GitHub’da",
+  "site": "Web sitesi",
+  "app": "Telegram Mini App",
+  "note": "Tek ürün, iki biçim. Ekranlar örnek olarak çizildi; müşterileriniz için Telegram uygulamaları yakında geliyor.",
+  "left": "Masaüstü uygulamaları",
+  "right": "Telegram Mini Apps"
+ },
+ "labels": {
+  "how": "Nasıl çalışır",
+  "gives": "İşletmeye ne kazandırır",
+  "limit": "Bugünkü sınır",
+  "more": "Devamını okuyun",
+  "soon": "Yakında"
+ },
+ "sections": {
+  "foundation": {
+   "kicker": "Temel",
+   "title": "Hazır temel: giriş, veritabanı, dosyalar ve ödemeler",
+   "gold": "Altyapı her proje için yeniden yazılmaz.",
+   "how": "Müşteri hesabı olan bir ürün kayıt, roller, veritabanı, dosya deposu, arama ve ödeme ister. Fractera’da bunlar bitmiş servislerdir. Site bir şablondan doğar, bu servisleri hemen çağırır ve her depoda kendi anahtarını ve kendi alanını alır.",
+   "gives": "Bütçe iş mantığına gider. Hazır katman için ikinci kez ödeme yapmazsınız, ne haftalarla ne tokenlarla.",
+   "limit": "Ödemeler, Google ile giriş ve e-postayla gelen giriş bağlantıları, bu hizmetlerin anahtarlarını siz ekledikten sonra çalışır."
+  },
+  "design": {
+   "kicker": "Tasarım",
+   "title": "Site tasarımı: gerçek seçenekler ve A/B testi",
+   "gold": "Önce bitmiş sayfalar karşılaştırılır, sonra seçim yapılır.",
+   "how": "Katalogda yüzden fazla tasarım becerisi var. Ajan kendi sayfanızı bunlardan birkaçıyla, bir turda en fazla beş tanesiyle kurar; siz de seçenekleri telefonda ve bilgisayarda karşılaştırırsınız. Onayladığınız seçenek, diğer sayfaların kurulduğu renk, yazı tipi ve boşluk takımına dönüşür. A/B testi için sitede iki seçenek kalır: ikisi de önceden kurulur, ziyaretçi hep kendi seçeneğini görür, veritabanı başvuruları sayar.",
+   "gives": "Tasarımı ziyaretçilerin davranışı değerlendirir. Kazanan bir sonraki karşılaştırmaya geçer.",
+   "limit": "Panelde A/B testi düğmesi henüz yok: testi siteniz için ajan kurar. Ziyaretçi azsa seçenekler arasındaki fark hiçbir şeyi kanıtlamaz."
+  },
+  "quiz": {
+   "kicker": "Planlama",
+   "title": "Ürün testi: ilk kod satırından önce alınan kararlar",
+   "gold": "Derinliği ve kendi payınızı siz belirlersiniz.",
+   "how": "Ajan ürünün ağacını kurar: modüller, senaryolar, kurallar. Derinlik bir ile beş düzey arasındadır. İkinci ayar, soruların ne kadarını ajanın yanıtlayacağını belirler. %0’da hepsini siz yanıtlarsınız, %75’te onun önerilerini denetlersiniz, %100’de yalnızca en üst düzeyi onaylarsınız.",
+   "gives": "Planlama, ayırmaya hazır olduğunuz kadar zaman alır. Sonunda ürünün anlaşılır bir dille yazılmış tanımı ortaya çıkar ve PDF olarak indirilebilir.",
+   "limit": "Para, mülkiyet, yayımlama ve gizli bilgiler her ayarda sizinle kararlaştırılır. Beşinci düzey binlerce soru ve hissedilir bir token harcaması anlamına gelebilir."
+  },
+  "versions": {
+   "kicker": "Yayın",
+   "title": "Sürüm sürüm ürün: bütün olarak planlanır, parça parça yayımlanır",
+   "gold": "İlk sürüm küçüktür ve tek başına işe yarar.",
+   "how": "Test ürünü bütün olarak saklar, ajan onu sürümlere böler. Her sürümün kendi faydası, hazır olduğunu gösteren bir işareti ve sınadığı bir varsayımı vardır. Aynı anda yalnızca biri yapılır. İnsanlar onu dener, sonuç da sonrakilerin planını değiştirir.",
+   "gives": "Yanlış bir fikir bütün bütçeye değil, küçük bir sürüme mal olur. İşlevler sırayla eklenir, bütün resim göz önünde kalır.",
+   "limit": "Sürümün çalıştığını siz söylersiniz. Ajan onu kendi başına tamamlanmış sayamaz."
+  },
+  "reverse": {
+   "kicker": "Tersine mühendislik",
+   "title": "Tersine mühendislik: başkalarının deneyimi sizin ürününüzde",
+   "gold": "Davranış ve mantık alınır. Kod, metinler ve marka sahibinde kalır.",
+   "how": "İnceleme aracı yerleşiktir. Ajan sitenin kurallarına bakar, ürünü ayrı bir tarayıcıda açar; ekranları, geçişleri, durumları ve hataları kaydeder. Başkasının sitesinde hiçbir zaman form göndermez. Her sonuç bir kayda dayanır; bulunan davranış size gerekliyse teste girer.",
+   "gives": "Sepeti, rezervasyonu veya müşteri hesabını sıfırdan tasarlamazsınız: pazar bunun nasıl çalıştığını zaten gösterdi.",
+   "limit": "Site otomatik erişimi yasaklıyorsa geriye kendi ekran görüntüleriniz kalır. AB ve ABD hukuku fikirleri ve işlevleri korumaz, ama kodu, metinleri ve görselleri korur. Sözleşmeler, patentler ve ticari markalar ayrıca geçerlidir."
+  },
+  "site": {
+   "kicker": "Web sitesi",
+   "title": "Rolleri olan, yıllarca büyüyen bir web sitesi",
+   "gold": "Sayfalar ziyaretçiden önce hazırdır, hesaplar role göre açılır.",
+   "how": "Kişisel Karargâhınız Next.js üzerinde bir site kurmanızı sağlar. Herkese açık sayfalar önceden kurulur ve her şeyi yeniden derlemeden güncellenir; kendi alan adınız varsa Cloudflare bir kopyasını tutar. Her sayfaya erişim role göre verilir: alıcı, yönetici, destek, sistem yöneticisi ve diğerleri, toplam 14 rol.",
+   "gives": "Yeni sayfa, veri içeren bir klasör olarak eklenir. Ajan projenin yalnızca gereken kısmını okur; bu yüzden sitenin büyümesi bağlam penceresine takılmaz.",
+   "limit": "Mimari yoğun trafik düşünülerek tasarlandı, ancak yük testi yapmadık. Redis için yer ayrıldı, Redis’in kendisi henüz bağlı değil."
+  },
+  "miniapp": {
+   "kicker": "Mesajlaşma",
+   "title": "Telegram Mini Apps: sohbetin içinde bir uygulama",
+   "gold": "Karargâhın bir web sitesi, Telegram’da ise birçok uygulaması olabilir.",
+   "how": "Müşteri size zaten Telegram’dan yazıyor; uygulama da kurulum gerektirmeden orada açılıyor: katalog, randevu, sipariş, hesap. Müşteriler için bir uygulama, kuryeler için bir başkası, tek bir hizmet için de ayrı bir uygulama olabilir. Hepsi aynı veritabanını, aynı girişi ve aynı rolleri kullanır.",
+   "gives": "Müşteriye sorusunu sorduğu yerde hizmet verilir. Başka bir siteye giderken kimse kaybolmaz.",
+   "limit": "Mini App bugün karargâhın sahibi için çalışıyor: projeler, takvim, ayarlar. Müşterileriniz için uygulamalar yakında geliyor."
+  },
+  "mobile": {
+   "kicker": "Telefon",
+   "title": "React Native ile iPhone ve Android uygulamaları",
+   "gold": "Site ve uygulama aynı sunucu tarafını paylaşır.",
+   "how": "Uygulamanın ekranları React Native ile yazılır; tek proje hem iPhone hem Android sürümünü verir. Veritabanı, giriş, roller ve ödemeler sitedekiyle aynı kalır. Ajan planlamada, malzemelerin hazırlanmasında ve App Store ile Google Play’de yayımlamada size eşlik eder.",
+   "gives": "Alıcı siteden de gelse telefondan da gelse aynı hesaba girer. Sunucu tarafına iki kez ödeme yapmazsınız.",
+   "limit": "Bu bölüm hazırlanıyor. Geliştirici hesapları sizin adınıza açılır, yayımlama kararını ise Apple ve Google verir."
+  },
+  "agent": {
+   "kicker": "Ajan",
+   "title": "Her ürünün kendi Claude Code ajanı var",
+   "gold": "Onuncu proje ilkini pahalılaştırmaz.",
+   "how": "Her ürünün ayrı bir Claude Code ajanı vardır; kendi deposu, talimatı, belleği ve bağlam penceresiyle. Komşu ürünlerin kodunu görmez. İki ürün birbirinin verisine ihtiyaç duyduğunda ajanları bir kez API üzerinde anlaşır, sonra servisler birbirini model olmadan çağırır.",
+   "gives": "Bir değişikliğin maliyeti tek bir ürünün büyüklüğüne bağlıdır. Yanındaki proje ve otomasyon sayısı bunu etkilemez.",
+   "limit": "Ajanlar Claude aboneliğinizle çalışır ve onun limitini paylaşır. Kapalı bir ajan token harcamaz."
+  }
+ },
+ "faq": {
+  "title": "Başlamadan önce sorular",
+  "gold": "İşletme sahibinin karar vermesi gerekenlere kısa yanıtlar.",
+  "items": [
+   [
+    "Kendi geliştiricim olmalı mı?",
+    "Başlamak için hayır: kodu ajan yazar, siz ürünle ilgili soruları yanıtlar ve sonucu onaylarsınız. İç sistemlerinizle bağlantı kurulacaksa teknik bir uzman işe yarar."
+   ],
+   [
+    "Sonuç kime ait?",
+    "Size. Kod, veritabanı ve dosyalar sizin bilgisayarınızda veya sunucunuzdadır; depo da sizin GitHub hesabınızda oluşturulur."
+   ],
+   [
+    "Neye ödeme yapacağım?",
+    "Ajanların çalıştığı Claude aboneliğine ve kiralarsanız bir sunucuya. Fractera MIT lisansıyla ücretsizdir."
+   ],
+   [
+    "Beğendiğim bir siteden yola çıkabilir miyim?",
+    "Evet. Ajan o sitenin kurallarına bakar ve nasıl çalıştığını inceler. Tasarım, metinler ve kod size ait olur."
+   ],
+   [
+    "Bir sürümün hazır olduğuna kim karar verir?",
+    "Siz. Onayınız olmadan yeni sürüm yayımlanmaz, önceki sürüme de dönebilirsiniz."
+   ],
+   [
+    "Bugün ne çalışıyor, sonra ne gelecek?",
+    "Bugün web siteleri, ürün testi, sürümler, başka ürünlerin incelenmesi ve tasarım stüdyosu çalışıyor. Müşteriler için Telegram uygulamaları ve mobil uygulamalar yakında geliyor."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Ajana hangi ürüne ihtiyacınız olduğunu söyleyin",
+  "text": "Temel hazır. İlk sürüm, ona kimin ihtiyacı olduğu ve neyi kanıtlaması gerektiği üzerine bir konuşmayla başlar.",
+  "get": "Fractera’yı alın",
+  "code": "Kod GitHub’da"
+ }
+}

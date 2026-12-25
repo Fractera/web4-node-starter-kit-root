@@ -1,0 +1,233 @@
+{
+ "hero": {
+  "brand": "Fractera’nın mimarisi",
+  "open": "Açık kod, MIT",
+  "h1": "Kendi sunucunuzda yapay zekâ ajanı mimarisi: sohbetin altında ne var",
+  "gold": "Bu sayfadaki her mikro servis bir başlangıç paketidir: alın, çalıştırın, kendinize uyarlayın.",
+  "lead": "Telegram’daki sohbet yalnızca giriştir. Altında bir düğüm çalışır: çekirdek, kendi ajanları olan ayrı sunucular, bellek, graf ve rollü giriş. Hepsi sizin bilgisayarınızda veya sunucunuzdadır; istediğiniz parçayı açıp kodunu okuyabilirsiniz.",
+  "facts": [
+   "1,19 milyon satır kod",
+   "tekrarsız yaklaşık 280 bin",
+   "bir geliştirici, bir yıldan kısa süre",
+   "her çekirdek derlemesinden önce 198 adım"
+  ],
+  "get": "Fractera’yı alın",
+  "code": "Kod GitHub’da",
+  "note": "Kod sayıları projenin README dosyasından alındı. Adımlar 24 Aralık 2026’da çekirdeğin package.json dosyasında sayıldı."
+ },
+ "labels": {
+  "how": "Nasıl kuruldu",
+  "check": "Kendiniz denetleyin",
+  "take": "Alın",
+  "limit": "Sınır",
+  "more": "Devamını okuyun"
+ },
+ "sections": {
+  "microservices": {
+   "kicker": "Temel",
+   "title": "Yapay zekâ ajanları için mikro servisler: her çözüme ayrı sunucu",
+   "gold": "Site, mağaza, arama veya bellek; her biri kendi başına çalışır.",
+   "how": "Bir mikro servisin kendi klasörü, deposu, süreci, sürüm geçmişi ve ajanı vardır. Servisler birbirini yayımlanmış arayüzlerle çağırır, başkasının koduna veya tablolarına hiçbir zaman girmez. Biri düşerse bir gözcü yanıt vermeyen arayüzü fark eder ve onu model olmadan yeniden başlatır; diğerleri yanıt vermeyi sürdürür.",
+   "check": "Kayıt defteri her servisi, deposunu ve sabitlenmiş sürümünü adıyla gösterir.",
+   "take": "Temiz bir servis şablonu: Next.js, giriş, ajan ve denetimler içinde hazır.",
+   "limit": "Giriş, veritabanı ve dosyalar ortaktır. Veritabanı durursa bunu herkes hisseder."
+  },
+  "orchestrator": {
+   "kicker": "Çekirdek",
+   "title": "Yapay zekâ ajanı orkestratörü: çekirdek tek bir standardı korur",
+   "gold": "Servisleri birbirine bağlar, standardı ise kod bekler.",
+   "how": "Çekirdek kayıt defterini tutar, şablondan servis oluşturur, hazır olanları kurar ve ajanlarını birbiriyle tanıştırır. Kendi derlemelerinin her birinden önce 198 adım çalışır: denetimler, testler ve dosya hazırlığı. Kırmızı bir denetim derlemeyi durdurur, onu ikna etmenin yolu yoktur.",
+   "check": "package.json içindeki prebuild satırı: bütün adımlar sırasıyla.",
+   "take": "Çekirdeğin kendisi: kayıt defteri, panel, kurallar ve ana ajan.",
+   "limit": "Çekirdek yeniden başladığında ajanlar da onunla durur, sonra geri döner. Siteler çalışmayı sürdürür."
+  },
+  "claude": {
+   "kicker": "Ajan",
+   "title": "Her servisin içinde bir Claude Code ajanı",
+   "gold": "Her birinin kendi konuşması, belleği ve talimatı var.",
+   "how": "Bir ajanın talimatı iki bölümden oluşur. İlki herkes için aynıdır ve mühürlüdür: mührü atlayan bir değişiklik derlemeyi başarısız kılar. İkinci bölümü ajan kendi işi için kendisi yazar. Böylece akraba servisler birbirini anlar, yine de farklı beceriler geliştirir.",
+   "check": "Talimatın mührünü karşılaştıran betik.",
+   "take": "Servis şablonunun içinde, becerileriyle hazır bir ajan.",
+   "limit": "Ajan talimatını yalnızca siz kabul edince değiştirir, her gözden geçirmede en fazla üç değişiklik yapar."
+  },
+  "zero": {
+   "kicker": "Ekonomi",
+   "title": "Zero token architecture: tekrar edeni kod yapar",
+   "gold": "Model görevi bir kez çözer, sonra bir program onu tekrarlar.",
+   "how": "Bir iş geri geldiğinde ajan onu betiğe, arayüze veya takvim kaydına dönüştürmeyi önerir. İki ajan bir kez API üzerinde anlaşır, bundan sonra servisleri birbirini doğrudan çağırır. Kelsey Hightower bu yaklaşıma zero token architecture adını verdi.",
+   "check": "Ajanın bu öneriyi hangi kurala göre yaptığı.",
+   "take": "Yardımcı servis şablonu: arayüz, anahtar ve giriş denetimi yazılmış durumda.",
+   "limit": "Betik ancak siz evet dedikten sonra ortaya çıkar. Düğüm kendiliğinden hiçbir şeyi yeniden yazmaz."
+  },
+  "models": {
+   "kicker": "Modeller",
+   "title": "Hangi görev için hangi yapay zekâ modeli",
+   "gold": "Pahalı model kod yazar, ucuz model toplantıyı hatırlatır.",
+   "how": "Model işe göre seçilir. Opus kod yazar ve yapımı yönetir, Sonnet metin yazar ve iş süreçlerini yürütür, Haiku basit işleri yapar. Ses ve çeviri sizin anahtarınızla OpenAI üzerinden geçer. Vektörleri kendi makinenizdeki küçük bir model hesaplar, anahtar gerekmez.",
+   "check": "İş türüne göre model tablosu, doğrudan kodun içinde.",
+   "take": "Kendi servisiniz için kuralı değiştirebilir veya oraya başka bir model bağlayabilirsiniz.",
+   "limit": "Ajanların kendisi yalnızca Claude üzerinde, sizin aboneliğinizle çalışır."
+  },
+  "memory": {
+   "kicker": "Bellek",
+   "title": "Yapay zekâ ajanı belleği: diskteki dosyadan derin belleğe",
+   "gold": "Yanıt aşağıdan yukarıya, ucuzdan pahalıya doğru aranır.",
+   "how": "En altta dosyanın kendisi, üstünde bir veritabanı satırı, bir vektör ve bir graf bulunur. Derin bellek yeni bir şeyi modelle bir kez okur, bu katmanlara dağıtır, sonra onu kelimelerle, anlamla ve bağlantılarla bulur. Bir yanıt en fazla bir model çağrısı ister.",
+   "check": "Belleğin sözleşmesi: üç fiil ve tek bir yanıt biçimi.",
+   "take": "Cümleleri, fotoğrafları, PDF’leri ve sesli notları saklayan derin bellek servisinin tamamı.",
+   "limit": "Ölçülen iki yanıt 36 ve 42 saniye sürdü. Derin bellek istek üzerine unutmayı henüz bilmiyor."
+  },
+  "graph": {
+   "kicker": "Bilgi",
+   "title": "Dil modeli olmadan bilgi grafiği ve vektörler",
+   "gold": "Hesabı kendi işlemciniz yapar, anahtar gerekmez.",
+   "how": "Vektörleri yerel bir MiniLM modeli üretir: metin başına 384 sayı, kısa bir cümle için 6 ile 25 milisaniye. Graf LightRAG motoruyla çalışır, varlıkları bağlantılarıyla saklar ve anahtar kelimelerle yanıt verir. Bir graf çağrısı yaklaşık iki saniye sürer.",
+   "check": "Model, boyutu ve ölçümler vektörlerin README dosyasında.",
+   "take": "Graf servisi: motor bir sürüme sabitlenmiş, arayüzler açıklanmış.",
+   "limit": "Serbest metindeki bağlantıları ilk okumada bir dil modeli çıkarır. O olmadan graf hazır verilerden kurulur."
+  },
+  "auth": {
+   "kicker": "Erişim",
+   "title": "Yapay zekâ uygulamaları için giriş ve roller: tek giriş, 14 rol",
+   "gold": "Yeni servis kimin geldiğini sorar, kendi giriş kodunu yazmaz.",
+   "how": "Giriş ayrı bir servis olarak çalışır. Diğerleri ona kimin hangi rollerle geldiğini sorar. 14 rol ve bir misafir vardır, erişim sayfa sayfa belirlenir ve kilit sunucudadır. Parolalı e-posta hemen çalışır; Google ve e-postayla gelen bağlantı sizin anahtarlarınızı bekler.",
+   "check": "Bütün roller tek bir dosyada yazılı.",
+   "take": "Giriş servisi: oturumlar, roller, kişi listesi ve kendi alan adınız için tek oturum açma.",
+   "limit": "Parola kurtarma ve iki adımlı giriş yok, dışarıdan bir denetim de yapılmadı."
+  },
+  "next": {
+   "kicker": "Motor",
+   "title": "Sayfaların istekten önce hazır olduğu Next.js temeli",
+   "gold": "Ziyaretçi bitmiş bir sayfa alır, veritabanı bu işe karışmaz.",
+   "how": "Her servisin içinde Next.js 16 ve React 19 var. Herkese açık sayfalar önceden kurulur; yeni bir sayfa, yeni kod gerektirmeyen bir veri klasörüdür. Tek bir satır bir sayfayı dinamik yaptıysa denetim derlemeyi reddeder. Özel alanlar verilerini rolü denetleyen arayüzlerden alır.",
+   "check": "Statik sayfaları gözeten betik.",
+   "take": "Bir başlangıç projesi: rotalar, diller, arama, tasarım ve özel alanlar.",
+   "limit": "Yükü kimse ölçmedi, bu yüzden burada onunla ilgili sayı yok."
+  },
+  "projects": {
+   "kicker": "İşler",
+   "title": "Zamana ve yere göre yapay zekâ ile proje yönetimi",
+   "gold": "Bir cümle işe dönüşür, iş de gün içindeki yerini alır.",
+   "how": "Ajan bir mesajı işlere ayırır; her birinin kendi adımları, modeli ve takvimi olur. Geochron bunları yere ve saate göre toplar: yolu, bir ustanın çalışma saatlerini ve birleştirilebilecek işleri hesaplar. Hesabı kod yapar, model yalnızca sözlerinizi anlar.",
+   "check": "Çalışan sayfalar: işler nasıl ilerliyor ve Geochron’a göre bir gün nasıl görünüyor.",
+   "take": "İki depo da açık; kendi iş bölümünüzü derleme olmadan eklersiniz.",
+   "limit": "Yol haritalara ve tarifelere göre hesaplanır. Onların bilmediği bir trafik sıkışıklığı planda görünmez."
+  },
+  "skills": {
+   "kicker": "Beceriler",
+   "title": "Yapay zekâ ajanı becerileri: denetlenmiş 3.240 becerilik katalog",
+   "gold": "Ajan önce bunu kimin çözdüğüne bakar.",
+   "how": "skills.sh üzerindeki 5.330 beceriyi okuduk ve her birini tarif ettik: ne yapar, ne ister, lisansı nedir. Ajanlara bunların 3.240’ı sunulur. Bir görev için anlama göre arama, doğrudan makinenizde en fazla yedi sonuç verir. Hiçbiri tam uymazsa ajan bulduklarının en iyisinden kendi becerisini yazar.",
+   "check": "Kartların bulunduğu katalog dosyası.",
+   "take": "Görülebilen sayfalarıyla bir tasarım becerileri kataloğu.",
+   "limit": "Değerlendirmeleri bir model yaptı, yani bu bir güvenlik denetimi değildir. Beceri ancak siz kabul edince kurulur."
+  },
+  "teams": {
+   "kicker": "İnsanlar",
+   "title": "Ekipler için yapay zekâ çalışma alanı: her çalışana bir ajan",
+   "gold": "Ana ajana bir cümle yazılır, birkaç dakikada yer hazır olur.",
+   "how": "Çalışan bir karargâh alır: ajan, bellek, bot, takvimli projeler, kendi müşterileri için sayfalar ve roller. Sahibininkiyle aynı biçimde kurulduğu için kimse iki kez öğrenmek zorunda kalmaz. Böyle üç karargâhın her biri 5 ile 8 dakikada ortaya çıktı.",
+   "check": "Ajanın bir kişi için yer hazırlarken uyduğu kurallar.",
+   "take": "Karargâh, her servisle aynı açık şablondan doğar.",
+   "limit": "Herkesin kendi Claude aboneliği olmalıdır. Düğüm kişi başına harcamayı toplamaz."
+  },
+  "market": {
+   "kicker": "Değişim",
+   "title": "Yapay zekâ ajanları için mikro servis pazarı",
+   "gold": "Başkasının çözümü sizinkilerin yanında durur ve hepsine hizmet eder.",
+   "how": "Geliştirici bir başlangıç paketi yayımlar ve fiyatını belirler. Ne verdiğini ve ne istediğini okursunuz, çekirdek de onu bir servis daha olarak kurar. Sonra onun ajanı ile sizinki çağrı üzerinde anlaşır ve düğümün her servisi onu kullanabilir.",
+   "check": "Mağaza açık: fiyatı ve içeriği satın almadan önce görürsünüz.",
+   "take": "Tersi de geçerli: mikro servisiniz başkalarına sunabileceğiniz bir başlangıç pakettir.",
+   "limit": "Şu anda satışta bir ücretli paket var, Exa ile web araması. Ücretsiz bir paket sonuna kadar kuruldu; ücretli bir alımın sonuna kadar gittiğini henüz görmedik."
+  },
+  "thousand": {
+   "kicker": "Büyüme",
+   "title": "Yerelde yapay zekâ ajanları: uyuyan bin servise yer",
+   "gold": "Yer dolu, bellek boş.",
+   "how": "Servisler için yaklaşık bin yer ayrıldı. Kapalı bir ajan bellek kaplamaz, token harcamaz; onu bir mesaj, çekirdekten gelen bir görev veya kendi takvimi uyandırır. Bellek azaldığında düğüm siteleri de uyutmayı önerir. Uyuyan bir site bir çağrıyla 2,9 saniyede uyandı.",
+   "check": "Servislerin yerlerini belirleyen dosya.",
+   "take": "Boş olan her yere şablondan yapılmış kendi servisiniz sığar.",
+   "limit": "Kimse bini aynı anda çalıştırmadı. Kaç tanesinin birlikte çalışacağını bilgisayarın belleği belirler. Uyanma süresi bir kez ölçüldü."
+  },
+  "vps": {
+   "kicker": "Ev",
+   "title": "Yapay zekâ ajanları için ev sunucusu mu, VPS mi",
+   "gold": "Evde başlayıp panelden bir sunucu açabilirsiniz.",
+   "how": "Evde 8 GB bellek yeter; internete bir Cloudflare tüneli bakar, yani port açmazsınız. Sunucu gece gündüz çalışır. Panel onu bir adres ve parolayla başlatır: modelsiz yedi adım, kod kopyanızdan yeni bir düğüm, sertifikalar.",
+   "check": "Sunucuyu kuran betikler.",
+   "take": "Kod kopyanız sizin kalır; evdeki düğüm de sunucu da ondan başlar.",
+   "limit": "Veriler bilgisayarla sunucu arasında kendiliğinden taşınmaz: bunlar iki ayrı düğümdür."
+  },
+  "security": {
+   "kicker": "Koruma",
+   "title": "Yapay zekâ ajanı güvenliği: bir duvar ve insanın son sözü",
+   "gold": "Duvarı, onu kırmaya çalışan bir betik sınar.",
+   "how": "Sunucuda her servisiniz ayrı bir Linux kullanıcısı olarak çalışır. Diğer servislerin dosyaları, düğümün anahtarları ve yabancı süreçler ona kapalıdır. Her depoda kendi anahtarı ve kendi alanı vardır. Derleme, yayımlama, satın alma ve her gizli bilgi sizin açık evetinizi bekler.",
+   "check": "Bir servisin içinden yapılan saldırıların betiği: her birine HOLDS veya HOLE yanıtı verilir.",
+   "take": "Duvarın tamamı: servisleri kendi kullanıcılarıyla başlatan betik.",
+   "limit": "Bu bir sanal makine değildir, işlemci ve bellek paylaşılır. Evdeki bilgisayarda böyle bir duvar yoktur."
+  }
+ },
+ "limits": {
+  "title": "Mimarinin gerçek sınırları",
+  "gold": "Zaten soracağınız şeyler.",
+  "items": [
+   [
+    "Model başka yerde düşünür",
+    "Ajanlar Claude üzerinde çalışır; internet ve abonelik olmadan susarlar. Siteler ve veriler yerinde kalır."
+   ],
+   [
+    "Yük ölçülmedi",
+    "Sayfalar önceden hazırdır, bu iyimser olmak için bir neden, ama ziyaretçi sayısı sözü vermiyoruz."
+   ],
+   [
+    "Hızlı önbellek kapalı",
+    "Redis için yer var, Redis’in kendisi henüz bağlı değil."
+   ],
+   [
+    "Düğümler arası ağ yapım aşamasında",
+    "Bir düğümün içinde ajanlar birbirini şimdiden buluyor. Farklı düğümler arasındaki anlaşmalar henüz gelmedi."
+   ],
+   [
+    "Denetim yapılmadı",
+    "Kod açık, güvendiğiniz herkes inceleyebilir."
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Mimariyle ilgili sorular",
+  "gold": "Kısa yanıtlar ve bakılacak yer.",
+  "items": [
+   [
+    "Bu, ChatGPT’nin üstüne geçirilmiş bir kabuk mu?",
+    "Hayır, ChatGPT işin içinde değil. Ajanların içinde bir Claude modeli çalışır; çevresinde çekirdek, kayıt defteri, veritabanı, vektörler, graf, rollü giriş ve tekrarsız yaklaşık 280 bin satır kod bulunur."
+   ],
+   [
+    "Bilgisayarımdan ne çıkıyor?",
+    "Ajanla konuşmanız ve modelin görev için ihtiyaç duyduğu şeyler Anthropic’e gider. Sesli notlar ve çeviriler sizin anahtarınızla OpenAI’a gider. Mesajları Telegram taşır. Veritabanı, dosyalar, vektörler ve graf sizin diskinizdedir."
+   ],
+   [
+    "Fractera ortadan kalkarsa ne olur?",
+    "Kurulu bir düğüm çalışmayı sürdürür: kod sizde, lisans MIT. Güncellemeler, yeni kurulumlar ve başlangıç paketi mağazası durur."
+   ],
+   [
+    "API anahtarı gerekir mi?",
+    "Ajanlar için hayır, Claude aboneliğiyle çalışırlar. OpenAI anahtarı yalnızca ses, çeviri ve belleğin okuması için gerekir."
+   ],
+   [
+    "Bir parçayı diğerleri olmadan alabilir miyim?",
+    "Evet. Giriş, veritabanı, bellek, graf ve vektörler MIT lisanslı ayrı depolardadır. Bir düğüm için yazıldılar; başka bir projede adreslerini ve anahtarlarını sizin vermeniz gerekir."
+   ],
+   [
+    "Telegram olmadan çalışır mı?",
+    "Evet, ajanlar panelde, tarayıcıda da yanıt verir. Telegram olmayınca telefonu, sesli notları ve düğmeli kartları kaybedersiniz."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Mimariyi bütün olarak ya da parça parça alın",
+  "text": "Kod açık. Kendinize bir düğüm kurun ya da tek bir başlangıç paketiyle başlayıp onu kendinize göre dönüştürün.",
+  "get": "Fractera’yı alın",
+  "code": "Kod GitHub’da"
+ }
+}

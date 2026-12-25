@@ -1,0 +1,139 @@
+{
+ "hero": {
+  "brand": "Construction",
+  "open": "Code ouvert, MIT",
+  "h1": "Agents IA pour sites web et applications",
+  "gold": "Le plus lourd est déjà construit. Il vous reste à dire quel produit il vous faut.",
+  "lead": "La connexion, la base de données, les fichiers, les rôles, les paiements et la mémoire font partie de Fractera et tournent en services séparés. Un nouveau site s’y raccorde dès sa création : l’agent n’écrit donc que ce qui distingue votre produit. Moins de code neuf, c’est moins de tokens, des délais plus courts et des modifications moins chères.",
+  "facts": [
+   "Connexion et 14 rôles prêts",
+   "Base, fichiers et recherche prêts",
+   "La conception avant le code",
+   "Chaque produit a son agent"
+  ],
+  "get": "Obtenir Fractera",
+  "code": "Le code sur GitHub",
+  "site": "Le site web",
+  "app": "La Mini App Telegram",
+  "note": "Un produit sous deux formes. Les écrans sont dessinés à titre d’exemple ; les applications Telegram pour vos clients arrivent bientôt.",
+  "left": "Applications de bureau",
+  "right": "Mini Apps Telegram"
+ },
+ "labels": {
+  "how": "Comment ça marche",
+  "gives": "Ce qu’y gagne l’entreprise",
+  "limit": "La limite aujourd’hui",
+  "more": "En savoir plus",
+  "soon": "Bientôt"
+ },
+ "sections": {
+  "foundation": {
+   "kicker": "Fondation",
+   "title": "Une base prête : connexion, données, fichiers et paiements",
+   "gold": "L’infrastructure n’est pas réécrite à chaque projet.",
+   "how": "Un produit avec des comptes clients demande l’inscription, des rôles, une base de données, un stockage de fichiers, une recherche et des paiements. Dans Fractera, ce sont des services terminés. Un site naît d’un modèle, les appelle aussitôt et reçoit sa propre clé et son propre espace dans chaque stockage.",
+   "gives": "Le budget va à la logique métier. La couche déjà prête ne se paie pas une seconde fois, ni en semaines ni en tokens.",
+   "limit": "Les paiements, la connexion avec Google et les liens de connexion par e-mail fonctionnent une fois que vous avez ajouté vos propres clés pour ces services."
+  },
+  "design": {
+   "kicker": "Design",
+   "title": "Design de site : des variantes réelles et un test A/B",
+   "gold": "On compare d’abord des pages terminées, on choisit ensuite.",
+   "how": "Le catalogue compte plus de cent compétences de design. L’agent construit votre propre page avec plusieurs d’entre elles, jusqu’à cinq par tour, et vous comparez les variantes sur téléphone et sur ordinateur. Celle que vous validez devient un jeu de couleurs, de polices et d’espacements qui sert à bâtir toutes les autres pages. Pour un test A/B, deux variantes restent sur le site : chacune est construite d’avance, le visiteur garde la sienne et la base compte les demandes.",
+   "gives": "Le design se juge à ce que font les visiteurs. La variante gagnante passe à la comparaison suivante.",
+   "limit": "Le panneau n’a pas encore de bouton pour le test A/B : l’agent le construit pour votre site. Avec peu de visites, un écart entre deux variantes ne prouve rien."
+  },
+  "quiz": {
+   "kicker": "Conception",
+   "title": "Le quiz produit : les décisions avant la première ligne de code",
+   "gold": "La profondeur et votre part du travail, c’est vous qui les fixez.",
+   "how": "L’agent construit un arbre du produit : modules, scénarios, règles. La profondeur va d’un à cinq niveaux. Un second réglage détermine la part des questions auxquelles l’agent répond lui-même. À 0 %, vous répondez à toutes ; à 75 %, vous vérifiez ses propositions ; à 100 %, vous ne validez que le niveau supérieur.",
+   "gives": "La conception prend le temps que vous voulez bien y consacrer. Il en sort une description du produit en mots clairs, téléchargeable en PDF.",
+   "limit": "L’argent, la propriété, la publication et les secrets sont décidés avec vous, quel que soit le réglage. Le cinquième niveau peut représenter des milliers de questions et une dépense sensible en tokens."
+  },
+  "versions": {
+   "kicker": "Publication",
+   "title": "Un produit par versions : conçu en entier, publié par étapes",
+   "gold": "La première version est petite et déjà utile en elle-même.",
+   "how": "Le quiz garde le produit entier et l’agent le découpe en versions. Chacune a son utilité, un signe qui dit qu’elle est prête et une hypothèse à vérifier. Une seule est en construction à la fois. Des gens l’essaient, et le résultat modifie le plan des suivantes.",
+   "gives": "Une mauvaise idée coûte une petite version et non tout le budget. Les fonctions arrivent une à une, l’ensemble reste sous les yeux.",
+   "limit": "C’est vous qui dites qu’une version fonctionne. L’agent ne peut pas la valider tout seul."
+  },
+  "reverse": {
+   "kicker": "Rétro-ingénierie",
+   "title": "Rétro-ingénierie : l’expérience des autres dans votre produit",
+   "gold": "On reprend le comportement et la logique. Le code, les textes et la marque restent à leur propriétaire.",
+   "how": "L’outil d’étude est intégré. L’agent vérifie les règles du site, ouvre le produit dans un navigateur à part et relève les écrans, les transitions, les états et les erreurs. Il n’envoie jamais de formulaire sur le site d’autrui. Chaque conclusion s’appuie sur un relevé, et le comportement trouvé rejoint le quiz si vous en avez besoin.",
+   "gives": "Un panier, une réservation ou un compte client ne se conçoivent pas de zéro : le marché a déjà montré comment cela marche.",
+   "limit": "Si un site interdit l’accès automatique, il reste vos propres captures d’écran. Le droit de l’UE et des États-Unis ne protège pas les idées ni les fonctions, mais il protège le code, les textes et les images. Les contrats, les brevets et les marques s’appliquent en plus."
+  },
+  "site": {
+   "kicker": "Site web",
+   "title": "Un site web avec des rôles, fait pour grandir des années",
+   "gold": "Les pages sont prêtes avant la visite, les espaces s’ouvrent selon le rôle.",
+   "how": "Votre QG personnel permet de créer un site sur Next.js. Les pages publiques sont construites d’avance et actualisées sans tout reconstruire ; avec votre propre domaine, Cloudflare en garde une copie. L’accès à chaque page dépend du rôle : acheteur, gestionnaire, support, administrateur et d’autres, 14 en tout.",
+   "gives": "Une nouvelle page s’ajoute sous la forme d’un dossier de données. L’agent lit la partie du projet dont il a besoin, la croissance du site ne bute donc pas sur la fenêtre de contexte.",
+   "limit": "L’architecture est pensée pour un trafic élevé, mais nous n’avons pas fait de tests de charge. Une place est prévue pour Redis, qui n’est pas encore branché."
+  },
+  "miniapp": {
+   "kicker": "Messagerie",
+   "title": "Telegram Mini Apps : une application dans la conversation",
+   "gold": "Le QG a un site web et peut avoir de nombreuses applications dans Telegram.",
+   "how": "Le client vous écrit déjà dans Telegram, et l’application s’ouvre au même endroit, sans installation : catalogue, rendez-vous, commande, compte. Il peut y avoir une application pour les clients, une pour les livreurs et une pour un seul service. Toutes utilisent la même base, la même connexion et les mêmes rôles.",
+   "gives": "Le client est servi là où il a posé sa question. Personne ne se perd en route vers un autre site.",
+   "limit": "Aujourd’hui, la Mini App sert au propriétaire du QG : projets, calendrier, réglages. Les applications pour vos clients arrivent bientôt."
+  },
+  "mobile": {
+   "kicker": "Téléphone",
+   "title": "Applications iPhone et Android avec React Native",
+   "gold": "Le site et l’application partagent le même côté serveur.",
+   "how": "Les écrans de l’application sont écrits en React Native, et un seul projet produit les versions iPhone et Android. La base, la connexion, les rôles et les paiements restent ceux du site. L’agent vous accompagne dans la conception, la préparation des éléments et la publication sur l’App Store et Google Play.",
+   "gives": "Un acheteur arrive par le site ou par le téléphone et retrouve le même compte. Le côté serveur ne se paie pas deux fois.",
+   "limit": "Cette partie est en préparation. Les comptes développeur sont à votre nom, et ce sont Apple et Google qui décident de la publication."
+  },
+  "agent": {
+   "kicker": "Agent",
+   "title": "Chaque produit a son propre agent Claude Code",
+   "gold": "Le dixième projet ne rend pas le premier plus cher.",
+   "how": "Chaque produit dispose d’un agent Claude Code distinct, avec son dépôt, ses instructions, sa mémoire et sa fenêtre de contexte. Il ne voit pas le code des produits voisins. Quand deux produits ont besoin des données l’un de l’autre, leurs agents s’accordent une fois sur une API, puis les services s’appellent sans modèle.",
+   "gives": "Le coût d’une modification dépend de la taille d’un seul produit. Le nombre de projets et d’automatisations à côté n’y change rien.",
+   "limit": "Les agents travaillent sur votre abonnement Claude et en partagent la limite. Un agent fermé ne consomme pas de tokens."
+  }
+ },
+ "faq": {
+  "title": "Questions avant de commencer",
+  "gold": "Des réponses courtes à ce qu’un dirigeant doit décider.",
+  "items": [
+   [
+    "Me faut-il un développeur ?",
+    "Pour démarrer, non : l’agent écrit le code, vous répondez aux questions sur le produit et vous validez le résultat. Un spécialiste technique est utile quand il faut le relier à vos systèmes internes."
+   ],
+   [
+    "À qui appartient le résultat ?",
+    "À vous. Le code, la base et les fichiers sont sur votre ordinateur ou votre serveur, et le dépôt est créé dans votre compte GitHub."
+   ],
+   [
+    "Qu’est-ce que je vais payer ?",
+    "L’abonnement Claude sur lequel travaillent les agents, et un serveur si vous en louez un. Fractera est gratuit sous licence MIT."
+   ],
+   [
+    "Puis-je partir d’un site qui me plaît ?",
+    "Oui. L’agent vérifie les règles de ce site et étudie son fonctionnement. Le design, les textes et le code seront les vôtres."
+   ],
+   [
+    "Qui décide qu’une version est prête ?",
+    "Vous. Aucune nouvelle version n’est publiée sans votre accord, et vous pouvez revenir à la précédente."
+   ],
+   [
+    "Qu’est-ce qui marche aujourd’hui, et qu’est-ce qui viendra ?",
+    "Aujourd’hui fonctionnent les sites web, le quiz, les versions, l’étude d’autres produits et le studio de design. Les applications Telegram pour les clients et les applications mobiles arrivent bientôt."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Dites à l’agent quel produit il vous faut",
+  "text": "La base est prête. La première version commence par une conversation : qui en a besoin, et que doit-elle prouver ?",
+  "get": "Obtenir Fractera",
+  "code": "Le code sur GitHub"
+ }
+}

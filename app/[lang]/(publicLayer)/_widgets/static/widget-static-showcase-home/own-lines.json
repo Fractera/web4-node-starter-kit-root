@@ -1,4 +1,14 @@
 {
+ "anthropics-frontend-design": {
+  "tone": [
+   "#cde6f5",
+   "#3a1245"
+  ],
+  "line": {
+   "en": "It writes a design plan, asks if the plan would fit any other page, and changes what would.",
+   "ru": "Пишет план дизайна, проверяет, не подошёл бы он любой другой странице, и переделывает общие места."
+  }
+ },
  "canvas-design": {
   "tone": [
    "#6e2b1f",
@@ -7,6 +17,16 @@
   "line": {
    "en": "It writes a design philosophy, then draws one picture from it: a PNG or a PDF.",
    "ru": "Пишет философию дизайна, а потом рисует по ней одну картинку: PNG или PDF."
+  }
+ },
+ "ecc-design-system": {
+  "tone": [
+   "#cfd3d4",
+   "#c42f17"
+  ],
+  "line": {
+   "en": "It writes down a page's colours, type and spacing as tokens and audits it on ten points.",
+   "ru": "Записывает цвета, шрифты и отступы страницы в токены и проверяет её по десяти пунктам."
   }
  },
  "grill-with-docs": {

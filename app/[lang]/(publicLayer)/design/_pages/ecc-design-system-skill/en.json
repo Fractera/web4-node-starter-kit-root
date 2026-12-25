@@ -1,0 +1,294 @@
+{
+  "title": "Design System — design skill by affaan-m",
+  "description": "Design System writes a page's colours, type and spacing into tokens and audits it on ten points. See what it asks of you, where it fails and how it runs.",
+  "keywords": "design-system, affaan-m/ecc, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Design System is a skill from the ECC repository that helps an agent put order under a page you already have. It writes down your colours, type and spacing as tokens, audits the page on ten points, and looks for the signs of generic AI design.",
+      "bid": "m4jfg"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Design System does",
+      "bid": "frlp1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It puts a system under your style",
+      "bid": "uz1fb"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill draws no style of its own. It reads what a project already uses and turns that into a set of named values, so that a colour, a text size or a gap is decided in one place. These named values are called design tokens. If your site has a character, the tokens keep it. If it has none, the skill will not invent one for you, and you should decide on a look before you ask it to write the look down.",
+      "bid": "w2pk3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three modes",
+      "bid": "aw1mc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill works in three ways. The first generates a design system from your code. The second audits the screens and scores them on ten points. The third is a short check for the habits that make a page look generated. You can use them in order or take only the one you need. The whole skill is a single file of instructions, with no scripts and no reference files, so the work is done by the agent that reads it.",
+      "bid": "p6fec"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "x1o1g"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Writing the system down",
+      "bid": "cal8h"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent scans the styles in your project, whether they are plain CSS, Tailwind or styled-components. It takes out colours, typography, spacing, corner radius, shadows and breakpoints. The skill then asks for a look at three competitor sites through a browser tool. After that the agent proposes a token set as JSON and as CSS custom properties.",
+      "bid": "hvjvv"
+    },
+    {
+      "kind": "text-p",
+      "text": "You get three things back: a file of tokens, a document called DESIGN.md that gives the reason for each decision, and an HTML preview that opens on its own with nothing to install. When someone later asks why the text is this size, the reason is written down.",
+      "bid": "ojw1p"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The audit on ten points",
+      "bid": "jyb66"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each of the ten points gets a score from 0 to 10. The points are colour consistency, typography hierarchy, spacing rhythm, component consistency, behaviour on different screen widths, dark mode, animation, accessibility, information density and polish. In plain words, the agent asks questions like these:",
+      "bid": "esc1c"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Are the colours from your palette, or typed in by hand wherever they were needed?",
+        "Can a reader tell the main heading from a subheading, body text and a caption?",
+        "Do the gaps follow one scale, or does every part of the page use its own?",
+        "Do things that do the same job look the same?",
+        "Does the page hold together on a phone and on a wide screen?",
+        "Are contrast, focus states and touch targets good enough for a person to use?",
+        "Do hover states, loading states and empty states exist at all?"
+      ],
+      "bid": "awrhh"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill asks that every score come with examples and with a fix that names the file and the line. With file and line in the list, you can hand it to a developer or to the agent and work through it.",
+      "bid": "sa8e6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The check for generic design",
+      "bid": "tmn4n"
+    },
+    {
+      "kind": "text-p",
+      "text": "The third mode looks for seven signs: gradients on everything, purple running into blue by default, glass cards with no purpose, rounded corners where they do not belong, too much animation on scroll, a hero with centred text over a stock gradient, and a sans-serif font stack with no personality. A page can have one of them on purpose, so check each find against what you meant to do.",
+      "bid": "alp7m"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "l01th"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "h69ub"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill names its own moments: a new project that needs a design system, an audit of an existing codebase, the stage before a redesign, the time when a page looks off and you cannot say why, and the review of a pull request that touches styling. It fits a person who has a working site that grew screen by screen and now has several versions of the same button, the same grey or the same gap. It also fits a team that wants a written reason for each value before changing any of them.",
+      "bid": "p6aye"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "l5c9o"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a weak choice if you want someone to surprise you with a fresh look, because it has none to offer. The skill does list a new project among its moments, but its first mode starts by scanning styles, and an empty project gives it little to read. And if you need a score that two different people would reach in the same way, this is the wrong tool: the file gives no rubric for a mark, so the numbers are the agent's judgment, backed by the examples it lists.",
+      "bid": "sbwcj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "az8di"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Code it can read and pages it can open",
+      "bid": "vcg45"
+    },
+    {
+      "kind": "text-p",
+      "text": "For the first mode the agent needs your project's styles. For the audit it needs to see the screens. The example in the skill points it at a site running on your own computer and names the pages to look at, such as the home page, a pricing page and a documentation page. Choose the pages that matter to your visitors, because the audit is only as wide as the list you give.",
+      "bid": "in2es"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A decision about the research step",
+      "bid": "ma0a1"
+    },
+    {
+      "kind": "text-p",
+      "text": "The research on three competitor sites needs a browser tool that your setup may not have. It needs no outside account, but without a browser that step is in doubt. You may also prefer to skip it on purpose, if you do not want your design to lean on what others do. The commands shown in the file are only outlines, so the agent works out the details itself. Check what it decided.",
+      "bid": "gk5rx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "i7pqe"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Scores are judgment",
+      "bid": "us5t5"
+    },
+    {
+      "kind": "text-p",
+      "text": "A score of 7 looks precise, and it is easy to treat it that way. Read the examples under each mark before you act on it. Where a mark matters to you, ask the agent what would raise it and by how much, then look at the page yourself. A contrast ratio or a count of values typed by hand can be checked. Whether a page feels crowded stays an opinion.",
+      "bid": "h6wra"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Fixes are yours to approve",
+      "bid": "h966p"
+    },
+    {
+      "kind": "text-p",
+      "text": "The audit proposes changes with file and line, and it is your choice which ones to take. Some advice may cut against what the page is for. A long page can lose marks for density even when its length is the point. Keep the tokens and the reasons, take the fixes that serve your visitors, and leave the rest written down.",
+      "bid": "hmx0y"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Design System is used in Fractera",
+      "bid": "aabro"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "nt96i"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Design System is one of them, and the preview on this page is its test home page.",
+      "bid": "b7yxb"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick up to five skills, add an optional brief, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You compare the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design, and the others go to the archive. The studio and every skill in its library are free; each test page is built on your own Claude subscription.",
+      "bid": "rpij9"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "r93di"
+    },
+    {
+      "kind": "text-p",
+      "text": "For this page the agent ran the first mode before drawing anything. It wrote the tokens, generated the stylesheet and the preview from them, and recorded the reason for each value. For example, the background is a neutral grey because colour is judged against neutral grey. The page is a fan of ten paint chips, one for each audit point. The research on competitor sites was left out, since the idea for the page had already been chosen.",
+      "bid": "rtkf2"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then the audit ran twice on the page itself. The first round gave 66 of 100 and the second, after the fixes, 78 of 100. Among the finds: at a width of 1920 pixels three marks ran off the top of the screen, at 1100 pixels the words touched the fan, there was no dark theme, and 51 distances had been typed by hand, later 30. Density stayed at 6, because ten sections make a long page. The marks on the page are the agent's own, including the low ones.",
+      "bid": "s23dh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "e45h7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "wjl4l"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lives in the repository affaan-m/ecc, which describes itself as a performance system for agent harnesses such as Claude Code, Codex, Opencode and Cursor. The repository is under the MIT licence and had 328,189 stars on GitHub on 25 December 2026. Those stars belong to the whole repository, which holds far more than this one skill.",
+      "bid": "pwraq"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`affaan-m/ecc@design-system`"
+        ],
+        [
+          "Source",
+          "[affaan-m/ecc](https://github.com/affaan-m/ecc)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "10,593"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "oomkf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "y40do"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview to see the fan, the tokens beside the scene they paint, and both rounds of the audit with the file and line of each find.",
+      "bid": "gpgqv"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System",
+      "page": "/design-live/ecc-design-system/index.html",
+      "shot": "/design-live/ecc-design-system/desktop.png",
+      "bid": "qou9q"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Design System skill?",
+          "a": "It is a skill from the ECC repository that writes down a project's colours, type and spacing as tokens, audits the screens on ten points and checks for the signs of generic AI design."
+        },
+        {
+          "q": "Will it give my site a new look?",
+          "a": "No. It has no style of its own. It puts a system under the style your project already has, so choose a look first if you have none."
+        },
+        {
+          "q": "How are the scores worked out?",
+          "a": "Each of ten points gets a mark from 0 to 10 with examples and a fix by file and line. The file gives no rubric, so read the marks as the agent's judgment and check the examples."
+        },
+        {
+          "q": "Does it need an outside service?",
+          "a": "It needs no outside account. The step that studies three competitor sites needs a browser tool, which your setup may not have."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is in a repository under the MIT licence. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "owge2"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+ "hero": {
+  "brand": "Construcción",
+  "open": "Código abierto, MIT",
+  "h1": "Agentes de IA para sitios web y apps",
+  "gold": "La parte pesada ya está construida. Te queda decir qué producto necesitas.",
+  "lead": "Acceso, base de datos, archivos, roles, pagos y memoria forman parte de Fractera y funcionan como servicios separados. Un sitio nuevo se conecta a ellos al crearse, así que el agente solo escribe lo que distingue a tu producto. Menos código nuevo significa menos tokens, plazos más cortos y cambios más baratos.",
+  "facts": [
+   "Acceso y 14 roles listos",
+   "Base de datos, archivos y búsqueda listos",
+   "Primero el plan, después el código",
+   "Cada producto tiene su agente"
+  ],
+  "get": "Obtener Fractera",
+  "code": "Código en GitHub",
+  "site": "El sitio web",
+  "app": "La Mini App de Telegram",
+  "note": "Un producto en dos formas. Las pantallas son un ejemplo dibujado; las apps de Telegram para tus clientes llegarán pronto.",
+  "left": "Apps de escritorio",
+  "right": "Mini Apps de Telegram"
+ },
+ "labels": {
+  "how": "Cómo funciona",
+  "gives": "Qué gana el negocio",
+  "limit": "El límite hoy",
+  "more": "Leer más",
+  "soon": "Próximamente"
+ },
+ "sections": {
+  "foundation": {
+   "kicker": "Base",
+   "title": "Una base lista: acceso, base de datos, archivos y pagos",
+   "gold": "La infraestructura no se vuelve a escribir en cada proyecto.",
+   "how": "Un producto con cuentas de cliente necesita registro, roles, base de datos, almacén de archivos, búsqueda y cobros. En Fractera son servicios terminados. Un sitio nace de una plantilla, los llama desde el primer momento y recibe su propia clave y su propio espacio en cada almacén.",
+   "gives": "El presupuesto va a la lógica de negocio. La capa ya hecha no se paga dos veces, ni en semanas ni en tokens.",
+   "limit": "Los pagos, el acceso con Google y los enlaces de acceso por correo funcionan cuando añades tus propias claves de esos servicios."
+  },
+  "design": {
+   "kicker": "Diseño",
+   "title": "Diseño web: variantes reales y un test A/B",
+   "gold": "Primero se comparan páginas terminadas, después se elige.",
+   "how": "El catálogo reúne más de cien habilidades de diseño. El agente construye tu propia página con varias de ellas, hasta cinco por ronda, y comparas las variantes en el móvil y en el ordenador. La aprobada se convierte en un conjunto de colores, letras y espacios con el que se construyen las demás páginas. Para un test A/B quedan dos variantes en el sitio: cada una está construida de antemano, el visitante conserva la suya y la base de datos cuenta las solicitudes.",
+   "gives": "El diseño se juzga por lo que hacen los visitantes. La ganadora pasa a la siguiente comparación.",
+   "limit": "El panel aún no tiene un botón para el test A/B: el agente lo construye para tu sitio. Con pocas visitas, la diferencia entre variantes no demuestra nada."
+  },
+  "quiz": {
+   "kicker": "Planificación",
+   "title": "El cuestionario de producto: decisiones antes de la primera línea de código",
+   "gold": "La profundidad y tu parte del trabajo las decides tú.",
+   "how": "El agente construye un árbol del producto: módulos, escenarios, reglas. La profundidad va de uno a cinco niveles. Un segundo ajuste determina qué parte de las preguntas responde el propio agente. Con 0 % las respondes todas, con 75 % revisas lo que propone, con 100 % apruebas solo el nivel superior.",
+   "gives": "Planificar te lleva el tiempo que quieras dedicarle. El resultado es una descripción del producto en palabras claras, que puedes descargar en PDF.",
+   "limit": "El dinero, la propiedad, la publicación y los secretos se acuerdan contigo con cualquier ajuste. El quinto nivel puede suponer miles de preguntas y un gasto notable de tokens."
+  },
+  "versions": {
+   "kicker": "Lanzamiento",
+   "title": "Un producto por versiones: planificado entero, publicado por partes",
+   "gold": "La primera versión es pequeña y útil por sí sola.",
+   "how": "El cuestionario guarda el producto completo y el agente lo divide en versiones. Cada una tiene su utilidad, una señal de que está lista y una hipótesis que pone a prueba. Solo se construye una a la vez. La gente la usa, y el resultado cambia el plan de las siguientes.",
+   "gives": "Una idea equivocada cuesta una versión pequeña y no todo el presupuesto. Las funciones llegan una a una y el conjunto sigue a la vista.",
+   "limit": "Eres tú quien dice que una versión funciona. El agente no puede darla por buena por su cuenta."
+  },
+  "reverse": {
+   "kicker": "Ingeniería inversa",
+   "title": "Ingeniería inversa: la experiencia ajena en tu producto",
+   "gold": "Se toman el comportamiento y la lógica. El código, los textos y la marca siguen siendo de su dueño.",
+   "how": "La herramienta de estudio está incluida. El agente comprueba las reglas del sitio, abre el producto en un navegador aparte y registra pantallas, transiciones, estados y errores. Nunca envía formularios en un sitio ajeno. Cada conclusión se apoya en un registro, y el comportamiento encontrado pasa al cuestionario si lo quieres.",
+   "gives": "Un carrito, una reserva o una cuenta de cliente no se diseñan desde cero: el mercado ya ha mostrado cómo funcionan.",
+   "limit": "Si un sitio prohíbe el acceso automático, quedan tus propias capturas. La ley de la UE y de EE. UU. no protege ideas ni funciones, pero sí el código, los textos y los gráficos. Los contratos, las patentes y las marcas se aplican aparte."
+  },
+  "site": {
+   "kicker": "Sitio web",
+   "title": "Un sitio web con roles que crece durante años",
+   "gold": "Las páginas están listas antes de la visita y las cuentas se abren según el rol.",
+   "how": "Tu centro personal te permite crear un sitio en Next.js. Las páginas públicas se construyen de antemano y se actualizan sin reconstruirlo todo; con tu propio dominio, Cloudflare guarda una copia. El acceso a cada página depende del rol: comprador, gestor, soporte, administrador y otros, 14 en total.",
+   "gives": "Una página nueva es una carpeta con datos. El agente lee la parte del proyecto que necesita, así que el crecimiento del sitio no choca con la ventana de contexto.",
+   "limit": "La arquitectura está pensada para mucho tráfico, pero no hemos hecho pruebas de carga. Hay un lugar para Redis, y Redis todavía no está conectado."
+  },
+  "miniapp": {
+   "kicker": "Mensajería",
+   "title": "Telegram Mini Apps: una app dentro de la conversación",
+   "gold": "El centro tiene un sitio web y puede tener muchas apps en Telegram.",
+   "how": "El cliente ya te escribe en Telegram y la app se abre ahí mismo, sin instalar nada: catálogo, cita, pedido, cuenta. Puede haber una app para clientes, otra para repartidores y otra para un solo servicio. Todas usan la misma base de datos, el mismo acceso y los mismos roles.",
+   "gives": "Al cliente se le atiende donde hizo la pregunta. Nadie se pierde de camino a otro sitio.",
+   "limit": "Hoy la Mini App funciona para el dueño del centro: proyectos, calendario, ajustes. Las apps para tus clientes llegarán pronto."
+  },
+  "mobile": {
+   "kicker": "Móvil",
+   "title": "Apps para iPhone y Android con React Native",
+   "gold": "El sitio web y la app comparten el mismo servidor.",
+   "how": "Las pantallas de la app se escriben en React Native y un solo proyecto genera las versiones para iPhone y Android. La base de datos, el acceso, los roles y los pagos son los mismos que en el sitio. El agente te acompaña en el diseño, la preparación de los materiales y la publicación en App Store y Google Play.",
+   "gives": "Un comprador llega desde el sitio o desde el móvil y entra en la misma cuenta. La parte del servidor no se paga dos veces.",
+   "limit": "Esta parte está en preparación. Las cuentas de desarrollador van a tu nombre, y son Apple y Google quienes deciden qué se publica."
+  },
+  "agent": {
+   "kicker": "Agente",
+   "title": "Cada producto tiene su propio agente de Claude Code",
+   "gold": "El décimo proyecto no encarece el primero.",
+   "how": "Cada producto tiene un agente de Claude Code aparte, con su repositorio, sus instrucciones, su memoria y su ventana de contexto. No ve el código de los productos vecinos. Cuando dos productos necesitan datos el uno del otro, sus agentes acuerdan una API una vez y después los servicios se llaman entre sí sin modelo.",
+   "gives": "Lo que cuesta un cambio depende del tamaño de un solo producto. El número de proyectos y automatizaciones que haya al lado no influye.",
+   "limit": "Los agentes trabajan con tu suscripción a Claude y comparten su límite. Un agente cerrado no gasta tokens."
+  }
+ },
+ "faq": {
+  "title": "Preguntas antes de empezar",
+  "gold": "Respuestas breves a lo que un dueño tiene que decidir.",
+  "items": [
+   [
+    "¿Necesito un programador propio?",
+    "Para empezar, no: el agente escribe el código, tú respondes preguntas sobre el producto y apruebas el resultado. Un especialista técnico ayuda cuando hay que integrarlo con tus sistemas internos."
+   ],
+   [
+    "¿De quién es el resultado?",
+    "Tuyo. El código, la base de datos y los archivos están en tu ordenador o servidor, y el repositorio se crea en tu cuenta de GitHub."
+   ],
+   [
+    "¿Qué voy a pagar?",
+    "La suscripción a Claude con la que trabajan los agentes y un servidor, si alquilas uno. Fractera es gratis bajo la licencia MIT."
+   ],
+   [
+    "¿Puedo partir de un sitio que me gusta?",
+    "Sí. El agente comprueba las reglas de ese sitio y estudia cómo funciona. El diseño, los textos y el código serán tuyos."
+   ],
+   [
+    "¿Quién decide que una versión está lista?",
+    "Tú. Ninguna versión nueva se publica sin tu consentimiento y puedes volver a la anterior."
+   ],
+   [
+    "¿Qué funciona hoy y qué llegará después?",
+    "Hoy funcionan los sitios web, el cuestionario, las versiones, el estudio de productos ajenos y el estudio de diseño. Las apps de Telegram para clientes y las apps móviles llegarán pronto."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Dile al agente qué producto necesitas",
+  "text": "La base está lista. La primera versión empieza con una conversación sobre quién la necesita y qué tiene que demostrar.",
+  "get": "Obtener Fractera",
+  "code": "Código en GitHub"
+ }
+}

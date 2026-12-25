@@ -9,7 +9,7 @@ import { ArrowRight, Check, CircleAlert, Clock, Github, Hammer, Image as ImageIc
 import { StaticImage } from "@/components/media/static-image.server"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
-import { BUILDING } from "@/lib/menu/own-pages"
+import { BUILDING, docLang } from "@/lib/menu/own-pages"
 import { branchChild } from "@/lib/page-tree"
 import { cn } from "@/lib/utils"
 import { Buttons } from "../widget-static-architecture"
@@ -97,7 +97,7 @@ function Part({ lang, w, at }: { lang: string; w: BuildWords; at: number }) {
           </ul>
           <div data-block="bd058" className={s.foot}>
             {part.soon ? <Soon lang={lang} /> : null}
-            {page ? <Link data-block="bd059" href={`/${lang}/${BUILDING}/${part.slug}`} aria-label={`${L.more}: ${t.title}`} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnG)}>{L.more}<ArrowRight aria-hidden /></Link> : null}
+            {page ? <Link data-block="bd059" href={`/${docLang(lang)}/${BUILDING}/${part.slug}`} hrefLang={docLang(lang)} aria-label={`${L.more}: ${t.title}`} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnG)}>{L.more}<ArrowRight aria-hidden /></Link> : null}
           </div>
         </div>
         {right ? <Picture heading={t.title} id={part.id} /> : null}

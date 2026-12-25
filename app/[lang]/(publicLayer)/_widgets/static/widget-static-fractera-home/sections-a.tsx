@@ -48,7 +48,8 @@ export function Benefits({ w }: { w: HomeWords }) {
 export function Rhythm({ w }: { w: HomeWords }) {
   const R = w.rhythm
   return (
-    <section data-block="hm300" id="how-we-live" className={cn(s.sec, s.bgViolet)}>
+    <section data-block="hm300" id="how-we-live" className={cn(s.sec, backBand("r"))}>
+      <Back name="airport" />
       <div data-block="hm301" className={cn(s.inner, s.split, s.flip)}>
         <Duo words={w.duo} heading={R.title} />
         <div data-block="hm302" className={s.copy}>

@@ -12,12 +12,14 @@ export const ownPageLang = (lang: string) => (WRITTEN.includes(lang) ? lang : "e
 export const SKILL_PAGE_LANGS: readonly string[] = ["en", "ru"]
 export const ownPageHref = (page: OwnPage, lang: string) => `/${lang}/${page}`
 
-/** The page of the architecture (Roma to the core, Telegram 1751, 1785, 2026-12-24): English and Russian, the other languages are led to the English one (next.config.ts). */
+/** The page of the architecture (Roma to the core, Telegram 1751, 1785, 2026-12-24): nine languages since 2131; its documents are English and Russian, the other languages are led to the English ones (next.config.ts). */
 export const ARCHITECTURE = "ai-workspace-architect"
-export const architectureHref = (lang: string) => `/${SKILL_PAGE_LANGS.includes(lang) ? lang : "en"}/${ARCHITECTURE}`
-/** The page «Building» (Roma to the core, Telegram 2079, 2026-12-25): what agents build for a business; English and Russian, the other languages are led to the English one. */
+export const architectureHref = (lang: string) => `/${ownPageLang(lang)}/${ARCHITECTURE}`
+/** The page «Building» (Roma to the core, Telegram 2079, 2026-12-25): what agents build for a business; nine languages since 2131, its documents English and Russian. */
 export const BUILDING = "ai-agents-for-websites-and-apps"
-export const buildingHref = (lang: string) => `/${SKILL_PAGE_LANGS.includes(lang) ? lang : "en"}/${BUILDING}`
+export const buildingHref = (lang: string) => `/${ownPageLang(lang)}/${BUILDING}`
+/** The language of the documents under Architecture and Building: English and Russian; the other seven read the English one (Roma 2131: documents are not translated). */
+export const docLang = (lang: string) => (SKILL_PAGE_LANGS.includes(lang) ? lang : "en")
 /** The router of the starters and their twelve pages (Roma to the core, 1977, 1987; in nine languages since 2004, 2005, 2026-12-24). */
 export const STARTER_LANGS = WRITTEN
 export const startersHref = (lang: string) => `/${ownPageLang(lang)}/starters`

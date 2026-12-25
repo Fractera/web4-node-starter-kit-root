@@ -1,0 +1,303 @@
+{
+  "title": "Frontend Design — design skill by anthropics",
+  "description": "Frontend Design makes an agent plan a page from your subject and review the plan before coding. What it asks of you, where it fails, how to use it.",
+  "keywords": "frontend-design, anthropics/skills, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Frontend Design is Anthropic's own skill for an agent that designs a new interface or reshapes an existing one. It has the agent name what the page is about, write a design plan, check that plan against the brief and only then write code. The catalog also lists a skill with the same name from nexu-io/open-design, which has [its own page](/en/nexu-io-frontend-design-skill).",
+      "bid": "afd01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Frontend Design does",
+      "bid": "afd02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It starts from your subject",
+      "bid": "afd03"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before any colour or font, the agent names three things: the subject of the page, who will read it and the one job the page has to do. If your brief leaves them out, the agent proposes them and asks you to confirm. The distinctive choices are meant to come from your own trade, its materials and its words, and the page is built with real content.",
+      "bid": "afd04"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill asks the agent to work as the design lead of a studio that gives every client its own visual identity, for a client who has already turned down proposals that felt like templates. It brings no palette, font or style of its own, so what you say about your work matters a great deal.",
+      "bid": "afd05"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A list of habits to avoid",
+      "bid": "afd06"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill names the marks of a page that looks generated. Among them:",
+      "bid": "afd07"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A cream ground with a high-contrast serif and terracotta.",
+        "A near-black ground with one acid green or vermilion accent.",
+        "A newspaper layout ruled with hairlines.",
+        "Identical rounded cards with one soft grey shadow, and gradient washes.",
+        "A tracked capital label over each heading, or facts joined with middle dots.",
+        "One accented word in a headline, or a monospace face for small labels.",
+        "An arrow at the end of a button."
+      ],
+      "bid": "afd08"
+    },
+    {
+      "kind": "text-p",
+      "text": "None of these is forbidden. If your brief asks for one of them, the brief wins. The list is there so that a habit does not get into the page without anyone having chosen it.",
+      "bid": "afd09"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "afd10"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A plan, then a review of the plan",
+      "bid": "afd11"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first pass is short. The agent writes down four to six colours as hex values, the typefaces and the job of each, a layout idea in prose with rough sketches made of text characters, and a few principles. Then it reads the plan against your brief and asks whether a similar request would have led to the same place. Where the answer is yes, it changes that part and says what changed and why. Code comes after this.",
+      "bid": "afd12"
+    },
+    {
+      "kind": "text-p",
+      "text": "A few principles steer the plan. The page opens with the most characteristic thing in the subject's world. Type carries the personality, in one family or two that are clearly different. Numbers appear only where the content really is a sequence. Lines of text stay under 80 characters. Motion is used sparingly: one orchestrated moment is preferred to scattered effects, and motion that answers a person's action is welcome.",
+      "bid": "afd13"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Build, then look again",
+      "bid": "afd14"
+    },
+    {
+      "kind": "text-p",
+      "text": "After the code, the agent criticises what it built, with screenshots where it can take them. It keeps the boldness in one place and everything around it quiet, and before finishing it removes one accessory. It also holds a minimum: the page has to work on a phone, show keyboard focus, respect a reader's setting for reduced motion, stay accessible and use colours that sit well together.",
+      "bid": "afd15"
+    },
+    {
+      "kind": "text-p",
+      "text": "The words on the page are part of the job. The skill asks for text written from the reader's side with active verbs. A button says what will happen and keeps that name through the whole flow. An error says what went wrong and how to mend it, an empty screen invites the reader to act, and headings use sentence case with no filler.",
+      "bid": "afd16"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "afd17"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "afd18"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits someone who is building a new screen or reworking an old one and can say what the thing is for. A small business with its own materials and vocabulary gives the agent a lot to draw from. It also suits a person who has had a page back from an agent that could have belonged to any other product, and wants the reasons for each choice written down before the code exists.",
+      "bid": "afd19"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "afd20"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a weak choice if you want to pick a ready style from a shelf, because there is none in the skill. It is also a poor match if you cannot say who the page is for and do not want to be asked. And if you need a score or an automatic check of the result, you will not find one here: the skill is written guidance with no scripts, and the judgment stays with the agent and with you.",
+      "bid": "afd21"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "afd22"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A brief in your own words",
+      "bid": "afd23"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say what the page is about, who reads it and what they should do there. Add the things only you know: the materials you work with, the words your customers use, the content that will really be on the page. If you already have a look you want, say so plainly, including when it is one of the habits on the list above. The brief's own words take priority over the skill.",
+      "bid": "afd24"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A moment to read the plan",
+      "bid": "afd25"
+    },
+    {
+      "kind": "text-p",
+      "text": "The plan is where a wrong direction is cheapest to catch. Read the colours, the type and the sketch, and read what the review changed. If the agent has proposed the subject or the audience for you, correct it there. The skill itself is two files, the instructions and the licence, with no fonts or reference files, so you have nothing else to collect before a run.",
+      "bid": "afd26"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "afd27"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It depends on judgment",
+      "bid": "afd28"
+    },
+    {
+      "kind": "text-p",
+      "text": "Whether a plan is specific to your subject is something the agent decides about its own work. Ask yourself the same question the skill asks: would this page do just as well for a different business? The Fractera catalog card says this plainly: the skill relies on taste, so the quality still depends on the agent and on your brief.",
+      "bid": "afd29"
+    },
+    {
+      "kind": "text-p",
+      "text": "Avoiding one habit can also lead into another. A page with no cream and no serif may still be ordinary, so judge what is there, and do not count the missing marks as proof.",
+      "bid": "afd30"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The finished page needs your eyes",
+      "bid": "afd31"
+    },
+    {
+      "kind": "text-p",
+      "text": "Screenshots are part of the critique only where the agent can take them. Open the page on your own phone and on a wide screen. Try the keyboard, press the buttons and read every line as a stranger would. On this preview the second look found a last button that had grown into a ball, bars on a tablet that had squeezed until they touched, and bars on a phone so wide that one-letter words were drawn wrong. All three were mended after looking.",
+      "bid": "afd32"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Frontend Design is used in Fractera",
+      "bid": "afd33"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "afd34"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Frontend Design is one of them, and the preview on this page is its test home page.",
+      "bid": "afd35"
+    },
+    {
+      "kind": "text-p",
+      "text": "A round has three steps: pick up to five skills, add an optional brief, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You compare the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design, and the others go to the archive. The studio and every skill in its library are free; each test page is built on your own Claude subscription.",
+      "bid": "afd36"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "afd37"
+    },
+    {
+      "kind": "text-p",
+      "text": "The questions about subject, audience and job were answered from the showcase's brief and the task, and the idea of a voice note whose bars are words came with that task. The first plan was a white ground, navy ink, a blue accent, a voice note card and six equal job cards. In the review the agent held it against a podcast app, a dictation tool and a call centre, and it fitted all three unchanged. So it was redone.",
+      "bid": "afd38"
+    },
+    {
+      "kind": "text-p",
+      "text": "In the built page each bar of the voice note is one word of a request, and its height is the number of its letters. The colours became a pale sky, aubergine and persimmon, with green only where a person has said yes. The type is Radio Canada, under the SIL Open Font License. The plan, the review and the last look are written down with the page.",
+      "bid": "afd39"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "afd40"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "afd41"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lives in the repository anthropics/skills, which describes itself as the public repository for Agent Skills. The skill's folder carries the Apache License 2.0. The repository had 211,949 stars on GitHub on 25 December 2026, and those stars belong to the whole repository, not to this one skill.",
+      "bid": "afd42"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`anthropics/skills@frontend-design`"
+        ],
+        [
+          "Source",
+          "[anthropics/skills](https://github.com/anthropics/skills)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0"
+        ],
+        [
+          "Installs",
+          "1,066,454"
+        ],
+        [
+          "GitHub stars",
+          "186,767"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "afd43"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "afd44"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview to see the voice note drawn across the whole window, play it, and follow a request from the spoken sentence to the step where you say yes.",
+      "bid": "afd45"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Frontend Design",
+      "page": "/design-live/anthropics-frontend-design/index.html",
+      "shot": "/design-live/anthropics-frontend-design/desktop.png",
+      "bid": "afd46"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Frontend Design skill?",
+          "a": "It is Anthropic's skill that guides an agent through designing or reshaping an interface: name the subject and audience, plan colour, type and layout, check the plan against the brief, then build and criticise the result."
+        },
+        {
+          "q": "Does it come with its own style?",
+          "a": "No. It has no palette, font or template. The choices are meant to come from your subject, and your brief takes priority."
+        },
+        {
+          "q": "What do I need to give it?",
+          "a": "Say what the page is about, who it is for and what it should get them to do. If you leave these out, the agent proposes them and asks you to confirm."
+        },
+        {
+          "q": "Does it check the result automatically?",
+          "a": "No. It is written guidance with no scripts. The agent criticises its own page, with screenshots where it can, and you should still open it on your own screens."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill's folder is under the Apache License 2.0. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "afd47"
+    }
+  ]
+}

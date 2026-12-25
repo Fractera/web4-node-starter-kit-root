@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, your own assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant you talk to in Telegram. It runs on your own computer or server, prepares the work and asks before it acts.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/radio-canada-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Radio Canada";src:url("../assets/fonts/radio-canada-latin-standard-normal.woff2") format("woff2");font-weight:300 700;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:light;
+ --sky:#CDE6F5;--window:#EAF5FC;--aub:#3A1245;--per:#C2370F;--leaf:#1C7038;--haze:#8DB0C9;
+ --m:clamp(20px,4.6vw,88px);
+ --hush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Ccircle cx='11' cy='4' r='3.5' fill='%238DB0C9'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sky);-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{background:var(--sky);color:var(--aub);font:350 clamp(1.125rem,1.1vw + .15rem,1.4rem)/1.55 "Radio Canada",system-ui,sans-serif;overflow-x:clip;text-wrap:pretty}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,7.25rem);line-height:.98;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,4.3vw,5rem);line-height:1.02;letter-spacing:-.03em}
+h3{font-size:clamp(1.3rem,1.7vw,1.75rem);line-height:1.18;letter-spacing:-.012em}
+b,strong{font-weight:700}
+p{max-width:33em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--aub);outline-offset:4px;border-radius:8px}
+.in{padding-inline:var(--m)}
+.big{font-size:clamp(1.125rem,1.45vw,1.5rem);line-height:1.42}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 30px;border-radius:999px;background:var(--per);color:var(--window);font-weight:700;font-size:1.1875rem;line-height:1.15;text-decoration:none;white-space:nowrap}
+.btn.q{background:none;color:var(--aub);box-shadow:inset 0 0 0 2.5px var(--aub)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the wave: one bar, one word; --n letters times --u */
+.wave{--b:14px;--u:14px;display:flex;align-items:center}
+.wave i,.half{position:relative;flex:0 0 var(--b);width:var(--b);height:calc(var(--n)*var(--u));border-radius:99px;background:var(--aub);font-style:normal}
+.wave i.h{background:var(--per)}
+.wave i b{position:absolute;left:50%;bottom:calc(100% + var(--lift,0px) + 6px);transform:translateX(calc(-50% + var(--dx,0px)));font-size:clamp(1.0625rem,1.6vw,1.75rem);line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:var(--aub);pointer-events:none}
+.dots{flex:1 1 0;min-width:0;height:8px;background:var(--hush) 0 50%/22px 8px repeat-x}
+/* silence between two sections */
+.hush{height:8px;margin-block:clamp(72px,9.5vw,168px);background:var(--hush) 50% 50%/22px 8px repeat-x}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:20px 0}
+.top .id{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.top img{display:block;border-radius:8px}
+.top nav{display:flex;gap:26px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-size:1.0625rem}
+
+/* first screen */
+.hero h1{margin-top:clamp(18px,3.4vh,44px)}
+.hero h1 span{display:block}
+.promise{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-top:clamp(16px,2.4vh,30px)}
+.promise p{max-width:41rem}
+.go{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+.scene{position:relative;margin-top:clamp(38px,6vh,72px)}
+.line{--u:min(4.5vh,3vw);--full:calc(10*var(--u));display:flex;align-items:center;min-height:var(--full)}
+.line>.dots.a{flex:0 0 calc(var(--m) - 14px)}
+.line>.dots.z{flex:0 0 var(--m)}
+.play{flex:none;width:76px;height:76px;margin-right:18px;border:0;padding:0;border-radius:50%;background:var(--per);color:var(--window);display:grid;place-items:center;cursor:pointer}
+.play svg{display:block;width:30px;height:30px;fill:currentColor}
+.play .pause,.on .play .run{display:none}.on .play .pause{display:block}
+.line .wave{--b:clamp(14px,1.12vw,26px);flex:1;display:grid;grid-template-columns:repeat(32,1fr);justify-items:center;height:var(--full);--u:min(4.5vh,3vw)}
+.ln{display:contents}
+.ready{flex:0 0 clamp(224px,18.5vw,340px);margin:0 24px 0 26px}
+.ready strong{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:8px}
+.ready p{font-size:clamp(1.0625rem,1.2vw,1.3125rem);line-height:1.42}
+.yes{flex:0 0 clamp(124px,10.5vw,190px);height:var(--full);border-radius:999px;background:var(--per);color:var(--window);display:grid;place-items:center;font-weight:700;font-size:clamp(1.75rem,2.7vw,3rem);letter-spacing:-.02em;cursor:pointer;user-select:none;margin-right:18px}
+.scene .line .t1{display:none}
+#yes:checked~.line .t0{display:none}#yes:checked~.line .t1{display:block}
+#yes:checked~.line .yes{background:var(--leaf);font-size:clamp(1.125rem,1.55vw,1.7rem)}
+#yes:focus-visible~.line .yes{outline:4px solid var(--aub);outline-offset:4px}
+.said{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 56px;margin-top:26px;align-items:start}
+.said p{max-width:46em;font-size:1em;line-height:1.45}
+.said .key{max-width:19em;font-size:.9em;line-height:1.4}
+/* while the note plays, the result has not been prepared yet */
+.on .ready,.on .yes{visibility:hidden}
+
+/* ideas on a walk */
+.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(32px,6vw,120px);align-items:end}
+.walk{--p:max(22px,2.35vw);overflow-x:clip;margin-top:clamp(44px,5vw,88px)}
+.walk .wave{--b:max(14px,1.15vw);--u:max(14px,1.75vw);height:calc(10*var(--u));gap:calc(var(--p) - var(--b))}
+.walk .a{justify-content:flex-end;margin-right:calc(var(--b)/-2)}
+.walk .z .half{margin-left:calc(var(--b)/-2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,72px);margin-block:clamp(34px,3.4vw,60px)}
+.three p{margin-top:8px}
+
+/* six requests, each as long as it was */
+.jobs{list-style:none;padding:0;margin-top:clamp(36px,4vw,72px);display:grid;gap:clamp(34px,3.6vw,64px)}
+.jobs li{display:flex;align-items:center;gap:clamp(24px,3vw,56px)}
+.jobs .wave{--b:clamp(12px,1.1vw,21px);--u:clamp(12px,1.15vw,22px);gap:var(--b);flex:none}
+.jobs q{display:block;margin-top:6px;quotes:"“" "”"}
+.jobs p{margin-top:6px}
+.jobs div:last-child{max-width:34rem}
+
+/* memory */
+.mem{margin-top:clamp(56px,6vw,110px)}
+.mem .wave{--b:clamp(14px,1.12vw,26px);--u:clamp(12px,1.9vw,34px);display:grid;grid-template-columns:repeat(32,1fr);justify-items:center;height:calc(10*var(--u))}
+.mem .wave i:not(.h){background:var(--haze)}
+.kept{display:grid;grid-template-columns:repeat(32,1fr);list-style:none;padding:0;margin-top:30px}
+.kept li:nth-child(1){grid-column:6/span 6}.kept li:nth-child(2){grid-column:13/span 8}.kept li:nth-child(3){grid-column:23/span 9}
+.kept p{margin-top:6px}
+@media (min-width:47.51rem){.kept h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* the house */
+.house{display:flex;align-items:stretch;margin-top:clamp(36px,4vw,64px);--u:clamp(12px,1.55vw,28px)}
+.walls{position:relative;flex:19 1 0;padding:clamp(150px,14.5vw,270px) clamp(14px,2.6vw,48px) clamp(40px,4vw,76px)}
+.walls>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.walls path{vector-effect:non-scaling-stroke}
+.walls .fill{fill:var(--window)}.walls .wall{fill:none;stroke:var(--aub);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.walls .m{display:none}
+.house .wave{position:relative;--b:clamp(14px,1.12vw,26px);display:grid;justify-items:center;height:calc(9*var(--u));--u:inherit}
+.walls .wave{grid-template-columns:repeat(19,1fr)}
+.out{flex:6.4 1 0;padding-bottom:clamp(40px,4vw,76px);display:flex;align-items:flex-end;margin-right:calc(var(--m)*-1)}
+.out .wave{flex:0 0 58%;grid-template-columns:repeat(4,1fr)}
+.out .dots{align-self:flex-end;margin-bottom:calc(4.5*var(--u) - 4px)}
+.where{display:grid;grid-template-columns:minmax(0,19fr) minmax(0,6.4fr);gap:20px 0;margin:28px calc(var(--m)*-1) 0 0}
+.where div:first-child{padding-right:8vw}.where div:last-child{padding-right:var(--m)}
+.where p{margin-top:6px}
+
+/* never before yes */
+.never{display:flex;align-items:center}
+.never .dots.a{flex:0 0 calc(var(--m) - 14px)}
+.never .wave{--b:clamp(18px,1.8vw,34px);--u:clamp(15px,2.35vw,44px);gap:clamp(8px,1.05vw,20px);height:calc(8*var(--u));margin-inline:14px 24px;flex:none}
+.never .wave i:last-child{background:var(--leaf)}
+.never .wave i:last-child b{color:var(--leaf)}
+.never .t{flex:0 1 40rem;margin-inline:clamp(20px,3vw,60px) 34px}
+.never .t p{margin-top:20px}
+
+/* steps, table, questions */
+.steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,72px);margin-block:clamp(32px,3.4vw,60px) 44px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:18px}
+.steps li::before{content:counter(s);font-weight:700;font-size:clamp(3.4rem,5.2vw,6rem);line-height:.8;letter-spacing:-.05em;grid-row:1/3}
+.steps p{margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:clamp(28px,3vw,52px);font-size:clamp(1rem,1.35vw,1.375rem);line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:17px 24px 17px 0;font-weight:350}
+thead th{font-weight:700;padding-top:0}
+tbody th{width:24%}
+td:nth-child(2){width:41%;font-weight:700}
+tbody tr:nth-child(odd){background:var(--window)}
+tbody th{padding-left:22px;border-radius:14px 0 0 14px}thead th:first-child{padding-left:22px}
+tbody td:last-child{border-radius:0 14px 14px 0}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px clamp(32px,6vw,120px);align-items:start}
+details{padding-block:4px}
+summary{display:flex;align-items:center;gap:20px;min-height:58px;cursor:pointer;list-style:none;font-weight:700;font-size:clamp(1.1875rem,1.5vw,1.5rem);line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:12px;height:12px;border-radius:99px;background:var(--haze)}
+details[open] summary::before{height:40px;background:var(--aub)}
+details p{padding:0 0 18px 32px}
+.code{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px clamp(32px,6vw,120px);align-items:start}
+.code p+p{margin-top:14px}.code .go{margin-top:26px}
+
+/* the last wave falls to dots, the last bar is the button */
+.last{--u:min(5vh,3.1vw);display:flex;align-items:center;margin-top:clamp(28px,3.4vw,60px)}
+.last .dots.a{flex:0 0 calc(var(--m) - 14px)}
+.last .wave{--b:clamp(16px,1.6vw,30px);gap:clamp(8px,1vw,18px);height:calc(8*var(--u));margin-inline:14px 14px;flex:none;--u:min(5vh,3.1vw)}
+.last .end{flex:0 0 clamp(210px,18vw,350px);height:calc(9*var(--u));min-height:260px;border-radius:999px;background:var(--per);color:var(--window);display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(2rem,3.1vw,3.8rem);line-height:1.02;letter-spacing:-.03em;text-decoration:none;padding:24px 12px;margin-inline:18px}
+.last .end span span{display:block}
+.last .dots.z{flex:0 0 var(--m)}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:clamp(56px,6vw,96px) 40px;font-size:1rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (hover:hover) and (min-width:68.01rem){
+ .btn:hover,.play:hover,.end:hover,.line .yes:hover{background:var(--aub)}
+ .btn.q:hover{color:var(--window)}
+ #yes:checked~.line .yes:hover{background:var(--leaf)}
+}
+@media (max-width:80rem){
+ .line{flex-wrap:wrap}
+ .line .wave{margin-right:var(--m);flex:1 0 calc(100% - 94px - 2*var(--m))}
+ .line>.dots.z,.line>.dots.a{display:none}.play{margin-left:var(--m)}
+ .ready{flex:1 1 0;margin:30px 28px 0 var(--m)}
+ .yes{height:104px;flex:0 0 200px;margin:30px var(--m) 0 0}
+}
+@media (max-width:64rem){
+ .promise{flex-direction:column;align-items:flex-start}
+ .pair,.faq,.code{grid-template-columns:minmax(0,1fr)}
+ .never{flex-wrap:wrap}.never .t{flex:1 0 100%;order:-1;margin:0 0 44px;padding-inline:var(--m)}
+ .never .dots.z{flex:1 1 0}
+ .last{flex-wrap:wrap}.last .dots.z{flex:1 1 0}
+ .last .end{flex:1 1 100%;margin:26px var(--m) 0;height:auto;min-height:190px}
+ .last .end span span{display:inline}
+ .where{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-right:0}.where div:nth-child(n){padding:0}
+}
+@media (max-width:47.5rem){
+ body{font-size:1.0625rem}
+ .top nav a:first-child{display:none}
+ .line,.line .wave,.mem .wave{--u:14px}
+ .line{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;min-height:0;position:relative}
+ .line .wave,.mem .wave{--b:14px;display:grid;grid-template-columns:none;height:auto;row-gap:16px;margin:0;grid-column:1/-1;justify-items:stretch;padding-inline:8px}
+ .ln{display:grid;grid-template-columns:repeat(11,1fr);align-items:center;justify-items:center;height:calc(10*var(--u))}
+ .ln:first-child{grid-template-columns:repeat(10,1fr);height:calc(8*var(--u))}
+ .line .ln:first-child{padding-left:76px}
+ .play{position:absolute;left:var(--m);top:calc(4*var(--u) - 28px);margin:0;width:56px;height:56px;z-index:1}
+ .play svg{width:24px;height:24px}
+ .wave i b{font-size:1.0625rem}
+ .ready{grid-column:1/-1;margin:30px var(--m) 0}
+ .yes{grid-column:1/-1;margin:20px var(--m) 0;height:84px;font-size:1.75rem}
+ .said{grid-template-columns:minmax(0,1fr);gap:14px}
+ .three,.steps{grid-template-columns:minmax(0,1fr)}
+ .go{width:100%}.go .btn{flex:1 1 100%}
+ .jobs li{flex-direction:column;align-items:flex-start;gap:14px}
+ .jobs .wave{--b:9px;--u:9px;gap:5px}
+ .kept{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+ .kept li:nth-child(n){grid-column:1}
+ .house{flex-direction:column;--u:14px;margin-inline:-4px}
+ .walls{flex:none;padding:110px 14px 44px}
+ .house .wave{--b:14px}.walls .wave{grid-template-columns:none;height:auto;row-gap:12px}
+ .walls .ln:nth-of-type(2){grid-template-columns:repeat(9,1fr)}
+ .walls .ln:nth-child(n){width:100%;height:calc(9*var(--u))}
+ .walls .d{display:none}.walls .m{display:block}
+ .out{flex:none;margin:0;padding:16px 0 0;justify-content:center}
+ .out .wave{flex:0 0 auto;gap:14px;height:calc(5*var(--u));grid-template-columns:repeat(4,var(--b))}
+ .out .dots{display:none}
+ .where{grid-template-columns:minmax(0,1fr);margin-right:0}
+ .where div:nth-child(n){padding:0}
+ .never .wave{--b:16px;--u:16px;gap:9px}
+ table{font-size:.9375rem}th,td{padding:13px 10px 13px 0}tbody th,thead th:first-child{padding-left:10px;width:25%}td:nth-child(2){width:38%}
+ .last .wave{--u:17px;--b:16px;gap:9px}
+}
+@media (max-width:68rem),(hover:none){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top in">
+ <a class="id" href="https://fractera.ai"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | Say it in Telegram. Your assistant gets it ready." width="34" height="34" data-eager>Fractera</a>
+ <nav aria-label="Page"><a href="#how">How to start</a><a href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a></nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="in">
+  <h1><span>Say it in Telegram. </span><span>Your assistant gets it ready.</span></h1>
+  <div class="promise">
+   <p class="big">Fractera is a personal AI assistant that runs on your own computer or server. Send it a voice note. It prepares the work, shows you, and waits for your yes.</p>
+   <div class="go"><a class="btn" href="https://fractera.ai">Get Fractera free</a></div>
+  </div>
+ </div>
+ <div class="scene" id="scene" data-scene>
+  <input class="vh" type="checkbox" id="yes" aria-label="Yes, publish the post">
+  <div class="line">
+   <div class="dots a"></div>
+   <button class="play" type="button" id="play" aria-label="Play the request word by word, without sound"><svg class="run" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.6c0-1 1-1.6 1.9-1.1l13 8.4c.8.5.8 1.7 0 2.2l-13 8.4c-.9.5-1.9-.1-1.9-1.1z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="5" height="18" rx="2.5"/><rect x="14.5" y="3" width="5" height="18" rx="2.5"/></svg></button>
+   <div class="wave" id="note" role="img" aria-label="Fractera | Say it in Telegram. Your assistant gets it ready."><!--w:hero--><span class="ln"><i class="h" data-w="Write" style="--n:5"></i><i class="h" data-w="a" style="--n:1"></i><i class="h" data-w="post" style="--n:4"></i><i class="h" data-w="for" style="--n:3"></i><i class="h" data-w="the" style="--n:3"></i><i class="h" data-w="channel" style="--n:7"></i><i class="h" data-w="this" style="--n:4"></i><i class="h" data-w="Saturday" style="--n:8"><b>Saturday</b></i><i data-w="we" style="--n:2"></i><i data-w="are" style="--n:3"></i></span><span class="ln"><i data-w="opening" style="--n:7"></i><i data-w="the" style="--n:3"></i><i data-w="bakery" style="--n:6"></i><i data-w="at" style="--n:2"></i><i data-w="seven" style="--n:5"></i><i data-w="the" style="--n:3"></i><i data-w="first" style="--n:5"></i><i data-w="coffee" style="--n:6"></i><i data-w="is" style="--n:2"></i><i data-w="free" style="--n:4"></i><i data-w="neighbours" style="--n:10"></i></span><span class="ln"><i data-w="get" style="--n:3"></i><i data-w="cinnamon" style="--n:8"></i><i data-w="buns" style="--n:4"></i><i data-w="and" style="--n:3"></i><i data-w="dogs" style="--n:4"></i><i data-w="are" style="--n:3"></i><i data-w="welcome" style="--n:7"></i><i data-w="Show" style="--n:4"></i><i data-w="me" style="--n:2"></i><i data-w="before" style="--n:6"></i><i data-w="publishing" style="--n:10"></i></span><!--/w:hero--></div>
+   <div class="ready" aria-live="polite">
+    <strong class="t0">The post is ready</strong><strong class="t1">Published in your channel</strong>
+    <p>Mill Street Bread opens this Saturday at seven. The first coffee is free, neighbours get cinnamon buns. Dogs welcome.</p>
+   </div>
+   <label class="yes" for="yes"><span class="t0">Yes</span><span class="t1">Published</span></label>
+   <div class="dots z"></div>
+  </div>
+  <div class="said in">
+   <p>“<!--w:hero-text-->Write a post for the channel: this Saturday we are opening the bakery at seven, the first coffee is free, neighbours get cinnamon buns and dogs are welcome. Show me before publishing.<!--/w:hero-text-->”</p>
+   <p class="key">Each bar is one word of this request. The longer the word, the taller the bar.</p>
+  </div>
+ </div>
+</section>
+
+<div class="hush"></div>
+
+<section>
+ <div class="in pair">
+  <h2>Ideas come on the way home, not at the desk.</h2>
+  <p class="big">Work, family and shopping arrive in one breath. Say them in one breath. Each topic gets its own space in the mini app, and each keeps its own thread.</p>
+ </div>
+ <div class="walk"><div class="wave a" role="img" aria-label="Fractera | Ideas come on the way home, not at the desk."><!--w:walk-a--><i data-w="So" style="--n:2"></i><i data-w="I" style="--n:1"></i><i data-w="am" style="--n:2"></i><i data-w="walking" style="--n:7"></i><i data-w="home" style="--n:4"></i><i data-w="and" style="--n:3"></i><i data-w="I" style="--n:1"></i><i data-w="keep" style="--n:4"></i><i data-w="thinking" style="--n:8"></i><i data-w="about" style="--n:5"></i><i data-w="the" style="--n:3"></i><i data-w="second" style="--n:6"></i><i data-w="shop" style="--n:4"></i><i data-w="maybe" style="--n:5"></i><i data-w="it" style="--n:2"></i><i data-w="should" style="--n:6"></i><i data-w="open" style="--n:4"></i><i data-w="only" style="--n:4"></i><i data-w="on" style="--n:2"></i><i data-w="Sundays" style="--n:7"></i><i data-w="and" style="--n:3"></i><i data-w="sell" style="--n:4"></i><i data-w="yesterday's" style="--n:10"></i><i data-w="bread" style="--n:5"></i><i data-w="at" style="--n:2"></i><i data-w="half" style="--n:4"></i><i data-w="price" style="--n:5"></i><i data-w="call" style="--n:4"></i><i data-w="it" style="--n:2"></i><i data-w="Day" style="--n:3"></i><i data-w="Two" style="--n:3"></i><i data-w="and" style="--n:3"></i><i data-w="we" style="--n:2"></i><i data-w="are" style="--n:3"></i><i data-w="out" style="--n:3"></i><i data-w="of" style="--n:2"></i><i data-w="milk" style="--n:4"></i><i data-w="and" style="--n:3"></i><i data-w="olive" style="--n:5"></i><i data-w="oil" style="--n:3"></i><i data-w="and" style="--n:3"></i><i data-w="the" style="--n:3"></i><i data-w="school" style="--n:6"></i><i data-w="asked" style="--n:5"></i><i data-w="who" style="--n:3"></i><i data-w="can" style="--n:3"></i><i data-w="bring" style="--n:5"></i><i data-w="a" style="--n:1"></i><i data-w="projector" style="--n:9"></i><!--/w:walk-a--></div></div>
+ <div class="in three">
+  <div><h3>Second shop</h3><p>Said at ten to midnight, ready at seven in the morning: “Day Two”, Sundays only, yesterday’s bread at half price, with the numbers laid out. A rented server works day and night, a home computer while it is on.</p></div>
+  <div><h3>Groceries</h3><p>Milk and olive oil are on the list.</p></div>
+  <div><h3>School</h3><p>Who can bring a projector on Friday? The question waits for your answer.</p></div>
+ </div>
+ <div class="walk" style="margin-top:0"><div class="wave z" aria-hidden="true"><span class="half" style="--n:9"></span><!--w:walk-b--><i data-w="on" style="--n:2"></i><i data-w="Friday" style="--n:6"></i><i data-w="and" style="--n:3"></i><i data-w="honestly" style="--n:8"></i><i data-w="that" style="--n:4"></i><i data-w="Day" style="--n:3"></i><i data-w="Two" style="--n:3"></i><i data-w="idea" style="--n:4"></i><i data-w="please" style="--n:6"></i><i data-w="keep" style="--n:4"></i><i data-w="it" style="--n:2"></i><i data-w="I" style="--n:1"></i><i data-w="want" style="--n:4"></i><i data-w="to" style="--n:2"></i><i data-w="look" style="--n:4"></i><i data-w="at" style="--n:2"></i><i data-w="the" style="--n:3"></i><i data-w="numbers" style="--n:7"></i><i data-w="when" style="--n:4"></i><i data-w="I" style="--n:1"></i><i data-w="sit" style="--n:3"></i><i data-w="down" style="--n:4"></i><i data-w="tomorrow" style="--n:8"></i><!--/w:walk-b--><div class="dots"></div></div></div>
+</section>
+
+<div class="hush"></div>
+
+<section class="in">
+ <h2>Six things people ask for.</h2>
+ <ul class="jobs">
+  <li><div class="wave" aria-hidden="true"><!--w:job1--><i data-w="Remind" style="--n:6"></i><i data-w="me" style="--n:2"></i><i data-w="about" style="--n:5"></i><i data-w="the" style="--n:3"></i><i data-w="passport" style="--n:8"></i><i data-w="photos" style="--n:6"></i><i data-w="on" style="--n:2"></i><i data-w="Monday" style="--n:6"></i><i data-w="morning" style="--n:7"></i><!--/w:job1--></div><div><h3>Reminders</h3><q><!--w:job1-text-->Remind me about the passport photos on Monday morning.<!--/w:job1-text--></q><p>It comes back at the time you said. A reminder tied to a place shows when you open the mini app nearby.</p></div></li>
+  <li><div class="wave" aria-hidden="true"><!--w:job2--><i data-w="Make" style="--n:4"></i><i data-w="a" style="--n:1"></i><i data-w="small" style="--n:5"></i><i data-w="shop" style="--n:4"></i><i data-w="for" style="--n:3"></i><i data-w="my" style="--n:2"></i><i data-w="candles" style="--n:7"></i><i data-w="on" style="--n:2"></i><i data-w="my" style="--n:2"></i><i data-w="own" style="--n:3"></i><i data-w="domain" style="--n:6"></i><i data-w="with" style="--n:4"></i><i data-w="photos" style="--n:6"></i><i data-w="prices" style="--n:6"></i><i data-w="and" style="--n:3"></i><i data-w="delivery" style="--n:8"></i><!--/w:job2--></div><div><h3>Sites and shops</h3><q><!--w:job2-text-->Make a small shop for my candles on my own domain, with photos, prices and delivery.<!--/w:job2-text--></q><p>It builds the shop. You look at it, then it goes live on your address.</p></div></li>
+  <li><div class="wave" aria-hidden="true"><!--w:job3--><i data-w="What" style="--n:4"></i><i data-w="did" style="--n:3"></i><i data-w="the" style="--n:3"></i><i data-w="two" style="--n:3"></i><i data-w="bakeries" style="--n:8"></i><i data-w="on" style="--n:2"></i><i data-w="our" style="--n:3"></i><i data-w="street" style="--n:6"></i><i data-w="change" style="--n:6"></i><i data-w="this" style="--n:4"></i><i data-w="week" style="--n:4"></i><!--/w:job3--></div><div><h3>Posts, competitors, numbers</h3><q><!--w:job3-text-->What did the two bakeries on our street change this week?<!--/w:job3-text--></q><p>It compares and sums up. If a post should follow, it writes the draft.</p></div></li>
+  <li><div class="wave" aria-hidden="true"><!--w:job4--><i data-w="Move" style="--n:4"></i><i data-w="the" style="--n:3"></i><i data-w="tiler" style="--n:5"></i><i data-w="to" style="--n:2"></i><i data-w="Friday" style="--n:6"></i><!--/w:job4--></div><div><h3>Projects and to-dos</h3><q><!--w:job4-text-->Move the tiler to Friday.<!--/w:job4-text--></q><p>The plan moves, and what depends on it is named.</p></div></li>
+  <li><div class="wave" aria-hidden="true"><!--w:job5--><i data-w="Here" style="--n:4"></i><i data-w="is" style="--n:2"></i><i data-w="my" style="--n:2"></i><i data-w="grandmother's" style="--n:12"></i><i data-w="cookbook" style="--n:8"></i><i data-w="turn" style="--n:4"></i><i data-w="it" style="--n:2"></i><i data-w="into" style="--n:4"></i><i data-w="a" style="--n:1"></i><i data-w="course" style="--n:6"></i><i data-w="of" style="--n:2"></i><i data-w="twelve" style="--n:6"></i><i data-w="short" style="--n:5"></i><i data-w="lessons" style="--n:7"></i><i data-w="my" style="--n:2"></i><i data-w="sister" style="--n:6"></i><i data-w="can" style="--n:3"></i><i data-w="follow" style="--n:6"></i><i data-w="on" style="--n:2"></i><i data-w="weekends" style="--n:8"></i><!--/w:job5--></div><div><h3>Books into courses</h3><q><!--w:job5-text-->Here is my grandmother's cookbook, turn it into a course of twelve short lessons my sister can follow on weekends.<!--/w:job5-text--></q><p>You get an outline first, then the lessons.</p></div></li>
+  <li><div class="wave" aria-hidden="true"><!--w:job6--><i data-w="Find" style="--n:4"></i><i data-w="the" style="--n:3"></i><i data-w="same" style="--n:4"></i><i data-w="running" style="--n:7"></i><i data-w="shoes" style="--n:5"></i><i data-w="in" style="--n:2"></i><i data-w="forty" style="--n:5"></i><i data-w="two" style="--n:3"></i><i data-w="and" style="--n:3"></i><i data-w="fill" style="--n:4"></i><i data-w="the" style="--n:3"></i><i data-w="basket" style="--n:6"></i><!--/w:job6--></div><div><h3>Shopping</h3><q><!--w:job6-text-->Find the same running shoes in forty two and fill the basket.<!--/w:job6-text--></q><p>It fills the basket. You press the pay button.</p></div></li>
+ </ul>
+</section>
+
+<div class="hush"></div>
+
+<section class="in">
+ <div class="pair">
+  <h2>It remembers what the words mean to you.</h2>
+  <p class="big">The same request again. Three words already had a story, so nobody had to explain them. You see what it remembers, with the date and the source.</p>
+ </div>
+ <div class="mem">
+  <div class="wave" role="img" aria-label="Fractera | It remembers what the words mean to you."><!--w:memory--><span class="ln"><i data-w="Write" style="--n:5"></i><i data-w="a" style="--n:1"></i><i data-w="post" style="--n:4"></i><i data-w="for" style="--n:3"></i><i data-w="the" style="--n:3"></i><i class="h" data-w="channel" style="--n:7"><b>channel</b></i><i data-w="this" style="--n:4"></i><i data-w="Saturday" style="--n:8"></i><i data-w="we" style="--n:2"></i><i data-w="are" style="--n:3"></i></span><span class="ln"><i data-w="opening" style="--n:7"></i><i data-w="the" style="--n:3"></i><i class="h" data-w="bakery" style="--n:6"><b>bakery</b></i><i data-w="at" style="--n:2"></i><i data-w="seven" style="--n:5"></i><i data-w="the" style="--n:3"></i><i data-w="first" style="--n:5"></i><i data-w="coffee" style="--n:6"></i><i data-w="is" style="--n:2"></i><i data-w="free" style="--n:4"></i><i data-w="neighbours" style="--n:10"></i></span><span class="ln"><i data-w="get" style="--n:3"></i><i class="h" data-w="cinnamon" style="--n:8"><b>cinnamon</b></i><i data-w="buns" style="--n:4"></i><i data-w="and" style="--n:3"></i><i data-w="dogs" style="--n:4"></i><i data-w="are" style="--n:3"></i><i data-w="welcome" style="--n:7"></i><i data-w="Show" style="--n:4"></i><i data-w="me" style="--n:2"></i><i data-w="before" style="--n:6"></i><i data-w="publishing" style="--n:10"></i></span><!--/w:memory--></div>
+  <ul class="kept">
+   <li><h3>channel</h3><p>Friendly, no exclamation marks. Your voice note, 3 October.</p></li>
+   <li><h3>bakery</h3><p>Mill Street Bread, number 4 on the corner. The lease you sent as a PDF, 1 December.</p></li>
+   <li><h3>cinnamon</h3><p>Grandmother’s recipe, the one without raisins. A photo of her card, 14 November.</p></li>
+  </ul>
+ </div>
+</section>
+
+<div class="hush"></div>
+
+<section class="in">
+ <h2>Your data stays in your house.</h2>
+ <div class="house" role="img" aria-label="Fractera | Your data stays in your house.">
+  <div class="walls">
+   <svg class="d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 36 50 1 100 36V99H0z"/><path class="wall" d="M100 88V99H0V36L50 1 100 36V41"/></svg>
+   <svg class="m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 25 50 1 100 25V99H0z"/><path class="wall" d="M80 99H100V25L50 1 0 25V99H20"/></svg>
+   <div class="wave"><!--w:home-in--><span class="ln"><i data-w="My" style="--n:2"></i><i data-w="photos" style="--n:6"></i><i data-w="contracts" style="--n:9"></i><i data-w="letters" style="--n:7"></i><i data-w="recipes" style="--n:7"></i><i data-w="voice" style="--n:5"></i><i data-w="notes" style="--n:5"></i><i data-w="accounts" style="--n:8"></i><i data-w="passwords" style="--n:9"></i><i data-w="and" style="--n:3"></i></span><span class="ln"><i data-w="plans" style="--n:5"></i><i data-w="all" style="--n:3"></i><i data-w="stay" style="--n:4"></i><i data-w="at" style="--n:2"></i><i data-w="home" style="--n:4"></i><i data-w="and" style="--n:3"></i><i data-w="each" style="--n:4"></i><i data-w="task" style="--n:4"></i><i data-w="takes" style="--n:5"></i></span><!--/w:home-in--></div>
+  </div>
+  <div class="out"><div class="wave"><!--w:home-out--><i class="h" data-w="only" style="--n:4"></i><i class="h" data-w="what" style="--n:4"></i><i class="h" data-w="it" style="--n:2"></i><i class="h" data-w="needs" style="--n:5"></i><!--/w:home-out--></div><div class="dots"></div></div>
+ </div>
+ <div class="where">
+  <div><h3>Inside</h3><p>“<!--w:home-in-text-->My photos, contracts, letters, recipes, voice notes, accounts, passwords and plans all stay at home and each task takes<!--/w:home-in-text-->…” Files, notes and memory are stored on your computer, or on a server you rent. Accounts and passwords stay with you.</p></div>
+  <div><h3>Through the door</h3><p>“…<!--w:home-out-text-->only what it needs.<!--/w:home-out-text-->” Claude receives what the task needs. Telegram gets what you send in the chat.</p></div>
+ </div>
+</section>
+
+<div class="hush"></div>
+
+<section class="never">
+ <div class="dots a"></div>
+ <div class="wave" role="img" aria-label="Fractera | It asks first. The last word is yours."><!--w:never--><i data-w="Never" style="--n:5"></i><i data-w="pay" style="--n:3"></i><i data-w="post" style="--n:4"></i><i data-w="or" style="--n:2"></i><i data-w="send" style="--n:4"></i><i data-w="anything" style="--n:8"></i><i data-w="before" style="--n:6"></i><i data-w="I" style="--n:1"></i><i data-w="say" style="--n:3"></i><i data-w="yes" style="--n:3"><b>yes</b></i><!--/w:never--></div>
+ <div class="t">
+  <h2>It asks first. The last word is yours.</h2>
+  <p class="big">“<!--w:never-text-->Never pay, post or send anything before I say yes.<!--/w:never-text-->” You say it once and it holds. The assistant brings things up before you ask, and asks before it acts.</p>
+ </div>
+ <div class="dots z"></div>
+</section>
+
+<div class="hush"></div>
+
+<section class="in" id="how">
+ <h2>Ready in three steps.</h2>
+ <ol class="steps">
+  <li><h3>Give Claude one link</h3><p>Claude on your computer opens it and sets Fractera up.</p></li>
+  <li><h3>Connect your Claude subscription</h3><p>Pro or higher. Haiku, Sonnet and Opus are used by the kind of task.</p></li>
+  <li><h3>Say hello in Telegram</h3><p>From here on you type or talk.</p></li>
+ </ol>
+ <a class="btn" href="https://fractera.ai">Get Fractera free</a>
+</section>
+
+<div class="hush"></div>
+
+<section class="in">
+ <h2>Why not a hosted assistant?</h2>
+ <table>
+  <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Your data</th><td>Stored on your computer or server</td><td>In their cloud</td></tr>
+   <tr><th scope="row">Code</th><td>Open, anyone can check it</td><td>Usually closed</td></tr>
+   <tr><th scope="row">AI model</th><td>Claude, the model fits the task</td><td>What the service offers</td></tr>
+   <tr><th scope="row">Price</th><td>Free, you pay for your Claude subscription</td><td>Usually a monthly fee</td></tr>
+   <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+   <tr><th scope="row">To begin</th><td>Install it today</td><td>An account with the company</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<div class="hush"></div>
+
+<section class="in faq">
+ <h2>Questions people ask before they install.</h2>
+ <div>
+  <details open><summary>Do I need a server?</summary><p>No. A home computer works. Rent a server if you want the assistant awake day and night.</p></details>
+  <details><summary>Do I need to code?</summary><p>No. You give Claude one link, and after that you only use Telegram.</p></details>
+  <details><summary>Which AI does it use?</summary><p>Claude, through your own subscription, Pro or higher. Small tasks go to a small model, hard ones to a strong one.</p></details>
+  <details><summary>What computer do I need?</summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+  <details><summary>Can my team use it?</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
+  <details><summary>What does Telegram see?</summary><p>What you send in the chat. Files and memory are stored on your computer, and Claude receives what a task needs.</p></details>
+ </div>
+</section>
+
+<div class="hush"></div>
+
+<section class="in code">
+ <h2>Free, and open to read.</h2>
+ <div>
+  <p class="big">All the code of Fractera is public. Read it, or ask someone you trust to read it.</p>
+  <p>This page is open too. Its <!--w:count-bars-->250<!--/w:count-bars--> bars are words from <!--w:count-notes-->11<!--/w:count-notes--> spoken requests, counted letter by letter. The first plan for it was ordinary. <a href="PLAN.md">Read the plan, the review and what changed</a>.</p>
+  <div class="go"><a class="btn q" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a></div>
+ </div>
+</section>
+
+<div class="hush"></div>
+
+<section>
+ <div class="in pair">
+  <h2>Your turn to speak.</h2>
+  <p class="big">“<!--w:end-text-->Tomorrow morning should start with less to do.<!--/w:end-text-->” Then let it. Fractera runs on your own computer, and you talk to it in the Telegram you already have. Your assistant. Finally yours.</p>
+ </div>
+ <div class="last">
+  <div class="dots a"></div>
+  <div class="wave" role="img" aria-label="Fractera | Your turn to speak."><!--w:end--><i data-w="Tomorrow" style="--n:8"></i><i data-w="morning" style="--n:7"></i><i data-w="should" style="--n:6"></i><i data-w="start" style="--n:5"></i><i data-w="with" style="--n:4"></i><i data-w="less" style="--n:4"></i><i data-w="to" style="--n:2"></i><i data-w="do" style="--n:2"></i><!--/w:end--></div>
+  <div class="dots"></div>
+  <a class="end" href="https://fractera.ai"><span>Get <span>Fractera</span> free</span></a>
+  <div class="dots z"></div>
+ </div>
+</section>
+</main>
+
+<footer class="in"><a href="https://fractera.ai">fractera.ai</a><a href="https://github.com/Fractera/web4-node-starter-kit">Code</a><a href="PLAN.md">The plan of this page</a></footer>
+
+<script>
+(() => {
+  const still = matchMedia('(max-width:68rem),(hover:none),(prefers-reduced-motion:reduce)')
+  const scene = document.getElementById('scene'), play = document.getElementById('play'), yes = document.getElementById('yes')
+  const bars = [...document.querySelectorAll('#note i')]
+  const n = (i) => +i.style.getPropertyValue('--n')
+  const START = bars.filter((b) => b.classList.contains('h')).length
+  let heard = START, timer = 0
+
+  // The word over a bar: above the tallest bar it would touch, inside the window.
+  const say = (wave, bar) => {
+    for (const b of wave.querySelectorAll('i>b')) if (!b.dataset.keep) b.remove()
+    if (!bar || bar.querySelector('b')) return
+    const b = document.createElement('b')
+    b.textContent = bar.dataset.w
+    bar.append(b)
+    const r = b.getBoundingClientRect(), me = bar.getBoundingClientRect()
+    let top = me.top
+    for (const x of wave.querySelectorAll('i')) { const q = x.getBoundingClientRect(); if (q.right > r.left - 8 && q.left < r.right + 8 && Math.abs(q.bottom + q.top - me.bottom - me.top) < 8) top = Math.min(top, q.top) }
+    b.style.setProperty('--lift', me.top - top + 'px')
+    const w = document.documentElement.clientWidth
+    b.style.setProperty('--dx', Math.max(0, 8 - r.left) - Math.max(0, r.right - w + 8) + 'px')
+  }
+  const note = document.getElementById('note')
+  const hear = (k, word) => { bars.forEach((b, i) => b.classList.toggle('h', i < k)); say(note, word ? bars[k - 1] : null) }
+  const stop = () => { clearTimeout(timer); timer = 0; scene.classList.remove('on'); play.setAttribute('aria-label', 'Play the request word by word, without sound') }
+  const step = () => {
+    heard++
+    hear(heard, true)
+    timer = heard < bars.length ? setTimeout(step, 110 + 34 * n(bars[heard - 1])) : setTimeout(() => { stop(); hear(heard, false) }, 700)
+  }
+  play.addEventListener('click', () => {
+    if (timer) { clearTimeout(timer); stop(); heard = bars.length; hear(heard, false); return }
+    yes.checked = false
+    if (still.matches) { heard = heard === bars.length ? START : bars.length; hear(heard, heard === START); return }
+    heard = 0
+    scene.classList.add('on')
+    play.setAttribute('aria-label', 'Stop and show the result')
+    step()
+  })
+
+  // On a computer the pointer reads the wave: in the first one it also moves the heard part.
+  for (const wave of document.querySelectorAll('.wave')) {
+    for (const b of wave.querySelectorAll('i>b')) if (wave !== note) b.dataset.keep = 1
+    wave.addEventListener('pointerover', (e) => {
+      const bar = e.target.closest?.('i')
+      if (!bar || timer || still.matches) return
+      if (wave === note) hear(bars.indexOf(bar) + 1, true)
+      else say(wave, bar)
+    })
+    wave.addEventListener('pointerleave', () => {
+      if (timer || still.matches) return
+      if (wave === note) hear(heard, heard === START)
+      else say(wave, null)
+    })
+  }
+})()
+</script>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Frontend Design skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

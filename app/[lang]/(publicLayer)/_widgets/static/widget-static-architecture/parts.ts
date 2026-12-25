@@ -1,5 +1,6 @@
 import type { OwnPage } from "@/lib/menu/own-pages"
 import type { PartId } from "./words"
+import starterNames from "./starter-names.json"
 
 // The sixteen parts of the architecture in their order: the address of the page that tells one part at length, the place where its claim is checked and the open
 // repository a person takes it from (Roma, Telegram 1780: every microservice is a starter anybody can adapt).
@@ -9,7 +10,9 @@ export const REPO = `${GIT}web4-node-starter-kit`
 
 /** A link and the words it shows: a file or a repository, the same in every language. */
 export type Place = [label: string | { en: string; ru: string }, href: string]
-export const placeLabel = (label: Place[0], lang: string) => (typeof label === "string" ? label : lang === "ru" ? label.ru : label.en)
+export const placeLabel = (label: Place[0], lang: string) => (typeof label === "string" ? label : lang === "ru" ? label.ru : NAMES[lang]?.[label.en] ?? label.en)
+/** The names of the starters' pages in the seven later languages (Roma to the core, 2131), as those pages call themselves. */
+const NAMES: Record<string, Record<string, string>> = starterNames
 const repo = (name: string): Place => [name, GIT + name]
 const file = (path: string): Place => [path, CORE + path]
 /** A skill of the CORE's repository, by its name: this element has no such skill. */

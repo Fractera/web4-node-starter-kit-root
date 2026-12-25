@@ -1,0 +1,233 @@
+{
+ "hero": {
+  "brand": "Architektur von Fractera",
+  "open": "Offener Code, MIT",
+  "h1": "Architektur für KI-Agenten auf dem eigenen Server: was unter dem Chat steht",
+  "gold": "Jeder Microservice hier ist ein Starter: nehmen, starten, zum eigenen machen.",
+  "lead": "Der Chat in Telegram ist nur der Eingang. Darunter läuft ein Knoten: ein Kern, getrennte Server mit eigenen Agenten, Gedächtnis, Graph, Anmeldung mit Rollen. Alles steht auf deinem Computer oder deinem Server, und du kannst jeden Teil öffnen und seinen Code lesen.",
+  "facts": [
+   "1,19 Millionen Zeilen Code",
+   "rund 280.000 davon ohne Dubletten",
+   "ein Entwickler, weniger als ein Jahr",
+   "198 Schritte vor jedem Build des Kerns"
+  ],
+  "get": "Fractera holen",
+  "code": "Code auf GitHub",
+  "note": "Die Zahlen zum Code stammen aus der README des Projekts. Die Schritte wurden am 24. Dezember 2026 in der package.json des Kerns gezählt."
+ },
+ "labels": {
+  "how": "So ist es gebaut",
+  "check": "Selbst prüfen",
+  "take": "Zum Mitnehmen",
+  "limit": "Grenze",
+  "more": "Mehr dazu"
+ },
+ "sections": {
+  "microservices": {
+   "kicker": "Fundament",
+   "title": "Microservices für KI-Agenten: ein eigener Server für jede Lösung",
+   "gold": "Website, Shop, Suche oder Gedächtnis laufen jeweils für sich.",
+   "how": "Ein Microservice hat einen eigenen Ordner, ein eigenes Repository, einen eigenen Prozess, eine eigene Versionsgeschichte und einen eigenen Agenten. Dienste rufen einander über veröffentlichte Schnittstellen auf und greifen nie in fremden Code oder fremde Tabellen. Fällt einer aus, bemerkt ein Wächter die stumme Schnittstelle und startet ihn ohne Modell neu, die übrigen antworten weiter.",
+   "check": "Das Register nennt jeden Dienst, sein Repository und seine festgelegte Version.",
+   "take": "Eine saubere Dienstvorlage: Next.js, Anmeldung, Agent und Prüfungen sind enthalten.",
+   "limit": "Anmeldung, Datenbank und Dateien werden geteilt. Steht die Datenbank, merken es alle."
+  },
+  "orchestrator": {
+   "kicker": "Kern",
+   "title": "Orchestrator für KI-Agenten: Der Kern hält einen Standard",
+   "gold": "Er verbindet die Dienste, und Code bewacht den Standard.",
+   "how": "Der Kern führt das Register, legt Dienste aus einer Vorlage an, installiert fertige und macht ihre Agenten miteinander bekannt. Vor jedem Build des Kerns laufen 198 Schritte: Prüfungen, Tests und die Vorbereitung von Dateien. Eine rote Prüfung stoppt den Build, und überreden lässt sie sich nicht.",
+   "check": "Die Zeile prebuild in der package.json: alle Schritte der Reihe nach.",
+   "take": "Der Kern selbst: Register, Panel, Regeln und Hauptagent.",
+   "limit": "Startet der Kern neu, halten die Agenten mit ihm an und kehren danach zurück. Die Websites laufen weiter."
+  },
+  "claude": {
+   "kicker": "Agent",
+   "title": "Ein Claude-Code-Agent in jedem Dienst",
+   "gold": "Jeder hat ein eigenes Gespräch, Gedächtnis und eine eigene Anweisung.",
+   "how": "Die Anweisung eines Agenten besteht aus zwei Teilen. Der erste ist für alle gleich und versiegelt: Eine Änderung am Siegel vorbei lässt den Build scheitern. Den zweiten Teil schreibt der Agent selbst, passend zu seiner Aufgabe. So verstehen sich verwandte Dienste und entwickeln trotzdem verschiedene Fähigkeiten.",
+   "check": "Das Skript, das das Siegel der Anweisung vergleicht.",
+   "take": "Ein fertiger Agent mit seinen Skills, enthalten in der Dienstvorlage.",
+   "limit": "Seine Anweisung ändert ein Agent erst nach deiner Zustimmung, höchstens drei Änderungen je Durchsicht."
+  },
+  "zero": {
+   "kicker": "Ökonomie",
+   "title": "Zero Token Architecture: Wiederholtes erledigt Code",
+   "gold": "Das Modell löst die Aufgabe einmal, danach wiederholt sie ein Programm.",
+   "how": "Kommt eine Arbeit wieder, schlägt der Agent vor, daraus ein Skript, eine Schnittstelle oder einen Eintrag im Zeitplan zu machen. Zwei Agenten einigen sich einmal auf eine API, danach rufen sich ihre Dienste direkt auf. Kelsey Hightower hat diesen Ansatz Zero Token Architecture genannt.",
+   "check": "Die Regel, nach der der Agent den Vorschlag macht.",
+   "take": "Die Vorlage eines Hilfsdienstes: Schnittstelle, Schlüssel und Anmeldeprüfung sind geschrieben.",
+   "limit": "Ein Skript entsteht erst nach deinem Ja. Von sich aus schreibt der Knoten nichts um."
+  },
+  "models": {
+   "kicker": "Modelle",
+   "title": "Welches KI-Modell für welche Aufgabe",
+   "gold": "Das teure Modell schreibt Code, das günstige erinnert an einen Termin.",
+   "how": "Das Modell richtet sich nach der Arbeit. Opus schreibt Code und leitet den Build, Sonnet schreibt Texte und führt Arbeitsabläufe aus, Haiku übernimmt einfache Handgriffe. Sprache und Übersetzung laufen über OpenAI mit deinem Schlüssel. Die Vektoren zählt ein kleines Modell auf deinem eigenen Rechner, ganz ohne Schlüssel.",
+   "check": "Die Tabelle der Modelle nach Art der Arbeit, direkt im Code.",
+   "take": "Für deinen eigenen Dienst kannst du die Regel ändern oder dort ein anderes Modell anbinden.",
+   "limit": "Die Agenten selbst laufen nur mit Claude, über dein Abo."
+  },
+  "memory": {
+   "kicker": "Gedächtnis",
+   "title": "Gedächtnis für KI-Agenten: von der Datei bis zum tiefen Gedächtnis",
+   "gold": "Gesucht wird von unten nach oben, vom Günstigen zum Teuren.",
+   "how": "Ganz unten liegt die Datei selbst, darüber eine Datenbankzeile, ein Vektor und ein Graph. Das tiefe Gedächtnis liest Neues einmal mit einem Modell, verteilt es auf diese Schichten und findet es später über Wörter, Bedeutung und Verbindungen. Eine Antwort braucht höchstens einen Modellaufruf.",
+   "check": "Der Vertrag des Gedächtnisses: drei Verben und eine Form der Antwort.",
+   "take": "Der ganze Dienst des tiefen Gedächtnisses, der Sätze, Fotos, PDFs und Sprachnachrichten aufbewahrt.",
+   "limit": "Zwei gemessene Antworten dauerten 36 und 42 Sekunden. Auf Wunsch vergessen kann das tiefe Gedächtnis noch nicht."
+  },
+  "graph": {
+   "kicker": "Wissen",
+   "title": "Wissensgraph und Vektoren ohne Sprachmodell",
+   "gold": "Es rechnet dein eigener Prozessor, ein Schlüssel ist nicht nötig.",
+   "how": "Ein lokales MiniLM-Modell erzeugt die Vektoren: 384 Zahlen je Text, 6 bis 25 Millisekunden für einen kurzen Satz. Der Graph läuft auf der Engine LightRAG, speichert Entitäten mit ihren Verbindungen und antwortet auf Schlüsselwörter. Ein Aufruf des Graphen dauert etwa zwei Sekunden.",
+   "check": "Modell, Größe und Messwerte in der README der Vektoren.",
+   "take": "Der Dienst für den Graphen: Die Engine ist auf eine Version festgelegt, die Schnittstellen sind beschrieben.",
+   "limit": "Verbindungen in freiem Text zieht beim ersten Lesen ein Sprachmodell. Ohne es entsteht der Graph aus fertigen Daten."
+  },
+  "auth": {
+   "kicker": "Zugang",
+   "title": "Anmeldung und Rollen für KI-Apps: ein Login, 14 Rollen",
+   "gold": "Ein neuer Dienst fragt, wer da ist, und schreibt nichts Eigenes.",
+   "how": "Die Anmeldung läuft als eigener Dienst. Die übrigen fragen ihn, wer gekommen ist und mit welchen Rollen. Es gibt 14 Rollen und einen Gast, der Zugriff wird für jede Seite festgelegt, und das Schloss sitzt auf dem Server. E-Mail mit Passwort funktioniert sofort, Google und der Link per E-Mail warten auf deine Schlüssel.",
+   "check": "Alle Rollen stehen in einer Datei.",
+   "take": "Der Anmeldedienst: Sitzungen, Rollen, die Liste der Personen und Single Sign-on für deine eigene Domain.",
+   "limit": "Es gibt weder eine Passwort-Wiederherstellung noch eine Zwei-Faktor-Anmeldung, und ein externes Audit hat nicht stattgefunden."
+  },
+  "next": {
+   "kicker": "Engine",
+   "title": "Next.js-Vorlage, in der Seiten vor der Anfrage fertig sind",
+   "gold": "Der Besucher bekommt eine fertige Seite, die Datenbank ist nicht beteiligt.",
+   "how": "In jedem Dienst stecken Next.js 16 und React 19. Öffentliche Seiten werden vorab gebaut, und eine neue Seite ist ein Ordner mit Daten ohne neuen Code. Eine Prüfung lehnt den Build ab, wenn eine einzige Zeile eine Seite dynamisch gemacht hat. Geschützte Bereiche holen ihre Daten über Schnittstellen, die die Rolle prüfen.",
+   "check": "Das Skript, das über statische Seiten wacht.",
+   "take": "Ein Startprojekt: Routen, Sprachen, Suche, Design und geschützte Bereiche.",
+   "limit": "Die Last hat niemand gemessen, deshalb stehen hier keine Zahlen dazu."
+  },
+  "projects": {
+   "kicker": "Aufgaben",
+   "title": "KI-Projektmanagement nach Zeit und Ort",
+   "gold": "Aus einem Satz wird eine Aufgabe, und die Aufgabe findet ihren Platz im Tag.",
+   "how": "Der Agent zerlegt eine Nachricht in Aufgaben, jede mit eigenen Schritten, eigenem Modell und eigenem Kalender. Geochron ordnet sie nach Ort und Zeit: Es rechnet den Weg, die Arbeitszeiten von Handwerkern und das, was sich verbinden lässt. Die Rechnung macht Code, das Modell versteht nur deine Worte.",
+   "check": "Die Seiten im Betrieb: wie Aufgaben laufen und wie ein Tag nach Geochron aussieht.",
+   "take": "Beide Repositorys sind offen, und einen eigenen Bereich für Aufgaben fügst du ohne Build hinzu.",
+   "limit": "Der Weg wird nach Karten und Fahrplänen berechnet. Ein Stau, den sie nicht kennen, steht nicht im Plan."
+  },
+  "skills": {
+   "kicker": "Skills",
+   "title": "Skills für KI-Agenten: ein Katalog mit 3.240 geprüften",
+   "gold": "Der Agent schaut zuerst, wer das schon gelöst hat.",
+   "how": "Wir haben 5.330 Skills von skills.sh gelesen und jeden beschrieben: was er tut, was er braucht, welche Lizenz er hat. Angeboten werden den Agenten 3.240. Zu einer Aufgabe liefert die Suche nach Bedeutung bis zu sieben, direkt auf deinem Rechner. Passt keiner ganz, schreibt der Agent aus dem Besten einen eigenen.",
+   "check": "Die Katalogdatei mit den Karten.",
+   "take": "Ein Katalog von Design-Skills mit Seiten zum Ansehen.",
+   "limit": "Die Bewertungen stammen von einem Modell, ein Sicherheitsaudit ist das nicht. Installiert wird ein Skill nur nach deiner Zustimmung."
+  },
+  "teams": {
+   "kicker": "Menschen",
+   "title": "KI-Arbeitsplatz für Teams: ein Agent für jeden Mitarbeiter",
+   "gold": "Ein Satz an den Hauptagenten, und in wenigen Minuten steht der Arbeitsplatz.",
+   "how": "Ein Mitarbeiter bekommt eine Zentrale: Agent, Gedächtnis, Bot, Projekte mit Kalender, Seiten und Rollen für eigene Kunden. Sie ist genauso aufgebaut wie die des Inhabers, deshalb muss niemand zweimal lernen. Drei solcher Zentralen entstanden in je 5 bis 8 Minuten.",
+   "check": "Die Regeln, nach denen der Agent einen Arbeitsplatz einrichtet.",
+   "take": "Eine Zentrale entsteht aus derselben offenen Vorlage wie jeder Dienst.",
+   "limit": "Jeder braucht ein eigenes Claude-Abo. Eine Kostenübersicht je Person führt der Knoten nicht."
+  },
+  "market": {
+   "kicker": "Austausch",
+   "title": "Marktplatz für Microservices mit KI-Agenten",
+   "gold": "Eine fremde Lösung steht neben deinen und dient ihnen allen.",
+   "how": "Ein Entwickler veröffentlicht einen Starter und legt den Preis fest. Du liest, was er bietet und was er braucht, und der Kern installiert ihn als weiteren Dienst. Dann einigen sich sein Agent und deiner auf den Aufruf, und jeder Dienst des Knotens kann ihn nutzen.",
+   "check": "Der Marktplatz ist offen: Preis und Inhalt siehst du vor dem Kauf.",
+   "take": "Umgekehrt geht es auch: Dein Microservice ist ein Starter, den du anderen anbieten kannst.",
+   "limit": "Im Verkauf ist derzeit ein bezahlter Starter, eine Websuche mit Exa. Ein kostenloser wurde vollständig installiert, einen bezahlten Kauf bis zum Ende haben wir noch nicht gesehen."
+  },
+  "thousand": {
+   "kicker": "Wachstum",
+   "title": "KI-Agenten lokal betreiben: Platz für tausend schlafende Dienste",
+   "gold": "Der Platz ist vergeben, der Speicher bleibt frei.",
+   "how": "Für Dienste sind rund tausend Plätze reserviert. Ein geschlossener Agent belegt keinen Arbeitsspeicher und verbraucht keine Tokens; ihn weckt eine Nachricht, eine Aufgabe vom Kern oder der eigene Kalender. Wird der Speicher knapp, schlägt der Knoten vor, auch Websites schlafen zu legen. Eine schlafende Website wachte bei einem Aufruf in 2,9 Sekunden auf.",
+   "check": "Die Datei, die die Plätze der Dienste festlegt.",
+   "take": "Auf jeden freien Platz passt ein eigener Dienst aus der Vorlage.",
+   "limit": "Tausend gleichzeitig hat noch niemand laufen lassen. Wie viele zusammen arbeiten, entscheidet der Speicher des Computers. Die Weckzeit wurde einmal gemessen."
+  },
+  "vps": {
+   "kicker": "Zuhause",
+   "title": "Heimserver oder VPS für KI-Agenten",
+   "gold": "Du kannst zu Hause beginnen und einen Server aus dem Panel starten.",
+   "how": "Zu Hause genügen 8 GB Arbeitsspeicher, und zum Internet zeigt ein Cloudflare-Tunnel, du öffnest also keine Ports. Ein Server arbeitet rund um die Uhr. Das Panel startet ihn mit Adresse und Passwort: sieben Schritte ohne Modell, ein frischer Knoten aus deiner Kopie des Codes, Zertifikate.",
+   "check": "Die Skripte, die einen Server einrichten.",
+   "take": "Deine Kopie des Codes bleibt deine, aus ihr starten der Knoten zu Hause und der Server.",
+   "limit": "Daten wandern nicht von selbst zwischen Computer und Server: Es sind zwei getrennte Knoten."
+  },
+  "security": {
+   "kicker": "Schutz",
+   "title": "Sicherheit für KI-Agenten: eine Wand und das letzte Wort des Menschen",
+   "gold": "Die Wand prüft ein Skript, das sie zu durchbrechen versucht.",
+   "how": "Auf einem Server läuft jeder deiner Dienste als eigener Linux-Benutzer. Fremde Dateien, die Schlüssel des Knotens und fremde Prozesse sind für ihn verschlossen. In jedem Speicher hat er einen eigenen Schlüssel und einen eigenen Bereich. Build, Veröffentlichung, Kauf und jedes Geheimnis warten auf dein ausdrückliches Ja.",
+   "check": "Ein Skript mit Angriffen aus dem Inneren eines Dienstes: Auf jeden folgt HOLDS oder HOLE.",
+   "take": "Die ganze Wand: das Skript, das Dienste unter eigenen Benutzern startet.",
+   "limit": "Das ist keine virtuelle Maschine, Prozessor und Speicher werden geteilt. Auf einem Computer zu Hause gibt es diese Wand nicht."
+  }
+ },
+ "limits": {
+  "title": "Die ehrlichen Grenzen der Architektur",
+  "gold": "Was du ohnehin gefragt hättest.",
+  "items": [
+   [
+    "Das Modell denkt woanders",
+    "Die Agenten laufen mit Claude, ohne Internet und Abo schweigen sie. Websites und Daten bleiben da."
+   ],
+   [
+    "Die Last wurde nicht gemessen",
+    "Seiten sind vorab fertig, das stimmt zuversichtlich, eine Besucherzahl versprechen wir aber nicht."
+   ],
+   [
+    "Der schnelle Cache ist aus",
+    "Der Platz für Redis ist da, Redis selbst ist noch nicht angeschlossen."
+   ],
+   [
+    "Das Netz zwischen Knoten entsteht erst",
+    "Innerhalb eines Knotens finden sich die Agenten schon. Geschäfte zwischen verschiedenen Knoten stehen noch bevor."
+   ],
+   [
+    "Ein Audit gab es nicht",
+    "Der Code ist offen, jeder, dem du vertraust, kann ihn prüfen."
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Fragen zur Architektur",
+  "gold": "Kurze Antworten und die Stelle, an der man nachsieht.",
+  "items": [
+   [
+    "Ist das eine Hülle um ChatGPT?",
+    "Nein, ChatGPT ist nicht beteiligt. In den Agenten arbeitet ein Claude-Modell, darum herum liegen Kern, Register, Datenbank, Vektoren, Graph, Anmeldung mit Rollen und rund 280.000 Zeilen Code ohne Dubletten."
+   ],
+   [
+    "Was verlässt meinen Computer?",
+    "An Anthropic gehen das Gespräch mit dem Agenten und das, was das Modell für eine Aufgabe braucht. An OpenAI gehen Sprachnachrichten und Übersetzungen, mit deinem Schlüssel. Telegram überträgt die Nachrichten. Datenbank, Dateien, Vektoren und Graph liegen auf deiner Festplatte."
+   ],
+   [
+    "Was passiert, wenn Fractera verschwindet?",
+    "Ein installierter Knoten arbeitet weiter: Den Code hast du, die Lizenz ist MIT. Updates, neue Installationen und der Marktplatz der Starter fallen weg."
+   ],
+   [
+    "Brauche ich einen API-Schlüssel?",
+    "Für die Agenten nicht, sie laufen über das Claude-Abo. Ein Schlüssel von OpenAI ist nur für Sprache, Übersetzung und das Lesen des Gedächtnisses nötig."
+   ],
+   [
+    "Kann ich einen Teil ohne den Rest nehmen?",
+    "Ja. Anmeldung, Datenbank, Gedächtnis, Graph und Vektoren liegen in eigenen Repositorys unter MIT. Geschrieben sind sie für einen Knoten, in einem anderen Projekt musst du ihnen Adressen und Schlüssel selbst geben."
+   ],
+   [
+    "Geht es ohne Telegram?",
+    "Ja, die Agenten antworten auch im Panel im Browser. Ohne Telegram fehlen dir das Telefon, Sprachnachrichten und Karten mit Knöpfen."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Nimm die Architektur ganz oder in Teilen",
+  "text": "Der Code ist offen. Installiere einen Knoten für dich, oder beginne mit einem Starter und mach daraus etwas Eigenes.",
+  "get": "Fractera holen",
+  "code": "Code auf GitHub"
+ }
+}

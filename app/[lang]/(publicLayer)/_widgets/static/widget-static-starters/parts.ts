@@ -1,4 +1,4 @@
-import { ARCHITECTURE, architectureHref, startersHref } from "@/lib/menu/own-pages"
+import { ARCHITECTURE, architectureHref, docLang, startersHref } from "@/lib/menu/own-pages"
 import { branchChild } from "@/lib/page-tree"
 import type { GroupId, PartId } from "./words"
 
@@ -36,4 +36,4 @@ const written = (slug: string, lang: string) => { const page = branchChild(HUB_B
 
 /** Where «Read more» leads: the starter's own page as soon as its folder stands, before that the page that tells of the same thing. */
 export const partHref = (p: Part, lang: string) =>
-  p.slug && written(p.slug, lang) ? `${startersHref(lang)}/${p.slug}` : p.page.startsWith(ARCH) ? architectureHref(lang) + p.page.slice(ARCH.length) : `/${lang}${p.page}`
+  p.slug && written(p.slug, lang) ? `${startersHref(lang)}/${p.slug}` : p.page === ARCH ? architectureHref(lang) : p.page.startsWith(ARCH) ? `/${docLang(lang)}/${ARCHITECTURE}${p.page.slice(ARCH.length)}` : `/${lang}${p.page}`

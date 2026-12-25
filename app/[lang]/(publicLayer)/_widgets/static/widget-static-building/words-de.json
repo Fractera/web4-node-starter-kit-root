@@ -1,0 +1,139 @@
+{
+ "hero": {
+  "brand": "Entwicklung",
+  "open": "Offener Code, MIT",
+  "h1": "KI-Agenten für Websites und Apps",
+  "gold": "Der schwere Teil ist schon gebaut. Du sagst nur noch, welches Produkt du brauchst.",
+  "lead": "Anmeldung, Datenbank, Dateien, Rollen, Zahlungen und Gedächtnis gehören zu Fractera und laufen als eigene Dienste. Eine neue Website verbindet sich schon beim Anlegen mit ihnen, deshalb schreibt der Agent nur das, was dein Produkt von anderen unterscheidet. Weniger neuer Code bedeutet weniger Tokens, kürzere Fristen und günstigere Änderungen.",
+  "facts": [
+   "Anmeldung und 14 Rollen sind fertig",
+   "Datenbank, Dateien und Suche sind fertig",
+   "Erst die Planung, dann der Code",
+   "Jedes Produkt hat seinen Agenten"
+  ],
+  "get": "Fractera holen",
+  "code": "Code auf GitHub",
+  "site": "Die Website",
+  "app": "Die Mini App in Telegram",
+  "note": "Ein Produkt in zwei Formen. Die Bildschirme sind als Beispiel gezeichnet, Telegram-Apps für deine Kunden folgen bald.",
+  "left": "Desktop-Apps",
+  "right": "Telegram Mini Apps"
+ },
+ "labels": {
+  "how": "So funktioniert es",
+  "gives": "Was das Geschäft davon hat",
+  "limit": "Die Grenze heute",
+  "more": "Mehr dazu",
+  "soon": "Kommt bald"
+ },
+ "sections": {
+  "foundation": {
+   "kicker": "Fundament",
+   "title": "Eine fertige Basis: Anmeldung, Datenbank, Dateien und Zahlungen",
+   "gold": "Die Infrastruktur wird nicht für jedes Projekt neu geschrieben.",
+   "how": "Ein Produkt mit Kundenkonten braucht Registrierung, Rollen, Datenbank, Dateispeicher, Suche und Zahlungen. In Fractera sind das fertige Dienste. Eine Website entsteht aus einer Vorlage, ruft sie sofort auf und bekommt in jedem Speicher einen eigenen Schlüssel und einen eigenen Bereich.",
+   "gives": "Das Budget fließt in die Geschäftslogik. Für die fertige Schicht zahlst du kein zweites Mal, weder mit Wochen noch mit Tokens.",
+   "limit": "Zahlungen, die Anmeldung über Google und Anmeldelinks per E-Mail funktionieren erst, wenn du deine eigenen Schlüssel für diese Dienste hinterlegst."
+  },
+  "design": {
+   "kicker": "Design",
+   "title": "Webdesign: echte Varianten und ein Split-Test",
+   "gold": "Erst fertige Seiten vergleichen, dann entscheiden.",
+   "how": "Der Katalog enthält mehr als hundert Design-Skills. Der Agent baut deine eigene Seite mit mehreren davon, bis zu fünf pro Runde, und du vergleichst die Varianten auf dem Telefon und am Computer. Aus der freigegebenen wird ein Satz von Farben, Schriften und Abständen, nach dem alle weiteren Seiten entstehen. Für einen Split-Test bleiben zwei Varianten auf der Website: Jede ist vorab gebaut, ein Besucher bleibt bei seiner Variante, und die Datenbank zählt die Anfragen.",
+   "gives": "Über das Design entscheidet, was Besucher tun. Der Sieger geht in den nächsten Vergleich.",
+   "limit": "Einen Knopf für Split-Tests gibt es im Panel noch nicht: Der Agent baut den Test für deine Website. Bei wenigen Besuchern beweist ein Unterschied zwischen den Varianten nichts."
+  },
+  "quiz": {
+   "kicker": "Planung",
+   "title": "Das Produkt-Quiz: Entscheidungen vor der ersten Codezeile",
+   "gold": "Tiefe und eigenen Anteil bestimmst du.",
+   "how": "Der Agent baut einen Baum des Produkts: Module, Abläufe, Regeln. Die Tiefe reicht von einer bis zu fünf Ebenen. Eine zweite Einstellung legt fest, welchen Teil der Fragen der Agent selbst beantwortet. Bei 0 % beantwortest du alle, bei 75 % prüfst du seine Vorschläge, bei 100 % gibst du nur die oberste Ebene frei.",
+   "gives": "Die Planung kostet so viel Zeit, wie du geben willst. Am Ende steht eine Produktbeschreibung in klaren Worten, die du als PDF herunterladen kannst.",
+   "limit": "Geld, Eigentum, Veröffentlichung und Zugangsdaten stimmt der Agent bei jeder Einstellung mit dir ab. Die fünfte Ebene kann Tausende Fragen und spürbare Token-Kosten bedeuten."
+  },
+  "versions": {
+   "kicker": "Release",
+   "title": "Ein Produkt in Versionen: ganz geplant, in Teilen veröffentlicht",
+   "gold": "Die erste Version ist klein und schon für sich nützlich.",
+   "how": "Das Quiz enthält das ganze Produkt, und der Agent teilt es in Versionen. Jede hat einen eigenen Nutzen, ein Merkmal, an dem man sie als fertig erkennt, und eine Annahme, die sie prüft. Gebaut wird immer nur eine. Menschen probieren sie aus, und das Ergebnis ändert den Plan für die nächsten.",
+   "gives": "Eine falsche Idee kostet eine kleine Version und nicht das ganze Budget. Funktionen kommen nacheinander, das Gesamtbild bleibt sichtbar.",
+   "limit": "Ob eine Version funktioniert, sagst du. Der Agent kann sie nicht selbst als erledigt zählen."
+  },
+  "reverse": {
+   "kicker": "Reverse Engineering",
+   "title": "Reverse Engineering: fremde Erfahrung im eigenen Produkt",
+   "gold": "Übernommen werden Verhalten und Logik. Code, Texte und Marke bleiben beim Eigentümer.",
+   "how": "Das Werkzeug für die Analyse ist eingebaut. Der Agent prüft die Regeln der Website, öffnet das Produkt in einem eigenen Browser und hält Bildschirme, Übergänge, Zustände und Fehler fest. Formulare schickt er auf fremden Websites nie ab. Jede Schlussfolgerung stützt sich auf eine Aufzeichnung, und das gefundene Verhalten kommt ins Quiz, wenn du es brauchst.",
+   "gives": "Warenkorb, Buchung oder Kundenkonto entwirfst du nicht bei null: Der Markt hat schon gezeigt, wie es geht.",
+   "limit": "Verbietet eine Website den automatischen Zugriff, bleiben deine eigenen Screenshots. Das Recht in der EU und den USA schützt Ideen und Funktionen nicht, wohl aber Code, Texte und Grafik. Verträge, Patente und Marken gelten zusätzlich."
+  },
+  "site": {
+   "kicker": "Website",
+   "title": "Eine Website mit Rollen, die jahrelang wächst",
+   "gold": "Seiten sind fertig, bevor der Besucher kommt, Konten öffnen sich nach Rolle.",
+   "how": "Mit deiner Persönlichen Zentrale legst du eine Website auf Next.js an. Öffentliche Seiten werden vorab gebaut und ohne kompletten Neubau aktualisiert, mit eigener Domain hält Cloudflare eine Kopie. Der Zugriff auf jede Seite richtet sich nach der Rolle: Käufer, Manager, Support, Administrator und weitere, insgesamt 14.",
+   "gives": "Eine neue Seite ist ein Ordner mit Daten. Der Agent liest nur den Teil des Projekts, den er braucht, deshalb stößt das Wachstum der Website nicht an das Kontextfenster.",
+   "limit": "Die Architektur ist auf viele Besucher ausgelegt, Lasttests haben wir aber nicht gemacht. Ein Platz für Redis ist vorgesehen, Redis selbst ist noch nicht angeschlossen."
+  },
+  "miniapp": {
+   "kicker": "Messenger",
+   "title": "Telegram Mini Apps: eine App mitten im Gespräch",
+   "gold": "Die Zentrale hat eine Website und kann viele Apps in Telegram haben.",
+   "how": "Der Kunde schreibt dir ohnehin in Telegram, und die App öffnet sich genau dort, ohne Installation: Katalog, Termin, Bestellung, Konto. Es kann eine App für Kunden geben, eine für Kuriere und eine für eine einzelne Leistung. Alle nutzen dieselbe Datenbank, dieselbe Anmeldung und dieselben Rollen.",
+   "gives": "Der Kunde wird dort bedient, wo er gefragt hat. Auf dem Weg zu einer anderen Website geht niemand verloren.",
+   "limit": "Heute arbeitet die Mini App für den Inhaber der Zentrale: Projekte, Kalender, Einstellungen. Apps für deine Kunden folgen bald."
+  },
+  "mobile": {
+   "kicker": "Telefon",
+   "title": "Apps für iPhone und Android mit React Native",
+   "gold": "Website und App teilen sich eine Serverseite.",
+   "how": "Die Bildschirme der App entstehen in React Native, ein Projekt liefert die Builds für iPhone und Android. Datenbank, Anmeldung, Rollen und Zahlungen sind dieselben wie auf der Website. Der Agent begleitet dich durch Planung, Vorbereitung der Unterlagen und Veröffentlichung im App Store und bei Google Play.",
+   "gives": "Ein Käufer kommt über die Website oder das Telefon und landet im selben Konto. Die Serverseite bezahlst du nicht zweimal.",
+   "limit": "Dieser Teil ist in Vorbereitung. Die Entwicklerkonten laufen auf deinen Namen, und über die Veröffentlichung entscheiden Apple und Google."
+  },
+  "agent": {
+   "kicker": "Agent",
+   "title": "Jedes Produkt hat seinen eigenen Claude-Code-Agenten",
+   "gold": "Das zehnte Projekt macht das erste nicht teurer.",
+   "how": "Zu jedem Produkt gehört ein eigener Claude-Code-Agent mit Repository, Anweisung, Gedächtnis und Kontextfenster. Den Code der Nachbarprodukte sieht er nicht. Brauchen zwei Produkte Daten voneinander, einigen sich ihre Agenten einmal auf eine API, danach rufen sich die Dienste ohne Modell auf.",
+   "gives": "Was eine Änderung kostet, hängt von der Größe eines Produkts ab. Die Zahl der Projekte und Automatisierungen daneben spielt keine Rolle.",
+   "limit": "Die Agenten arbeiten über dein Claude-Abo und teilen sich dessen Limit. Ein geschlossener Agent verbraucht keine Tokens."
+  }
+ },
+ "faq": {
+  "title": "Fragen vor dem Start",
+  "gold": "Kurze Antworten auf das, was ein Inhaber entscheiden muss.",
+  "items": [
+   [
+    "Brauche ich einen eigenen Entwickler?",
+    "Für den Start nicht: Der Agent schreibt den Code, du beantwortest Fragen zum Produkt und gibst das Ergebnis frei. Eine technische Fachkraft hilft, wenn interne Systeme angebunden werden sollen."
+   ],
+   [
+    "Wem gehört das Ergebnis?",
+    "Dir. Code, Datenbank und Dateien liegen auf deinem Computer oder Server, und das Repository entsteht in deinem GitHub-Konto."
+   ],
+   [
+    "Wofür bezahle ich?",
+    "Für das Claude-Abo, über das die Agenten arbeiten, und für einen Server, falls du einen mietest. Fractera ist unter der MIT-Lizenz kostenlos."
+   ],
+   [
+    "Kann ich von einer Website ausgehen, die mir gefällt?",
+    "Ja. Der Agent prüft die Regeln dieser Website und untersucht, wie sie funktioniert. Design, Texte und Code werden deine eigenen."
+   ],
+   [
+    "Wer entscheidet, dass eine Version fertig ist?",
+    "Du. Ohne deine Zustimmung wird keine neue Version veröffentlicht, und du kannst zur vorigen zurück."
+   ],
+   [
+    "Was funktioniert heute, was kommt später?",
+    "Heute funktionieren Websites, Quiz, Versionen, die Analyse fremder Produkte und das Designstudio. Telegram-Apps für Kunden und mobile Apps folgen bald."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Sag dem Agenten, welches Produkt du brauchst",
+  "text": "Die Basis steht. Die erste Version beginnt mit einem Gespräch darüber, wer sie braucht und was sie beweisen soll.",
+  "get": "Fractera holen",
+  "code": "Code auf GitHub"
+ }
+}

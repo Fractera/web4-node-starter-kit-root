@@ -1,0 +1,95 @@
+{
+  "name": "Paint deck",
+  "color": {
+    "cinnabar": "#C42F17",
+    "ink": "#14171C",
+    "orpiment": "#F4B812",
+    "azurite": "#16729E",
+    "madder": "#E88396",
+    "slate": "#4C5966",
+    "malachite": "#0B7350",
+    "chalk": "#F2EDE0",
+    "umber": "#6E4226",
+    "ultramarine": "#1F36B0",
+    "booth": "#CFD3D4",
+    "booth-night": "#23292E",
+    "steel": "#AEB5BA",
+    "steel-dark": "#6B747B"
+  },
+  "letters": {
+    "cinnabar": "chalk",
+    "ink": "chalk",
+    "orpiment": "ink",
+    "azurite": "chalk",
+    "madder": "ink",
+    "slate": "chalk",
+    "malachite": "chalk",
+    "chalk": "ink",
+    "umber": "chalk",
+    "ultramarine": "chalk",
+    "booth": "ink",
+    "booth-night": "chalk"
+  },
+  "scene": {
+    "card": "{color.chalk}",
+    "text": "{color.ink}",
+    "waiting": "{color.orpiment}",
+    "agreed": "{color.malachite}",
+    "padding": "{space.24}",
+    "corner": "{radius.chip}"
+  },
+  "font": {
+    "display": "\"Saira\",\"Arial Black\",system-ui,sans-serif",
+    "text": "\"Public Sans\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+    "width-wide": "125%",
+    "width-label": "100%"
+  },
+  "size": {
+    "13": "13px",
+    "15": "15px",
+    "18": "18px",
+    "22": "22px",
+    "28": "28px",
+    "35": "35px",
+    "44": "44px",
+    "55": "55px",
+    "69": "69px",
+    "86": "86px",
+    "107": "107px"
+  },
+  "space": {
+    "4": "4px",
+    "8": "8px",
+    "16": "16px",
+    "24": "24px",
+    "40": "40px",
+    "64": "64px",
+    "104": "104px"
+  },
+  "radius": {
+    "chip": "6px",
+    "round": "999px"
+  },
+  "part": {
+    "button": "56px",
+    "touch": "44px",
+    "rivet": "44px",
+    "slide": "38px"
+  },
+  "shadow": {
+    "none": "none"
+  },
+  "line": {
+    "hair": "1px",
+    "edge": "6px",
+    "focus": "3px"
+  },
+  "time": {
+    "open": "900ms",
+    "slide": "180ms"
+  },
+  "breakpoint": {
+    "phone": "68rem",
+    "wide": "100rem"
+  }
+}

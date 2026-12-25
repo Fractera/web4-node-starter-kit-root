@@ -66,6 +66,17 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
+   "id": "anthropics/skills@canvas-design",
+   "name": "Canvas Design",
+   "by": "anthropics/skills",
+   "href": "/en/design/canvas-design-skill",
+   "ready": true,
+   "preview": "canvas-design",
+   "note": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
+   "stars": 186768,
+   "repo": "https://github.com/anthropics/skills"
+  },
+  {
    "id": "nutlope/hallmark@hallmark",
    "name": "Hallmark",
    "by": "nutlope/hallmark",
@@ -97,6 +108,16 @@
    "note": "This skill walks a builder through a short brand interview covering the product, its feel, and its colors, fonts and shapes.",
    "stars": 42117,
    "repo": "https://github.com/wshobson/agents"
+  },
+  {
+   "id": "affaan-m/ecc@design-system",
+   "name": "Design System",
+   "by": "affaan-m/ecc",
+   "href": "/en/design/ecc-design-system-skill",
+   "ready": true,
+   "preview": "ecc-design-system",
+   "note": "This skill lets an agent look at an existing codebase and produce a design system: tokens for colour, type, spacing, radius and shadows…",
+   "repo": "https://github.com/affaan-m/ecc"
   },
   {
    "id": "bencium/bencium-marketplace@bencium-innovative-ux-designer",
@@ -132,14 +153,14 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "anthropics/skills@canvas-design",
-   "name": "Canvas Design",
+   "id": "anthropics/skills@frontend-design",
+   "name": "Frontend Design",
    "by": "anthropics/skills",
-   "href": "/en/design/canvas-design-skill",
+   "href": "/en/design/anthropics-frontend-design-skill",
    "ready": true,
-   "preview": "canvas-design",
-   "note": "This skill tells an agent to design a static poster or artwork as a PNG or PDF.",
-   "stars": 186768,
+   "preview": "anthropics-frontend-design",
+   "note": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
+   "stars": 186767,
    "repo": "https://github.com/anthropics/skills"
   },
   {
@@ -220,16 +241,6 @@
    "note": "This skill gives an agent a design-first way to build web interfaces: it makes the agent propose colour, type, layout and motion options…",
    "stars": 476,
    "repo": "https://github.com/bencium/bencium-marketplace"
-  },
-  {
-   "id": "anthropics/skills@frontend-design",
-   "name": "Frontend Design",
-   "by": "anthropics/skills",
-   "href": "https://design.fractera.ai/en/anthropics-frontend-design-skill",
-   "ready": false,
-   "note": "This skill guides an agent through designing distinctive, intentional user interfaces rather than generic templated ones.",
-   "stars": 186767,
-   "repo": "https://github.com/anthropics/skills"
   },
   {
    "id": "samber/cc-skills@frontend-design-deslop",
@@ -624,15 +635,6 @@
    "note": "This skill guides an agent through creating a shared design system in Google Stitch, starting from existing Stitch screens or from a…",
    "stars": 8662,
    "repo": "https://github.com/google-labs-code/stitch-skills"
-  },
-  {
-   "id": "affaan-m/ecc@design-system",
-   "name": "Design System",
-   "by": "affaan-m/ecc",
-   "href": "https://design.fractera.ai/en/affaan-m-design-system-skill",
-   "ready": false,
-   "note": "This skill lets an agent look at an existing codebase and produce a design system: tokens for colour, type, spacing, radius and shadows…",
-   "repo": "https://github.com/affaan-m/ecc"
   },
   {
    "id": "deeflect/mies@mies",

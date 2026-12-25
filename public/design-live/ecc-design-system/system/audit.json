@@ -1,0 +1,155 @@
+{
+ "round": 2,
+ "dimensions": [
+  {
+   "n": 1,
+   "chip": "Color",
+   "name": "Color consistency",
+   "pigment": "cinnabar",
+   "score": 9,
+   "facts": [
+    "#C42F17, 4.77 : 1",
+    "0 colors typed by hand"
+   ],
+   "before": 9,
+   "example": "No color is typed by hand outside the tokens.",
+   "fix": "Nothing to fix.",
+   "at": "--color-cinnabar:"
+  },
+  {
+   "n": 2,
+   "chip": "Typography",
+   "name": "Typography hierarchy",
+   "pigment": "ink",
+   "score": 8,
+   "facts": [
+    "11 sizes, 13 to 107 px",
+    "× 1.25 from 18 px"
+   ],
+   "before": 7,
+   "example": "Names under the section numbers were 13 px, lost beside figures of 107.",
+   "fix": "Now 22 and 15 px. Figures on the fan still follow the chip.",
+   "at": ".tag{font"
+  },
+  {
+   "n": 3,
+   "chip": "Spacing",
+   "name": "Spacing rhythm",
+   "pigment": "orpiment",
+   "score": 8,
+   "facts": [
+    "4 8 16 24 40 64 104 px",
+    "ink on it 10.02 : 1"
+   ],
+   "before": 6,
+   "example": "51 distances were typed by hand.",
+   "fix": "30 are left, mostly the shape of the fan.",
+   "at": ".rivet{position"
+  },
+  {
+   "n": 4,
+   "chip": "Components",
+   "name": "Component consistency",
+   "pigment": "azurite",
+   "score": 8,
+   "facts": [
+    "#16729E, 4.57 : 1",
+    "one corner, 6 px"
+   ],
+   "before": 7,
+   "example": "Buttons, rivets and slides each kept their own numbers.",
+   "fix": "They share one set of parts.",
+   "at": ".take{display"
+  },
+  {
+   "n": 5,
+   "chip": "Responsive",
+   "name": "Responsive behavior",
+   "pigment": "madder",
+   "score": 8,
+   "facts": [
+    "320 to 1920 px wide",
+    "ink on it 6.94 : 1"
+   ],
+   "before": 5,
+   "example": "At 1920 px three marks ran off the top. At 1100 px the words touched the fan.",
+   "fix": "Marks move down by what the screen cuts off.",
+   "at": "--off:max("
+  },
+  {
+   "n": 6,
+   "chip": "Dark mode",
+   "name": "Dark mode",
+   "pigment": "slate",
+   "score": 6,
+   "facts": [
+    "#4C5966, 6.14 : 1",
+    "the ground turns"
+   ],
+   "before": 2,
+   "example": "There was no dark theme at all.",
+   "fix": "The ground turns at night. The pigments stay as bright as by day.",
+   "at": "prefers-color-scheme:dark){"
+  },
+  {
+   "n": 7,
+   "chip": "Animation",
+   "name": "Animation",
+   "pigment": "malachite",
+   "score": 9,
+   "facts": [
+    "one opening, 900 ms",
+    "still on a phone"
+   ],
+   "before": 9,
+   "example": "The fan opens once, on a computer only. A phone stands still.",
+   "fix": "Nothing to fix.",
+   "at": "@keyframes open"
+  },
+  {
+   "n": 8,
+   "chip": "Accessibility",
+   "name": "Accessibility",
+   "pigment": "chalk",
+   "score": 8,
+   "facts": [
+    "#F2EDE0, 15.37 : 1",
+    "lowest pair 4.57 : 1"
+   ],
+   "before": 8,
+   "example": "The weakest contrast is 4.57 to 1, the norm is 4.5.",
+   "fix": "Not fixed: on a small phone the chips are narrow to tap.",
+   "at": ".chip{--a"
+  },
+  {
+   "n": 9,
+   "chip": "Density",
+   "name": "Information density",
+   "pigment": "umber",
+   "score": 6,
+   "facts": [
+    "#6E4226, 7.27 : 1",
+    "ten sections, long"
+   ],
+   "before": 6,
+   "example": "Ten sections make a long page.",
+   "fix": "Not fixed. A deck of ten chips needs ten.",
+   "at": "<ol class=\"fan\""
+  },
+  {
+   "n": 10,
+   "chip": "Polish",
+   "name": "Polish",
+   "pigment": "ultramarine",
+   "score": 8,
+   "facts": [
+    "#1F36B0, 8.12 : 1",
+    "hover, focus, pressed"
+   ],
+   "before": 7,
+   "example": "The closed deck stood off the margin, its pin missed the rivets.",
+   "fix": "Both stand in line now.",
+   "at": ".pin{position"
+  }
+ ]
+}

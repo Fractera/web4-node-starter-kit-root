@@ -9,7 +9,7 @@ import { urlFor } from "@/lib/seo/alternates"
 import { NEXT_CARDS, nextWords, type NextCard } from "./words"
 import s from "./next-pages.module.css"
 
-/** Where a card leads; «Building» and the architecture are English and Russian, so in the other languages their cards open the English page. */
+/** Where a card leads. */
 const cardHref = (x: NextCard, lang: string) => (x === "start" ? `/${lang}` : x === "building" ? buildingHref(lang) : x === "architecture" ? architectureHref(lang) : x === "starters" ? startersHref(lang) : ownPageHref(x, lang))
 
 export function NextPages({ lang, current }: { lang: string; current: OwnPage | "building" | "architecture" | "starters" }) {

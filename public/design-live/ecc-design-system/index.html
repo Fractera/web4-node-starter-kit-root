@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractera — a paint deck that marks itself · a page by the Design System skill</title>
+<meta name="description" content="Your personal AI assistant in Telegram, on your own computer or server. A preview made with the design-system skill: ten paint chips, each with a real mark this page got.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CFD3D4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#23292E" media="(prefers-color-scheme:dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="preload" href="../assets/fonts/saira-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira";src:url("../assets/fonts/saira-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("../assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* tokens:start */
+:root{
+  --color-cinnabar:#C42F17;--color-ink:#14171C;--color-orpiment:#F4B812;--color-azurite:#16729E;--color-madder:#E88396;--color-slate:#4C5966;--color-malachite:#0B7350;--color-chalk:#F2EDE0;--color-umber:#6E4226;--color-ultramarine:#1F36B0;--color-booth:#CFD3D4;--color-booth-night:#23292E;--color-steel:#AEB5BA;--color-steel-dark:#6B747B;
+  --font-display:"Saira","Arial Black",system-ui,sans-serif;--font-text:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-width-wide:125%;--font-width-label:100%;
+  --size-13:13px;--size-15:15px;--size-18:18px;--size-22:22px;--size-28:28px;--size-35:35px;--size-44:44px;--size-55:55px;--size-69:69px;--size-86:86px;--size-107:107px;
+  --space-4:4px;--space-8:8px;--space-16:16px;--space-24:24px;--space-40:40px;--space-64:64px;--space-104:104px;
+  --radius-chip:6px;--radius-round:999px;
+  --part-button:56px;--part-touch:44px;--part-rivet:44px;--part-slide:38px;
+  --line-hair:1px;--line-edge:6px;--line-focus:3px;
+  --time-open:900ms;--time-slide:180ms;
+  --scene-card:var(--color-chalk);--scene-text:var(--color-ink);--scene-waiting:var(--color-orpiment);--scene-agreed:var(--color-malachite);--scene-padding:var(--space-24);--scene-corner:var(--radius-chip)
+}
+.on-cinnabar{--bg:var(--color-cinnabar);--fg:var(--color-chalk)}
+.on-ink{--bg:var(--color-ink);--fg:var(--color-chalk)}
+.on-orpiment{--bg:var(--color-orpiment);--fg:var(--color-ink)}
+.on-azurite{--bg:var(--color-azurite);--fg:var(--color-chalk)}
+.on-madder{--bg:var(--color-madder);--fg:var(--color-ink)}
+.on-slate{--bg:var(--color-slate);--fg:var(--color-chalk)}
+.on-malachite{--bg:var(--color-malachite);--fg:var(--color-chalk)}
+.on-chalk{--bg:var(--color-chalk);--fg:var(--color-ink)}
+.on-umber{--bg:var(--color-umber);--fg:var(--color-chalk)}
+.on-ultramarine{--bg:var(--color-ultramarine);--fg:var(--color-chalk)}
+.on-booth{--bg:var(--color-booth);--fg:var(--color-ink)}
+.on-booth-night{--bg:var(--color-booth-night);--fg:var(--color-chalk)}
+/* tokens:end */
+/* which step of the scale each role takes: a phone, a computer, a wide screen */
+:root{--h1:var(--size-35);--h2:var(--size-35);--h3:var(--size-22);--num:var(--size-55);--pad:var(--space-24);--slant:var(--space-16);--ground:var(--color-booth);--words:var(--color-ink);--key:var(--color-ink);--key-words:var(--color-chalk)}
+/* at night only the ground and the button on it turn: a paint chip keeps its color */
+@media (prefers-color-scheme:dark){:root{--ground:var(--color-booth-night);--words:var(--color-chalk);--key:var(--color-chalk);--key-words:var(--color-ink)}}
+@media (min-width:22.5rem){:root{--h1:var(--size-44)}}
+@media (min-width:44rem){:root{--h1:var(--size-69);--h2:var(--size-44);--pad:var(--space-40);--slant:var(--space-24)}}
+@media (min-width:68.0625rem){:root{--h1:var(--size-55);--h2:var(--size-55);--num:var(--size-107);--pad:var(--space-64);--slant:var(--space-40)}}
+@media (min-width:86rem){:root{--h1:var(--size-69)}}
+@media (min-width:100rem){:root{--h1:var(--size-86);--h2:var(--size-69);--h3:var(--size-28);--pad:var(--space-104)}}
+@media (min-width:118rem){:root{--h1:var(--size-107)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ground);color:var(--words);color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 var(--size-18)/1.5 var(--font-text);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,pre,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--font-display);font-stretch:var(--font-width-wide);font-weight:750;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:var(--h2)}
+h3{font-size:var(--h3);line-height:1.15;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+code{font:600 var(--size-15)/1.4 var(--font-display);font-stretch:var(--font-width-label)}
+.leaf{background:var(--bg);color:var(--fg)}
+:focus-visible{outline:var(--line-focus) solid currentColor;outline-offset:var(--space-4)}
+.engraved{font:500 var(--size-13)/1.45 var(--font-display);font-stretch:var(--font-width-label);letter-spacing:.01em}
+
+/* a button is a small chip: a corner, a punched hole */
+.take{display:inline-flex;align-items:center;gap:var(--space-16);min-height:var(--part-button);padding:var(--space-8) var(--space-16) var(--space-8) var(--space-24);background:var(--key);color:var(--key-words);border:0;border-radius:var(--radius-chip);font:700 var(--size-18)/1.2 var(--font-display);font-stretch:var(--font-width-wide);text-decoration:none;cursor:pointer}
+.take::after{content:"";width:var(--space-16);height:var(--space-16);border-radius:var(--radius-round);background:var(--color-steel);flex:none}
+.leaf .take{--key:var(--color-ink);--key-words:var(--color-chalk)}
+.more{display:inline-flex;align-items:center;min-height:var(--part-button);font:600 var(--size-18)/1.2 var(--font-display);text-underline-offset:var(--space-4)}
+
+/* the rivet: flat steel, three rings and a slot */
+.rivet{position:absolute;width:var(--part-rivet);height:var(--part-rivet);border-radius:var(--radius-round);background:var(--color-steel);border:var(--space-4) solid var(--color-steel-dark);z-index:20;pointer-events:none}
+.rivet::after{content:"";position:absolute;left:6px;right:6px;top:calc(50% - 2px);height:var(--space-4);background:var(--color-steel-dark);transform:rotate(-32deg)}
+
+/* first screen */
+.hero{position:relative;overflow:hidden;background:var(--ground)}
+.say{position:relative;z-index:30;padding:var(--space-16) var(--pad) 0;pointer-events:none}
+.say a{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:var(--space-8);font:700 var(--size-18)/1 var(--font-display);font-stretch:var(--font-width-wide)}
+.brand img{width:var(--size-28);height:var(--size-28);border-radius:var(--radius-chip)}
+h1{font-size:var(--h1);margin-top:var(--space-24)}
+h1 span{display:block}
+.lede{margin-top:var(--space-16);max-width:36ch}
+.act{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-24);margin-top:var(--space-16)}
+.facts{display:none}
+
+.fan{--px:44px;--py:52px;--L:calc(100vw - 56px);--W:calc(var(--L)*.19);--tail:34px;--H:calc(var(--L) + 76px);--step:8.6deg;position:relative;height:var(--H);margin-top:var(--space-8)}
+.fan .rivet{right:calc(var(--px) - 22px);bottom:calc(var(--py) - 22px)}
+.chip{--a:calc(3deg + var(--i)*var(--step));position:absolute;right:calc(var(--px) - var(--tail));bottom:calc(var(--py) - var(--W)/2);width:calc(var(--L) + var(--tail));height:var(--W);transform-origin:calc(100% - var(--tail)) 50%;transform:rotate(var(--a));z-index:calc(10 - var(--i))}
+.chip a{--off:max(0px,(var(--L)*sin(var(--a)) + var(--W)/2*cos(var(--a)) - (var(--H) - var(--py)))/sin(var(--a)));position:absolute;inset:0;display:block;background:var(--bg);color:var(--fg);border-radius:var(--radius-chip);outline:var(--line-hair) solid var(--color-ink);outline-offset:-1px;text-decoration:none}
+.chip a::after{content:"";position:absolute;right:calc(var(--tail) - 11px - var(--slot,0px));top:calc(50% - 11px);height:22px;width:calc(22px + var(--slot,0px));border-radius:var(--radius-round);background:var(--color-steel-dark)}
+.chip a>*{position:absolute;white-space:nowrap}
+.score{left:calc(var(--off) + var(--W)*.12);top:calc(var(--W)*.08);font:800 calc(var(--W)*.7)/.8 var(--font-display);font-stretch:var(--font-width-wide);letter-spacing:-.03em}
+.name{left:calc(var(--off) + var(--W)*.86);top:calc(var(--W)*.09);font:700 max(var(--size-13),calc(var(--W)*.25))/1 var(--font-display);font-stretch:var(--font-width-label)}
+.fact{display:none;left:calc(var(--off) + var(--W)*.87);top:calc(var(--W)*.38);font:500 max(var(--size-13),calc(var(--W)*.075))/1.2 var(--font-display);font-stretch:var(--font-width-label)}
+.fact.two{top:calc(var(--W)*.38 + max(var(--space-16),var(--W)*.11))}
+.chip a:focus-visible{outline:var(--line-focus) solid var(--fg);outline-offset:-6px}
+
+@media (min-width:68.0625rem){
+  .hero{height:max(100svh,46rem)}
+  .say{padding-top:var(--space-24);max-width:calc(var(--pad) + 46vw)}
+  h1{margin-top:clamp(var(--space-24),5svh,var(--space-64))}
+  .lede{max-width:22em;font-size:var(--size-18);margin-top:var(--space-24)}
+  .act{flex-direction:column;align-items:flex-start;margin-top:var(--space-24)}
+  .facts{display:grid;gap:var(--space-4);margin-top:var(--space-16);max-width:30vw}
+  .fan{--px:92px;--py:104px;--L:min(61vw,calc((max(100svh,46rem) - 104px)*1.12));--W:calc(var(--L)*.185);--tail:68px;--H:max(100svh,46rem);position:absolute;inset:0;height:100%;margin:0}
+  .fan .chip a{--slot:var(--part-slide)}
+  .fact{display:block}
+  .chip:nth-child(n+2) .fact.two{display:none}
+}
+@media (min-width:68.0625rem) and (max-width:79.9375rem){.lede{max-width:19em}.facts{max-width:24vw}}
+@media (min-width:100rem){.lede{font-size:var(--size-22)}}
+
+/* the second fact only where the visible strip of a chip holds two lines */
+@media (min-width:86rem) and (min-height:54rem){.chip:nth-child(n+2):nth-child(-n+7) .fact.two{display:block}}
+
+/* every section is one chip pulled out of the deck */
+.leaf{position:relative;overflow:hidden;margin-top:calc(var(--slant)*-1);padding:calc(var(--slant) + var(--space-40)) var(--pad) calc(var(--slant) + var(--space-64));clip-path:polygon(0 0,100% var(--slant),100% 100%,0 100%);scroll-margin-top:0}
+.leaf::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--slant) + var(--line-edge));background:var(--edge,var(--color-chalk));clip-path:polygon(0 0,100% var(--slant),100% 100%,0 var(--line-edge))}
+.leaf.on-chalk{--edge:var(--color-steel)}
+.leaf>.rivet{right:var(--pad);top:calc(var(--slant) + var(--space-40));outline:var(--space-8) solid var(--hole,var(--color-ink))}
+.leaf.on-ink{--hole:var(--color-slate)}
+.head{display:flex;align-items:flex-start;gap:var(--space-16);padding-right:var(--space-104);margin-bottom:var(--space-24)}
+.num{font:800 var(--num)/.8 var(--font-display);font-stretch:var(--font-width-wide);letter-spacing:-.04em}
+.tag{font:500 var(--size-15)/1.4 var(--font-display)}
+.tag b{display:block;font-size:var(--size-22);font-weight:700}
+.intro{margin-top:var(--space-16);max-width:62ch}
+.body{margin-top:var(--space-40)}
+@media (min-width:68.0625rem){
+  .leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.6fr);column-gap:var(--space-40);padding-top:calc(var(--slant) + var(--space-64));padding-bottom:calc(var(--slant) + var(--space-104))}
+  .leaf>.rivet{top:calc(var(--slant) + var(--space-64))}
+  .head{flex-direction:column;gap:var(--space-24);padding:0;margin:0}
+  .main>h2,.main>.intro{margin-right:var(--space-104)}
+}
+
+/* 1 the scene and the tokens that paint it */
+.pair{display:grid;gap:var(--space-24)}
+.scene{background:var(--scene-card);color:var(--scene-text);border-radius:var(--scene-corner);padding:var(--scene-padding);display:grid}
+.scene>div{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-16)}
+.scene .done{visibility:hidden}
+.scene blockquote{font:600 var(--size-22)/1.3 var(--font-display)}
+.scene .take{background:var(--scene-waiting);color:var(--color-ink);margin-top:auto}
+.scene .take::after{background:var(--color-ink)}
+.scene .undo{background:none;color:inherit;padding:0;min-height:var(--part-touch);font-weight:600;text-decoration:underline;text-underline-offset:var(--space-4)}
+.scene .undo::after{display:none}
+.tick{position:absolute;opacity:0;width:1px;height:1px}
+.tick:checked~.pair .scene{background:var(--scene-agreed);color:var(--color-chalk)}
+.tick:checked~.pair .wait{visibility:hidden}
+.tick:checked~.pair .done{visibility:visible}
+.tick:focus-visible~.pair .scene{outline:var(--line-focus) solid var(--color-chalk);outline-offset:var(--space-4)}
+.json{border:var(--line-hair) solid currentColor;border-radius:var(--radius-chip);padding:var(--space-24) var(--space-16);overflow-x:auto}
+.json p{display:grid;grid-template-columns:var(--space-16) auto;gap:var(--space-16);align-items:center;font:500 var(--size-15)/1.4 var(--font-display);font-stretch:var(--font-width-label);white-space:nowrap;padding:var(--space-4) var(--space-8)}
+.json i{width:var(--space-16);height:var(--space-16);border-radius:var(--radius-round);border:var(--line-hair) solid var(--color-chalk)}
+.json i:not([style]){border:0}
+.json .w,.tick:checked~.pair .json .a{background:var(--color-chalk);color:var(--color-ink)}
+.tick:checked~.pair .json .w{background:none;color:inherit}
+@media (min-width:44rem){.pair{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+
+/* 2 the scale of type, true to size */
+.scale li{display:grid;gap:var(--space-4);padding:var(--space-16) 0;border-top:var(--line-hair) solid var(--color-slate)}
+.scale span{font:600 calc(var(--n)*1px)/1.12 var(--font-display);font-stretch:var(--font-width-wide);letter-spacing:-.015em}
+.scale .t{font:400 calc(var(--n)*1px)/1.5 var(--font-text);letter-spacing:0;max-width:64ch}
+.scale b{font:500 var(--size-13)/1 var(--font-display)}
+.scale b::before{counter-reset:px var(--n);content:counter(px) " px"}
+@media (min-width:44rem){.scale li{grid-template-columns:var(--space-104) minmax(0,1fr);align-items:baseline;gap:0}}
+
+.scale{--n:18}
+.s1{--n:44}.s2{--n:35}.s3{--n:28}.s4{--n:22}
+@media (min-width:44rem){.s1{--n:69}.s2{--n:55}.s3{--n:44}.s4{--n:28}}
+@media (min-width:100rem){.s1{--n:86}.s2{--n:69}.s3{--n:55}.s4{--n:35}}
+
+/* 3 the steps and the spacing scale */
+.steps{display:grid;gap:var(--space-24)}
+.steps p{margin-top:var(--space-8);max-width:34ch}
+.bars{display:grid;gap:var(--space-8);margin-top:var(--space-40)}
+.bars li{display:flex;align-items:center;gap:var(--space-16)}
+.bars i{display:block;flex:none;width:var(--s);height:var(--space-24);background:var(--color-ink)}
+.bars b{font:700 var(--size-15)/1.3 var(--font-display)}
+@media (min-width:44rem){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bars{display:flex;justify-content:space-between;gap:var(--space-8);margin-top:var(--space-64)}
+  .bars li{flex-direction:column;align-items:flex-start}
+  .bars i{height:240px}
+}
+
+/* 4 six chips, one shape */
+.six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+.six li{display:flex;flex-direction:column;background:var(--color-chalk);color:var(--color-ink);border-radius:var(--radius-chip);overflow:hidden}
+.six h3{background:var(--bg);color:var(--fg);padding:var(--space-16);min-height:var(--space-104);display:flex;align-items:flex-end}
+.six p{padding:var(--space-16);font-size:var(--size-15)}
+@media (min-width:44rem){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.six h3{font-size:var(--size-35);min-height:calc(var(--space-104) + var(--space-64))}.six p{font-size:var(--size-18)}}
+
+/* 5 two phones on one rivet */
+.phones{position:relative;width:min(84%,300px);margin:var(--space-40) auto 0;padding-right:var(--space-40)}
+.phones img{border:var(--space-8) solid var(--color-ink);border-radius:var(--space-24);width:100%}
+.phones img+img{position:absolute;left:0;top:0;width:calc(100% - var(--space-40));transform-origin:50% 92%;transform:rotate(9deg);z-index:-1}
+.phones{isolation:isolate}
+.points{display:grid;gap:var(--space-24);margin-top:var(--space-40)}
+.points h3+p{margin-top:var(--space-4)}
+@media (min-width:44rem){.tele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:var(--space-64);align-items:start}.phones{width:300px;margin-top:0}}
+@media (min-width:68.0625rem){.tele{padding-right:var(--space-104)}}
+
+/* 6 what the memory keeps */
+.notes li{display:grid;gap:var(--space-4);padding:var(--space-16) 0;border-top:var(--line-hair) solid currentColor}
+.notes b{font:650 var(--size-22)/1.25 var(--font-display)}
+@media (min-width:44rem){.notes li{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:baseline;gap:var(--space-24)}}
+
+/* 7 what stays and what goes out */
+.stay{background:var(--color-chalk);color:var(--color-ink);border-radius:var(--radius-chip);padding:var(--space-24)}
+.stay ul{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-40);margin-top:var(--space-16)}
+.stay li{font:700 var(--size-28)/1.2 var(--font-display)}
+.slips{display:grid;gap:var(--space-16);padding:0 var(--space-24)}
+.slips p{background:var(--color-orpiment);color:var(--color-ink);border-radius:0 0 var(--radius-chip) var(--radius-chip);padding:var(--space-16)}
+.slips p+p{border-radius:var(--radius-chip)}
+.slips b{display:block;font:700 var(--size-18)/1.3 var(--font-display)}
+@media (min-width:44rem){.slips{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-64);padding:0 var(--space-64)}.slips p+p{border-radius:0 0 var(--radius-chip) var(--radius-chip)}.points.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 8 the comparison */
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:var(--space-16) var(--space-8) var(--space-16) 0;border-top:var(--line-hair) solid var(--color-steel-dark);vertical-align:top;font-weight:400}
+thead th{border-top:0;font:700 var(--size-15)/1.3 var(--font-display)}
+tbody th{font:500 var(--size-15)/1.5 var(--font-display);width:24%}
+td.us{font-weight:700;width:38%}
+@media (max-width:43.9375rem){th,td{font-size:var(--size-15)}}
+@media (min-width:44rem){thead th{font-size:var(--size-22)}td.us{font:700 var(--size-22)/1.3 var(--font-display)}}
+
+/* 9 the answers */
+.faq{display:grid;gap:var(--space-24)}
+.faq h3+p{margin-top:var(--space-8)}
+@media (min-width:44rem){.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-40) var(--space-64)}}
+
+/* 10 the audit */
+.mark{display:grid;grid-template-columns:var(--space-64) minmax(0,1fr);gap:var(--space-8) var(--space-16);padding:var(--space-16) 0;border-top:var(--line-hair) solid currentColor;scroll-margin-top:var(--space-24)}
+.mark .cell{background:var(--bg);color:var(--fg);border-radius:var(--radius-chip);min-height:var(--space-64);display:grid;place-items:center;font:800 var(--size-44)/1 var(--font-display);outline:var(--line-hair) solid var(--color-chalk)}
+.mark>p{grid-column:2;font-size:var(--size-15)}
+.mark .was{font:500 var(--size-13)/1.45 var(--font-display);margin-top:var(--space-4)}
+.mark:target{background:var(--color-chalk);color:var(--color-ink)}
+.files{display:flex;flex-wrap:wrap;gap:0 var(--space-24);margin-top:var(--space-24)}
+.files a{display:inline-flex;align-items:center;min-height:var(--part-touch);font:600 var(--size-15)/1.3 var(--font-display);text-underline-offset:var(--space-4)}
+@media (min-width:80rem){.mark{grid-template-columns:var(--space-104) minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.4fr);column-gap:var(--space-24)}.mark .cell{min-height:var(--space-104);font-size:var(--size-69)}.mark>p{grid-column:auto}}
+
+/* the deck closed */
+.close{position:relative;margin-top:calc(var(--slant)*-1);padding:var(--space-104) 0 var(--space-64);background:var(--ground);clip-path:polygon(0 0,100% var(--slant),100% 100%,0 100%)}
+.close>div+div{padding:0 var(--pad)}
+.close h2{font-size:var(--h1)}
+.close .act{flex-direction:row}
+.edges{position:relative;margin:var(--space-64) 0 var(--space-40) var(--pad);border-radius:var(--radius-chip) 0 0 var(--radius-chip);overflow:hidden}
+.edges i{display:block;height:var(--space-16);background:var(--bg)}
+.pin{position:absolute;right:calc(var(--pad) + 14px);width:var(--space-16);top:calc(var(--space-8)*-1);bottom:calc(var(--space-8)*-1);background:var(--color-steel);border:var(--space-4) solid var(--color-steel-dark);border-radius:var(--radius-chip)}
+.shut{position:relative}
+
+/* a computer: the fan opens once, a chip slides out by its length under the pointer */
+@media (min-width:68.0625rem) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  @keyframes open{from{transform:rotate(80.4deg)}}
+  .chip{animation:open var(--time-open) cubic-bezier(.2,.8,.2,1) backwards}
+  .chip a,.scene{transition:transform var(--time-slide) ease-out}
+}
+@media (min-width:68.0625rem) and (hover:hover){
+  .chip a:hover,.chip a:focus-visible{transform:translateX(calc(var(--part-slide)*-1))} [data-scene]:hover .scene{transform:translateX(calc(var(--space-16)*-1))}
+  .take:hover{background:var(--color-cinnabar);color:var(--color-chalk)}
+  .take:active{background:var(--color-umber)}
+  .scene .take:hover{background:var(--color-ink);color:var(--color-chalk)}
+  .scene .take:hover::after{background:var(--color-orpiment)}
+  .scene .undo:hover{background:none;text-decoration-thickness:var(--line-focus)}
+  .more:hover,.files a:hover{text-decoration-thickness:var(--line-focus)}
+}
+/* a phone: nothing moves */
+@media (max-width:68rem),(hover:none){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero" id="top">
+    <div class="say">
+      <p class="brand"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" width="28" height="28" data-eager alt="Fractera | An assistant of your own, in Telegram.">Fractera</p>
+      <h1><span>An assistant</span> <span>of your own,</span> <span>in Telegram.</span></h1>
+      <p class="lede">Fractera runs AI agents privately, on your own computer or server. They prepare the work. You say yes.</p>
+      <p class="act"><a class="take" href="https://fractera.ai">Get Fractera free</a><a class="more" href="#steps">See how it works</a></p>
+      <ul class="facts engraved"><li>Open source. Free.</li><li>Your data stays yours.</li><li>Works with your Claude subscription.</li><li>Each chip is a real mark out of ten.</li></ul>
+    </div>
+    <ol class="fan" aria-label="This page marked out of ten, one chip for each mark">
+<!-- fan:start -->
+      <li class="chip on-cinnabar" style="--i:0"><a href="#mark-1"><b class="score">9</b><span class="name">Color</span><span class="fact">#C42F17, 4.77 : 1</span><span class="fact two">0 colors typed by hand</span></a></li>
+      <li class="chip on-ink" style="--i:1"><a href="#mark-2"><b class="score">8</b><span class="name">Typography</span><span class="fact">11 sizes, 13 to 107 px</span><span class="fact two">× 1.25 from 18 px</span></a></li>
+      <li class="chip on-orpiment" style="--i:2"><a href="#mark-3"><b class="score">8</b><span class="name">Spacing</span><span class="fact">4 8 16 24 40 64 104 px</span><span class="fact two">ink on it 10.02 : 1</span></a></li>
+      <li class="chip on-azurite" style="--i:3"><a href="#mark-4"><b class="score">8</b><span class="name">Components</span><span class="fact">#16729E, 4.57 : 1</span><span class="fact two">one corner, 6 px</span></a></li>
+      <li class="chip on-madder" style="--i:4"><a href="#mark-5"><b class="score">8</b><span class="name">Responsive</span><span class="fact">320 to 1920 px wide</span><span class="fact two">ink on it 6.94 : 1</span></a></li>
+      <li class="chip on-slate" style="--i:5"><a href="#mark-6"><b class="score">6</b><span class="name">Dark mode</span><span class="fact">#4C5966, 6.14 : 1</span><span class="fact two">the ground turns</span></a></li>
+      <li class="chip on-malachite" style="--i:6"><a href="#mark-7"><b class="score">9</b><span class="name">Animation</span><span class="fact">one opening, 900 ms</span><span class="fact two">still on a phone</span></a></li>
+      <li class="chip on-chalk" style="--i:7"><a href="#mark-8"><b class="score">8</b><span class="name">Accessibility</span><span class="fact">#F2EDE0, 15.37 : 1</span><span class="fact two">lowest pair 4.57 : 1</span></a></li>
+      <li class="chip on-umber" style="--i:8"><a href="#mark-9"><b class="score">6</b><span class="name">Density</span><span class="fact">#6E4226, 7.27 : 1</span><span class="fact two">ten sections, long</span></a></li>
+      <li class="chip on-ultramarine" style="--i:9"><a href="#mark-10"><b class="score">8</b><span class="name">Polish</span><span class="fact">#1F36B0, 8.12 : 1</span><span class="fact two">hover, focus, pressed</span></a></li>
+<!-- fan:end -->
+      <li class="rivet" aria-hidden="true"></li>
+    </ol>
+  </header>
+
+  <section class="leaf on-cinnabar" id="scene">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">01</b><p class="tag"><b>Cinnabar</b>Color consistency<br><span data-score="1">9</span> out of 10</p></div>
+    <div class="main">
+      <h2>It prepares. You say yes.</h2>
+      <p class="intro">It asks first. The assistant finds what you said, prepares the next step and stops. Press the button: the last step is yours.</p>
+      <div class="body" data-scene>
+        <input class="tick" type="checkbox" id="yes" aria-label="Yes, remind me on Friday at 17:30">
+        <div class="pair">
+          <div class="scene">
+            <div class="wait"><p class="engraved">Your assistant, topic Weekend</p><blockquote>“The loft is free after six on Fridays. Call me before you book.”</blockquote><p>Found in your voice note of 28 November. Shall I remind you on Friday at 17:30 to call Anna about the loft?</p><label class="take" for="yes">Yes, remind me</label></div>
+            <div class="done"><p class="engraved">Set after your yes</p><blockquote>Friday, 17:30<br>Call Anna about the loft</blockquote><p>The reminder will come to your Telegram.</p><label class="take undo" for="yes">Take it back</label></div>
+          </div>
+          <div class="json" role="group" aria-label="A piece of design-tokens.json: the values that paint the chip beside it" tabindex="0">
+            <p><i></i>"scene": {</p>
+            <p><i style="background:var(--scene-card)"></i>"card": "{color.chalk}",</p>
+            <p><i style="background:var(--scene-text)"></i>"text": "{color.ink}",</p>
+            <p class="w"><i style="background:var(--scene-waiting)"></i>"waiting": "{color.orpiment}",</p>
+            <p class="a"><i style="background:var(--scene-agreed)"></i>"agreed": "{color.malachite}",</p>
+            <p><i></i>"padding": "{space.24}",</p>
+            <p><i></i>"corner": "{radius.chip}"</p>
+            <p><i></i>}</p>
+          </div>
+        </div>
+      </div>
+      <p class="engraved intro">A real piece of this page’s design-tokens.json. Your yes moves the lit line.</p>
+    </div>
+  </section>
+
+  <section class="leaf on-ink" id="day">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">02</b><p class="tag"><b>Ink</b>Typography hierarchy<br><span data-score="2">8</span> out of 10</p></div>
+    <div class="main">
+      <h2>Good ideas keep no office hours.</h2>
+      <p class="intro">Life and work have become one flow, and Fractera is made for it. Every line below stands at its true size.</p>
+      <ul class="scale body">
+        <li class="s1"><b></b><span>Think anywhere.</span></li>
+        <li class="s2"><b></b><span>Switch without friction.</span></li>
+        <li class="s3"><b></b><span>Carry less in your head.</span></li>
+        <li class="s4"><b></b><span>It remembers, so you can focus on creating.</span></li>
+        <li style="--n:22"><b></b><span class="t">Talk an idea through on a walk. It is waiting, organized, when you sit down.</span></li>
+        <li style="--n:18"><b></b><span class="t">Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</span></li>
+        <li style="--n:15"><b></b><span class="t">Spend smarter. The AI gets only what the task needs.</span></li>
+        <li style="--n:13"><b></b><span class="t">An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="leaf on-orpiment" id="steps">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">03</b><p class="tag"><b>Orpiment</b>Spacing rhythm<br><span data-score="3">8</span> out of 10</p></div>
+    <div class="main">
+      <h2>Ready in three steps.</h2>
+      <ol class="steps body">
+        <li><h3>Install</h3><p>Give Claude on your computer one link. It sets Fractera up.</p></li>
+        <li><h3>Connect your AI</h3><p>Your Claude subscription, Pro or higher.</p></li>
+        <li><h3>Chat in Telegram</h3><p>That’s it. Text it or send a voice note.</p></li>
+      </ol>
+      <ul class="bars" aria-label="The seven distances of this page, true to size">
+        <li><i style="--s:var(--space-4)"></i><b>4 px</b></li>
+        <li><i style="--s:var(--space-8)"></i><b>8 px</b></li>
+        <li><i style="--s:var(--space-16)"></i><b>16 px</b></li>
+        <li><i style="--s:var(--space-24)"></i><b>24 px</b></li>
+        <li><i style="--s:var(--space-40)"></i><b>40 px</b></li>
+        <li><i style="--s:var(--space-64)"></i><b>64 px</b></li>
+        <li><i style="--s:var(--space-104)"></i><b>104 px</b></li>
+      </ul>
+      <p class="engraved intro">The seven distances of this page, true to size. From 24 px on, each is the sum of the two before.</p>
+      <p class="act"><a class="take" href="https://fractera.ai">Get Fractera free</a></p>
+    </div>
+  </section>
+
+  <section class="leaf on-azurite" id="jobs">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">04</b><p class="tag"><b>Azurite</b>Component consistency<br><span data-score="4">8</span> out of 10</p></div>
+    <div class="main">
+      <h2>Six jobs, one assistant.</h2>
+      <ul class="six body">
+        <li><h3 class="on-cinnabar">Remind</h3><p>At the right time. At the right place too, when you open the mini app nearby.</p></li>
+        <li><h3 class="on-ink">Build</h3><p>Sites and shops on your own domain.</p></li>
+        <li><h3 class="on-orpiment">Write</h3><p>Writes posts, tracks competitors, crunches data.</p></li>
+        <li><h3 class="on-madder">Run</h3><p>Your projects and to-dos, from where you left off.</p></li>
+        <li><h3 class="on-malachite">Teach</h3><p>A book you send becomes a course.</p></li>
+        <li><h3 class="on-ultramarine">Shop</h3><p>It fills the order. You press the pay button.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="leaf on-madder" id="telegram">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">05</b><p class="tag"><b>Rose madder</b>Responsive behavior<br><span data-score="5">8</span> out of 10</p></div>
+    <div class="main tele">
+      <div>
+        <h2>It lives where you already talk.</h2>
+        <div class="points">
+          <div><h3>A chat you know</h3><p>Text it or send a voice note in Telegram.</p></div>
+          <div><h3>A place for every topic</h3><p>Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it.</p></div>
+          <div><h3>One tap away</h3><p>Files, tasks and notes stay with the topic they belong to.</p></div>
+        </div>
+      </div>
+      <figure class="phones">
+        <img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 680'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAgCdASoIABEAPu1iqU2ppaOiMAgBMB2JQBOgBaSAAP7wjdD4PmVf2BhqosPScvL0saEJvggKkzIAAAA='/%3E%3C/svg%3E&quot;)" height="563" src="../assets/phone-screen-project.webp" width="260" alt="Fractera | It lives where you already talk.">
+        <img loading="lazy" style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 680'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoIABEAPu1iqk4ppaQiMAgBMB2JaQAAUqT1aVe3/WXUAAD+7ubbKMZ4k9nAoG2HDYYOfv2pNd6wwcvp6EkfOUAA'/%3E%3C/svg%3E&quot;)" height="563" src="img/phone-screen-core-520.webp" width="260" alt="Fractera | It lives where you already talk.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="leaf on-slate" id="memory">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">06</b><p class="tag"><b>Slate</b>Dark mode<br><span data-score="6">6</span> out of 10</p></div>
+    <div class="main">
+      <h2>A memory you can check.</h2>
+      <p class="intro">Fractera learns your habits, people and priorities. See what it remembers, with the date and the source. It brings things up before you ask, and asks before it acts.</p>
+      <ul class="notes body">
+        <li><span class="engraved">28 November, your voice note</span><b>Anna’s loft is free after six on Fridays</b></li>
+        <li><span class="engraved">2 December, a PDF you sent</span><b>The rent contract runs until the end of May</b></li>
+        <li><span class="engraved">9 December, your message</span><b>No meetings before ten</b></li>
+      </ul>
+      <p class="engraved intro">Sample notes. Yours are stored on your computer.</p>
+    </div>
+  </section>
+
+  <section class="leaf on-malachite" id="data">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">07</b><p class="tag"><b>Malachite</b>Animation<br><span data-score="7">9</span> out of 10</p></div>
+    <div class="main">
+      <h2>Your data stays yours.</h2>
+      <p class="intro">Hosted assistants keep your inbox and files in their cloud. Fractera runs on your own computer, or on a server you rent.</p>
+      <div class="body">
+        <div class="stay"><p class="engraved">Stored on your computer</p><ul><li>Files</li><li>Memory</li><li>Passwords</li><li>AI accounts</li></ul></div>
+        <div class="slips"><p><b>Telegram gets</b>what you send in the chat.</p><p><b>Claude receives</b>what a task needs.</p></div>
+      </div>
+      <div class="points three">
+        <div><h3>Your yes</h3><p>Nothing is paid, posted or sent without it.</p></div>
+        <div><h3>Open code</h3><p>Free, and <a href="https://github.com/Fractera/web4-node-starter-kit">anyone can check it</a>.</p></div>
+        <div><h3>Your keys</h3><p>AI accounts and passwords stay with you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf on-chalk" id="compare">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">08</b><p class="tag"><b>Chalk</b>Accessibility<br><span data-score="8">8</span> out of 10</p></div>
+    <div class="main">
+      <h2>Why not a hosted assistant?</h2>
+      <table class="body">
+        <thead><tr><th scope="col"><span class="engraved">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your data</th><td class="us">Stays with you</td><td>In their cloud</td></tr>
+          <tr><th scope="row">Code</th><td class="us">Open</td><td>Usually closed</td></tr>
+          <tr><th scope="row">AI model</th><td class="us">Claude: Haiku, Sonnet or Opus, by kind of task</td><td>What the service offers</td></tr>
+          <tr><th scope="row">Price</th><td class="us">Free</td><td>Usually a monthly fee</td></tr>
+          <tr><th scope="row">Your topics</th><td class="us">Each in its own space</td><td>Depends on the service</td></tr>
+          <tr><th scope="row">Access</th><td class="us">Install today</td><td>An account with the company</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="leaf on-umber" id="answers">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">09</b><p class="tag"><b>Umber</b>Information density<br><span data-score="9">6</span> out of 10</p></div>
+    <div class="main">
+      <h2>Plain answers.</h2>
+      <div class="faq body">
+        <div><h3>Do I need a server?</h3><p>No. A home computer works. Use a server if you want it on 24/7.</p></div>
+        <div><h3>Do I need to code?</h3><p>No. One link to install, then just Telegram.</p></div>
+        <div><h3>Which AI models work?</h3><p>Claude models: Haiku, Sonnet or Opus, with your Claude subscription (Pro or higher).</p></div>
+        <div><h3>What computer do I need?</h3><p>8 GB of memory is enough. 16 GB is better.</p></div>
+        <div><h3>Can my team use it?</h3><p>Yes. Shared work spaces with roles.</p></div>
+        <div><h3>Is it really free?</h3><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></div>
+        <div><h3>What does Telegram see?</h3><p>What you send in the chat. Files and memory are stored on your computer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leaf on-ultramarine" id="audit">
+    <i class="rivet" aria-hidden="true"></i>
+    <div class="head"><b class="num">10</b><p class="tag"><b>Ultramarine</b>Polish<br><span data-score="10">8</span> out of 10</p></div>
+    <div class="main">
+      <h2>This page, marked by its own skill.</h2>
+      <p class="intro">The design-system skill writes down the colors, type and distances of a page, then marks it in ten ways. These are the real marks, the weak ones too.</p>
+      <ol class="body">
+<!-- audit:start -->
+        <li class="mark" id="mark-1"><div class="cell on-cinnabar"><b>9</b></div><div><h3>Color consistency</h3><p class="was">9 twice</p></div><p>No color is typed by hand outside the tokens.</p><p>Nothing to fix. <code>index.html:19</code></p></li>
+        <li class="mark" id="mark-2"><div class="cell on-ink"><b>8</b></div><div><h3>Typography hierarchy</h3><p class="was">7 before, 8 now</p></div><p>Names under the section numbers were 13 px, lost beside figures of 107.</p><p>Now 22 and 15 px. Figures on the fan still follow the chip. <code>index.html:129</code></p></li>
+        <li class="mark" id="mark-3"><div class="cell on-orpiment"><b>8</b></div><div><h3>Spacing rhythm</h3><p class="was">6 before, 8 now</p></div><p>51 distances were typed by hand.</p><p>30 are left, mostly the shape of the fan. <code>index.html:76</code></p></li>
+        <li class="mark" id="mark-4"><div class="cell on-azurite"><b>8</b></div><div><h3>Component consistency</h3><p class="was">7 before, 8 now</p></div><p>Buttons, rivets and slides each kept their own numbers.</p><p>They share one set of parts. <code>index.html:70</code></p></li>
+        <li class="mark" id="mark-5"><div class="cell on-madder"><b>8</b></div><div><h3>Responsive behavior</h3><p class="was">5 before, 8 now</p></div><p>At 1920 px three marks ran off the top. At 1100 px the words touched the fan.</p><p>Marks move down by what the screen cuts off. <code>index.html:94</code></p></li>
+        <li class="mark" id="mark-6"><div class="cell on-slate"><b>6</b></div><div><h3>Dark mode</h3><p class="was">2 before, 6 now</p></div><p>There was no dark theme at all.</p><p>The ground turns at night. The pigments stay as bright as by day. <code>index.html:45</code></p></li>
+        <li class="mark" id="mark-7"><div class="cell on-malachite"><b>9</b></div><div><h3>Animation</h3><p class="was">9 twice</p></div><p>The fan opens once, on a computer only. A phone stands still.</p><p>Nothing to fix. <code>index.html:258</code></p></li>
+        <li class="mark" id="mark-8"><div class="cell on-chalk"><b>8</b></div><div><h3>Accessibility</h3><p class="was">8 twice</p></div><p>The weakest contrast is 4.57 to 1, the norm is 4.5.</p><p>Not fixed: on a small phone the chips are narrow to tap. <code>index.html:93</code></p></li>
+        <li class="mark" id="mark-9"><div class="cell on-umber"><b>6</b></div><div><h3>Information density</h3><p class="was">6 twice</p></div><p>Ten sections make a long page.</p><p>Not fixed. A deck of ten chips needs ten. <code>index.html:286</code></p></li>
+        <li class="mark" id="mark-10"><div class="cell on-ultramarine"><b>8</b></div><div><h3>Polish</h3><p class="was">7 before, 8 now</p></div><p>The closed deck stood off the margin, its pin missed the rivets.</p><p>Both stand in line now. <code>index.html:253</code></p></li>
+<!-- audit:end -->
+      </ol>
+      <p class="files"><a href="system/design-tokens.json">design-tokens.json</a><a href="system/DESIGN.md">DESIGN.md</a><a href="system/design-preview.html">design-preview.html</a><a href="system/AUDIT.md">AUDIT.md</a></p>
+    </div>
+  </section>
+
+  <section class="close" id="end">
+    <div class="shut" aria-hidden="true"><div class="edges"><i class="on-ultramarine"></i><i class="on-umber"></i><i class="on-chalk"></i><i class="on-malachite"></i><i class="on-slate"></i><i class="on-madder"></i><i class="on-azurite"></i><i class="on-orpiment"></i><i class="on-ink"></i><i class="on-cinnabar"></i></div><span class="pin"></span></div>
+    <div>
+      <h2>Your assistant. Finally yours.</h2>
+      <p class="act"><a class="take" href="https://fractera.ai">Get Fractera free</a><a class="more" href="https://github.com/Fractera/web4-node-starter-kit">Open code on GitHub</a></p>
+    </div>
+  </section>
+</main>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Design System skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

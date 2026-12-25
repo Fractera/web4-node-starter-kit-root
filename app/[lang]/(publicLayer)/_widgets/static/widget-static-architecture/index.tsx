@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
 import { branchChild } from "@/lib/page-tree"
 import { cn } from "@/lib/utils"
+import { docLang } from "@/lib/menu/own-pages"
 import { BoardFilm, mainNames } from "../widget-static-fractera-home/architecture/board-film"
 import film from "../widget-static-fractera-home/architecture/hero.module.css"
 import root from "../widget-static-fractera-home/architecture/landing.module.css"
@@ -102,7 +103,7 @@ function Part({ lang, w, at }: { lang: string; w: ArchWords; at: number }) {
             <li data-block="ar053"><PackageOpen aria-hidden /><div data-block="ar054"><H3 data-block="m7p1v" className={s.rowName}>{L.take}</H3><p data-block="ar055">{t.take}</p><Places lang={lang} list={part.take} /></div></li>
             <li data-block="ar056"><CircleAlert aria-hidden /><div data-block="ar057"><H3 data-block="oech1" className={s.rowName}>{L.limit}</H3><p data-block="ar058">{t.limit}</p></div></li>
           </ul>
-          {page ? <Link data-block="ar059" href={`/${lang}/ai-workspace-architect/${part.slug}`} aria-label={`${L.more}: ${t.title}`} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnG, s.more)}>{L.more}<ArrowRight aria-hidden /></Link> : null}
+          {page ? <Link data-block="ar059" href={`/${docLang(lang)}/ai-workspace-architect/${part.slug}`} hrefLang={docLang(lang)} aria-label={`${L.more}: ${t.title}`} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnG, s.more)}>{L.more}<ArrowRight aria-hidden /></Link> : null}
         </div>
         {right ? <Picture heading={t.title} slug={part.slug} /> : null}
       </div>

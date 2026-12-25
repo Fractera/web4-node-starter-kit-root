@@ -1,0 +1,233 @@
+{
+ "hero": {
+  "brand": "Arquitectura de Fractera",
+  "open": "Código abierto, MIT",
+  "h1": "Arquitectura de agentes de IA en tu servidor: qué hay debajo del chat",
+  "gold": "Cada microservicio de esta página es un starter: tómalo, ponlo en marcha, hazlo tuyo.",
+  "lead": "El chat de Telegram es solo la entrada. Debajo funciona un nodo: un núcleo, servidores separados con agentes propios, memoria, un grafo y acceso con roles. Todo está en tu ordenador o en tu servidor, y puedes abrir cualquier parte y leer su código.",
+  "facts": [
+   "1,19 millones de líneas de código",
+   "unas 280 000 sin repeticiones",
+   "un desarrollador, menos de un año",
+   "198 pasos antes de cada compilación del núcleo"
+  ],
+  "get": "Obtener Fractera",
+  "code": "Código en GitHub",
+  "note": "Las cifras del código vienen del README del proyecto. Los pasos se contaron en el package.json del núcleo el 24 de diciembre de 2026."
+ },
+ "labels": {
+  "how": "Cómo está hecho",
+  "check": "Compruébalo tú",
+  "take": "Llévatelo",
+  "limit": "Límite",
+  "more": "Leer más"
+ },
+ "sections": {
+  "microservices": {
+   "kicker": "Base",
+   "title": "Microservicios para agentes de IA: un servidor aparte para cada solución",
+   "gold": "Un sitio, una tienda, una búsqueda o una memoria funcionan cada uno por separado.",
+   "how": "Un microservicio tiene su carpeta, su repositorio, su proceso, su historial de versiones y su agente. Los servicios se llaman por interfaces publicadas y nunca entran en el código ni en las tablas de otro. Si uno cae, un vigilante detecta que la interfaz no responde y lo reinicia sin modelo, mientras los demás siguen contestando.",
+   "check": "El registro nombra cada servicio, su repositorio y su versión fijada.",
+   "take": "Una plantilla de servicio limpia: Next.js, el acceso, el agente y las comprobaciones ya están dentro.",
+   "limit": "El acceso, la base de datos y los archivos son comunes. Si la base de datos se detiene, lo notan todos."
+  },
+  "orchestrator": {
+   "kicker": "Núcleo",
+   "title": "Orquestador de agentes de IA: el núcleo mantiene un solo estándar",
+   "gold": "Conecta los servicios, y el código vigila el estándar.",
+   "how": "El núcleo lleva el registro, crea servicios a partir de una plantilla, instala los ya hechos y presenta a sus agentes entre sí. Antes de cada compilación suya se ejecutan 198 pasos: comprobaciones, pruebas y preparación de archivos. Una comprobación en rojo detiene la compilación y no hay forma de convencerla.",
+   "check": "La línea prebuild de package.json: todos los pasos en orden.",
+   "take": "El propio núcleo: el registro, el panel, las reglas y el agente principal.",
+   "limit": "Cuando el núcleo se reinicia, los agentes se detienen con él y vuelven después. Los sitios siguen funcionando."
+  },
+  "claude": {
+   "kicker": "Agente",
+   "title": "Un agente de Claude Code dentro de cada servicio",
+   "gold": "Cada uno tiene su conversación, su memoria y sus instrucciones.",
+   "how": "Las instrucciones de un agente tienen dos partes. La primera es igual para todos y está sellada: un cambio que evite el sello hace fallar la compilación. La segunda la escribe el propio agente para su trabajo. Así los servicios emparentados se entienden y, aun así, desarrollan habilidades distintas.",
+   "check": "El script que compara el sello de las instrucciones.",
+   "take": "Un agente listo con sus habilidades, dentro de la plantilla de servicio.",
+   "limit": "Un agente solo cambia sus instrucciones cuando tú lo aceptas, con tres cambios como máximo por revisión."
+  },
+  "zero": {
+   "kicker": "Economía",
+   "title": "Zero token architecture: lo que se repite lo hace el código",
+   "gold": "El modelo resuelve la tarea una vez y después la repite un programa.",
+   "how": "Cuando un trabajo vuelve, el agente propone convertirlo en un script, una interfaz o una entrada del calendario. Dos agentes acuerdan una API una vez y desde entonces sus servicios se llaman directamente. Kelsey Hightower llamó a este enfoque zero token architecture.",
+   "check": "La regla por la que el agente hace la propuesta.",
+   "take": "La plantilla de un servicio auxiliar: la interfaz, la clave y la comprobación de acceso ya están escritas.",
+   "limit": "Un script aparece después de tu sí. El nodo no reescribe nada por su cuenta."
+  },
+  "models": {
+   "kicker": "Modelos",
+   "title": "Qué modelo de IA para cada tarea",
+   "gold": "El modelo caro escribe código, el barato te recuerda una reunión.",
+   "how": "El modelo depende del trabajo. Opus escribe código y dirige la construcción, Sonnet escribe textos y lleva los procesos de trabajo, Haiku hace acciones sencillas. La voz y la traducción pasan por OpenAI con tu clave. Los vectores los calcula un modelo pequeño en tu propio equipo, sin clave.",
+   "check": "La tabla de modelos por tipo de trabajo, en el propio código.",
+   "take": "Puedes cambiar la regla para tu servicio o conectar allí otro modelo.",
+   "limit": "Los agentes funcionan solo con Claude, con tu suscripción."
+  },
+  "memory": {
+   "kicker": "Memoria",
+   "title": "Memoria de un agente de IA: del archivo en disco a la memoria profunda",
+   "gold": "La respuesta se busca de abajo arriba, de lo barato a lo caro.",
+   "how": "Abajo está el propio archivo; encima, una fila de la base de datos, un vector y un grafo. La memoria profunda lee lo nuevo una vez con un modelo, lo reparte por estas capas y después lo encuentra por palabras, significado y relaciones. Una respuesta necesita como mucho una llamada al modelo.",
+   "check": "El contrato de la memoria: tres verbos y una sola forma de respuesta.",
+   "take": "El servicio completo de memoria profunda, que guarda frases, fotos, PDF y notas de voz.",
+   "limit": "Dos respuestas medidas tardaron 36 y 42 segundos. La memoria profunda aún no sabe olvidar cuando se le pide."
+  },
+  "graph": {
+   "kicker": "Conocimiento",
+   "title": "Grafo de conocimiento y vectores sin un modelo de lenguaje",
+   "gold": "Los cálculos los hace tu procesador, sin ninguna clave.",
+   "how": "Un modelo MiniLM local crea los vectores: 384 números por texto, de 6 a 25 milisegundos para una frase corta. El grafo usa el motor LightRAG, guarda entidades con sus relaciones y responde por palabras clave. Una llamada al grafo tarda unos dos segundos.",
+   "check": "El modelo, su tamaño y las mediciones en el README de los vectores.",
+   "take": "El servicio del grafo: el motor está fijado a una versión y las interfaces están descritas.",
+   "limit": "En un texto libre, las relaciones las extrae un modelo de lenguaje en la primera lectura. Sin él, el grafo se construye con datos ya preparados."
+  },
+  "auth": {
+   "kicker": "Acceso",
+   "title": "Acceso y roles para apps de IA: un inicio de sesión, 14 roles",
+   "gold": "Un servicio nuevo pregunta quién ha llegado y no escribe nada propio.",
+   "how": "El acceso funciona como un servicio aparte. Los demás le preguntan quién ha entrado y con qué roles. Hay 14 roles y un invitado, el permiso se define página por página y la cerradura está en el servidor. El correo con contraseña funciona enseguida; Google y el enlace por correo esperan tus claves.",
+   "check": "Todos los roles están en un solo archivo.",
+   "take": "El servicio de acceso: sesiones, roles, lista de personas e inicio de sesión único para tu dominio.",
+   "limit": "No hay recuperación de contraseña ni segundo factor, y no se ha hecho ninguna auditoría externa."
+  },
+  "next": {
+   "kicker": "Motor",
+   "title": "Plantilla de Next.js con las páginas listas antes de la petición",
+   "gold": "El visitante recibe una página terminada, sin pasar por la base de datos.",
+   "how": "Dentro de cada servicio hay Next.js 16 y React 19. Las páginas públicas se construyen de antemano, y una página nueva es una carpeta con datos, sin código nuevo. Una comprobación rechaza la compilación si una sola línea ha vuelto dinámica una página. Las zonas privadas toman sus datos por interfaces que comprueban el rol.",
+   "check": "El script que vigila las páginas estáticas.",
+   "take": "Un proyecto inicial: rutas, idiomas, búsqueda, diseño y zonas privadas.",
+   "limit": "Nadie ha medido la carga, así que aquí no hay cifras sobre ella."
+  },
+  "projects": {
+   "kicker": "Asuntos",
+   "title": "Gestión de proyectos con IA por tiempo y lugar",
+   "gold": "Una frase se convierte en un asunto, y el asunto ocupa su lugar en el día.",
+   "how": "El agente separa un mensaje en asuntos, cada uno con sus pasos, su modelo y su calendario. Geochron los reúne por lugar y hora: calcula el camino, el horario de un profesional y lo que se puede combinar. Las cuentas las hace el código; el modelo solo entiende tus palabras.",
+   "check": "Las páginas en funcionamiento: cómo avanzan los asuntos y cómo es un día según Geochron.",
+   "take": "Los dos repositorios están abiertos, y añades tu propia sección de asuntos sin compilar.",
+   "limit": "El camino se calcula con mapas y horarios. Un atasco que no conozcan no estará en el plan."
+  },
+  "skills": {
+   "kicker": "Habilidades",
+   "title": "Habilidades para agentes de IA: un catálogo de 3240 revisadas",
+   "gold": "El agente mira primero quién ha resuelto ya esto.",
+   "how": "Leímos 5330 habilidades de skills.sh y describimos cada una: qué hace, qué necesita, qué licencia tiene. A los agentes se les ofrecen 3240. Para una tarea, la búsqueda por significado devuelve hasta siete, en tu propio equipo. Si ninguna encaja del todo, el agente escribe la suya con lo mejor de lo encontrado.",
+   "check": "El archivo del catálogo con las fichas.",
+   "take": "Un catálogo de habilidades de diseño con páginas de muestra.",
+   "limit": "Las valoraciones las puso un modelo, así que no es una auditoría de seguridad. Una habilidad solo se instala si tú lo aceptas."
+  },
+  "teams": {
+   "kicker": "Personas",
+   "title": "Espacio de trabajo con IA para equipos: un agente para cada empleado",
+   "gold": "Una frase al agente principal y en unos minutos el puesto está listo.",
+   "how": "Un empleado recibe un centro personal: agente, memoria, bot, proyectos con calendario, páginas y roles para sus propios clientes. Está construido igual que el del dueño, así que nadie tiene que aprenderlo dos veces. Tres centros así tardaron entre 5 y 8 minutos cada uno en aparecer.",
+   "check": "Las reglas con las que el agente prepara el puesto de una persona.",
+   "take": "Un centro nace de la misma plantilla abierta que cualquier servicio.",
+   "limit": "Cada persona necesita su propia suscripción a Claude. El nodo no suma los gastos por persona."
+  },
+  "market": {
+   "kicker": "Intercambio",
+   "title": "Un marketplace de microservicios para agentes de IA",
+   "gold": "Una solución ajena se coloca junto a las tuyas y les sirve a todas.",
+   "how": "Un desarrollador publica un starter y pone el precio. Lees qué ofrece y qué necesita, y el núcleo lo instala como un servicio más. Después su agente y el tuyo acuerdan cómo llamarlo, y cualquier servicio del nodo puede usarlo.",
+   "check": "La tienda está abierta: el precio y el contenido se ven antes de comprar.",
+   "take": "También funciona al revés: tu microservicio es un starter que puedes ofrecer a otros.",
+   "limit": "Ahora hay a la venta un starter de pago, una búsqueda web con Exa. Uno gratuito se instaló hasta el final; una compra de pago completa todavía no la hemos visto."
+  },
+  "thousand": {
+   "kicker": "Crecimiento",
+   "title": "Agentes de IA en local: sitio para mil servicios que duermen",
+   "gold": "El sitio está reservado, la memoria queda libre.",
+   "how": "Hay unos mil lugares reservados para servicios. Un agente cerrado no ocupa memoria ni gasta tokens; lo despiertan un mensaje, un encargo del núcleo o su propio calendario. Cuando falta memoria, el nodo propone dormir también los sitios. Un sitio dormido despertó con una llamada en 2,9 segundos.",
+   "check": "El archivo que asigna los lugares a los servicios.",
+   "take": "En cualquier lugar libre cabe un servicio tuyo, hecho con la plantilla.",
+   "limit": "Nadie ha puesto en marcha mil a la vez. Cuántos trabajan juntos lo decide la memoria del ordenador. El tiempo de despertar se midió una sola vez."
+  },
+  "vps": {
+   "kicker": "Casa",
+   "title": "Servidor en casa o VPS para agentes de IA",
+   "gold": "Puedes empezar en casa y lanzar un servidor desde el panel.",
+   "how": "En casa bastan 8 GB de memoria, y hacia internet mira un túnel de Cloudflare, así que no abres puertos. Un servidor trabaja día y noche. El panel lo pone en marcha con una dirección y una contraseña: siete pasos sin modelo, un nodo nuevo desde tu copia del código y los certificados.",
+   "check": "Los scripts que instalan un servidor.",
+   "take": "Tu copia del código sigue siendo tuya, y de ella parten el nodo de casa y el servidor.",
+   "limit": "Los datos no pasan solos del ordenador al servidor: son dos nodos separados."
+  },
+  "security": {
+   "kicker": "Protección",
+   "title": "Seguridad de los agentes de IA: un muro y la última palabra de la persona",
+   "gold": "El muro lo prueba un script que intenta romperlo.",
+   "how": "En un servidor, cada servicio tuyo funciona como un usuario de Linux propio. Los archivos de otros servicios, las claves del nodo y los procesos ajenos le están cerrados. Tiene su propia clave y su propio espacio en cada almacén. Una compilación, una publicación, una compra y cualquier secreto esperan tu sí explícito.",
+   "check": "Un script de ataques desde dentro de un servicio: a cada uno se responde HOLDS o HOLE.",
+   "take": "El muro completo: el script que inicia los servicios con usuarios propios.",
+   "limit": "No es una máquina virtual: el procesador y la memoria se comparten. En un ordenador de casa no existe ese muro."
+  }
+ },
+ "limits": {
+  "title": "Los límites reales de la arquitectura",
+  "gold": "Lo que habrías preguntado de todos modos.",
+  "items": [
+   [
+    "El modelo piensa en otra parte",
+    "Los agentes funcionan con Claude, y sin internet ni suscripción callan. Los sitios y los datos siguen en su sitio."
+   ],
+   [
+    "La carga no se ha medido",
+    "Las páginas están listas de antemano, y eso invita al optimismo, pero no prometemos ninguna cifra de visitas."
+   ],
+   [
+    "La caché rápida está apagada",
+    "Hay un lugar para Redis, y Redis todavía no está conectado."
+   ],
+   [
+    "La red entre nodos se está construyendo",
+    "Dentro de un nodo los agentes ya se encuentran. Los tratos entre nodos distintos están por llegar."
+   ],
+   [
+    "No ha habido auditoría",
+    "El código es abierto, y puede examinarlo cualquiera en quien confíes."
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Preguntas sobre la arquitectura",
+  "gold": "Respuestas breves y el lugar donde mirar.",
+  "items": [
+   [
+    "¿Es un envoltorio de ChatGPT?",
+    "No, ChatGPT no participa. Dentro de los agentes trabaja un modelo Claude, y a su alrededor están el núcleo, el registro, la base de datos, los vectores, el grafo, el acceso con roles y unas 280 000 líneas de código sin repeticiones."
+   ],
+   [
+    "¿Qué sale de mi ordenador?",
+    "A Anthropic van la conversación con el agente y lo que el modelo necesita para la tarea. A OpenAI van las notas de voz y las traducciones, con tu clave. Telegram transporta los mensajes. La base de datos, los archivos, los vectores y el grafo están en tu disco."
+   ],
+   [
+    "¿Qué pasa si Fractera desaparece?",
+    "Un nodo instalado sigue trabajando: tienes el código y la licencia es MIT. Se detienen las actualizaciones, las instalaciones nuevas y la tienda de starters."
+   ],
+   [
+    "¿Necesito una clave de API?",
+    "Para los agentes no: funcionan con la suscripción a Claude. La clave de OpenAI solo hace falta para la voz, la traducción y la lectura de la memoria."
+   ],
+   [
+    "¿Puedo tomar una parte sin el resto?",
+    "Sí. El acceso, la base de datos, la memoria, el grafo y los vectores están en repositorios separados bajo MIT. Están escritos para un nodo, así que en otro proyecto tendrás que darles tú las direcciones y las claves."
+   ],
+   [
+    "¿Puede funcionar sin Telegram?",
+    "Sí, los agentes también responden en el panel, en el navegador. Sin Telegram pierdes el móvil, las notas de voz y las tarjetas con botones."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Toma la arquitectura entera o por partes",
+  "text": "El código es abierto. Instala un nodo para ti, o empieza con un starter y conviértelo en algo tuyo.",
+  "get": "Obtener Fractera",
+  "code": "Código en GitHub"
+ }
+}

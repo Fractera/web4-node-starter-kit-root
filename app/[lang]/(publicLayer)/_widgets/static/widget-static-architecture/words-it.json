@@ -1,0 +1,233 @@
+{
+ "hero": {
+  "brand": "Architettura di Fractera",
+  "open": "Codice aperto, MIT",
+  "h1": "Architettura di agenti IA sul tuo server: che cosa c’è sotto la chat",
+  "gold": "Ogni microservizio di questa pagina è uno starter: prendilo, avvialo, fallo tuo.",
+  "lead": "La chat in Telegram è solo l’ingresso. Sotto gira un nodo: un nucleo, server separati con i propri agenti, memoria, un grafo, accesso con ruoli. Tutto sta sul tuo computer o sul tuo server, e puoi aprire qualsiasi parte e leggerne il codice.",
+  "facts": [
+   "1,19 milioni di righe di codice",
+   "circa 280.000 senza ripetizioni",
+   "uno sviluppatore, meno di un anno",
+   "198 passi prima di ogni build del nucleo"
+  ],
+  "get": "Ottieni Fractera",
+  "code": "Codice su GitHub",
+  "note": "I numeri sul codice vengono dal README del progetto. I passi sono stati contati nel package.json del nucleo il 24 dicembre 2026."
+ },
+ "labels": {
+  "how": "Com’è fatto",
+  "check": "Verifica tu",
+  "take": "Prendilo",
+  "limit": "Limite",
+  "more": "Leggi di più"
+ },
+ "sections": {
+  "microservices": {
+   "kicker": "Fondamenta",
+   "title": "Microservizi per agenti IA: un server separato per ogni soluzione",
+   "gold": "Un sito, un negozio, una ricerca o una memoria girano ciascuno per conto proprio.",
+   "how": "Un microservizio ha la sua cartella, il suo repository, il suo processo, la sua cronologia delle versioni e il suo agente. I servizi si chiamano attraverso interfacce pubblicate e non entrano mai nel codice o nelle tabelle altrui. Se uno cade, un sorvegliante nota l’interfaccia muta e lo riavvia senza modello, mentre gli altri continuano a rispondere.",
+   "check": "Il registro elenca ogni servizio, il suo repository e la sua versione fissata.",
+   "take": "Un modello di servizio pulito: Next.js, accesso, agente e controlli sono già dentro.",
+   "limit": "Accesso, database e file sono comuni. Se il database si ferma, se ne accorgono tutti."
+  },
+  "orchestrator": {
+   "kicker": "Nucleo",
+   "title": "Orchestratore di agenti IA: il nucleo mantiene un solo standard",
+   "gold": "Collega i servizi, e a custodire lo standard è il codice.",
+   "how": "Il nucleo tiene il registro, crea servizi da un modello, installa quelli già pronti e presenta i loro agenti tra loro. Prima di ogni sua build si eseguono 198 passi: controlli, test e preparazione dei file. Un controllo rosso ferma la build e non c’è modo di convincerlo.",
+   "check": "La riga prebuild del package.json: tutti i passi in ordine.",
+   "take": "Il nucleo stesso: registro, pannello, regole e agente principale.",
+   "limit": "Quando il nucleo si riavvia, gli agenti si fermano con lui e poi tornano. I siti continuano a funzionare."
+  },
+  "claude": {
+   "kicker": "Agente",
+   "title": "Un agente Claude Code dentro ogni servizio",
+   "gold": "Ognuno ha la sua conversazione, la sua memoria e le sue istruzioni.",
+   "how": "Le istruzioni di un agente hanno due parti. La prima è uguale per tutti e sigillata: una modifica che aggira il sigillo fa fallire la build. La seconda la scrive l’agente stesso, per il proprio lavoro. Così i servizi affini si capiscono e sviluppano comunque capacità diverse.",
+   "check": "Lo script che confronta il sigillo delle istruzioni.",
+   "take": "Un agente pronto con le sue skill, dentro il modello di servizio.",
+   "limit": "Un agente cambia le proprie istruzioni solo con il tuo accordo, al massimo tre modifiche per revisione."
+  },
+  "zero": {
+   "kicker": "Economia",
+   "title": "Zero token architecture: ciò che si ripete lo esegue il codice",
+   "gold": "Il modello risolve il compito una volta, poi lo ripete un programma.",
+   "how": "Quando un lavoro ritorna, l’agente propone di farne uno script, un’interfaccia o una voce del calendario. Due agenti concordano un’API una volta e da allora i loro servizi si chiamano direttamente. Kelsey Hightower ha chiamato questo approccio zero token architecture.",
+   "check": "La regola con cui l’agente fa la proposta.",
+   "take": "Il modello di un servizio di utilità: interfaccia, chiave e controllo dell’accesso sono già scritti.",
+   "limit": "Uno script nasce dopo il tuo sì. Il nodo non riscrive nulla da solo."
+  },
+  "models": {
+   "kicker": "Modelli",
+   "title": "Quale modello di IA per quale compito",
+   "gold": "Il modello costoso scrive codice, quello economico ti ricorda un appuntamento.",
+   "how": "Il modello segue il lavoro. Opus scrive codice e guida la costruzione, Sonnet scrive testi e conduce i processi di lavoro, Haiku svolge azioni semplici. Voce e traduzione passano per OpenAI con la tua chiave. I vettori li calcola un piccolo modello sul tuo computer, senza chiave.",
+   "check": "La tabella dei modelli per tipo di lavoro, direttamente nel codice.",
+   "take": "Puoi cambiare la regola per il tuo servizio o collegarvi un altro modello.",
+   "limit": "Gli agenti girano solo su Claude, con il tuo abbonamento."
+  },
+  "memory": {
+   "kicker": "Memoria",
+   "title": "Memoria di un agente IA: dal file su disco alla memoria profonda",
+   "gold": "La risposta si cerca dal basso verso l’alto, dal meno caro al più caro.",
+   "how": "In basso c’è il file stesso, sopra una riga del database, un vettore e un grafo. La memoria profonda legge una novità una volta con un modello, la distribuisce in questi strati e poi la ritrova per parole, significato e legami. Una risposta richiede al massimo una chiamata al modello.",
+   "check": "Il contratto della memoria: tre verbi e una sola forma di risposta.",
+   "take": "L’intero servizio di memoria profonda, che conserva frasi, foto, PDF e note vocali.",
+   "limit": "Due risposte misurate hanno richiesto 36 e 42 secondi. La memoria profonda non sa ancora dimenticare su richiesta."
+  },
+  "graph": {
+   "kicker": "Conoscenza",
+   "title": "Grafo di conoscenza e vettori senza un modello linguistico",
+   "gold": "Calcola il tuo processore, non serve alcuna chiave.",
+   "how": "Un modello MiniLM locale crea i vettori: 384 numeri per testo, da 6 a 25 millisecondi per una frase breve. Il grafo usa il motore LightRAG, conserva le entità con i loro legami e risponde per parole chiave. Una chiamata al grafo richiede circa due secondi.",
+   "check": "Il modello, la sua dimensione e le misure nel README dei vettori.",
+   "take": "Il servizio del grafo: il motore è fissato a una versione, le interfacce sono descritte.",
+   "limit": "In un testo libero i legami li traccia un modello linguistico alla prima lettura. Senza di esso il grafo si costruisce da dati già pronti."
+  },
+  "auth": {
+   "kicker": "Accesso",
+   "title": "Accesso e ruoli per app di IA: un solo login, 14 ruoli",
+   "gold": "Un servizio nuovo chiede chi è arrivato e non scrive nulla di suo.",
+   "how": "L’accesso gira come servizio separato. Gli altri gli chiedono chi è arrivato e con quali ruoli. Ci sono 14 ruoli e un ospite, il permesso si imposta pagina per pagina e la serratura è sul server. L’email con password funziona subito; Google e il link via email aspettano le tue chiavi.",
+   "check": "Tutti i ruoli stanno in un solo file.",
+   "take": "Il servizio di accesso: sessioni, ruoli, elenco delle persone e single sign-on per il tuo dominio.",
+   "limit": "Non ci sono recupero della password né secondo fattore, e non è stato fatto alcun audit esterno."
+  },
+  "next": {
+   "kicker": "Motore",
+   "title": "Base Next.js in cui le pagine sono pronte prima della richiesta",
+   "gold": "Il visitatore riceve una pagina finita, il database non interviene.",
+   "how": "Dentro ogni servizio ci sono Next.js 16 e React 19. Le pagine pubbliche si costruiscono in anticipo, e una pagina nuova è una cartella di dati senza nuovo codice. Un controllo rifiuta la build se una sola riga ha reso dinamica una pagina. Le aree private prendono i dati da interfacce che verificano il ruolo.",
+   "check": "Lo script che sorveglia le pagine statiche.",
+   "take": "Un progetto di partenza: percorsi, lingue, ricerca, design e aree private.",
+   "limit": "Nessuno ha misurato il carico, perciò qui non ci sono numeri al riguardo."
+  },
+  "projects": {
+   "kicker": "Attività",
+   "title": "Gestione dei progetti con l’IA per tempo e luogo",
+   "gold": "Una frase diventa un’attività, e l’attività trova il suo posto nella giornata.",
+   "how": "L’agente divide un messaggio in attività, ognuna con i propri passi, il proprio modello e il proprio calendario. Geochron le raccoglie per luogo e ora: calcola la strada, gli orari di un artigiano e ciò che si può abbinare. I conti li fa il codice, il modello capisce soltanto le tue parole.",
+   "check": "Le pagine in funzione: come procedono le attività e com’è una giornata secondo Geochron.",
+   "take": "Entrambi i repository sono aperti, e aggiungi una tua sezione di attività senza build.",
+   "limit": "La strada è calcolata da mappe e orari. Un ingorgo che non conoscono non comparirà nel piano."
+  },
+  "skills": {
+   "kicker": "Skill",
+   "title": "Skill per agenti IA: un catalogo di 3240 verificate",
+   "gold": "L’agente guarda prima chi ha già risolto il problema.",
+   "how": "Abbiamo letto 5330 skill di skills.sh e descritto ciascuna: che cosa fa, che cosa richiede, quale licenza ha. Agli agenti ne vengono proposte 3240. Per un compito la ricerca per significato ne restituisce fino a sette, direttamente sul tuo computer. Se nessuna va bene del tutto, l’agente scrive la propria dal meglio di ciò che ha trovato.",
+   "check": "Il file del catalogo con le schede.",
+   "take": "Un catalogo di skill di design con pagine da vedere.",
+   "limit": "I giudizi li ha dati un modello, quindi non è un audit di sicurezza. Una skill si installa solo con il tuo accordo."
+  },
+  "teams": {
+   "kicker": "Persone",
+   "title": "Spazio di lavoro IA per team: un agente per ogni dipendente",
+   "gold": "Una frase all’agente principale e in pochi minuti il posto è pronto.",
+   "how": "Un dipendente riceve un quartier generale: agente, memoria, bot, progetti con calendario, pagine e ruoli per i propri clienti. È costruito come quello del titolare, così nessuno deve impararlo due volte. Tre quartier generali di questo tipo sono nati in 5-8 minuti ciascuno.",
+   "check": "Le regole con cui l’agente prepara il posto di una persona.",
+   "take": "Un quartier generale nasce dallo stesso modello aperto di qualsiasi servizio.",
+   "limit": "Ognuno ha bisogno del proprio abbonamento a Claude. Il nodo non somma le spese per persona."
+  },
+  "market": {
+   "kicker": "Scambio",
+   "title": "Un marketplace di microservizi per agenti IA",
+   "gold": "La soluzione di un altro sta accanto alle tue e le serve tutte.",
+   "how": "Uno sviluppatore pubblica uno starter e ne fissa il prezzo. Tu leggi che cosa offre e che cosa richiede, e il nucleo lo installa come un servizio in più. Poi il suo agente e il tuo concordano la chiamata, e ogni servizio del nodo può usarlo.",
+   "check": "Il negozio è aperto: prezzo e contenuto si vedono prima dell’acquisto.",
+   "take": "Vale anche al contrario: il tuo microservizio è uno starter che puoi offrire ad altri.",
+   "limit": "Ora è in vendita un solo starter a pagamento, una ricerca web con Exa. Uno gratuito è stato installato fino in fondo; un acquisto a pagamento completo non l’abbiamo ancora visto."
+  },
+  "thousand": {
+   "kicker": "Crescita",
+   "title": "Agenti IA in locale: posto per mille servizi che dormono",
+   "gold": "Il posto è occupato, la memoria è libera.",
+   "how": "Ai servizi sono riservati circa mille posti. Un agente chiuso non occupa memoria e non consuma token; lo sveglia un messaggio, un compito dal nucleo o il suo calendario. Quando la memoria scarseggia, il nodo propone di far dormire anche i siti. Un sito addormentato si è svegliato a una chiamata in 2,9 secondi.",
+   "check": "Il file che assegna i posti ai servizi.",
+   "take": "Ogni posto libero può ospitare un tuo servizio, creato dal modello.",
+   "limit": "Nessuno ne ha fatti girare mille insieme. Quanti lavorano contemporaneamente lo decide la memoria del computer. Il tempo di risveglio è stato misurato una volta sola."
+  },
+  "vps": {
+   "kicker": "Casa",
+   "title": "Server in casa o VPS per agenti IA",
+   "gold": "Puoi cominciare a casa e avviare un server dal pannello.",
+   "how": "A casa bastano 8 GB di memoria, e verso internet guarda un tunnel Cloudflare, quindi non apri porte. Un server lavora giorno e notte. Il pannello lo avvia da un indirizzo e una password: sette passi senza modello, un nodo nuovo dalla tua copia del codice, i certificati.",
+   "check": "Gli script che installano un server.",
+   "take": "La tua copia del codice resta tua, e da essa partono sia il nodo di casa sia il server.",
+   "limit": "I dati non passano da soli dal computer al server: sono due nodi separati."
+  },
+  "security": {
+   "kicker": "Protezione",
+   "title": "Sicurezza degli agenti IA: un muro e l’ultima parola alla persona",
+   "gold": "Il muro lo mette alla prova uno script che cerca di sfondarlo.",
+   "how": "Su un server ogni tuo servizio gira come un utente Linux a sé. I file degli altri servizi, le chiavi del nodo e i processi altrui gli sono chiusi. In ogni archivio ha la propria chiave e il proprio spazio. Una build, una pubblicazione, un acquisto e qualsiasi segreto aspettano il tuo sì esplicito.",
+   "check": "Uno script di attacchi dall’interno di un servizio: a ciascuno si risponde HOLDS o HOLE.",
+   "take": "Il muro intero: lo script che avvia i servizi con utenti propri.",
+   "limit": "Non è una macchina virtuale, processore e memoria sono condivisi. Su un computer di casa questo muro non c’è."
+  }
+ },
+ "limits": {
+  "title": "I limiti reali dell’architettura",
+  "gold": "Quello che avresti chiesto comunque.",
+  "items": [
+   [
+    "Il modello pensa altrove",
+    "Gli agenti girano su Claude; senza internet e senza abbonamento tacciono. Siti e dati restano al loro posto."
+   ],
+   [
+    "Il carico non è stato misurato",
+    "Le pagine sono pronte in anticipo, e questo fa ben sperare, ma non promettiamo un numero di visitatori."
+   ],
+   [
+    "La cache veloce è spenta",
+    "Il posto per Redis c’è, Redis non è ancora collegato."
+   ],
+   [
+    "La rete tra nodi è in costruzione",
+    "Dentro un nodo gli agenti si trovano già. Gli accordi tra nodi diversi devono ancora arrivare."
+   ],
+   [
+    "Non c’è stato alcun audit",
+    "Il codice è aperto, può esaminarlo chiunque goda della tua fiducia."
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Domande sull’architettura",
+  "gold": "Risposte brevi, con il punto in cui guardare.",
+  "items": [
+   [
+    "È un involucro attorno a ChatGPT?",
+    "No, ChatGPT non c’entra. Dentro gli agenti lavora un modello Claude; attorno ci sono il nucleo, il registro, il database, i vettori, il grafo, l’accesso con ruoli e circa 280.000 righe di codice senza ripetizioni."
+   ],
+   [
+    "Che cosa esce dal mio computer?",
+    "Ad Anthropic vanno la conversazione con l’agente e ciò che serve al modello per il compito. A OpenAI vanno le note vocali e le traduzioni, con la tua chiave. Telegram trasporta i messaggi. Database, file, vettori e grafo stanno sul tuo disco."
+   ],
+   [
+    "Che cosa succede se Fractera scompare?",
+    "Un nodo installato continua a lavorare: hai il codice e la licenza è MIT. Si fermano gli aggiornamenti, le nuove installazioni e il negozio degli starter."
+   ],
+   [
+    "Mi serve una chiave API?",
+    "Per gli agenti no, girano con l’abbonamento a Claude. Una chiave OpenAI serve solo per la voce, la traduzione e la lettura della memoria."
+   ],
+   [
+    "Posso prendere una parte senza il resto?",
+    "Sì. Accesso, database, memoria, grafo e vettori stanno in repository separati con licenza MIT. Sono scritti per un nodo, quindi in un altro progetto dovrai dare tu indirizzi e chiavi."
+   ],
+   [
+    "Può funzionare senza Telegram?",
+    "Sì, gli agenti rispondono anche nel pannello, in un browser. Senza Telegram perdi il telefono, le note vocali e le schede con i pulsanti."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Prendi l’architettura intera o a parti",
+  "text": "Il codice è aperto. Installa un nodo per te, oppure comincia da uno starter e fanne qualcosa di tuo.",
+  "get": "Ottieni Fractera",
+  "code": "Codice su GitHub"
+ }
+}

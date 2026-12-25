@@ -1,0 +1,24 @@
+/* written by build.mjs from design-tokens.json */
+:root{
+  --color-cinnabar:#C42F17;--color-ink:#14171C;--color-orpiment:#F4B812;--color-azurite:#16729E;--color-madder:#E88396;--color-slate:#4C5966;--color-malachite:#0B7350;--color-chalk:#F2EDE0;--color-umber:#6E4226;--color-ultramarine:#1F36B0;--color-booth:#CFD3D4;--color-booth-night:#23292E;--color-steel:#AEB5BA;--color-steel-dark:#6B747B;
+  --font-display:"Saira","Arial Black",system-ui,sans-serif;--font-text:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-width-wide:125%;--font-width-label:100%;
+  --size-13:13px;--size-15:15px;--size-18:18px;--size-22:22px;--size-28:28px;--size-35:35px;--size-44:44px;--size-55:55px;--size-69:69px;--size-86:86px;--size-107:107px;
+  --space-4:4px;--space-8:8px;--space-16:16px;--space-24:24px;--space-40:40px;--space-64:64px;--space-104:104px;
+  --radius-chip:6px;--radius-round:999px;
+  --part-button:56px;--part-touch:44px;--part-rivet:44px;--part-slide:38px;
+  --line-hair:1px;--line-edge:6px;--line-focus:3px;
+  --time-open:900ms;--time-slide:180ms;
+  --scene-card:var(--color-chalk);--scene-text:var(--color-ink);--scene-waiting:var(--color-orpiment);--scene-agreed:var(--color-malachite);--scene-padding:var(--space-24);--scene-corner:var(--radius-chip)
+}
+.on-cinnabar{--bg:var(--color-cinnabar);--fg:var(--color-chalk)}
+.on-ink{--bg:var(--color-ink);--fg:var(--color-chalk)}
+.on-orpiment{--bg:var(--color-orpiment);--fg:var(--color-ink)}
+.on-azurite{--bg:var(--color-azurite);--fg:var(--color-chalk)}
+.on-madder{--bg:var(--color-madder);--fg:var(--color-ink)}
+.on-slate{--bg:var(--color-slate);--fg:var(--color-chalk)}
+.on-malachite{--bg:var(--color-malachite);--fg:var(--color-chalk)}
+.on-chalk{--bg:var(--color-chalk);--fg:var(--color-ink)}
+.on-umber{--bg:var(--color-umber);--fg:var(--color-chalk)}
+.on-ultramarine{--bg:var(--color-ultramarine);--fg:var(--color-chalk)}
+.on-booth{--bg:var(--color-booth);--fg:var(--color-ink)}
+.on-booth-night{--bg:var(--color-booth-night);--fg:var(--color-chalk)}

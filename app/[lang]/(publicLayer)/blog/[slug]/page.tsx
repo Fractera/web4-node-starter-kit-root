@@ -12,6 +12,14 @@ function headingOf(body: readonly unknown[], widget: string): string | undefined
   return list.slice(0, Math.max(at, 0)).findLast((b) => b.kind === 'text-h2')?.text
 }
 
+/** What a search engine and a messenger show: whole sentences while they fit in 180 characters (a post's own description runs to 459). */
+function brief(text: string): string {
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text]
+  let out = sentences[0]
+  for (const s of sentences.slice(1)) { if ((out + s).trim().length > 180) break; out += s }
+  return out.trim()
+}
+
 function postRoute(post: Post) {
   return createContentPost({
     format: 'blog',
@@ -22,7 +30,7 @@ function postRoute(post: Post) {
       return {
         title: w.title,
         subtitle: w.subtitle,
-        description: w.description,
+        description: brief(w.description),
         keywords: w.keywords,
         tags: post.meta.tags,
         date: post.meta.date,

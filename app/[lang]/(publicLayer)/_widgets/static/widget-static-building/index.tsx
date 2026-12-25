@@ -1,6 +1,6 @@
 // @local — the page «Building», /<lang>/ai-agents-for-websites-and-apps (Roma to the core, Telegram 2079, 2026-12-25): what an owner of a business gets when agents build
 // the site and the apps. The look and the tone of the page «Architecture»: its bands, type, buttons and rows are taken from there and from the home. The first screen is a
-// still picture, two phones with one product: the coffee shop's site and its Telegram Mini App. Whole without JavaScript.
+// still picture, two phones with one product, a drawing callout over each as on the home (Roma, 2117). Whole without JavaScript.
 import { pictureAlt } from "@/lib/picture-alt"
 import "@fontsource-variable/geologica/wght.css"
 import Image, { type StaticImageData } from "next/image"
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils"
 import { Buttons } from "../widget-static-architecture"
 import a from "../widget-static-architecture/architecture.module.css"
 import { REPO } from "../widget-static-architecture/parts"
+import { AppsCallout } from "../widget-static-fractera-home/apps-callout.client"
 import duo from "../widget-static-fractera-home/apps-duo.module.css"
 import home from "../widget-static-fractera-home/home.module.css"
 import { RealPhone } from "../widget-static-fractera-home/real-phone"
@@ -60,8 +61,9 @@ function First({ lang, w }: { lang: string; w: BuildWords["hero"] }) {
           <div data-block="bd022" className={cn(duo.duo, s.duo)}>
             <RealPhone side="l" glass="#fbf1e8" className={cn(duo.stage, duo.left)}><Screen src={ru ? siteRu : siteEn} alt={pictureAlt(w.h1, w.site)} /></RealPhone>
             <RealPhone side="r" glass="#efeff4" className={cn(duo.stage, duo.right)}><Screen src={ru ? appRu : appEn} alt={pictureAlt(w.h1, w.app)} /></RealPhone>
+            <AppsCallout text={w.left} side="l" delay={0.3} className={cn(duo.calloutL, s.call)} />
+            <AppsCallout text={w.right} side="r" delay={1.5} className={cn(duo.calloutR, s.call)} />
           </div>
-          <ul data-block="bd023" className={s.names}><li data-block="bd024">{w.site}</li><li data-block="bd025">{w.app}</li></ul>
           <p data-block="bd026" className={cn(s.caption, home.center)}>{w.note}</p>
         </div>
       </div>

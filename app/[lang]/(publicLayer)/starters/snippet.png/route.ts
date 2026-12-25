@@ -9,5 +9,5 @@ export function generateStaticParams() {
 }
 export async function GET(_req: Request, ctx: { params: Promise<{ lang: string }> }) {
   const w = hubWords(snippetLang((await ctx.params).lang))
-  return snippetResponse(w.title, w.description)
+  return snippetResponse(w.title, w.description, '/starters/core.jpg')
 }

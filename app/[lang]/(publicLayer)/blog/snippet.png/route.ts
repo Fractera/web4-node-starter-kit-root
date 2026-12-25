@@ -13,5 +13,5 @@ export async function GET(_req: Request, ctx: { params: Promise<{ lang: string }
   const page = branchRoot('(publicLayer)', 'blog')
   const site = brand().name
   const w = page ? wordsIn(page, lang) : null
-  return snippetResponse(fillSite(w?.title, site) || site, fillSite(w?.description, site))
+  return snippetResponse(fillSite(w?.title, site) || site, fillSite(w?.description, site), '/architecture/main/zero-token-architecture.webp')
 }

@@ -13,5 +13,5 @@ export async function GET(_req: Request, ctx: { params: Promise<{ lang: string; 
   const page = branchChild(['(publicLayer)', 'ai-workspace-architect'], slug)
   if (!page) return new Response('Not found', { status: 404 })
   const w = wordsIn(page, lang), site = brand().name
-  return snippetResponse(fillSite(w.title, site), fillSite(w.description, site))
+  return snippetResponse(fillSite(w.title, site), fillSite(w.description, site), `/architecture/main/${slug}.webp`)
 }

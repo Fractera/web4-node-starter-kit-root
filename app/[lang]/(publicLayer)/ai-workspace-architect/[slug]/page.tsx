@@ -7,6 +7,7 @@ import { architectureWords } from '../../_widgets/static/widget-static-next-page
 import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
 import { REPO } from '../../_widgets/static/widget-static-architecture/parts'
 import s from '../_components/document.module.css'
+import { snippetPath } from '@/lib/snippet/page-snippet'
 
 // The nested pages of the architecture (root 1-69; Roma to the core, Telegram 1753, 1771, 1795, 2026-12-24): one route for every folder ../_pages/<slug>/, a document each,
 // in one look (../_components/document.module.css). /<lang>/ai-workspace-architect itself is a child of the public branch ([slug]); its button «Read more» appears
@@ -17,7 +18,7 @@ function build(page: TreePage) {
   const subPath = `/${ARCHITECTURE}/${page.slug}`, all = branchChildren(...BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png` },
+    meta: { subPath, ogImage: snippetPath(subPath) },
     slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={REPO} />, beforeBack: <StartActions lang={lang} repo={REPO} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     chrome: (lang, c) => ({

@@ -4,6 +4,7 @@ import { buildAlternates, urlFor } from '@/lib/seo/alternates'
 import { alternatesLanguages, isIndexable } from '@/lib/seo/translation-state'
 import { brand } from '@/lib/brand'
 import { branchRoot, wordsIn } from '@/lib/page-tree'
+import { snippetPath } from '@/lib/snippet/page-snippet'
 import { PageHeader } from '@/components/content-page/page-header.server'
 import { PageShell } from '@/components/content-page/page-shell'
 import { BlogList } from './_widgets/static/widget-static-blog-list'
@@ -20,13 +21,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params
   const page = branchRoot(...BLOG)
   if (!page) return {}
-  const w = wordsIn(page, lang)
+  const w = wordsIn(page, lang), image = snippetPath('/blog').replace('{lang}', lang)
   return {
     title: w.title,
     description: w.description,
     alternates: buildAlternates(lang, '/blog', alternatesLanguages(lang, page)),
     robots: { index: isIndexable(lang, page), follow: true },
-    openGraph: { title: w.title, description: w.description, siteName: brand().name, locale: lang, url: urlFor(lang, '/blog') },
+    openGraph: { title: w.title, description: w.description, siteName: brand().name, locale: lang, url: urlFor(lang, '/blog'), images: [{ url: image, width: 1200, height: 630, alt: w.title }] },
+    twitter: { card: 'summary_large_image', title: w.title, description: w.description, images: [image] },
   }
 }
 

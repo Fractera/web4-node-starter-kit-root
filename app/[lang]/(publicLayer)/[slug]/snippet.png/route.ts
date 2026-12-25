@@ -3,6 +3,7 @@ import { brand } from '@/lib/brand'
 import { fillSite, snippetLang, snippetResponse } from '@/lib/snippet/page-snippet'
 
 // Сниппет любого ребёнка публичной ветки (шаг узла 458-3): рисуется при первом запросе, 5 минут готовый — как сама страница.
+// Projects and Geochron carry the drawing of their starter (Roma to the core, 2120); a page of the law has none and keeps the bare card.
 export const revalidate = 300
 export const dynamicParams = true
 export function generateStaticParams() {
@@ -14,5 +15,5 @@ export async function GET(_req: Request, ctx: { params: Promise<{ lang: string; 
   if (!page) return new Response('Not found', { status: 404 })
   const w = wordsIn(page, lang)
   const site = brand().name
-  return snippetResponse(fillSite(w.title, site), fillSite(w.description, site))
+  return snippetResponse(fillSite(w.title, site), fillSite(w.description, site), `/starters/${slug}.jpg`)
 }

@@ -15,6 +15,7 @@ import { hubWords } from '../../_widgets/static/widget-static-starters/words'
 import paper from '../../ai-workspace-architect/_components/document.module.css'
 import s from '../_components/starter-doc.module.css'
 import { startersWords } from './words'
+import { snippetPath } from '@/lib/snippet/page-snippet'
 
 // THE PAGE OF ONE STARTER, /<lang>/starters/<slug> (Roma to the core, Telegram 1977, 1987, 2026-12-24): a folder of words starters/_pages/<slug>/, the look of the documents of the
 // architecture, its chip as the one picture. The address has the shape of a section of the store, so `[section]/page.tsx` asks here first; no section of the store carries such a slug.
@@ -41,7 +42,7 @@ function build(page: TreePage) {
   const name = PARTS.find((p) => p.slug === page.slug)?.repo, repo = name ? GIT + name : REPO
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png`, sourceCode: { id: `Fractera/${name}`, codeRepository: repo, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } },
+    meta: { subPath, ogImage: snippetPath(subPath), sourceCode: { id: `Fractera/${name}`, codeRepository: repo, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } },
     slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={repo} />, beforeBack: <StartActions lang={lang} repo={repo} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     hero: (lang) => <Cover slug={page.slug} lang={lang} title={wordsIn(page, lang).title} />,

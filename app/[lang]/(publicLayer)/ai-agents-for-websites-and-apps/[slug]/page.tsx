@@ -9,6 +9,7 @@ import { REPO } from '../../_widgets/static/widget-static-architecture/parts'
 import { Soon } from '../../_widgets/static/widget-static-building'
 import { PARTS } from '../../_widgets/static/widget-static-building/parts'
 import s from '../../ai-workspace-architect/_components/document.module.css'
+import { snippetPath } from '@/lib/snippet/page-snippet'
 
 // The documents of the page «Building» (Roma to the core, Telegram 2079, 2026-12-25): one route for every folder ../_pages/<slug>/, in the look of the documents of the
 // architecture. The button «Read more» appears under a part by itself once the folder of that part stands here; a thing still to come says so at the foot.
@@ -18,7 +19,7 @@ function build(page: TreePage) {
   const subPath = `/${BUILDING}/${page.slug}`, all = branchChildren(...BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1], soon = PARTS.some((p) => p.slug === page.slug && p.soon)
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: `/{lang}${subPath}/snippet.png` },
+    meta: { subPath, ogImage: snippetPath(subPath) },
     slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={REPO} />, beforeBack: <>{soon ? <Soon lang={lang} paper /> : null}<StartActions lang={lang} repo={REPO} foot /></> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     chrome: (lang, c) => ({

@@ -3,8 +3,6 @@
 .halves { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 4.5rem 4rem; }
 .caption { margin: 1.5rem 0 0; max-width: min(34rem, var(--app-w)); font-size: 0.8125rem; line-height: 1.5; color: #dcd8f3; opacity: 0.8; }
 .phones { min-width: 0; }
-.phones .duo { padding-top: 1rem; }
-.names { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem auto 0; max-width: 34rem; padding: 0; list-style: none; text-align: center; font-size: 1rem; font-weight: 650; color: #ffd9a4; }
 
 /* the two rows under «How it works», and the thing that is still to come */
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin-top: 1.75rem; }
@@ -16,3 +14,5 @@
   .first { background: var(--violet-b, #1b1150); }
   .halves { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3.5rem 3rem; }
 }
+/* the phones are 10rem wide here and stand lower: the dot of a callout must still touch the bezel */
+@media (max-width: 23rem) { .phones .call { height: calc(5rem + 38px); } }

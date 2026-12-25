@@ -6,6 +6,7 @@ import { branchChild, branchChildren, wordsIn, type TreePage } from '@/lib/page-
 import { nextWords } from '../../_widgets/static/widget-static-next-pages/words'
 import { ShowcaseAddSkill } from '../_components/showcase-add-skill.server'
 import { ShowcaseCtaEnd, ShowcaseCtaTop } from '../_components/showcase-cta.server'
+import { snippetPath } from '@/lib/snippet/page-snippet'
 
 // The nested pages of Design (root 1-63; Roma to the core, Telegram 1732, 2026-12-24): one route for every folder ../_pages/<slug>/, copied one to one from
 // design.fractera.ai by the core's script (data/main-agent/pages-port/port.mjs design). /<lang>/design itself is a child of the public branch ([slug]).
@@ -17,7 +18,7 @@ function build(page: TreePage) {
   const subPath = `/design/${page.slug}`, all = branchChildren(...BRANCH), after = all[(all.findIndex((p) => p.slug === page.slug) + 1) % all.length]
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: page.meta.ogImage ?? `/{lang}${subPath}/snippet.png`, heroImage: page.meta.heroImage, heroAlt: page.meta.heroAlt, sourceCode: page.meta.sourceCode },
+    meta: { subPath, ogImage: page.meta.ogImage ?? snippetPath(subPath), heroImage: page.meta.heroImage, heroAlt: page.meta.heroAlt, sourceCode: page.meta.sourceCode },
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     chrome: (lang, c) => ({
       breadcrumbs: [{ label: nextWords(lang).cards.design.name, href: `/${lang}/design` }, { label: c.title }],

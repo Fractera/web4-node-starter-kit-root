@@ -1,0 +1,157 @@
+{
+  "title": "Website Split Testing: From Design Variants to a Choice",
+  "description": "Website split testing on Fractera: compare up to five design variants, show two of them to visitors, count enquiries and keep your place in search.",
+  "keywords": "website split testing, A/B test website design, Claude Code design skills, page variants, design tokens",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A design is chosen in two stages. First you compare finished pages yourself, then visitors test the two best variants. The first stage is built into the design studio, and the agent builds the second one for your site.",
+      "bid": "r0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. Visitors split into two streams, and the database counts the enquiries of each variant.",
+      "alt": "Fractera | Website Split Testing: From Design Variants to a Choice",
+      "src": "/building/website-split-testing-1.webp",
+      "bid": "r0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Stage one: compare up to five variants",
+      "bid": "r0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [catalogue of design skills](/en/design) holds more than a hundred entries. A skill gives the agent an approach to typography, grid, colour and composition. You mark up to five, and the agent builds a test page with each. Your working site does not change meanwhile.",
+      "bid": "r0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The variants open on a phone and on a computer. The winner takes a place in the next round, so a new design is always compared with the best of the earlier ones.",
+      "bid": "r0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The approved design becomes data",
+      "bid": "r0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "The colours, fonts, spacing and corners of the chosen variant are written into tokens. Pages take their values from there, so one edit changes the whole site.",
+      "bid": "r0006"
+    },
+    {
+      "kind": "text-code",
+      "text": "colour of the main button  → one token\nfont of the headings       → one token\ncorners of the cards       → one token",
+      "bid": "r0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Stage two: a split test with visitors",
+      "bid": "r0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The architecture already suits it: public pages are built in advance, and the site has a database.",
+      "bid": "r0009"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Both variants are built before the launch and open equally fast.",
+        "A visitor falls into one of the groups and sees the same variant on the next visit.",
+        "The action you need, such as a sent enquiry, is written to the database with the number of the variant.",
+        "When the test ends the winner stays and the other variant is removed."
+      ],
+      "bid": "r0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Count one action, chosen before the start. With ten measures one of them will grow by chance.",
+      "bid": "r0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How many visitors it takes",
+      "bid": "r0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Suppose 3% of visitors leave an enquiry and you want to notice a rise to 4%. Under the usual statistical assumptions (a significance level of 5% and a power of 80%) you need about 5,300 visitors for each variant. For a difference between 3% and 6% about 750 are enough.",
+      "bid": "r0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "If the site does not get that many people, the first stage and a talk with customers will tell you more.",
+      "bid": "r0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How to keep your place in search",
+      "bid": "r0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "[Google describes the rules](https://developers.google.com/search/docs/crawling-indexing/website-testing) for such tests: a search robot is shown the same as people, variants point to the main page with rel=\"canonical\", a redirect to a variant is temporary (302), and the test runs no longer than necessary. The agent puts these rules into the implementation.",
+      "bid": "r0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "r0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The panel has no button that starts a split test. It is a task for the [agent of your site](/en/ai-agents-for-websites-and-apps/ai-coding-agent-for-each-project).",
+        "Every test page spends your Claude subscription.",
+        "A test answers which variant is better. It does not explain the reason."
+      ],
+      "bid": "r0018"
+    },
+    {
+      "kind": "text-p",
+      "text": "The site itself is made the way the [AI website builder](/en) works: you describe the task, and the agent shows the result before it is published.",
+      "bid": "r0019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "r0020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The product quiz](/en/ai-agents-for-websites-and-apps/ai-product-requirements). A tree of decisions instead of a long brief.",
+        "[Website architecture with roles](/en/ai-agents-for-websites-and-apps/high-traffic-website-architecture). Finished pages and closed accounts.",
+        "[How to release a product in versions](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai). An example with four versions."
+      ],
+      "bid": "r0021"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I compare a price or a text instead of a design?",
+          "a": "Yes, the mechanism is the same: two variants, one action, one log in the database. Test one change at a time."
+        },
+        {
+          "q": "Will the test slow the site down?",
+          "a": "There is no reason for it: both variants are built in advance, and the group is chosen before the page is sent. The agent can measure it on your site as a separate task."
+        },
+        {
+          "q": "Do I need an outside analytics service?",
+          "a": "Not for counting enquiries by variant, your own database is enough. Google Analytics is connected separately when you need the sources of traffic."
+        }
+      ],
+      "bid": "r0022"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "r0023"
+    }
+  ]
+}

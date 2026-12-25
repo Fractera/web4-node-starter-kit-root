@@ -1,0 +1,172 @@
+{
+  "title": "AI Coding Agent for Each Project: Why Cost Stays Flat",
+  "description": "A separate Claude Code agent for every product: its own context window, repository and memory. Why the number of projects does not change a price.",
+  "keywords": "AI coding agent for each project, Claude Code, context window, development cost, multiple projects",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "When one agent runs all the projects, every new one makes its reading longer and raises the risk of touching someone else's code. In Fractera every product has its own Claude Code agent.",
+      "bid": "y0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. One agent for everything, and a separate agent for every product.",
+      "alt": "Fractera | AI Coding Agent for Each Project: Why Cost Stays Flat",
+      "src": "/building/ai-coding-agent-for-each-project-1.webp",
+      "bid": "y0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What belongs to the agent",
+      "bid": "y0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "What",
+        "Where it is",
+        "Who sees it"
+      ],
+      "rows": [
+        [
+          "Repository and history",
+          "In the folder of the product",
+          "This agent and you"
+        ],
+        [
+          "Instructions and skills",
+          "In the repository of the product",
+          "This agent and you"
+        ],
+        [
+          "Memory of decisions",
+          "In the space of the product",
+          "This agent and you"
+        ],
+        [
+          "Context window",
+          "In its own conversation",
+          "This agent only"
+        ]
+      ],
+      "bid": "y0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The code of the products next to it is closed to the agent. It cannot mend another product's order form by accident, and it spends no tokens on reading it.",
+      "bid": "y0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why the cost stays the same",
+      "bid": "y0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "The price of a change consists of what was read and what was written. Only one product has to be read, so the fifth and the tenth project beside it do not affect the sum. Spending grows only for the projects you really work on.",
+      "bid": "y0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "A closed agent takes no memory and spends no tokens. Your message, a task or an entry in the calendar wakes it.",
+      "bid": "y0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How products exchange data",
+      "bid": "y0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The shop needs a delivery status, and delivery needs the address from the order. The agents of the two products agree on a contract once: the address of the call, the fields, the errors. After that the services call each other directly, without a model and without tokens. The document about [microservices](/en/ai-workspace-architect/microservices-for-ai-agents) describes how it works.",
+      "bid": "y0009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How the agent remembers the product",
+      "bid": "y0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every task goes step by step, and its result is written down with the number of the commit. When a conversation grows long, the agent records the state and starts a new one from the same place. So a project you return to in half a year does not have to be explained again.",
+      "bid": "y0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who watches the quality",
+      "bid": "y0012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Automatic checks run before a build: types, links, accessibility, translations.",
+        "A new version is published after your consent.",
+        "The main agent coordinates the others and accepts the work it assigned."
+      ],
+      "bid": "y0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "The document [Claude Code inside every service](/en/ai-workspace-architect/claude-code-agents) tells more about the agents themselves.",
+      "bid": "y0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "y0015"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The agents share the limit of your Claude subscription. When several work at once, it is spent faster.",
+        "The memory of your computer decides how many products are open at the same time.",
+        "A large product takes longer to read over time. It is worth [releasing it in versions](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai) and moving independent parts into separate services."
+      ],
+      "bid": "y0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can talk to an agent [in Telegram](/en): a product can have a bot of its own.",
+      "bid": "y0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "y0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Versions instead of one big launch](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai). What happens after the test.",
+        "[Finished components instead of work from zero](/en/ai-agents-for-websites-and-apps/app-development-cost). Sign-in, database, files and payments.",
+        "[Telegram Mini App for a business](/en/ai-agents-for-websites-and-apps/telegram-mini-app-for-business). A shared database and payment."
+      ],
+      "bid": "y0019"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I need a separate subscription for every project?",
+          "a": "No, your projects work on one subscription. Another person needs a subscription of their own when they run their own HQ."
+        },
+        {
+          "q": "Can two agents share one task?",
+          "a": "Yes, if it divides by product: each does its part, and the main agent compares the result."
+        },
+        {
+          "q": "What happens if an agent makes a mistake?",
+          "a": "The mistake stays inside one product. The previous version is kept, and you can return to it."
+        }
+      ],
+      "bid": "y0020"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "y0021"
+    }
+  ]
+}

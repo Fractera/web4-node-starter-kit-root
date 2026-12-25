@@ -30,6 +30,8 @@ const ARCHITECTURE: Record<string, { link: string; name: string }> = {
   tr: { link: "Yapay zekâ ajanlarının mimarisi, parça parça", name: "Mimari" },
   zh: { link: "逐层了解 AI 智能体架构", name: "架构" },
 }
+/** The page «Building» in the trail of its documents (Roma to the core, 2079). */
+export const buildingWords = (lang: string) => ({ name: lang === "ru" ? "Строительство" : "Building" })
 export const architectureWords = (lang: string) => ARCHITECTURE[lang] ?? ARCHITECTURE.en
 
 /** The line to the page of the starters (Roma to the core, 2004, 2005, 2026-12-24). */
@@ -49,9 +51,9 @@ export const startersLine = (lang: string) => STARTERS[lang] ?? STARTERS.en
 export const linkWords = (lang: string): Links => LINKS[lang] ?? LINKS.en
 
 type Card = { name: string; title: string; text: string }
-export type NextCard = OwnPage | "start" | "architecture" | "starters"
+export type NextCard = OwnPage | "start" | "building" | "architecture" | "starters"
 /** The cards in the order of the page; the page itself is left out. */
-export const NEXT_CARDS: readonly NextCard[] = ["start", "projects", "geochron", "design", "architecture", "starters"]
+export const NEXT_CARDS: readonly NextCard[] = ["start", "building", "projects", "geochron", "design", "architecture", "starters"]
 type Next = { title: string; sub: string; home: string; cards: Record<NextCard, Card> }
 
 const NEXT: Record<"en" | "ru", Next> = {
@@ -59,6 +61,7 @@ const NEXT: Record<"en" | "ru", Next> = {
     title: "What to see next", sub: "One system, told from several sides.", home: "Fractera",
     cards: {
       start: { name: "Start", title: "A proactive AI agent in Telegram", text: "What Fractera is and how to get it free." },
+      building: { name: "Building", title: "AI agents for websites and apps", text: "What is ready before you begin, how a product is planned and released in versions." },
       projects: { name: "Projects", title: "How the agent runs your projects", text: "One phrase becomes several matters, and each is carried to the end." },
       geochron: { name: "Geochron", title: "AI day planner that counts the travel time", text: "Matters, places and people come together in one plan of the day." },
       design: { name: "Design", title: "Design skills for Claude Code", text: "Look through ready styles and choose one for your own site." },
@@ -70,6 +73,7 @@ const NEXT: Record<"en" | "ru", Next> = {
     title: "Что посмотреть дальше", sub: "Одна система с разных сторон.", home: "Fractera",
     cards: {
       start: { name: "Старт", title: "Проактивный ИИ-агент в Telegram", text: "Что такое Fractera и как получить её бесплатно." },
+      building: { name: "Строительство", title: "ИИ-агенты для сайтов и приложений", text: "Что готово до начала, как проектируют продукт и выпускают его по версиям." },
       projects: { name: "Проекты", title: "Как агент ведёт ваши проекты", text: "Одна фраза превращается в несколько дел, и каждое доводится до конца." },
       geochron: { name: "Геохрон", title: "ИИ-планировщик дня, который считает дорогу", text: "Дела, места и люди сходятся в одном плане дня." },
       design: { name: "Дизайн", title: "Навыки дизайна для Claude Code", text: "Полистайте готовые стили и выберите один для своего сайта." },

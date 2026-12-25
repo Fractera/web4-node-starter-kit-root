@@ -1,0 +1,168 @@
+{
+  "title": "Reverse Engineering a Website: Value and Legal Limits",
+  "description": "Reverse engineering a website is built into Fractera: what the agent studies, what it records, which rules it checks first and what EU and US law says.",
+  "keywords": "reverse engineering a website, competitor analysis, product study, copyright on functions, AI agent",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The market has already tested how a cart, a booking or a customer account should work. Reverse engineering lets you study that behaviour and use the knowledge in a product of your own.",
+      "bid": "u0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The road of a study: the site's rules, observation, records, the tree of your product.",
+      "alt": "Fractera | Reverse Engineering a Website: Value and Legal Limits",
+      "src": "/building/reverse-engineering-a-website-1.webp",
+      "bid": "u0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is studied and what is left alone",
+      "bid": "u0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Taken",
+        "Left to the owner"
+      ],
+      "rows": [
+        [
+          "Screens and the transitions between them",
+          "Code"
+        ],
+        [
+          "States: empty, loading, error, refusal",
+          "Texts, photographs, illustrations"
+        ],
+        [
+          "Rules: what can be cancelled, what is required",
+          "Name, logo, brand style"
+        ],
+        [
+          "The order of a user's actions",
+          "The database and its content"
+        ]
+      ],
+      "bid": "u0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The technical design of the other product is not copied either. Yours stands on [an architecture of its own](/en/ai-workspace-architect) with static pages and finished services.",
+      "bid": "u0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a study goes",
+      "bid": "u0005"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The agent reads robots.txt and the terms of use. A ban stops automated study.",
+        "The site opens in a separate browser. Actions that write anything on someone else's server are blocked: forms are not submitted.",
+        "The open source tool REA saves records: the structure of screens, transitions, states.",
+        "Every conclusion points to a record. What cannot be seen from outside, such as the order of a list, is marked as unknown.",
+        "You go through the behaviour it found in the [product quiz](/en/ai-agents-for-websites-and-apps/ai-product-requirements) and decide which of it you need."
+      ],
+      "bid": "u0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Inner pages are studied only in a test account that you created and confirmed, and only if the rules of the site allow it.",
+      "bid": "u0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "If a site forbids automated access",
+      "bid": "u0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two ways remain. You walk through the scenario yourself and send screenshots, and the agent studies those. Or you name similar products whose rules allow a study.",
+      "bid": "u0009"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the law says",
+      "bid": "u0010"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**European Union.** [Directive 2009/24/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009L0024) protects the code of a program but not the ideas and principles behind it (Article 1). A lawful user may observe and study how the program works (Article 5).",
+        "**Court of Justice of the EU.** In [SAS Institute, C-406/10](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62010CJ0406), the court held that the functionality of a program is not a form of its expression and as such is not protected by copyright in programs.",
+        "**United States.** [Section 102(b) of Title 17](https://www.law.cornell.edu/uscode/text/17/102) excludes ideas, processes and methods of operation from protection."
+      ],
+      "bid": "u0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "Copyright in code, texts and graphics applies in full. Patents, trade marks, trade secrets and the contract you accepted when you registered apply separately. Rules in other countries may differ.",
+      "bid": "u0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "This document does not replace legal advice. If your product is close to another one, or the other one is protected by a patent, have a specialist check the decision before the launch.",
+      "bid": "u0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "u0014"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A study shows behaviour. Server logic, protection from fake activity and the economics of a product cannot be seen from outside.",
+        "It spends your Claude subscription and takes up to 1 GB of the computer's memory, so it starts only when you ask for it.",
+        "Similarity in the details of the design remains a risk. You choose a design of your own by [comparing variants](/en/ai-agents-for-websites-and-apps/website-split-testing)."
+      ],
+      "bid": "u0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "A study begins with a message to the [agent in Telegram](/en): send the address and say what exactly you want to understand.",
+      "bid": "u0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "u0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Planning with the agent](/en/ai-agents-for-websites-and-apps/ai-product-requirements). Who makes which decisions.",
+        "[Choosing a design by enquiries](/en/ai-agents-for-websites-and-apps/website-split-testing). Two stages of comparison.",
+        "[An MVP with an AI agent](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai). Planned whole, released in parts."
+      ],
+      "bid": "u0018"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Will I get an exact copy of the site?",
+          "a": "No, and that is deliberate. You get a product with its own logic, design and texts that takes the experience of the market into account."
+        },
+        {
+          "q": "Can a mobile app be studied?",
+          "a": "Start with screenshots: the agent will go through the scenario from them."
+        },
+        {
+          "q": "Who is responsible for following the rules of the other site?",
+          "a": "The agent checks them and stops at a ban. The decision to use the result, and the responsibility for it, remain yours."
+        }
+      ],
+      "bid": "u0019"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "u0020"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "title": "MVP Development with AI: Release in Versions",
+  "description": "MVP development with an AI agent: the product is planned whole and released in versions. How the first one is chosen and how its test changes the rest.",
+  "keywords": "MVP development with AI, release in versions, first product version, testing an assumption, product plan",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Building the whole product at once means putting the whole budget into an untested idea. Fractera keeps the full plan and builds only the nearest part of it.",
+      "bid": "t0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. One product tree and four slices: each version is useful on its own.",
+      "alt": "Fractera | MVP Development with AI: Release in Versions",
+      "src": "/building/mvp-development-with-ai-1.webp",
+      "bid": "t0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The plan stays whole",
+      "bid": "t0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [product quiz](/en/ai-agents-for-websites-and-apps/ai-product-requirements) gives a tree of the entire product. A version is a slice of that tree. Every branch gets the number of the version it appears in and a list of the branches it cannot work without. A plan where a feature stands before its dependency does not pass the check.",
+      "bid": "t0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the division looks like",
+      "bid": "t0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "An example: a service for booking classes, fourteen branches.",
+      "bid": "t0005"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Version",
+        "What it does",
+        "What it tests"
+      ],
+      "rows": [
+        [
+          "1. Class pages",
+          "A visitor finds a class and writes to the teacher",
+          "Do people come from search without ads"
+        ],
+        [
+          "2. Booking",
+          "A place is reserved on the site and paid on the spot",
+          "Do people book without a call"
+        ],
+        [
+          "3. Card payment",
+          "Prepayment, cancellation and refund",
+          "Are they ready to pay in advance"
+        ],
+        [
+          "4. Teacher's account",
+          "The teacher runs the timetable alone",
+          "Can the teacher do without your help"
+        ]
+      ],
+      "bid": "t0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Here the first version comes out without payment and without accounts. It already brings enquiries and answers the riskiest question.",
+      "bid": "t0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How the first version is chosen",
+      "bid": "t0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent offers two or three versions of different kinds and says what each of them leaves out:",
+      "bid": "t0009"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Pages people find in search. They test whether there is demand.",
+        "One action carried to the end, for free. It tests whether the result is useful.",
+        "A simple screen behind which a person does the work. It tests whether anyone needs the service at all."
+      ],
+      "bid": "t0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then you answer three questions: what has to work, who tries it first and what you are least sure of.",
+      "bid": "t0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The test changes the plan",
+      "bid": "t0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every version has assumptions. After the test the agent records the result in your words: confirmed or not. A refuted assumption is a result too, and it cost one small version. The plan of the later versions is made again, and the tested one stays in the history unchanged.",
+      "bid": "t0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Publishing and going back",
+      "bid": "t0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "A new version goes out after your consent. The previous one is kept, and you can return to it. Sign-in, the database and payments already exist in the [ready base](/en/ai-agents-for-websites-and-apps/app-development-cost): a version connects them and does not build them anew.",
+      "bid": "t0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "t0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "You are the one who says that a version works. The agent cannot confirm it for you.",
+        "A test needs real people. Bringing the first users remains your task.",
+        "Some products cannot be released without a full set of features, for example because of legal requirements."
+      ],
+      "bid": "t0017"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can discuss the first version [with the agent in Telegram](/en) and look at it before it is published.",
+      "bid": "t0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "t0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[How the agent gathers requirements](/en/ai-agents-for-websites-and-apps/ai-product-requirements). Five levels and the open questions.",
+        "[Split testing a design](/en/ai-agents-for-websites-and-apps/website-split-testing). From five variants to one.",
+        "[The agent and its context window](/en/ai-agents-for-websites-and-apps/ai-coding-agent-for-each-project). What it remembers and what it does not see."
+      ],
+      "bid": "t0020"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How does a version differ from a stage of work?",
+          "a": "A stage ends with a report. People use a version, and it answers a question that was asked in advance."
+        },
+        {
+          "q": "Can I change the order of the versions?",
+          "a": "Yes. The agent recalculates the dependencies and shows you when a feature ends up before the thing it cannot work without."
+        },
+        {
+          "q": "How many versions do I need?",
+          "a": "As many as you have independent questions to the market. The last version holds the whole tree."
+        }
+      ],
+      "bid": "t0021"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "t0022"
+    }
+  ]
+}

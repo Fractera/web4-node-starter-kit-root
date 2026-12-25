@@ -1,0 +1,179 @@
+{
+  "title": "App Development Cost with AI Agents: What Is Ready",
+  "description": "App development cost with an AI agent: which components are ready, what the agent still writes for you, and which bills stay yours. A table, no promises.",
+  "keywords": "app development cost, AI app development, ready components, sign-in and database, AI agents",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The cost of an app is set by the amount of code that has to be written, tested and maintained. In Fractera the heaviest components are written in advance and run as separate services, so a new product starts with its business logic.",
+      "bid": "q0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. The finished services below, and above them the small layer the agent writes for you.",
+      "alt": "Fractera | App Development Cost with AI Agents: What Is Ready",
+      "src": "/building/app-development-cost-1.webp",
+      "bid": "q0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the base includes",
+      "bid": "q0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Component",
+        "What it does",
+        "What it needs from you"
+      ],
+      "rows": [
+        [
+          "[Sign-in](/en/starters/auth)",
+          "Registration, sign-in, 14 roles and a guest",
+          "Nothing; your own keys for Google and for links by email"
+        ],
+        [
+          "[Database](/en/starters/database)",
+          "SQLite, a separate space for every app",
+          "Nothing"
+        ],
+        [
+          "[Files](/en/starters/file-storage)",
+          "Storage for images, video and documents",
+          "Nothing"
+        ],
+        [
+          "[Search by meaning](/en/starters/vector-database)",
+          "Vectors are counted on your machine",
+          "Nothing"
+        ],
+        [
+          "[Settings](/en/starters/settings)",
+          "Name, menu, languages and switches without a build",
+          "Your decisions"
+        ],
+        [
+          "[Payments](/en/starters/payments)",
+          "One-time payments through Stripe Checkout",
+          "A Stripe account and its keys"
+        ]
+      ],
+      "bid": "q0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The services are installed together with Fractera. A new app is born from a template and gets an address, a key to every store and an agent of its own.",
+      "bid": "q0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the agent writes for you",
+      "bid": "q0005"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The scenarios that make your product different: booking rules, price calculation, order statuses.",
+        "Pages and texts for your market.",
+        "The design you approved.",
+        "Connections to the outside services your business cannot work without."
+      ],
+      "bid": "q0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "This list is what sets the schedule. The [product quiz](/en/ai-agents-for-websites-and-apps/ai-product-requirements) lets you see it before the work begins.",
+      "bid": "q0007"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why a change costs less",
+      "bid": "q0008"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent pays in tokens for what it reads. The code of sign-in, the database and payments lies in other repositories and never enters its task. A change in the order form requires reading the order form, and the rest of the product stays closed.",
+      "bid": "q0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "When work repeats, the agent offers to turn it into a script, and from then on it runs without a model. The document about [zero token architecture](/en/ai-workspace-architect/zero-token-architecture) tells more.",
+      "bid": "q0010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What your bill consists of",
+      "bid": "q0011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The Claude subscription the agents work on.",
+        "A server, if you rent one. A [home computer](/en/ai-workspace-architect/home-server-vs-vps) with 8 GB of memory is enough to begin.",
+        "Fees of outside services: Stripe, a domain registrar, OpenAI for voice and translation.",
+        "Your time for questions about the product and for accepting the work."
+      ],
+      "bid": "q0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "[Fractera itself](/en) is free, and its code is open under the MIT licence.",
+      "bid": "q0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "q0014"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "We give no percentage of savings: nobody has compared the same product built with Fractera and without it.",
+        "Payments are one-time. The service has no subscriptions and no tax calculation.",
+        "Sign-in has no password recovery and no second factor.",
+        "An unusual integration takes as much work as the outside service demands."
+      ],
+      "bid": "q0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "q0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Product requirements before the code](/en/ai-agents-for-websites-and-apps/ai-product-requirements). The depth of the quiz and the agent's share.",
+        "[A website for heavy traffic](/en/ai-agents-for-websites-and-apps/high-traffic-website-architecture). Three modes of a page and a place for Redis.",
+        "[An agent of its own for every product](/en/ai-agents-for-websites-and-apps/ai-coding-agent-for-each-project). Why the tenth project costs no more."
+      ],
+      "bid": "q0017"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can a finished component be replaced with my own?",
+          "a": "Yes. The services are connected by published contracts. While the contract is kept, the other apps do not notice the replacement."
+        },
+        {
+          "q": "What happens to the app if I stop paying for Claude?",
+          "a": "The site, the database and the files keep working. Without the subscription the agents stop, and with them new changes."
+        },
+        {
+          "q": "Does it fit an internal system of a company?",
+          "a": "Yes, if roles, a database and a web interface are enough for it. The connection to your corporate systems is written separately."
+        }
+      ],
+      "bid": "q0018"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "q0019"
+    }
+  ]
+}

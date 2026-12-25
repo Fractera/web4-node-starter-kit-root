@@ -1,0 +1,163 @@
+{
+  "title": "Telegram Mini App for Business: An App Inside the Chat",
+  "description": "Telegram Mini App for business: customers order without leaving the chat. How the app differs from a website, what works today and what is coming soon.",
+  "keywords": "Telegram Mini App for business, mini app development, sales in a messenger, booking through Telegram, AI agent",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "More and more conversations with customers take place in messengers. A Mini App opens a catalogue, a booking or an account beside that conversation, and the customer has nothing to install.",
+      "bid": "w0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. Several Mini Apps work with one database.",
+      "alt": "Fractera | Telegram Mini App for Business: An App Inside the Chat",
+      "src": "/building/telegram-mini-app-for-business-1.webp",
+      "bid": "w0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What a Mini App is",
+      "bid": "w0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a web app that is [launched inside Telegram](https://core.telegram.org/bots/webapps). A button in the chat with a bot opens it. Telegram passes signed data about the user to the app, so in most cases no separate sign-in form is needed.",
+      "bid": "w0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "One website, many apps",
+      "bid": "w0004"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Website",
+        "Mini App"
+      ],
+      "rows": [
+        [
+          "Who comes",
+          "People from search and links",
+          "Those who already write to you"
+        ],
+        [
+          "How many an HQ has",
+          "One",
+          "Several, one for each task"
+        ],
+        [
+          "Main role",
+          "Tell and attract",
+          "Serve and repeat the order"
+        ],
+        [
+          "Google search",
+          "Sees the pages",
+          "Does not see it"
+        ]
+      ],
+      "bid": "w0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Apps are divided by task: one for buyers, another for couriers, a third for booking one specialist. Each stays small and does one thing.",
+      "bid": "w0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A shared server side",
+      "bid": "w0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The apps use the same services as the site: [database, sign-in, roles, files](/en/ai-agents-for-websites-and-apps/app-development-cost). A manager sees an order made in Telegram in the panel of the website. There is no second database whose data drifts away.",
+      "bid": "w0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What works today",
+      "bid": "w0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The owner of a Personal HQ already has a Mini App. It holds projects, a calendar, the product quiz and settings, and a new version can be accepted from the phone. The [Projects page](/en/projects) shows how it looks.",
+      "bid": "w0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Apps for your customers are being prepared. They rest on the same sign-in and the same data.",
+      "bid": "w0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Payment inside Telegram",
+      "bid": "w0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "Telegram separates goods. For digital goods and services it [sets payment in Telegram Stars](https://core.telegram.org/bots/payments-stars), and physical goods go through ordinary payment providers. This decision is made while planning, before the first screen.",
+      "bid": "w0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "w0014"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "You cannot create a Mini App for customers from the panel yet.",
+        "The app depends on the rules of Telegram and on its availability in your country.",
+        "Search engines do not show what is inside the app. To attract new people you need a [website](/en/ai-agents-for-websites-and-apps/high-traffic-website-architecture)."
+      ],
+      "bid": "w0015"
+    },
+    {
+      "kind": "text-p",
+      "text": "While the apps are being prepared, the [agent in Telegram](/en) already answers the owner, runs matters and reminds of dates.",
+      "bid": "w0016"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "w0017"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A mobile app on React Native](/en/ai-agents-for-websites-and-apps/react-native-app-and-website). The road to the store and its requirements.",
+        "[One website for years ahead](/en/ai-agents-for-websites-and-apps/high-traffic-website-architecture). Why it does not run into the context window.",
+        "[What the cost of an app consists of](/en/ai-agents-for-websites-and-apps/app-development-cost). Code, a subscription, a server and your time."
+      ],
+      "bid": "w0018"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Does a Mini App need a bot of its own?",
+          "a": "The app opens from a bot. One bot can serve one main app, and separate bots are more convenient for separate tasks."
+        },
+        {
+          "q": "Can I move the whole website into a Mini App?",
+          "a": "Technically the pages will open. It is more useful to move one repeated action there: an order, a booking or a status."
+        },
+        {
+          "q": "When will apps for customers appear?",
+          "a": "We name no date. When this part starts working, the mark “Coming soon” on this page will become a button."
+        }
+      ],
+      "bid": "w0019"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "w0020"
+    }
+  ]
+}

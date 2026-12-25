@@ -4,19 +4,19 @@ import "@fontsource-variable/geologica/wght.css"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { H2, H3, P } from "@/components/ui/typography"
-import { ARCHITECTURE, architectureHref, ownPageHref, ownPageLang, startersHref, type OwnPage } from "@/lib/menu/own-pages"
+import { ARCHITECTURE, architectureHref, BUILDING, buildingHref, ownPageHref, ownPageLang, startersHref, type OwnPage } from "@/lib/menu/own-pages"
 import { urlFor } from "@/lib/seo/alternates"
 import { NEXT_CARDS, nextWords, type NextCard } from "./words"
 import s from "./next-pages.module.css"
 
-/** Where a card leads; the architecture is English and Russian, so in the other languages its card opens the English page. */
-const cardHref = (x: NextCard, lang: string) => (x === "start" ? `/${lang}` : x === "architecture" ? architectureHref(lang) : x === "starters" ? startersHref(lang) : ownPageHref(x, lang))
+/** Where a card leads; «Building» and the architecture are English and Russian, so in the other languages their cards open the English page. */
+const cardHref = (x: NextCard, lang: string) => (x === "start" ? `/${lang}` : x === "building" ? buildingHref(lang) : x === "architecture" ? architectureHref(lang) : x === "starters" ? startersHref(lang) : ownPageHref(x, lang))
 
-export function NextPages({ lang, current }: { lang: string; current: OwnPage | "architecture" | "starters" }) {
+export function NextPages({ lang, current }: { lang: string; current: OwnPage | "building" | "architecture" | "starters" }) {
   const l = ownPageLang(lang), w = nextWords(l)
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: w.home, item: urlFor(l, "") },
-    { "@type": "ListItem", position: 2, name: w.cards[current].name, item: urlFor(l, `/${current === "architecture" ? ARCHITECTURE : current}`) },
+    { "@type": "ListItem", position: 2, name: w.cards[current].name, item: urlFor(l, `/${current === "architecture" ? ARCHITECTURE : current === "building" ? BUILDING : current}`) },
   ] })
   const cards = NEXT_CARDS.filter((x) => x !== current)
   return (

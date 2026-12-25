@@ -1,0 +1,164 @@
+{
+  "title": "High Traffic Website Architecture with User Roles",
+  "description": "High traffic website architecture on Next.js: pages built before the request, refreshed one by one, access by 14 roles. What is ready and what is not.",
+  "keywords": "high traffic website architecture, Next.js, static generation, ISR, role-based access, Redis",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Your Personal HQ lets you create one website. It is meant for years: first a few pages, then a catalogue, accounts for staff and buyers, new languages. This page explains why growth does not require writing everything again.",
+      "bid": "v0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. Finished pages are handed to everyone, inner rooms open by role.",
+      "alt": "Fractera | High Traffic Website Architecture with User Roles",
+      "src": "/building/high-traffic-website-architecture-1.webp",
+      "bid": "v0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Three modes of a page",
+      "bid": "v0002"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Mode",
+        "When it is built",
+        "What it is for"
+      ],
+      "rows": [
+        [
+          "Static",
+          "Once, before publishing",
+          "Home, articles, catalogue"
+        ],
+        [
+          "Refreshed",
+          "By time or by a signal, without a full rebuild",
+          "Settings, menu, prices"
+        ],
+        [
+          "Personal",
+          "The frame in advance, the data after a role check",
+          "Account, orders, administration"
+        ]
+      ],
+      "bid": "v0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "Next.js calls the second mode [Incremental Static Regeneration](https://nextjs.org/docs/app/guides/incremental-static-regeneration). A visitor gets a finished file, and the server refreshes the page apart from that request.",
+      "bid": "v0004"
+    },
+    {
+      "kind": "text-p",
+      "text": "A check before every build keeps the rule. If one line makes a public page dynamic, the build stops.",
+      "bid": "v0005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it holds traffic",
+      "bid": "v0006"
+    },
+    {
+      "kind": "text-p",
+      "text": "The most expensive thing in a rush of visitors is the same database query from each of them. A finished page needs no database. If the site has its own domain, Cloudflare keeps a copy of the public pages, and part of the requests never reaches your machine.",
+      "bid": "v0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The database serves accounts and actions: an order, a payment, a message. There are always fewer of them than page views.",
+      "bid": "v0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Roles on every page",
+      "bid": "v0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Access is set by 14 roles: buyer, subscriber of three levels, manager, support, delivery, finance, editor, administrator and others. A visitor who has not signed in is a guest. The lock stands on the server, at the door that gives out the data. The document about [sign-in and roles](/en/ai-workspace-architect/auth-and-roles) describes it in detail.",
+      "bid": "v0010"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why the site does not run into the context window",
+      "bid": "v0011"
+    },
+    {
+      "kind": "text-p",
+      "text": "A model holds a limited amount of text. If every change required reading the whole project, one day it would no longer fit. Here a new page is added as a folder with data, every part has a description and a place, and the agent opens only what it needs. Before a build the code is checked for the size of components, links, types and translations.",
+      "bid": "v0012"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A place for Redis",
+      "bid": "v0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "SQLite performs writes one at a time. For frequent small writes, such as view counters, the architecture has a [separate cache service](/en/starters/cache): it gathers values in memory and passes them to the database in batches. The contract and the switch are built, and Redis is not connected yet.",
+      "bid": "v0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "v0015"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "There were no load tests, so we name no number of visitors.",
+        "Everything runs on one machine. There is no distribution over several servers.",
+        "The copy in Cloudflare needs a domain of your own, and it does not replace customer accounts.",
+        "Memory and disk depend on your computer or [server](/en/ai-workspace-architect/home-server-vs-vps)."
+      ],
+      "bid": "v0016"
+    },
+    {
+      "kind": "text-p",
+      "text": "The code of the engine is open: [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter). The easier way to see it at work is a [Personal HQ](/en).",
+      "bid": "v0017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "v0018"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[What the ready base includes](/en/ai-agents-for-websites-and-apps/app-development-cost). A table of components and what each needs from you.",
+        "[A Mini App for customers in Telegram](/en/ai-agents-for-websites-and-apps/telegram-mini-app-for-business). How it differs from a website.",
+        "[An app for iPhone and Android](/en/ai-agents-for-websites-and-apps/react-native-app-and-website). One server side with the website."
+      ],
+      "bid": "v0019"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I create a second website?",
+          "a": "A Personal HQ includes one. A separate product with a site of its own is created as a new app with its own address, database and agent."
+        },
+        {
+          "q": "Does such a site suit an online shop?",
+          "a": "Yes: the catalogue is built in advance, the cart and orders work behind a role check, and Stripe takes payments with your keys."
+        },
+        {
+          "q": "What do visitors see when the computer is off?",
+          "a": "With a domain of your own, public pages open from the Cloudflare copy. Sign-in, orders and the agents wait until it is on again."
+        }
+      ],
+      "bid": "v0020"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "v0021"
+    }
+  ]
+}

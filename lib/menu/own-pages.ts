@@ -15,6 +15,9 @@ export const ownPageHref = (page: OwnPage, lang: string) => `/${lang}/${page}`
 /** The page of the architecture (Roma to the core, Telegram 1751, 1785, 2026-12-24): English and Russian, the other languages are led to the English one (next.config.ts). */
 export const ARCHITECTURE = "ai-workspace-architect"
 export const architectureHref = (lang: string) => `/${SKILL_PAGE_LANGS.includes(lang) ? lang : "en"}/${ARCHITECTURE}`
+/** The page «Building» (Roma to the core, Telegram 2079, 2026-12-25): what agents build for a business; English and Russian, the other languages are led to the English one. */
+export const BUILDING = "ai-agents-for-websites-and-apps"
+export const buildingHref = (lang: string) => `/${SKILL_PAGE_LANGS.includes(lang) ? lang : "en"}/${BUILDING}`
 /** The router of the starters and their twelve pages (Roma to the core, 1977, 1987; in nine languages since 2004, 2005, 2026-12-24). */
 export const STARTER_LANGS = WRITTEN
 export const startersHref = (lang: string) => `/${ownPageLang(lang)}/starters`

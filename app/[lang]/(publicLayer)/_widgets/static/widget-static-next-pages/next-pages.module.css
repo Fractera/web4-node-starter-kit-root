@@ -22,5 +22,3 @@
 .more:focus-visible { outline: 3px solid #ffd9a4; outline-offset: 4px; border-radius: 4px; }
 .more svg { flex: none; width: 1.1em; height: 1.1em; }
 
-/* five cards on a computer: three above, two wide below, none alone */
-@media (min-width: 68.01rem) { .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } .card { grid-column: span 2; } .card:nth-child(n + 4) { grid-column: span 3; } }

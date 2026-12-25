@@ -1,0 +1,164 @@
+{
+  "title": "React Native App and Website on One Server Side",
+  "description": "A React Native app for iPhone and Android on the same server side as the website: one sign-in, one database, one account. The road to the app stores.",
+  "keywords": "React Native app and website, iPhone and Android app, shared backend, customer account, App Store publishing",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "A mobile app often turns into a second product with its own database and its own team. In Fractera it is planned as a second screen of the same product: the website and the app share one server side.",
+      "bid": "x0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A laptop and two phones show the same account.",
+      "alt": "Fractera | React Native App and Website on One Server Side",
+      "src": "/building/react-native-app-and-website-1.webp",
+      "bid": "x0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why React Native",
+      "bid": "x0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "[React Native](https://reactnative.dev/) lets you write apps for Android and iOS with React. Fractera websites are built on React too, so the agent works in a familiar language, and the rules of the product do not have to be described twice. One project gives builds for both platforms.",
+      "bid": "x0003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is shared and what is separate",
+      "bid": "x0004"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Website",
+        "App"
+      ],
+      "rows": [
+        [
+          "Database, files, search",
+          "Shared",
+          "Shared"
+        ],
+        [
+          "Sign-in and roles",
+          "Shared",
+          "Shared"
+        ],
+        [
+          "Order and payment rules",
+          "Shared",
+          "Shared"
+        ],
+        [
+          "Screens and navigation",
+          "Its own",
+          "Its own"
+        ],
+        [
+          "Notifications, camera, location",
+          "Limited by the browser",
+          "Features of the phone"
+        ]
+      ],
+      "bid": "x0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "A buyer places an order on the website and watches its status in the app. The account, the history and the rights are the same.",
+      "bid": "x0006"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The road from an idea to the store",
+      "bid": "x0007"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "**Planning.** The [quiz](/en/ai-agents-for-websites-and-apps/ai-product-requirements) settles which scenarios need the phone and which are fine on the website.",
+        "**Screens.** The agent writes them for the gestures, sizes and rules of both platforms.",
+        "**Testing.** The build is tried on real phones before it is sent.",
+        "**Materials.** A description, screenshots, a privacy policy, forms about data.",
+        "**Publishing.** You submit the app from your own developer accounts, and the agent helps to answer the remarks."
+      ],
+      "bid": "x0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the stores require",
+      "bid": "x0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Apple does not accept apps that only repeat a website: [section 4.2 of the App Store rules](https://developer.apple.com/app-store/review/guidelines/) asks for features and an interface beyond a repackaged web page. So the first question of planning is what a person does better on the phone than in the browser.",
+      "bid": "x0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "Google charges a [one-time registration fee of 25 dollars](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en). For the terms of Apple's programme see its own site. Both accounts are registered in your name, so the app belongs to you.",
+      "bid": "x0011"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "x0012"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This part is in preparation: you cannot build a mobile app from the panel yet.",
+        "Apple and Google decide what is published, and the time of the review does not depend on us.",
+        "New screens go out through the store. Data and rules on the server change without it."
+      ],
+      "bid": "x0013"
+    },
+    {
+      "kind": "text-p",
+      "text": "You can begin with the website. The sign-in, roles and database that come [with Fractera](/en) will later serve the app. The document [about development cost](/en/ai-agents-for-websites-and-apps/app-development-cost) tells what the base includes.",
+      "bid": "x0014"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "x0015"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[An app inside the conversation](/en/ai-agents-for-websites-and-apps/telegram-mini-app-for-business). What works today and what is coming.",
+        "[How the website of a Personal HQ is made](/en/ai-agents-for-websites-and-apps/high-traffic-website-architecture). Generation, roles and limits.",
+        "[Reverse engineering of a website](/en/ai-agents-for-websites-and-apps/reverse-engineering-a-website). What is taken and what is left to its owner."
+      ],
+      "bid": "x0016"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I have to release for both platforms at once?",
+          "a": "No. The project is shared, and either platform can come out first."
+        },
+        {
+          "q": "How is an app better than a Telegram Mini App?",
+          "a": "It has an icon on the phone's screen, notifications and access to the device. A [Mini App](/en/ai-agents-for-websites-and-apps/telegram-mini-app-for-business), on the other hand, needs no installation and no store review."
+        },
+        {
+          "q": "What can I do now to avoid redoing it later?",
+          "a": "Describe the rules of the product in the quiz and keep them on the server. Then the app connects to finished logic."
+        }
+      ],
+      "bid": "x0017"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "x0018"
+    }
+  ]
+}

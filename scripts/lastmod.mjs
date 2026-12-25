@@ -8,14 +8,14 @@ import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..'), PUB = 'app/[lang]/(publicLayer)', W = `${PUB}/_widgets/static`
 const OUT = path.join(ROOT, 'lib/seo/lastmod.json'), LANG = 'en'
-const WIDGETS = { '': 'widget-static-fractera-home', '/projects': 'widget-static-fractera-projects', '/geochron': 'widget-static-geochron', '/ai-workspace-architect': 'widget-static-architecture', '/starters': 'widget-static-starters', '/design': 'widget-static-showcase-home' }
+const WIDGETS = { '': 'widget-static-fractera-home', '/projects': 'widget-static-fractera-projects', '/geochron': 'widget-static-geochron', '/ai-workspace-architect': 'widget-static-architecture', '/ai-agents-for-websites-and-apps': 'widget-static-building', '/starters': 'widget-static-starters', '/design': 'widget-static-showcase-home' }
 
 const abs = (p) => path.join(ROOT, p), dirs = (p) => (fs.existsSync(abs(p)) ? fs.readdirSync(abs(p), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : [])
 /** The files a widget keeps its words in: words*.ts, words*.json and the folder words/. */
 const wordFiles = (dir) => (fs.existsSync(abs(dir)) ? fs.readdirSync(abs(dir), { recursive: true }).map(String).filter((f) => /(^|\/)words[^/]*\.(ts|json)$|(^|\/)words\/.*\.(ts|json)$/.test(f)).sort().map((f) => `${dir}/${f}`) : [])
 
 const pages = {}
-for (const [branch, base] of [['_pages', ''], ['ai-workspace-architect/_pages', '/ai-workspace-architect'], ['starters/_pages', '/starters'], ['design/_pages', '/design'], ['blog/_pages', '/blog']]) {
+for (const [branch, base] of [['_pages', ''], ['ai-workspace-architect/_pages', '/ai-workspace-architect'], ['ai-agents-for-websites-and-apps/_pages', '/ai-agents-for-websites-and-apps'], ['starters/_pages', '/starters'], ['design/_pages', '/design'], ['blog/_pages', '/blog']]) {
   for (const slug of dirs(`${PUB}/${branch}`)) pages[`${base}/${slug}`] = [`${PUB}/${branch}/${slug}/${LANG}.json`]
 }
 for (const [sub, w] of Object.entries(WIDGETS)) pages[sub] = [...(pages[sub] ?? []), ...wordFiles(`${W}/${w}`)]

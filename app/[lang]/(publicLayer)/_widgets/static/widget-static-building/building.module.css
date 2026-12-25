@@ -1,0 +1,18 @@
+/* The column of the page is the home's (--home-w, counted from --app-w by .page). The page «Building»: only what the home and «Architecture» do not have. The first screen is a still picture: two phones, the site and the Mini App of one product (Roma, 2079). */
+.first { position: relative; padding-inline: clamp(20px, 5vw, 72px); isolation: isolate; overflow: hidden; scroll-margin-top: 4rem; background: radial-gradient(52rem 40rem at 76% 54%, rgb(96 60 220 / 0.5), transparent 70%), linear-gradient(180deg, #0c0a2c 0%, #1b1150 100%); }
+.halves { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 4.5rem 4rem; }
+.caption { margin: 1.5rem 0 0; max-width: min(34rem, var(--app-w)); font-size: 0.8125rem; line-height: 1.5; color: #dcd8f3; opacity: 0.8; }
+.phones { min-width: 0; }
+.phones .duo { padding-top: 1rem; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem auto 0; max-width: 34rem; padding: 0; list-style: none; text-align: center; font-size: 1rem; font-weight: 650; color: #ffd9a4; }
+
+/* the two rows under «How it works», and the thing that is still to come */
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin-top: 1.75rem; }
+.soon { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1px dashed rgb(255 217 164 / 0.65); border-radius: 99px; font-size: 1rem; font-weight: 600; color: #ffd9a4; }
+.paper { margin: 2.5rem 0 0; color: #1b365d; border-color: rgb(27 54 93 / 0.6); }
+.soon svg { width: 1.1rem; height: 1.1rem; }
+
+@media (max-width: 68rem) {
+  .first { background: var(--violet-b, #1b1150); }
+  .halves { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3.5rem 3rem; }
+}

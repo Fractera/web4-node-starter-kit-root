@@ -93,6 +93,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Roma to the core, 2079: the documents of the page «Building».
+  for (const page of branchChildren("(publicLayer)", "ai-agents-for-websites-and-apps")) {
+    for (const lang of indexableLanguages(page)) {
+      out.push({ url: urlFor(lang, `/ai-agents-for-websites-and-apps/${page.slug}`), ...changed(`/ai-agents-for-websites-and-apps/${page.slug}`), changeFrequency: "weekly", priority: 0.8 })
+    }
+  }
+
   // Roma to the core, 1987: the pages of the single starters.
   for (const page of branchChildren("(publicLayer)", "starters")) {
     for (const lang of indexableLanguages(page)) {

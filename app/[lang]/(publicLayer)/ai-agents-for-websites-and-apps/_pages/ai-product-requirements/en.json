@@ -1,0 +1,188 @@
+{
+  "title": "AI Product Requirements: The Quiz Before the Code",
+  "description": "How an AI agent gathers product requirements: a tree of decisions, five levels of depth and a setting for how many of the questions it answers itself.",
+  "keywords": "AI product requirements, product requirements with AI, product quiz, app planning with AI, product specification",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The most expensive mistakes in development happen before the code: a forgotten role, a refund nobody thought about, two rules that contradict each other. The product quiz finds them while a correction still costs one sentence.",
+      "bid": "s0000"
+    },
+    {
+      "kind": "section-figure",
+      "caption": "Figure 1. A person makes the decisions at the top, and the agent fills the lower levels.",
+      "alt": "Fractera | AI Product Requirements: The Quiz Before the Code",
+      "src": "/building/ai-product-requirements-1.webp",
+      "bid": "s0001"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The quiz builds a tree of the product",
+      "bid": "s0002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first level holds the modules: for example, a catalogue, booking, payment, a customer account. Scenarios open under each of them, and under those come rules and exceptions. The agent walks the tree level by level: until one branch reaches the current level, the next one goes no deeper. A gap is visible at once.",
+      "bid": "s0003"
+    },
+    {
+      "kind": "text-p",
+      "text": "The description is kept in the language of the product. It has a buyer, an order and a refund period, and no tables or API addresses. Anyone in the business can read it.",
+      "bid": "s0004"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Two settings: depth and the agent's share",
+      "bid": "s0005"
+    },
+    {
+      "kind": "text-p",
+      "text": "Depth sets the number of levels, from one to five. The default is three. The agent's share decides how many nodes below the first level it fills by itself. The default is 75%.",
+      "bid": "s0006"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Agent's share",
+        "What the agent does",
+        "What you do"
+      ],
+      "rows": [
+        [
+          "0%",
+          "Asks every question",
+          "Answer each of them"
+        ],
+        [
+          "75%",
+          "Proposes most of the decisions",
+          "Check the proposals and answer the rest"
+        ],
+        [
+          "100%",
+          "Fills everything below the first level",
+          "Agree on the modules only"
+        ]
+      ],
+      "bid": "s0007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Both settings can be changed at any moment, in words or in the Mini App. One level is enough for a trial page. A system with money and roles deserves more depth.",
+      "bid": "s0008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Decisions the agent does not make",
+      "bid": "s0009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Money, ownership, publishing and secrets always wait for your consent, even at 100%. The agent adds its own recommendation to every such question.",
+      "bid": "s0010"
+    },
+    {
+      "kind": "text-p",
+      "text": "The tree shows who closed each node:",
+      "bid": "s0011"
+    },
+    {
+      "kind": "text-code",
+      "text": "✓ 2    Booking\n  ✓ 2.1  Booking form        answered by you\n  ◇ 2.2  Reminder            decided by the agent\n  ○ 2.3  Cancellation        still open",
+      "bid": "s0012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You correct it by number: “in 2.2 remind a day before”.",
+      "bid": "s0013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When a new idea comes",
+      "bid": "s0014"
+    },
+    {
+      "kind": "text-p",
+      "text": "Asked to add a feature, the agent first answers with an analysis: where it belongs, what it depends on, which finished parts it touches and which approved rule it contradicts. The code begins after your decision.",
+      "bid": "s0015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What you get",
+      "bid": "s0016"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A tree of the product with numbers and marks.",
+        "A PDF you can hand to a partner or a contractor.",
+        "Approved revisions: you can return to any earlier one.",
+        "The base for a [release in versions](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai)."
+      ],
+      "bid": "s0017"
+    },
+    {
+      "kind": "text-p",
+      "text": "If a similar product already exists, [a study of it](/en/ai-agents-for-websites-and-apps/reverse-engineering-a-website) gives part of the answers.",
+      "bid": "s0018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The limit today",
+      "bid": "s0019"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The fifth level can mean thousands of questions. The agent names the volume and the price in tokens before it begins.",
+        "The quiz spends your Claude subscription, so it starts only when you ask for it.",
+        "It does not test demand. The first version does."
+      ],
+      "bid": "s0020"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [agent in Telegram](/en) runs the quiz in an ordinary chat, and you can answer a question by voice.",
+      "bid": "s0021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Related parts",
+      "bid": "s0022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The first version of a product](/en/ai-agents-for-websites-and-apps/mvp-development-with-ai). How to choose it and what it tests.",
+        "[How to study another product lawfully](/en/ai-agents-for-websites-and-apps/reverse-engineering-a-website). The rules of the site, the record and the law.",
+        "[How to compare design variants with visitors](/en/ai-agents-for-websites-and-apps/website-split-testing). How many people it takes and how to keep your place in search."
+      ],
+      "bid": "s0023"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How long does the quiz take?",
+          "a": "As long as you choose with the depth and the agent's share. We do not promise hours: they depend on the product."
+        },
+        {
+          "q": "Can I stop the quiz and go on later?",
+          "a": "Yes. The tree is kept in the repository of your product, and the open questions are marked."
+        },
+        {
+          "q": "Does the quiz replace a specification?",
+          "a": "For the agent it does: it plans its steps from the tree. For an outside contractor there is a PDF with the same content."
+        }
+      ],
+      "bid": "s0024"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: these are starters",
+      "text": "Every service works today, and shaping it for your own business is up to you and the agent that lives inside it. It does not have to compete with the products of the industry giants: it gives you a living foundation to build on.",
+      "bid": "s0025"
+    }
+  ]
+}

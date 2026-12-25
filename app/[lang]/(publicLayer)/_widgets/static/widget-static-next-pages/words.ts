@@ -31,6 +31,19 @@ const ARCHITECTURE: Record<string, { link: string; name: string }> = {
   zh: { link: "逐层了解 AI 智能体架构", name: "架构" },
 }
 /** The page «Building» in the trail of its documents (Roma to the core, 2079). */
+const BUILDING_LINE: Record<string, string> = {
+  en: "AI agents for websites and apps",
+  ru: "ИИ-агенты для сайтов и приложений",
+  de: "KI-Agenten für Websites und Apps",
+  es: "Agentes de IA para sitios web y apps",
+  fr: "Agents IA pour sites web et applications",
+  it: "Agenti IA per siti web e app",
+  pt: "Agentes de IA para sites e apps",
+  tr: "Web siteleri ve uygulamalar için yapay zekâ ajanları",
+  zh: "用于网站和应用的 AI 智能体",
+}
+/** The line to «Building» under the home's screen about a site or a Telegram app (Roma to the core, 2167, 2026-12-25). */
+export const buildingLine = (lang: string) => BUILDING_LINE[lang] ?? BUILDING_LINE.en
 export const buildingWords = (lang: string) => ({ name: lang === "ru" ? "Строительство" : "Building" })
 export const architectureWords = (lang: string) => ARCHITECTURE[lang] ?? ARCHITECTURE.en
 

@@ -1,8 +1,8 @@
 import { markdown as faqMarkdown } from "@/components/sections/section-faq/markdown"
 import { dayWords } from "./day/words"
-import { ownPageHref, OWN_PAGES } from "@/lib/menu/own-pages"
+import { buildingHref, ownPageHref, OWN_PAGES } from "@/lib/menu/own-pages"
 import { getAppConfig } from "@/config/app-config"
-import { linkWords } from "../widget-static-next-pages/words"
+import { buildingLine, linkWords } from "../widget-static-next-pages/words"
 import { homeWords, installWords, type StepWords } from "./words"
 
 // The home for machines (the page's Markdown copy `/<lang>/index.md`, `llms-full.txt`): the same sections in the same order, in the
@@ -56,7 +56,8 @@ export function markdown(lang: string): string {
     ...faqMarkdown({ title: w.faq.label, items: w.faq.items.map(([q, a]) => ({ q, a })) }), "",
     `## ${w.final.title}`, "", ...under(w.final.sub),
     `[${w.final.get}](${REPO})`, "",
-    ...OWN_PAGES.map((p) => `- [${linkWords(lang)[p]}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${ownPageHref(p, lang)}/index.md)`), "",
+    ...OWN_PAGES.map((p) => `- [${linkWords(lang)[p]}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${ownPageHref(p, lang)}/index.md)`),
+    `- [${buildingLine(lang)}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${buildingHref(lang)}/index.md)`, "",
   ]
   return out.join("\n")
 }

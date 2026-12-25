@@ -1,0 +1,336 @@
+{
+  "title": "Projects: AI Task Manager Starter for Telegram",
+  "description": "AI task manager starter for Telegram: one message becomes tasks with steps, a deadline and a model. On your server. Compared with Claude Duet and Motion.",
+  "keywords": "AI task manager starter, Telegram task manager with AI, AI task decomposition, Motion alternative, Claude model selection",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Projects turn a message into a set of independent tasks. Each task is given steps, a deadline, a model and a dialogue of its own. The agent returns to the task on schedule and takes it to a result.",
+      "bid": "os000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the AI task manager solves",
+      "bid": "os001"
+    },
+    {
+      "kind": "text-p",
+      "text": "An ordinary dialogue with a model keeps everything in one context. When a trip, a contract and a change to a site are discussed there together, the context grows, every answer costs more, and decisions on different subjects mix.",
+      "bid": "os002"
+    },
+    {
+      "kind": "text-p",
+      "text": "A task list solves only half of this: it stores the wording but does not carry it out. Here every task has an executor.",
+      "bid": "os003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "os004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Routing comes before the work. The agent determines which tasks a message contains and decides for each: create, continue or close.",
+        "The model is chosen by the complexity of the task. Haiku gets a reminder, Sonnet writes a text, Opus builds code. The choice is visible on the card and changes with a tap.",
+        "A task without a deadline is not lost. The agent checks it the next day at 10:00, then after 1, 3, 7 and 30 days.",
+        "Sections are stored as data. A new section is added without a build."
+      ],
+      "bid": "os005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a separate product",
+      "bid": "os006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every application needs task management: a shop, a workplace, a personal agent. The mechanism is therefore part of the product template and appears in every HQ created from it. The data of different HQs is kept apart.",
+      "bid": "os007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The Projects repository exists separately so that the product can be developed, compared and installed independently of the others.",
+      "bid": "os008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "os009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tasks are managed right after the installation. The rules differ from person to person, and the Claude Code agent that knows the code of this service changes them.",
+      "bid": "os010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "os011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add a team task board with assignees and deadlines\"",
+        "\"Check the tasks of the Sales section every day and the others once a week\"",
+        "\"Every Friday compile a PDF report on closed tasks\""
+      ],
+      "bid": "os012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "os013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "os014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Task tree",
+          "folders of data",
+          "a section, a group, a task"
+        ],
+        [
+          "Routing",
+          "Claude Code",
+          "sorts a message into tasks"
+        ],
+        [
+          "Models",
+          "Haiku, Sonnet, Opus",
+          "assigned to each task separately"
+        ],
+        [
+          "Calendar",
+          "a clock inside the service",
+          "reminders and repeated checks without a model"
+        ],
+        [
+          "Card",
+          "Telegram and the Mini App",
+          "steps, model, result and the chat of the task"
+        ],
+        [
+          "Morning review",
+          "one message with buttons",
+          "a decision on idle tasks: close or postpone"
+        ],
+        [
+          "Results",
+          "a page or a PDF",
+          "stored inside the task"
+        ]
+      ],
+      "bid": "os015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "os016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "a message in Telegram",
+          "text or voice, several subjects at once",
+          "cards of the created and updated tasks"
+        ],
+        [
+          "a deadline",
+          "a date and time in words",
+          "a reminder with a button that opens the task"
+        ],
+        [
+          "a tap on a card",
+          "close, postpone, change the model",
+          "the new state of the task"
+        ],
+        [
+          "`POST /api/hq`",
+          "a request from the core or a neighbouring service with a key",
+          "the task found or a new one proposed"
+        ]
+      ],
+      "bid": "os017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "os018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Contexts of tasks do not mix",
+          "a separate chat for each task"
+        ],
+        [
+          "A strong model is used when it is needed",
+          "the name of the model on the card"
+        ],
+        [
+          "A reminder spends no tokens",
+          "the clock of the service sends it"
+        ],
+        [
+          "An irreversible action waits for you",
+          "a confirmation button before a payment or a letter"
+        ],
+        [
+          "The data stays with you",
+          "the database and files on your disk"
+        ]
+      ],
+      "bid": "os019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "os020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[A planner that counts travel](/en/starters/geochron): places the tasks within a day and checks whether you make it.",
+        "[The workplace with a Mini App](/en/starters/personal-hq): contains Projects and shows them in Telegram.",
+        "[Facts with a date and a source](/en/starters/memory): the agent looks there for what was said about a task earlier.",
+        "[Files with permanent addresses](/en/starters/file-storage): the results of tasks and attachments are kept there.",
+        "The full path of a phrase to a finished task is described in [AI project management](/en/ai-workspace-architect/ai-project-management)."
+      ],
+      "bid": "os021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Claude Duet and Motion",
+      "bid": "os022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Fractera Projects",
+        "Claude Duet",
+        "Motion"
+      ],
+      "rows": [
+        [
+          "Where it runs",
+          "your computer or server",
+          "the Anthropic cloud",
+          "the Motion cloud"
+        ],
+        [
+          "Interface",
+          "Telegram and a Mini App",
+          "the Claude app",
+          "a web app"
+        ],
+        [
+          "Choice of model",
+          "for each task",
+          "Opus by default",
+          "not described on the page we read"
+        ],
+        [
+          "Where tasks are kept",
+          "with you",
+          "in the Anthropic cloud",
+          "in the Motion cloud"
+        ],
+        [
+          "Code",
+          "open, MIT",
+          "closed",
+          "closed"
+        ],
+        [
+          "Price",
+          "free, a Claude subscription is required",
+          "included in a Claude plan",
+          "from $19 per person a month"
+        ]
+      ],
+      "bid": "os023"
+    },
+    {
+      "kind": "text-p",
+      "text": "The Claude Duet page was read on 16 December, the Motion page on 25 December 2026.",
+      "bid": "os024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "os025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Fractera Projects: the data has to stay with you, and the use of the subscription has to be controlled.",
+        "Claude Duet: a ready cloud agent without an installation.",
+        "Motion: a team plans its work in a shared calendar."
+      ],
+      "bid": "os026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "os027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "While the computer is off, tasks do not move and reminders do not arrive. On a server the node works around the clock.",
+        "The controls are designed for Telegram.",
+        "The agent carries out a task within the access you have given it.",
+        "Voice messages need an OpenAI key."
+      ],
+      "bid": "os028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How does it differ from the Personal HQ?",
+          "a": "Projects are responsible for running tasks. The [Personal HQ](/en/starters/personal-hq) contains them together with a site, roles and payments."
+        },
+        {
+          "q": "Who places tasks within the day?",
+          "a": "The order and the travel between places are calculated by [Geochron](/en/starters/geochron)."
+        },
+        {
+          "q": "Can the sections be changed?",
+          "a": "Yes. A section is stored as a folder of data, and no build is needed."
+        }
+      ],
+      "bid": "os029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "os030"
+    }
+  ]
+}

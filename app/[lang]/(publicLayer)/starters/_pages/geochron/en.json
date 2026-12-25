@@ -1,0 +1,330 @@
+{
+  "title": "Geochron: Day Planner Starter with Travel Time",
+  "description": "Day planner starter: time, place and travel in one calculation, four kinds of groups, tasks matched by Wickens' theory. Compared with Reclaim and Motion.",
+  "keywords": "day planner starter, planner with travel time, route and time planning, Reclaim alternative, Wickens multiple resource theory",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Geochron plans a day by time, place and human attention. It calculates travel between tasks, finds incompatible meetings and proposes which tasks to combine. Code does the calculation; a model only turns words into data.",
+      "bid": "ps000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the day planner solves",
+      "bid": "ps001"
+    },
+    {
+      "kind": "text-p",
+      "text": "A calendar stores tasks as intervals of time and checks only whether they overlap. A repair at home from 15:00 to 16:00 and a film at 16:00 across the city are compatible for it. The trip takes 55 minutes, and with a 10-minute buffer the plan is 65 minutes short.",
+      "bid": "ps002"
+    },
+    {
+      "kind": "text-p",
+      "text": "Geochron checks every pair of consecutive places against one condition: the end of the first task, the travel and the buffer together must not exceed the start of the second. A violation is found in advance, together with the options for moving a task.",
+      "bid": "ps003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "ps004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Time and place are calculated together. Travel enters the plan as a separate interval with its own buffer.",
+        "Whether tasks can be combined is checked by Wickens' multiple resource theory. Sight, hearing, speech, hands and attention are taken into account: a podcast at the wheel is allowed, a phone call is not.",
+        "There are four kinds of groups: one place, one route, parallel tasks, a series of similar tasks.",
+        "Geochron only proposes. It does not create tasks, write to people or move anything agreed without your decision."
+      ],
+      "bid": "ps005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a separate service",
+      "bid": "ps006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Projects know what has to be done but should not know the geometry of a city. The calculation of a day is the same for all applications, so it is moved out of them. An application passes points, hours and kinds of activity; the titles of tasks and names are not passed.",
+      "bid": "ps007"
+    },
+    {
+      "kind": "text-p",
+      "text": "This separation keeps planning optional: when Geochron is off, the projects keep working, and only the calculation of the day is lost.",
+      "bid": "ps008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "ps009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The calculation of the day is ready for use, while its parameters depend on the person: the travel buffer, the usual transport, the permitted combinations of activities. The Claude Code agent in the folder of this service changes them.",
+      "bid": "ps010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ps011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Calculate the route for a bicycle and public transport\"",
+        "\"Raise the travel buffer to 20 minutes after 17:00\"",
+        "\"Do not place calls within half an hour after training\""
+      ],
+      "bid": "ps012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "ps013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ps014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Day check",
+          "code without a model",
+          "finds conflicts of time, travel and attention"
+        ],
+        [
+          "Groups",
+          "four kinds",
+          "a place, a route, parallel tasks, a series"
+        ],
+        [
+          "Travel",
+          "a straight line, maps, your notes and trips",
+          "minutes on the road with their source"
+        ],
+        [
+          "Activity profiles",
+          "seven kinds of resources",
+          "whether two tasks are compatible"
+        ],
+        [
+          "Line of the day",
+          "a Marey chart",
+          "places vertically, time horizontally"
+        ],
+        [
+          "Screens",
+          "Plan, Tasks and Day map in the Mini App",
+          "the day by hours and on a map"
+        ]
+      ],
+      "bid": "ps015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ps016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "a task with a time and a place",
+          "hours, an address, a kind of activity",
+          "whether you make it and when to leave"
+        ],
+        [
+          "a whole day",
+          "all tasks of the day",
+          "conflicts, travel and proposed groups"
+        ],
+        [
+          "a manual change",
+          "moving, locking, leaving a group",
+          "the recalculated day"
+        ],
+        [
+          "a note about a road",
+          "plain words",
+          "a correction to the travel time"
+        ]
+      ],
+      "bid": "ps017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ps018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "A travel conflict is visible in advance",
+          "the condition and an example in the README of the repository"
+        ],
+        [
+          "The calculation spends no tokens",
+          "the day-planning code in lib/day of the template, it contains no model"
+        ],
+        [
+          "Titles of tasks do not leave the application",
+          "the description of the contract in lib/day/README.md"
+        ],
+        [
+          "The last word is yours",
+          "a proposal is applied after a tap"
+        ],
+        [
+          "The code is open",
+          "the MIT licence"
+        ]
+      ],
+      "bid": "ps019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "ps020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The task manager in Telegram](/en/starters/projects): the source of tasks, deadlines and places.",
+        "[The Mini App of the HQ](/en/starters/personal-hq): shows the plan and the map of the day.",
+        "[A database per application](/en/starters/database): stores places, trips and your decisions.",
+        "Why such calculations are done by code and not by a model is explained in [calculations without tokens](/en/ai-workspace-architect/zero-token-architecture)."
+      ],
+      "bid": "ps021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Reclaim and Motion",
+      "bid": "ps022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Geochron",
+        "Reclaim",
+        "Motion"
+      ],
+      "rows": [
+        [
+          "Purpose",
+          "one person's day: time, place, attention",
+          "protecting time in a calendar",
+          "a team's tasks and calendar"
+        ],
+        [
+          "Travel",
+          "between all tasks of the day, with the source of the minutes",
+          "a time buffer around external events",
+          "not described on the page we read"
+        ],
+        [
+          "Compatibility of tasks",
+          "by Wickens' theory",
+          "not described",
+          "not described"
+        ],
+        [
+          "Calendars",
+          "its own, inside projects",
+          "Google and Outlook",
+          "its own AI calendar"
+        ],
+        [
+          "Where the data is",
+          "with you",
+          "in the Reclaim cloud",
+          "in the Motion cloud"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "a paid plan from $10 per seat a month",
+          "from $19 per seat a month"
+        ]
+      ],
+      "bid": "ps023"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 25 December 2026.",
+      "bid": "ps024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "ps025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Geochron: there are many places in a day, and travel determines the plan.",
+        "Reclaim: the working day lives in Google Calendar or Outlook, and time has to be protected from meetings.",
+        "Motion: a team distributes tasks and deadlines."
+      ],
+      "bid": "ps026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ps027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The plan of the day works inside the Personal HQ. Geochron has no separate door for outside programs.",
+        "The accuracy of travel depends on the source. A straight line gives an estimate, and the plan learns of a traffic jam only from a source that sees it.",
+        "A task without an address and a kind of activity is not included in the compatibility check.",
+        "Geochron works for one person's day; it does not build a shared schedule for a team."
+      ],
+      "bid": "ps028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I have to enter my tasks again?",
+          "a": "No. Geochron takes them from [Projects](/en/starters/projects), where they already have a deadline and a place."
+        },
+        {
+          "q": "Can it move a meeting by itself?",
+          "a": "No. It shows the conflict and the options, and you decide."
+        },
+        {
+          "q": "Is a paid key for maps required?",
+          "a": "Not for an estimate by a straight line or by your own trips."
+        }
+      ],
+      "bid": "ps029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "ps030"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "title": "Design: AI Design Studio Starter for Claude Code",
+  "description": "AI design studio starter for Claude Code: 108 skills, each with a live page. Compare up to five on your own site and approve one. Compared with v0.",
+  "keywords": "AI design studio starter, design studio for Claude Code, website design with AI, v0 alternative, design tokens for AI agents",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Design collects styling skills for Claude Code and shows the result of each on a finished page. The chosen skill is applied to your site: its colours, fonts and spacing become tokens from which the agent builds the remaining pages.",
+      "bid": "qs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the AI design studio solves",
+      "bid": "qs001"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent builds a site from a description, but without constraints it chooses an average look. A design skill sets these constraints: fonts, colour, spacing, motion and a list of prohibitions. There are more than a hundred skills, and a description does not show how their results differ.",
+      "bid": "qs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "A wrong choice is discovered late, when several pages have been built, and every rework spends tokens. The comparison is therefore moved to the beginning.",
+      "bid": "qs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "qs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The result is compared. The catalogue shows one and the same page built by different skills, for phone and for computer.",
+        "All variants receive an identical brief: whom the site is for, what impression it makes, what must not appear in it.",
+        "The approved look becomes data. Colours, fonts, sizes and spacing are written into tokens, and the next page needs no new decision.",
+        "The choice is made in Telegram: skills, brief, prototypes and approval are in the Mini App."
+      ],
+      "bid": "qs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a separate service",
+      "bid": "qs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "The catalogue is the same for all applications and is updated more often than they are. If each of them stored it, every copy would have to be updated. Here there is one catalogue, and applications read its list over HTTP.",
+      "bid": "qs007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The approved design, by contrast, belongs to the application and is stored in its repository. A change to the catalogue does not affect sites already built.",
+      "bid": "qs008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "qs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The catalogue and the studio work at once. Your own styling requirements are added by the Claude Code agent: it changes tokens, rules and pages.",
+      "bid": "qs010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "qs011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Build my page with this skill in our brand colours\"",
+        "\"Add a rule: text contrast of at least 7 to 1\"",
+        "\"Prepare a print version of the home page\""
+      ],
+      "bid": "qs012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "qs013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "qs014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Catalogue",
+          "108 Claude Code skills",
+          "the page, author, licence and strengths of each"
+        ],
+        [
+          "Previews",
+          "static pages",
+          "the same landing page as drawn by each skill"
+        ],
+        [
+          "List",
+          "index.json",
+          "the source for the studio of every application"
+        ],
+        [
+          "Brief",
+          "three questions and up to 12 references",
+          "common conditions for all variants"
+        ],
+        [
+          "Prototypes",
+          "up to five skills at a time",
+          "real pages of your site"
+        ],
+        [
+          "Design system",
+          "the application's tokens",
+          "colours of two themes, fonts, sizes, spacing"
+        ]
+      ],
+      "bid": "qs015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "qs016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "a choice of skills",
+          "up to five marks in the catalogue",
+          "a list for comparison"
+        ],
+        [
+          "a brief",
+          "three answers, links or pictures",
+          "conditions identical for all variants"
+        ],
+        [
+          "a prototype build",
+          "a skill and the brief",
+          "a live page of your site"
+        ],
+        [
+          "an approval",
+          "one prototype",
+          "tokens from which the other pages are built"
+        ],
+        [
+          "`GET /index.json`",
+          "nothing",
+          "the list of skills for programs"
+        ]
+      ],
+      "bid": "qs017"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "qs018"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "The result is visible before the work starts",
+          "a live page for each skill in the catalogue"
+        ],
+        [
+          "Variants are comparable",
+          "identical content on all previews"
+        ],
+        [
+          "Pages of the site are consistent",
+          "tokens in DESIGN-CONFIG/design-config.json"
+        ],
+        [
+          "The code of the site stays with you",
+          "your repository, the MIT licence of the template"
+        ],
+        [
+          "The catalogue is open to programs",
+          "https://design.fractera.ai/index.json"
+        ]
+      ],
+      "bid": "qs019"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "qs020"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The application template](/en/starters/personal-hq): receives the approved design as tokens.",
+        "[Site settings without a rebuild](/en/starters/settings): the name, menu and languages, which do not depend on the look.",
+        "[Image storage](/en/starters/file-storage): references and photographs for the pages.",
+        "What a skill is and how it is checked before installation is described in [AI agent skills](/en/ai-workspace-architect/ai-agent-skills)."
+      ],
+      "bid": "qs021"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with v0",
+      "bid": "qs022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Fractera Design",
+        "v0"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a catalogue of skills and a studio for your agent",
+          "a cloud interface builder by Vercel"
+        ],
+        [
+          "Who builds",
+          "Claude Code on your subscription",
+          "v0 models"
+        ],
+        [
+          "Choosing a look",
+          "108 skills with finished pages",
+          "a description in a chat and a visual mode"
+        ],
+        [
+          "Where the site runs",
+          "your computer or server",
+          "deployment to Vercel"
+        ],
+        [
+          "Constraint",
+          "the limit of the Claude subscription",
+          "7 messages a day on the free plan"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "a free plan, paid from $30 per person a month"
+        ]
+      ],
+      "bid": "qs023"
+    },
+    {
+      "kind": "text-p",
+      "text": "The v0 pricing page was read on 25 December 2026.",
+      "bid": "qs024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "qs025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Fractera Design: an agent builds the site on your node, and the look has to be approved before the work starts.",
+        "v0: a quick interface prototype deployed to Vercel."
+      ],
+      "bid": "qs026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "qs027"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The skills are written by different authors, each with a licence of its own. It is stated on the page of the skill.",
+        "Building one prototype takes about ten minutes and uses the limit of the subscription.",
+        "A skill sets the styling. It does not replace texts, structure or photographs.",
+        "The agent draws living faces badly; portraits have to be supplied."
+      ],
+      "bid": "qs028"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Can I view the catalogue without an installation?",
+          "a": "Yes, the [catalogue of design skills](https://fractera.ai/en/design) is open and free."
+        },
+        {
+          "q": "What if none of the looks fits?",
+          "a": "Add a reference to the brief, describe what you like in it, and build the next prototype."
+        },
+        {
+          "q": "Can the design be changed later?",
+          "a": "Yes. Another skill is approved, the tokens change, and the agent rebuilds the pages."
+        }
+      ],
+      "bid": "qs029"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "qs030"
+    }
+  ]
+}

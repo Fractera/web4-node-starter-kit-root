@@ -13,7 +13,7 @@ export type Part = { id: PartId; group: GroupId; repo: string; hue: string; slug
 const ARCH = `/${ARCHITECTURE}`
 export const PARTS: Part[] = [
   { id: "hq", group: "yours", repo: "fractera-custom-item-starter", hue: "#ffa14a", slug: "personal-hq", page: "" },
-  { id: "core", group: "base", repo: "web4-node-starter-kit", hue: "#8fb6ff", page: ARCH },
+  { id: "core", group: "base", repo: "web4-node-starter-kit", hue: "#8fb6ff", slug: "core", page: ARCH },
   { id: "auth", group: "base", repo: "fractera-auth-starter", hue: "#58e6b0", slug: "auth", page: `${ARCH}/auth-and-roles` },
   { id: "data", group: "keep", repo: "fractera-data-starter", hue: "#58e6b0", slug: "database", page: ARCH },
   { id: "storage", group: "keep", repo: "fractera-storage-starter", hue: "#5cc8ff", slug: "file-storage", page: ARCH },
@@ -23,9 +23,9 @@ export const PARTS: Part[] = [
   { id: "memory", group: "think", repo: "fractera-memory-starter", hue: "#b58cff", slug: "memory", page: `${ARCH}/ai-agent-memory` },
   { id: "config", group: "run", repo: "fractera-config-starter", hue: "#ff8fd0", slug: "settings", page: ARCH },
   { id: "market", group: "run", repo: "fractera-market-client-starter", hue: "#58e6b0", slug: "marketplace", page: `${ARCH}/ai-microservices-marketplace` },
-  { id: "projects", group: "ready", repo: "fractera-projects", hue: "#ff8fd0", page: "/projects" },
-  { id: "geochron", group: "ready", repo: "fractera-geochron", hue: "#ffb45c", page: "/geochron" },
-  { id: "design", group: "ready", repo: "fractera-design", hue: "#5cc8ff", page: "/design" },
+  { id: "projects", group: "ready", repo: "fractera-projects", hue: "#ff8fd0", slug: "projects", page: "/projects" },
+  { id: "geochron", group: "ready", repo: "fractera-geochron", hue: "#ffb45c", slug: "geochron", page: "/geochron" },
+  { id: "design", group: "ready", repo: "fractera-design", hue: "#5cc8ff", slug: "design", page: "/design" },
   { id: "stripe", group: "later", repo: "fractera-stripe-starter", hue: "#b58cff", slug: "payments", page: ARCH },
   { id: "cache", group: "later", repo: "fractera-redis-cache-starter", hue: "#ffd9a4", slug: "cache", page: ARCH },
   { id: "native", group: "make", repo: "fractera-native-item-starter", hue: "#5cc8ff", slug: "service-template", page: `${ARCH}/microservices-for-ai-agents` },

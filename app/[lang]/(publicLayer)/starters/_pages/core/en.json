@@ -1,0 +1,341 @@
+{
+  "title": "Fractera Core: Claude Code Multi-Agent Starter",
+  "description": "Claude Code multi-agent starter: a service registry, creation from templates, tasks for agents, 198 checks before a build. Compared with n8n and Mastra.",
+  "keywords": "Claude Code multi-agent starter, multi-agent system starter, multiple Claude Code agents, n8n alternative, Mastra alternative",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "The core joins independent services and their agents into one system. It keeps the registry, creates services from templates, assigns ports, addresses and keys, routes tasks and watches availability. It holds no product logic.",
+      "bid": "ns000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the multi-agent starter solves",
+      "bid": "ns001"
+    },
+    {
+      "kind": "text-p",
+      "text": "One agent for a whole project runs into its context: the more code it has to read, the more expensive and the less accurate every change becomes. Several agents without a common centre create another problem. Nobody knows which service already does the job, who occupies a port and which version is running.",
+      "bid": "ns002"
+    },
+    {
+      "kind": "text-p",
+      "text": "The core answers these questions in code. A model is involved only where a decision is needed.",
+      "bid": "ns003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "ns004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "An agent is bound to a service. It sees one repository, while the main agent sees the services' cards and reports but not their code.",
+        "A new service is created by a command: a copy of the template at a pinned version, a registry entry, a port, an address and a key.",
+        "Availability is checked by code. Every 30 seconds the core polls the services and restarts those that do not respond, spending no tokens.",
+        "The build verifies the rules of the architecture. A violation the agent missed stops it."
+      ],
+      "bid": "ns005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it comes with every server",
+      "bid": "ns006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Without a registry services cannot find one another, and without one way of creating them they drift apart in structure. The core is therefore installed first, and there is one per node.",
+      "bid": "ns007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its own code is deliberately separate from the products. When a shop or a workplace changes, the core is not rebuilt. When the core restarts, the site processes keep responding: this was verified on a working node on 22 December 2026.",
+      "bid": "ns008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "ns009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The core works right after the installation. The main agent knows how the node is built, creates services and sets up their connections. The code of the core itself is updated by Fractera releases, so your own rules and skills are added beside it.",
+      "bid": "ns010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ns011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add a skill: a summary of failed builds every morning\"",
+        "\"Create a service for tracking requests and connect it to the database\"",
+        "\"Show which services have not been called in the last 30 days\""
+      ],
+      "bid": "ns012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "ns013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ns014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Registry",
+          "one JSON file",
+          "names the services, repositories and pinned versions"
+        ],
+        [
+          "Creation",
+          "templates of a product and a service",
+          "a new service with a port, an address and a key"
+        ],
+        [
+          "Main agent",
+          "Claude Code",
+          "takes a task in Telegram and passes it to the right service"
+        ],
+        [
+          "Watchdog",
+          "code, polling every 30 seconds",
+          "restarts processes that do not respond"
+        ],
+        [
+          "Checks",
+          "198 steps before a build",
+          "types, links, service boundaries, translations"
+        ],
+        [
+          "Panel",
+          "Next.js 16.2, React 19",
+          "services, terminal, domain, memory, schedule"
+        ],
+        [
+          "Keys",
+          "HMAC-SHA256",
+          "a separate key for every application"
+        ]
+      ],
+      "bid": "ns015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ns016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "a message in Telegram",
+          "a task in plain words",
+          "who is doing it, then a report"
+        ],
+        [
+          "npm run find",
+          "a description of the need",
+          "the node's services that cover it"
+        ],
+        [
+          "npm run create",
+          "the role of a new service",
+          "a service with an address and its own agent"
+        ],
+        [
+          "`POST /api/node/deploy`",
+          "a list of services",
+          "which builds have started"
+        ]
+      ],
+      "bid": "ns017"
+    },
+    {
+      "kind": "text-p",
+      "text": "The node's doors are closed to requests from the internet and answer only inside the machine.",
+      "bid": "ns018"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ns019"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "A failed service does not stop the others",
+          "a separate process and port for each"
+        ],
+        [
+          "Versions are reproducible",
+          "pinned tags in WEB4-ITEMS-REGISTRY/web4-items.json"
+        ],
+        [
+          "The build rejects a violation of the rules",
+          "the prebuild line in package.json"
+        ],
+        [
+          "Isolation on a server is tested by attack",
+          "scripts/dedicated-server/redteam.sh"
+        ],
+        [
+          "The code is open",
+          "the MIT licence"
+        ]
+      ],
+      "bid": "ns020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "ns021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The service template](/en/starters/service-template): the core creates every shared service from it.",
+        "[The product template](/en/starters/personal-hq): sites, workplaces and shops are created from it.",
+        "[The marketplace client](/en/starters/marketplace): the core looks there for a ready service before a new one is built.",
+        "[Shared sign-in](/en/starters/auth): decides who may open the panel of the node.",
+        "How the core distributes work between agents is described in [what the orchestrator of AI agents does](/en/ai-workspace-architect/ai-agent-orchestrator)."
+      ],
+      "bid": "ns022"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with n8n and Mastra",
+      "bid": "ns023"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "Fractera Core",
+        "n8n",
+        "Mastra"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a ready node with services and agents",
+          "a workflow automation platform",
+          "a framework for agents"
+        ],
+        [
+          "Unit of work",
+          "a service with code and its own agent",
+          "a workflow of ready steps",
+          "an agent or a workflow in your code"
+        ],
+        [
+          "Language",
+          "TypeScript",
+          "a visual editor",
+          "TypeScript"
+        ],
+        [
+          "Sign-in, database, memory",
+          "come with the node",
+          "for the workflows themselves",
+          "you connect them"
+        ],
+        [
+          "Who writes the code",
+          "a Claude Code agent in every service",
+          "hardly any code is needed",
+          "a developer"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "Community Edition on your own server, cloud from €20 a month",
+          "open source"
+        ]
+      ],
+      "bid": "ns024"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts about the others were read on their own pages on 24 and 25 December 2026. The price of the n8n cloud is for annual billing.",
+      "bid": "ns025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "ns026"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Fractera Core: many different products on one machine, developed by agents.",
+        "n8n: ready cloud services have to be connected with one another.",
+        "Mastra: agents are built into your own TypeScript product."
+      ],
+      "bid": "ns027"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ns028"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "There is one core per node. While it is stopped, agents do not answer; the sites keep running.",
+        "Agents run only on Claude, a subscription is required.",
+        "The architecture provides for a thousand services; nobody has run that many at once. The real limit is memory.",
+        "A home node needs a computer with 8 GB of memory, and the installation takes 15–25 minutes."
+      ],
+      "bid": "ns029"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Is an API key required?",
+          "a": "Not for the agents, they run on a Claude subscription. An OpenAI key is needed for voice."
+        },
+        {
+          "q": "Can the core publish changes by itself?",
+          "a": "A build, a publication and a purchase require your approval."
+        },
+        {
+          "q": "Can a service in another language be connected?",
+          "a": "Yes, if it keeps the contract of the node: a port, a health check and a passport. The ready checks are written for Next.js."
+        }
+      ],
+      "bid": "ns030"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "It works in full, as described above, and it is made for anybody to finish for themselves, with the Claude Code that lives inside.",
+      "bid": "ns031"
+    }
+  ]
+}

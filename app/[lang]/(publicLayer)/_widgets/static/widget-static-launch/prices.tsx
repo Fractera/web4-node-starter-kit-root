@@ -18,7 +18,7 @@ export function Prices() {
   const w = launchWords(), p = w.prices, gb = (n: number) => `${n} ${p.gb}`
   const backup = <Two off={p.no} on={p.auto} />
   const facts: [string, (x: Plan) => ReactNode][] = [
-    [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => x.net], [p.traffic, () => p.unlimited], [p.backup, () => backup],
+    [p.people, (x) => x.people], [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => x.net], [p.traffic, () => p.unlimited], [p.backup, () => backup],
   ]
   const gifts = (x: Plan) => x.starters || p.every
   const ways = [

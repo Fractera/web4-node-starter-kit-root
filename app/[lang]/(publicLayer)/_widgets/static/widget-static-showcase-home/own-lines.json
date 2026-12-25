@@ -19,6 +19,16 @@
    "ru": "Показывает десять готовых тем, ждёт вашего выбора и переносит цвета и шрифты выбранной на вашу работу."
   }
  },
+ "better-colors": {
+  "tone": [
+   "#ddecf4",
+   "#ad0038"
+  ],
+  "line": {
+   "en": "Builds a palette where every step has a job, then measures each pair of text and ground and reports what fails.",
+   "ru": "Строит палитру, где у каждого оттенка своя работа, затем измеряет контраст каждой пары и пишет, что не читается."
+  }
+ },
  "better-typography": {
   "tone": [
    "#ffc2a6",

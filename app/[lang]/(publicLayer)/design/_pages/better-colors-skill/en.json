@@ -1,0 +1,241 @@
+{
+  "title": "Better Colors — design skill by jakubkrehel",
+  "description": "Builds a colour system where every step has a job, measures the contrast of real pairs on the page, and reports what fails before it changes anything.",
+  "keywords": "better-colors, jakubkrehel/skills, design skill, colour palette, design tokens, contrast, OKLCH, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill will not hand you five nice colours. It gives you something duller and more useful: a row of steps from light to dark, a job for each of them, and a measured number for every pair of words and ground.",
+      "bid": "rlut2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Better Colors skill is",
+      "bid": "qg1f8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules for a system, and a report",
+      "bid": "vdxhs"
+    },
+    {
+      "kind": "text-p",
+      "text": "It comes from the collection `jakubkrehel/skills`. There is one main file, and seven more lie beside it: on colour formats, on usage, on contrast, on making a palette, on its structure, on the names of colours, and on the form of the report. Together they are about 37 KB. The skill can build a colour system from nothing, or check the one a project already has.",
+      "bid": "qfhcc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the drawing skills",
+      "bid": "py8ct"
+    },
+    {
+      "kind": "text-p",
+      "text": "A drawing skill brings a look. This one draws nothing and picks no look. It builds and checks a system of colours, and it reports only a contrast it has measured. It will not choose your brand colour for you, and shadows and icons belong to other skills of the same collection.",
+      "bid": "kzdij"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "a7uke"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two ramps, and a job for every step",
+      "bid": "uph24"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill calls a row of steps in one hue a ramp. Most products need two of them: a neutral one for backgrounds, lines and text, and an accent for the things you press. A red for danger or a green for success is added only if the product shows such a state. Each step exists because something on the page needs it, and a step without a job is not made.",
+      "bid": "tjnkk"
+    },
+    {
+      "kind": "text-p",
+      "text": "The steps are computed with a colour library, never picked by eye. The hue stays the same from end to end, the colour is strongest in the middle, and the light steps lie closer together. A dark version is not the light one turned round: its accent is calmer, and every pair is measured again. The code uses two layers of names. One names the value, the other names the job, and the parts of a page touch only the second. That way a theme can change without anyone hunting through the code.",
+      "bid": "pz2i9"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It measures, reports and waits",
+      "bid": "ptlp1"
+    },
+    {
+      "kind": "text-p",
+      "text": "Words are measured on what is really under them, not on the background of the page. The skill compares the result with the usual limits, 4.5 to 1 for ordinary text and 3 to 1 for large text and for parts of an interface, and adds a second measure called APCA. If a pair fails, it says so and leaves the colour alone. It changes the colour only when you ask. The report has three levels, high, medium and low, and what could not be checked is written down as \"Not verified\".",
+      "bid": "znpl2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "vxqvf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A product that will live for a while",
+      "bid": "lguz3"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if you are building a product or a site that will grow, if you want a dark version, or if somebody has told you that your text is hard to read. It is a poor fit if you hope for a mood, an illustration or a finished look. For a single poster the two layers of names are more work than they save.",
+      "bid": "sffj3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "s3zut"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring your brand colour if you have one, and say whether it is fixed. A fixed colour stays exactly as it is, and the ramp is built around it. Say which states your product shows, such as errors or warnings. And say in advance whether the agent may mend a failing pair, because without that it only reports.",
+      "bid": "mu1za"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "otbda"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "aym6x"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "tq5p7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "sdf9c"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. This skill brings no look of its own, so in a round it helps to name your colours and the kind of page in the brief.",
+      "bid": "vvhib"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "rpjal"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Six findings, four mended",
+      "bid": "mxdi7"
+    },
+    {
+      "kind": "text-p",
+      "text": "For our own preview page a script computed twelve steps of an icy blue and eight of cherry, plus one calmer cherry for the night. We kept the first version unchanged and had the skill review it. The report had six findings: one high, two medium and three low. The high one was about small words on the sixth cherry step. Their contrast was 4.32 where 4.5 is needed. The step became a little lighter, and now it is 4.59.",
+      "bid": "k5ebg"
+    },
+    {
+      "kind": "text-p",
+      "text": "Four findings were mended in full. Two are left on purpose, one of them mended in part, and the second report ended with \"Approve\". The agent that built the colours also judged them, so take that word for what it is. And the skill looks at colour only. The outline of a glass on our page was broken, and it was the main agent of our node that saw it.",
+      "bid": "e47di"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow, and what nobody checked",
+      "bid": "kgewp"
+    },
+    {
+      "kind": "text-p",
+      "text": "Small words still stand on two middle steps. That is the weak spot of any ramp: on a tone in the middle neither dark nor white words stand out well, whatever you do with the words. The same button is an outline at the top of our page and filled at the end, because the skill allows only one filled action in a view and the first screen had already given it away. Our neutral also has more colour in it than the skill suggests, since it had to look like cold water. And one gap between two steps came out slightly small.",
+      "bid": "bcvd3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Several things stayed \"Not verified\": the page on a real screen in daylight, on a real telephone, in Safari and in Firefox; screens that can show more colours than usual; the system setting for more contrast; and how the two hues look to someone who confuses red and green.",
+      "bid": "a0wf7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "e3dn1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "oulok"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@better-colors`"
+        ],
+        [
+          "Skill folder",
+          "[better-colors](https://github.com/jakubkrehel/skills/tree/main/skills/better-colors)"
+        ],
+        [
+          "Author",
+          "Jakub Krehel"
+        ],
+        [
+          "Licence",
+          "MIT, Copyright (c) 2026 Jakub Krehel"
+        ],
+        [
+          "GitHub stars",
+          "14,602 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "jrgaq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "huebo"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/better-colors/index.html) shows a glass of clear water in seven flat layers, with a finished post written in it: \"We are open this Sunday.\" and \"Publish it?\" That idea came with our task and not from the skill, and the words are the Fractera landing page. The cherry drop over the glass is the button \"Yes\". Press it and the drop falls, the layers turn cherry from the top down, and a line says \"It goes out to your channel now.\" \"Undo\" or Escape makes the water clear again. On a phone the change happens at once, without motion.",
+      "bid": "dm6bt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down, six vessels on one shelf carry the six jobs. Four are coloured, while posting and paying are clear and have a drop hanging over them. In the section \"Open code.\" the two ramps stand as two glasses, each layer with its job and its measured contrast, and the link \"Read the colour report\" leads to both reports.",
+      "bid": "tf4mf"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Better Colors",
+      "page": "/design-live/better-colors/index.html",
+      "shot": "/design-live/better-colors/desktop.png",
+      "bid": "yuy2b"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Better Colors skill by Jakub Krehel?",
+          "a": "A set of rules for colour systems. An agent uses it to build a palette with a job for every step, or to check an existing one and report what fails."
+        },
+        {
+          "q": "Will it choose my colours?",
+          "a": "It does not pick a brand colour or a look. Give it the colour you have, and it builds the steps around it."
+        },
+        {
+          "q": "Will it change colours that are hard to read?",
+          "a": "Only if you ask. Otherwise it names the pair, its measured contrast and the limit it misses."
+        },
+        {
+          "q": "Does it make a dark version?",
+          "a": "It has rules for one: a calmer accent, more distance between the dark steps, and every pair measured again."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "ewndi"
+    }
+  ]
+}

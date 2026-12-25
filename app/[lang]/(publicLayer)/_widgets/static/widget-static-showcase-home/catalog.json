@@ -328,6 +328,17 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
+   "id": "jakubkrehel/skills@better-colors",
+   "name": "Better Colors",
+   "by": "jakubkrehel/skills",
+   "href": "/en/design/better-colors-skill",
+   "ready": true,
+   "preview": "better-colors",
+   "note": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for…",
+   "stars": 10361,
+   "repo": "https://github.com/jakubkrehel/skills"
+  },
+  {
    "id": "cline/skills@frontend-design",
    "name": "Frontend Design",
    "by": "cline/skills",
@@ -530,16 +541,6 @@
    "note": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source…",
    "stars": 8662,
    "repo": "https://github.com/google-labs-code/stitch-skills"
-  },
-  {
-   "id": "jakubkrehel/skills@better-colors",
-   "name": "Better Colors",
-   "by": "jakubkrehel/skills",
-   "href": "https://design.fractera.ai/en/better-colors-skill",
-   "ready": false,
-   "note": "Guides an agent through building and auditing a color system: generating ramps, mapping steps to semantic roles, naming tokens by hue for…",
-   "stars": 10361,
-   "repo": "https://github.com/jakubkrehel/skills"
   },
   {
    "id": "firecrawl/firecrawl-workflows@firecrawl-website-design-clone",

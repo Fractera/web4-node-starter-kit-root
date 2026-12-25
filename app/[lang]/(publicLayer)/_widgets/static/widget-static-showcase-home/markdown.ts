@@ -7,7 +7,7 @@ import { faqOf } from './faq'
 // the first screen, the story step by step, the library with every card and its address, the recipe.
 type Step = { k: string; t: string; how: string; gain: string; eg: string }
 type W = {
-  home: { title: string; sub: string; lead: string; open: string; code: string; cat: string; catLead: string; turn: string; turnText: string; live: string; made: { t: string; p: string; rows: [string, string][]; b: string; bt: string } }
+  home: { title: string; sub: string; lead: string; open: string; code: string; cat: string; catLead: string; note: { t: string; p: string }; turn: string; turnText: string; live: string; made: { t: string; p: string; rows: [string, string][]; b: string; bt: string } }
   story: { how: string; gain: string; eg: string; open: { eg: string }; steps: Record<string, Step>; end: { title: string; text: string; free: string } }
 }
 
@@ -24,7 +24,7 @@ export function markdown(lang: string): string {
     out.push(`## ${s.t}`, '', `*${s.k}*`, '', `**${w.story.how}.** ${s.how}`, '', `**${w.story.gain}.** ${s.gain}`, '', `**${w.story.eg}** ${s.eg}`, '')
   }
   out.push(`## ${w.story.end.title}`, '', w.story.end.text, '', w.story.end.free, '')
-  out.push(`## ${n(w.home.cat)}`, '', n(w.home.catLead), '', `${w.home.turn} ${w.home.turnText}`, '')
+  out.push(`## ${n(w.home.cat)}`, '', n(w.home.catLead), '', `**${w.home.note.t}** ${w.home.note.p}`, '', `${w.home.turn} ${w.home.turnText}`, '')
   for (const c of all) out.push(`- [${c.name}](${c.href}) — ${c.by}${c.live ? ` · ${w.home.live}` : ''}${c.line ? `. ${c.line}` : ''}`)
   // Step 3-16 (SPEC-2 §3): how an author adds a skill — one line.
   out.push('', addSkillLine(lang))

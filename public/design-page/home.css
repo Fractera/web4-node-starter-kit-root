@@ -173,6 +173,11 @@ html:not(.dark) .dsp .srf i{color:#b3122f}
 @media (max-width:44rem){.dsp .cat .skadd .skcode{margin-left:-46px}.dsp .cat .skadd .skcode code{font-size:.7813rem;padding:10px}}
 @media (max-width:24.3125rem){.dsp .cat .skadd .skcode code{font-size:.7188rem;padding:10px 6px}.dsp .pgrs{display:flex;box-sizing:border-box;width:100%;gap:2px}.dsp .pgr :is(.pgi,.pgp,.pgn){flex:1;min-width:0}.dsp .pgr{align-items:stretch}.dsp .pgr small{text-align:center}}
 @media (max-width:22.4375rem){.dsp .cat .skadd .skcode{flex-wrap:wrap}.dsp .cat .skadd .skcode code{flex:1 0 100%;box-sizing:border-box}.dsp .cat .skadd .skcopy{width:100%;height:42px}.dsp .cat .skadd .skcta{white-space:normal;padding:10px 14px;gap:8px;text-align:center}}
+/* the orange note over the cards (Roma 2163): one flat field, dark words on it 8 : 1 and more, day and night alike */
+.dsp .note{display:flex;align-items:flex-start;gap:16px;max-width:920px;margin:36px 0 0;padding:20px 26px 21px 20px;border-radius:22px;background:#ff9a3d;color:#2a1000}
+.dsp .note svg{flex:none;margin-top:1px}
+.dsp .note p{margin:0;font-size:1.0938rem;line-height:1.5;color:inherit}.dsp .note b{font-weight:740}
+@media (max-width:44rem){.dsp .note{gap:12px;margin:24px 0 0;padding:16px 18px 17px 14px;border-radius:18px}.dsp .note svg{width:25px;height:25px}.dsp .note p{font-size:1rem;line-height:1.45}}
 
 /* the Chinese title breaks between its two parts, never inside a word */
 .dsp h1:lang(zh){word-break:keep-all}

@@ -1,0 +1,244 @@
+{
+  "title": "Prototype — design skill by emilkowalski",
+  "description": "Prototype by Emil Kowalski has an agent build several working versions of one piece of an interface, so you can flip between them and choose.",
+  "keywords": "prototype, emilkowalski/skills, design skill, AI agent skill, Claude Code skill, UI variants, interface prototype",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You want a toast, a pricing card or a delete button, and the first version an agent draws is the only one you get to judge. Prototype makes it build several versions of that one piece, puts them behind a switcher and waits while you flip through them and pick.",
+      "bid": "p3k7a"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Prototype skill is",
+      "bid": "q8m2d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One piece, several versions",
+      "bid": "r5t9c"
+    },
+    {
+      "kind": "text-p",
+      "text": "Prototype is a skill by Emil Kowalski, published in his collection of skills for designers and engineers under the MIT licence. It takes one piece of an interface that you describe, such as \"a hold-to-delete button\", and builds versions of it that really differ. Each one has to work fully, with real words and no dead buttons, so that any of them is good enough to ship. It does not review an interface you already have, plan fixes or choose libraries. The same collection has other skills for that.",
+      "bid": "s1v4e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from its neighbours",
+      "bid": "t6w8f"
+    },
+    {
+      "kind": "text-p",
+      "text": "Matt Pocock has a skill with the same name, and it answers another kind of need: it makes throw-away versions of a whole page, or of logic, to answer a question. Read [its description](/en/design/mattpocock-prototype-skill) or open [its preview](/design-live/mattpocock-prototype/index.html). Among Emil Kowalski's own skills, `emil-design-eng` is the main one, mostly about animation with some design advice. `review-animations` reviews animations strictly by his rules, `improve-animations` looks through the animations of a codebase and writes plans, and `pick-ui-library` picks a library. Prototype is the one that builds versions for a person to choose from.",
+      "bid": "u2x5g"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "v7y3h"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Six phases",
+      "bid": "w9z6j"
+    },
+    {
+      "kind": "text-p",
+      "text": "It runs only when you call it. Called with no request, it answers with one sentence and waits. With a request, it first restates the piece in one sentence and takes only that one thing in a run. Then it looks at your project: the stack, the design tokens, the character of the product and what will surround the piece. With no project to read, it uses neutral greys, one accent colour and the system font.",
+      "bid": "x4a1k"
+    },
+    {
+      "kind": "text-p",
+      "text": "Next it names the directions, three by default and five at most. Each gets a name and an axis along which it differs, for example layout, density, personality, motion or interaction. Two that differ only in colour or wording count as one, and if two come out alike it cuts one and tells you. It builds them on an isolated route or in one HTML file and shows one at a time, full size, in realistic surroundings. Your production code stays untouched while you explore.",
+      "bid": "y8b4m"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The switcher and the choice",
+      "bid": "z2c7n"
+    },
+    {
+      "kind": "text-p",
+      "text": "The switcher is a small dark pill at the bottom of the screen. Number keys and arrows move between versions, R plays an animation again, and the address remembers your choice. The skill has the agent copy this switcher word for word, whatever your project looks like. When everything works, the agent gives you a table saying when each version is right and what it costs, then stops. It never names a favourite. You can ask for more versions with `x5`, for a new round around one of them with `riff`, or tell it to `keep` one. Only then does that version go into your code, and the prototype is deleted unless you ask to keep it.",
+      "bid": "a5d9p"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "b1e6q"
+    },
+    {
+      "kind": "text-h3",
+      "text": "People who want to choose by trying",
+      "bid": "c3f8r"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits a developer or designer who is still exploring one control or block and would rather press it than argue about a mock-up. It is meant for that early stage. It is a poor fit if you need a whole page designed, if you want an audit of what you have, or if you hope the agent will decide for you. It will lay out the trade-offs and leave the decision with you.",
+      "bid": "d7g2s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to have ready",
+      "bid": "e9h4t"
+    },
+    {
+      "kind": "text-p",
+      "text": "Describe one piece and say what it is for. It helps to run the skill inside your project, so that it can read your colours and fonts. The author's page gives the install command, `npx skills@latest add emilkowalski/skills --skill prototype`, and you call it with `/prototype`. The whole collection can also be installed as a Claude Code plugin, and then its skills are called with `emil:` before the name. Plan some time for trying the versions yourself, on the device where people will use the piece. Its bar for motion is strict: entrances ease out, most take under 300 milliseconds, and the setting for reduced motion is respected.",
+      "bid": "f4j1u"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "g6k5v"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "h8m3w"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "j2n7x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "k5p9y"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. Keep in mind that a round draws a home page, while Prototype is written for one piece of an interface.",
+      "bid": "m1q4z"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "n7r2a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It never designs the page",
+      "bid": "p9s6b"
+    },
+    {
+      "kind": "text-p",
+      "text": "One run covers one piece. On our preview, the skill made the control on the first screen and nothing else. The page around it is our own drawing, so do not judge the skill by the landing page. The choice between the versions also stays with you, which is a problem if nobody on your side wants to make it.",
+      "bid": "q3t8c"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The switcher needed changes",
+      "bid": "r6u1d"
+    },
+    {
+      "kind": "text-p",
+      "text": "The author asks for the switcher to be copied exactly, and on a static landing page we could not keep all of it. Fixed to the window, it would have followed the reader down the page and covered buttons, so it now sits under the control. There is no replay button, by the author's own condition, because nothing moves before you do. Its buttons are 28 pixels high, so we widened the area you can press to 44 pixels without changing how they look. The highlight does not slide on a phone. The reference code also loses keyboard focus at each switch, and ours keeps it. We did not delete the prototype after the choice either, since the study itself is what we show.",
+      "bid": "s8v5e"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "t2w9f"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "u4x3g"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`emilkowalski/skills@prototype`"
+        ],
+        [
+          "Skill folder",
+          "[skills/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype)"
+        ],
+        [
+          "Author",
+          "Emil Kowalski"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "GitHub stars",
+          "68,066 on 25 December 2026, for the whole repository"
+        ],
+        [
+          "Skill last changed",
+          "13 December 2026"
+        ],
+        [
+          "Author's page",
+          "[aiforui.dev/skills/prototype](https://aiforui.dev/skills/prototype)"
+        ]
+      ],
+      "bid": "v6y7h"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "w1z4j"
+    },
+    {
+      "kind": "text-p",
+      "text": "We ran the skill by its phases on one question: how should an assistant ask for your yes? The first screen asks \"Post the plum cake recipe?\" and gives three answers behind the switcher. In Slide you drag the thumb to the end, in Tap you press once, and in Hold you keep pressing for 900 milliseconds. After a yes, a line and an Undo button appear. Keys 1, 2 and 3 or the arrows switch versions, except while the slider has the focus, when the arrows move its thumb. On a computer the waiting thumb also answers a moving mouse. This is a study of one control: in Fractera itself you are asked by a card with a button in Telegram.",
+      "bid": "x5a8k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What each way costs",
+      "bid": "y3b2m"
+    },
+    {
+      "kind": "text-p",
+      "text": "Slide fits a yes that cannot be taken back, such as a payment. It is the slowest with a mouse, and on a phone the last stretch is short, about 48 pixels of 390. Tap fits something you approve many times a day and can undo each time, though a pocket or a hurried finger can do it too. Hold works with one hand on a phone where there is no room for a long track. Nobody discovers it without reading, it is hard for a trembling hand, and a screen reader that sends a plain click cannot give the yes at all. All three are very large and push the rest of the page down.",
+      "bid": "z7c6n"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Prototype",
+      "page": "/design-live/emilkowalski-prototype/index.html",
+      "shot": "/design-live/emilkowalski-prototype/desktop.png",
+      "bid": "a9d1p"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Prototype skill by Emil Kowalski?",
+          "a": "A skill that has an agent build several working versions of one described piece of an interface and show them behind a switcher, so that you can pick one."
+        },
+        {
+          "q": "Can it design my whole website?",
+          "a": "No. It takes one piece in a run, such as a toast, a card or a button. The page around it needs other work."
+        },
+        {
+          "q": "How many versions will I get?",
+          "a": "Three by default and five at most. You can ask for more afterwards, or for a new round around the one you like."
+        },
+        {
+          "q": "Does it tell me which one is best?",
+          "a": "No. It shows when each one is right and what it costs, and you decide."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, the skill is under the MIT licence. The author's page also offers a paid course, which you do not need in order to use the skill."
+        }
+      ],
+      "bid": "b4e7q"
+    }
+  ]
+}

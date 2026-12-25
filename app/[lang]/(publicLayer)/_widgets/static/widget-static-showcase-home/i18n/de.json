@@ -14,6 +14,10 @@
   "turnText": "Gib den Stilen, die dir gefallen, einen Stern und sag deinem Agenten einen Satz über deine Website.",
   "k": "Die Bibliothek",
   "cat": "108 Design-Skills für Claude Code",
+  "note": {
+   "t": "Ein Skill ist noch nicht die ganze Website.",
+   "p": "Wie deine Website wirklich aussieht, hängt auch von deinem Briefing und den Referenzen ab, die du dem Agenten gibst. Die Seiten unten ähneln sich, weil alle dasselbe Briefing haben."
+  },
   "catLead": "%LIVE% davon haben schon eine fertige Seite zum Durchscrollen: immer dieselbe Website, jedes Mal von anderer Hand gezeichnet. Die übrigen kommen noch dran.",
   "sort": "Sortieren",
   "sorts": [
@@ -248,6 +252,7 @@
   "anthropics-theme-factory": "Zeigt zehn fertige Themen, wartet auf deine Wahl und legt die gewählten Farben und Schriften auf das, was du gemacht hast.",
   "canvas-design": "Schreibt eine Designphilosophie und zeichnet danach ein Bild: PNG oder PDF.",
   "ecc-design-system": "Liest Farben, Schriften und Abstände aus einer Seite, schreibt sie auf und bewertet die Seite in zehn Punkten.",
+  "emilkowalski-prototype": "Baut drei wirklich verschiedene Fassungen eines Bedienelements, die Sie live vergleichen und auswählen.",
   "grill-with-docs": "Fragt dich in Runden nach deinem Plan und notiert die Begriffe, auf die ihr euch einigt.",
   "mattpocock-prototype": "Zeichnet eine Seite auf drei Arten und lässt dich zwischen ihnen wechseln.",
   "nexu-io-design-brief": "Macht aus einem vagen Wunsch acht klare Entscheidungen und nennt jede, die Sie offen gelassen haben.",

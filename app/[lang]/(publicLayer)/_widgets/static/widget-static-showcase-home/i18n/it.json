@@ -14,6 +14,10 @@
   "turnText": "dai una stella agli stili che ti piacciono, poi racconta al tuo agente il tuo sito in una frase.",
   "k": "La raccolta",
   "cat": "108 skill di design per Claude Code",
+  "note": {
+   "t": "Una skill non è tutto il sito.",
+   "p": "Il tuo schermo reale dipende anche dal tuo brief e dai riferimenti che dai all’agente. Le pagine qui sotto si somigliano perché hanno tutte lo stesso brief."
+  },
   "catLead": "%LIVE% di queste hanno già una pagina vera da scorrere: sempre lo stesso sito, ogni volta disegnato da una mano diversa. Le altre aspettano il loro turno.",
   "sort": "Ordina",
   "sorts": [
@@ -248,6 +252,7 @@
   "anthropics-theme-factory": "Mostra dieci temi pronti, aspetta la tua scelta e applica i colori e i caratteri scelti a ciò che hai fatto.",
   "canvas-design": "Scrive una filosofia di design e poi ne disegna un’immagine: PNG o PDF.",
   "ecc-design-system": "Ricava da una pagina colori, caratteri e distanze, li annota e valuta la pagina su dieci punti.",
+  "emilkowalski-prototype": "Costruisce tre versioni davvero diverse dello stesso elemento, da confrontare dal vivo prima di scegliere.",
   "grill-with-docs": "Ti fa domande sul tuo piano a giri e annota le parole su cui vi accordate.",
   "mattpocock-prototype": "Disegna una pagina in tre modi diversi e ti fa passare dall’uno all’altro.",
   "nexu-io-design-brief": "Trasforma un desiderio vago in otto decisioni chiare e indica quelle che hai lasciato aperte.",

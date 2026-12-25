@@ -22,6 +22,17 @@
    "repo": "https://github.com/pbakaus/impeccable"
   },
   {
+   "id": "nexu-io/open-design@design-brief",
+   "name": "Design Brief",
+   "by": "nexu-io/open-design",
+   "href": "/en/design/nexu-io-design-brief-skill",
+   "ready": true,
+   "preview": "nexu-io-design-brief",
+   "note": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette…",
+   "stars": 105591,
+   "repo": "https://github.com/nexu-io/open-design"
+  },
+  {
    "id": "nexu-io/open-design@frontend-design",
    "name": "Frontend Design",
    "by": "nexu-io/open-design",
@@ -196,15 +207,26 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "nexu-io/open-design@design-brief",
-   "name": "Design Brief",
+   "id": "nexu-io/open-design@creative-director",
+   "name": "Creative Director",
    "by": "nexu-io/open-design",
-   "href": "/en/design/nexu-io-design-brief-skill",
+   "href": "/en/design/creative-director-skill",
    "ready": true,
-   "preview": "nexu-io-design-brief",
-   "note": "Turns a short design request, either a structured key-value brief or plain English, into a fixed set of design dimensions such as palette…",
+   "preview": "open-design-creative-director",
+   "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…",
    "stars": 105591,
    "repo": "https://github.com/nexu-io/open-design"
+  },
+  {
+   "id": "emilkowalski/skills@prototype",
+   "name": "Prototype",
+   "by": "emilkowalski/skills",
+   "href": "/en/design/emilkowalski-prototype-skill",
+   "ready": true,
+   "preview": "emilkowalski-prototype",
+   "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…",
+   "stars": 53028,
+   "repo": "https://github.com/emilkowalski/skills"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
@@ -227,17 +249,6 @@
    "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-  },
-  {
-   "id": "nexu-io/open-design@creative-director",
-   "name": "Creative Director",
-   "by": "nexu-io/open-design",
-   "href": "/en/design/creative-director-skill",
-   "ready": true,
-   "preview": "open-design-creative-director",
-   "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…",
-   "stars": 105591,
-   "repo": "https://github.com/nexu-io/open-design"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -442,16 +453,6 @@
    "note": "This skill guides an agent through improving the layout, hierarchy, spacing and states of an existing interface using the project's own…",
    "stars": 81,
    "repo": "https://github.com/uizze/uizze"
-  },
-  {
-   "id": "emilkowalski/skills@prototype",
-   "name": "Prototype",
-   "by": "emilkowalski/skills",
-   "href": "https://design.fractera.ai/en/emilkowalski-prototype-skill",
-   "ready": false,
-   "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…",
-   "stars": 53028,
-   "repo": "https://github.com/emilkowalski/skills"
   },
   {
    "id": "arvindrk/extract-design-system@extract-design-system",

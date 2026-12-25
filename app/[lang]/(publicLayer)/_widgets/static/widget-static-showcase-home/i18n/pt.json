@@ -14,6 +14,10 @@
   "turnText": "dê uma estrela aos estilos de que gostar e conte ao seu agente sobre o seu site em uma frase.",
   "k": "A biblioteca",
   "cat": "108 skills de design para o Claude Code",
+  "note": {
+   "t": "Uma skill não é o site inteiro.",
+   "p": "A sua tela real depende também do seu briefing e das referências que você passa ao agente. As páginas abaixo se parecem porque todas têm o mesmo briefing."
+  },
   "catLead": "%LIVE% delas já têm uma página de verdade para rolar: sempre o mesmo site, cada vez desenhado por outra mão. As outras esperam a vez.",
   "sort": "Ordenar",
   "sorts": [
@@ -248,6 +252,7 @@
   "anthropics-theme-factory": "Mostra dez temas prontos, espera a sua escolha e aplica as cores e as letras escolhidas ao que você fez.",
   "canvas-design": "Escreve uma filosofia de design e depois desenha uma imagem a partir dela: PNG ou PDF.",
   "ecc-design-system": "Tira de uma página as cores, as letras e as distâncias, anota tudo e avalia a página em dez pontos.",
+  "emilkowalski-prototype": "Cria três versões realmente diferentes de um mesmo elemento para você comparar ao vivo e escolher.",
   "grill-with-docs": "Pergunta sobre o seu plano em rodadas e anota as palavras em que vocês concordam.",
   "mattpocock-prototype": "Desenha uma página de três jeitos e deixa você alternar entre eles.",
   "nexu-io-design-brief": "Transforma um desejo vago em oito decisões claras e aponta as que você deixou em aberto.",

@@ -1,0 +1,35 @@
+{
+  "source": "Pub. 102, International Code of Signals, United States Edition, 1969 Edition (Revised 2020), the colour chart on page 2 of the PDF; read by eye and written here in words before the check was run",
+  "url": "https://www.dco.uscg.mil/Portals/9/NMC/pdfs/examinations/Pub102_2020.pdf",
+  "proportion": "5 wide, 4 high on the chart",
+  "flags": {
+    "A": "columns: white 3, blue 7; swallowtail",
+    "B": "columns: red 1; swallowtail",
+    "C": "rows: blue 1, white 1, red 1, white 1, blue 1",
+    "D": "rows: yellow 1, blue 3, yellow 1",
+    "E": "rows: blue 1, red 1",
+    "F": "field white, diamond red to the four edges",
+    "G": "columns: yellow 1, blue 1, yellow 1, blue 1, yellow 1, blue 1",
+    "K": "columns: yellow 1, blue 1",
+    "M": "field blue, saltire white 18",
+    "N": "checks 4 by 4: blue first, white",
+    "O": "falling diagonal: red above, yellow below",
+    "P": "field blue, rectangle white 58 by 44",
+    "Q": "columns: yellow 1",
+    "R": "field red, cross yellow 25",
+    "S": "field white, rectangle blue 58 by 50",
+    "T": "columns: red 1, white 1, blue 1",
+    "U": "checks 2 by 2: red first, white",
+    "W": "field blue, rectangle white 58 by 58, rectangle red 28 by 28",
+    "X": "field white, cross blue 25",
+    "Y": "stripes rising to the right, 10: yellow first at the upper left, red last at the lower right",
+    "Z": "four triangles meeting in the middle: yellow above, blue at the free edge, red below, black at the line",
+    "1": "pennant, field white, disc red at 23 of the length",
+    "2": "pennant, field blue, disc white at 24 of the length",
+    "3": "pennant, columns: red 3, white 3, blue 4"
+  },
+  "morse": {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.", "G": "--.", "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..", "M": "--",
+    "N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--", "Z": "--.."
+  }
+}

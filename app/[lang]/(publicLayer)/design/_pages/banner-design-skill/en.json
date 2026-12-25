@@ -1,0 +1,275 @@
+{
+  "title": "Banner Design — design skill by nextlevelbuilder",
+  "description": "Banner Design has an agent draw one picture with words at the exact size of a platform. What it asks of you, where it falls short and how it is used in Fractera.",
+  "keywords": "banner-design, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, banner sizes, safe zone",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Banner Design is a skill by nextlevelbuilder that has an agent make one picture with words on it for one exact size: a cover or post for social media, an advertisement, the first screen of a website or a piece for print.",
+      "bid": "bnd01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Banner Design does with a page",
+      "bid": "bnd02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The size comes first",
+      "bid": "bnd03"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill begins with where the banner will stand. Its reference file lists twelve sizes for social media, eight for display advertisements, four for a website and four for print, and each comes with the area that stays visible and safe. It also describes 22 art directions, one line on each. The two files do not name every size alike: SKILL.md gives LinkedIn's personal banner and leaves out the company cover, which the reference has.",
+      "bid": "bnd04"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A few firm rules",
+      "bid": "bnd05"
+    },
+    {
+      "kind": "text-p",
+      "text": "The important things stand in the middle 70 to 80 per cent of the canvas, and the words and the call stay 50 to 100 pixels from the edges. There is one call, at the lower right, at least 44 pixels high, and it begins with a verb. The rules allow two typefaces at most, text from 16 pixels, a headline from 32, a contrast of 4.5 to 1 and no more than seven words in a line. For print they ask for 300 dots per inch, CMYK colour and 3 to 5 millimetres of bleed.",
+      "bid": "bnd06"
+    },
+    {
+      "kind": "text-p",
+      "text": "One rule is easy to read too widely. The limit of less than 20 per cent of text applies to advertisements. A square post on our preview has words over 23.1 per cent of its area, and as an advertisement it would need a smaller headline.",
+      "bid": "bnd07"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "bnd08"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Questions, then directions",
+      "bid": "bnd09"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent asks for the purpose, the platform and size, the content, your brand, a style and how many options you want, three by default. It then reads the reference for that size and picks two or three directions, saying how each serves the purpose. When a browser is there and you allow it, it may look at three to five outside examples first, and the reference lists search phrases for Pinterest.",
+      "bid": "bnd10"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Drawing and export",
+      "bid": "bnd11"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each option is drawn in HTML and CSS at the exact size. Your own pictures come first, forms made in CSS second, and generated pictures third if an image tool is present. A generated picture carries no letters. The agent then captures a PNG at the exact size and checks it. Where it cannot capture one, it hands you the HTML and says that the PNG is still to be made. You see all options side by side with the style, the reason and the size, and the rounds go on until you approve one.",
+      "bid": "bnd12"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "bnd13"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "bnd14"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits someone who has a message and a call to put on a cover, a post or a website's first screen, and needs the same idea at several sizes. Because the drawing is HTML and CSS, you can change a word or a colour later without starting over. The folder is small: SKILL.md and one reference, with no script, font or picture.",
+      "bid": "bnd15"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "bnd16"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill says it does not edit video, design a whole website or handle print production. It is also a poor choice if you want a tool that proves your words stay inside the safe zone, since it brings no check of its own.",
+      "bid": "bnd17"
+    },
+    {
+      "kind": "text-p",
+      "text": "[Canvas Design](/en/design/canvas-design-skill) by Anthropic writes a philosophy and then makes a work with very little text, not tied to the size of a platform. [ui-ux-pro-max](/en/design/nextlevelbuilder-ui-ux-pro-max-skill), from the same repository as Banner Design, chooses a style, colours and fonts for a product. [Design System](/en/design/uupm-design-system-skill) orders values into three layers, and [UI Styling](/en/design/ui-styling-skill) builds the working parts of an interface.",
+      "bid": "bnd18"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "bnd19"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A short brief",
+      "bid": "bnd20"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say where the picture will be shown and what it should make a person do. Give the exact headline and the words of the call, and hand over your colours, typeface and pictures if you have them. With no colours or style given, the agent has to choose, and you should expect to argue about its choice in the first round.",
+      "bid": "bnd21"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The last look",
+      "bid": "bnd22"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open every size yourself before you publish it. Check that no word sits too near an edge, that the call is where a thumb or a pointer can reach it, and that the long banner and the tall one still say the same thing. For print, have someone who prepares files for a printer check the colour and the bleed.",
+      "bid": "bnd23"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "bnd24"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A safe zone nobody measures",
+      "bid": "bnd25"
+    },
+    {
+      "kind": "text-p",
+      "text": "The rules name the safe zone, and the agent is left to keep to it. For our preview we wrote a check that counts the box of every word from the outlines in the font file and stops the build if a word or the call leaves the middle 80 per cent of each side. Several words stand within 5 pixels of that line, which the eye alone would not settle.",
+      "bid": "bnd26"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A PNG that needs a capture tool",
+      "bid": "bnd27"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's export step expects the agent to capture the finished banner. Our PNG files were not made that way. A script drew them from the same numbers as the HTML, with the letters as outlines from the font, so they are no screenshots of a browser. Each has the exact size of its HTML, and you should still compare the two before using a PNG.",
+      "bid": "bnd28"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Banner Design is used in Fractera",
+      "bid": "bnd29"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "bnd30"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Banner Design is one of them.",
+      "bid": "bnd31"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add a brief if you like, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You look at the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design. The studio and its skills are free, and each test page is built on your own Claude subscription.",
+      "bid": "bnd32"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "bnd33"
+    },
+    {
+      "kind": "text-p",
+      "text": "Our preview is built on signal flags from the International Code of Signals. In the edition of Pub. 102 revised in 2020, the flag C alone means yes, K means «I wish to communicate with you», X means «Stop carrying out your intentions and watch for my signals» and RQ marks a question. The pair YZ, from an earlier printing of the same book, says that the words which follow are in plain language. The other flags on the page stand for letters of a word, as the Code allows. The page flies 48 flags of 24 kinds, and a script compared their drawing with the colour chart at 1,191,412 points.",
+      "bid": "bnd34"
+    },
+    {
+      "kind": "text-p",
+      "text": "Following the skill's method, we drew three directions at 1500 by 500 pixels and chose the line of flags, the one that kept its meaning at every size. It became four banners: 1920 by 1080, 1500 by 500, 1080 by 1080 and 1080 by 1920, each as HTML and PNG. No picture from Pinterest and no image generator was used. The type is Barlow Condensed and Barlow. The automated checker axe-core failed no rule at desktop and phone width. The page was not tried with a screen reader, on a real phone or in Safari or Firefox.",
+      "bid": "bnd35"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "bnd36"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "bnd37"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill sits in the repository nextlevelbuilder/ui-ux-pro-max-skill under the MIT licence, and its file names claudekit as author, version 1.0.0. It was last changed on 31 August 2026. The repository had 170,870 GitHub stars on 25 December 2026. They belong to the whole repository, and the table below shows the catalog's older count.",
+      "bid": "bnd38"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@banner-design`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "43,685"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "kdx2l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "bnd39"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview and press Yes to see flag C go up to the line. Lower on the page you can open each of the finished banners.",
+      "bid": "bnd40"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Banner Design",
+      "page": "/design-live/uupm-banner-design/index.html",
+      "shot": "/design-live/uupm-banner-design/desktop.png",
+      "bid": "dd39j"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Banner Design skill?",
+          "a": "A skill by nextlevelbuilder that guides an agent to draw banners in HTML and CSS at the exact size of a platform, in two or three art directions, and to export them as PNG."
+        },
+        {
+          "q": "Which sizes does it know?",
+          "a": "Its reference lists twelve sizes for social media, eight for display advertisements, four for a website and four for print."
+        },
+        {
+          "q": "Does it need an image generator?",
+          "a": "No. It uses your pictures or forms made in CSS first, and a generator only if one is there."
+        },
+        {
+          "q": "Will it check the safe zone for me?",
+          "a": "It states the rule and has no script that measures it. Look at each size yourself, or ask the agent to write a check."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is under the MIT licence. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "bnd41"
+    }
+  ]
+}

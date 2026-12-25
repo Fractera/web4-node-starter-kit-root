@@ -1,0 +1,47 @@
+{
+  "safe": 0.8,
+  "finished": [
+    {
+      "file": "line-1920x1080", "size": [1920, 1080], "for": "the first screen of a website", "table": "Website, full-width hero, 1920 × 600-1080",
+      "ground": "fog", "lines": [[0, 250, 1920, 90]],
+      "flags": [["Y", 0, -40, 330], ["E", 0, 330, 400], ["S", 0, 780, 470], ["C", 0, 1290, 690]],
+      "words": [["One flag says yes.", 192, 790, 160], ["The rest is ready.", 192, 932, 160]],
+      "name": [1348, 838, 72], "call": [1348, 872, 380, 100, 56]
+    },
+    {
+      "file": "line-1500x500", "size": [1500, 500], "for": "the cover of an X profile", "table": "Twitter/X, header, 1500 × 500",
+      "ground": "fog", "lines": [[0, 110, 1500, 20]],
+      "flags": [["Y", 0, -20, 236], ["E", 0, 262, 262], ["S", 0, 650, 340], ["C", 0, 1070, 420]],
+      "words": [["One flag says yes.", 150, 362, 73], ["The rest is ready.", 150, 431, 73]],
+      "name": [840, 432, 52], "call": [1090, 388, 260, 62, 36]
+    },
+    {
+      "file": "line-1080x1080", "size": [1080, 1080], "for": "a square post", "table": "Instagram, post, 1080 × 1080",
+      "ground": "fog", "lines": [[0, 190, 1080, 100]],
+      "flags": [["Y", 0, -50, 176], ["E", 0, 140, 214], ["S", 0, 370, 256], ["C", 0, 640, 500]],
+      "words": [["One flag", 108, 528, 156], ["says yes.", 108, 664, 156], ["The rest", 108, 800, 156], ["is ready.", 108, 933, 156]],
+      "name": [662, 850, 66], "call": [662, 882, 310, 90, 44]
+    },
+    {
+      "file": "line-1080x1920", "size": [1080, 1920], "for": "a story", "table": "Instagram, story, 1080 × 1920",
+      "ground": "fog", "lines": [[0, 150, 1080, 80], [0, 720, 1080, 640]],
+      "flags": [["Y", 0, -60, 500], ["E", 0, 490, 640], ["S", 1, -60, 500], ["C", 1, 500, 640]],
+      "words": [["One flag", 108, 1310, 142], ["says yes.", 108, 1438, 142], ["The rest", 108, 1566, 142], ["is ready.", 108, 1692, 142]],
+      "name": [662, 1598, 66], "call": [662, 1638, 310, 90, 44]
+    }
+  ],
+  "directions": [
+    {
+      "file": "words-1500x500", "size": [1500, 500], "style": "Bold typography", "table": "Twitter/X, header, 1500 × 500",
+      "ground": "yellow", "lines": [], "flags": [],
+      "words": [["One flag says yes.", 150, 186, 160], ["The rest is ready.", 150, 330, 160]],
+      "name": [150, 445, 52], "call": [1090, 388, 260, 62, 36]
+    },
+    {
+      "file": "cloth-1500x500", "size": [1500, 500], "style": "Geometric", "table": "Twitter/X, header, 1500 × 500",
+      "ground": "C", "lines": [], "flags": [],
+      "words": [["One flag says yes.", 150, 177, 92], ["The rest is ready.", 150, 377, 92]],
+      "name": [150, 268, 52], "call": [1090, 219, 260, 62, 36]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, an assistant that waits for one flag</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets things ready and signals when it needs your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*css*/</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+{{symbols}}
+<a class="skip btn" href="#jobs">Skip to the six jobs</a>
+
+<header class="top">
+  <a class="mark" href="https://fractera.ai"><img src="../assets/fractera-mark.webp" alt="Fractera | One flag says yes. The rest is ready." width="36" height="36" data-eager><span>Fractera</span></a>
+  <nav aria-label="Page">
+    <a class="wide" href="#home">Your data</a>
+    <a class="wide" href="#faq">Questions</a>
+    <a class="wide" href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    <a class="btn" href="https://fractera.ai">Get Fractera</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="line" aria-hidden="true"></div>
+  <div class="word">
+    <figure class="y">{{flag Y|Flag Y, the letter Y in YES}}<figcaption>Y</figcaption></figure>
+    <figure class="e">{{flag E|Flag E, the letter E in YES}}<figcaption>E</figcaption></figure>
+    <figure class="s">{{flag S|Flag S, the letter S in YES}}<figcaption>S</figcaption></figure>
+  </div>
+  <div class="scene" data-scene role="group" aria-label="A prepared post, and the flag that says yes">
+    <div class="seg" aria-hidden="true"></div>
+    <div class="slip" id="slip">
+      <div id="ask">
+        <p id="q">Your market post is ready. Publish it on Saturday at 9:00?</p>
+        <button id="yes" class="btn" type="button" aria-describedby="q">Yes</button>
+      </div>
+      <div id="done" hidden>
+        <p id="then" role="status" tabindex="-1"></p>
+        <button id="undo" class="btn quiet" type="button">Undo</button>
+      </div>
+    </div>
+    <figure class="c">{{flag C|Flag C: yes, affirmative}}<figcaption>C alone means yes</figcaption></figure>
+  </div>
+  <p class="note">Nothing goes out before you press it.</p>
+  <div class="say">
+    <h1 id="t-hero"><span>One flag says yes.</span> <span>The rest is ready.</span></h1>
+    <div class="lead">
+      <p>A personal AI assistant in Telegram. It runs on your own computer or server, gets things ready, and signals when it needs you.</p>
+      <div class="acts"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn quiet" href="#jobs">See how it works</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="b" aria-labelledby="t-jobs">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="ask">
+    <div class="hoist big">{{hoist YZ|Flags Y and Z: plain language follows}}</div>
+    <h2 id="t-jobs">Ask in plain language.</h2>
+    <p>In the International Code of Signals, YZ says that the words after it are in plain language. Here you never need a code.</p>
+  </div>
+  <ol class="six">
+    <li><div class="hoist">{{hoist AT|Flags A and T, the word AT}}</div><div><h3>At</h3><p>“Stamps, when I’m near the post office.” It brings them up when you open the app close by.</p></div></li>
+    <li><div class="hoist">{{hoist WEB|Flags W, E and B, the word WEB}}</div><div><h3>Web</h3><p>It builds a site or a shop on your own domain. You see it first.</p></div></li>
+    <li><div class="hoist">{{hoist PEN|Flags P, E and N, the word PEN}}</div><div><h3>Pen</h3><p>It writes posts, follows your competitors and works through the figures.</p></div></li>
+    <li><div class="hoist">{{hoist DO|Flags D and O, the word DO}}</div><div><h3>Do</h3><p>It runs your projects and <span class="nb">to-dos</span>, every topic in a place of its own.</p></div></li>
+    <li><div class="hoist">{{hoist ABC|Flags A, B and C, the word ABC}}</div><div><h3>ABC</h3><p>Send it a book. It comes back as a course, lesson by lesson.</p></div></li>
+    <li><div class="hoist">{{hoist BUY|Flags B, U and Y, the word BUY}}</div><div><h3>Buy</h3><p>It fills in the grocery order. You press the pay button.</p></div></li>
+  </ol>
+  {{cap jobs}}
+</section>
+
+<div class="pair one">
+<section id="home" class="b" aria-labelledby="t-home">
+  <h2 id="t-home">Your data stays at home.</h2>
+  <div class="yard">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="house">
+      <svg class="walls" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#FFCE00" d="M280 0L560 110V420H524V170H452V420H0V110z"/></svg>
+      <figure>{{flag M|Flag M, for your memory}}<figcaption>Memory</figcaption></figure>
+      <figure>{{flag F|Flag F, for your files}}<figcaption>Files</figcaption></figure>
+      <figure>{{flag P|Flag P, for your passwords}}<figcaption>Passwords</figcaption></figure>
+    </div>
+    <div class="out">
+      <figure>{{flag T|Flag T, for Telegram}}<figcaption>Telegram</figcaption></figure>
+      <figure>{{flag A|Flag A, for the AI, Claude}}<figcaption>AI: Claude</figcaption></figure>
+    </div>
+  </div>
+  <div class="two">
+    <p>Your memory, files and passwords are stored on your own computer, or on a server you rent.</p>
+    <p>Two flags go out by the door. Telegram gets what you send in the chat. Claude gets what a task needs.</p>
+  </div>
+  {{cap home}}
+</section>
+
+<section id="memory" class="b" aria-labelledby="t-memory">
+  <h2 id="t-memory"><span>You said it on 17 June.</span> <span>It still knows.</span></h2>
+  <div class="kept">
+    <figure class="folded">{{folded}}<figcaption>17 June, put away</figcaption></figure>
+    <figure class="again">{{flag G|Flag G, for the guarantee, taken out again}}<figcaption>Today, taken out again</figcaption></figure>
+  </div>
+  <p>“How long is the boiler guarantee?” Two more summers. The paper is in the blue folder, by the photo you sent that day. You see what it remembers, with the date and the source.</p>
+  {{cap memory}}
+</section>
+</div>
+
+<section id="hours" class="b" aria-labelledby="t-hours">
+  <h2 id="t-hours">Ideas don’t keep office hours.</h2>
+  <div class="night">
+    <p class="when"><b>23:40</b> Flags can’t be read in the dark, so a signal goes by light. Yours is two words, said from bed.</p>
+    {{morse PLAN SUNDAY}}
+  </div>
+  <div class="morning">
+    <figure>{{flag K|Flag K: I wish to communicate with you}}</figure>
+    <p><b>07:00</b> The plan is in its own topic, where you left it. Flag K means “I wish to communicate with you.”</p>
+  </div>
+  <p class="true">A home computer works while it is on. A rented server works day and night.</p>
+  {{cap hours}}
+</section>
+
+<div class="pair two-up">
+<section id="steps" class="b" aria-labelledby="t-steps">
+  <h2 id="t-steps">Ready in three steps.</h2>
+  <ol>
+    <li>{{flag 1|Pennant 1, the first step}}<p><b>Install.</b> Give Claude on your computer one link. It sets Fractera up.</p></li>
+    <li>{{flag 2|Pennant 2, the second step}}<p><b>Connect.</b> Use your own Claude subscription, Pro or higher.</p></li>
+    <li>{{flag 3|Pennant 3, the third step}}<p><b>Say hello.</b> Write or talk to it in Telegram.</p></li>
+  </ol>
+  <a class="btn" href="https://fractera.ai">Get the link</a>
+  {{cap steps}}
+</section>
+
+<section id="asks" class="b" aria-labelledby="t-asks">
+  <div class="rail" aria-hidden="true"></div>
+  <figure>{{flag X|Flag X: stop carrying out your intentions and watch for my signals}}</figure>
+  <div class="txt">
+    <h2 id="t-asks">It asks first.</h2>
+    <p>Flag X says “Stop carrying out your intentions and watch for my signals.” It flies here all the time. Nothing is paid, posted or sent without your yes.</p>
+  </div>
+  {{cap asks}}
+</section>
+</div>
+
+<section id="versus" class="b" aria-labelledby="t-versus">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="row">{{flag O|Flag O, the letter O in OR}}{{flag R|Flag R, the letter R in OR}}</div>
+  <h2 id="t-versus">Why not a hosted assistant?</h2>
+  {{cap versus}}
+</section>
+<div class="under">
+  <table aria-labelledby="t-versus">
+    <thead><tr><td></td><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by the kind of task</td><td>What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td>Free, on your own Claude subscription</td><td>Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+      <tr><th scope="row">To begin</th><td>Install it today</td><td>An account with the company</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="asked">
+<section id="faq" class="b" aria-labelledby="t-faq">
+  <div class="hoist big">{{hoist RQ|Flags R and Q: read the group before as a question}}</div>
+  <div>
+    <h2 id="t-faq">Questions?</h2>
+    <p>RQ is how the Code turns a signal into one.</p>
+  </div>
+  {{cap faq}}
+</section>
+<dl class="qa">
+  <div><dt>Do I need a server?</dt><dd>No. A home computer works. Take a server if you want it awake day and night.</dd></div>
+  <div><dt>Do I need to code?</dt><dd>No. You give Claude one link to install it, and after that you just talk in Telegram.</dd></div>
+  <div><dt>Which AI does it use?</dt><dd>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus are used for different kinds of task.</dd></div>
+  <div><dt>What computer do I need?</dt><dd>One with 8 GB of memory. 16 GB is better.</dd></div>
+  <div><dt>Can my team use it?</dt><dd>Yes. There are shared work spaces, and each person has a role.</dd></div>
+  <div><dt>Is it really free?</dt><dd>Yes. You pay for your Claude subscription, and for a server if you rent one.</dd></div>
+  <div><dt>What does Telegram see?</dt><dd>What you send in the chat. Your files and memory are stored on your computer, and Claude receives what a task needs.</dd></div>
+</dl>
+</div>
+
+<section id="open" class="b" aria-labelledby="t-open">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="row">{{flag O|Flag O, the letter O in OPEN}}{{flag P|Flag P, the letter P in OPEN}}{{flag E|Flag E, the letter E in OPEN}}{{flag N|Flag N, the letter N in OPEN}}</div>
+  <h2 id="t-open">Free, and open to read.</h2>
+  {{cap open}}
+</section>
+<div class="under code">
+  <p>Anyone can check what Fractera does, line by line. This page can be checked too: it flies <b>%FLAGS%</b> flags of <b>%KINDS%</b> kinds, and a script compared each kind with a written description of the official chart. Below the first screen stand <b>%SECTIONS%</b> banners, each in a proportion from the skill’s own table.</p>
+  <p class="files">Four finished banners: <a href="banners/line-1920x1080.png">1920 × 1080</a> <a href="banners/line-1500x500.png">1500 × 500</a> <a href="banners/line-1080x1080.png">1080 × 1080</a> <a href="banners/line-1080x1920.png">1080 × 1920</a><br>Two directions that were not chosen: <a href="banners/words-1500x500.png">only words</a> <a href="banners/cloth-1500x500.png">only one flag</a></p>
+  <p class="acts"><a class="btn" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn quiet" href="BANNERS.md">Read how the banners were made</a></p>
+</div>
+
+<section id="last" class="b" aria-labelledby="t-last">
+  <div class="fly">
+    <div class="rail" aria-hidden="true"></div>
+    {{flag Y|Flag Y, the letter Y in YOURS}}{{flag O|Flag O, the letter O in YOURS}}{{flag U|Flag U, the letter U in YOURS}}{{flag R|Flag R, the letter R in YOURS}}{{flag S|Flag S, the letter S in YOURS}}
+    <a class="go" href="https://fractera.ai">{{bare C}}<span>Get Fractera</span></a>
+  </div>
+  {{cap last}}
+  <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+</section>
+</main>
+<script>/*js*/</script>
+</body>
+</html>

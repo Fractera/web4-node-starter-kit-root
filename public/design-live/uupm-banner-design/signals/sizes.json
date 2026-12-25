@@ -1,0 +1,13 @@
+{
+  "what": "the proportion of each section on a phone (under 700 px), on a tablet (to 1088 px) and on a computer; every one is a row of the skill's own table of sizes",
+  "jobs": { "phone": [160, 600, "a skyscraper"], "tablet": [1000, 1500, "a Pinterest pin"], "desk": [1200, 628, "a blog header"] },
+  "home": { "phone": [850, 2000, "a roll-up"], "tablet": [1080, 1080, "a square post"], "desk": [1080, 1080, "a square post"] },
+  "memory": { "phone": [1080, 1920, "a story"], "tablet": [640, 360, "a cover on a phone"], "desk": [1080, 1920, "a story"] },
+  "hours": { "phone": [300, 600, "a half page"], "tablet": [6, 3, "vinyl outdoors, in feet"], "desk": [1500, 500, "a profile header"] },
+  "steps": { "phone": [1000, 1500, "a Pinterest pin"], "tablet": [800, 418, "an ad in a feed"], "desk": [1000, 1500, "a Pinterest pin"] },
+  "asks": { "phone": [1080, 1080, "a square post"], "tablet": [820, 312, "a page cover"], "desk": [300, 250, "a medium rectangle"] },
+  "versus": { "phone": [320, 100, "a large mobile banner"], "tablet": [728, 90, "a leaderboard"], "desk": [728, 90, "a leaderboard"] },
+  "faq": { "phone": [300, 250, "a medium rectangle"], "tablet": [300, 600, "a half page"], "desk": [300, 600, "a half page"] },
+  "open": { "phone": [800, 418, "an ad in a feed"], "tablet": [970, 250, "a billboard"], "desk": [970, 250, "a billboard"] },
+  "last": { "phone": [33, 78, "a trade show stand, in inches"], "tablet": [336, 280, "a large rectangle"], "desk": [2560, 1440, "a channel cover"] }
+}

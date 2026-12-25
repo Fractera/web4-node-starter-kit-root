@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, an assistant that waits for one flag</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets things ready and signals when it needs your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-latin-700-normal.woff2) format("woff2")}
+:root{--fog:#CFD8DC;--mist:#E4EAEC;--red:#E8372B;--yellow:#FFCE00;--blue:#0B3D9E;--black:#0A0B0D;--g:clamp(8px,1.7vw,30px);--v:var(--g);--t:4px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fog)}
+body{margin:0;background:var(--fog);color:var(--black);font:500 17px/1.42 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0;padding:0}
+ol{list-style:none}
+h1,h2,h3,figcaption,dt,.btn,.when b,.morning b,.steps b,.letters b,.go span,.mark{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800}
+h1,h2{line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+b{font-weight:700}
+a{color:inherit}
+.f{display:block;width:100%;height:auto;overflow:visible}
+.sym{position:absolute;width:0;height:0;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 22px 6px;font-size:24px;line-height:1.05;text-decoration:none;color:#fff;background:var(--black);border:3px solid var(--black);border-radius:0;cursor:pointer}
+.btn.quiet{color:var(--black);background:transparent}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:8px;top:-90px;z-index:9}
+.skip:focus{top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;height:68px;padding:0 3vw;display:flex;align-items:center;justify-content:space-between}
+.top nav{display:flex;align-items:center;gap:6px}
+.top .wide{padding:12px;font-weight:700;text-decoration:none}
+.top .btn{min-height:46px;padding:2px 16px 4px;font-size:21px}
+.mark{display:flex;align-items:center;gap:10px;min-height:46px;font-size:27px;text-decoration:none}
+.line,.seg,.rail{background:var(--black);height:var(--t)}
+.rail{position:absolute;left:0;right:0;z-index:2}
+.hero{position:relative;overflow:clip;--h:max(100svh,700px);--u:min(1vw,calc(var(--h)*.0168));--c:calc(var(--u)*35);--y:calc(72px + 7vw);--ct:calc(var(--y) - (101.5vw - var(--c))*.0699);height:var(--h)}
+.hero .f{filter:none}
+.line,.word,.seg,.c .f{transform:skewY(-4deg);transform-origin:0 0}
+.line{position:absolute;left:0;top:var(--y);width:100%;z-index:2}
+.word{position:absolute;left:-1vw;top:var(--y);width:calc(100.5vw - var(--c));display:flex;justify-content:space-between;align-items:flex-start}
+.word .y{width:calc(var(--u)*16)}.word .e{width:calc(var(--u)*20)}.word .s{width:calc(var(--u)*25)}
+.word figcaption{padding:2px 0 0 4px;font-size:calc(var(--u)*2);line-height:1.1}
+.word .y figcaption{padding-left:calc(1vw + 4px)}
+.scene{position:absolute;right:-1.5vw;top:var(--ct);width:var(--c);height:calc(var(--h) - var(--ct))}
+.seg{position:absolute;left:0;top:0;width:100%;z-index:2}
+.slip{position:absolute;z-index:3;left:0;top:16px;width:calc(100% - 4.5vw);padding:20px 22px 22px;background:#fff}
+.slip p{font-size:clamp(20px,calc(var(--u)*1.75),32px);line-height:1.22;margin-bottom:16px}
+.slip .btn{min-width:130px}
+#yes{font-size:34px;min-height:60px;width:100%}
+.c{position:absolute;left:0;top:0;width:100%;transform:translateY(calc(var(--h) - var(--ct) - var(--u)*28 - 40px))}
+.c figcaption{font-size:20px;padding-top:4px}
+.up .c{transform:none}
+.up .slip{top:calc(var(--u)*28 + 40px)}
+.note{display:none}
+.say{position:absolute;left:3vw;bottom:min(4vh,40px);width:calc(96vw - var(--c))}
+h1{font-size:calc(min(14.2vw - var(--c)*.142,var(--u)*9.4))}
+h1 span{display:block;white-space:nowrap}
+.lead{display:flex;align-items:center;gap:28px;margin-top:min(2.6vh,24px)}
+.lead p{font-size:clamp(17px,calc(var(--u)*1.4),25px);max-width:32em;line-height:1.36}
+.lead .acts{flex:none}
+.b{position:relative;container-type:inline-size;margin:0 var(--g);padding:var(--p);--p:clamp(14px,2.2vw,42px);background:var(--mist);overflow:clip}
+main>*+*{margin-top:var(--v)}
+.pair{display:grid;gap:var(--v);margin-left:var(--g);margin-right:var(--g)}
+.pair .b,.asked .b{margin:0;width:100%;min-width:0}
+.cap{position:absolute;left:var(--p);right:var(--p);bottom:9px;font-size:14px;line-height:1.2}
+.cap span{display:none}
+.hoist{position:relative;display:block;padding-left:3px}
+.hoist .f+.f{margin-top:3px}
+.hoist::before{content:"";position:absolute;left:0;top:0;bottom:-10px;width:3px;background:var(--black)}
+#jobs{background:#B9C6CC}
+#jobs .rail{top:var(--p)}
+.six h3{font-size:40px;line-height:1;margin:14px 0 4px}
+.ask{position:relative}
+.six p{font-size:17px;line-height:1.36}
+#home{background:#B9C6CC}
+.yard{position:relative}
+.yard .rail{top:42%}
+.house{position:relative;display:flex}
+.walls{position:absolute;inset:0;width:100%;height:100%}
+.yard figure{position:relative}
+.yard figcaption{font-size:22px;line-height:1.1;padding-top:4px}
+#memory{background:#fff}
+#hours{background:var(--black);color:#fff}
+#hours .cap{color:#fff}
+#hours b{font-size:1.9em;line-height:1;margin-right:.2em;color:var(--yellow)}
+.letters{display:flex;flex-wrap:wrap;gap:10px calc(var(--m)*7)}
+.letters>span{display:flex;gap:calc(var(--m)*3)}
+.letters i{display:block;font-style:normal}
+.letters svg{display:block;height:var(--mh);width:calc(var(--n)*var(--m))}
+.letters b{display:block;margin:6px 0 0!important;font-size:24px!important}
+#steps{background:var(--yellow)}
+#steps li{display:block}
+#asks{background:var(--red)}
+#versus{background:#fff}
+#open{background:#B9C6CC}
+#faq{background:#fff}
+#last{background:var(--fog)}
+.row{display:flex}
+.row .f{flex:1 1 0;min-width:0}
+.nb{white-space:nowrap}
+#memory h2 span{display:block}
+.under{margin-left:var(--g);margin-right:var(--g)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:18px;line-height:1.35}
+th,td{padding:14px var(--p,18px);text-align:left;vertical-align:top;border-top:2px solid var(--fog)}
+thead th{font-size:20px}
+tbody th{font-weight:700}
+.qa dt{font-size:29px;line-height:1.02;margin-bottom:6px}
+.qa dd{max-width:34em}
+.under.code{padding:18px 0 26px}
+.under.code p{max-width:44em;font-size:19px;margin-bottom:18px}
+.files a{display:inline-flex;align-items:center;min-height:44px;padding:0 5px;font-weight:700;white-space:nowrap}
+.fly{position:relative}
+.go{display:block;position:relative;text-decoration:none;color:var(--black)}
+.go span{position:absolute;left:0;right:33%;top:40%;height:19.6%;display:flex;align-items:center;justify-content:center}
+#last h2 span{display:block}
+@media (min-width:68.01rem){.pair.one{grid-template-columns:1fr .5625fr}
+.pair.two-up{grid-template-columns:.66667fr 1.2fr}
+#jobs{display:grid;grid-template-columns:24vw 1fr;column-gap:2.4vw;padding-top:calc(var(--p) + 4px)}
+.big{width:12vw}
+#jobs h2{font-size:6.1vw;margin:22px 0 14px}
+#jobs .ask p{font-size:clamp(17px,1.35vw,24px);max-width:22em}
+.six{display:grid;grid-template-columns:repeat(6,1fr);column-gap:1.1vw}
+.six .hoist{width:100%}
+.six h3{font-size:3.4vw}
+.six p{font-size:clamp(16px,1.25vw,23px)}
+#home h2{font-size:14.2cqw;max-width:6em}
+.yard{display:flex;align-items:flex-end;margin:5cqw calc(var(--p)*-1) 4cqw 0}
+.house{width:65cqw;height:47cqw;padding:19cqw 0 0 2.2cqw;gap:1.2cqw}
+.house figure{width:15.6cqw}
+.yard .rail{top:19cqw}
+.out{position:absolute;left:66.4cqw;right:0;top:19cqw;display:flex;gap:1.6cqw}
+.out figure{width:18.5cqw;flex:none}
+.yard figcaption{font-size:clamp(19px,2.8cqw,32px)}
+.two{display:grid;grid-template-columns:.8fr 1fr;gap:3cqw;font-size:clamp(17px,2.35cqw,26px)}
+#memory h2{font-size:15.6cqw}
+#memory>p{font-size:clamp(17px,4.1cqw,26px)}
+.folded{width:42cqw;margin-top:7cqw}
+.again{width:78cqw;margin:5cqw 0 5cqw 25cqw}
+#memory figcaption{font-size:clamp(18px,4.6cqw,28px);padding-top:4px}
+.again figcaption{white-space:nowrap}
+#hours{--m:.62vw;--mh:5.6vw}
+#hours h2{font-size:6vw;white-space:nowrap}
+.night{width:66vw;margin-top:2vw}
+.when{margin-bottom:1.6vw}
+.when,.morning p,.true{font-size:clamp(16px,1.3vw,23px)}
+.true{position:absolute;left:var(--p);bottom:34px}
+.morning{position:absolute;right:0;top:var(--p);width:24vw}
+.morning figure{width:20vw;margin-bottom:1.2vw}
+.morning p{padding-right:var(--p)}
+#steps h2{font-size:19cqw}
+#steps ol{margin:4cqw 0}
+#steps li .f{width:66cqw}
+#steps li p{font-size:clamp(17px,3.6cqw,25px);margin:4px 0 2.4cqw}
+#steps .btn{min-height:50px}
+#asks .rail{top:7cqw}
+#asks figure{width:54cqw;margin:calc(7cqw - var(--p)) 0 0 39cqw}
+#asks h2{font-size:17.6cqw;margin-top:1cqw}
+#asks p{font-size:clamp(17px,2.5cqw,28px);max-width:33em;margin-top:1.6cqw}
+#versus{padding-top:0;padding-bottom:0}
+#versus .rail,#open .rail{top:14px}
+#versus .row{width:25vw;gap:1vw;padding-top:14px}
+#versus h2{position:absolute;left:31vw;top:50%;transform:translateY(-50%);font-size:6.1vw;white-space:nowrap}
+#versus .cap{left:31vw}
+.asked{display:grid;grid-template-columns:25vw 1fr;gap:var(--g);margin-left:var(--g);margin-right:var(--g);align-items:start}
+#faq .hoist{width:19vw;margin-top:calc(var(--p)*-1)}
+#faq h2{font-size:5vw;margin:20px 0 6px}
+#faq p{font-size:18px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:26px 3vw;padding:14px 2vw}
+.qa dt{font-size:clamp(30px,2.9vw,54px)}
+.qa dd{font-size:clamp(17px,1.45vw,26px)}
+#open .row{gap:1.4vw;padding-top:0;margin-top:calc(14px - var(--p));width:66vw}
+#open h2{position:absolute;left:73vw;top:50%;transform:translateY(-50%);font-size:6vw;right:var(--p)}
+.under.code{display:grid;grid-template-columns:1.1fr 1fr;gap:0 4vw}
+.under.code .acts{grid-column:1/-1;margin:4px 0 0}
+.fly{display:flex;justify-content:space-between;align-items:flex-start;transform:skewY(-4deg);transform-origin:100% 0;margin:2vw calc(var(--p)*-1) 0;padding-left:var(--p)}
+.fly>.f:nth-of-type(1){width:7.4cqw}.fly>.f:nth-of-type(2){width:9cqw}.fly>.f:nth-of-type(3){width:11cqw}.fly>.f:nth-of-type(4){width:13.4cqw}.fly>.f:nth-of-type(5){width:16.4cqw}
+.go{width:37cqw}
+.go span{font-size:5cqw}
+#last h2{position:absolute;left:var(--p);bottom:44px;font-size:11.4cqw}
+}
+@media (min-width:68.01rem) and (max-width:1330px){.six .hoist{width:84%}
+.six p{line-height:1.28}
+#steps h2{font-size:17.6cqw}
+#steps ol{margin:3cqw 0 2cqw}
+#steps li .f{width:55cqw}
+#steps li p{font-size:16px;line-height:1.3;margin-bottom:6px}
+}
+@media (max-width:68rem){.line,.word,.seg,.c .f{transform:none}
+.hero{height:auto;display:grid;grid-template-columns:1fr 1fr;padding:78px 0 26px;--fw:min(47vw,43svh)}
+.hero::before,.hero::after{content:"";grid-column:1/-1;height:var(--t);background:var(--black);z-index:2}
+.hero::before{grid-row:1}.hero::after{grid-row:2}
+.line,.seg{display:none}
+.word{display:contents}
+.word figure,.c{width:var(--fw)!important;justify-self:center;grid-column:1}
+.word .y,.word .e{grid-row:1}.word .e{grid-column:2}.word .s{grid-row:2}
+.word figcaption,.word .y figcaption{font-size:24px;padding:0 0 6px 4px}
+.scene{position:relative;right:auto;top:auto;width:auto;height:auto;grid-area:2/2}
+.c{position:static;display:none;transform:none;margin:0 auto}
+.c figcaption{font-size:19px;line-height:1.1;padding-left:4px}
+.up .c{display:block}
+.slip,.up .slip{top:auto}
+.slip{position:relative;width:auto;margin:14px var(--g) 0 0;padding:12px}
+.slip p{font-size:17px;margin-bottom:10px}
+#yes{min-height:48px;font-size:28px}
+.up .slip{position:absolute;top:100%;left:auto;right:var(--g);margin:0;width:calc(100vw - var(--g)*2)}
+.up #done{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.up .slip p{margin:0}
+.up .slip .btn{min-width:96px}
+.note{display:block;grid-area:3/1/4/3;min-height:112px;padding:14px var(--g) 0;font-weight:700}
+.up+.note{visibility:hidden}
+.say{position:static;grid-area:4/1/5/3;width:auto;padding:0 var(--g)}
+h1{font-size:min(14.2vw,18svh)}
+.lead{display:block;margin-top:14px}
+.lead p{font-size:clamp(18px,2.6vw,25px);margin-bottom:16px}
+.under{overflow:hidden}
+.asked{margin-left:var(--g);margin-right:var(--g)}
+.top{padding:0 var(--g)}
+}
+@media (min-width:700px) and (max-width:68rem){.hero .slip p{font-size:27px}
+.hero .slip{padding:22px}
+#jobs .ask{display:grid;grid-template-columns:17cqw 1fr;column-gap:4cqw;padding-top:4px}
+#jobs .ask .hoist{grid-row:1/3}
+#jobs h2{font-size:14cqw;align-self:end}
+#jobs .ask p{font-size:20px;margin-top:10px}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:5cqw 4cqw;margin-top:5cqw}
+.six .hoist{width:15.4cqw}
+#home h2{font-size:14.2cqw;max-width:6em}
+.yard{margin:5cqw calc(var(--p)*-1) 4cqw 0}
+.house{width:63cqw;height:43cqw;padding:17.6cqw 0 0 3cqw;gap:1.6cqw}
+.house figure{width:14.6cqw}
+.yard .rail{top:17.6cqw}
+.out{position:absolute;left:64cqw;right:0;top:17.6cqw;display:flex;gap:1.6cqw}
+.out figure{width:16.4cqw}
+.two{display:grid;grid-template-columns:.8fr 1fr;gap:4cqw;font-size:18px}
+#memory h2{font-size:9.4cqw;width:44cqw}
+#memory>p{width:46cqw;margin-top:12px;font-size:18px;line-height:1.3}
+.kept{position:absolute;right:0;top:var(--p);width:46cqw}
+.folded{width:22cqw}
+.again{width:40cqw;margin:10px 0 0 8cqw}
+#memory figcaption{font-size:20px;padding-top:2px}
+#hours{--m:.56cqw;--mh:4.6cqw}
+#hours h2{font-size:8cqw}
+.night{width:62cqw;margin-top:14px}
+.when{margin-bottom:12px}
+.when,.morning p,.true{font-size:16px}
+.true{position:absolute;left:var(--p);bottom:32px}
+.morning{position:absolute;right:var(--p);top:calc(var(--p) + 9cqw);width:26cqw}
+.morning figure{margin-bottom:8px}
+.letters b{font-size:18px!important}
+#steps h2{font-size:9cqw}
+#steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;margin:20px 0 14px}
+#steps li p{margin-top:10px}
+#asks{display:grid;grid-template-columns:32cqw 1fr;gap:4cqw}
+#asks .rail{top:var(--p)}
+#asks h2{font-size:12cqw}
+#asks p{font-size:17px;margin-top:8px}
+#versus{padding-top:0;padding-bottom:0}
+#versus .rail,#open .rail{top:8px}
+#versus .row{width:22cqw;gap:6px;padding-top:8px}
+#versus h2{position:absolute;left:29cqw;top:42%;transform:translateY(-50%);font-size:7cqw;white-space:nowrap}
+#versus .cap{left:29cqw}
+.asked{display:grid;grid-template-columns:31vw 1fr;gap:20px;align-items:start}
+#faq h2{font-size:22cqw;margin:14px 0 4px}
+#faq .hoist{width:76cqw;margin-top:calc(var(--p)*-1)}
+.qa{display:grid;gap:18px}
+#open .row{gap:10px;margin-top:calc(8px - var(--p));width:62cqw}
+#open h2{position:absolute;left:68cqw;top:50%;transform:translateY(-50%);font-size:7.4cqw}
+.fly{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 12px;margin:0 calc(var(--p)*-.5)}
+.fly .rail{top:0}
+.go{grid-column:3/6;width:100%}
+.go span{font-size:7.4cqw}
+#last h2{position:absolute;left:var(--p);bottom:40px;font-size:8.2cqw;white-space:nowrap}
+#last h2 span{display:inline}
+}
+@media (max-width:699.98px){:root{--g:clamp(16px,5vw,20px);--v:10px}
+#yes{min-width:0}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+h1{font-size:min(calc((100vw - var(--g)*2)/6.76),18svh)}
+.word .y figcaption,.word .s figcaption{padding-left:calc(var(--g) - 1.5vw)}
+.top .wide{display:none}
+.acts .btn{flex:1 1 auto}
+#jobs .rail{top:10px}
+#jobs{padding-top:14px}
+#jobs .ask{display:grid;grid-template-columns:23cqw 1fr;column-gap:14px}
+#jobs .ask .hoist{grid-row:1/3}
+#jobs h2{font-size:12.5cqw;margin-top:10px}
+#jobs .ask p{font-size:16px;line-height:1.3;margin-top:8px}
+.six{margin-top:30px}
+.six li{display:grid;grid-template-columns:20cqw 1fr;column-gap:18px;margin-bottom:22px}
+.six .hoist::before{top:-26px}
+.six h3{margin:0 0 2px;font-size:34px}
+.six p{line-height:1.3}
+#home{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:36px}
+#home h2{font-size:17cqw}
+.yard{margin:12px calc(var(--p)*-1) 14px}
+.house{width:95cqw;height:76cqw;margin-left:2.5cqw;padding:31cqw 0 0 2.5cqw;gap:1.4cqw}
+.house figure{width:23.4cqw}
+.yard .rail{top:31cqw}
+.out{display:flex;justify-content:flex-end;gap:4cqw;padding:0 3cqw 0 0;margin-top:18px;border-top:var(--t) solid var(--black)}
+.out figure{width:44cqw}
+.yard figcaption{font-size:19px}
+.two{display:grid;gap:8px;line-height:1.36}
+#memory h2{font-size:15.4cqw}
+.kept{position:relative;margin:14px 0}
+.folded{width:42cqw}
+.again{width:59cqw;margin:6px calc(var(--p)*-1) 0 auto}
+#memory>p{line-height:1.32}
+#memory figcaption{font-size:19px;padding-top:2px}
+#hours{--m:1.58cqw;--mh:15cqw;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:36px}
+#hours h2{font-size:15.4cqw}
+.night{margin:0}
+.when{margin-bottom:12px}
+.when,.morning p,.true{font-size:16px;line-height:1.32}
+.letters{gap:8px 0}
+.letters>span{width:100%}
+.letters b{font-size:18px!important;margin-top:3px!important}
+.morning{display:grid;grid-template-columns:44cqw 1fr;gap:14px}
+#steps h2{font-size:17cqw}
+#steps ol{margin:12px 0 8px}
+#steps li .f{width:55cqw}
+#steps li p{margin:2px 0 8px;line-height:1.3}
+#asks .rail{top:10px}
+#asks figure{width:51cqw;margin:calc(10px - var(--p)) 0 0 auto}
+#asks h2{font-size:18cqw;margin-top:6px}
+#asks p{font-size:16px;line-height:1.32;margin-top:8px}
+#versus{padding:0 10px}
+#versus .rail{top:7px}
+#versus .row{width:50cqw;gap:5px;padding-top:7px}
+#versus h2{position:absolute;left:calc(50cqw + 20px);right:8px;top:8px;font-size:7.6cqw}
+#versus .cap{left:10px;bottom:5px}
+.under table,.under tbody,.under tr,.under td,.under th{display:block}
+.under thead{display:none}
+.under tr{padding:12px 14px;border-top:2px solid var(--fog)}
+.under th,.under td{border:0;padding:0}
+.under tbody th{font-size:19px}
+.under td::before{font-weight:700}
+.under td:nth-child(2)::before{content:"Fractera: "}
+.under td:nth-child(3)::before{content:"Hosted: "}
+#faq .hoist{width:39cqw;position:absolute;left:var(--p);top:0;padding-top:0}
+#faq>div:nth-of-type(2){position:absolute;left:calc(39cqw + 30px);top:var(--p);right:10px}
+#faq h2{font-size:13.2cqw;margin-bottom:8px}
+#faq p{font-size:16px;line-height:1.3}
+.qa{display:grid;gap:20px;padding:20px 0 10px}
+#open .rail{top:8px}
+#open .row{gap:6px;margin:calc(8px - var(--p)) -4px 0}
+#open h2{font-size:10.6cqw;margin-top:8px;white-space:nowrap}
+.under.code p{font-size:17px}
+.fly{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 10px;margin:0 calc(var(--p)*-.4)}
+.fly .rail{top:0}
+.fly>.f{grid-column:span 2}
+.fly>.f:nth-of-type(n+4){grid-column:span 3}
+.go{grid-column:1/-1}
+.go span{font-size:12.6cqw}
+#last{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:46px}
+#last h2{font-size:16.8cqw;white-space:nowrap}
+}
+@media (max-width:359.98px){#memory h2{font-size:13.6cqw}
+.kept{margin:6px 0}
+.kept{display:flex;justify-content:space-between;align-items:flex-start}
+.folded{width:36cqw}
+.again{width:49cqw;margin:0}
+#memory figcaption{font-size:15px;white-space:nowrap}
+.house figcaption{font-size:17px;white-space:nowrap}
+.six li{margin-bottom:18px}
+#asks figure{width:37cqw}
+#versus h2{font-size:7.2cqw}
+.house{height:66cqw;padding-top:27cqw}
+.yard .rail{top:27cqw}
+#steps li .f{width:46cqw}
+#steps li p{font-size:16px;margin:0 0 5px}
+#memory>p,.two{font-size:16px;line-height:1.28}
+}
+@media (min-width:700px) and (max-width:799.98px){#jobs h2{font-size:12.6cqw}
+.six{gap:4cqw 3cqw;margin-top:4cqw}
+.six .hoist{width:13cqw}
+.six p{font-size:16px;line-height:1.28}
+#memory h2{font-size:8.4cqw}
+#memory>p{font-size:16px;line-height:1.3;margin-top:10px}
+.night{margin-top:8px}
+.when,.morning p,.true{font-size:16px;line-height:1.26}
+.morning{top:var(--p);width:25cqw}
+.morning figure{width:20cqw;margin-bottom:4px}
+#hours h2{font-size:6.2cqw}
+}
+@media (min-width:68.01rem) and (max-width:1199.98px){.six .hoist{width:66%}
+#jobs h2{font-size:5.6vw}
+.big{width:10vw}
+.again{width:62cqw;margin:3cqw 0 3cqw 41cqw}
+.folded{margin-top:4cqw}
+#steps ol{margin:2.4cqw 0 1cqw}
+#steps li .f{width:46cqw}
+#steps li p{margin:0 0 3px;line-height:1.24}
+}
+@media (min-width:68.01rem) and (hover:hover) and (prefers-reduced-motion:no-preference){.c{transition:transform .62s cubic-bezier(.3,.7,.2,1)}
+}
+@media (max-width:68rem),(hover:none){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (hover:hover){.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}.go:hover span{text-decoration:underline;text-decoration-thickness:.08em}}
+html:not(.js) #yes{display:none}
+@media (max-width:699.98px){#jobs{aspect-ratio:160/600}#home{aspect-ratio:850/2000}#memory{aspect-ratio:1080/1920}#hours{aspect-ratio:300/600}#steps{aspect-ratio:1000/1500}#asks{aspect-ratio:1080/1080}#versus{aspect-ratio:320/100}#faq{aspect-ratio:300/250}#open{aspect-ratio:800/418}#last{aspect-ratio:33/78}.cap .phone{display:inline}}@media (min-width:700px) and (max-width:68rem){#jobs{aspect-ratio:1000/1500}#home{aspect-ratio:1080/1080}#memory{aspect-ratio:640/360}#hours{aspect-ratio:6/3}#steps{aspect-ratio:800/418}#asks{aspect-ratio:820/312}#versus{aspect-ratio:728/90}#faq{aspect-ratio:300/600}#open{aspect-ratio:970/250}#last{aspect-ratio:336/280}.cap .tablet{display:inline}}@media (min-width:68.01rem){#jobs{aspect-ratio:1200/628}#home{aspect-ratio:1080/1080}#memory{aspect-ratio:1080/1920}#hours{aspect-ratio:1500/500}#steps{aspect-ratio:1000/1500}#asks{aspect-ratio:300/250}#versus{aspect-ratio:728/90}#faq{aspect-ratio:300/600}#open{aspect-ratio:970/250}#last{aspect-ratio:2560/1440}.cap .desk{display:inline}}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sym" aria-hidden="true" focusable="false"><defs><clipPath id="k-square"><path d="M0 0H122C127 30 117 62 123.5 97C84 100.5 42 95 0 98.5z"/></clipPath><clipPath id="k-tail"><path d="M0 0H123L84 49 124 98C84 100.5 42 95 0 98.5z"/></clipPath><clipPath id="k-pennant"><path d="M0 0C80 6 170 20 247 22C251 34 246 46 248 58C170 60 80 74 0 80z"/></clipPath><symbol id="f-1" viewBox="0 0 250 80" overflow="visible"><g clip-path="url(#k-pennant)"><path fill="#FFFFFF" d="M0 0h250v80h-250z"/><circle cx="57.5" cy="40" r="25" fill="#E8372B"/><path fill="#0A0B0D" fill-opacity=".15" d="M150 15C156 34 146 50 152 65L166 63.5C161 50 170 34 164 17z"/></g></symbol><symbol id="f-2" viewBox="0 0 250 80" overflow="visible"><g clip-path="url(#k-pennant)"><path fill="#0B3D9E" d="M0 0h250v80h-250z"/><circle cx="60" cy="40" r="25" fill="#FFFFFF"/><path fill="#0A0B0D" fill-opacity=".15" d="M150 15C156 34 146 50 152 65L166 63.5C161 50 170 34 164 17z"/></g></symbol><symbol id="f-3" viewBox="0 0 250 80" overflow="visible"><g clip-path="url(#k-pennant)"><path fill="#E8372B" d="M0 0h75v80h-75z"/><path fill="#FFFFFF" d="M75 0h75v80h-75z"/><path fill="#0B3D9E" d="M150 0h100v80h-100z"/><path fill="#0A0B0D" fill-opacity=".15" d="M150 15C156 34 146 50 152 65L166 63.5C161 50 170 34 164 17z"/></g></symbol><symbol id="f-A" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-tail)"><path fill="#FFFFFF" d="M0 0h37.5v100h-37.5z"/><path fill="#0B3D9E" d="M37.5 0h87.5v100h-87.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M66 0C73 34 61 66 68 97.4L78 98C72 66 84 34 78 0z"/></g></symbol><symbol id="f-B" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-tail)"><path fill="#E8372B" d="M0 0h125v100h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M66 0C73 34 61 66 68 97.4L78 98C72 66 84 34 78 0z"/></g></symbol><symbol id="f-C" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v20h-125z"/><path fill="#FFFFFF" d="M0 20h125v20h-125z"/><path fill="#E8372B" d="M0 40h125v20h-125z"/><path fill="#FFFFFF" d="M0 60h125v20h-125z"/><path fill="#0B3D9E" d="M0 80h125v20h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-D" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h125v20h-125z"/><path fill="#0B3D9E" d="M0 20h125v60h-125z"/><path fill="#FFCE00" d="M0 80h125v20h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-E" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v50h-125z"/><path fill="#E8372B" d="M0 50h125v50h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-F" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFFFFF" d="M0 0h125v100h-125z"/><path fill="#E8372B" d="M62.5 0L125 50 62.5 100 0 50z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-G" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h20.83v100h-20.83z"/><path fill="#0B3D9E" d="M20.83 0h20.83v100h-20.83z"/><path fill="#FFCE00" d="M41.67 0h20.83v100h-20.83z"/><path fill="#0B3D9E" d="M62.5 0h20.83v100h-20.83z"/><path fill="#FFCE00" d="M83.33 0h20.83v100h-20.83z"/><path fill="#0B3D9E" d="M104.17 0h20.83v100h-20.83z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-K" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h62.5v100h-62.5z"/><path fill="#0B3D9E" d="M62.5 0h62.5v100h-62.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-M" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v100h-125z"/><path stroke="#FFFFFF" stroke-width="18" fill="none" d="M-12.5 -10L137.5 110M137.5 -10L-12.5 110"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-N" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v100h-125z"/><path fill="#FFFFFF" d="M0 25h31.25v25h-31.25zM0 75h31.25v25h-31.25zM31.25 0h31.25v25h-31.25zM31.25 50h31.25v25h-31.25zM62.5 25h31.25v25h-31.25zM62.5 75h31.25v25h-31.25zM93.75 0h31.25v25h-31.25zM93.75 50h31.25v25h-31.25z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-O" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h125v100h-125z"/><path fill="#E8372B" d="M0 0H125V100z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-P" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v100h-125z"/><path fill="#FFFFFF" d="M26.25 28h72.5v44h-72.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-Q" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h125v100h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-R" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#E8372B" d="M0 0h125v100h-125z"/><path fill="#FFCE00" d="M50 0h25v100h-25z"/><path fill="#FFCE00" d="M0 37.5h125v25h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-S" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFFFFF" d="M0 0h125v100h-125z"/><path fill="#0B3D9E" d="M26.25 25h72.5v50h-72.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-T" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#E8372B" d="M0 0h41.67v100h-41.67z"/><path fill="#FFFFFF" d="M41.67 0h41.67v100h-41.67z"/><path fill="#0B3D9E" d="M83.33 0h41.67v100h-41.67z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-U" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#E8372B" d="M0 0h125v100h-125z"/><path fill="#FFFFFF" d="M0 50h62.5v50h-62.5zM62.5 0h62.5v50h-62.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-W" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#0B3D9E" d="M0 0h125v100h-125z"/><path fill="#FFFFFF" d="M26.25 21h72.5v58h-72.5z"/><path fill="#E8372B" d="M45 36h35v28h-35z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-X" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFFFFF" d="M0 0h125v100h-125z"/><path fill="#0B3D9E" d="M50 0h25v100h-25z"/><path fill="#0B3D9E" d="M0 37.5h125v25h-125z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-Y" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0h125v100h-125z"/><path fill="#E8372B" d="M22.5 0H45L-55 100H-77.5zM67.5 0H90L-10 100H-32.5zM112.5 0H135L35 100H12.5zM157.5 0H180L80 100H57.5zM202.5 0H225L125 100H102.5z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol><symbol id="f-Z" viewBox="0 0 125 100" overflow="visible"><g clip-path="url(#k-square)"><path fill="#FFCE00" d="M0 0H125L62.5 50z"/><path fill="#0B3D9E" d="M125 0V100L62.5 50z"/><path fill="#E8372B" d="M125 100H0L62.5 50z"/><path fill="#0A0B0D" d="M0 100V0L62.5 50z"/><path fill="#0A0B0D" fill-opacity=".15" d="M84 0C92 34 79 66 87 98.6L98 98.8C91 66 104 34 97 0z"/></g></symbol></defs></svg>
+<a class="skip btn" href="#jobs">Skip to the six jobs</a>
+
+<header class="top">
+  <a class="mark" href="https://fractera.ai"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | One flag says yes. The rest is ready." width="36" height="36" data-eager><span>Fractera</span></a>
+  <nav aria-label="Page">
+    <a class="wide" href="#home">Your data</a>
+    <a class="wide" href="#faq">Questions</a>
+    <a class="wide" href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    <a class="btn" href="https://fractera.ai">Get Fractera</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="line" aria-hidden="true"></div>
+  <div class="word">
+    <figure class="y"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag Y, the letter Y in YES"><use href="#f-Y"/></svg><figcaption>Y</figcaption></figure>
+    <figure class="e"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag E, the letter E in YES"><use href="#f-E"/></svg><figcaption>E</figcaption></figure>
+    <figure class="s"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag S, the letter S in YES"><use href="#f-S"/></svg><figcaption>S</figcaption></figure>
+  </div>
+  <div class="scene" data-scene role="group" aria-label="A prepared post, and the flag that says yes">
+    <div class="seg" aria-hidden="true"></div>
+    <div class="slip" id="slip">
+      <div id="ask">
+        <p id="q">Your market post is ready. Publish it on Saturday at 9:00?</p>
+        <button id="yes" class="btn" type="button" aria-describedby="q">Yes</button>
+      </div>
+      <div id="done" hidden>
+        <p id="then" role="status" tabindex="-1"></p>
+        <button id="undo" class="btn quiet" type="button">Undo</button>
+      </div>
+    </div>
+    <figure class="c"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag C: yes, affirmative"><use href="#f-C"/></svg><figcaption>C alone means yes</figcaption></figure>
+  </div>
+  <p class="note">Nothing goes out before you press it.</p>
+  <div class="say">
+    <h1 id="t-hero"><span>One flag says yes.</span> <span>The rest is ready.</span></h1>
+    <div class="lead">
+      <p>A personal AI assistant in Telegram. It runs on your own computer or server, gets things ready, and signals when it needs you.</p>
+      <div class="acts"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn quiet" href="#jobs">See how it works</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="b" aria-labelledby="t-jobs">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="ask">
+    <div class="hoist big"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags Y and Z: plain language follows; flag Y"><use href="#f-Y"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag Z"><use href="#f-Z"/></svg></div>
+    <h2 id="t-jobs">Ask in plain language.</h2>
+    <p>In the International Code of Signals, YZ says that the words after it are in plain language. Here you never need a code.</p>
+  </div>
+  <ol class="six">
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags A and T, the word AT; flag A"><use href="#f-A"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag T"><use href="#f-T"/></svg></div><div><h3>At</h3><p>“Stamps, when I’m near the post office.” It brings them up when you open the app close by.</p></div></li>
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags W, E and B, the word WEB; flag W"><use href="#f-W"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag E"><use href="#f-E"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag B"><use href="#f-B"/></svg></div><div><h3>Web</h3><p>It builds a site or a shop on your own domain. You see it first.</p></div></li>
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags P, E and N, the word PEN; flag P"><use href="#f-P"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag E"><use href="#f-E"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag N"><use href="#f-N"/></svg></div><div><h3>Pen</h3><p>It writes posts, follows your competitors and works through the figures.</p></div></li>
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags D and O, the word DO; flag D"><use href="#f-D"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag O"><use href="#f-O"/></svg></div><div><h3>Do</h3><p>It runs your projects and <span class="nb">to-dos</span>, every topic in a place of its own.</p></div></li>
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags A, B and C, the word ABC; flag A"><use href="#f-A"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag B"><use href="#f-B"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag C"><use href="#f-C"/></svg></div><div><h3>ABC</h3><p>Send it a book. It comes back as a course, lesson by lesson.</p></div></li>
+    <li><div class="hoist"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags B, U and Y, the word BUY; flag B"><use href="#f-B"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag U"><use href="#f-U"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag Y"><use href="#f-Y"/></svg></div><div><h3>Buy</h3><p>It fills in the grocery order. You press the pay button.</p></div></li>
+  </ol>
+  <p class="cap"><span class="phone">160 × 600, a skyscraper</span><span class="tablet">1000 × 1500, a Pinterest pin</span><span class="desk">1200 × 628, a blog header</span></p>
+</section>
+
+<div class="pair one">
+<section id="home" class="b" aria-labelledby="t-home">
+  <h2 id="t-home">Your data stays at home.</h2>
+  <div class="yard">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="house">
+      <svg class="walls" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#FFCE00" d="M280 0L560 110V420H524V170H452V420H0V110z"/></svg>
+      <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag M, for your memory"><use href="#f-M"/></svg><figcaption>Memory</figcaption></figure>
+      <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag F, for your files"><use href="#f-F"/></svg><figcaption>Files</figcaption></figure>
+      <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag P, for your passwords"><use href="#f-P"/></svg><figcaption>Passwords</figcaption></figure>
+    </div>
+    <div class="out">
+      <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag T, for Telegram"><use href="#f-T"/></svg><figcaption>Telegram</figcaption></figure>
+      <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag A, for the AI, Claude"><use href="#f-A"/></svg><figcaption>AI: Claude</figcaption></figure>
+    </div>
+  </div>
+  <div class="two">
+    <p>Your memory, files and passwords are stored on your own computer, or on a server you rent.</p>
+    <p>Two flags go out by the door. Telegram gets what you send in the chat. Claude gets what a task needs.</p>
+  </div>
+  <p class="cap"><span class="phone">850 × 2000, a roll-up</span><span class="tablet">1080 × 1080, a square post</span><span class="desk">1080 × 1080, a square post</span></p>
+</section>
+
+<section id="memory" class="b" aria-labelledby="t-memory">
+  <h2 id="t-memory"><span>You said it on 17 June.</span> <span>It still knows.</span></h2>
+  <div class="kept">
+    <figure class="folded"><svg class="f" viewBox="0 0 125 62" role="img" aria-label="Flag G, folded"><path fill="#A78700" d="M6 9H123V60H6z"/><path fill="#07286A" d="M44 9H84V60H44z"/><path fill="#FFCE00" d="M0 0H118V52H0z"/><path fill="#0B3D9E" d="M39 0H79V52H39z"/><path fill="#0A0B0D" fill-opacity=".15" d="M0 40H118V52H0z"/></svg><figcaption>17 June, put away</figcaption></figure>
+    <figure class="again"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag G, for the guarantee, taken out again"><use href="#f-G"/></svg><figcaption>Today, taken out again</figcaption></figure>
+  </div>
+  <p>“How long is the boiler guarantee?” Two more summers. The paper is in the blue folder, by the photo you sent that day. You see what it remembers, with the date and the source.</p>
+  <p class="cap"><span class="phone">1080 × 1920, a story</span><span class="tablet">640 × 360, a cover on a phone</span><span class="desk">1080 × 1920, a story</span></p>
+</section>
+</div>
+
+<section id="hours" class="b" aria-labelledby="t-hours">
+  <h2 id="t-hours">Ideas don’t keep office hours.</h2>
+  <div class="night">
+    <p class="when"><b>23:40</b> Flags can’t be read in the dark, so a signal goes by light. Yours is two words, said from bed.</p>
+    <div class="letters" role="img" aria-label="PLAN SUNDAY in long and short flashes"><span><i style="--n:11"><svg viewBox="0 0 11 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h3v8h-3zM6 0h3v8h-3zM10 0h1v8h-1z"/></svg><b>P</b></i><i style="--n:9"><svg viewBox="0 0 9 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h3v8h-3zM6 0h1v8h-1zM8 0h1v8h-1z"/></svg><b>L</b></i><i style="--n:5"><svg viewBox="0 0 5 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h3v8h-3z"/></svg><b>A</b></i><i style="--n:5"><svg viewBox="0 0 5 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h3v8h-3zM4 0h1v8h-1z"/></svg><b>N</b></i></span><span><i style="--n:5"><svg viewBox="0 0 5 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h1v8h-1zM4 0h1v8h-1z"/></svg><b>S</b></i><i style="--n:7"><svg viewBox="0 0 7 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h1v8h-1zM4 0h3v8h-3z"/></svg><b>U</b></i><i style="--n:5"><svg viewBox="0 0 5 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h3v8h-3zM4 0h1v8h-1z"/></svg><b>N</b></i><i style="--n:7"><svg viewBox="0 0 7 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h3v8h-3zM4 0h1v8h-1zM6 0h1v8h-1z"/></svg><b>D</b></i><i style="--n:5"><svg viewBox="0 0 5 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h1v8h-1zM2 0h3v8h-3z"/></svg><b>A</b></i><i style="--n:13"><svg viewBox="0 0 13 8" preserveAspectRatio="none"><path fill="#FFCE00" d="M0 0h3v8h-3zM4 0h1v8h-1zM6 0h3v8h-3zM10 0h3v8h-3z"/></svg><b>Y</b></i></span></div>
+  </div>
+  <div class="morning">
+    <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag K: I wish to communicate with you"><use href="#f-K"/></svg></figure>
+    <p><b>07:00</b> The plan is in its own topic, where you left it. Flag K means “I wish to communicate with you.”</p>
+  </div>
+  <p class="true">A home computer works while it is on. A rented server works day and night.</p>
+  <p class="cap"><span class="phone">300 × 600, a half page</span><span class="tablet">6 × 3, vinyl outdoors, in feet</span><span class="desk">1500 × 500, a profile header</span></p>
+</section>
+
+<div class="pair two-up">
+<section id="steps" class="b" aria-labelledby="t-steps">
+  <h2 id="t-steps">Ready in three steps.</h2>
+  <ol>
+    <li><svg class="f" viewBox="0 0 250 80" role="img" aria-label="Pennant 1, the first step"><use href="#f-1"/></svg><p><b>Install.</b> Give Claude on your computer one link. It sets Fractera up.</p></li>
+    <li><svg class="f" viewBox="0 0 250 80" role="img" aria-label="Pennant 2, the second step"><use href="#f-2"/></svg><p><b>Connect.</b> Use your own Claude subscription, Pro or higher.</p></li>
+    <li><svg class="f" viewBox="0 0 250 80" role="img" aria-label="Pennant 3, the third step"><use href="#f-3"/></svg><p><b>Say hello.</b> Write or talk to it in Telegram.</p></li>
+  </ol>
+  <a class="btn" href="https://fractera.ai">Get the link</a>
+  <p class="cap"><span class="phone">1000 × 1500, a Pinterest pin</span><span class="tablet">800 × 418, an ad in a feed</span><span class="desk">1000 × 1500, a Pinterest pin</span></p>
+</section>
+
+<section id="asks" class="b" aria-labelledby="t-asks">
+  <div class="rail" aria-hidden="true"></div>
+  <figure><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag X: stop carrying out your intentions and watch for my signals"><use href="#f-X"/></svg></figure>
+  <div class="txt">
+    <h2 id="t-asks">It asks first.</h2>
+    <p>Flag X says “Stop carrying out your intentions and watch for my signals.” It flies here all the time. Nothing is paid, posted or sent without your yes.</p>
+  </div>
+  <p class="cap"><span class="phone">1080 × 1080, a square post</span><span class="tablet">820 × 312, a page cover</span><span class="desk">300 × 250, a medium rectangle</span></p>
+</section>
+</div>
+
+<section id="versus" class="b" aria-labelledby="t-versus">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="row"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag O, the letter O in OR"><use href="#f-O"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag R, the letter R in OR"><use href="#f-R"/></svg></div>
+  <h2 id="t-versus">Why not a hosted assistant?</h2>
+  <p class="cap"><span class="phone">320 × 100, a large mobile banner</span><span class="tablet">728 × 90, a leaderboard</span><span class="desk">728 × 90, a leaderboard</span></p>
+</section>
+<div class="under">
+  <table aria-labelledby="t-versus">
+    <thead><tr><td></td><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by the kind of task</td><td>What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td>Free, on your own Claude subscription</td><td>Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+      <tr><th scope="row">To begin</th><td>Install it today</td><td>An account with the company</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="asked">
+<section id="faq" class="b" aria-labelledby="t-faq">
+  <div class="hoist big"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flags R and Q: read the group before as a question; flag R"><use href="#f-R"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag Q"><use href="#f-Q"/></svg></div>
+  <div>
+    <h2 id="t-faq">Questions?</h2>
+    <p>RQ is how the Code turns a signal into one.</p>
+  </div>
+  <p class="cap"><span class="phone">300 × 250, a medium rectangle</span><span class="tablet">300 × 600, a half page</span><span class="desk">300 × 600, a half page</span></p>
+</section>
+<dl class="qa">
+  <div><dt>Do I need a server?</dt><dd>No. A home computer works. Take a server if you want it awake day and night.</dd></div>
+  <div><dt>Do I need to code?</dt><dd>No. You give Claude one link to install it, and after that you just talk in Telegram.</dd></div>
+  <div><dt>Which AI does it use?</dt><dd>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus are used for different kinds of task.</dd></div>
+  <div><dt>What computer do I need?</dt><dd>One with 8 GB of memory. 16 GB is better.</dd></div>
+  <div><dt>Can my team use it?</dt><dd>Yes. There are shared work spaces, and each person has a role.</dd></div>
+  <div><dt>Is it really free?</dt><dd>Yes. You pay for your Claude subscription, and for a server if you rent one.</dd></div>
+  <div><dt>What does Telegram see?</dt><dd>What you send in the chat. Your files and memory are stored on your computer, and Claude receives what a task needs.</dd></div>
+</dl>
+</div>
+
+<section id="open" class="b" aria-labelledby="t-open">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="row"><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag O, the letter O in OPEN"><use href="#f-O"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag P, the letter P in OPEN"><use href="#f-P"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag E, the letter E in OPEN"><use href="#f-E"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag N, the letter N in OPEN"><use href="#f-N"/></svg></div>
+  <h2 id="t-open">Free, and open to read.</h2>
+  <p class="cap"><span class="phone">800 × 418, an ad in a feed</span><span class="tablet">970 × 250, a billboard</span><span class="desk">970 × 250, a billboard</span></p>
+</section>
+<div class="under code">
+  <p>Anyone can check what Fractera does, line by line. This page can be checked too: it flies <b>48</b> flags of <b>24</b> kinds, and a script compared each kind with a written description of the official chart. Below the first screen stand <b>10</b> banners, each in a proportion from the skill’s own table.</p>
+  <p class="files">Four finished banners: <a href="banners/line-1920x1080.png">1920 × 1080</a> <a href="banners/line-1500x500.png">1500 × 500</a> <a href="banners/line-1080x1080.png">1080 × 1080</a> <a href="banners/line-1080x1920.png">1080 × 1920</a><br>Two directions that were not chosen: <a href="banners/words-1500x500.png">only words</a> <a href="banners/cloth-1500x500.png">only one flag</a></p>
+  <p class="acts"><a class="btn" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn quiet" href="BANNERS.md">Read how the banners were made</a></p>
+</div>
+
+<section id="last" class="b" aria-labelledby="t-last">
+  <div class="fly">
+    <div class="rail" aria-hidden="true"></div>
+    <svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag Y, the letter Y in YOURS"><use href="#f-Y"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag O, the letter O in YOURS"><use href="#f-O"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag U, the letter U in YOURS"><use href="#f-U"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag R, the letter R in YOURS"><use href="#f-R"/></svg><svg class="f" viewBox="0 0 125 100" role="img" aria-label="Flag S, the letter S in YOURS"><use href="#f-S"/></svg>
+    <a class="go" href="https://fractera.ai"><svg class="f" viewBox="0 0 125 100" aria-hidden="true" focusable="false"><use href="#f-C"/></svg><span>Get Fractera</span></a>
+  </div>
+  <p class="cap"><span class="phone">33 × 78, a trade show stand, in inches</span><span class="tablet">336 × 280, a large rectangle</span><span class="desk">2560 × 1440, a channel cover</span></p>
+  <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+</section>
+</main>
+<script>(function () {
+  var $ = function (id) { return document.getElementById(id) }
+  var scene = document.querySelector('[data-scene]'), slip = $('slip'), ask = $('ask'), done = $('done'), then = $('then'), yes = $('yes'), undo = $('undo')
+  var AFTER = 'It goes out on Saturday at 9:00. Until then you can take it back.'
+  function set(on) {
+    var before = slip.getBoundingClientRect()
+    scene.classList.toggle('up', on)
+    ask.hidden = on
+    done.hidden = !on
+    then.textContent = on ? AFTER : ''
+    // On a computer the flag goes up the line and the slip goes down beside it, once; on a phone both stand in the new place at once.
+    if (slip.animate && matchMedia('(min-width:68.01rem) and (hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+      var after = slip.getBoundingClientRect()
+      slip.animate([{ transform: 'translateY(' + (before.top - after.top) + 'px)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.2,1)' })
+    }
+    (on ? undo : yes).focus({ preventScroll: true })
+  }
+  yes.addEventListener('click', function () { set(true) })
+  undo.addEventListener('click', function () { set(false) })
+  scene.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !done.hidden) set(false) })
+})()</script>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Banner Design skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

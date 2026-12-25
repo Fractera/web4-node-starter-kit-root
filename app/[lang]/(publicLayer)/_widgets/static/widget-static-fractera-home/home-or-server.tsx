@@ -3,6 +3,7 @@ import { House, Minus, Plus, Server } from "lucide-react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { H2, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
+import { LaunchLink } from "../widget-static-next-pages/more-link"
 import { Back } from "./back"
 import { GoldLine } from "./gold-line"
 import { Whole } from "./whole"
@@ -12,7 +13,7 @@ import t from "./home-or-server.module.css"
 
 const PLACES = [["home", House], ["server", Server]] as const
 
-export function HomeOrServer({ w }: { w: HomeWords }) {
+export function HomeOrServer({ lang, w }: { lang: string; w: HomeWords }) {
   const Y = w.yours
   return (
     <section data-block="hm600" id="your-data" className={cn(s.sec, s.bgNight)}>
@@ -55,6 +56,7 @@ export function HomeOrServer({ w }: { w: HomeWords }) {
           </Table>
         </div>
         <P data-block="hm610" className={t.end}>{Y.end}</P>
+        <LaunchLink lang={lang} />
       </div>
     </section>
   )

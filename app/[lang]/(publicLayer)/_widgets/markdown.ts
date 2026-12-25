@@ -21,7 +21,7 @@ export const WIDGET_MARKDOWN: Record<string, (lang: string) => string> = {
   "widget-static-fractera-projects": (lang) => projects(lang) + nextPages("projects")(lang),
   "widget-static-geochron": (lang) => geochron(lang) + nextPages("geochron")(lang),
   "widget-static-architecture": (lang) => architecture(lang) + nextPages("architecture")(lang),
-  "widget-static-launch": () => launch(),
+  "widget-static-launch": () => launch() + nextPages("launch")("ru"),
   "widget-static-building": (lang) => building(lang) + nextPages("building")(lang),
   "widget-static-showcase-home": (lang) => design(lang) + nextPages("design")(lang),
 }

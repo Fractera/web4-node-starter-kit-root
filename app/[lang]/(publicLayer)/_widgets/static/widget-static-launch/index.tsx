@@ -13,6 +13,7 @@ import a from "../widget-static-architecture/architecture.module.css"
 import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
+import { BuildingLink, MoreLink, PlaceLink, StartersLink } from "../widget-static-next-pages/more-link"
 import { Prices } from "./prices"
 import { TelegramHelp } from "./telegram-help"
 import { StepWindow } from "./step-window.client"
@@ -101,7 +102,7 @@ export function Launch() {
         </div>
       </section>
       {guided.map(({ id, icon, t, ...more }, i) => (
-        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps id={id} L={L} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} /></div></section>
+        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps id={id} L={L} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} />{id === "computer" ? <MoreLink lang="ru" page="projects" /> : id === "server" ? <PlaceLink /> : null}</div></section>
       ))}
       <section data-block="lc172" {...way("person", true)}><div data-block="lc173" className={inner}><Head L={L} icon={QrCode} t={w.person} /><Steps id="person" L={L} steps={w.person.steps} links={w.links.person} /><Ends L={L} t={w.person} /></div></section>
       <section data-block="lc174" {...way("together", false)}><div data-block="lc175" className={inner}><Head n={4} L={L} icon={UsersRound} t={w.together} soon /><Steps id="together" L={L} steps={w.together.steps} links={w.links.together} /><Ends L={L} t={w.together} /></div></section>
@@ -115,10 +116,11 @@ export function Launch() {
           <H3 data-block="lc072" className={screen.h4}>{w.all.modelTitle}</H3>
           <P data-block="lc073" className={cn(screen.body, s.wide)}>{w.all.model}</P>
           <Ends L={L} t={w.all} />
+          <div data-block="lc176"><StartersLink lang="ru" /></div>
           <a data-block="lc074" href="#prices" className={cn(buttonVariants({ variant: "bare", size: "bare" }), s.jump)}>{w.prices.title}<ArrowDown aria-hidden className={s.up} /></a>
         </div>
       </section>
-      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" L={L} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /></div></section>
+      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" L={L} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /><BuildingLink lang="ru" /></div></section>
       <section data-block="lc080" {...way("compare", false)}>
         <div data-block="lc081" className={inner}>
           <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>

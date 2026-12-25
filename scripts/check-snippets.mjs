@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Every public page shows its own drawing in a messenger, never a bare card of words (Roma to the core, Telegram 2120, 2026-12-25: «неправильный снипет без иллюстрации»). Red stops the build:
-// a page of Architecture, Building or Starters whose drawing does not stand on disk, or a hand-made card of another size. `--self-test` proves that the check does turn red.
+// a page of Architecture, Building, Starters or one of the header (Launch too, 2354) whose drawing does not stand on disk, or a hand-made card of another size. `--self-test` proves that the check does turn red.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -11,7 +11,7 @@ const pages = {
   architecture: slugs('ai-workspace-architect').map((s) => [`/ai-workspace-architect/${s}`, `architecture/main/${s}.webp`]),
   building: slugs('ai-agents-for-websites-and-apps').map((s) => [`/ai-agents-for-websites-and-apps/${s}`, `building/main/${parts[s]}.webp`]),
   starters: slugs('starters').map((s) => [`/starters/${s}`, `starters/${s}.jpg`]),
-  first: [['/ai-workspace-architect', 'architecture/main/microservices-for-ai-agents.webp'], ['/starters', 'starters/core.jpg'], ...['home', 'building'].flatMap((f) => ['en', 'ru'].map((l) => [`/${f} ${l}`, `${f}/snippet/${l}.png`]))],
+  first: [['/ai-workspace-architect', 'architecture/main/microservices-for-ai-agents.webp'], ['/starters', 'starters/core.jpg'], ['/projects', 'starters/projects.jpg'], ['/geochron', 'starters/geochron.jpg'], ['/launch', 'launch/launch-hero.webp'], ...['home', 'building'].flatMap((f) => ['en', 'ru'].map((l) => [`/${f} ${l}`, `${f}/snippet/${l}.png`]))],
 }
 const png = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
 

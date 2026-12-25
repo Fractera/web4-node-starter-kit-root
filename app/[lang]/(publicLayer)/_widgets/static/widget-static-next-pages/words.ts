@@ -64,15 +64,20 @@ export const startersLine = (lang: string) => STARTERS[lang] ?? STARTERS.en
 export const linkWords = (lang: string): Links => LINKS[lang] ?? LINKS.en
 
 type Card = { name: string; title: string; text: string }
-export type NextCard = OwnPage | "start" | "building" | "architecture" | "starters"
+export type NextCard = OwnPage | "start" | "launch" | "building" | "architecture" | "starters"
 /** The cards in the order of the page; the page itself is left out. */
-export const NEXT_CARDS: readonly NextCard[] = ["start", "building", "projects", "geochron", "design", "architecture", "starters"]
+export const NEXT_CARDS: readonly NextCard[] = ["launch", "start", "building", "projects", "geochron", "design", "architecture", "starters"]
+/** Launch is written in Russian only until Roma approves its words, so only the Russian pages show its card (Roma to the core, 2354). */
+export const nextCards = (lang: string, current: NextCard) => NEXT_CARDS.filter((x) => x !== current && (x !== "launch" || lang === "ru"))
+/** The line to «Launch» under the screens about the home computer and the server; Russian only for the same reason. */
+export const LAUNCH_LINE = "Семь способов запустить ИИ-агента"
 type Next = { title: string; sub: string; home: string; cards: Record<NextCard, Card> }
 
 const NEXT: Record<"en" | "ru", Next> = {
   en: {
     title: "What to see next", sub: "One system, told from several sides.", home: "Fractera",
     cards: {
+      launch: { name: "Launch", title: "Launch an AI agent: seven ways", text: "On your own computer or server, together with us or ready to use: steps, prices and limits." },
       start: { name: "Start", title: "A proactive AI agent in Telegram", text: "What Fractera is and how to get it free." },
       building: { name: "Building", title: "AI agents for websites and apps", text: "What is ready before you begin, how a product is planned and released in versions." },
       projects: { name: "Projects", title: "How the agent runs your projects", text: "One phrase becomes several matters, and each is carried to the end." },
@@ -85,6 +90,7 @@ const NEXT: Record<"en" | "ru", Next> = {
   ru: {
     title: "Что посмотреть дальше", sub: "Одна система с разных сторон.", home: "Fractera",
     cards: {
+      launch: { name: "Запуск", title: "Запуск ИИ-агента: семь способов", text: "На своём компьютере, на сервере, вместе с нами или готовый под ключ: шаги, цены и пределы." },
       start: { name: "Старт", title: "Проактивный ИИ-агент в Telegram", text: "Что такое Fractera и как получить её бесплатно." },
       building: { name: "Строительство", title: "ИИ-агенты для сайтов и приложений", text: "Что готово до начала, как проектируют продукт и выпускают его по версиям." },
       projects: { name: "Проекты", title: "Как агент ведёт ваши проекты", text: "Одна фраза превращается в несколько дел, и каждое доводится до конца." },

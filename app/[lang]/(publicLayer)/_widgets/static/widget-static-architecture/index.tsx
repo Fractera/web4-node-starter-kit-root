@@ -21,7 +21,7 @@ import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords, installWords } from "../widget-static-fractera-home/words"
-import { MoreLink } from "../widget-static-next-pages/more-link"
+import { LaunchLink, MoreLink } from "../widget-static-next-pages/more-link"
 import { PARTS, placeLabel, REPO, type Place } from "./parts"
 import pictures from "./pictures.json"
 import { archWords, type ArchWords } from "./words"
@@ -98,6 +98,7 @@ function Part({ lang, w, at }: { lang: string; w: ArchWords; at: number }) {
           <H3 data-block="ar047" className={screen.h4}>{L.how}</H3>
           <P data-block="ar048" className={screen.body}>{t.how}</P>
           {part.pages ? <div data-block="ar061" className={s.pages}>{part.pages.map((page) => <MoreLink key={page} lang={lang} page={page} />)}</div> : null}
+          {part.id === "vps" ? <LaunchLink lang={lang} hash="#server" /> : null}
           <ul data-block="ar049" className={s.rows}>
             <li data-block="ar050"><ScanSearch aria-hidden /><div data-block="ar051"><H3 data-block="hxb5e" className={s.rowName}>{L.check}</H3><p data-block="ar052">{t.check}</p><Places lang={lang} list={part.check} /></div></li>
             <li data-block="ar053"><PackageOpen aria-hidden /><div data-block="ar054"><H3 data-block="m7p1v" className={s.rowName}>{L.take}</H3><p data-block="ar055">{t.take}</p><Places lang={lang} list={part.take} /></div></li>

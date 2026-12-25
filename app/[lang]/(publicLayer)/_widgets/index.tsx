@@ -30,7 +30,7 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   'widget-static-architecture': (lang) => <><Architecture lang={lang} /><NextPages lang={lang} current="architecture" /></>,
   // Roma to the core, Telegram 2079 (2026-12-25): what agents build for a business, from the finished base to the apps.
   // Roma to the core, Telegram 2179, 2223 (2026-12-25): six ways to launch, a draft to read; Russian only until he approves the words.
-  'widget-static-launch': () => <Launch />,
+  'widget-static-launch': () => <><Launch /><NextPages lang="ru" current="launch" /></>,
   'widget-static-building': (lang) => <><Building lang={lang} /><NextPages lang={lang} current="building" /></>,
   'widget-static-showcase-home': (lang) => <><ShowcaseHome lang={lang} /><NextPages lang={lang} current="design" /></>,
 }

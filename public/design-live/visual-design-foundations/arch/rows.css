@@ -1,0 +1,21 @@
+/* the measures of the page. Nothing outside these rows is allowed: build.mjs reads the finished page and refuses it */
+:root{
+/* type: 18 px, each size four thirds of the one before */
+--t0:.75rem;--t1:1rem;--t2:1.33333rem;--t3:1.77778rem;--t4:2.37037rem;--t5:3.16049rem;--t6:4.21399rem;--t7:5.61866rem;--t8:7.49154rem;--t9:9.98872rem;
+/* distances: every one a multiple of eight */
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;--s9:192px;
+/* icons */
+--i1:16px;--i2:24px;--i3:32px;--i4:48px;--i5:64px;
+/* weights */
+--plain:400;--heavy:800;
+/* line heights */
+--l1:1;--l2:1.2;--l3:1.5;
+/* colours: the four paints */
+--orange:#FF7F2A;--aubergine:#2A0F2E;--cream:#FFF1DC;--plum:#6B2150;
+/* colours by their job */
+--ground:var(--orange);--text:var(--aubergine);--stone-set:var(--cream);--stone-waits:var(--aubergine);--on-waits:var(--cream);--support:var(--plum);
+--button:var(--aubergine);--button-over:var(--plum);--on-button:var(--cream);--focus:var(--aubergine);
+/* the one measure outside the rows: the edge of a phone, 5 % of its window, held between 18 and 20 px */
+--edge:clamp(18px,5vw,20px)}
+/* the section that is turned round */
+.turned{--ground:var(--aubergine);--text:var(--cream);--stone-set:var(--orange);--stone-long:var(--cream);--focus:var(--cream);--on-long:var(--aubergine)}

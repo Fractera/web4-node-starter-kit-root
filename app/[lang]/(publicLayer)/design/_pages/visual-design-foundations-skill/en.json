@@ -1,0 +1,236 @@
+{
+  "title": "Visual Design Foundations — design skill by wshobson",
+  "description": "Visual Design Foundations by wshobson has an agent settle a few type sizes, distances, colours and icon sizes before it draws. It gives measures; taste is yours.",
+  "keywords": "visual-design-foundations, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "On many pages nothing is quite wrong and yet nothing lines up: one heading has 31 pixels, the next 34, and every gap is a little different. Visual Design Foundations tells an agent to choose a few measures before it draws anything, and then to use only those.",
+      "bid": "shpqt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Visual Design Foundations skill is",
+      "bid": "tp11a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Sizes, distances, colours and icons",
+      "bid": "vccy1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a skill by wshobson, part of the plugin `ui-design` in the collection `wshobson/agents`, under the MIT licence. It covers typography, colour, spacing and icons. By its own list you would use it to set up design tokens for a new project (the named values a design is built from), to choose and pair typefaces, to build a palette people can read, to size icons, to plan a dark mode, or to check an existing design for consistency.",
+      "bid": "ksrbz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from its neighbours",
+      "bid": "k3sml"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two more skills by the same author are close to it. This one is about the values themselves: which type sizes, distances, colours and icons there are. `tailwind-design-system` is about where the values are written, one source inside Tailwind 4: see [its description](/en/design/wshobson-tailwind-design-system-skill) or [its preview](/design-live/wshobson-tailwind-design-system/index.html). `design-system-patterns` is about themes and parts, where the same names take other values: here are [its description](/en/design/design-system-patterns-skill) and [its preview](/design-live/design-system-patterns/index.html).",
+      "bid": "r9xrx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "wyvfn"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Fewer choices, written down",
+      "bid": "o9ah9"
+    },
+    {
+      "kind": "text-p",
+      "text": "What it does with a page is narrow the choice. It gives the agent nine type sizes from 12 to 48 pixels, a row of distances, line heights for headings and for text, and icon sizes from 12 to 32 pixels. Colours are named by their job, so that a part asks for the colour of text or of a warning and not for a particular grey. The advice around it is short: limit the choices first, write the decisions down, test the contrast, start from the phone, and keep to two or three weights per typeface.",
+      "bid": "lzkf3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Four files to read",
+      "bid": "gwex6"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is four files, about 37 KB together: a main file and three references. The one on type has a function that builds a row of sizes from a base and a ratio, and shows how to load a font so that the text does not jump. The one on colour has rows of shades, a dark theme, functions that count contrast and matrices that imitate colour blindness. The third holds distances, corners, icons and the smallest size for something you press, 44 pixels.",
+      "bid": "gb5wu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "npmv0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A new project, or a page that has drifted",
+      "bid": "b6dmw"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits someone starting a design who wants the basic measures settled early, and someone whose site has collected too many sizes and gaps over the years. It is a poor fit if you are looking for a style. The skill asks you no questions, chooses no brand and draws no page. It gives measures and no taste. On our preview the colours, the typeface and the drawing came from the task and from us.",
+      "bid": "h9uga"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "ogjq4"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring your own colours and typeface, and the patience to write the rows down before anything is drawn. Then keep to them, because nothing in the skill checks that you do. It has no script to run. Its functions are samples to copy, and the larger ones are written for React and TypeScript. For the preview we wrote our own script, which reads the finished stylesheet and refuses any size, distance or weight that is not in the rows.",
+      "bid": "jain1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "y1mja"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "hr88n"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "fqex6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "mkski"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. This skill brings no look of its own, so put your colours and the mood you want into the brief.",
+      "bid": "veod4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "l4v2k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Mistakes in its own numbers",
+      "bid": "i9ehm"
+    },
+    {
+      "kind": "text-p",
+      "text": "We counted its numbers on 25 December 2026 and found nine mistakes, all listed in the notes of our preview. The sizes are called a modular scale, which means one ratio from step to step, but the ratio wanders between 1.11 and 1.33. The \"8-point grid\" contains 4, 12 and 20 pixels. On white, the warning colour has a contrast of 2.94 to 1 and the success colour 3.30 to 1, while the skill's own table asks for 4.5 for text.",
+      "bid": "azkco"
+    },
+    {
+      "kind": "text-p",
+      "text": "The references have slips too. A sample marks white text on a mid blue as passing, and the pair has 3.68 to 1. Its icon buttons are labelled 32, 40 and 48 pixels but add up to 28, 36 and 44, so two of the three are smaller than the 44 the same file asks for. Take the method, and count the numbers again on your own colours.",
+      "bid": "an559"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What our preview does not take",
+      "bid": "ywilo"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill lets a heading grow smoothly with the window. We left that out, because between its two ends such a heading takes every size there is, and the row is meant to prevent exactly that. Ours steps from one size to the next. We also did without the dark mode, the colours for success and warning, the icon libraries and the small labels in capitals. One measure stands outside our rows on purpose: the side margin on a phone, 18 to 20 pixels.",
+      "bid": "z5w3s"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "f858x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "xifi6"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@visual-design-foundations`"
+        ],
+        [
+          "Skill folder",
+          "[visual-design-foundations](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/visual-design-foundations)"
+        ],
+        [
+          "Author",
+          "wshobson"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "GitHub stars",
+          "44,109 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "f2qjv"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "f9k45"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first screen shows a large arch with its top stone missing. The stone hangs over the gap, and it is the button: it says \"Yes\". The request it answers, \"The post about your bakery is ready. Publish it?\", stands under the arch on a computer and beside the stone on a phone. Press \"Yes\" and the stone comes down into its place, the support under the arch goes away, and a line says \"It goes out to your channel now.\" \"Undo\" or Escape lifts the stone again. On a computer this takes about a second, on a phone the change is immediate.",
+      "bid": "e18e9"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down, six arches of different widths carry the six jobs. Four are closed. Writing posts and shopping still wait for their last stone, because those need your yes. The section \"Open code.\" shows the measures the page is made of: one letter in ten sizes, nine bars for the distances and a small arch in five icon sizes. There are two weights of type and four colours.",
+      "bid": "hlez3"
+    },
+    {
+      "kind": "text-p",
+      "text": "The idea of the arch came with our task and not from the skill, and the words are the Fractera landing page. A second script counts every stone, so that the stones of an arch are equal to a tenth of a pixel and all joints point to one centre. The link \"Read the measures of this page\" leads to the notes, with both rows, the contrast of the colour pairs it uses and the full list of mistakes.",
+      "bid": "xlsyc"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Visual Design Foundations",
+      "page": "/design-live/visual-design-foundations/index.html",
+      "shot": "/design-live/visual-design-foundations/desktop.png",
+      "bid": "nfvsf"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Visual Design Foundations skill by wshobson?",
+          "a": "A skill that gives an agent basic measures for a design: type sizes, distances, colours named by their job, and icon sizes."
+        },
+        {
+          "q": "Will it choose my colours and fonts?",
+          "a": "It has sample colours and three safe pairs of typefaces, but it does not choose for your brand. Bring your own."
+        },
+        {
+          "q": "Can I use its colours as they are?",
+          "a": "Count the contrast first. Its warning and success colours on white are too weak for text by its own table."
+        },
+        {
+          "q": "Do I need React or Tailwind?",
+          "a": "No. The larger samples are written for React and TypeScript, but the measures are plain CSS values. Our preview is a static page."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, the skill is under the MIT licence."
+        }
+      ],
+      "bid": "k82wl"
+    }
+  ]
+}

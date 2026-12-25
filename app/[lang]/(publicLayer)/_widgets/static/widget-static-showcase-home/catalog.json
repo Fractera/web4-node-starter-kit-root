@@ -186,6 +186,17 @@
    "repo": "https://github.com/wshobson/agents"
   },
   {
+   "id": "wshobson/agents@design-system-patterns",
+   "name": "Design System Patterns",
+   "by": "wshobson/agents",
+   "href": "/en/design/design-system-patterns-skill",
+   "ready": true,
+   "preview": "design-system-patterns",
+   "note": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and…",
+   "stars": 42117,
+   "repo": "https://github.com/wshobson/agents"
+  },
+  {
    "id": "affaan-m/ecc@design-system",
    "name": "Design System",
    "by": "affaan-m/ecc",
@@ -240,6 +251,17 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
+   "id": "wshobson/agents@visual-design-foundations",
+   "name": "Visual Design Foundations",
+   "by": "wshobson/agents",
+   "href": "/en/design/visual-design-foundations-skill",
+   "ready": true,
+   "preview": "visual-design-foundations",
+   "note": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens…",
+   "stars": 42117,
+   "repo": "https://github.com/wshobson/agents"
+  },
+  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -262,17 +284,6 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
-   "id": "wshobson/agents@design-system-patterns",
-   "name": "Design System Patterns",
-   "by": "wshobson/agents",
-   "href": "/en/design/design-system-patterns-skill",
-   "ready": true,
-   "preview": "design-system-patterns",
-   "note": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and…",
-   "stars": 42117,
-   "repo": "https://github.com/wshobson/agents"
-  },
-  {
    "id": "cline/skills@frontend-design",
    "name": "Frontend Design",
    "by": "cline/skills",
@@ -281,16 +292,6 @@
    "note": "Guides an agent to design and build frontend pages, components and applications with a bold, deliberate aesthetic direction rather than…",
    "stars": 40,
    "repo": "https://github.com/cline/skills"
-  },
-  {
-   "id": "wshobson/agents@visual-design-foundations",
-   "name": "Visual Design Foundations",
-   "by": "wshobson/agents",
-   "href": "https://design.fractera.ai/en/visual-design-foundations-skill",
-   "ready": false,
-   "note": "The skill gives an agent a compact set of rules for visual design foundations: a type scale, a spacing grid, semantic color tokens…",
-   "stars": 42117,
-   "repo": "https://github.com/wshobson/agents"
   },
   {
    "id": "tw93/waza@design",

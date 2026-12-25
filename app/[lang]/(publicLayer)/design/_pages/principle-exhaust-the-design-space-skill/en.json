@@ -1,0 +1,231 @@
+{
+  "title": "Principle Exhaust The Design Space — design skill by cursor",
+  "description": "A rule from cursor/plugins: when a screen has no earlier example, build two or three versions and compare them before you choose. It draws nothing.",
+  "keywords": "principle-exhaust-the-design-space, cursor/plugins, pstack, design skill, UI prototypes, compare designs, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Sometimes a screen has nothing to copy from, and the first idea wins only because it came first. This skill is a short rule against that: build two or three real versions, put them side by side, and only then choose.",
+      "bid": "h8434"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Principle Exhaust The Design Space skill is",
+      "bid": "pnfxs"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A rule of a few lines",
+      "bid": "gf5zw"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is one file of 395 bytes, shorter than this paragraph. It comes from the collection `cursor/plugins`, where it is one of the principles of pstack, a plugin by Lauren Tan, who writes that they work on the React core team. The rule is meant for a new kind of interaction, or for a decision about how a program is built, when the project has no earlier example of it. Its one further sentence adds product decisions that depend on feel and not on logic.",
+      "bid": "g4xil"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the drawing skills",
+      "bid": "nbgkt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Most design skills beside it in our catalog bring something to draw with. This one says only: build two or three competing prototypes and compare them before you commit. It gives no colours, no type and no way to compare. The agent does not start it by itself either, because the file has `disable-model-invocation` switched on. You have to name it, or another skill has to call it.",
+      "bid": "kfio1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "c12ek"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two or three versions, then a choice",
+      "bid": "fxs1f"
+    },
+    {
+      "kind": "text-p",
+      "text": "With a page it does one thing: it puts off the decision. The agent builds the same screen two or three times, in ways that really compete, and you look at the versions next to each other. Until 12 October 2026 the file said more. It warned that a second flavour of the first shape does not count, and it left out bug fixes and work with a known pattern. Those lines were cut, because by the note to that change the agent already acts that way without them.",
+      "bid": "czz1k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "If you want a method as well",
+      "bid": "ohwnx"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two other skills in our catalog share the thought and bring the tools. `prototype` by mattpocock builds several versions on one page with a floating bar to switch between them: see [its description](/en/design/mattpocock-prototype-skill) or [its preview](/design-live/mattpocock-prototype/index.html). `prototype` by emilkowalski takes one piece of an interface through six phases and puts its versions behind a switcher: here are [its description](/en/design/emilkowalski-prototype-skill) and [its preview](/design-live/emilkowalski-prototype/index.html).",
+      "bid": "fgcma"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "lsy9o"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A screen with no earlier example",
+      "bid": "gu6nd"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits someone who has to decide on a screen that nobody in the project has made before, and who can wait for two or three versions of it. It is a poor fit for an ordinary form or a list with a known pattern, where the extra versions only cost time. It is also a poor fit if you are looking for a style, because it has none.",
+      "bid": "eb05g"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "ybwpj"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the words, the colours and your own way of comparing. Give every version the same words, or it stops being clear what you are comparing. Write down what you will look at before you choose. For our preview that was the size of the headline, distances on a phone, the share of the screen the drawing takes, how many drafts can be read, and the weight of the file. Expect about three times the drawing of a single screen.",
+      "bid": "l91fx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "k1nrd"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "t7j21"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "xxcvw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "wj8a3"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. A round is the same thought as this skill, with skills as the competitors. The skill itself brings no look, so if you put it into a round, the brief has to say what the page should look like.",
+      "bid": "ps2j4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "qtgdt"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three first screens, one kept",
+      "bid": "q3igq"
+    },
+    {
+      "kind": "text-p",
+      "text": "We followed the rule on the first screen of our preview and built it three times, each a working page with the same words and colours. A shows three chairs in a row on one floor. B has one large chair and two small ones. C looks at the three from straight above. We kept A, because all three drafts on the chairs can be read before you choose. In B only one can: the words on the small chairs are set at 9 pixels, and the screen looks as if the choice had been made for you. In C all three can be read, but from above they hardly look like chairs.",
+      "bid": "m4j6n"
+    },
+    {
+      "kind": "text-p",
+      "text": "The two that lost still gave something. From B the page took the chair that comes forward and grows when you take it. From C it took the view from above, which now stands beside the comparison table. And the weakness of B became plain only next to A.",
+      "bid": "fgw95"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It does not say how to compare",
+      "bid": "o61eu"
+    },
+    {
+      "kind": "text-p",
+      "text": "That is its main gap. The skill sends you to compare and then leaves you alone, so the measures in our notes are our own. It also puts feel first, and feel is hard to put into numbers. We chose from measurements and still pictures. Afterwards the main agent of our node photographed the three side by side, on a computer and on a phone, worked the scene through and kept A. Nobody has tried them by hand on a real telephone yet, and our notes say so.",
+      "bid": "n14ad"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "t671s"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "wj9ox"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`cursor/plugins@principle-exhaust-the-design-space`"
+        ],
+        [
+          "Skill folder",
+          "[principle-exhaust-the-design-space](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-exhaust-the-design-space)"
+        ],
+        [
+          "Author",
+          "Lauren Tan, in the collection of cursor"
+        ],
+        [
+          "Licence",
+          "MIT, `pstack/LICENSE`, Copyright (c) 2026 Lauren Tan"
+        ],
+        [
+          "GitHub stars",
+          "27,722 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "nm1ay"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "sqety"
+    },
+    {
+      "kind": "text-p",
+      "text": "The idea of the [preview](/design-live/principle-exhaust-the-design-space/index.html), three chairs, came with our task and not from the skill, and the words are the Fractera landing page. On each seat lies a draft of the same post, and the request says \"Three drafts of the post about your bakery are ready. Take one.\" Press a chair and it comes forward and turns red, while the other two step back to outlines. A line says \"After your yes, this draft goes out to your channel.\" Press \"Yes\" and it says \"It goes out to your channel now.\" \"Undo\" or Escape puts the three back in the row. On a phone the middle chair stands in front from the start, and a tap on one at the edge brings that one forward.",
+      "bid": "hf8hd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down, six kinds of seat carry the six jobs. Four are red, because those jobs run by themselves. The swing with the post and the bar chair with the shopping bag are pale and wait for your yes. In the section \"Open code.\" three small pictures show the three first screens, and each opens its own page. The link \"Read how the three compare\" leads to the notes with every number.",
+      "bid": "cq1h6"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Principle Exhaust The Design Space",
+      "page": "/design-live/principle-exhaust-the-design-space/index.html",
+      "shot": "/design-live/principle-exhaust-the-design-space/desktop.png",
+      "bid": "sgr47"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Principle Exhaust The Design Space skill by cursor?",
+          "a": "A rule of a few lines: when a screen or a decision has no earlier example, build two or three competing prototypes and compare them before you commit to one."
+        },
+        {
+          "q": "Will it choose colours or fonts for me?",
+          "a": "No. It gives no colours, no type and no layout. Bring your own, or use it together with a drawing skill."
+        },
+        {
+          "q": "Why does my agent never use it?",
+          "a": "It is switched off for automatic use. Name it yourself, or let another skill call it."
+        },
+        {
+          "q": "How do I compare the versions?",
+          "a": "The skill does not say. Decide what you will look at first, keep the words the same, and try each version yourself if feel matters."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "pcl3k"
+    }
+  ]
+}

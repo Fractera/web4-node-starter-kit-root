@@ -1,0 +1,114 @@
+/* 1. Paints: raw values, each written once. No part of the page may name one. */
+:root{
+  --paint-sky-100:#E2F1FB;
+  --paint-sky-200:#C9E4F5;
+  --paint-sky-300:#D3EBF8;
+  --paint-white:#FFFFFF;
+  --paint-saffron-300:#FFDC8A;
+  --paint-saffron-500:#FFC033;
+  --paint-saffron-600:#F6B21B;
+  --paint-saffron-700:#E3A414;
+  --paint-tomato-500:#E2432A;
+  --paint-tomato-700:#A92B17;
+  --paint-teal-300:#A9C7D1;
+  --paint-teal-500:#2C7C82;
+  --paint-teal-600:#0C5A66;
+  --paint-teal-700:#2F5560;
+  --paint-teal-800:#0B3741;
+  --paint-teal-900:#06303A;
+  --paint-teal-950:#062A33;
+  --paint-dusk-300:#6FA6C4;
+  --paint-dusk-500:#3F7F98;
+  --paint-dusk-800:#1B2A5C;
+  --paint-dusk-900:#0B2A3A;
+  --paint-sand-200:#EFDCC0;
+  --paint-sand-300:#E3C8A2;
+  --paint-cream:#FFF6E0;
+  --paint-brick-500:#B4472C;
+  --paint-brick-600:#8E3620;
+  --paint-brick-800:#5E2112;
+  --paint-brown-400:#C98F5F;
+  --paint-brown-600:#65432F;
+  --paint-brown-800:#3A1D12;
+  --paint-brown-950:#1F0F0A;
+  --round-none:0px;
+  --round-some:14px;
+  --round-full:30px;
+}
+
+/* 2. Themes: one contract of names, a value for every name in every theme. */
+/* Day */
+:root,.as-day{
+  --scheme:light;
+  --ground:var(--paint-sky-100);
+  --surface:var(--paint-sky-200);
+  --text:var(--paint-teal-900);
+  --text-quiet:var(--paint-teal-700);
+  --plate:var(--paint-saffron-600);
+  --on-plate:var(--paint-teal-900);
+  --sheet:var(--paint-teal-600);
+  --sheet-stripe:var(--paint-tomato-500);
+  --sheet-late:var(--paint-dusk-900);
+  --sheet-late-stripe:var(--paint-dusk-500);
+  --accent:var(--paint-teal-900);
+  --accent-over:var(--paint-teal-600);
+  --accent-down:var(--paint-tomato-700);
+  --on-accent:var(--paint-white);
+  --focus:var(--paint-tomato-700);
+  --corner:var(--round-some);
+}
+/* Night */
+:root:has(#theme-night:checked),.as-night{
+  --scheme:dark;
+  --ground:var(--paint-teal-950);
+  --surface:var(--paint-teal-800);
+  --text:var(--paint-sky-100);
+  --text-quiet:var(--paint-teal-300);
+  --plate:var(--paint-teal-500);
+  --on-plate:var(--paint-white);
+  --sheet:var(--paint-saffron-500);
+  --sheet-stripe:var(--paint-sky-300);
+  --sheet-late:var(--paint-dusk-800);
+  --sheet-late-stripe:var(--paint-dusk-300);
+  --accent:var(--paint-saffron-500);
+  --accent-over:var(--paint-saffron-300);
+  --accent-down:var(--paint-saffron-700);
+  --on-accent:var(--paint-teal-950);
+  --focus:var(--paint-saffron-500);
+  --corner:var(--round-full);
+}
+/* Shop */
+:root:has(#theme-shop:checked),.as-shop{
+  --scheme:light;
+  --ground:var(--paint-sand-200);
+  --surface:var(--paint-sand-300);
+  --text:var(--paint-brown-800);
+  --text-quiet:var(--paint-brown-600);
+  --plate:var(--paint-brick-500);
+  --on-plate:var(--paint-cream);
+  --sheet:var(--paint-cream);
+  --sheet-stripe:var(--paint-brown-800);
+  --sheet-late:var(--paint-brown-950);
+  --sheet-late-stripe:var(--paint-brown-400);
+  --accent:var(--paint-brown-800);
+  --accent-over:var(--paint-brick-600);
+  --accent-down:var(--paint-brick-800);
+  --on-accent:var(--paint-cream);
+  --focus:var(--paint-brick-600);
+  --corner:var(--round-none);
+}
+
+/* 3. Parts: what one part takes. Written again in every scope of a theme, or a part would keep the values of the page around it. */
+:root,.as-day,.as-night,.as-shop{
+  --button-ground:var(--accent);
+  --button-over:var(--accent-over);
+  --button-down:var(--accent-down);
+  --button-text:var(--on-accent);
+  --button-corner:var(--corner);
+  --button-ring:var(--ground);
+  --pick-line:var(--text);
+  --panel-ground:var(--ground);
+  --panel-corner:var(--corner);
+  --table-line:var(--text-quiet);
+  --mark-corner:var(--corner);
+}

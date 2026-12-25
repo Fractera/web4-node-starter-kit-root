@@ -1,0 +1,231 @@
+{
+  "title": "Design System Patterns — design skill by wshobson",
+  "description": "Design System Patterns by wshobson has an agent name each colour by its purpose, so one site can wear several themes. It gives order; the look stays yours.",
+  "keywords": "design-system-patterns, wshobson/agents, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You want a dark version of your site, or the same site in a second brand's colours, and you find the colours written by hand in every button and card. Design System Patterns tells an agent to give each colour a name that says what it is for, so that a theme only has to change what the names mean.",
+      "bid": "dneee"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Design System Patterns skill is",
+      "bid": "pf7tc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Tokens, themes and parts with open places",
+      "bid": "y78u5"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a skill by wshobson, part of the plugin `ui-design` in the collection `wshobson/agents`, under the MIT licence. It covers design tokens (the named values a design is built from), switching between themes, component libraries and the foundations of a design system, for web and mobile applications. By its own list you would use it for colour, type, spacing and shadow tokens, for light and dark themes with CSS custom properties, for a product with several brands, for moving work from Figma tokens into code, and for writing a design system down.",
+      "bid": "biglb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from its neighbours",
+      "bid": "y1t2i"
+    },
+    {
+      "kind": "text-p",
+      "text": "This skill is about themes, where the same parts take other values, and about how a part is built with open places that somebody else fills. These open places are called slots. `tailwind-design-system` by wshobson keeps one source of values inside a Tailwind 4 stylesheet: see [its description](/en/design/wshobson-tailwind-design-system-skill) or [its preview](/design-live/wshobson-tailwind-design-system/index.html). `uupm-design-system` has tokens with scripts and uses them for slides and pages: here are [its description](/en/design/uupm-design-system-skill) and [its preview](/design-live/uupm-design-system/index.html).",
+      "bid": "aqhxt"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "h0tk3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Names by purpose, in three levels",
+      "bid": "j68zi"
+    },
+    {
+      "kind": "text-p",
+      "text": "A token is named by what it does: `text-primary`, not `dark-gray`. The values sit in three levels. The first holds the raw values, such as one particular blue. The second says what a value means, such as the text or the ground of a page. The third names the single part that takes it. Each level points to the one before it, and a theme changes the middle level alone. The skill also warns of six common troubles, among them too many tokens, a missing dark mode, raw values used where a name should be and names that point to each other in a circle.",
+      "bid": "ihtuy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Five files to read",
+      "bid": "yzw82"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is five files of about 48 KB together: a short main file and four references. One of them holds lists of colour, type, spacing, shadow, radius and opacity as JSON, with output for CSS, iOS and Android through the tool Style Dictionary. Another describes themes: a light and a dark one, the choice taken from the device, a React provider that remembers it, a switch of three buttons and three sample brands. A third covers components in React and TypeScript, with compound components, slots and variants.",
+      "bid": "zhd1l"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "d44de"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Products with more than one look",
+      "bid": "ebh2q"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits developers and designers who are setting up or extending a component library, and anyone whose product needs a dark mode or a second brand. A shop that sells under two names could keep one set of pages and give each name its own colours. It is a poor fit if you are looking for a look. The skill chooses no brand, no palette and no typeface, asks you no questions and draws no page. It gives order, and the taste has to come from you.",
+      "bid": "ld7vy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "efke2"
+    },
+    {
+      "kind": "text-p",
+      "text": "You need your own colours and fonts, and someone who can read CSS. Expect to agree on the names first and then to give every name a value in every theme. The large samples are written for React and TypeScript, though the CSS part works without them. The skill has no scripts. Its check of contrast and of circular names is an outline that you have to write out yourself, or ask the agent to write.",
+      "bid": "y18vh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "xpoaw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "g13ka"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "fviqi"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "v06x2"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. Because this skill has no taste of its own, it makes sense to pair your own colours with it before you judge the result.",
+      "bid": "ipfi7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails",
+      "bid": "foeks"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Mistakes in its own code",
+      "bid": "ff66s"
+    },
+    {
+      "kind": "text-p",
+      "text": "We read the files on 25 December 2026 and found seven mistakes, all listed in the notes of our preview. A user is likely to meet these first. One sample says the secondary text takes a gray that it never defines. In the themes reference, the quiet text of the light theme has a contrast of 2.56 to 1 on white, where 4.5 is needed. The text of its main button stays white while the accent changes with the theme, which gives 3.68 to 1 in the light theme and 2.54 in the dark one. The dark theme in the token reference has no colours for success, warning and danger. Check contrast in every theme before you trust a sample.",
+      "bid": "krdtm"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What a static page cannot take",
+      "bid": "ziqs1"
+    },
+    {
+      "kind": "text-p",
+      "text": "A page without React has no use for the React theme provider, and our preview did not use it. It also left out the kept choice, which needs a script that runs before the page is painted, and Style Dictionary, because one page has one platform. Class Variance Authority, slots and headless components are React code, so only the idea of them carries over. The preview does not follow the light or dark setting of your device either. Its cover and its pictures in the catalog show the Day theme, and the page has to look the same to everyone who arrives from them.",
+      "bid": "qg62n"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "rhyce"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "qpxfv"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wshobson/agents@design-system-patterns`"
+        ],
+        [
+          "Skill folder",
+          "[design-system-patterns](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/design-system-patterns)"
+        ],
+        [
+          "Author",
+          "wshobson"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "GitHub stars",
+          "44,108 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "f686b"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "yi9rr"
+    },
+    {
+      "kind": "text-p",
+      "text": "The preview carries three whole themes, Day, Night and Shop, under one list of 17 names. Shop stands for another brand, with other colours and square corners. Nothing in the parts had to change for it, only the values behind the names. The choice is three radio buttons that work without a script, and Day stands first for everybody. A reload brings Day back. We learned one thing the skill does not say: the names of single parts have to be written again wherever a theme begins inside a page, or a button in a panel of another theme keeps the colours around it.",
+      "bid": "klyzj"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first screen holds the scene. A flower shop is ready, and the question \"Open it?\" has a button \"Yes\". Press it and a sheet slides under the one bare shape in the plate. \"Undo\", which takes the button's place, draws it back, and so does Escape. On a computer the slide takes 0.62 seconds, on a phone the change is immediate. The choice of Day, Night and Shop stands under the plate, which on a computer means the second screen. Further down, the section \"Open code.\" shows the same small plate three times, one in each theme.",
+      "bid": "cmsei"
+    },
+    {
+      "kind": "text-p",
+      "text": "The idea of the drawing, a stencil plate whose holes stay while the sheet behind it changes, came with our task and not from the skill. So did the colours, the typeface and the drawing. The words are the Fractera landing page. Our own script, not the skill, refuses a theme that leaves a name without a value and a pair of words and ground under 4.5 to 1. The link \"Read how the themes are made\" on the preview leads to the notes.",
+      "bid": "mqfqf"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System Patterns",
+      "page": "/design-live/design-system-patterns/index.html",
+      "shot": "/design-live/design-system-patterns/desktop.png",
+      "bid": "yi4hh"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Design System Patterns skill by wshobson?",
+          "a": "A skill that guides an agent through design tokens, theme switching and component libraries for web and mobile applications."
+        },
+        {
+          "q": "Will it choose my colours and fonts?",
+          "a": "No. It chooses no brand, palette or typeface. It names what you choose and keeps each theme's values together."
+        },
+        {
+          "q": "Do I need React?",
+          "a": "The large samples are written for React and TypeScript. The CSS part, with its custom properties and themes, works without it, as our preview shows."
+        },
+        {
+          "q": "Can it make a dark theme?",
+          "a": "Yes, light and dark themes are among its stated uses. Check the contrast yourself, because some of its own samples fail it."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, the skill is under the MIT licence."
+        }
+      ],
+      "bid": "lxjst"
+    }
+  ]
+}

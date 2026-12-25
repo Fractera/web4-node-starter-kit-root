@@ -88,6 +88,17 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
+   "id": "emilkowalski/skills@prototype",
+   "name": "Prototype",
+   "by": "emilkowalski/skills",
+   "href": "/en/design/emilkowalski-prototype-skill",
+   "ready": true,
+   "preview": "emilkowalski-prototype",
+   "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…",
+   "stars": 53028,
+   "repo": "https://github.com/emilkowalski/skills"
+  },
+  {
    "id": "shadcn-ui/ui@shadcn",
    "name": "Shadcn",
    "by": "shadcn-ui/ui",
@@ -129,6 +140,17 @@
    "note": "Hallmark is a design skill that makes an agent build new websites and pages that look deliberately designed rather than generated.",
    "stars": 45971,
    "repo": "https://github.com/nutlope/hallmark"
+  },
+  {
+   "id": "wshobson/agents@tailwind-design-system",
+   "name": "Tailwind Design System",
+   "by": "wshobson/agents",
+   "href": "/en/design/wshobson-tailwind-design-system-skill",
+   "ready": true,
+   "preview": "wshobson-tailwind-design-system",
+   "note": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based…",
+   "stars": 42117,
+   "repo": "https://github.com/wshobson/agents"
   },
   {
    "id": "alchaincyf/huashu-design@huashu-design",
@@ -218,28 +240,6 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
-   "id": "emilkowalski/skills@prototype",
-   "name": "Prototype",
-   "by": "emilkowalski/skills",
-   "href": "/en/design/emilkowalski-prototype-skill",
-   "ready": true,
-   "preview": "emilkowalski-prototype",
-   "note": "Guides an agent through a design exploration for one described UI piece: it scopes the request to a single component, maps the project's…",
-   "stars": 53028,
-   "repo": "https://github.com/emilkowalski/skills"
-  },
-  {
-   "id": "wshobson/agents@tailwind-design-system",
-   "name": "Tailwind Design System",
-   "by": "wshobson/agents",
-   "href": "/en/design/wshobson-tailwind-design-system-skill",
-   "ready": true,
-   "preview": "wshobson-tailwind-design-system",
-   "note": "Guides an agent through building a Tailwind CSS v4 design system: CSS-first theme tokens in @theme, OKLCH semantic colours, class-based…",
-   "stars": 42117,
-   "repo": "https://github.com/wshobson/agents"
-  },
-  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -260,6 +260,17 @@
    "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  {
+   "id": "wshobson/agents@design-system-patterns",
+   "name": "Design System Patterns",
+   "by": "wshobson/agents",
+   "href": "/en/design/design-system-patterns-skill",
+   "ready": true,
+   "preview": "design-system-patterns",
+   "note": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and…",
+   "stars": 42117,
+   "repo": "https://github.com/wshobson/agents"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -564,16 +575,6 @@
    "note": "The skill guides an agent through building three deliberately different versions of one UI component, each taking a distinct position on a…",
    "stars": 10361,
    "repo": "https://github.com/jakubkrehel/skills"
-  },
-  {
-   "id": "wshobson/agents@design-system-patterns",
-   "name": "Design System Patterns",
-   "by": "wshobson/agents",
-   "href": "https://design.fractera.ai/en/design-system-patterns-skill",
-   "ready": false,
-   "note": "This skill guides an agent through designing the foundations of a UI system: layered design tokens (raw values, meaning-based names, and…",
-   "stars": 42117,
-   "repo": "https://github.com/wshobson/agents"
   },
   {
    "id": "vercel/components.build@building-components",

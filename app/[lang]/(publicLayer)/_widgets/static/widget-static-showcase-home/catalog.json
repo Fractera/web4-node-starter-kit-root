@@ -44,6 +44,17 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
+   "id": "conardli/garden-skills@web-design-engineer",
+   "name": "Web Design Engineer",
+   "by": "conardli/garden-skills",
+   "href": "/en/design/web-design-engineer-skill",
+   "ready": true,
+   "preview": "web-design-engineer",
+   "note": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes…",
+   "stars": 13523,
+   "repo": "https://github.com/conardli/garden-skills"
+  },
+  {
    "id": "nexu-io/open-design@frontend-design",
    "name": "Frontend Design",
    "by": "nexu-io/open-design",
@@ -262,6 +273,17 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
+   "id": "cursor/plugins@principle-exhaust-the-design-space",
+   "name": "Principle Exhaust The Design Space",
+   "by": "cursor/plugins",
+   "href": "/en/design/principle-exhaust-the-design-space-skill",
+   "ready": true,
+   "preview": "principle-exhaust-the-design-space",
+   "note": "This skill tells an agent to pause before settling on a new UI interaction or architecture choice that the codebase has no precedent for.",
+   "stars": 15138,
+   "repo": "https://github.com/cursor/plugins"
+  },
+  {
    "id": "nexu-io/open-design@creative-director",
    "name": "Creative Director",
    "by": "nexu-io/open-design",
@@ -273,15 +295,15 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
-   "id": "conardli/garden-skills@web-design-engineer",
-   "name": "Web Design Engineer",
-   "by": "conardli/garden-skills",
-   "href": "/en/design/web-design-engineer-skill",
+   "id": "jakubkrehel/skills@better-typography",
+   "name": "Better Typography",
+   "by": "jakubkrehel/skills",
+   "href": "/en/design/better-typography-skill",
    "ready": true,
-   "preview": "web-design-engineer",
-   "note": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes…",
-   "stars": 13523,
-   "repo": "https://github.com/conardli/garden-skills"
+   "preview": "better-typography",
+   "note": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height…",
+   "stars": 10361,
+   "repo": "https://github.com/jakubkrehel/skills"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
@@ -304,17 +326,6 @@
    "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-  },
-  {
-   "id": "cursor/plugins@principle-exhaust-the-design-space",
-   "name": "Principle Exhaust The Design Space",
-   "by": "cursor/plugins",
-   "href": "/en/design/principle-exhaust-the-design-space-skill",
-   "ready": true,
-   "preview": "principle-exhaust-the-design-space",
-   "note": "This skill tells an agent to pause before settling on a new UI interaction or architecture choice that the codebase has no precedent for.",
-   "stars": 15138,
-   "repo": "https://github.com/cursor/plugins"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -442,16 +453,6 @@
    "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…",
    "stars": 2563,
    "repo": "https://github.com/wondelai/skills"
-  },
-  {
-   "id": "jakubkrehel/skills@better-typography",
-   "name": "Better Typography",
-   "by": "jakubkrehel/skills",
-   "href": "https://design.fractera.ai/en/better-typography-skill",
-   "ready": false,
-   "note": "Gives an agent a set of rules for reviewing and setting how text renders in a web project: type scale, weights, line-height…",
-   "stars": 10361,
-   "repo": "https://github.com/jakubkrehel/skills"
   },
   {
    "id": "designed-by-ai/skills@design-mobile-apps",

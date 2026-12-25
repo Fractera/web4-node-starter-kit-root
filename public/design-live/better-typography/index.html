@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFC2A6">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It writes everything down to the last word, and that word is yours.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Piazzolla Spare";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");font-weight:100 600;size-adjust:106.3%;ascent-override:104.42%;descent-override:29.16%;line-gap-override:0%}
+@font-face{font-family:"Piazzolla Spare Noto";src:local("Noto Serif"),local("NotoSerif"),local("Noto Serif Regular"),local("NotoSerif-Regular");font-weight:100 600;size-adjust:90.12%;ascent-override:123.17%;descent-override:34.4%;line-gap-override:0%}
+@font-face{font-family:"Piazzolla Spare";src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");font-weight:601 900;size-adjust:106.38%;ascent-override:104.34%;descent-override:29.14%;line-gap-override:0%}
+@font-face{font-family:"Piazzolla Spare Noto";src:local("Noto Serif Bold"),local("NotoSerif-Bold");font-weight:601 900;size-adjust:90.02%;ascent-override:123.31%;descent-override:34.44%;line-gap-override:0%}
+@font-face{font-family:"Piazzolla";src:url(../assets/fonts/piazzolla-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--peach:#FFC2A6;--wine:#2A0F1A;--night:#1B0810;--blue:#1B37F2;--white:#FFFFFF;--light:#9FB4FF;--ground:var(--peach);--text:var(--wine);--bar:var(--blue);--s-caption:.9375rem;--s-note:1rem;--s-body:clamp(1.0625rem,1.08rem + .19cqw,1.25rem);--s-lead:clamp(1.1875rem,1.11rem + .57cqw,1.75rem);--s-heading:clamp(1.4375rem,1.36rem + .57cqw,2rem);--s-line:clamp(1.75rem,1.38rem + 1.52cqw,3.25rem);--s-large:clamp(1.875rem,1.26rem + 3.05cqw,5rem);--s-title:clamp(2.25rem,1.29rem + 4.95cqw,7.25rem);--s-poster:clamp(2.625rem,1.05rem + 8cqw,10.5rem);--s-request:min(6.9cqw - .42rem,11svh);--s-display:min(1rem + 12cqw,19svh);--inset:max(env(safe-area-inset-left),env(safe-area-inset-right));--side:max(48px,var(--inset));--gap:168px}
+.turned,.night{--ground:var(--wine);--text:var(--peach);--bar:var(--light)}
+.night{--ground:var(--night)}
+*{box-sizing:border-box;word-spacing:.04em}
+html{background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--ground);color:var(--text);font-family:"Piazzolla","Piazzolla Spare","Piazzolla Spare Noto",serif;font-size:1.25rem;font-weight:400;line-height:1.5;overflow-x:hidden;overflow-x:clip}
+main{container-type:inline-size;overflow-x:clip}
+section{padding:var(--gap) var(--side) 0}
+h1,h2,h3,p,ol,ul,table{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3,[id]{scroll-margin-top:24px}
+p{text-wrap:pretty;overflow-wrap:break-word}
+a{color:inherit;text-underline-position:from-font;text-decoration-thickness:from-font}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--blue);color:var(--white)}
+:focus-visible{outline:4px solid var(--bar);outline-offset:4px}
+[hidden]{display:none!important}
+b{font-weight:700}
+.s-poster{font-size:var(--s-poster);line-height:.92;letter-spacing:-.012em}
+.s-title{font-size:var(--s-title);line-height:.97;letter-spacing:-.01em}
+.s-large{font-size:var(--s-large);line-height:1.02;letter-spacing:-.01em}
+.s-line{font-size:var(--s-line);line-height:1.15;letter-spacing:-.01em}
+.s-heading,h3,summary{font-size:var(--s-heading);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.lead{font-size:var(--s-lead);line-height:1.4}
+.t-body{font-size:var(--s-body);line-height:1.5}
+.t-note{font-size:var(--s-note);line-height:1.55}
+.t-caption{font-size:var(--s-caption);line-height:1.4}
+.w3{font-weight:300}
+.w4{font-weight:400}
+.w7{font-weight:700}
+.w8{font-weight:800}
+.w9{font-weight:900}
+h1,h3,b,summary,.w7,.w8,.w9,.s-heading,.held li,.btn>span,.top a{word-spacing:.075em}
+h2,h3,.ln,.s-line{text-wrap:balance}
+.lead,.t-body{max-width:29.5em}
+.t-note{max-width:30.5em}
+.s-line.w3 b{font-weight:900}
+.ln{display:block}
+.nb{white-space:nowrap}
+.caret{position:relative;display:inline-block;width:clamp(14px,.2em,26px);height:0;margin-left:.07em}
+.caret::before{content:"";position:absolute;left:0;bottom:-.17em;width:100%;height:.92em;background:var(--bar);transform-origin:0 50%}
+.btn,.yes{font-family:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px 26px;border:3px solid var(--blue);background:var(--blue);color:var(--white);font-size:var(--s-body);line-height:1.1;text-align:center}
+.btn.quiet{background:transparent;color:var(--text);border-color:var(--text)}
+.btn>span{display:block;text-box:trim-both cap alphabetic}
+.btn:active,.btn.quiet:active{background:var(--wine);border-color:var(--wine);color:var(--white)}
+.yes{display:none;padding:0 .28em .11em;border:0;margin-left:.2em;background:var(--blue);color:var(--white);font-size:1em;line-height:1.06;letter-spacing:inherit}
+.js .yes{display:inline-block}
+.yes:active{background:var(--wine)}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.skip{position:absolute;left:16px;top:-120px;z-index:5}
+.skip:focus-visible{top:16px}
+.hero{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:max(100svh,600px);padding-top:env(safe-area-inset-top);padding-bottom:28px}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none}
+.top nav{display:flex;gap:32px}
+.top nav a{justify-content:center;min-width:48px}
+.mark{gap:10px}
+.mark img{display:block;width:34px;height:34px}
+h1{margin-left:.015em;padding-bottom:.13em;font-size:var(--s-display);font-weight:900;line-height:.85;letter-spacing:-.012em;white-space:nowrap}
+.m{display:none}
+.say{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.say .acts{flex:none}
+.scene{outline-offset:8px}
+.request{height:1.2em;font-size:var(--s-request);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.request .ln,.turn{display:inline;text-wrap:nowrap}
+.typed{color:var(--blue);font-weight:900}
+.typed:not(:empty){margin-left:.2em}
+.after{display:flex;align-items:center;gap:24px;min-height:52px}
+.after .btn{min-height:48px}
+.facts{max-width:none}
+.facts span{white-space:nowrap}
+.jobs{margin-top:72px}
+.jobs li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.jobs li+li{margin-top:64px}
+.jobs .ln{grid-column:1/10}
+.jobs p{grid-column:10/13}
+.jobs li:nth-child(2) .ln{grid-column:4/10}
+.jobs li:nth-child(3) .ln{grid-column:1/-1}
+.jobs li:nth-child(3) p{grid-column:1/6;margin-top:16px}
+.jobs li:nth-child(4) .ln{grid-column:7/11}
+.jobs li:nth-child(4) p{grid-column:7/13}
+.jobs li:nth-child(6) .ln{grid-column:1/11}
+.jobs li:nth-child(6) p{grid-column:1/6;margin-top:16px}
+.sign{font-weight:900;letter-spacing:0;white-space:nowrap}
+.sign [data-sign]{display:block;flex:none}
+[data-sign="question"]{width:.52em;height:.68em;line-height:.55;text-indent:0}
+#asks{display:flex;align-items:center;gap:72px;padding-top:calc(var(--gap) + 16px)}
+.ask-sign{display:flex;flex:none;align-items:flex-end;margin-left:calc(-1*var(--side) - .12em);font-size:74cqw}
+.sign .caret{width:26px;margin-left:.03em}
+.sign .caret::before{bottom:0;height:.68em}
+#asks .words>*+*{margin-top:28px}
+#home{margin-top:var(--gap);padding-top:104px;padding-bottom:112px;background:var(--ground);color:var(--text)}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:end}
+.stage{display:flex;align-items:center;justify-content:space-between;margin-top:88px}
+.stage .sign{font-size:52cqw;font-weight:400}
+[data-sign="left"],[data-sign="right"]{width:.251em;height:.94em;line-height:.674}
+[data-sign="left"]{text-indent:-.055em}
+.held{padding:0 8px}
+.held li{font-size:var(--s-title);font-weight:900;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
+.out{display:flex;flex:1;align-items:center;gap:14px;font-weight:700}
+.out::after{content:"";flex:1;min-width:24px;height:2px;background:var(--text)}
+.out:last-child{flex-direction:row-reverse}
+.keys{margin:72px auto 0;text-align:center}
+#data{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+#data h2{grid-column:1/-1}
+#data .first{grid-column:1/7;margin-top:32px}
+#t-telegram{margin-top:104px;text-align:end}
+#data .second{grid-column:7/13;margin-top:32px}
+.wonder{margin-top:80px}
+.notes{max-width:none;margin-top:32px}
+.notes>span{display:block}
+.notes>span:not(.ln){max-width:30.5em;margin-left:41.6%}
+.notes .ln{margin:28px 0;max-width:14em}
+#hours .pair{margin-top:48px;align-items:start}
+.night{margin:88px calc(-1*var(--side)) 0;padding:56px var(--side) 48px;background:var(--ground);color:var(--text)}
+.hours{display:flex;justify-content:space-between;font-size:clamp(2.75rem,5.7cqw,7rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.ends{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;margin-top:40px}
+.evening{max-width:14em}
+.night .t-caption{margin-top:48px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;margin-top:72px}
+h3+p{margin-top:8px}
+.steps{display:grid;grid-template-columns:3fr 4fr 5fr;column-gap:40px;margin-top:80px}
+.word{height:.68em;margin-bottom:36px;font-size:17cqw;line-height:.55}
+.word .ln{letter-spacing:-.01em}
+.word .caret::before{bottom:-.02em;height:.72em}
+#steps .acts{margin-top:56px}
+#versus{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+th,td{padding:14px 16px 14px 0;text-align:start;vertical-align:baseline}
+thead th{padding-top:0;font-weight:900}
+tbody tr{border-top:1px solid var(--text)}
+tbody th{width:20%;font-weight:400}
+tbody td{width:40%;font-weight:700}
+tbody td:last-child{font-weight:400}
+#open .pair{margin-top:40px;align-items:start}
+#open .acts{margin-top:64px}
+.run{margin-top:88px}
+.run>li{padding:32px 0 44px;border-top:1px solid var(--text)}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;margin-top:32px}
+.sides .sample{word-spacing:.04em}
+.sides>div{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+#faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px}
+details{border-top:1px solid var(--text)}
+details:last-child{border-bottom:1px solid var(--text)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400}
+[open]>summary::after{content:"–"}
+details p{padding-bottom:24px}
+#last{padding-bottom:96px}
+#last .lead{max-width:none}
+.end-sign{display:flex;align-items:flex-end;margin-left:.03em;margin-top:64px;font-size:calc((100cqw - 2*var(--side) - 56px)/1.68)}
+[data-sign="yes"]{width:1.6em;height:.68em;line-height:.55}
+#last .acts{margin-top:56px}
+.big{min-height:76px;padding:8px 40px;font-size:var(--s-lead)}
+#last h2{margin-top:72px}
+@media (hover:hover){.btn:hover,.yes:hover{background:var(--wine);border-color:var(--wine);color:var(--white)}.btn.quiet:hover{background:var(--text);border-color:var(--text);color:var(--ground)}.top a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+@media (min-width:68.01rem) and (hover:hover) and (prefers-reduced-motion:no-preference){.scene .caret::before{transition:transform 160ms ease-out}
+.scene.near .caret::before{transform:scaleX(1.4)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.caret::before{forced-color-adjust:none}}
+@media (max-width:68rem),(hover:none){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:1239px){.sides{grid-template-columns:1fr;row-gap:32px}}
+@media (max-width:1088px){:root{--side:max(32px,var(--inset));--gap:128px}
+.jobs li{display:block}
+.jobs li p{max-width:28em;margin-top:14px}
+.jobs li:nth-child(even){padding-left:16.6%}
+.jobs li:nth-child(6){padding-left:0}
+.pair{column-gap:40px}
+#asks{gap:40px}
+#faq,#versus{display:block}
+.answers,table{margin-top:40px}
+.three{column-gap:32px}}
+@media (max-width:699px),(max-width:999px) and (orientation:portrait){.d{display:none}
+.m{display:inline}
+.far{display:none!important}
+:root{--s-display:16.4cqw;--s-request:9.7cqw}
+.hero{justify-content:flex-start;gap:0;min-height:0}
+.top{height:48px}
+.say{display:block}
+h1{margin-top:4px;line-height:.86}
+.say .lead{margin-top:8px;line-height:1.3}
+.say .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.say .btn{min-height:48px;padding:4px}
+.scene{margin-top:18px}
+.request .ln,.turn{display:block}
+.turn .ln{display:inline}
+.request{height:auto;line-height:1.2}
+.request .turn{height:1.28em}
+.yes{min-height:44px}
+.after{min-height:56px;justify-content:space-between;gap:12px}
+.facts{margin-top:10px}}
+@media (max-width:999px){.stage{flex-direction:column;margin-top:48px}
+.stage .sign{position:relative;width:.94em;height:.251em;font-size:min(92cqw,560px)}
+.stage [data-sign]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
+.held{padding:12px 0;text-align:center}
+.out,.out:last-child{flex-direction:column;gap:8px}
+.out:last-child{flex-direction:column-reverse}
+.out::after{flex:none;width:2px;min-width:0;height:36px;margin-bottom:8px}
+.out:last-child::after{margin:8px 0 0}}
+@media (max-width:699px){:root{--side:max(clamp(18px,5vw,20px),var(--inset));--gap:104px}
+.jobs{margin-top:40px}
+.jobs li+li{margin-top:44px}
+.jobs li:nth-child(even){padding-left:0}
+#asks{display:block}
+.ask-sign{font-size:118cqw}
+#asks .words{margin-top:44px}
+#asks .words>*+*{margin-top:20px}
+.sides{grid-template-columns:1fr;row-gap:28px}
+.run{margin-top:56px}
+.pair{display:block}
+.pair>*+*{margin-top:20px}
+#home{padding-top:64px;padding-bottom:72px}
+.keys{margin-top:44px;text-align:start}
+#data{display:block}
+#data p{margin-top:20px!important}
+#t-telegram{margin-top:72px;text-align:start}
+.wonder{margin-top:48px}
+.notes>span:not(.ln){margin-left:0}
+.night{margin-top:56px;padding-top:44px}
+.hours{flex-wrap:wrap;justify-content:flex-start;gap:14px .5em;font-size:13cqw}
+.ends{display:block;margin-top:32px}
+.morning{margin-top:28px}
+.morning .ln+.ln{margin-top:10px}
+.three,.steps{grid-template-columns:1fr;row-gap:32px;margin-top:52px}
+.steps{row-gap:52px}
+.word{font-size:46cqw;margin-bottom:24px}
+#steps .btn{width:100%}
+table,tbody,thead{display:block}
+thead tr,tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+thead td{display:none}
+thead th{padding:0 0 10px}
+tbody tr{padding:14px 0}
+tbody th,tbody td{width:auto;padding:0}
+tbody th{grid-column:1/-1;padding-bottom:4px}
+.answers{margin-top:28px}
+#open .btn{width:100%}
+#last{padding-bottom:64px}
+.end-sign{margin-top:40px;font-size:calc((100cqw - 2*var(--side) - 30px)/1.68)}
+.end-sign .caret{width:16px}
+#last .acts{margin-top:36px}
+#last .btn{width:100%}
+#last h2{margin-top:52px}}
+@media (max-width:352px){.say .btn{font-size:1rem}}
+@media (max-width:330px){.say .lead{font-size:1.125rem}.facts{font-size:.875rem}}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="btn skip" href="#content"><span>Skip to the content</span></a>
+<main>
+
+<section class="hero" aria-labelledby="t-hero">
+  <header class="top">
+    <a class="mark t-body" href="https://fractera.ai"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | Your personal AI assistant in Telegram" width="34" height="34" data-eager><span><span translate="no">Fractera</span></span></a>
+    <nav aria-label="Page">
+      <a class="far t-body" href="#home">Your data</a>
+      <a class="far t-body" href="#faq">Questions</a>
+      <a class="t-body" href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    </nav>
+  </header>
+  <h1 id="t-hero">Your <br class="m">personal <br class="d">AI <br class="m">assistant <br>in <span translate="no">Telegram</span></h1>
+  <div class="say" id="content">
+    <p class="lead"><span translate="no">Fractera</span> runs AI agents privately, on your own computer or server.</p>
+    <p class="acts"><a class="btn" href="https://fractera.ai"><span>Get <span translate="no">Fractera</span> free</span></a><a class="btn quiet" href="#jobs"><span>See how it works</span></a></p>
+  </div>
+  <div class="scene" id="scene" data-scene data-typed="" role="group" tabindex="-1" aria-label="A post is written and waits for one word">
+    <p class="request"><span class="ln w4" data-line="post">“Fresh figs on Friday.”</span> <span class="turn"><span class="ln w4" id="ask" data-line="ask">Post <span class="nb">it?<span class="typed" id="typed"></span><i class="caret" aria-hidden="true"></i></span></span><button type="button" class="yes" id="yes" aria-describedby="ask">Yes</button></span></p>
+    <div class="after"><p class="t-body" id="then" role="status">The last word is yours.</p><button type="button" class="btn quiet" id="undo" hidden><span>Undo</span></button></div>
+  </div>
+  <p class="facts t-caption"><span>Open source ·</span> <span>Your data stays yours ·</span> <span>Works with your <span translate="no">Claude</span> subscription ·</span> <span>Free</span></p>
+  <script>(function () {
+  const $ = (id) => document.getElementById(id), scene = $('scene'), typed = $('typed'), yes = $('yes'), undo = $('undo'), then = $('then')
+  const word = 'Yes', still = matchMedia('(max-width:68rem),(hover:none),(prefers-reduced-motion:reduce)')
+  let n = 0, timer = 0, over = false
+  function show(k) {
+    n = k
+    typed.textContent = word.slice(0, k)
+    const done = k === word.length
+    if (k && scene.contains(document.activeElement) && document.activeElement !== scene) scene.focus({ preventScroll: true })
+    yes.hidden = k > 0
+    undo.hidden = !done
+    then.textContent = done ? 'It goes out to your channel now.' : 'The last word is yours.'
+    scene.dataset.typed = word.slice(0, k)
+  }
+  // the word is set, or taken back, a letter at once and the next two after 230 ms each; at once on a phone
+  function go(to) {
+    clearTimeout(timer)
+    const end = () => (to ? undo : yes).focus({ preventScroll: true })
+    if (still.matches) { show(to); return end() }
+    const next = () => { show(n + Math.sign(to - n)); if (n === to) end(); else timer = setTimeout(next, 230) }
+    next()
+  }
+  yes.addEventListener('click', () => go(3))
+  undo.addEventListener('click', () => go(0))
+  // y, e, s on the keys do the same, while the scene has the focus or the mouse is over it
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !(over || scene.contains(document.activeElement))) return
+    const back = e.key === 'Backspace' && n > 0
+    if (back || e.key.toLowerCase() === word[n]?.toLowerCase()) { e.preventDefault(); clearTimeout(timer); show(n + (back ? -1 : 1)); if (n === 3) undo.focus({ preventScroll: true }); if (!n) yes.focus({ preventScroll: true }) }
+    else if (e.key === 'Escape' && n) go(0)
+  })
+  // The caret answers a mouse that really moves over the line. A page scrolled under a still mouse sends the same place on the screen again.
+  let sx = null, sy = null
+  function near(e, on) {
+    const first = sx === null, moved = e.screenX !== sx || e.screenY !== sy
+    sx = e.screenX; sy = e.screenY
+    if (!first && moved) { over = on; scene.classList.toggle('near', on) }
+  }
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') near(e, scene.contains(e.target)) }, { passive: true })
+  document.documentElement.addEventListener('mouseleave', (e) => near(e, false))
+})()</script>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <h2 class="s-poster w9" id="t-jobs">What it does</h2>
+  <ol class="jobs" role="list">
+    <li><span class="ln s-large w8" data-line="job1">Reminds you at the right time and place.</span><p class="t-body">At four you pass the chemist. The parcel is ready, and so is the note.</p></li>
+    <li><span class="ln s-line w4" data-line="job2">Builds sites and shops on your domain.</span><p class="t-body">Say what you sell, and the pages get ready.</p></li>
+    <li><span class="ln s-poster w9" data-line="job3">Writes posts, tracks competitors, crunches <span class="nb">data<i class="caret" aria-hidden="true"></i></span></span><p class="t-body">You read the draft. It goes out on your yes.</p></li>
+    <li><span class="ln s-heading w7" data-line="job4">Runs your projects and to-dos.</span><p class="t-body">You see what is done and what is left.</p></li>
+    <li><span class="ln s-title w3" data-line="job5">Turns books into courses.</span><p class="t-body">Send the book. Lessons come back.</p></li>
+    <li><span class="ln s-title w9" data-line="job6">Shops for you, and you press the pay <span class="nb">button<i class="caret" aria-hidden="true"></i></span></span><p class="t-body">The basket is packed. The rest is up to you.</p></li>
+  </ol>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <div class="sign ask-sign" aria-hidden="true"><span data-sign="question">?</span><i class="caret"></i></div>
+  <div class="words">
+    <h2 class="s-title w9" id="t-asks">Knows you. Acts for you.</h2>
+    <p class="t-body">It learns your habits, people and priorities, and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p>
+    <p class="s-line w3"><b>Asks first.</b> Nothing is paid, posted or sent without your yes.</p>
+  </div>
+</section>
+
+<section id="home" class="turned" aria-labelledby="t-home">
+  <div class="pair">
+    <h2 class="s-title w9" id="t-home">Your assistant lives with you.</h2>
+    <p class="lead">Most AI assistants run in their company’s cloud. <span translate="no">Fractera</span> runs on yours: your home computer, or a server you rent.</p>
+  </div>
+  <div class="stage">
+    <p class="out t-body"><span><span translate="no">Telegram</span></span></p>
+    <p class="sign" aria-hidden="true"><span data-sign="left">(</span></p>
+    <ul class="held" role="list"><li>Your files</li><li>Your calendar</li><li>Your memory</li><li>Your keys</li></ul>
+    <p class="sign" aria-hidden="true"><span data-sign="right">)</span></p>
+    <p class="out t-body"><span><span translate="no">Claude</span></span></p>
+  </div>
+  <p class="keys lead"><b>Your keys.</b> AI accounts and passwords stay with you.</p>
+</section>
+
+<section id="data" aria-labelledby="t-data">
+  <h2 class="s-poster w9" id="t-data">Your data stays yours.</h2>
+  <p class="t-body first">Other assistants keep your inbox, calendar and files in their cloud. <span translate="no">Fractera</span> runs on your own computer or server, and <span translate="no">Claude</span> receives what a task needs.</p>
+  <h2 class="s-poster w3" id="t-telegram">Lives in <span translate="no">Telegram</span>.</h2>
+  <p class="t-body second">Text it or send a voice note. Each topic gets its own section in a <span translate="no">Telegram</span> mini app, created by the <span translate="no">Fractera</span> agent once you install it. Files, tasks and notes are one tap away. <span translate="no">Telegram</span> gets what you send in the chat.</p>
+</section>
+
+<section id="memory" aria-labelledby="t-memory">
+  <div class="pair">
+    <h2 class="s-title w9" id="t-memory">Smart memory.</h2>
+    <p class="t-body"><span translate="no">Fractera</span> comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. You see what it remembers, with the date and the source.</p>
+  </div>
+  <p class="s-line w3 wonder">“Which blue did we use on the boat?”</p>
+  <p class="notes t-note"><span>4&nbsp;March: the spare key is with Nora, said in the chat. 19&nbsp;March: Leo eats no nuts, from a voice note. 2&nbsp;April: the lease ends in June next year, from the contract. 23&nbsp;April: the good plumber is Mr Hale, said in the chat. 8&nbsp;May: Ida’s birthday is the day after the fair, from a voice note. 30&nbsp;May: the blue folder holds the guarantees, from a photo. 17&nbsp;June: trains, not planes, for trips under five hours, said in the chat. 1&nbsp;August: the shop closes at two on Saturdays, from a photo. 26&nbsp;September: Paul prefers a call to a letter, from a voice note.</span> <span class="ln s-title w9" data-line="note">12 November: two coats of sea blue on the boat, number 40.</span> <span>From a voice note. 20&nbsp;November: the accountant wants the papers by the tenth, from an email you sent. 3&nbsp;December: Mum likes the window seat, said in the chat. 14&nbsp;December: the red chair goes to Ida, from a voice note.</span></p>
+</section>
+
+<section id="hours" aria-labelledby="t-hours">
+  <h2 class="s-poster w3" id="t-hours">Your best ideas don’t keep office hours.</h2>
+  <div class="pair">
+    <p class="lead">Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch.</p>
+    <p class="t-body"><span translate="no">Fractera</span> is built for that rhythm, so you can switch in a second and never lose the thread.</p>
+  </div>
+  <div class="night">
+    <p class="hours"><span style="font-weight:100">23:40</span> <span style="font-weight:200">00</span> <span style="font-weight:300">01</span> <span style="font-weight:400">02</span> <span style="font-weight:500">03</span> <span style="font-weight:600">04</span> <span style="font-weight:700">05</span> <span style="font-weight:800">06</span> <span style="font-weight:900">07:00</span></p>
+    <div class="ends">
+      <p class="lead evening">“Write me three openings for the talk.”</p>
+      <div class="morning"><span class="ln s-line w4" data-line="open1">“Nobody warned me about the goat.”</span> <span class="ln s-line w4" data-line="open2">“I was wrong about Mondays.”</span> <span class="ln s-line w4" data-line="open3">“Let me start with the bill.”</span> <span class="ln s-line w9" data-line="which">Which <span class="nb">one?<i class="caret" aria-hidden="true"></i></span></span></div>
+    </div>
+    <p class="t-caption">A home computer works while it is on. A rented server works day and night.</p>
+  </div>
+  <div class="three">
+    <div><h3>Think anywhere.</h3><p class="t-body">Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+    <div><h3>Switch without friction.</h3><p class="t-body">Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+    <div><h3>Carry less in your head.</h3><p class="t-body">It remembers, so you can focus on creating.</p></div>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <h2 class="s-title w9" id="t-steps">Ready in 3 steps.</h2>
+  <ol class="steps" role="list">
+    <li><p class="word" aria-hidden="true"><span class="ln w9" data-line="step1"><span class="nb">Y<i class="caret" aria-hidden="true"></i></span></span></p><h3>Install.</h3><p class="t-body">Give <span translate="no">Claude</span> on your computer or server one link. It sets <span translate="no">Fractera</span> up.</p></li>
+    <li><p class="word" aria-hidden="true"><span class="ln w9" data-line="step2"><span class="nb">Ye<i class="caret" aria-hidden="true"></i></span></span></p><h3>Connect your AI.</h3><p class="t-body">Your <span translate="no">Claude</span> subscription, Pro or higher.</p></li>
+    <li><p class="word" aria-hidden="true"><span class="ln w9" data-line="step3">Yes.</span></p><h3>Chat in <span translate="no">Telegram</span>.</h3><p class="t-body">That’s it.</p></li>
+  </ol>
+  <p class="acts"><a class="btn" href="https://fractera.ai"><span>Get the link</span></a></p>
+</section>
+
+<section id="versus" aria-labelledby="t-versus">
+  <h2 class="s-large w9" id="t-versus">Why not a hosted assistant?</h2>
+  <table role="table" aria-labelledby="t-versus">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader" class="t-body"><span translate="no">Fractera</span></th><th scope="col" role="columnheader" class="t-body">Hosted assistants</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">Your data</th><td role="cell" class="t-body">Stays with you</td><td role="cell" class="t-body">In their cloud</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">Code</th><td role="cell" class="t-body">Open</td><td role="cell" class="t-body">Usually closed</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">AI model</th><td role="cell" class="t-body"><span translate="no">Claude</span>: <span translate="no">Haiku</span>, <span translate="no">Sonnet</span> or <span translate="no">Opus</span>, by the kind of task</td><td role="cell" class="t-body">What the service offers</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">Price</th><td role="cell" class="t-body">Free, on your own <span translate="no">Claude</span> subscription</td><td role="cell" class="t-body">Usually a monthly fee</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">Your topics</th><td role="cell" class="t-body">Each in its own space</td><td role="cell" class="t-body">Depends on the service</td></tr>
+      <tr role="row"><th scope="row" role="rowheader" class="t-body">Access</th><td role="cell" class="t-body">Install today</td><td role="cell" class="t-body">An account with the company</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <h2 class="s-poster w9" id="t-open">Open code.</h2>
+  <div class="pair">
+    <p class="lead">Anyone can check what it does. <span translate="no">Fractera</span> is free, and you can change your own copy.</p>
+    <p class="t-body">This page can be checked too. The skill that set its type also reviewed it: the first report found nine things, one of them high. The second found two. The same agent set the page and judged it.</p>
+  </div>
+  <ol class="run" role="list"><li><h3>Two words that read as one</h3><p class="t-body">MEDIUM. In the heavy cut the space between words is narrow, and tight letters closed it.</p><div class="sides"><div><p class="sample" aria-hidden="true" style="font-size:var(--s-title);font-weight:900;line-height:.97;letter-spacing:-.02em;word-spacing:0;white-space:nowrap">Finally yours.</p><p class="t-caption">Before: letters at −0.02 em, no room added between words</p></div><div><p class="sample" aria-hidden="true" style="font-size:var(--s-title);font-weight:900;line-height:.97;letter-spacing:-.01em;word-spacing:.075em;white-space:nowrap">Finally yours.</p><p class="t-caption">After: letters at −0.01 em, words 0.075 em further apart</p></div></div></li><li><h3>One word left alone</h3><p class="t-body">LOW. The last word of a set line fell to a line of its own.</p><div class="sides"><div><p class="sample" aria-hidden="true" style="max-width:13em;font-size:var(--s-line);font-weight:400;line-height:1.15;letter-spacing:-.01em;text-wrap:wrap">Builds sites and shops on your domain.</p><p class="t-caption">Before: the line breaks where the room ends</p></div><div><p class="sample" aria-hidden="true" style="max-width:13em;font-size:var(--s-line);font-weight:400;line-height:1.15;letter-spacing:-.01em;text-wrap:balance">Builds sites and shops on your domain.</p><p class="t-caption">After: both lines get about the same length</p></div></div></li><li><h3>A date torn in two</h3><p class="t-body">LOW. A day stood at the end of a line and its month at the start of the next.</p><div class="sides"><div><p class="sample" aria-hidden="true" style="max-width:13.4em;font-size:var(--s-note);line-height:1.55;text-wrap:wrap">The blue folder holds the guarantees, from a photo. 17 June: trains, not planes, for trips under five hours.</p><p class="t-caption">Before: an ordinary space</p></div><div><p class="sample" aria-hidden="true" style="max-width:13.4em;font-size:var(--s-note);line-height:1.55;text-wrap:wrap">The blue folder holds the guarantees, from a photo. 17&nbsp;June: trains, not planes, for trips under five hours.</p><p class="t-caption">After: a space that does not break</p></div></div></li></ol>
+  <p class="acts"><a class="btn quiet" href="https://github.com/Fractera/web4-node-starter-kit"><span>Read the code</span></a><a class="btn quiet" href="TYPE.md"><span>Read the type report</span></a></p>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <h2 class="s-large w3" id="t-faq">Questions</h2>
+  <div class="answers">
+    <details open><summary>Do I need a server?</summary><p class="t-body">No. A home computer works. Rent a server if you want it awake day and night.</p></details>
+    <details><summary>Do I need to code?</summary><p class="t-body">No. You give <span translate="no">Claude</span> one link to install it. After that you just talk in <span translate="no">Telegram</span>.</p></details>
+    <details><summary>Which AI models work?</summary><p class="t-body"><span translate="no">Claude</span>, through your own subscription, Pro or higher. <span translate="no">Haiku</span>, <span translate="no">Sonnet</span> and <span translate="no">Opus</span> take different kinds of task.</p></details>
+    <details><summary>What computer do I need?</summary><p class="t-body">One with 8&nbsp;GB of memory. 16&nbsp;GB is better.</p></details>
+    <details><summary>Can my team use it?</summary><p class="t-body">Yes. There are shared work spaces, and each person has a role.</p></details>
+    <details><summary>Is it really free?</summary><p class="t-body">Yes. You pay for your <span translate="no">Claude</span> subscription, and for a server if you rent one.</p></details>
+    <details><summary><span>What does <span translate="no">Telegram</span> see?</span></summary><p class="t-body">What you send in the chat. Your files and memory are stored on your computer, and <span translate="no">Claude</span> receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section id="last" aria-labelledby="t-last">
+  <p class="lead">A personal AI assistant in <span translate="no">Telegram</span>, on your own computer or server.</p>
+  <div class="sign end-sign" aria-hidden="true"><span data-sign="yes">Yes</span><i class="caret"></i></div>
+  <p class="acts"><a class="btn big" href="https://fractera.ai"><span>Get <span translate="no">Fractera</span> free</span></a></p>
+  <h2 class="s-title w9" id="t-last">Your assistant. Finally yours.</h2>
+</section>
+
+</main>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Better Typography skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

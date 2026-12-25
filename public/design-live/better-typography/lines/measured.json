@@ -1,0 +1,546 @@
+{
+ "key": "18dde559d2c3d499",
+ "windows": [
+  320,
+  344,
+  360,
+  375,
+  390,
+  412,
+  430,
+  600,
+  700,
+  768,
+  820,
+  1000,
+  1089,
+  1280,
+  1366,
+  1440,
+  1680,
+  1920
+ ],
+ "problems": [],
+ "roles": [
+  {
+   "name": "Display",
+   "what": "the headline",
+   "phone": {
+    "min": 64,
+    "max": 64,
+    "chars": 11
+   },
+   "desk": {
+    "min": 171,
+    "max": 171,
+    "chars": 13
+   },
+   "lh": [
+    0.85,
+    0.86
+   ],
+   "weights": [
+    900
+   ],
+   "ls": [
+    -0.012
+   ]
+  },
+  {
+   "name": "Request",
+   "what": "the line of the scene",
+   "phone": {
+    "min": 37.8,
+    "max": 37.8,
+    "chars": 23
+   },
+   "desk": {
+    "min": 92.6,
+    "max": 92.6,
+    "chars": 31
+   },
+   "lh": [
+    1.1,
+    1.2
+   ],
+   "weights": [
+    400
+   ],
+   "ls": [
+    -0.02
+   ]
+  },
+  {
+   "name": "Poster",
+   "what": "the loudest headings and one job",
+   "phone": {
+    "min": 48,
+    "max": 48,
+    "chars": 15
+   },
+   "desk": {
+    "min": 132,
+    "max": 132,
+    "chars": 22
+   },
+   "lh": [
+    0.92
+   ],
+   "weights": [
+    300,
+    900
+   ],
+   "ls": [
+    -0.012
+   ]
+  },
+  {
+   "name": "Title",
+   "what": "headings, two jobs, one note, the four things at home",
+   "phone": {
+    "min": 39.9,
+    "max": 39.9,
+    "chars": 17
+   },
+   "desk": {
+    "min": 91.9,
+    "max": 91.9,
+    "chars": 30
+   },
+   "lh": [
+    0.97,
+    1.12
+   ],
+   "weights": [
+    300,
+    900
+   ],
+   "ls": [
+    -0.01
+   ]
+  },
+  {
+   "name": "Large",
+   "what": "quiet headings and one job",
+   "phone": {
+    "min": 32.1,
+    "max": 32.1,
+    "chars": 21
+   },
+   "desk": {
+    "min": 64.1,
+    "max": 64.1,
+    "chars": 21
+   },
+   "lh": [
+    1.02
+   ],
+   "weights": [
+    300,
+    800,
+    900
+   ],
+   "ls": [
+    -0.01
+   ]
+  },
+  {
+   "name": "Line",
+   "what": "set lines",
+   "phone": {
+    "min": 28,
+    "max": 28,
+    "chars": 29
+   },
+   "desk": {
+    "min": 44,
+    "max": 44,
+    "chars": 36
+   },
+   "lh": [
+    1.15
+   ],
+   "weights": [
+    300,
+    400,
+    900
+   ],
+   "ls": [
+    -0.01
+   ]
+  },
+  {
+   "name": "Heading",
+   "what": "small headings and the questions",
+   "phone": {
+    "min": 24,
+    "max": 24,
+    "chars": 30
+   },
+   "desk": {
+    "min": 30,
+    "max": 30,
+    "chars": 30
+   },
+   "lh": [
+    1.2
+   ],
+   "weights": [
+    700
+   ],
+   "ls": [
+    -0.01
+   ]
+  },
+  {
+   "name": "Lead",
+   "what": "the first line of a thought",
+   "phone": {
+    "min": 20,
+    "max": 20,
+    "chars": 40
+   },
+   "desk": {
+    "min": 26,
+    "max": 26,
+    "chars": 68
+   },
+   "lh": [
+    1.3,
+    1.4
+   ],
+   "weights": [
+    400,
+    700
+   ],
+   "ls": [
+    0
+   ]
+  },
+  {
+   "name": "Body",
+   "what": "text, the table, the menu",
+   "phone": {
+    "min": 18,
+    "max": 18,
+    "chars": 47
+   },
+   "desk": {
+    "min": 20,
+    "max": 20,
+    "chars": 68
+   },
+   "lh": [
+    1.5
+   ],
+   "weights": [
+    400,
+    700,
+    900
+   ],
+   "ls": [
+    0
+   ]
+  },
+  {
+   "name": "Note",
+   "what": "the dated notes of the memory",
+   "phone": {
+    "min": 16,
+    "max": 16,
+    "chars": 51
+   },
+   "desk": {
+    "min": 16,
+    "max": 16,
+    "chars": 74
+   },
+   "lh": [
+    1.55
+   ],
+   "weights": [
+    400
+   ],
+   "ls": [
+    0
+   ]
+  },
+  {
+   "name": "Facts",
+   "what": "the four facts, a row of labels",
+   "phone": {
+    "min": 15,
+    "max": 15,
+    "chars": 41
+   },
+   "desk": {
+    "min": 15,
+    "max": 15,
+    "chars": 77
+   },
+   "lh": [
+    1.4
+   ],
+   "weights": [
+    400
+   ],
+   "ls": [
+    0
+   ]
+  },
+  {
+   "name": "Caption",
+   "what": "small remarks",
+   "phone": {
+    "min": 15,
+    "max": 15,
+    "chars": 46
+   },
+   "desk": {
+    "min": 15,
+    "max": 15,
+    "chars": 74
+   },
+   "lh": [
+    1.4
+   ],
+   "weights": [
+    400
+   ],
+   "ls": [
+    0
+   ]
+  },
+  {
+   "name": "Action",
+   "what": "everything to press",
+   "phone": {
+    "min": 18,
+    "max": 37.8,
+    "chars": 20
+   },
+   "desk": {
+    "min": 20,
+    "max": 92.6,
+    "chars": 20
+   },
+   "lh": [
+    1.06,
+    1.1
+   ],
+   "weights": [
+    700
+   ],
+   "ls": [
+    -0.02,
+    0
+   ]
+  },
+  {
+   "name": "Hours",
+   "what": "the night, one weight to an hour",
+   "phone": {
+    "min": 50.7,
+    "max": 50.7,
+    "chars": 9
+   },
+   "desk": {
+    "min": 82.1,
+    "max": 82.1,
+    "chars": 24
+   },
+   "lh": [
+    1
+   ],
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "ls": [
+    -0.02
+   ]
+  },
+  {
+   "name": "Sign",
+   "what": "signs and letters as large as a drawing",
+   "phone": {
+    "min": 179.4,
+    "max": 460.2,
+    "chars": 4
+   },
+   "desk": {
+    "min": 244.8,
+    "max": 1065.6,
+    "chars": 4
+   },
+   "lh": [
+    0.55,
+    0.67
+   ],
+   "weights": [
+    400,
+    900
+   ],
+   "ls": [
+    -0.01,
+    0
+   ]
+  }
+ ],
+ "lines": {
+  "post": {
+   "size": 93,
+   "width": 805,
+   "caret": false,
+   "stop": true
+  },
+  "ask": {
+   "size": 93,
+   "width": 301,
+   "caret": true,
+   "stop": false
+  },
+  "job1": {
+   "size": 64,
+   "width": 572,
+   "caret": false,
+   "stop": true
+  },
+  "job2": {
+   "size": 44,
+   "width": 407,
+   "caret": false,
+   "stop": true
+  },
+  "job3": {
+   "size": 132,
+   "width": 1134,
+   "caret": true,
+   "stop": false
+  },
+  "job4": {
+   "size": 30,
+   "width": 391,
+   "caret": false,
+   "stop": true
+  },
+  "job5": {
+   "size": 92,
+   "width": 963,
+   "caret": false,
+   "stop": true
+  },
+  "job6": {
+   "size": 92,
+   "width": 920,
+   "caret": true,
+   "stop": false
+  },
+  "note": {
+   "size": 92,
+   "width": 1215,
+   "caret": false,
+   "stop": true
+  },
+  "open1": {
+   "size": 44,
+   "width": 659,
+   "caret": false,
+   "stop": true
+  },
+  "open2": {
+   "size": 44,
+   "width": 552,
+   "caret": false,
+   "stop": true
+  },
+  "open3": {
+   "size": 44,
+   "width": 479,
+   "caret": false,
+   "stop": true
+  },
+  "which": {
+   "size": 44,
+   "width": 243,
+   "caret": true,
+   "stop": false
+  },
+  "step1": {
+   "size": 245,
+   "width": 204,
+   "caret": true,
+   "stop": false
+  },
+  "step2": {
+   "size": 245,
+   "width": 309,
+   "caret": true,
+   "stop": false
+  },
+  "step3": {
+   "size": 245,
+   "width": 449,
+   "caret": false,
+   "stop": true
+  }
+ },
+ "signs": [
+  {
+   "text": "?",
+   "w": 554,
+   "h": 725,
+   "near": 49
+  },
+  {
+   "text": "(",
+   "w": 188,
+   "h": 704,
+   "near": 75
+  },
+  {
+   "text": ")",
+   "w": 188,
+   "h": 704,
+   "near": 80
+  },
+  {
+   "text": "Yes",
+   "w": 1227,
+   "h": 521,
+   "near": 42
+  }
+ ],
+ "longest": {
+  "chars": 74,
+  "s": "in the chat. 8 May: Ida’s birthday is the day after the fair, from a voice"
+ },
+ "press": 44,
+ "yes": {
+  "320": 453,
+  "344": 475,
+  "360": 487,
+  "375": 499,
+  "390": 510,
+  "412": 528,
+  "430": 544,
+  "600": 686,
+  "700": 742,
+  "768": 798,
+  "820": 842,
+  "1000": 590,
+  "1089": 677,
+  "1280": 610,
+  "1366": 654,
+  "1440": 771,
+  "1680": 908,
+  "1920": 937
+ }
+}

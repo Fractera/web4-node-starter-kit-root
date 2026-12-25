@@ -1,0 +1,246 @@
+{
+  "title": "Better Typography — design skill by jakubkrehel",
+  "description": "Sets the type of a page and reviews it: sizes, line height, letter spacing, line breaks and punctuation, with a report that says what to mend first.",
+  "keywords": "better-typography, jakubkrehel/skills, design skill, typography, type scale, line height, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "This skill does not decide how your page looks. It looks after the text on it: how large it is, how much air stands between the lines, where a line breaks, which quotation marks are used. Then it writes a report that puts the worst mistake first.",
+      "bid": "lctuj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Better Typography skill is",
+      "bid": "mobpa"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules for text, and a report",
+      "bid": "da720"
+    },
+    {
+      "kind": "text-p",
+      "text": "It comes from the collection `jakubkrehel/skills`. There is one main file, and seven more lie beside it: on choosing fonts, on spacing and sizing, on variable fonts, on line breaks and punctuation, on small details, on the form of the report, and a sheet of CSS for Tailwind 4. The skill works in two ways. It can set the type of a page, or review a page that already exists. It writes its fixes in the styling system your project already has.",
+      "bid": "a76ui"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the drawing skills",
+      "bid": "qspiu"
+    },
+    {
+      "kind": "text-p",
+      "text": "A drawing skill brings a look. This one gives no look and no typeface: it sets and reviews how text is drawn, and some of its values are exact. It even forbids the agent to propose a new typeface unless you ask for one. It leaves the wording, the contrast of colours and the layout from right to left to other skills of the same collection.",
+      "bid": "wyvu1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "h207e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Some values are exact, the rest are advice",
+      "bid": "dnntj"
+    },
+    {
+      "kind": "text-p",
+      "text": "Five things count as mistakes whenever they are missed. Line height is written without a unit. Text under 18 px has a weight of 400 or more. A line holds 60 to 75 characters. The fields of a form have 16 px on an iPhone, because otherwise the page zooms by itself. Figures that change all have one width. Letter spacing, pairs of fonts and the steps of the scale are advice, and the skill reports them only where they break the page's own system.",
+      "bid": "u5izm"
+    },
+    {
+      "kind": "text-p",
+      "text": "Around these stand the ordinary rules of good setting: few fonts and few sizes, each size with its line height and weight, headings that get smaller with their level, curly quotation marks, and spaces that keep a number and its unit together. A table at the end of the main file lists 19 patterns to look for, each with its fix.",
+      "bid": "p01vy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three levels and a verdict",
+      "bid": "j5337"
+    },
+    {
+      "kind": "text-p",
+      "text": "The report has three levels. High means that text cannot be read or is cut off, for example at 320 px or at 200% zoom. Medium means that an exact value was missed or the system was broken. Low is polish. Every row says where, what was there, what should be there and why. The verdict is a refusal while anything high remains, and \"Approve\" after that. Whatever the agent could not check has to be written down as \"Not verified\".",
+      "bid": "ltbl2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "i8she"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A page that exists, with text that matters",
+      "bid": "gnjv7"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if you have a page or a design and want its text set right, or if you want a list of what is wrong with it. It is a poor fit if you hope for a look, a typeface or better wording. Those it leaves to you or to other skills.",
+      "bid": "ep9t2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "ccswr"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the page with its real words, because line breaks can only be judged on those. Bring a typeface you have already chosen, or say plainly that you want a new one. Without that the agent keeps the one it finds.",
+      "bid": "zp7bj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "uv766"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "u2lai"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "lp95g"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "p7ee2"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. This skill brings no look of its own, so in a round it helps to say in the brief what kind of look and letters you want.",
+      "bid": "lsdpx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "ncabg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Nine findings, seven mended",
+      "bid": "q4h1r"
+    },
+    {
+      "kind": "text-p",
+      "text": "We set our own preview page, kept the first version unchanged, and had the skill review it. The first report had nine findings: one high, four medium and four low. The high one was real. On windows from 700 to 820 px wide the word \"Claude\" ran out of the page. Another finding was one we would not have looked for. The letter spacing that suited the light headings closed the gap between words in the heavy ones, and \"Finally yours.\" read as one word.",
+      "bid": "ouac4"
+    },
+    {
+      "kind": "text-p",
+      "text": "Seven of the nine were mended, and the second report ended with \"Approve\". Read that with care, because the agent that set the page also judged it. The first report missed three defects as well, and we found them only in pictures. In one of them the tail of a \"g\" touched the line below it on a tablet. Counting is quick and sure, but somebody still has to look.",
+      "bid": "rm55i"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow, and what nobody checked",
+      "bid": "bnak5"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two findings stayed on purpose. The skill wants a line height of 1.1 for display text and at least 1.4 from three lines on. Our headline stands in three lines at 0.85, because letters this heavy fall apart into separate lines when there is more air. It also wants sizes that follow the reader's own font setting. A few of our largest lines fill the width of the window and would be cut if they grew.",
+      "bid": "ji6tt"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page also has more sizes than the skill's starting scale of five, since type is the only drawing it has. On a phone a line holds fewer than 60 characters. This is where the skill fails, by what we saw: its line heights are made for product interfaces, and a loud headline breaks them.",
+      "bid": "yj4uu"
+    },
+    {
+      "kind": "text-p",
+      "text": "Four things stayed \"Not verified\": the page in Safari, in Firefox and on a real telephone; the trimming of space around the words on buttons in browsers that do not know it; word division and text from right to left, which our page does not have; and the page with the reader's own font size changed.",
+      "bid": "ku8om"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "ju1vc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "qeq23"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`jakubkrehel/skills@better-typography`"
+        ],
+        [
+          "Skill folder",
+          "[better-typography](https://github.com/jakubkrehel/skills/tree/main/skills/better-typography)"
+        ],
+        [
+          "Author",
+          "Jakub Krehel"
+        ],
+        [
+          "Licence",
+          "MIT, Copyright (c) 2026 Jakub Krehel"
+        ],
+        [
+          "GitHub stars",
+          "14,602 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "n3s82"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "j2rei"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/better-typography/index.html) is drawn with letters, punctuation and one thick blue caret, the bar that stands where the next letter will come. That idea came with our task and not from the skill, and the words are the Fractera landing page. The typeface is Piazzolla, and the choice was ours too. On the first screen a finished post waits: \"Fresh figs on Friday.\" and the question \"Post it?\" Press \"Yes\" at the caret and the word is set letter by letter, and a line says \"It goes out to your channel now.\" You can also click the line and type y, e, s. \"Undo\" takes the letters back. On a phone the change happens at once, without motion.",
+      "bid": "zlqvy"
+    },
+    {
+      "kind": "text-p",
+      "text": "Finished lines on the page end with a full stop, and the caret stands where something waits for you. Of the six jobs, four are finished, while posting and paying wait. In the section \"Open code.\" three findings stand beside the same words before and after, and the link \"Read the type report\" leads to both reports.",
+      "bid": "o9wyy"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Better Typography",
+      "page": "/design-live/better-typography/index.html",
+      "shot": "/design-live/better-typography/desktop.png",
+      "bid": "a8gyb"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Better Typography skill by Jakub Krehel?",
+          "a": "A set of rules for the text of a page. An agent uses it to set the type or to review it, and the review ends in a report with three levels."
+        },
+        {
+          "q": "Will it choose a font for me?",
+          "a": "Only if you ask for a new typeface. Otherwise it keeps the one it finds and works on size, spacing and line breaks."
+        },
+        {
+          "q": "Does it change my words?",
+          "a": "It leaves the wording alone. It does change signs, such as straight quotation marks into curly ones or three dots into one character."
+        },
+        {
+          "q": "Can I trust the \"Approve\" at the end?",
+          "a": "It means that no high finding is left. In our run three defects were seen only in pictures afterwards, so look at the page yourself."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "itn0d"
+    }
+  ]
+}

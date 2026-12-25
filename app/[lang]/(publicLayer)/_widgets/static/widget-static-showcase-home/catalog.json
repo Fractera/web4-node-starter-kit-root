@@ -262,6 +262,17 @@
    "repo": "https://github.com/wshobson/agents"
   },
   {
+   "id": "vercel-labs/agent-skills@web-design-guidelines",
+   "name": "Web Design Guidelines",
+   "by": "vercel-labs/agent-skills",
+   "href": "/en/design/web-design-guidelines-skill",
+   "ready": true,
+   "preview": "web-design-guidelines",
+   "note": "This skill tells an agent to review UI code against a set of web interface guidelines.",
+   "stars": 33421,
+   "repo": "https://github.com/vercel-labs/agent-skills"
+  },
+  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -447,16 +458,6 @@
    "href": "https://design.fractera.ai/en/ui-taste-skill",
    "ready": false,
    "note": "This skill gives a coding agent a set of design playbooks for building, redesigning, polishing, and reviewing web and iOS interfaces."
-  },
-  {
-   "id": "vercel-labs/agent-skills@web-design-guidelines",
-   "name": "Web Design Guidelines",
-   "by": "vercel-labs/agent-skills",
-   "href": "https://design.fractera.ai/en/web-design-guidelines-skill",
-   "ready": false,
-   "note": "This skill tells an agent to review UI code against a set of web interface guidelines.",
-   "stars": 33421,
-   "repo": "https://github.com/vercel-labs/agent-skills"
   },
   {
    "id": "shadcn/ui@shadcn",

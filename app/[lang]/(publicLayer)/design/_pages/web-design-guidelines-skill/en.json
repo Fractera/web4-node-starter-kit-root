@@ -1,0 +1,235 @@
+{
+  "title": "Web Design Guidelines — design skill by vercel-labs",
+  "description": "Web Design Guidelines by vercel-labs has an agent read a finished page against 104 fixed rules and list its faults by file and line. It draws and fixes nothing.",
+  "keywords": "web-design-guidelines, vercel-labs/agent-skills, design review skill, UI review, accessibility check, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Most design skills help an agent draw a page. This one waits until the page is there, reads its code against a fixed list of rules, and tells you in short lines what is wrong and where.",
+      "bid": "nda8d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Web Design Guidelines skill is",
+      "bid": "t2dog"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A reviewer that draws nothing",
+      "bid": "po044"
+    },
+    {
+      "kind": "text-p",
+      "text": "Web Design Guidelines comes from vercel-labs and lives in the collection `vercel-labs/agent-skills`. You ask for it with words like \"review my UI\", \"check accessibility\" or \"check my site against best practices\". It chooses no colours and no typeface, and it changes no file. It reads what you already have and reports.",
+      "bid": "x84kc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the drawing skills",
+      "bid": "htwjh"
+    },
+    {
+      "kind": "text-p",
+      "text": "The drawing skills beside it in our catalog help an agent make a page. This one gives you a list: it reads finished files and answers with the file, the line number and the fault. So it does not compete with them. You can draw with any of them and call this one afterwards.",
+      "bid": "iybdd"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "u6s52"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A fixed list of rules",
+      "bid": "k1cyu"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is two files, about 10 KB together: a short instruction and the list. We counted 104 rules in 17 parts. They cover accessibility, keyboard focus, forms, animation, typography, images, speed, touch, dark mode, languages and the words on buttons, and they end with things to flag at once. The list is a copy pinned to one commit of the Web Interface Guidelines, also by Vercel Labs. Since version 1.1.0 the skill does not fetch it from the network, so two reviews go by the same rules. Earlier versions downloaded the newest list each time.",
+      "bid": "xracj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An answer in short lines",
+      "bid": "x73g5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent reads the rules, reads the files you name and answers file by file. Each fault takes one line, sometimes with an arrow to the right form. A clean file gets \"✓ pass\". There is no introduction, and an explanation comes only when the fix is not obvious. This is a line from the review of our own preview: \"ticks/page.css:48 - `:focus` → `:focus-visible`\".",
+      "bid": "h138c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "qwt5g"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A page that is nearly ready",
+      "bid": "dwaj2"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits someone who has a site or a screen and wants a careful check before other people see it. It also suits someone whose pages are written by an agent and who does not read code. It is a poor fit if you have nothing to show yet, or if your question is whether the page looks good. It has no opinion about that.",
+      "bid": "jk21o"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "tm72v"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the files, and say which ones. If you name none, the skill asks. Then bring some judgment, because it gives its findings no order of importance: a button that disappears and a missing non-breaking space get one line each. It has no script either. The agent does the reading, so the result depends on how carefully it reads. Some rules name React and Tailwind, but most hold for any page. Ours is a static page without either.",
+      "bid": "cl6r3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "ugf0n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "isivx"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "omp39"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "pmqz4"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. This skill brings no look to such a round, so the look has to come from your brief. Its real use is a check of the finished page.",
+      "bid": "cq4gi"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it found on our page, and where it fails",
+      "bid": "r3qib"
+    },
+    {
+      "kind": "text-h3",
+      "text": "25 findings, 16 mended",
+      "bid": "qg2gt"
+    },
+    {
+      "kind": "text-p",
+      "text": "We drew the preview first and then had the skill review it. The first answer had 25 findings. Some were real faults that we had missed. The last button turned lime under the mouse while standing on a lime stroke, so it vanished. The ring that shows where the keyboard is could not be seen on that same button: cream on lime, a contrast of 1.18 to 1. The link that lets a keyboard user skip ahead skipped the headline as well. And nothing told a browser to leave names such as Claude alone when it translates the page. We mended 16 of the 25.",
+      "bid": "nq4d1"
+    },
+    {
+      "kind": "text-p",
+      "text": "Nine stayed, each with a reason. The skill wants Title Case in headings and buttons, numerals for every count and \"&\" for \"and\" where space is short. It also found the button \"Yes\" too general, two sentences passive and the questions written in the first person. Most of the words of our page are fixed, and the few that are ours we kept on purpose. Two more findings said that the address of the page should remember which answers are open and whether the visitor has said yes. An address that opens with somebody else's yes would be wrong, and seven short answers are quickly opened again. The last one, a rule against the elastic scroll at the edges of a page, warns that it can also take away the swipe back between pages, so we did not follow it.",
+      "bid": "q9csy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "It reads code, it does not look",
+      "bid": "s1faz"
+    },
+    {
+      "kind": "text-p",
+      "text": "It cannot see the page. It does not know that a word lies on a drawing, that a line is cut in the wrong place or that a page is dull. While we worked, screenshots showed three such faults. The moving stroke lay beside its outline, a drawing ran through a line of text on a tablet, and one of our own mends pulled the words of a question apart. The second review did not notice that third fault. After this skill, somebody still has to open the page and look.",
+      "bid": "a8hrw"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "ddlqc"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "pl4qd"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`vercel-labs/agent-skills@web-design-guidelines`"
+        ],
+        [
+          "Skill folder",
+          "[web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines)"
+        ],
+        [
+          "Author",
+          "vercel-labs"
+        ],
+        [
+          "Version",
+          "1.1.0"
+        ],
+        [
+          "Licence",
+          "MIT by the README of the repository, which has no LICENSE file. The rules come from [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), which is MIT"
+        ],
+        [
+          "GitHub stars",
+          "36,358 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "pdcr0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "juqrg"
+    },
+    {
+      "kind": "text-p",
+      "text": "The idea of the [preview](/design-live/web-design-guidelines/index.html) came with our task and not from the skill, and the words are the Fractera landing page. A tick is made of two strokes. The assistant draws the short one: everything is ready. The long one is your yes. On the first screen the long stroke is only an outline, and in its corner stands a request: \"The post about your bakery is ready. Publish it?\" Press \"Yes\" and the long stroke fills from the corner upward, and a line says \"The post goes out to your channel now.\" \"Undo\" or Escape takes it back. On a computer this takes 0.6 seconds, on a phone the change is immediate.",
+      "bid": "vpjhk"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down, six ticks carry the six jobs. Four have both strokes. Writing posts and shopping have one, because they wait for you. The section \"Open code.\" shows four lines of the first review, each with its tick now that it is mended. The link \"Read the review of this page\" there opens the notes, with both answers, the reasons for what we left, and all 104 rules one by one.",
+      "bid": "h092b"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Design Guidelines",
+      "page": "/design-live/web-design-guidelines/index.html",
+      "shot": "/design-live/web-design-guidelines/desktop.png",
+      "bid": "btueu"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Web Design Guidelines skill by vercel-labs?",
+          "a": "A skill that has an agent read the code of a finished page, check it against 104 fixed rules and list the faults by file and line."
+        },
+        {
+          "q": "Will it design my page?",
+          "a": "No. It draws nothing. Use a drawing skill first and this one afterwards."
+        },
+        {
+          "q": "Does it fix what it finds?",
+          "a": "No, it only reports. You or your agent make the changes, and then you can run the review again."
+        },
+        {
+          "q": "Do I have to follow every rule?",
+          "a": "No. Some are a house style, such as Title Case in headings. We left nine findings open on our page and wrote down why."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes. The README of its repository says MIT, though there is no LICENSE file in it. The rules come from a repository that is under MIT."
+        }
+      ],
+      "bid": "yzr1p"
+    }
+  ]
+}

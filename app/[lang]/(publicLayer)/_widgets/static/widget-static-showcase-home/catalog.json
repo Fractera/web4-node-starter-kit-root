@@ -88,6 +88,17 @@
    "repo": "https://github.com/anthropics/skills"
   },
   {
+   "id": "anthropics/skills@theme-factory",
+   "name": "Theme Factory",
+   "by": "anthropics/skills",
+   "href": "/en/design/theme-factory-skill",
+   "ready": true,
+   "preview": "anthropics-theme-factory",
+   "note": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks…",
+   "stars": 186768,
+   "repo": "https://github.com/anthropics/skills"
+  },
+  {
    "id": "nutlope/hallmark@hallmark",
    "name": "Hallmark",
    "by": "nutlope/hallmark",
@@ -164,15 +175,15 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
-   "id": "anthropics/skills@theme-factory",
-   "name": "Theme Factory",
-   "by": "anthropics/skills",
-   "href": "/en/design/theme-factory-skill",
+   "id": "nextlevelbuilder/ui-ux-pro-max-skill@design-system",
+   "name": "Design System",
+   "by": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "href": "/en/design/uupm-design-system-skill",
    "ready": true,
-   "preview": "anthropics-theme-factory",
-   "note": "The skill gives an agent ten ready-made visual themes, each with a colour palette and a font pairing, that can be applied to slide decks…",
-   "stars": 186768,
-   "repo": "https://github.com/anthropics/skills"
+   "preview": "uupm-design-system",
+   "note": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for…",
+   "stars": 144274,
+   "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -456,16 +467,6 @@
    "note": "This skill teaches an agent to find, install and customize shadcn/ui components, which are copied into the project as editable source…",
    "stars": 8662,
    "repo": "https://github.com/google-labs-code/stitch-skills"
-  },
-  {
-   "id": "nextlevelbuilder/ui-ux-pro-max-skill@design-system",
-   "name": "Design System",
-   "by": "nextlevelbuilder/ui-ux-pro-max-skill",
-   "href": "https://design.fractera.ai/en/nextlevelbuilder-design-system-skill",
-   "ready": false,
-   "note": "This skill gives an agent a three-layer design token system (primitive, semantic, component) that compiles to CSS variables, plus rules for…",
-   "stars": 144274,
-   "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",

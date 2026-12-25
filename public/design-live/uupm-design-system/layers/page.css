@@ -1,0 +1,165 @@
+/* The page's own rules. Every colour, size, distance, line and time is a value of a part (component layer); nothing else stands here. */
+@property --t { syntax: "<angle>"; inherits: true; initial-value: 0deg }
+*, *::before, *::after { box-sizing: border-box }
+* { margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--page-ground); color: var(--page-text); font-family: "Mona Sans", Verdana, sans-serif; font-size: var(--page-size); font-weight: var(--page-weight); line-height: var(--page-leading); text-wrap: pretty }
+main { overflow-x: clip }
+h1, h2 { font-size: var(--heading-size); font-weight: var(--heading-weight); font-stretch: var(--heading-width); line-height: var(--heading-leading); text-wrap: balance }
+h1 { font-size: var(--headline-size); font-weight: var(--headline-weight); font-stretch: var(--headline-width); line-height: var(--headline-leading) }
+a { color: inherit; text-underline-offset: .2em }
+main svg { display: block; overflow: visible; width: 100%; height: auto }
+:focus-visible { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.lead { font-size: var(--lead-size) }
+.narrow { display: none }
+
+/* steel and plates */
+.wire, .wire2 { fill: none; stroke: var(--steel-color); stroke-width: var(--steel-width); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.knot { fill: var(--steel-color) }
+.hole { fill: var(--steel-color) }
+.k-request .hole, .k-press .hole { fill: var(--plate-request-text) }
+.plate text { text-anchor: middle; font-size: var(--plate-size); font-weight: var(--plate-weight) }
+.plate text.mid { font-size: var(--plate-size-mid) }
+.plate text.big { font-size: var(--plate-size-large); font-weight: var(--heading-weight); font-stretch: var(--heading-width) }
+.cutout { filter: drop-shadow(var(--plate-shadow)) }
+.k-request .sheet { fill: var(--plate-request-fill) }
+.k-request text { fill: var(--plate-request-text) }
+.k-ready .sheet { fill: var(--plate-ready-fill) }
+.k-ready text { fill: var(--plate-ready-text) }
+.k-waiting .sheet { fill: var(--plate-waiting-fill) }
+.k-waiting text { fill: var(--plate-waiting-text) }
+.k-press .sheet { fill: var(--button-fill) }
+.k-press text { fill: var(--button-text) }
+.k-press .hole { fill: var(--button-text) }
+.yes rect { fill: var(--yes-fill) }
+.k-waiting .yes text { fill: var(--yes-text) }
+.back .sheet { fill: var(--plate-agreed-fill) }
+.k-waiting .back text { fill: var(--plate-agreed-text) }
+.undo rect { fill: var(--yes-undo-fill) }
+.k-waiting .undo text { fill: var(--yes-undo-text) }
+.back { transform: scaleX(0); visibility: hidden }
+.hero:has(#yes:checked) .face { transform: scaleX(0); visibility: hidden }
+.hero:has(#yes:checked) .back { transform: scaleX(1); visibility: visible }
+.arm { --t: 0deg; transform: rotate(var(--t)) }
+.hang { transform: rotate(calc(var(--t) * -1)) }
+
+/* one wire down the whole page, every section on it */
+.sec { position: relative; display: grid; grid-template-columns: var(--page-margin) calc(var(--steel-axis) - var(--page-margin) - var(--section-beside)) calc(var(--section-beside) * 2) 1fr var(--page-margin); align-items: end; padding-block: var(--section-space) }
+.sec::before { content: ""; position: absolute; inset-block: 0; left: var(--steel-axis); width: var(--steel-width); translate: -50% 0; background: var(--steel-color) }
+.a { grid-column: 2 }
+.b { grid-column: 4 }
+.scene { grid-column: 1 / -1; position: relative; margin-top: var(--section-gap) }
+.sec p { max-width: var(--section-line) }
+.sec p + p, .sec p + .btns, h2 + p { margin-top: var(--section-gap) }
+.b p + p { margin-top: var(--table-space) }
+
+/* the first screen */
+.hero { min-height: 100svh; padding-block: var(--headline-top) var(--section-space); align-items: start }
+.hero::before { inset-block-start: 0 }
+.hero .a { width: calc(100% + var(--section-beside) - var(--mobile-height) * var(--hang) - var(--headline-beside)); position: relative; z-index: 1; display: grid; grid-template-columns: 100%; gap: var(--headline-gap); justify-items: start }
+h1 span { display: block; white-space: nowrap }
+.sec.hero .a > * { margin-top: 0 }
+.brand { display: flex; align-items: center; gap: var(--name-gap); font-weight: var(--name-weight) }
+.mobile { position: relative }
+.hero .mobile.wide { position: absolute; top: 0; height: var(--mobile-height); aspect-ratio: var(--shape); left: calc(var(--steel-axis) - var(--mobile-height) * var(--hang)) }
+.hero .wide svg { height: 100% }
+.hit { position: absolute; cursor: pointer; border-radius: var(--button-radius) }
+.hero:has(#yes:focus-visible) .hit { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.btns { display: flex; flex-wrap: wrap; gap: var(--button-gap) }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height); padding-inline: var(--button-side); border: var(--button-line-width) solid var(--button-fill); border-radius: var(--button-radius); background: var(--button-fill); color: var(--button-text); font-weight: var(--button-weight); text-decoration: none; white-space: nowrap }
+.btn.line { background: none; border-color: var(--button-line); color: var(--page-text) }
+.switch { border: 0; padding: 0; min-width: 0 }
+.switch legend { padding: 0; font-weight: var(--name-weight); margin-bottom: var(--name-gap) }
+.switch .row { display: inline-flex; border: var(--switch-line-width) solid var(--switch-line); border-radius: var(--switch-radius) }
+.switch label { position: relative; display: grid; place-items: center; min-height: var(--switch-height); padding-inline: var(--switch-side); border-radius: var(--switch-radius); color: var(--switch-off-text); font-weight: var(--name-weight); cursor: pointer }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.switch label:has(:checked) { background: var(--switch-on-fill); color: var(--switch-on-text) }
+.switch label:has(:focus-visible) { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.switch .hour.hour { display: none; margin-top: var(--name-gap) }
+.switch:has(#set-morning:checked) .hour.h-morning, .switch:has(#set-day:checked) .hour.h-day, .switch:has(#set-night:checked) .hour.h-night { display: block }
+
+/* the other parts */
+dl { display: grid; gap: var(--section-gap); margin-top: var(--section-gap) }
+dt, .name { font-size: var(--name-size); font-weight: var(--name-weight); line-height: var(--heading-leading); margin-bottom: var(--name-gap) }
+.room path { fill: none; stroke: var(--room-wall); stroke-width: var(--room-wall-width); stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.room .walls { fill: var(--page-ground) }
+.home .scene { grid-column: 1 / -1; width: var(--room-width); margin-left: calc(var(--steel-axis) - var(--room-width) / 2); grid-row: 1 }
+.home .a { grid-column: 1 / -1; grid-row: 1; margin-left: var(--page-margin); width: calc(var(--steel-axis) - var(--room-width) / 2 - var(--page-margin) - var(--section-gap)); align-self: center; z-index: 1 }
+.half { position: absolute; inset-block: 0; background: var(--page-ground) }
+.half.night { left: 0; right: calc(100% - var(--steel-axis)) }
+.half.morning { right: 0; left: var(--steel-axis) }
+.hours .scene { padding-block: 0 var(--section-gap) }
+.hours .mobile { position: relative }
+.rod, .fall { display: none; position: absolute; left: var(--steel-axis-phone); background: var(--steel-color) }
+table { width: 100%; border-collapse: collapse; margin-top: var(--section-gap) }
+th, td { text-align: left; vertical-align: top; padding: var(--table-space) var(--table-space) var(--table-space) 0; border-bottom: var(--table-line-width) solid var(--table-line) }
+th { font-weight: var(--name-weight) }
+details { border-bottom: var(--question-line-width) solid var(--question-line) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: var(--question-space); min-height: var(--question-height); padding-block: var(--question-space); font-size: var(--question-size); font-weight: var(--name-weight); line-height: var(--heading-leading); cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+" }
+details[open] summary::after { content: "–" }
+details p { padding-bottom: var(--question-space) }
+.faq h2 { margin-bottom: var(--section-gap) }
+.last::before { content: none }
+.last { align-items: start }
+.last .head { padding-bottom: var(--section-gap) }
+.last .scene::before { content: ""; position: absolute; left: var(--steel-axis); width: var(--steel-width); translate: -50% 0; background: var(--steel-color); bottom: 100%; height: 100vh }
+.last { overflow: clip }
+.last .yours { grid-column: 2 / 5; max-width: none; margin-top: var(--section-gap); font-size: var(--heading-size); font-weight: var(--heading-weight); font-stretch: var(--heading-width); line-height: var(--heading-leading) }
+
+/* a computer: things answer the hand */
+@media (min-width: 68.01rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body, .sheet, .plate text, .yes rect, .btn, .switch label, .half, .sec::before { transition: background-color var(--page-repaint), color var(--page-repaint), fill var(--page-repaint) }
+  .wire, .wire2 { transition: stroke var(--page-repaint) }
+  .arm { transition: --t var(--steel-dip) ease-out }
+  .hero .mobile:hover [data-arm="top"] { --t: var(--steel-breath-angle) }
+  .arm:not([data-tilt^="-"]):has(> .hang.l > :is(.plate, .arm):hover) { --t: calc(var(--steel-touch-angle) * -1) }
+  .arm:not([data-tilt^="-"]):has(> .hang.r > :is(.plate, .arm):hover) { --t: var(--steel-touch-angle) }
+  .face, .back { transition: transform calc(var(--plate-turn) / 2) ease-in calc(var(--plate-turn) / 2), visibility 0s calc(var(--plate-turn) / 2) }
+  .back { transition-delay: 0s, calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .face { transition-delay: 0s, calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .back { transition-delay: calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .sway { animation: sway var(--steel-sway) ease-in-out }
+}
+@keyframes sway {
+  0%, 100% { --t: 0deg }
+  18% { --t: calc(var(--steel-swing-angle) * -1) }
+  40% { --t: calc(var(--steel-swing-angle) * .6) }
+  62% { --t: calc(var(--steel-swing-angle) * -.3) }
+  82% { --t: calc(var(--steel-swing-angle) * .1) }
+}
+
+/* a phone, a tablet: the wire goes down the left edge, nothing moves */
+@media (max-width: 68rem) {
+  .wide { display: none }
+  .narrow { display: block }
+  h1 { font-size: var(--headline-size-phone) }
+  .sec { display: block; padding-inline: calc(var(--steel-axis-phone) * 2.2) var(--page-margin) }
+  .sec::before { left: var(--steel-axis-phone) }
+  .b { margin-top: var(--section-gap) }
+  .hero { min-height: 0 }
+  .hero .a { width: auto }
+  .scene, .home .scene { width: auto; margin-inline: calc(var(--steel-axis-phone) * -2.2) calc(var(--page-margin) * -1) }
+  .scene::after, .home .scene::after { content: ""; position: absolute; top: 0; left: var(--steel-axis-phone); right: 50%; height: var(--steel-width); background: var(--steel-color) }
+  .mobile.narrow { width: min(100%, var(--mobile-width-phone)); margin-inline: auto }
+  .home .a { width: auto; margin-left: 0 }
+  .half.night { right: 50% }
+  .half.morning { left: 50% }
+  .hours .scene::after { content: none }
+  .rod, .fall { display: block }
+  .rod { top: 0; right: 50%; height: var(--steel-width) }
+  .fall { inset-block: 0; width: var(--steel-width); translate: -50% 0 }
+  .last .scene::before { left: var(--steel-axis-phone) }
+  thead th:first-child { display: none }
+  tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--table-line-width) solid var(--table-line) }
+  tbody th { grid-column: 1 / -1; padding-bottom: 0 }
+  th, td { border: 0 }
+}
+@media (max-width: 68rem), (hover: none) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

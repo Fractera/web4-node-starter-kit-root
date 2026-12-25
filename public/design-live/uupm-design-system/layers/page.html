@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, your own assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant you talk to in Telegram. It runs on your own computer or server, gets the work ready and waits for your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url("../assets/fonts/mona-sans-latin-wdth-normal.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+{{css}}
+</style>
+</head>
+<body>
+<main>
+<section class="sec hero" style="--hang:{{hang}}" data-scene aria-labelledby="t-hero">
+<div class="a">
+<p class="brand"><img src="../assets/fractera-mark.webp" alt="Fractera | It all hangs on your yes" width="32" height="32" data-eager>Fractera</p>
+<h1 id="t-hero"><span>It all </span><span>hangs on </span><span>your yes.</span></h1>
+<p class="lead">Your personal AI assistant in Telegram. It gets things ready on your own computer or server, and waits for you.</p>
+<div class="btns"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn line" href="#steps">See how it works</a></div>
+<fieldset class="switch">
+<legend>What it does at this hour</legend>
+<div class="row">
+<label><input type="radio" name="set" id="set-morning" autocomplete="off">Morning</label>
+<label><input type="radio" name="set" id="set-day" autocomplete="off" checked>Day</label>
+<label><input type="radio" name="set" id="set-night" autocomplete="off">Night</label>
+</div>
+<p class="hour h-morning">It sends your reminders and shows what is ready.</p>
+<p class="hour h-day">You send a voice note, it gets the work ready.</p>
+<p class="hour h-night">It works on what you asked while your computer is on.</p>
+</fieldset>
+</div>
+<input class="vh" type="checkbox" id="yes" autocomplete="off" aria-label="Yes, publish the shop post at 18:00">
+{{hero}}
+</section>
+
+<section class="sec is" aria-labelledby="t-is">
+<h2 class="a" id="t-is">What is: everything hangs on you.</h2>
+<div class="b"><p>Ideas don’t keep office hours. One comes on a walk, a deal moves over dinner, the milk runs out. You carry all of it, and one side always drags.</p></div>
+{{is}}
+</section>
+
+<section class="sec could" aria-labelledby="t-could">
+<h2 class="a" id="t-could">What could be: each thing finds its place.</h2>
+<div class="b"><p>Say it in Telegram, by text or by voice. Every topic gets its own section in a small app inside Telegram, with its files, tasks and notes. Leave one and pick it up later where you stopped.</p></div>
+{{could}}
+</section>
+
+<section class="sec jobs" aria-labelledby="t-jobs">
+<h2 class="a" id="t-jobs">Six jobs on one arm.</h2>
+<div class="b"><p>Heavy ones and light ones, side by side. A reminder tied to a place comes up when you open the app near it.</p></div>
+{{jobs}}
+</section>
+
+<section class="sec asks" aria-labelledby="t-asks">
+<div class="a"><h2 id="t-asks">Nothing moves until you say yes.</h2>
+<dl>
+<div><dt>Nothing is paid.</dt><dd>It fills in the order. You press the pay button.</dd></div>
+<div><dt>Nothing is posted.</dt><dd>It writes the text. You choose the hour.</dd></div>
+<div><dt>Nothing is sent.</dt><dd>It drafts the reply. You read it first.</dd></div>
+</dl></div>
+<div class="b"><p>It learns your habits, your people and what comes first for you. It brings things up before you ask, and it asks before it acts.</p></div>
+</section>
+
+<section class="sec memory" aria-labelledby="t-memory">
+<h2 class="a" id="t-memory">You forgot it. It is still hanging there.</h2>
+<div class="b"><p>In March you said a number out loud. In December it answers a question. The memory shows what it holds, with the date and the source, and gives the AI only what the task needs.</p></div>
+{{memory}}
+</section>
+
+<section class="sec home" aria-labelledby="t-home">
+<div class="a"><h2 id="t-home">It hangs from your own ceiling.</h2>
+<p>Fractera lives on your home computer, or on a server you rent. Your files, notes and memory are stored there. Your keys and passwords stay with you.</p>
+<p>Two things go out of the door. Telegram gets what you send in the chat. Claude receives what a task needs.</p></div>
+{{home}}
+</section>
+
+<section class="sec hours" aria-labelledby="t-hours">
+<h2 class="a" id="t-hours">Said at 23:40. Ready at 07:00.</h2>
+<div class="b"><p>A home computer works while it is on, so leave it on for the night. A rented server works day and night.</p></div>
+{{hours}}
+</section>
+
+<section class="sec steps" id="steps" aria-labelledby="t-steps">
+<h2 class="a" id="t-steps">Ready in three steps.</h2>
+<div class="b"><p>Works with your Claude subscription, Pro or higher. It picks Haiku, Sonnet or Opus by the kind of task.</p>
+<p class="btns"><a class="btn" href="https://fractera.ai">Get Fractera free</a></p></div>
+{{steps}}
+</section>
+
+<section class="sec versus" aria-labelledby="t-versus">
+<div class="a"><h2 id="t-versus">Why not a hosted assistant?</h2>
+<table>
+<thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+<tbody>
+<tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+<tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+<tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by task</td><td>What the service offers</td></tr>
+<tr><th scope="row">Price</th><td>Free. You pay for your Claude subscription</td><td>Usually a monthly fee</td></tr>
+<tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+<tr><th scope="row">Access</th><td>Install today</td><td>An account with the company</td></tr>
+</tbody>
+</table></div>
+<div class="b"><p>Hosted assistants differ from each other. Ask each one where your words are kept and what happens to them when you leave.</p></div>
+</section>
+
+<section class="sec faq" aria-labelledby="t-faq">
+<div class="a"><h2 id="t-faq">Questions people ask first.</h2>
+<details open><summary>Do I need a server?</summary><p>No. A home computer works. Rent a server if you want it on day and night.</p></details>
+<details><summary>Do I need to code?</summary><p>No. You give Claude on your computer one link and it sets Fractera up. After that you just talk in Telegram.</p></details>
+<details><summary>Which AI models work?</summary><p>Claude models: Haiku, Sonnet and Opus, each for its own kind of task.</p></details>
+<details><summary>What computer do I need?</summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+</div>
+<div class="b">
+<details><summary>Can my team use it?</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
+<details><summary>What does Telegram see?</summary><p>What you send in the chat. Your files and your memory are stored on your computer.</p></details>
+</div>
+</section>
+
+<section class="sec open" aria-labelledby="t-open">
+<div class="a"><h2 id="t-open">Free, and open to read.</h2>
+<p>Fractera costs nothing and its code is public, so anyone can check what it does.</p>
+<p class="btns"><a class="btn line" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a></p></div>
+<div class="b"><p class="name">This page hangs the same way.</p>
+<p>{{raw}} raw values carry {{purposes}} purposes, and the purposes carry {{values}} values of {{parts}} parts. Morning and Night change {{changed}} purposes and no part. <a href="LAYERS.md">See every layer</a> or <a href="https://github.com/Fractera/web4-node-starter-kit">look inside Fractera</a>.</p></div>
+</section>
+
+<section class="sec last" aria-labelledby="t-last">
+<h2 class="a head" id="t-last">All of it is ready. One thing is yours.</h2>
+{{last}}
+<p class="yours">Your assistant. Finally yours.</p>
+</section>
+</main>
+</body>
+</html>

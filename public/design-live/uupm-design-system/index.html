@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera, your own assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant you talk to in Telegram. It runs on your own computer or server, gets the work ready and waits for your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url("../assets/fonts/mona-sans-latin-wdth-normal.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-vermilion: #F04A24;
+  --primitive-color-ink: #15120F;
+  --primitive-color-white: #FFFFFF;
+  --primitive-color-blush: #F9DED4;
+  --primitive-color-green: #12704A;
+  --primitive-shadow-wall: 10px 20px 12px rgb(21 18 15 / .26);
+  --primitive-shadow-dark: 10px 20px 12px rgb(0 0 0 / .7);
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-5: 1.25rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-edge: clamp(1.25rem, 4vw, 5.5rem);
+  --primitive-space-air: clamp(4.5rem, 7.5vw, 10rem);
+  --primitive-space-thumb: 3.25rem;
+  --primitive-size-text: clamp(1.0625rem, 0.4vw + 0.85rem, 1.375rem);
+  --primitive-size-lead: clamp(1.1875rem, 0.7vw + 0.85rem, 1.75rem);
+  --primitive-size-large: clamp(1.375rem, 2vw, 2.5rem);
+  --primitive-size-huge: clamp(1.9rem, 4.7vw, 6rem);
+  --primitive-size-poster: min(6.9vw, 11.5svh);
+  --primitive-size-poster-phone: clamp(2.6rem, 14vw, 7rem);
+  --primitive-size-cut: 19px;
+  --primitive-size-cut-large: 34px;
+  --primitive-size-cut-mid: 26px;
+  --primitive-weight-text: 440;
+  --primitive-weight-bold: 700;
+  --primitive-weight-heavy: 880;
+  --primitive-width-wide: 125%;
+  --primitive-line-hair: 1px;
+  --primitive-line-steel: 3px;
+  --primitive-leading-tight: 0.98;
+  --primitive-leading-open: 1.5;
+  --primitive-radius-round: 99rem;
+  --primitive-time-turn: 420ms;
+  --primitive-time-sway: 2600ms;
+  --primitive-place-axis: 66%;
+  --primitive-place-axis-phone: 1rem;
+  --primitive-place-screen: max(560px, min(80svh, 52vw));
+  --primitive-place-sheet: 44rem;
+  --primitive-place-line: 34em;
+  --primitive-place-house: 52.8%;
+  --primitive-angle-breath: 0.5deg;
+  --primitive-angle-dip: 1.6deg;
+  --primitive-angle-swing: 3.4deg;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-ground: #F04A24;
+  --color-text: #15120F;
+  --color-steel: #15120F;
+  --color-request: #15120F;
+  --color-on-request: #FFFFFF;
+  --color-ready: #F9DED4;
+  --color-on-ready: #15120F;
+  --color-waiting: #FFFFFF;
+  --color-on-waiting: #15120F;
+  --color-press: #15120F;
+  --color-on-press: #FFFFFF;
+  --color-agreed: #12704A;
+  --color-on-agreed: #FFFFFF;
+  --shadow-fall: 10px 20px 12px rgb(21 18 15 / .26);
+  --space-margin: clamp(1.25rem, 4vw, 5.5rem);
+  --space-between-sections: clamp(4.5rem, 7.5vw, 10rem);
+  --space-between-groups: 2rem;
+  --space-between-lines: 1rem;
+  --space-close: 0.5rem;
+  --space-touch: 3.25rem;
+  --space-beside-steel: 3rem;
+  --space-on-first-screen: 1.25rem;
+  --space-inside-button: 1.5rem;
+  --space-between-buttons: 0.75rem;
+  --space-inside-switch: 1rem;
+  --voice-promise: min(6.9vw, 11.5svh);
+  --voice-promise-phone: clamp(2.6rem, 14vw, 7rem);
+  --voice-say: clamp(1.9rem, 4.7vw, 6rem);
+  --voice-name: clamp(1.375rem, 2vw, 2.5rem);
+  --voice-open: clamp(1.1875rem, 0.7vw + 0.85rem, 1.75rem);
+  --voice-read: clamp(1.0625rem, 0.4vw + 0.85rem, 1.375rem);
+  --voice-on-plate: 19px;
+  --voice-on-last-plate: 34px;
+  --voice-on-heavy-plate: 26px;
+  --motion-answer: 420ms;
+  --motion-rest: 2600ms;
+  --motion-touch: 1.6deg;
+  --motion-near: 0.5deg;
+  --motion-agreed: 3.4deg;
+  --place-axis: 66%;
+  --place-axis-phone: 1rem;
+  --place-reading-line: 34em;
+  --place-room: 52.8%;
+  --place-hanging-height: max(560px, min(80svh, 52vw));
+  --place-hanging-width-phone: 44rem;
+  --stress-read: 440;
+  --stress-read-leading: 1.5;
+  --stress-say: 880;
+  --stress-say-width: 125%;
+  --stress-say-leading: 0.98;
+  --stress-name: 700;
+  --line-wire: 3px;
+  --line-rule: 1px;
+  --shape-press: 99rem;
+}
+
+/* === COMPONENTS === */
+:root {
+  --page-ground: #F04A24;
+  --page-text: #15120F;
+  --page-margin: clamp(1.25rem, 4vw, 5.5rem);
+  --page-size: clamp(1.0625rem, 0.4vw + 0.85rem, 1.375rem);
+  --page-weight: 440;
+  --page-leading: 1.5;
+  --page-repaint: 420ms;
+  --page-focus: #15120F;
+  --section-space: clamp(4.5rem, 7.5vw, 10rem);
+  --section-gap: 2rem;
+  --section-beside: 3rem;
+  --section-line: 34em;
+  --headline-size: min(6.9vw, 11.5svh);
+  --headline-size-phone: clamp(2.6rem, 14vw, 7rem);
+  --headline-weight: 880;
+  --headline-width: 125%;
+  --headline-leading: 0.98;
+  --headline-gap: 1.25rem;
+  --headline-top: 2rem;
+  --headline-beside: 1.25rem;
+  --heading-size: clamp(1.9rem, 4.7vw, 6rem);
+  --heading-weight: 880;
+  --heading-width: 125%;
+  --heading-leading: 0.98;
+  --name-size: clamp(1.375rem, 2vw, 2.5rem);
+  --name-weight: 700;
+  --name-gap: 0.5rem;
+  --lead-size: clamp(1.1875rem, 0.7vw + 0.85rem, 1.75rem);
+  --steel-color: #15120F;
+  --steel-width: 3px;
+  --steel-sway: 2600ms;
+  --steel-dip: 420ms;
+  --steel-axis: 66%;
+  --steel-axis-phone: 1rem;
+  --steel-touch-angle: 1.6deg;
+  --steel-breath-angle: 0.5deg;
+  --steel-swing-angle: 3.4deg;
+  --plate-request-fill: #15120F;
+  --plate-request-text: #FFFFFF;
+  --plate-ready-fill: #F9DED4;
+  --plate-ready-text: #15120F;
+  --plate-waiting-fill: #FFFFFF;
+  --plate-waiting-text: #15120F;
+  --plate-agreed-fill: #12704A;
+  --plate-agreed-text: #FFFFFF;
+  --plate-shadow: 10px 20px 12px rgb(21 18 15 / .26);
+  --plate-size: 19px;
+  --plate-size-large: 34px;
+  --plate-weight: 700;
+  --plate-turn: 420ms;
+  --plate-size-mid: 26px;
+  --yes-fill: #15120F;
+  --yes-text: #FFFFFF;
+  --yes-undo-fill: #FFFFFF;
+  --yes-undo-text: #12704A;
+  --button-fill: #15120F;
+  --button-text: #FFFFFF;
+  --button-line: #15120F;
+  --button-line-width: 3px;
+  --button-height: 3.25rem;
+  --button-side: 1.5rem;
+  --button-radius: 99rem;
+  --button-weight: 700;
+  --button-gap: 0.75rem;
+  --switch-line: #15120F;
+  --switch-on-fill: #15120F;
+  --switch-on-text: #F04A24;
+  --switch-off-text: #15120F;
+  --switch-line-width: 3px;
+  --switch-height: 3.25rem;
+  --switch-side: 1rem;
+  --switch-radius: 99rem;
+  --room-wall: #15120F;
+  --room-wall-width: 3px;
+  --room-width: 52.8%;
+  --table-line: #15120F;
+  --table-line-width: 1px;
+  --table-space: 1rem;
+  --question-line: #15120F;
+  --question-line-width: 1px;
+  --question-height: 3.25rem;
+  --question-space: 1rem;
+  --question-size: clamp(1.1875rem, 0.7vw + 0.85rem, 1.75rem);
+  --mobile-height: max(560px, min(80svh, 52vw));
+  --mobile-width-phone: 44rem;
+}
+
+/* === SET: MORNING === */
+:root:has(#set-morning:checked), .morning {
+  --color-ground: #F9DED4;
+  --color-text: #15120F;
+  --color-steel: #15120F;
+  --color-request: #15120F;
+  --color-on-request: #FFFFFF;
+  --color-ready: #F04A24;
+  --color-press: #F04A24;
+  --color-on-press: #15120F;
+  --shadow-fall: 10px 20px 12px rgb(21 18 15 / .26);
+  --page-ground: #F9DED4;
+  --page-text: #15120F;
+  --page-focus: #15120F;
+  --steel-color: #15120F;
+  --plate-request-fill: #15120F;
+  --plate-request-text: #FFFFFF;
+  --plate-ready-fill: #F04A24;
+  --plate-shadow: 10px 20px 12px rgb(21 18 15 / .26);
+  --yes-fill: #F04A24;
+  --yes-text: #15120F;
+  --button-fill: #F04A24;
+  --button-text: #15120F;
+  --button-line: #15120F;
+  --switch-line: #15120F;
+  --switch-on-fill: #15120F;
+  --switch-on-text: #F9DED4;
+  --switch-off-text: #15120F;
+  --room-wall: #15120F;
+  --table-line: #15120F;
+  --question-line: #15120F;
+}
+
+/* === SET: NIGHT === */
+:root:has(#set-night:checked), .night {
+  --color-ground: #15120F;
+  --color-text: #FFFFFF;
+  --color-steel: #FFFFFF;
+  --color-request: #F04A24;
+  --color-on-request: #15120F;
+  --color-ready: #F04A24;
+  --color-press: #F04A24;
+  --color-on-press: #15120F;
+  --shadow-fall: 10px 20px 12px rgb(0 0 0 / .7);
+  --page-ground: #15120F;
+  --page-text: #FFFFFF;
+  --page-focus: #FFFFFF;
+  --steel-color: #FFFFFF;
+  --plate-request-fill: #F04A24;
+  --plate-request-text: #15120F;
+  --plate-ready-fill: #F04A24;
+  --plate-shadow: 10px 20px 12px rgb(0 0 0 / .7);
+  --yes-fill: #F04A24;
+  --yes-text: #15120F;
+  --button-fill: #F04A24;
+  --button-text: #15120F;
+  --button-line: #FFFFFF;
+  --switch-line: #FFFFFF;
+  --switch-on-fill: #FFFFFF;
+  --switch-on-text: #15120F;
+  --switch-off-text: #FFFFFF;
+  --room-wall: #FFFFFF;
+  --table-line: #FFFFFF;
+  --question-line: #FFFFFF;
+}
+
+/* The page's own rules. Every colour, size, distance, line and time is a value of a part (component layer); nothing else stands here. */
+@property --t { syntax: "<angle>"; inherits: true; initial-value: 0deg }
+*, *::before, *::after { box-sizing: border-box }
+* { margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--page-ground); color: var(--page-text); font-family: "Mona Sans", Verdana, sans-serif; font-size: var(--page-size); font-weight: var(--page-weight); line-height: var(--page-leading); text-wrap: pretty }
+main { overflow-x: clip }
+h1, h2 { font-size: var(--heading-size); font-weight: var(--heading-weight); font-stretch: var(--heading-width); line-height: var(--heading-leading); text-wrap: balance }
+h1 { font-size: var(--headline-size); font-weight: var(--headline-weight); font-stretch: var(--headline-width); line-height: var(--headline-leading) }
+a { color: inherit; text-underline-offset: .2em }
+main svg { display: block; overflow: visible; width: 100%; height: auto }
+:focus-visible { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.lead { font-size: var(--lead-size) }
+.narrow { display: none }
+
+/* steel and plates */
+.wire, .wire2 { fill: none; stroke: var(--steel-color); stroke-width: var(--steel-width); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.knot { fill: var(--steel-color) }
+.hole { fill: var(--steel-color) }
+.k-request .hole, .k-press .hole { fill: var(--plate-request-text) }
+.plate text { text-anchor: middle; font-size: var(--plate-size); font-weight: var(--plate-weight) }
+.plate text.mid { font-size: var(--plate-size-mid) }
+.plate text.big { font-size: var(--plate-size-large); font-weight: var(--heading-weight); font-stretch: var(--heading-width) }
+.cutout { filter: drop-shadow(var(--plate-shadow)) }
+.k-request .sheet { fill: var(--plate-request-fill) }
+.k-request text { fill: var(--plate-request-text) }
+.k-ready .sheet { fill: var(--plate-ready-fill) }
+.k-ready text { fill: var(--plate-ready-text) }
+.k-waiting .sheet { fill: var(--plate-waiting-fill) }
+.k-waiting text { fill: var(--plate-waiting-text) }
+.k-press .sheet { fill: var(--button-fill) }
+.k-press text { fill: var(--button-text) }
+.k-press .hole { fill: var(--button-text) }
+.yes rect { fill: var(--yes-fill) }
+.k-waiting .yes text { fill: var(--yes-text) }
+.back .sheet { fill: var(--plate-agreed-fill) }
+.k-waiting .back text { fill: var(--plate-agreed-text) }
+.undo rect { fill: var(--yes-undo-fill) }
+.k-waiting .undo text { fill: var(--yes-undo-text) }
+.back { transform: scaleX(0); visibility: hidden }
+.hero:has(#yes:checked) .face { transform: scaleX(0); visibility: hidden }
+.hero:has(#yes:checked) .back { transform: scaleX(1); visibility: visible }
+.arm { --t: 0deg; transform: rotate(var(--t)) }
+.hang { transform: rotate(calc(var(--t) * -1)) }
+
+/* one wire down the whole page, every section on it */
+.sec { position: relative; display: grid; grid-template-columns: var(--page-margin) calc(var(--steel-axis) - var(--page-margin) - var(--section-beside)) calc(var(--section-beside) * 2) 1fr var(--page-margin); align-items: end; padding-block: var(--section-space) }
+.sec::before { content: ""; position: absolute; inset-block: 0; left: var(--steel-axis); width: var(--steel-width); translate: -50% 0; background: var(--steel-color) }
+.a { grid-column: 2 }
+.b { grid-column: 4 }
+.scene { grid-column: 1 / -1; position: relative; margin-top: var(--section-gap) }
+.sec p { max-width: var(--section-line) }
+.sec p + p, .sec p + .btns, h2 + p { margin-top: var(--section-gap) }
+.b p + p { margin-top: var(--table-space) }
+
+/* the first screen */
+.hero { min-height: 100svh; padding-block: var(--headline-top) var(--section-space); align-items: start }
+.hero::before { inset-block-start: 0 }
+.hero .a { width: calc(100% + var(--section-beside) - var(--mobile-height) * var(--hang) - var(--headline-beside)); position: relative; z-index: 1; display: grid; grid-template-columns: 100%; gap: var(--headline-gap); justify-items: start }
+h1 span { display: block; white-space: nowrap }
+.sec.hero .a > * { margin-top: 0 }
+.brand { display: flex; align-items: center; gap: var(--name-gap); font-weight: var(--name-weight) }
+.mobile { position: relative }
+.hero .mobile.wide { position: absolute; top: 0; height: var(--mobile-height); aspect-ratio: var(--shape); left: calc(var(--steel-axis) - var(--mobile-height) * var(--hang)) }
+.hero .wide svg { height: 100% }
+.hit { position: absolute; cursor: pointer; border-radius: var(--button-radius) }
+.hero:has(#yes:focus-visible) .hit { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.btns { display: flex; flex-wrap: wrap; gap: var(--button-gap) }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height); padding-inline: var(--button-side); border: var(--button-line-width) solid var(--button-fill); border-radius: var(--button-radius); background: var(--button-fill); color: var(--button-text); font-weight: var(--button-weight); text-decoration: none; white-space: nowrap }
+.btn.line { background: none; border-color: var(--button-line); color: var(--page-text) }
+.switch { border: 0; padding: 0; min-width: 0 }
+.switch legend { padding: 0; font-weight: var(--name-weight); margin-bottom: var(--name-gap) }
+.switch .row { display: inline-flex; border: var(--switch-line-width) solid var(--switch-line); border-radius: var(--switch-radius) }
+.switch label { position: relative; display: grid; place-items: center; min-height: var(--switch-height); padding-inline: var(--switch-side); border-radius: var(--switch-radius); color: var(--switch-off-text); font-weight: var(--name-weight); cursor: pointer }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.switch label:has(:checked) { background: var(--switch-on-fill); color: var(--switch-on-text) }
+.switch label:has(:focus-visible) { outline: var(--button-line-width) solid var(--page-focus); outline-offset: var(--button-line-width) }
+.switch .hour.hour { display: none; margin-top: var(--name-gap) }
+.switch:has(#set-morning:checked) .hour.h-morning, .switch:has(#set-day:checked) .hour.h-day, .switch:has(#set-night:checked) .hour.h-night { display: block }
+
+/* the other parts */
+dl { display: grid; gap: var(--section-gap); margin-top: var(--section-gap) }
+dt, .name { font-size: var(--name-size); font-weight: var(--name-weight); line-height: var(--heading-leading); margin-bottom: var(--name-gap) }
+.room path { fill: none; stroke: var(--room-wall); stroke-width: var(--room-wall-width); stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.room .walls { fill: var(--page-ground) }
+.home .scene { grid-column: 1 / -1; width: var(--room-width); margin-left: calc(var(--steel-axis) - var(--room-width) / 2); grid-row: 1 }
+.home .a { grid-column: 1 / -1; grid-row: 1; margin-left: var(--page-margin); width: calc(var(--steel-axis) - var(--room-width) / 2 - var(--page-margin) - var(--section-gap)); align-self: center; z-index: 1 }
+.half { position: absolute; inset-block: 0; background: var(--page-ground) }
+.half.night { left: 0; right: calc(100% - var(--steel-axis)) }
+.half.morning { right: 0; left: var(--steel-axis) }
+.hours .scene { padding-block: 0 var(--section-gap) }
+.hours .mobile { position: relative }
+.rod, .fall { display: none; position: absolute; left: var(--steel-axis-phone); background: var(--steel-color) }
+table { width: 100%; border-collapse: collapse; margin-top: var(--section-gap) }
+th, td { text-align: left; vertical-align: top; padding: var(--table-space) var(--table-space) var(--table-space) 0; border-bottom: var(--table-line-width) solid var(--table-line) }
+th { font-weight: var(--name-weight) }
+details { border-bottom: var(--question-line-width) solid var(--question-line) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: var(--question-space); min-height: var(--question-height); padding-block: var(--question-space); font-size: var(--question-size); font-weight: var(--name-weight); line-height: var(--heading-leading); cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+" }
+details[open] summary::after { content: "–" }
+details p { padding-bottom: var(--question-space) }
+.faq h2 { margin-bottom: var(--section-gap) }
+.last::before { content: none }
+.last { align-items: start }
+.last .head { padding-bottom: var(--section-gap) }
+.last .scene::before { content: ""; position: absolute; left: var(--steel-axis); width: var(--steel-width); translate: -50% 0; background: var(--steel-color); bottom: 100%; height: 100vh }
+.last { overflow: clip }
+.last .yours { grid-column: 2 / 5; max-width: none; margin-top: var(--section-gap); font-size: var(--heading-size); font-weight: var(--heading-weight); font-stretch: var(--heading-width); line-height: var(--heading-leading) }
+
+/* a computer: things answer the hand */
+@media (min-width: 68.01rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body, .sheet, .plate text, .yes rect, .btn, .switch label, .half, .sec::before { transition: background-color var(--page-repaint), color var(--page-repaint), fill var(--page-repaint) }
+  .wire, .wire2 { transition: stroke var(--page-repaint) }
+  .arm { transition: --t var(--steel-dip) ease-out }
+  .hero .mobile:hover [data-arm="top"] { --t: var(--steel-breath-angle) }
+  .arm:not([data-tilt^="-"]):has(> .hang.l > :is(.plate, .arm):hover) { --t: calc(var(--steel-touch-angle) * -1) }
+  .arm:not([data-tilt^="-"]):has(> .hang.r > :is(.plate, .arm):hover) { --t: var(--steel-touch-angle) }
+  .face, .back { transition: transform calc(var(--plate-turn) / 2) ease-in calc(var(--plate-turn) / 2), visibility 0s calc(var(--plate-turn) / 2) }
+  .back { transition-delay: 0s, calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .face { transition-delay: 0s, calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .back { transition-delay: calc(var(--plate-turn) / 2) }
+  .hero:has(#yes:checked) .sway { animation: sway var(--steel-sway) ease-in-out }
+}
+@keyframes sway {
+  0%, 100% { --t: 0deg }
+  18% { --t: calc(var(--steel-swing-angle) * -1) }
+  40% { --t: calc(var(--steel-swing-angle) * .6) }
+  62% { --t: calc(var(--steel-swing-angle) * -.3) }
+  82% { --t: calc(var(--steel-swing-angle) * .1) }
+}
+
+/* a phone, a tablet: the wire goes down the left edge, nothing moves */
+@media (max-width: 68rem) {
+  .wide { display: none }
+  .narrow { display: block }
+  h1 { font-size: var(--headline-size-phone) }
+  .sec { display: block; padding-inline: calc(var(--steel-axis-phone) * 2.2) var(--page-margin) }
+  .sec::before { left: var(--steel-axis-phone) }
+  .b { margin-top: var(--section-gap) }
+  .hero { min-height: 0 }
+  .hero .a { width: auto }
+  .scene, .home .scene { width: auto; margin-inline: calc(var(--steel-axis-phone) * -2.2) calc(var(--page-margin) * -1) }
+  .scene::after, .home .scene::after { content: ""; position: absolute; top: 0; left: var(--steel-axis-phone); right: 50%; height: var(--steel-width); background: var(--steel-color) }
+  .mobile.narrow { width: min(100%, var(--mobile-width-phone)); margin-inline: auto }
+  .home .a { width: auto; margin-left: 0 }
+  .half.night { right: 50% }
+  .half.morning { left: 50% }
+  .hours .scene::after { content: none }
+  .rod, .fall { display: block }
+  .rod { top: 0; right: 50%; height: var(--steel-width) }
+  .fall { inset-block: 0; width: var(--steel-width); translate: -50% 0 }
+  .last .scene::before { left: var(--steel-axis-phone) }
+  thead th:first-child { display: none }
+  tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--table-line-width) solid var(--table-line) }
+  tbody th { grid-column: 1 / -1; padding-bottom: 0 }
+  th, td { border: 0 }
+}
+@media (max-width: 68rem), (hover: none) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+</style>
+</head>
+<body>
+<main>
+<section class="sec hero" style="--hang:0.59722" data-scene aria-labelledby="t-hero">
+<div class="a">
+<p class="brand"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | It all hangs on your yes" width="32" height="32" data-eager>Fractera</p>
+<h1 id="t-hero"><span>It all </span><span>hangs on </span><span>your yes.</span></h1>
+<p class="lead">Your personal AI assistant in Telegram. It gets things ready on your own computer or server, and waits for you.</p>
+<div class="btns"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn line" href="#steps">See how it works</a></div>
+<fieldset class="switch">
+<legend>What it does at this hour</legend>
+<div class="row">
+<label><input type="radio" name="set" id="set-morning" autocomplete="off">Morning</label>
+<label><input type="radio" name="set" id="set-day" autocomplete="off" checked>Day</label>
+<label><input type="radio" name="set" id="set-night" autocomplete="off">Night</label>
+</div>
+<p class="hour h-morning">It sends your reminders and shows what is ready.</p>
+<p class="hour h-day">You send a voice note, it gets the work ready.</p>
+<p class="hour h-night">It works on what you asked while your computer is on.</p>
+</fieldset>
+</div>
+<input class="vh" type="checkbox" id="yes" autocomplete="off" aria-label="Yes, publish the shop post at 18:00">
+<div class="mobile wide" style="--hang:0.59722;--shape:1040/720"><svg data-mobile="hero-wide" viewBox="0 0 1040 720" role="group" aria-label="Fractera | It all hangs on your yes"><g class="arm" data-arm="top" data-on="ceiling" data-x="430" data-tilt="0" style="transform-origin:430px 46px"><path class="wire" d="M197.8 78Q313.9 46 430 46Q546.9 46 663.8 78"/><circle class="knot" cx="430" cy="46" r="5"/><g class="hang l" style="transform-origin:197.8px 78px"><path class="wire" d="M197.8 78V156"/><g class="arm sway" data-arm="left" data-on="top" data-x="197.8" data-tilt="0" style="transform-origin:197.8px 156px"><path class="wire" d="M155.3 176Q176.5 156 197.8 156Q267.5 156 337.3 176"/><circle class="knot" cx="197.8" cy="156" r="5"/><g class="hang l" style="transform-origin:155.3px 176px"><g class="plate k-waiting wait" data-plate="post" data-on="left" data-x="155.3"><path class="wire" d="M155.3 176V438"/><g class="cutout" transform="translate(155.3 438)"><g class="turn"><g class="face"><path class="sheet" d="M-151.81 22.3C-75.49 -26.98 83.51 -26.98 166.19 53.66C159.83 152.22 77.15 210.46 -18.25 210.46C-100.93 210.46 -158.17 134.3 -151.81 22.3Z"/><text class="cut" x="0" y="64.9"><tspan x="0">The shop post is ready.</tspan><tspan x="0" dy="23">Publish it at 18:00?</tspan></text><g class="yes"><rect x="-59" y="119.4" width="118" height="54" rx="27"/><text class="cut" x="0" y="153.4">Yes</text></g></g><g class="back"><path class="sheet" d="M151.81 22.3C75.49 -26.98 -83.51 -26.98 -166.19 53.66C-159.83 152.22 -77.15 210.46 18.25 210.46C100.93 210.46 158.17 134.3 151.81 22.3Z"/><text class="cut" x="0" y="64.9"><tspan x="0">Agreed.</tspan><tspan x="0" dy="23">It goes out at 18:00.</tspan></text><g class="undo"><rect x="-59" y="119.4" width="118" height="54" rx="27"/><text class="cut" x="0" y="153.4">Undo</text></g></g><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:337.3px 176px"><g class="plate k-ready" data-plate="dentist" data-on="left" data-x="337.3"><path class="wire" d="M337.3 176V224"/><g class="cutout" transform="translate(337.3 224)"><g class="turn"><path class="sheet" d="M0 -11C40.32 -11 73 21.68 73 62C73 102.32 40.32 135 0 135C-40.32 135 -73 102.32 -73 62C-73 21.68 -40.32 -11 0 -11Z"/><text class="cut" x="0" y="46"><tspan x="0">Dentist,</tspan><tspan x="0" dy="23">Tuesday</tspan><tspan x="0" dy="23">09:00</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g><g class="hang r" style="transform-origin:663.8px 78px"><path class="wire" d="M663.8 78V116"/><g class="arm" data-arm="right" data-on="top" data-x="663.8" data-tilt="0" style="transform-origin:663.8px 116px"><path class="wire" d="M516.4 138Q590.1 116 663.8 116Q690.1 116 716.4 138"/><circle class="knot" cx="663.8" cy="116" r="5"/><g class="hang l" style="transform-origin:516.4px 138px"><g class="plate k-waiting" data-plate="anna" data-on="right" data-x="516.4"><path class="wire" d="M516.4 138V268"/><g class="cutout" transform="translate(516.4 268)"><g class="turn"><path class="sheet" d="M0 -11C14.6 28.2 73 63.48 73 118.36C73 157.56 40.88 185 0 185C-40.88 185 -73 157.56 -73 118.36C-73 63.48 -14.6 28.2 0 -11Z"/><text class="cut" x="0" y="104.4"><tspan x="0">Call</tspan><tspan x="0" dy="23">Anna</tspan><tspan x="0" dy="23">back?</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:716.4px 138px"><path class="wire" d="M716.4 138V204"/><g class="arm" data-arm="low" data-on="right" data-x="716.4" data-tilt="0" style="transform-origin:716.4px 204px"><path class="wire" d="M640.7 220Q678.5 204 716.4 204Q753.5 204 790.7 220"/><circle class="knot" cx="716.4" cy="204" r="5"/><g class="hang l" style="transform-origin:640.7px 220px"><g class="plate k-request" data-plate="hotel" data-on="low" data-x="640.7"><path class="wire" d="M640.7 220V490"/><g class="cutout" transform="translate(640.7 490)"><g class="turn"><path class="sheet" d="M-128.17 87.7C-102.57 8.66 12.63 -36.94 127.83 -9.58C122.71 72.5 30.55 133.3 -51.37 130.26C-87.21 128.74 -115.37 112.02 -128.17 87.7Z"/><text class="cut" x="-4" y="50.1"><tspan x="-4">Find a hotel</tspan><tspan x="-4" dy="23">near the station</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:790.7px 220px"><g class="plate k-ready" data-plate="course" data-on="low" data-x="790.7"><path class="wire" d="M790.7 220V264"/><g class="cutout" transform="translate(790.7 264)"><g class="turn"><path class="sheet" d="M-135.43 45.65C-129.43 3.89 -93.43 -12.35 -45.43 -12.35C44.57 -12.35 122.57 1.57 164.57 47.97C116.57 92.05 32.57 103.65 -51.43 103.65C-99.43 103.65 -129.43 87.41 -135.43 45.65Z"/><text class="cut" x="-36" y="41.3"><tspan x="-36">Your book</tspan><tspan x="-36" dy="23">is a course</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g></g></g></g></svg><label class="hit" for="yes" style="left:8.78%;top:76.73%;width:12.31%;height:8.89%"><span class="vh">Yes</span></label></div>
+<div class="scene narrow"><div class="mobile narrow"><svg data-mobile="hero-narrow" viewBox="0 0 390 590" role="group" aria-label="Fractera | It all hangs on your yes"><path class="wire" d="M195 0V20"/><g class="arm" data-arm="top" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 20px"><path class="wire" d="M153.9 38Q174.5 20 195 20Q238.5 20 281.9 38"/><circle class="knot" cx="195" cy="20" r="5"/><g class="hang l" style="transform-origin:153.9px 38px"><g class="plate k-waiting wait" data-plate="post" data-on="top" data-x="153.9"><path class="wire" d="M153.9 38V274"/><g class="cutout" transform="translate(153.9 274)"><g class="turn"><g class="face"><path class="sheet" d="M-112.67 19.63C-56.03 -25.69 61.97 -25.69 123.33 48.47C118.61 139.11 57.25 192.67 -13.55 192.67C-74.91 192.67 -117.39 122.63 -112.67 19.63Z"/><text class="cut" x="0" y="35"><tspan x="0">The shop post</tspan><tspan x="0" dy="23">is ready. Publish</tspan><tspan x="0" dy="23">it at 18:00?</tspan></text><g class="yes"><rect x="-59" y="119" width="118" height="54" rx="27"/><text class="cut" x="0" y="153">Yes</text></g></g><g class="back"><path class="sheet" d="M112.67 19.63C56.03 -25.69 -61.97 -25.69 -123.33 48.47C-118.61 139.11 -57.25 192.67 13.55 192.67C74.91 192.67 117.39 122.63 112.67 19.63Z"/><text class="cut" x="0" y="46.5"><tspan x="0">Agreed.</tspan><tspan x="0" dy="23">It goes out at 18:00.</tspan></text><g class="undo"><rect x="-59" y="119" width="118" height="54" rx="27"/><text class="cut" x="0" y="153">Undo</text></g></g><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-request" data-plate="hotel" data-on="post" data-x="153.9"><path class="wire" d="M153.9 466.6V496.6"/><g class="cutout" transform="translate(153.9 496.6)"><g class="turn"><path class="sheet" d="M-106.54 30.03C-101.82 -0.21 -73.5 -11.97 -35.74 -11.97C35.06 -11.97 96.42 -1.89 129.46 31.71C91.7 63.63 25.62 72.03 -40.46 72.03C-78.22 72.03 -101.82 60.27 -106.54 30.03Z"/><text class="cut" x="-8" y="25.6"><tspan x="-8">Find a hotel</tspan><tspan x="-8" dy="23">near the station</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:281.9px 38px"><path class="wire" d="M281.9 38V64"/><g class="arm" data-arm="right" data-on="top" data-x="281.9" data-tilt="0" style="transform-origin:281.9px 64px"><path class="wire" d="M222.6 78Q252.3 64 281.9 64Q305.3 64 328.6 78"/><circle class="knot" cx="281.9" cy="64" r="5"/><g class="hang l" style="transform-origin:222.6px 78px"><g class="plate k-ready" data-plate="dentist" data-on="right" data-x="222.6"><path class="wire" d="M222.6 78V104"/><g class="cutout" transform="translate(222.6 104)"><g class="turn"><path class="sheet" d="M0 -11C32.59 -11 59 15.41 59 48C59 80.59 32.59 107 0 107C-32.59 107 -59 80.59 -59 48C-59 15.41 -32.59 -11 0 -11Z"/><text class="cut" x="0" y="32"><tspan x="0">Dentist,</tspan><tspan x="0" dy="23">Tuesday</tspan><tspan x="0" dy="23">09:00</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:328.6px 78px"><g class="plate k-request" data-plate="anna" data-on="right" data-x="328.6"><path class="wire" d="M328.6 78V162"/><g class="cutout" transform="translate(328.6 162)"><g class="turn"><path class="sheet" d="M0 -11C8.8 14.2 44 36.88 44 72.16C44 97.36 24.64 115 0 115C-24.64 115 -44 97.36 -44 72.16C-44 36.88 -8.8 14.2 0 -11Z"/><text class="cut" x="0" y="70.7"><tspan x="0">Call</tspan><tspan x="0" dy="23">Anna</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-ready" data-plate="milk" data-on="anna" data-x="328.6"><path class="wire" d="M328.6 277.6V303.6"/><g class="cutout" transform="translate(328.6 303.6)"><g class="turn"><path class="sheet" d="M0 -11C25.41 -11 46 9.59 46 35C46 60.41 25.41 81 0 81C-25.41 81 -46 60.41 -46 35C-46 9.59 -25.41 -11 0 -11Z"/><text class="cut" x="0" y="30.5"><tspan x="0">Milk,</tspan><tspan x="0" dy="23">bread</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g></g></svg><label class="hit" for="yes" style="left:23.06%;top:65.77%;width:32.82%;height:10.85%"><span class="vh">Yes</span></label></div></div>
+</section>
+
+<section class="sec is" aria-labelledby="t-is">
+<h2 class="a" id="t-is">What is: everything hangs on you.</h2>
+<div class="b"><p>Ideas don’t keep office hours. One comes on a walk, a deal moves over dinner, the milk runs out. You carry all of it, and one side always drags.</p></div>
+<div class="scene"><div class="mobile wide" style="--hang:1.76000;--shape:1440/540"><svg data-mobile="is-wide" viewBox="0 0 1440 540" role="group" aria-label="Fractera | What is: everything hangs on you"><g class="arm" data-arm="is" data-on="ceiling" data-x="950.4" data-tilt="-13" style="transform-origin:950.4px 80px"><path class="wire" d="M488.1 211.4Q716.6 134 950.4 80Q1057.6 55.3 1170.2 53.9"/><circle class="knot" cx="950.4" cy="80" r="5"/><g class="hang l" style="transform-origin:488.1px 211.4px"><g class="plate k-request" data-plate="load" data-on="is" data-x="488.1"><path class="wire" d="M488.1 211.4V251.4"/><g class="cutout" transform="translate(488.1 251.4)"><g class="turn"><path class="sheet" d="M-248.25 33.6C-123.45 -32.4 136.55 -32.4 271.75 75.6C261.35 207.6 126.15 285.6 -29.85 285.6C-165.05 285.6 -258.65 183.6 -248.25 33.6Z"/><text class="mid" x="0" y="89.9"><tspan x="0">The idea from the walk.</tspan><tspan x="0" dy="32">The deal over dinner.</tspan><tspan x="0" dy="32">The milk. The next launch.</tspan><tspan x="0" dy="32">All in one head.</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:1170.2px 53.9px"><g class="plate k-waiting" data-plate="you" data-on="is" data-x="1170.2"><path class="wire" d="M1170.2 53.9V113.9"/><g class="cutout" transform="translate(1170.2 113.9)"><g class="turn"><path class="sheet" d="M0 -11C30.38 -11 55 13.62 55 44C55 74.38 30.38 99 0 99C-30.38 99 -55 74.38 -55 44C-55 13.62 -30.38 -11 0 -11Z"/><text class="cut" x="0" y="51"><tspan x="0">You</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="is-narrow" viewBox="0 0 390 370" role="group" aria-label="Fractera | What is: everything hangs on you"><path class="wire" d="M195 0V60"/><g class="arm" data-arm="is" data-on="ceiling" data-x="195" data-tilt="-13" style="transform-origin:195px 60px"><path class="wire" d="M143.6 86.2Q167.7 66.3 195 60Q258.3 45.4 324.8 44.4"/><circle class="knot" cx="195" cy="60" r="5"/><g class="hang l" style="transform-origin:143.6px 86.2px"><g class="plate k-request" data-plate="load" data-on="is" data-x="143.6"><path class="wire" d="M143.6 86.2V136.2"/><g class="cutout" transform="translate(143.6 136.2)"><g class="turn"><path class="sheet" d="M-107.89 18.14C-53.65 -24.98 59.35 -24.98 118.11 45.58C113.59 131.82 54.83 182.78 -12.97 182.78C-71.73 182.78 -112.41 116.14 -107.89 18.14Z"/><text class="cut" x="0" y="52.9"><tspan x="0">The walk idea.</tspan><tspan x="0" dy="23">The dinner deal.</tspan><tspan x="0" dy="23">The milk.</tspan><tspan x="0" dy="23">All in one head.</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:324.8px 44.4px"><g class="plate k-waiting" data-plate="you" data-on="is" data-x="324.8"><path class="wire" d="M324.8 44.4V84.4"/><g class="cutout" transform="translate(324.8 84.4)"><g class="turn"><path class="sheet" d="M0 -11C23.2 -11 42 7.8 42 31C42 54.2 23.2 73 0 73C-23.2 73 -42 54.2 -42 31C-42 7.8 -23.2 -11 0 -11Z"/><text class="cut" x="0" y="38"><tspan x="0">You</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec could" aria-labelledby="t-could">
+<h2 class="a" id="t-could">What could be: each thing finds its place.</h2>
+<div class="b"><p>Say it in Telegram, by text or by voice. Every topic gets its own section in a small app inside Telegram, with its files, tasks and notes. Leave one and pick it up later where you stopped.</p></div>
+<div class="scene"><div class="mobile wide" style="--hang:2.16000;--shape:1440/440"><svg data-mobile="could-wide" viewBox="0 0 1440 440" role="group" aria-label="Fractera | What could be: each thing finds its place"><g class="arm" data-arm="could" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 60px"><path class="wire" d="M571.7 94Q761.1 60 950.4 60Q1146.1 60 1341.7 94"/><circle class="knot" cx="950.4" cy="60" r="5"/><g class="hang l" style="transform-origin:571.7px 94px"><g class="plate k-ready" data-plate="idea" data-on="could" data-x="571.7"><path class="wire" d="M571.7 94V164"/><g class="cutout" transform="translate(571.7 164)"><g class="turn"><path class="sheet" d="M-155.21 99.38C-124.21 10.98 15.29 -40.02 154.79 -9.42C148.59 82.38 36.99 150.38 -62.21 146.98C-105.61 145.28 -139.71 126.58 -155.21 99.38Z"/><text class="cut" x="-4" y="57.9"><tspan x="-4">The idea waits,</tspan><tspan x="-4" dy="23">sorted, at your desk</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang l" style="transform-origin:861.7px 61.9px"><g class="plate k-ready" data-plate="milk" data-on="could" data-x="861.7"><path class="wire" d="M861.7 61.9V191.9"/><g class="cutout" transform="translate(861.7 191.9)"><g class="turn"><path class="sheet" d="M0 -11C15.2 29 76 65 76 121C76 161 42.56 189 0 189C-42.56 189 -76 161 -76 121C-76 65 -15.2 29 0 -11Z"/><text class="cut" x="0" y="104.8"><tspan x="0">Milk is</tspan><tspan x="0" dy="23">on the</tspan><tspan x="0" dy="23">list</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:1131.7px 67.3px"><g class="plate k-ready" data-plate="deal" data-on="could" data-x="1131.7"><path class="wire" d="M1131.7 67.3V277.3"/><g class="cutout" transform="translate(1131.7 277.3)"><g class="turn"><path class="sheet" d="M-144.46 45.65C-138.06 3.89 -99.66 -12.35 -48.46 -12.35C47.54 -12.35 130.74 1.57 175.54 47.97C124.34 92.05 34.74 103.65 -54.86 103.65C-106.06 103.65 -138.06 87.41 -144.46 45.65Z"/><text class="cut" x="-10" y="41.3"><tspan x="-10">The deal keeps</tspan><tspan x="-10" dy="23">its own topic</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:1341.7px 94px"><g class="plate k-waiting" data-plate="free" data-on="could" data-x="1341.7"><path class="wire" d="M1341.7 94V134"/><g class="cutout" transform="translate(1341.7 134)"><g class="turn"><path class="sheet" d="M0 -11C49.71 -11 90 29.29 90 79C90 128.71 49.71 169 0 169C-49.71 169 -90 128.71 -90 79C-90 29.29 -49.71 -11 0 -11Z"/><text class="cut" x="0" y="74.5"><tspan x="0">You,</tspan><tspan x="0" dy="23">hands free</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="could-narrow" viewBox="0 0 390 430" role="group" aria-label="Fractera | What could be: each thing finds its place"><path class="wire" d="M195 0V36"/><g class="arm" data-arm="could" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 36px"><path class="wire" d="M115.6 56Q155.3 36 195 36Q248.3 36 301.6 56"/><circle class="knot" cx="195" cy="36" r="5"/><g class="hang l" style="transform-origin:115.6px 56px"><g class="plate k-ready" data-plate="milk" data-on="could" data-x="115.6"><path class="wire" d="M115.6 56V86"/><g class="cutout" transform="translate(115.6 86)"><g class="turn"><path class="sheet" d="M0 -11C11 18.6 55 45.24 55 86.68C55 116.28 30.8 137 0 137C-30.8 137 -55 116.28 -55 86.68C-55 45.24 -11 18.6 0 -11Z"/><text class="cut" x="0" y="83.7"><tspan x="0">Milk is</tspan><tspan x="0" dy="23">listed</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-ready" data-plate="idea" data-on="milk" data-x="115.6"><path class="wire" d="M115.6 223.6V253.6"/><g class="cutout" transform="translate(115.6 253.6)"><g class="turn"><path class="sheet" d="M-82.11 59.13C-65.71 2.97 8.09 -29.43 81.89 -9.99C78.61 48.33 19.57 91.53 -32.91 89.37C-55.87 88.29 -73.91 76.41 -82.11 59.13Z"/><text class="cut" x="-4" y="31.1"><tspan x="-4">The idea</tspan><tspan x="-4" dy="23">is sorted</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:301.6px 56px"><g class="plate k-waiting" data-plate="free" data-on="could" data-x="301.6"><path class="wire" d="M301.6 56V166"/><g class="cutout" transform="translate(301.6 166)"><g class="turn"><path class="sheet" d="M0 -11C40.32 -11 73 21.68 73 62C73 102.32 40.32 135 0 135C-40.32 135 -73 102.32 -73 62C-73 21.68 -40.32 -11 0 -11Z"/><text class="cut" x="0" y="57.5"><tspan x="0">You,</tspan><tspan x="0" dy="23">hands free</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec jobs" aria-labelledby="t-jobs">
+<h2 class="a" id="t-jobs">Six jobs on one arm.</h2>
+<div class="b"><p>Heavy ones and light ones, side by side. A reminder tied to a place comes up when you open the app near it.</p></div>
+<div class="scene"><div class="mobile wide" style="--hang:1.63862;--shape:1440/580"><svg data-mobile="jobs-wide" viewBox="0 0 1440 580" role="group" aria-label="Fractera | Six jobs on one arm"><g class="arm" data-arm="jobs" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 60px"><path class="wire" d="M439.8 104Q695.1 60 950.4 60Q1100.1 60 1249.8 104"/><circle class="knot" cx="950.4" cy="60" r="5"/><g class="hang l" style="transform-origin:439.8px 104px"><g class="plate k-ready" data-plate="remind" data-on="jobs" data-x="439.8"><path class="wire" d="M439.8 104V164"/><g class="cutout" transform="translate(439.8 164)"><g class="turn"><path class="sheet" d="M0 -11C43.63 -11 79 24.37 79 68C79 111.63 43.63 147 0 147C-43.63 147 -79 111.63 -79 68C-79 24.37 -43.63 -11 0 -11Z"/><text class="cut" x="0" y="52"><tspan x="0">Reminds you</tspan><tspan x="0" dy="23">at the</tspan><tspan x="0" dy="23">right time</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang l" style="transform-origin:551.8px 86.8px"><g class="plate k-ready" data-plate="book" data-on="jobs" data-x="551.8"><path class="wire" d="M551.8 86.8V296.8"/><g class="cutout" transform="translate(551.8 296.8)"><g class="turn"><path class="sheet" d="M0 -11C16 32.2 80 71.08 80 131.56C80 174.76 44.8 205 0 205C-44.8 205 -80 174.76 -80 131.56C-80 71.08 -16 32.2 0 -11Z"/><text class="cut" x="0" y="118.2"><tspan x="0">Turns</tspan><tspan x="0" dy="23">a book into</tspan><tspan x="0" dy="23">a course</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang l" style="transform-origin:793.8px 64.1px"><g class="plate k-request" data-plate="write" data-on="jobs" data-x="793.8"><path class="wire" d="M793.8 64.1V108.1"/><g class="cutout" transform="translate(793.8 108.1)"><g class="turn"><path class="sheet" d="M-139.4 16.65C-69.32 -24.27 76.68 -24.27 152.6 42.69C146.76 124.53 70.84 172.89 -16.76 172.89C-92.68 172.89 -145.24 109.65 -139.4 16.65Z"/><text class="cut" x="0" y="59.7"><tspan x="0">Writes posts,</tspan><tspan x="0" dy="23">tracks competitors,</tspan><tspan x="0" dy="23">crunches data</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-waiting" data-plate="todo" data-on="write" data-x="793.8"><path class="wire" d="M793.8 281V325"/><g class="cutout" transform="translate(793.8 325)"><g class="turn"><path class="sheet" d="M-140.19 95.49C-112.19 10.21 13.81 -38.99 139.81 -9.47C134.21 79.09 33.41 144.69 -56.19 141.41C-95.39 139.77 -126.19 121.73 -140.19 95.49Z"/><text class="cut" x="-4" y="55.3"><tspan x="-4">Runs your projects</tspan><tspan x="-4" dy="23">and to-dos</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:1249.8px 104px"><g class="plate k-request" data-plate="site" data-on="jobs" data-x="1249.8"><path class="wire" d="M1249.8 104V144"/><g class="cutout" transform="translate(1249.8 144)"><g class="turn"><path class="sheet" d="M-167.09 24.09C-83.09 -27.83 91.91 -27.83 182.91 57.13C175.91 160.97 84.91 222.33 -20.09 222.33C-111.09 222.33 -174.09 142.09 -167.09 24.09Z"/><text class="mid" x="0" y="76"><tspan x="0">Builds sites</tspan><tspan x="0" dy="32">and shops on</tspan><tspan x="0" dy="32">your own domain</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-waiting" data-plate="shop" data-on="site" data-x="1249.8"><path class="wire" d="M1249.8 366.2V410.2"/><g class="cutout" transform="translate(1249.8 410.2)"><g class="turn"><path class="sheet" d="M-153.49 60.31C-146.69 7.75 -105.89 -12.69 -51.49 -12.69C50.51 -12.69 138.91 4.83 186.51 63.23C132.11 118.71 36.91 133.31 -58.29 133.31C-112.69 133.31 -146.69 112.87 -153.49 60.31Z"/><text class="cut" x="-16" y="56"><tspan x="-16">Shops for you.</tspan><tspan x="-16" dy="23">You press pay.</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="jobs-narrow" viewBox="0 0 390 660" role="group" aria-label="Fractera | Six jobs on one arm"><path class="wire" d="M195 0V30"/><g class="arm" data-arm="jobs" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 30px"><path class="wire" d="M113.8 50Q154.4 30 195 30Q240.4 30 285.8 50"/><circle class="knot" cx="195" cy="30" r="5"/><g class="hang l" style="transform-origin:113.8px 50px"><g class="plate k-ready" data-plate="remind" data-on="jobs" data-x="113.8"><path class="wire" d="M113.8 50V72"/><g class="cutout" transform="translate(113.8 72)"><g class="turn"><path class="sheet" d="M0 -11C37.56 -11 68 19.44 68 57C68 94.56 37.56 125 0 125C-37.56 125 -68 94.56 -68 57C-68 19.44 -37.56 -11 0 -11Z"/><text class="cut" x="0" y="41"><tspan x="0">Reminds</tspan><tspan x="0" dy="23">you at the</tspan><tspan x="0" dy="23">right time</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-request" data-plate="write" data-on="remind" data-x="113.8"><path class="wire" d="M113.8 197.6V227.6"/><g class="cutout" transform="translate(113.8 227.6)"><g class="turn"><path class="sheet" d="M-80.2 14.57C-39.88 -23.27 44.12 -23.27 87.8 38.65C84.44 114.33 40.76 159.05 -9.64 159.05C-53.32 159.05 -83.56 100.57 -80.2 14.57Z"/><text class="cut" x="0" y="53.2"><tspan x="0">Writes posts,</tspan><tspan x="0" dy="23">tracks rivals,</tspan><tspan x="0" dy="23">crunches data</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-waiting" data-plate="shop" data-on="write" data-x="113.8"><path class="wire" d="M113.8 386.7V416.7"/><g class="cutout" transform="translate(113.8 416.7)"><g class="turn"><path class="sheet" d="M0 -11C44.18 -11 80 24.82 80 69C80 113.18 44.18 149 0 149C-44.18 149 -80 113.18 -80 69C-80 24.82 -44.18 -11 0 -11Z"/><text class="cut" x="0" y="53"><tspan x="0">Shops</tspan><tspan x="0" dy="23">for you. You</tspan><tspan x="0" dy="23">press pay</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:285.8px 50px"><g class="plate k-waiting" data-plate="todo" data-on="jobs" data-x="285.8"><path class="wire" d="M285.8 50V110"/><g class="cutout" transform="translate(285.8 110)"><g class="turn"><path class="sheet" d="M-83.11 65.62C-66.51 4.26 8.19 -31.14 82.89 -9.9C79.57 53.82 19.81 101.02 -33.31 98.66C-56.55 97.48 -74.81 84.5 -83.11 65.62Z"/><text class="cut" x="-4" y="35.4"><tspan x="-4">Runs your</tspan><tspan x="-4" dy="23">to-dos</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-request" data-plate="site" data-on="todo" data-x="285.8"><path class="wire" d="M285.8 204.6V238.6"/><g class="cutout" transform="translate(285.8 238.6)"><g class="turn"><path class="sheet" d="M-82.11 13.38C-40.83 -22.7 45.17 -22.7 89.89 36.34C86.45 108.5 41.73 151.14 -9.87 151.14C-54.59 151.14 -85.55 95.38 -82.11 13.38Z"/><text class="cut" x="0" y="49.5"><tspan x="0">Builds sites</tspan><tspan x="0" dy="23">and shops on</tspan><tspan x="0" dy="23">your domain</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-ready" data-plate="book" data-on="site" data-x="285.8"><path class="wire" d="M285.8 389.8V419.8"/><g class="cutout" transform="translate(285.8 419.8)"><g class="turn"><path class="sheet" d="M0 -11C13.6 25 68 57.4 68 107.8C68 143.8 38.08 169 0 169C-38.08 169 -68 143.8 -68 107.8C-68 57.4 -13.6 25 0 -11Z"/><text class="cut" x="0" y="95"><tspan x="0">Turns</tspan><tspan x="0" dy="23">a book into</tspan><tspan x="0" dy="23">a course</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec asks" aria-labelledby="t-asks">
+<div class="a"><h2 id="t-asks">Nothing moves until you say yes.</h2>
+<dl>
+<div><dt>Nothing is paid.</dt><dd>It fills in the order. You press the pay button.</dd></div>
+<div><dt>Nothing is posted.</dt><dd>It writes the text. You choose the hour.</dd></div>
+<div><dt>Nothing is sent.</dt><dd>It drafts the reply. You read it first.</dd></div>
+</dl></div>
+<div class="b"><p>It learns your habits, your people and what comes first for you. It brings things up before you ask, and it asks before it acts.</p></div>
+</section>
+
+<section class="sec memory" aria-labelledby="t-memory">
+<h2 class="a" id="t-memory">You forgot it. It is still hanging there.</h2>
+<div class="b"><p>In March you said a number out loud. In December it answers a question. The memory shows what it holds, with the date and the source, and gives the AI only what the task needs.</p></div>
+<div class="scene"><div class="mobile wide" style="--hang:2.16000;--shape:1440/440"><svg data-mobile="memory-wide" viewBox="0 0 1440 440" role="group" aria-label="Fractera | You forgot it. It is still hanging there"><g class="arm" data-arm="memory" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 50px"><path class="wire" d="M261 86Q605.7 50 950.4 50Q1045.7 50 1141 86"/><circle class="knot" cx="950.4" cy="50" r="5"/><g class="hang l" style="transform-origin:261px 86px"><g class="plate k-ready" data-plate="old" data-on="memory" data-x="261"><path class="wire" d="M261 86V286"/><g class="cutout" transform="translate(261 286)"><g class="turn"><path class="sheet" d="M-76.38 7.14C-37.98 -19.7 42.02 -19.7 83.62 24.22C80.42 77.9 38.82 109.62 -9.18 109.62C-50.78 109.62 -79.58 68.14 -76.38 7.14Z"/><text class="cut" x="0" y="29.9"><tspan x="0">12 March:</tspan><tspan x="0" dy="23">Anna rides</tspan><tspan x="0" dy="23">a 54</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:1141px 86px"><g class="plate k-waiting" data-plate="ask" data-on="memory" data-x="1141"><path class="wire" d="M1141 86V146"/><g class="cutout" transform="translate(1141 146)"><g class="turn"><path class="sheet" d="M-157.54 20.81C-78.34 -26.27 86.66 -26.27 172.46 50.77C165.86 144.93 80.06 200.57 -18.94 200.57C-104.74 200.57 -164.14 127.81 -157.54 20.81Z"/><text class="mid" x="0" y="81.8"><tspan x="0">Which bike size</tspan><tspan x="0" dy="32">does Anna need?</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="memory-narrow" viewBox="0 0 390 390" role="group" aria-label="Fractera | You forgot it. It is still hanging there"><path class="wire" d="M195 0V36"/><g class="arm" data-arm="memory" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 36px"><path class="wire" d="M103.8 54Q149.4 36 195 36Q222.4 36 249.8 54"/><circle class="knot" cx="195" cy="36" r="5"/><g class="hang l" style="transform-origin:103.8px 54px"><g class="plate k-ready" data-plate="old" data-on="memory" data-x="103.8"><path class="wire" d="M103.8 54V244"/><g class="cutout" transform="translate(103.8 244)"><g class="turn"><path class="sheet" d="M-70.65 7.43C-35.13 -19.85 38.87 -19.85 77.35 24.79C74.39 79.35 35.91 111.59 -8.49 111.59C-46.97 111.59 -73.61 69.43 -70.65 7.43Z"/><text class="cut" x="0" y="30.8"><tspan x="0">12 March:</tspan><tspan x="0" dy="23">Anna rides</tspan><tspan x="0" dy="23">a 54</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:249.8px 54px"><g class="plate k-waiting" data-plate="ask" data-on="memory" data-x="249.8"><path class="wire" d="M249.8 54V84"/><g class="cutout" transform="translate(249.8 84)"><g class="turn"><path class="sheet" d="M-93.57 12.19C-46.53 -22.13 51.47 -22.13 102.43 34.03C98.51 102.67 47.55 143.23 -11.25 143.23C-62.21 143.23 -97.49 90.19 -93.57 12.19Z"/><text class="cut" x="0" y="45.7"><tspan x="0">Which bike</tspan><tspan x="0" dy="23">size does</tspan><tspan x="0" dy="23">Anna need?</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec home" aria-labelledby="t-home">
+<div class="a"><h2 id="t-home">It hangs from your own ceiling.</h2>
+<p>Fractera lives on your home computer, or on a server you rent. Your files, notes and memory are stored there. Your keys and passwords stay with you.</p>
+<p>Two things go out of the door. Telegram gets what you send in the chat. Claude receives what a task needs.</p></div>
+<div class="scene"><div class="mobile wide" style="--hang:0.61290;--shape:760/620"><svg data-mobile="home-wide" viewBox="0 0 760 620" role="group" aria-label="Fractera | It hangs from your own ceiling"><g class="room"><path class="walls" d="M736 460V92L380 4L24 92V610H736"/><path d="M24 92H736"/><path d="M736 460h-52v150"/><path d="M250 610v-56h190v56"/><path d="M311 548h68l-7 -42h-54z"/></g><path class="wire" d="M380 92V132"/><g class="arm" data-arm="home" data-on="ceiling" data-x="380" data-tilt="0" style="transform-origin:380px 132px"><path class="wire" d="M228.5 156Q304.2 132 380 132Q459.2 132 538.5 156"/><circle class="knot" cx="380" cy="132" r="5"/><g class="hang l" style="transform-origin:228.5px 156px"><path class="wire" d="M228.5 156V196"/><g class="arm" data-arm="home-a" data-on="home" data-x="228.5" data-tilt="0" style="transform-origin:228.5px 196px"><path class="wire" d="M186.1 212Q207.3 196 228.5 196Q282.3 196 336.1 212"/><circle class="knot" cx="228.5" cy="196" r="5"/><g class="hang l" style="transform-origin:186.1px 212px"><g class="plate k-ready" data-plate="files" data-on="home-a" data-x="186.1"><path class="wire" d="M186.1 212V342"/><g class="cutout" transform="translate(186.1 342)"><g class="turn"><path class="sheet" d="M-90.71 9.22C-45.11 -20.7 49.89 -20.7 99.29 28.26C95.49 88.1 46.09 123.46 -10.91 123.46C-60.31 123.46 -94.51 77.22 -90.71 9.22Z"/><text class="cut" x="0" y="59.4"><tspan x="0">Your files</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:336.1px 212px"><g class="plate k-request" data-plate="keys" data-on="home-a" data-x="336.1"><path class="wire" d="M336.1 212V246"/><g class="cutout" transform="translate(336.1 246)"><g class="turn"><path class="sheet" d="M0 -11C27.61 -11 50 11.38 50 39C50 66.61 27.61 89 0 89C-27.62 89 -50 66.61 -50 39C-50 11.38 -27.62 -11 0 -11Z"/><text class="cut" x="0" y="46"><tspan x="0">Keys</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g><g class="hang r" style="transform-origin:538.5px 156px"><path class="wire" d="M538.5 156V196"/><g class="arm" data-arm="home-b" data-on="home" data-x="538.5" data-tilt="0" style="transform-origin:538.5px 196px"><path class="wire" d="M457.5 212Q498 196 538.5 196Q578 196 617.5 212"/><circle class="knot" cx="538.5" cy="196" r="5"/><g class="hang l" style="transform-origin:457.5px 212px"><g class="plate k-waiting" data-plate="notes" data-on="home-b" data-x="457.5"><path class="wire" d="M457.5 212V342"/><g class="cutout" transform="translate(457.5 342)"><g class="turn"><path class="sheet" d="M0 -11C12.2 21.8 61 51.32 61 97.24C61 130.04 34.16 153 0 153C-34.16 153 -61 130.04 -61 97.24C-61 51.32 -12.2 21.8 0 -11Z"/><text class="cut" x="0" y="104.6"><tspan x="0">Notes</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:617.5px 212px"><g class="plate k-ready" data-plate="mem" data-on="home-b" data-x="617.5"><path class="wire" d="M617.5 212V272"/><g class="cutout" transform="translate(617.5 272)"><g class="turn"><path class="sheet" d="M-90.12 61.72C-72.12 3.48 8.88 -30.12 89.88 -9.96C86.28 50.52 21.48 95.32 -36.12 93.08C-61.32 91.96 -81.12 79.64 -90.12 61.72Z"/><text class="cut" x="0" y="46.3"><tspan x="0">Memory</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="home-narrow" viewBox="0 0 390 490" role="group" aria-label="Fractera | It hangs from your own ceiling"><g class="room"><path class="walls" d="M380 362V64L195 4L10 64V480H380"/><path d="M10 64H380"/><path d="M380 362h-34v118"/><path d="M128 480v-56h104v56"/><path d="M146 418h68l-7 -42h-54z"/></g><path class="wire" d="M195 64V88"/><g class="arm" data-arm="home" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 88px"><path class="wire" d="M115.2 106Q155.1 88 195 88Q245.1 88 295.2 106"/><circle class="knot" cx="195" cy="88" r="5"/><g class="hang l" style="transform-origin:115.2px 106px"><g class="plate k-ready" data-plate="files" data-on="home" data-x="115.2"><path class="wire" d="M115.2 106V236"/><g class="cutout" transform="translate(115.2 236)"><g class="turn"><path class="sheet" d="M-64.93 5.06C-32.29 -18.7 35.71 -18.7 71.07 20.18C68.35 67.7 32.99 95.78 -7.81 95.78C-43.17 95.78 -67.65 59.06 -64.93 5.06Z"/><text class="cut" x="0" y="46.4"><tspan x="0">Your files</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:205.2px 88.2px"><g class="plate k-request" data-plate="keys" data-on="home" data-x="205.2"><path class="wire" d="M205.2 88.2V118.2"/><g class="cutout" transform="translate(205.2 118.2)"><g class="turn"><path class="sheet" d="M0 -11C23.2 -11 42 7.8 42 31C42 54.2 23.2 73 0 73C-23.2 73 -42 54.2 -42 31C-42 7.8 -23.2 -11 0 -11Z"/><text class="cut" x="0" y="38"><tspan x="0">Keys</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:295.2px 106px"><g class="plate k-ready" data-plate="mem" data-on="home" data-x="295.2"><path class="wire" d="M295.2 106V216"/><g class="cutout" transform="translate(295.2 216)"><g class="turn"><path class="sheet" d="M-66.09 51.34C-52.89 1.42 6.51 -27.38 65.91 -10.1C63.27 41.74 15.75 80.14 -26.49 78.22C-44.97 77.26 -59.49 66.7 -66.09 51.34Z"/><text class="cut" x="0" y="39.4"><tspan x="0">Memory</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec hours" aria-labelledby="t-hours">
+<h2 class="a" id="t-hours">Said at 23:40. Ready at 07:00.</h2>
+<div class="b"><p>A home computer works while it is on, so leave it on for the night. A rented server works day and night.</p></div>
+<div class="scene"><i class="half night"></i><i class="half morning"></i><i class="rod night"></i><i class="fall night"></i>
+<div class="mobile wide" style="--hang:2.16000;--shape:1440/440"><svg data-mobile="hours-wide" viewBox="0 0 1440 440" role="group" aria-label="Fractera | Said at 23:40. Ready at 07:00"><g class="arm night" data-arm="hours" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 50px"><path class="wire" d="M637.2 84Q793.8 50 950.4 50Q1093.8 50 1237.2 84"/><path class="wire2 morning" d="M950.4 50Q1093.8 50 1237.2 84"/><circle class="knot" cx="950.4" cy="50" r="5"/><g class="hang l night" style="transform-origin:637.2px 84px"><g class="plate k-request" data-plate="late" data-on="hours" data-x="637.2"><path class="wire" d="M637.2 84V134"/><g class="cutout" transform="translate(637.2 134)"><g class="turn"><path class="sheet" d="M-180.57 74.96C-172.57 11.6 -124.57 -13.04 -60.57 -13.04C59.43 -13.04 163.43 8.08 219.43 78.48C155.43 145.36 43.43 162.96 -68.57 162.96C-132.57 162.96 -172.57 138.32 -180.57 74.96Z"/><text class="mid" x="-10" y="52.2"><tspan x="-10">23:40</tspan><tspan x="-10" dy="32">Compare three offers</tspan><tspan x="-10" dy="32">for the kitchen</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r morning" style="transform-origin:1237.2px 84px"><g class="plate k-ready" data-plate="early" data-on="hours" data-x="1237.2"><path class="wire" d="M1237.2 84V174"/><g class="cutout" transform="translate(1237.2 174)"><g class="turn"><path class="sheet" d="M-157.54 23.19C-78.34 -27.41 86.66 -27.41 172.46 55.39C165.86 156.59 80.06 216.39 -18.94 216.39C-104.74 216.39 -164.14 138.19 -157.54 23.19Z"/><text class="mid" x="0" y="73.2"><tspan x="0">07:00</tspan><tspan x="0" dy="32">The table is ready.</tspan><tspan x="0" dy="32">Which one?</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="hours-narrow" viewBox="0 0 390 370" role="group" aria-label="Fractera | Said at 23:40. Ready at 07:00"><path class="wire" d="M195 0V36"/><g class="arm night" data-arm="hours" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 36px"><path class="wire" d="M111.7 54Q153.3 36 195 36Q234.3 36 273.7 54"/><path class="wire2 morning" d="M195 36Q234.3 36 273.7 54"/><circle class="knot" cx="195" cy="36" r="5"/><g class="hang l night" style="transform-origin:111.7px 54px"><g class="plate k-request" data-plate="late" data-on="hours" data-x="111.7"><path class="wire" d="M111.7 54V84"/><g class="cutout" transform="translate(111.7 84)"><g class="turn"><path class="sheet" d="M-76.38 11.3C-37.98 -21.7 42.02 -21.7 83.62 32.3C80.42 98.3 38.82 137.3 -9.18 137.3C-50.78 137.3 -79.58 86.3 -76.38 11.3Z"/><text class="cut" x="0" y="42.9"><tspan x="0">23:40</tspan><tspan x="0" dy="23">Compare</tspan><tspan x="0" dy="23">three offers</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r morning" style="transform-origin:273.7px 54px"><g class="plate k-ready" data-plate="early" data-on="hours" data-x="273.7"><path class="wire" d="M273.7 54V174"/><g class="cutout" transform="translate(273.7 174)"><g class="turn"><path class="sheet" d="M0 -11C43.63 -11 79 24.37 79 68C79 111.63 43.63 147 0 147C-43.63 147 -79 111.63 -79 68C-79 24.37 -43.63 -11 0 -11Z"/><text class="cut" x="0" y="52"><tspan x="0">07:00</tspan><tspan x="0" dy="23">The table</tspan><tspan x="0" dy="23">is ready</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec steps" id="steps" aria-labelledby="t-steps">
+<h2 class="a" id="t-steps">Ready in three steps.</h2>
+<div class="b"><p>Works with your Claude subscription, Pro or higher. It picks Haiku, Sonnet or Opus by the kind of task.</p>
+<p class="btns"><a class="btn" href="https://fractera.ai">Get Fractera free</a></p></div>
+<div class="scene"><div class="mobile wide" style="--hang:1.82769;--shape:1440/520"><svg data-mobile="steps-wide" viewBox="0 0 1440 520" role="group" aria-label="Fractera | Ready in three steps"><g class="arm" data-arm="steps" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 40px"><path class="wire" d="M655.5 74Q803 40 950.4 40Q1090 40 1229.5 74"/><circle class="knot" cx="950.4" cy="40" r="5"/><g class="hang l" style="transform-origin:655.5px 74px"><path class="wire" d="M655.5 74V114"/><g class="arm" data-arm="steps-a" data-on="steps" data-x="655.5" data-tilt="0" style="transform-origin:655.5px 114px"><path class="wire" d="M491.6 138Q573.6 114 655.5 114Q718.6 114 781.6 138"/><circle class="knot" cx="655.5" cy="114" r="5"/><g class="hang l" style="transform-origin:491.6px 138px"><g class="plate k-ready" data-plate="install" data-on="steps-a" data-x="491.6"><path class="wire" d="M491.6 138V178"/><g class="cutout" transform="translate(491.6 178)"><g class="turn"><path class="sheet" d="M0 -11C56.33 -11 102 34.67 102 91C102 147.33 56.33 193 0 193C-56.33 193 -102 147.33 -102 91C-102 34.67 -56.33 -11 0 -11Z"/><text class="cut" x="0" y="63.5"><tspan x="0">1. Install</tspan><tspan x="0" dy="23">Give Claude on</tspan><tspan x="0" dy="23">your computer</tspan><tspan x="0" dy="23">one link</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:781.6px 138px"><g class="plate k-ready" data-plate="connect" data-on="steps-a" data-x="781.6"><path class="wire" d="M781.6 138V268"/><g class="cutout" transform="translate(781.6 268)"><g class="turn"><path class="sheet" d="M-138.45 17.25C-68.85 -24.55 76.15 -24.55 151.55 43.85C145.75 127.45 70.35 176.85 -16.65 176.85C-92.05 176.85 -144.25 112.25 -138.45 17.25Z"/><text class="cut" x="0" y="61.6"><tspan x="0">2. Connect</tspan><tspan x="0" dy="23">Sign in with your</tspan><tspan x="0" dy="23">Claude subscription</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g><g class="hang r" style="transform-origin:1229.5px 74px"><g class="plate k-waiting" data-plate="chat" data-on="steps" data-x="1229.5"><path class="wire" d="M1229.5 74V194"/><g class="cutout" transform="translate(1229.5 194)"><g class="turn"><path class="sheet" d="M-186.19 28.25C-92.59 -29.83 102.41 -29.83 203.81 65.21C196.01 181.37 94.61 250.01 -22.39 250.01C-123.79 250.01 -193.99 160.25 -186.19 28.25Z"/><text class="cut" x="0" y="96.1"><tspan x="0">3. Chat</tspan><tspan x="0" dy="23">Open Telegram and say</tspan><tspan x="0" dy="23">what you need. That is it.</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="steps-narrow" viewBox="0 0 390 660" role="group" aria-label="Fractera | Ready in three steps"><path class="wire" d="M195 0V36"/><g class="arm" data-arm="steps" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 36px"><path class="wire" d="M113.4 54Q154.2 36 195 36Q212.2 36 229.4 54"/><circle class="knot" cx="195" cy="36" r="5"/><g class="hang l" style="transform-origin:113.4px 54px"><g class="plate k-ready" data-plate="install" data-on="steps" data-x="113.4"><path class="wire" d="M113.4 54V70"/><g class="cutout" transform="translate(113.4 70)"><g class="turn"><path class="sheet" d="M0 -11C45.29 -11 82 25.71 82 71C82 116.29 45.29 153 0 153C-45.29 153 -82 116.29 -82 71C-82 25.71 -45.29 -11 0 -11Z"/><text class="cut" x="0" y="55"><tspan x="0">1. Install</tspan><tspan x="0" dy="23">Give Claude</tspan><tspan x="0" dy="23">one link</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:229.4px 54px"><g class="plate k-ready" data-plate="connect" data-on="steps" data-x="229.4"><path class="wire" d="M229.4 54V244"/><g class="cutout" transform="translate(229.4 244)"><g class="turn"><path class="sheet" d="M-99.3 12.19C-49.38 -22.13 54.62 -22.13 108.7 34.03C104.54 102.67 50.46 143.23 -11.94 143.23C-66.02 143.23 -103.46 90.19 -99.3 12.19Z"/><text class="cut" x="0" y="45.7"><tspan x="0">2. Connect</tspan><tspan x="0" dy="23">your Claude</tspan><tspan x="0" dy="23">subscription</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-waiting" data-plate="chat" data-on="connect" data-x="229.4"><path class="wire" d="M229.4 387.3V417.3"/><g class="cutout" transform="translate(229.4 417.3)"><g class="turn"><path class="sheet" d="M-99.3 12.19C-49.38 -22.13 54.62 -22.13 108.7 34.03C104.54 102.67 50.46 143.23 -11.94 143.23C-66.02 143.23 -103.46 90.19 -99.3 12.19Z"/><text class="cut" x="0" y="45.7"><tspan x="0">3. Chat</tspan><tspan x="0" dy="23">in Telegram.</tspan><tspan x="0" dy="23">That is it.</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></svg></div></div>
+</section>
+
+<section class="sec versus" aria-labelledby="t-versus">
+<div class="a"><h2 id="t-versus">Why not a hosted assistant?</h2>
+<table>
+<thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+<tbody>
+<tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+<tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+<tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by task</td><td>What the service offers</td></tr>
+<tr><th scope="row">Price</th><td>Free. You pay for your Claude subscription</td><td>Usually a monthly fee</td></tr>
+<tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+<tr><th scope="row">Access</th><td>Install today</td><td>An account with the company</td></tr>
+</tbody>
+</table></div>
+<div class="b"><p>Hosted assistants differ from each other. Ask each one where your words are kept and what happens to them when you leave.</p></div>
+</section>
+
+<section class="sec faq" aria-labelledby="t-faq">
+<div class="a"><h2 id="t-faq">Questions people ask first.</h2>
+<details open><summary>Do I need a server?</summary><p>No. A home computer works. Rent a server if you want it on day and night.</p></details>
+<details><summary>Do I need to code?</summary><p>No. You give Claude on your computer one link and it sets Fractera up. After that you just talk in Telegram.</p></details>
+<details><summary>Which AI models work?</summary><p>Claude models: Haiku, Sonnet and Opus, each for its own kind of task.</p></details>
+<details><summary>What computer do I need?</summary><p>One with 8 GB of memory. 16 GB is better.</p></details>
+</div>
+<div class="b">
+<details><summary>Can my team use it?</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. You pay only for your Claude subscription, and for a server if you rent one.</p></details>
+<details><summary>What does Telegram see?</summary><p>What you send in the chat. Your files and your memory are stored on your computer.</p></details>
+</div>
+</section>
+
+<section class="sec open" aria-labelledby="t-open">
+<div class="a"><h2 id="t-open">Free, and open to read.</h2>
+<p>Fractera costs nothing and its code is public, so anyone can check what it does.</p>
+<p class="btns"><a class="btn line" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a></p></div>
+<div class="b"><p class="name">This page hangs the same way.</p>
+<p>46 raw values carry 54 purposes, and the purposes carry 85 values of 15 parts. Morning and Night change 9 purposes and no part. <a href="LAYERS.md">See every layer</a> or <a href="https://github.com/Fractera/web4-node-starter-kit">look inside Fractera</a>.</p></div>
+</section>
+
+<section class="sec last" aria-labelledby="t-last">
+<h2 class="a head" id="t-last">All of it is ready. One thing is yours.</h2>
+<div class="scene"><div class="mobile wide" style="--hang:1.82769;--shape:1440/520"><svg data-mobile="last-wide" viewBox="0 0 1440 520" role="group" aria-label="Fractera | All of it is ready. One thing is yours"><path class="wire" d="M950.4 0V40"/><g class="arm" data-arm="last" data-on="ceiling" data-x="950.4" data-tilt="0" style="transform-origin:950.4px 40px"><path class="wire" d="M595.4 76Q772.9 40 950.4 40Q1083.9 40 1217.4 76"/><circle class="knot" cx="950.4" cy="40" r="5"/><g class="hang l" style="transform-origin:595.4px 76px"><path class="wire" d="M595.4 76V112"/><g class="arm" data-arm="last-a" data-on="last" data-x="595.4" data-tilt="0" style="transform-origin:595.4px 112px"><path class="wire" d="M422.1 132Q508.7 112 595.4 112Q673.7 112 752.1 132"/><circle class="knot" cx="595.4" cy="112" r="5"/><g class="hang l" style="transform-origin:422.1px 132px"><path class="wire" d="M422.1 132V168"/><g class="arm" data-arm="last-b" data-on="last-a" data-x="422.1" data-tilt="0" style="transform-origin:422.1px 168px"><path class="wire" d="M325.8 182Q374 168 422.1 168Q464 168 505.8 182"/><circle class="knot" cx="422.1" cy="168" r="5"/><g class="hang l" style="transform-origin:325.8px 182px"><g class="plate k-ready" data-plate="l-list" data-on="last-b" data-x="325.8"><path class="wire" d="M325.8 182V302"/><g class="cutout" transform="translate(325.8 302)"><g class="turn"><path class="sheet" d="M0 -11C37 -11 67 19 67 56C67 93 37 123 0 123C-37 123 -67 93 -67 56C-67 19 -37 -11 0 -11Z"/><text class="cut" x="0" y="51.5"><tspan x="0">Shopping</tspan><tspan x="0" dy="23">list</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:505.8px 182px"><g class="plate k-ready" data-plate="l-post" data-on="last-b" data-x="505.8"><path class="wire" d="M505.8 182V222"/><g class="cutout" transform="translate(505.8 222)"><g class="turn"><path class="sheet" d="M-98.13 69.52C-78.53 5.04 9.67 -32.16 97.87 -9.84C93.95 57.12 23.39 106.72 -39.33 104.24C-66.77 103 -88.33 89.36 -98.13 69.52Z"/><text class="cut" x="-4" y="38"><tspan x="-4">The post</tspan><tspan x="-4" dy="23">for 18:00</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g><g class="hang r" style="transform-origin:752.1px 132px"><path class="wire" d="M752.1 132V192"/><g class="arm" data-arm="last-c" data-on="last-a" data-x="752.1" data-tilt="0" style="transform-origin:752.1px 192px"><path class="wire" d="M647.5 206Q699.8 192 752.1 192Q797.8 192 843.5 206"/><circle class="knot" cx="752.1" cy="192" r="5"/><g class="hang l" style="transform-origin:647.5px 206px"><g class="plate k-ready" data-plate="l-course" data-on="last-c" data-x="647.5"><path class="wire" d="M647.5 206V336"/><g class="cutout" transform="translate(647.5 336)"><g class="turn"><path class="sheet" d="M0 -11C13.4 24.6 67 56.64 67 106.48C67 142.08 37.52 167 0 167C-37.52 167 -67 142.08 -67 106.48C-67 56.64 -13.4 24.6 0 -11Z"/><text class="cut" x="0" y="105.3"><tspan x="0">Course,</tspan><tspan x="0" dy="23">8 lessons</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:843.5px 206px"><g class="plate k-ready" data-plate="l-hotel" data-on="last-c" data-x="843.5"><path class="wire" d="M843.5 206V246"/><g class="cutout" transform="translate(843.5 246)"><g class="turn"><path class="sheet" d="M-102.02 39.79C-97.5 2.35 -70.38 -12.21 -34.22 -12.21C33.58 -12.21 92.34 0.27 123.98 41.87C87.82 81.39 24.54 91.79 -38.74 91.79C-74.9 91.79 -97.5 77.23 -102.02 39.79Z"/><text class="cut" x="-8" y="46.9"><tspan x="-8">Two hotels</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g></g></g></g></g><g class="hang r" style="transform-origin:1217.4px 76px"><g class="plate k-press" data-plate="go" data-on="last" data-x="1217.4"><path class="wire" d="M1217.4 76V186"/><a href="https://fractera.ai"><g class="cutout" transform="translate(1217.4 186)"><g class="turn"><path class="sheet" d="M-200.51 27.95C-99.71 -29.69 110.29 -29.69 219.49 64.63C211.09 179.91 101.89 248.03 -24.11 248.03C-133.31 248.03 -208.91 158.95 -200.51 27.95Z"/><text class="big" x="0" y="104.2"><tspan x="0">Get Fractera</tspan><tspan x="0" dy="38">free</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></a></g></g></g></svg></div>
+<div class="mobile narrow"><svg data-mobile="last-narrow" viewBox="0 0 390 420" role="group" aria-label="Fractera | All of it is ready. One thing is yours"><path class="wire" d="M195 0V36"/><g class="arm" data-arm="last" data-on="ceiling" data-x="195" data-tilt="0" style="transform-origin:195px 36px"><path class="wire" d="M92.1 54Q143.6 36 195 36Q225.6 36 256.1 54"/><circle class="knot" cx="195" cy="36" r="5"/><g class="hang l" style="transform-origin:92.1px 54px"><g class="plate k-ready" data-plate="l-list" data-on="last" data-x="92.1"><path class="wire" d="M92.1 54V74"/><g class="cutout" transform="translate(92.1 74)"><g class="turn"><path class="sheet" d="M0 -11C29.82 -11 54 13.18 54 43C54 72.82 29.82 97 0 97C-29.82 97 -54 72.82 -54 43C-54 13.18 -29.82 -11 0 -11Z"/><text class="cut" x="0" y="38.5"><tspan x="0">Shopping</tspan><tspan x="0" dy="23">list</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g><g class="plate k-ready" data-plate="l-post" data-on="l-list" data-x="92.1"><path class="wire" d="M92.1 171.6V201.6"/><g class="cutout" transform="translate(92.1 201.6)"><g class="turn"><path class="sheet" d="M0 -11C29.82 -11 54 13.18 54 43C54 72.82 29.82 97 0 97C-29.82 97 -54 72.82 -54 43C-54 13.18 -29.82 -11 0 -11Z"/><text class="cut" x="0" y="38.5"><tspan x="0">Post at</tspan><tspan x="0" dy="23">18:00</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></g></g><g class="hang r" style="transform-origin:256.1px 54px"><g class="plate k-press" data-plate="go" data-on="last" data-x="256.1"><path class="wire" d="M256.1 54V184"/><a href="https://fractera.ai"><g class="cutout" transform="translate(256.1 184)"><g class="turn"><path class="sheet" d="M-97.39 18.14C-48.43 -24.98 53.57 -24.98 106.61 45.58C102.53 131.82 49.49 182.78 -11.71 182.78C-64.75 182.78 -101.47 116.14 -97.39 18.14Z"/><text class="big" x="0" y="54.4"><tspan x="0">Get</tspan><tspan x="0" dy="38">Fractera</tspan><tspan x="0" dy="38">free</tspan></text><circle class="hole" r="3.2" cy="0"/></g></g></a></g></g></g></svg></div></div>
+<p class="yours">Your assistant. Finally yours.</p>
+</section>
+</main>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Design System skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

@@ -213,6 +213,7 @@
       "blocks\\.hero[A-Za-z.]*",
       "\\bbid\\b",
       "block id",
+      "\\bblock comments?\\b",
       "block-indexing",
       "block-task",
       "blocks\\.example\\.com",

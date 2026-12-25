@@ -1,0 +1,305 @@
+{
+  "title": "Design System — design skill by nextlevelbuilder",
+  "description": "Design System sorts colours and sizes into three layers of named values. What it asks of you, where its scripts fall short, how to use it.",
+  "keywords": "design-system, nextlevelbuilder/ui-ux-pro-max-skill, design skill, AI agent skill, Claude Code skill, frontend design, UI design",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Design System is a skill by nextlevelbuilder that sorts the colours, sizes and spacing of a project into three layers of named values. An agent that follows it writes those values down once, turns them into CSS variables and then builds buttons, fields, cards and slides from the names.",
+      "bid": "uds01"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Design System does with a page",
+      "bid": "uds02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three layers of values",
+      "bid": "uds03"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first layer holds raw values: a particular red, a particular distance in rems. The skill expects these to change rarely. The second layer gives a raw value a purpose, such as the colour of the background or the colour of text, and this is the layer you edit to switch a theme. The third layer belongs to one part of the page, for example the fill of a button, and changes when that part alone should look different.",
+      "bid": "uds04"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill's rules follow from this order. Components carry no raw hex colours, every token has a written purpose, and a dark theme overrides the middle layer only. Its starter file shows the idea on a small scale: a grey and blue palette, spacing, type sizes, corner radii, shadows and timings, then the purposes, then three parts (button, input and card) and a dark theme.",
+      "bid": "uds05"
+    },
+    {
+      "kind": "text-h3",
+      "text": "States and parts",
+      "bid": "uds06"
+    },
+    {
+      "kind": "text-p",
+      "text": "For each part the skill lists states in order of priority: disabled, loading, active, focus, hover and default. It asks for a contrast of 4.5 to 1 for text and 3 to 1 for large text, interface parts and the focus mark, and it tells the agent never to signal anything by colour alone.",
+      "bid": "uds07"
+    },
+    {
+      "kind": "text-p",
+      "text": "Its references hold tables for button, input, card, badge, alert, dialog and table, with variants, sizes and spacing. They also map the tokens to Tailwind and to the names that shadcn/ui uses.",
+      "bid": "uds08"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A second job: slides",
+      "bid": "uds09"
+    },
+    {
+      "kind": "text-p",
+      "text": "The same skill also builds presentations. It starts from the goal of the deck, picks a strategy, then chooses a layout, a type size, a colour treatment and a picture for each slide. After Nancy Duarte's sparkline, the deck moves between what is and what could be, and the pattern breaks at one third and at two thirds. For charts it asks to load Chart.js from an outside address, and it wants arrow keys, clicks and a progress bar.",
+      "bid": "uds10"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a run goes",
+      "bid": "uds11"
+    },
+    {
+      "kind": "text-h3",
+      "text": "From one JSON file to CSS",
+      "bid": "uds12"
+    },
+    {
+      "kind": "text-p",
+      "text": "The values live in a JSON file. A Node script that needs no packages reads it and writes CSS variables, or Tailwind colours if you ask for those. For slides, a Python script, also without packages, searches the skill's CSV tables: 15 deck strategies, 25 layouts, 25 copy formulas and 25 chart types. Asked with the place of a slide in the deck, it proposes a layout, a type size, a colour treatment and a way to break the pattern.",
+      "bid": "uds13"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Checking the result",
+      "bid": "uds14"
+    },
+    {
+      "kind": "text-p",
+      "text": "A second Node script looks through .css, .scss, .tsx, .jsx, .ts, .js, .vue and .svelte files for hex colours, rgb colours and pixel or rem values typed by hand. Its fix option only prints suggestions. A separate Python validator checks HTML against a file of variables.",
+      "bid": "uds15"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and who it does not",
+      "bid": "uds16"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A good fit",
+      "bid": "uds17"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits a project that has its colours and sizes already and keeps them scattered: the same blue typed into many files, a dark theme patched by hand, a button that no longer matches the card beside it. It also fits a handoff from design to code, a Tailwind theme that needs an order, and a team that wants one place to argue about what a colour is for.",
+      "bid": "uds18"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A poor fit",
+      "bid": "uds19"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is a weak choice if you want someone to decide how your page should look. It orders values that have been chosen, and the choosing of a style, colours and fonts for a product is left to other skills. A single page that will never get a second theme gains little from three layers. The skill also names two sibling skills it depends on, brand and ui-styling, so taking this folder alone leaves part of its instructions pointing elsewhere.",
+      "bid": "uds20"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Its neighbours in this catalog",
+      "bid": "uds21"
+    },
+    {
+      "kind": "text-p",
+      "text": "[ui-ux-pro-max](/en/design/nextlevelbuilder-ui-ux-pro-max-skill), from the same repository, chooses a style, colours and fonts for a product, while Design System puts the chosen values in order.",
+      "bid": "uds22"
+    },
+    {
+      "kind": "text-p",
+      "text": "[ecc Design System](/en/design/ecc-design-system-skill), by another author, reads an existing project, proposes tokens and scores the look; this one builds the layers and gives no scores.",
+      "bid": "uds23"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it asks of you",
+      "bid": "uds24"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Decided values",
+      "bid": "uds25"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the colours, type sizes and spacing you mean to keep, or say that the agent may start from the starter file. Say which themes you need. The naming of purposes is where your answer counts most: a name such as background or text should still make sense after you change the colour behind it.",
+      "bid": "uds26"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Node, Python and a build step",
+      "bid": "uds27"
+    },
+    {
+      "kind": "text-p",
+      "text": "The token scripts need Node, and the slide search and the HTML validator are Python. The HTML validator expects a file called design-tokens.css beside the page. A change to a raw value reaches the page only after the CSS is generated again, so decide who runs that step.",
+      "bid": "uds28"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it fails and what to check",
+      "bid": "uds29"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The layers flatten in the output",
+      "bid": "uds30"
+    },
+    {
+      "kind": "text-p",
+      "text": "In our run, the generator wrote the end value into every variable. A button's fill came out as a hex colour with no link to the purpose above it, so in the browser the three layers were flat and the chain existed only in the JSON. The script also knows a single extra theme, called dark. Our preview has three colour sets, so we ran it once for each and renamed the rule.",
+      "bid": "uds31"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What the checker does not see",
+      "bid": "uds32"
+    },
+    {
+      "kind": "text-p",
+      "text": "The validator of code files does not open .html files. Asked about a folder that held only a page, it reported no token violations although the page held every value. On our stylesheet it named three widths inside media queries, where CSS does not allow a variable. It also looks right after a colon, so a value such as padding: 0 12px would pass. The HTML validator reported 108 errors on our finished page, which keeps its variables inside itself.",
+      "bid": "uds33"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A missing example",
+      "bid": "uds34"
+    },
+    {
+      "kind": "text-p",
+      "text": "The instructions point to an example pitch deck in their assets folder, and that file is not in the skill's folder.",
+      "bid": "uds35"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How Design System is used in Fractera",
+      "bid": "uds36"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A candidate in the design studio",
+      "bid": "uds37"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element in a Fractera node has its own design studio, opened from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills written by third-party developers, each with a GitHub link, and you search it in your own words. Design System is one of them.",
+      "bid": "uds38"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add a brief if you like, then generate and compare. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, while the live site stays as it is. You look at the pages on a computer and a phone. The colours, fonts and shapes of the winner you approve become the element's design. The studio and its skills are free, and each test page is built on your own Claude subscription.",
+      "bid": "uds39"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How this preview was made",
+      "bid": "uds40"
+    },
+    {
+      "kind": "text-p",
+      "text": "The preview keeps 46 raw values, 54 purposes and 85 values of 15 parts in one JSON file. Its three colour sets, Morning, Day and Night, change nine purposes and leave every raw value alone. The first screen is a hanging mobile: the top rod stands for the raw values, the arms under it for the purposes and the plates for the parts. A script of ours balances the arms by the area of the plates and refuses a part that takes a raw value directly. The skill's starter file is looser there, since its button takes its padding straight from the raw layer. The idea of the mobile came with the task.",
+      "bid": "uds41"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "uds42"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "uds43"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill sits in the repository nextlevelbuilder/ui-ux-pro-max-skill under the MIT License, and its file names claudekit as author, version 1.0.0. The folder holds the instructions, seven references, eight CSV files, nine scripts with their tests and a starter template. The repository had 170,407 GitHub stars on 25 December 2026. They belong to the whole repository, and the table below shows the catalog's older count.",
+      "bid": "uds44"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`nextlevelbuilder/ui-ux-pro-max-skill@design-system`"
+        ],
+        [
+          "Source",
+          "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)"
+        ],
+        [
+          "Licence",
+          "MIT"
+        ],
+        [
+          "Installs",
+          "46,970"
+        ],
+        [
+          "GitHub stars",
+          "144,274"
+        ],
+        [
+          "Preview",
+          "ready — open it below"
+        ]
+      ],
+      "bid": "wfow4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "uds45"
+    },
+    {
+      "kind": "text-p",
+      "text": "Open the preview, switch between Morning, Day and Night, and press Yes to turn a plate over.",
+      "bid": "uds46"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Design System",
+      "page": "/design-live/uupm-design-system/index.html",
+      "shot": "/design-live/uupm-design-system/desktop.png",
+      "bid": "eaurk"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Design System skill?",
+          "a": "A skill by nextlevelbuilder that arranges a project's values in three layers (raw, purpose and component), generates CSS variables from them and sets rules for parts and their states. It can also build slide decks."
+        },
+        {
+          "q": "Does it choose my colours?",
+          "a": "Its main work is to order values that are already chosen. Its starter file has a grey and blue palette you can begin from."
+        },
+        {
+          "q": "Can it make a dark theme?",
+          "a": "Yes, by overriding the purpose layer. In our run the generator knew only a theme called dark, so further themes took an extra step."
+        },
+        {
+          "q": "Will its checker find every value typed by hand?",
+          "a": "No. It skips .html files and some ways of writing a value, so read the page yourself or check it with another tool."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The skill is under the MIT License. The Fractera design studio and its skills are free, and each test page is built by your element's own agent on your Claude subscription."
+        }
+      ],
+      "bid": "uds47"
+    }
+  ]
+}

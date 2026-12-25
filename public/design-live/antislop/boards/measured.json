@@ -1,0 +1,68 @@
+{
+ "key": "a9784ab5de38ccbc",
+ "problems": [],
+ "pairs": [
+  {
+   "text": "#FFFBEA",
+   "ground": "#D4371A",
+   "ratio": 4.64,
+   "what": "last «Get Fractera free»"
+  },
+  {
+   "text": "#2B1426",
+   "ground": "#8C9440",
+   "ratio": 5.22,
+   "what": "last «Finally yours.»"
+  },
+  {
+   "text": "#2B1426",
+   "ground": "#D3DB8E",
+   "ratio": 11.61,
+   "what": "last «A personal AI assistant in Tel»"
+  },
+  {
+   "text": "#D3DB8E",
+   "ground": "#2B1426",
+   "ratio": 11.61,
+   "what": "open «Read the code»"
+  },
+  {
+   "text": "#2B1426",
+   "ground": "#FFFBEA",
+   "ratio": 16.44,
+   "what": "versus «Yours»"
+  },
+  {
+   "text": "#FFFBEA",
+   "ground": "#2B1426",
+   "ratio": 16.44,
+   "what": "open «Arrows»"
+  }
+ ],
+ "late": {
+  "320": 0.0008528442382812499,
+  "360": 0.00035156250000000004,
+  "390": 0.0015078162480511937,
+  "430": 0.0006556212723721924,
+  "820": 0.0007883703169120172,
+  "1440": 0.001880966006515775
+ },
+ "fill": {
+  "nearest": 29,
+  "ends390": 577,
+  "ends360": 544,
+  "yes390": 341,
+  "h1": 130,
+  "h2": 90,
+  "ratio": "1.45",
+  "press": 20,
+  "headings": 26,
+  "lowest": "4.64",
+  "late": "0.0019",
+  "moved": 0,
+  "jumped": 740,
+  "things": 20,
+  "looks": 40,
+  "clicks": "| Link «Skip to the content» | scrolls to the section `#content` | PASS |\n| Link «Fractera» | leads to https://fractera.ai | PASS |\n| Link «Your data» | scrolls to the section `#home` | PASS |\n| Link «Questions» | scrolls to the section `#faq` | PASS |\n| Link «Code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «Get the link» | leads to https://fractera.ai | PASS |\n| Link «Read the code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Read what the skill found» | opens `GATE.md` beside the page | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Button «One hole left» | the piece lies on the hole to the left, stays on top and says so | PASS |\n| Button «One hole right» | the piece comes back over its own hole | PASS |\n| Button «Yes» | the piece drops into its hole and turns milk; the line says «It goes out to your channel now.» | PASS |\n| Button «Undo» | the piece is lifted out, the question stands again | PASS |\n| Keys on the board: left and right arrow, Enter, Space, Escape | the arrows move the piece from hole to hole, Enter and Space say yes, Escape lifts it out | PASS |\n| Question «Do I need a server?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Do I need to code?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Which AI models work?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What computer do I need?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Can my team use it?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Is it really free?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What does Telegram see?» | opens and closes, by mouse and by Enter | PASS |"
+ }
+}

@@ -350,6 +350,17 @@
    "repo": "https://github.com/jakubkrehel/skills"
   },
   {
+   "id": "miqdadbadjuber/anti-slop@antislop",
+   "name": "Antislop",
+   "by": "miqdadbadjuber/anti-slop",
+   "href": "/en/design/antislop-skill",
+   "ready": true,
+   "preview": "antislop",
+   "note": "This skill is a design filter for AI coding agents building interfaces.",
+   "stars": 8024,
+   "repo": "https://github.com/miqdadbadjuber/anti-slop"
+  },
+  {
    "id": "cline/skills@frontend-design",
    "name": "Frontend Design",
    "by": "cline/skills",
@@ -701,16 +712,6 @@
    "note": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and…",
    "stars": 2563,
    "repo": "https://github.com/wondelai/skills"
-  },
-  {
-   "id": "miqdadbadjuber/anti-slop@antislop",
-   "name": "Antislop",
-   "by": "miqdadbadjuber/anti-slop",
-   "href": "https://design.fractera.ai/en/antislop-skill",
-   "ready": false,
-   "note": "This skill is a design filter for AI coding agents building interfaces.",
-   "stars": 8024,
-   "repo": "https://github.com/miqdadbadjuber/anti-slop"
   },
   {
    "id": "ibelick/ui-skills@improve-ui",

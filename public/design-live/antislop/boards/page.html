@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{theme}}">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It gets everything ready and waits for your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*css*/</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+{{defs}}
+<a class="btn skip" href="#content">Skip to the content</a>
+<main>
+
+<section class="hero" aria-labelledby="t-hero">
+  <header class="top">
+    <a class="mark" href="https://fractera.ai"><img src="../assets/fractera-mark.webp" alt="Fractera | Your personal AI assistant in Telegram" width="34" height="34" data-eager><span>Fractera</span></a>
+    <nav aria-label="Page">
+      <a class="far" href="#home">Your data</a>
+      <a class="far" href="#faq">Questions</a>
+      <a href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    </nav>
+  </header>
+  <div class="say" id="content">
+    <h1 id="t-hero">Your <br class="wide">personal <br class="slim">AI <br class="wide">assistant <br>in Telegram</h1>
+    <p class="lead">Fractera runs AI agents privately, on your own computer or server.</p>
+    <p class="acts"><a class="btn" href="https://fractera.ai">Get Fractera free</a><a class="btn line" href="#jobs">See how it works</a></p>
+  </div>
+  <div class="scene" id="scene" data-scene data-open="no" role="group" aria-label="A post is ready. One hole of the board is empty and waits for your yes">
+    {{svg hero}}
+    <p id="ask">“Flea market on Saturday at the old harbour.”</p>
+    <p id="then" role="status">Post it?</p>
+    <div aria-hidden="true">{{words hero}}</div>
+    <button type="button" class="yes" id="yes" aria-describedby="ask then">{{outline hero}}<span>Yes</span></button>
+    <p class="tries"><button type="button" class="btn line" id="left">One hole left</button><button type="button" class="btn line" id="right">One hole right</button><button type="button" class="btn line" id="undo" hidden>Undo</button></p>
+  </div>
+  <p class="facts"><span>Open source <i>·</i></span> <span>Your data stays yours <i>·</i></span> <span>Works with your Claude subscription <i>·</i></span> <span>Free</span></p>
+  <script>/*js*/</script>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <div class="head">
+    <h2 id="t-jobs">What it does</h2>
+    <p>Four of the six have your yes already and simply get done. Posting and paying wait for it each time.</p>
+  </div>
+  <div class="sixes">
+    {{v jobs}}
+    <ol class="six" role="list">
+      <li class="remind">{{v remind}}<div><h3>Reminds you at the right time and place</h3><p>At six o’clock, or when you open the app near the shop.</p></div></li>
+      <li class="sites">{{v sites}}<div><h3>Builds sites and shops on your domain</h3><p>Say what you sell, and the pages get ready.</p></div></li>
+      <li class="posts">{{v posts}}<div><h3>Writes posts, tracks competitors, crunches data</h3><p>You read the draft. It goes out on your yes.</p></div></li>
+      <li class="projects">{{v projects}}<div><h3>Runs your projects and to-dos</h3><p>You see what is done and what is left.</p></div></li>
+      <li class="courses">{{v courses}}<div><h3>Turns books into courses</h3><p>Send the book. Lessons come back.</p></div></li>
+      <li class="shops">{{v shops}}<div><h3>Shops for you, and you press the pay button</h3><p>The basket is packed. The rest is up to you.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <div class="words">
+    <h2 id="t-asks">Knows you. Acts for you.</h2>
+    <p>It learns your habits, people and priorities, and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p>
+    <p class="big"><b>Asks first.</b> Nothing is paid, posted or sent without your yes.</p>
+  </div>
+  {{v asks | Three pieces, Send, Post and Pay, are lifted above their empty holes}}
+</section>
+
+<section id="memory" aria-labelledby="t-memory">
+  <div class="head">
+    <h2 id="t-memory">Smart memory.</h2>
+    <p>Fractera comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. You see what it remembers, with the date and the source.</p>
+  </div>
+  <p class="big question">“What shoe size is Leo now?”</p>
+  {{begin memory}}<ol class="notes" role="list">{{notes}}</ol></div>
+  <p class="fine">These notes are made up to show how it looks. So are the post above and the talk below.</p>
+</section>
+
+<section id="home" aria-labelledby="t-home">
+  <div class="head">
+    <h2 id="t-home">Your assistant lives with you.</h2>
+    <p>Most AI assistants run in their company’s cloud. Fractera runs on yours: your home computer, or a server you rent.</p>
+  </div>
+  {{v home | One board holds your files, calendar, memory and keys. Telegram and Claude lie outside its edge, each joined to it by one line}}
+  <div class="three">
+    <div><h3 id="data">Your data stays yours.</h3><p>Other assistants keep your inbox, calendar and files in their cloud. Fractera runs on your own computer or server, and Claude receives what a task needs.</p></div>
+    <div><h3 id="telegram">Lives in Telegram.</h3><p>Text it or send a voice note. Each topic gets its own section in a Telegram mini app, created by the Fractera agent once you install it. Files, tasks and notes are one tap away. Telegram gets what you send in the chat.</p></div>
+    <div><h3>Your keys.</h3><p>AI accounts and passwords stay with you.</p></div>
+  </div>
+</section>
+
+<section id="hours" class="night" aria-labelledby="t-hours">
+  <div class="head">
+    <h2 id="t-hours">Your best ideas don’t keep office hours.</h2>
+    <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. Fractera is built for that rhythm, so you can switch in a second and never lose the thread.</p>
+  </div>
+  <p class="big question">“Write me three openings for the talk.”</p>
+  {{v hours | A row of eight holes from 23:40 to 06:00, filled one an hour}}
+  {{begin seven}}<ul class="openings" role="list">
+    <li {{place seven o1}}>“I have been wrong for ten years.”</li>
+    <li {{place seven o2}}>“Please keep your phones on.”</li>
+    <li {{place seven o3}}>“This talk has one slide.”</li>
+  </ul></div>
+  <p class="fine">At 07:00 three openings are ready. Take one. A home computer works while it is on. A rented server works day and night.</p>
+  <div class="three">
+    <div><h3>Think anywhere.</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+    <div><h3>Switch without friction.</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+    <div><h3>Carry less in your head.</h3><p>It remembers, so you can focus on creating.</p></div>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <h2 id="t-steps">Ready in 3 steps.</h2>
+  <ol class="moments" role="list">
+    <li>{{v step1}}<div><h3>Install.</h3><p>Give Claude on your computer or server one link. It sets Fractera up.</p></div></li>
+    <li>{{v step2}}<div><h3>Connect your AI.</h3><p>Your Claude subscription, Pro or higher.</p></div></li>
+    <li>{{v step3}}<div><h3>Chat in Telegram.</h3><p>That’s it.</p></div></li>
+  </ol>
+  <p class="acts"><a class="btn" href="https://fractera.ai">Get the link</a></p>
+</section>
+
+<section id="versus" aria-labelledby="t-versus">
+  <div class="beside">
+    <h2 id="t-versus">Why not a hosted assistant?</h2>
+    {{v versus}}
+  </div>
+  <table aria-labelledby="t-versus">
+    <thead><tr><td></td><th scope="col">Fractera</th><th scope="col">Hosted assistants</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your data</th><td>Stays with you</td><td>In their cloud</td></tr>
+      <tr><th scope="row">Code</th><td>Open</td><td>Usually closed</td></tr>
+      <tr><th scope="row">AI model</th><td>Claude: Haiku, Sonnet or Opus, by the kind of task</td><td>What the service offers</td></tr>
+      <tr><th scope="row">Price</th><td>Free, on your own Claude subscription</td><td>Usually a monthly fee</td></tr>
+      <tr><th scope="row">Your topics</th><td>Each in its own space</td><td>Depends on the service</td></tr>
+      <tr><th scope="row">Access</th><td>Install today</td><td>An account with the company</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <div class="head">
+    <h2 id="t-open">Open code.</h2>
+    <p>Anyone can check what it does. Fractera is free, and you can change your own copy.</p>
+  </div>
+  <div class="run">
+    <div>
+      {{v dials | Three boards of three holes. Energy: three filled. Rhythm: three filled. Motion: one filled}}
+      <p>The skill that drew this page asks for three numbers before it draws. Energy {{energy}}, rhythm {{rhythm}}, motion {{motion}}, each out of three.</p>
+    </div>
+    <div>
+      <p class="big">These three had no hole, so they are not on the page.</p>
+      <ul class="thrown" role="list">{{thrown}}</ul>
+    </div>
+  </div>
+  <p class="acts"><a class="btn" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn line" href="GATE.md">Read what the skill found</a></p>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Questions</h2>
+  <div class="answers">
+    <details open><summary><b>Do I need a server?</b>{{v shut}}{{v answered}}</summary><p>No. A home computer works. Rent a server if you want it awake day and night.</p></details>
+    <details><summary><b>Do I need to code?</b>{{v shut}}{{v answered}}</summary><p>No. You give Claude one link to install it. After that you just talk in Telegram.</p></details>
+    <details><summary><b>Which AI models work?</b>{{v shut}}{{v answered}}</summary><p>Claude, through your own subscription, Pro or higher. Haiku, Sonnet and Opus take different kinds of task.</p></details>
+    <details><summary><b>What computer do I need?</b>{{v shut}}{{v answered}}</summary><p>One with 8&nbsp;GB of memory. 16&nbsp;GB is better.</p></details>
+    <details><summary><b>Can my team use it?</b>{{v shut}}{{v answered}}</summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+    <details><summary><b>Is it really free?</b>{{v shut}}{{v answered}}</summary><p>Yes. You pay for your Claude subscription, and for a server if you rent one.</p></details>
+    <details><summary><b>What does Telegram see?</b>{{v shut}}{{v answered}}</summary><p>What you send in the chat. Your files and memory are stored on your computer, and Claude receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section id="last" aria-labelledby="t-last">
+  <p class="lead">A personal AI assistant in Telegram, on your own computer or server.</p>
+  <div class="closeup">
+    {{svg last}}
+    <a class="yes go" href="https://fractera.ai">{{outline last}}<span>Get Fractera free</span></a>
+    <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

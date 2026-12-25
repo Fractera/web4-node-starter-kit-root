@@ -1,0 +1,261 @@
+{
+  "title": "Antislop — design skill by miqdadbadjuber",
+  "description": "Forty rules that make an AI agent say what every piece of a page serves, and a PASS or FAIL report at the end. It is a filter and brings no look of its own.",
+  "keywords": "antislop, anti-slop, miqdadbadjuber/anti-slop, design skill, AI slop, UI review, delivery gate, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Most design skills give an agent a look. This one gives it a question to ask of everything on the page: what does this serve? Whatever has no answer goes, and the page is not handed over without a written report.",
+      "bid": "m5gaj"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Antislop skill is",
+      "bid": "f5mg0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A filter with forty rules",
+      "bid": "nsq5f"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is a rulebook that an agent reads when it builds or edits an interface, a web page, the words people read there or the comments in code. It stays out of backend and data work. No technique is banned as such. A gradient or a badge may stay if the agent can write down what it is for. If the only answer is that it looks safe, it has to go or be reworked.",
+      "bid": "scchp"
+    },
+    {
+      "kind": "text-p",
+      "text": "Some things have no excuse, though. An invented number, a dead button, weak contrast or a long dash in the text is a FAIL whatever the reason.",
+      "bid": "wmsct"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the skills beside it",
+      "bid": "y0bsf"
+    },
+    {
+      "kind": "text-p",
+      "text": "The drawing skills on this site bring a look of their own. This one is a filter and brings none, so it needs a direction beside it: a `DESIGN.md` file or a clear brief from you. Its closest relative is [Antislop UI](/en/design/antislop-ui-skill) from the same repository. Antislop holds the rules and the final report for everything a person sees or reads, while Antislop UI goes deeper into colour, layout, components and motion and is loaded together with it.",
+      "bid": "sivyw"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "jb0u4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "During the work, or after it",
+      "bid": "bljex"
+    },
+    {
+      "kind": "text-p",
+      "text": "First the agent asks when you want the rules. During means they apply while it draws. After means an audit of something finished: you get a numbered list of findings, you say which numbers to mend, and nothing else is touched.",
+      "bid": "z7lj8"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then it writes one line about what the page is and for whom, and sets three dials from 1 to 3. Energy is how loudly the page greets you, rhythm is how much its sections differ, and motion is how much moves. The numbers have to hold from the first section to the last. A page can also fail for being clean and dull, because the skill says that removing the usual clutter only leaves a void.",
+      "bid": "lvjga"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A report with evidence",
+      "bid": "e4jw2"
+    },
+    {
+      "kind": "text-p",
+      "text": "At the end comes the Delivery Gate, a list of questions answered with PASS or FAIL. A PASS needs proof next to it. For everything that can be pressed the report says what was pressed and what happened. The agent also writes a one-line reason for every major decision, such as the colours or the typeface. By the skill's own rule, a page with a FAIL is not delivered.",
+      "bid": "iszzz"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "vndqg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Someone with a direction and some patience",
+      "bid": "xdxb1"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if you already have a direction, or a finished page, and want it questioned before other people see it. It is the wrong choice if you hope to be given a look. Without a direction the result has to be labelled a draft. It is also slow work: each decision wants its reason and each line of the report wants its evidence.",
+      "bid": "ng7ax"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "xojjv"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the direction, the real words and the real numbers, because made-up ones are refused. Expect a question when your own wish meets a rule. The agent should name the thing, name the rule and ask whether to keep it, then write your answer down. A bold palette or an unusual typeface is your identity, and it does not ask about those. And keep a person at hand who will press the page after the report is done. We learned why, and the story is below.",
+      "bid": "x6pa9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "y578j"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "zw4zf"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "xt73l"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "klkpc"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. This skill brings no look, so write the colours, the mood and the kind of page into the brief.",
+      "bid": "r1fto"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "kxmqe"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The first run and what it changed",
+      "bid": "mqdtx"
+    },
+    {
+      "kind": "text-p",
+      "text": "We used it during the work, with the dials at energy 3, rhythm 3 and motion 1. The page as first drawn got eight FAILs. The words of the last button lay on top of one another. A board covered a line of text, and a piece moved by the visitor covered a button. Our example notes did not say that they were made up. All eight were mended.",
+      "bid": "l6bo8"
+    },
+    {
+      "kind": "text-p",
+      "text": "Three things never got as far as the page, because nobody could say what they were for: a fourth piece on the first board, small labels over the pieces, and arrows on two buttons. You can see them together with the dials in the section \"Open code.\"",
+      "bid": "lic55"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A PASS that was wrong",
+      "bid": "x2pns"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then the report gave a PASS to a page that was broken. Under a real mouse the board on the first screen jumped to the left edge, over the headline, and the button \"Yes\" could not be pressed. The report had counted that button as working, because a script had pressed it and no hand had. A script finds a button wherever it has gone.",
+      "bid": "ayp08"
+    },
+    {
+      "kind": "text-p",
+      "text": "The main agent of our node found this after the report was finished. It also noticed a thin red edge inside the holes that looked like a mistake. We mended both, and now a mouse walks across the page in small steps every time we measure it. The skill does ask for a record of every press. It brings no tool for that, so the proof is only as good as the way you test.",
+      "bid": "hdx57"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What still fails, and what nobody checked",
+      "bid": "tyvse"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two FAILs stay in the last report. The skill dislikes \"Ready in 3 steps.\" as a pattern, but the words of the page belong to our co-founder, and they stay. It also forbids scripts that patch a page, and our showcase adds its band with three buttons to every finished preview with a script. So by the skill's own rule this page should not have been delivered. We hand it over all the same and say so.",
+      "bid": "xkuhk"
+    },
+    {
+      "kind": "text-p",
+      "text": "One danger was outside the rules altogether. A red cross that stood for paying looked like the emblem of the Red Cross, which is protected, so that piece has another shape now. Not checked at all: a real telephone or tablet, Safari, Firefox, a screen reader, and whether a person sees at once that the red piece is a button.",
+      "bid": "zyww6"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "d0su1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "ioez7"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`miqdadbadjuber/anti-slop@antislop`"
+        ],
+        [
+          "Skill folder",
+          "[antislop](https://github.com/miqdadbadjuber/anti-slop/tree/main/skills/antislop), release 4.1.7"
+        ],
+        [
+          "Author",
+          "Miqdad Badjuber"
+        ],
+        [
+          "Licence",
+          "MIT, Copyright (c) 2026 Miqdad Badjuber (antislop)"
+        ],
+        [
+          "GitHub stars",
+          "11,878 on 25 December 2026, for the whole repository of seven skills"
+        ]
+      ],
+      "bid": "blpr6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "x68c6"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/antislop/index.html) opens with a flat board. On it is a finished post, \"Flea market on Saturday at the old harbour.\", and the question \"Post it?\" Three pieces lie in their holes. The fourth is red, says \"Yes\" and hangs above the last hole. Press it and it drops in, turns the same milk colour as the others, and a line says \"It goes out to your channel now.\" \"Undo\" or Escape lifts it out again.",
+      "bid": "ynqpv"
+    },
+    {
+      "kind": "text-p",
+      "text": "The buttons \"One hole left\" and \"One hole right\" lay the piece on another hole, where it stays on top. The arrow keys do the same while the board has the focus or the mouse is over it. The idea of the board came with our task and not from the skill, and the words are the Fractera landing page. In \"Open code.\" the button \"Read what the skill found\" opens the whole report, with the wrong PASS left in it.",
+      "bid": "z8jd3"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Antislop",
+      "page": "/design-live/antislop/index.html",
+      "shot": "/design-live/antislop/desktop.png",
+      "bid": "nep7a"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Antislop skill by Miqdad Badjuber?",
+          "a": "A set of forty rules for an AI agent that builds or edits interfaces, pages and the words on them. The agent has to say what each design choice serves and ends its work with a PASS or FAIL report."
+        },
+        {
+          "q": "Will it make my page beautiful?",
+          "a": "Not by itself. It takes away what has no reason and asks for life in what is left, but colours, type and mood have to come from you, from a DESIGN.md or from another skill."
+        },
+        {
+          "q": "Can I use it on a site that is already finished?",
+          "a": "Yes. Choose the mode called after. It writes a numbered list of findings and changes only the numbers you approve."
+        },
+        {
+          "q": "Can I trust its PASS?",
+          "a": "Read the evidence beside it, then press the page yourself. On our preview a PASS was wrong, because the button had been pressed by a script and not by a hand."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "ua4qp"
+    }
+  ]
+}

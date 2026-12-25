@@ -19,6 +19,16 @@
    "ru": "Показывает десять готовых тем, ждёт вашего выбора и переносит цвета и шрифты выбранной на вашу работу."
   }
  },
+ "antislop": {
+  "tone": [
+   "#d3db8e",
+   "#2b1426"
+  ],
+  "line": {
+   "en": "Asks of every piece of your page what it serves, and lets nothing out without a PASS or FAIL report.",
+   "ru": "Спрашивает у каждого элемента страницы, зачем он нужен, и не выпускает работу без отчёта PASS или FAIL."
+  }
+ },
  "better-colors": {
   "tone": [
    "#ddecf4",

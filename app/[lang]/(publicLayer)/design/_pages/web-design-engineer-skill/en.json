@@ -1,0 +1,245 @@
+{
+  "title": "Web Design Engineer — design skill by conardli",
+  "description": "A way of working for web pages: facts first, five dials, the design in words before code, three stops for your yes, and a critique of its own result.",
+  "keywords": "web-design-engineer, conardli/garden-skills, design skill, design critique, design system, frontend design, AI agent skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Most design skills hand your agent a look. This one hands it a way of working: check the facts, set five dials, write the design down in words, show a rough version, and stop three times to wait for your yes. At the end it scores its own page.",
+      "bid": "cylzu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What this Web Design Engineer skill is",
+      "bid": "ywpoq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A way of working, in one file and some references",
+      "bid": "fwj1r"
+    },
+    {
+      "kind": "text-p",
+      "text": "It comes from the collection `ConardLi/garden-skills`, and we read version 1.3.1. The main file has about 490 lines. Beside it lie eight reference files, and 25 recipes of known styles with an index. Its README says that it distils the design philosophy of the system prompt of Claude Design into an open skill. It is meant for things you see in a browser: pages, dashboards, prototypes, slide decks, animations, charts and redesigns. The result is always HTML, plain or with React.",
+      "bid": "uh5vu"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it differs from the drawing skills",
+      "bid": "g6xkv"
+    },
+    {
+      "kind": "text-p",
+      "text": "A drawing skill brings its own look. This one is a whole way of working with stops: facts, a Design Read with five dials, the design system in words before code, a rough first version, three checkpoints where it waits for a yes, and a critique in five dimensions. Known styles lie beside it as the 25 recipes, and the agent opens only the one it uses.",
+      "bid": "i69pu"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "ngli2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Facts and five dials before any code",
+      "bid": "z8j1m"
+    },
+    {
+      "kind": "text-p",
+      "text": "With a page it starts by checking what it does not know. A named product or version is looked up, not remembered, and you are asked questions only where your brief is empty. Then it writes a short Design Read: what is being made, for whom, in what language of form. Five dials go with it, each from 1 to 10: visual variance, motion, information density, dependence on pictures and fidelity to the brand. If changing a number would not change the plan, the number has no business there.",
+      "bid": "xdg0r"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The system in words, a rough version, three stops",
+      "bid": "ntptj"
+    },
+    {
+      "kind": "text-p",
+      "text": "Next the agent writes down colours, type, spacing, corners, shadows and motion, and stops for your yes. It shows an early version with placeholders and stops again. The third stop comes when a difficult choice turns up while it builds. If your wish is vague, it does not guess: it offers three directions from three different schools, each with a named studio and its reasons.",
+      "bid": "v5mcv"
+    },
+    {
+      "kind": "text-p",
+      "text": "At the end it can judge the page from 0 to 10 in five dimensions: philosophy, hierarchy, craft, functionality and originality. It names what to keep and at most seven things to mend. A real check in a browser happens only if you ask for it by name.",
+      "bid": "p68hk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "cdijl"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A new page, and a person who answers",
+      "bid": "toggf"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if you are starting a page, a dashboard, a prototype or slides, have some idea of the look, and will be there when the agent stops. It is a poor fit for a small mend, where the whole procedure is longer than the work. It is also a poor fit if you want one ready look at once, and it is not made for back ends or command-line tools.",
+      "bid": "imd1w"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "kuir2"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the words and the facts. For a brand the skill insists on the real logo, and it wants real pictures of the product instead of drawn stand-ins. Bring a yes or a no at three moments too. And say it in advance if you do not want a panel called \"Tweaks\" on your page: the skill tells the agent to add one or two settings even when nobody asked.",
+      "bid": "lz16x"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "wrn9u"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "pmaik"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio, opened from the panel's Build and Design page or the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a GitHub link, and you search it in your own words.",
+      "bid": "qx9hb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round and a winner",
+      "bid": "jdg9p"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills, add an optional brief, then generate and compare on a computer and a phone while the live site stays as it is. The element's own agent builds the same test home page for each skill, one at a time, usually in about ten minutes, on your Claude subscription. The studio and its skills are free. The approved winner's colours, fonts and shapes become the element's design. Nobody stands beside the agent during a round, so with this skill the brief has to hold your answers in advance.",
+      "bid": "ybgkk"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "tflsz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Our five numbers and two scores",
+      "bid": "zceiq"
+    },
+    {
+      "kind": "text-p",
+      "text": "We ran it on our own preview page and wrote the system down before the first line of code. Visual variance stood at 9, so the pole on the first screen is wider than the window, and every section cuts it in another place. Motion got a 3: only the pole moves, it rises after a press and leans a little under the mouse. Information density was 5, one thought and one drawing to a section. Dependence on pictures was 2, which meant no photograph at all. Fidelity to the brand was 4: words, mark and links were fixed, the look was free.",
+      "bid": "yrelu"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first drawing scored 7.0 out of 10, with seven things to mend. The worst was that white stripes vanished on the white paper behind them. After the mends the score was 7.8. Read both numbers with care, because the agent that drew the page also judged it. It worked from the code, from measurements and from still pictures, and nobody else gave a score.",
+      "bid": "hltns"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Stops we passed and rules we broke",
+      "bid": "uhalc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The stops hold only if a person is there. In our run the task had fixed the idea and the colours, and that stood for the first yes. At the other two the agent did not stop, because the page was to be looked at when finished. So we cannot tell you how well the waiting works.",
+      "bid": "mo63y"
+    },
+    {
+      "kind": "text-p",
+      "text": "Our page also breaks seven of its rules, and the notes give a reason for each. The skill says \"almost never\" about things drawn in SVG, and everything on our page is drawn that way: flat shapes with straight edges, no faces, made by a script. There is no \"Tweaks\" panel, because a visitor of a landing page has nothing to adjust. We used six colours where it allows four, since the task gave us six.",
+      "bid": "lwdqx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "fq57a"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "drmtb"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`conardli/garden-skills@web-design-engineer`"
+        ],
+        [
+          "Skill folder",
+          "[web-design-engineer](https://github.com/ConardLi/garden-skills/tree/main/skills/web-design-engineer)"
+        ],
+        [
+          "Version",
+          "1.3.1"
+        ],
+        [
+          "Author",
+          "ConardLi"
+        ],
+        [
+          "Licence",
+          "MIT; the LICENSE of the repository names no owner after the year 2026"
+        ],
+        [
+          "GitHub stars",
+          "17,142 on 25 December 2026, for the whole repository"
+        ]
+      ],
+      "bid": "f10z9"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "dzgho"
+    },
+    {
+      "kind": "text-p",
+      "text": "The idea of the [preview](/design-live/web-design-engineer/index.html), a barrier across a road, came with our task and not from the skill, and the words are the Fractera landing page. Behind the pole stands a finished post, and the request says \"The post about your pottery class is ready. Publish it?\" The counterweight of the barrier is the button \"Yes\". Press it and the pole rises and leaves the screen by the top edge, and a line says \"It goes out to your channel now.\" \"Undo\" or Escape lowers the pole again. On a phone the change happens at once, without motion.",
+      "bid": "btv4a"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down, six barriers on one road carry the six jobs. Four are up. The ones for posting and paying are down and wait for you. In the section \"Open code.\" the five dials stand as five poles, nine degrees for each point, and the link \"Read the critique of this page\" leads to the full notes with both scores.",
+      "bid": "m3zfz"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Design Engineer",
+      "page": "/design-live/web-design-engineer/index.html",
+      "shot": "/design-live/web-design-engineer/desktop.png",
+      "bid": "c4o1r"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Web Design Engineer skill by ConardLi?",
+          "a": "A way of working for visual pages: facts, five dials, a design system in words, a rough version, three stops for your yes, and a critique at the end."
+        },
+        {
+          "q": "Does it come with a style of its own?",
+          "a": "No. It has 25 recipes of known styles beside it, and it can offer three directions if you have none in mind."
+        },
+        {
+          "q": "Will it really wait for my answer?",
+          "a": "It is told to stop three times. In our run the task was written in full and the agent went past two of the stops, so we have not tested the waiting."
+        },
+        {
+          "q": "Does it check the page in a browser?",
+          "a": "Only if you ask for that check by name. Otherwise it looks through its own code and design."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "autvn"
+    }
+  ]
+}

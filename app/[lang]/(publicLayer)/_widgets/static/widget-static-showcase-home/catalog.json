@@ -273,6 +273,17 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
+   "id": "conardli/garden-skills@web-design-engineer",
+   "name": "Web Design Engineer",
+   "by": "conardli/garden-skills",
+   "href": "/en/design/web-design-engineer-skill",
+   "ready": true,
+   "preview": "web-design-engineer",
+   "note": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes…",
+   "stars": 13523,
+   "repo": "https://github.com/conardli/garden-skills"
+  },
+  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -333,16 +344,6 @@
    "note": "This skill guides an agent through extracting a structured three-part design profile from reference images, screenshots or URLs: measurable…",
    "stars": 2071,
    "repo": "https://github.com/zanwei/design-dna"
-  },
-  {
-   "id": "conardli/garden-skills@web-design-engineer",
-   "name": "Web Design Engineer",
-   "by": "conardli/garden-skills",
-   "href": "https://design.fractera.ai/en/web-design-engineer-skill",
-   "ready": false,
-   "note": "The skill guides an agent to design and build polished browser-rendered visual artifacts such as landing pages, dashboards, prototypes…",
-   "stars": 13523,
-   "repo": "https://github.com/conardli/garden-skills"
   },
   {
    "id": "google-labs-code/stitch-skills@design-md",

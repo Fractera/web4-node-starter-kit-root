@@ -92,7 +92,9 @@ type Crumb = { label: string; href?: string }
  * части — её `bid`; этого достаточно, чтобы агент открыл ровно тот абзац.
  */
 function PageAddress({ page, file, children }: { page: string; file: string; children: React.ReactNode }) {
-  return <div data-page={page} data-file={file} style={{ display: 'contents' }}>{children}</div>
+  // Directly in <body> it has a box of its own (Roma to the core, 2060, 2026-12-25): the router skips a node without a box and scrolls to its next sibling, the notifications at the end of the page,
+  // so a link opened the page at its bottom. Everywhere else it stays `contents`.
+  return <div data-page={page} data-file={file} className="contents [body>&]:flex [body>&]:min-w-0 [body>&]:flex-[1_0_auto] [body>&]:flex-col">{children}</div>
 }
 
 function dataFile(tree: TreePage, dir: string[], lang: string): string {

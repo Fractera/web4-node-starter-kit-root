@@ -61,23 +61,48 @@ const STARTERS: Record<string, string> = {
 }
 export const startersLine = (lang: string) => STARTERS[lang] ?? STARTERS.en
 
+/** The second button of a first screen, the page's own (Roma to the core, 2372). */
+const SECOND = {
+  parts: { en: "See it part by part", ru: "Смотреть по частям", de: "Teil für Teil ansehen", es: "Ver parte por parte", fr: "Voir partie par partie", it: "Vedi parte per parte", pt: "Ver parte por parte", tr: "Parça parça görün", zh: "逐部分查看" },
+  choose: { en: "Choose a starter", ru: "Выбрать стартер", de: "Starter auswählen", es: "Elegir un starter", fr: "Choisir un starter", it: "Scegli uno starter", pt: "Escolher um starter", tr: "Paket seçin", zh: "选择启动包" },
+  ready: { en: "What is already built", ru: "Что уже готово", de: "Was schon fertig ist", es: "Qué está ya listo", fr: "Ce qui est déjà prêt", it: "Che cosa è già pronto", pt: "O que já está pronto", tr: "Neler hazır", zh: "哪些已经建好" },
+  architecture: { en: "The whole architecture", ru: "Вся архитектура", de: "Die ganze Architektur", es: "Toda la arquitectura", fr: "Toute l’architecture", it: "Tutta l’architettura", pt: "Toda a arquitetura", tr: "Bütün mimari", zh: "完整架构" },
+  building: { en: "All about building", ru: "Всё о строительстве", de: "Alles über die Entwicklung", es: "Todo sobre la construcción", fr: "Tout sur la construction", it: "Tutto sulla costruzione", pt: "Tudo sobre a construção", tr: "Geliştirme hakkında her şey", zh: "关于构建的全部" },
+  code: { en: "Code of this starter", ru: "Код стартера", de: "Code des Starters", es: "Código del starter", fr: "Le code du starter", it: "Codice dello starter", pt: "Código do starter", tr: "Paketin kodu", zh: "启动包代码" },
+  latest: { en: "Read the latest post", ru: "Читать последнюю статью", de: "Neuesten Artikel lesen", es: "Leer el último artículo", fr: "Lire le dernier article", it: "Leggi l’ultimo articolo", pt: "Ler o último artigo", tr: "Son yazıyı okuyun", zh: "阅读最新文章" },
+  posts: { en: "All articles", ru: "Все статьи", de: "Alle Artikel", es: "Todos los artículos", fr: "Tous les articles", it: "Tutti gli articoli", pt: "Todos os artigos", tr: "Bütün yazılar", zh: "全部文章" },
+} satisfies Record<string, Record<string, string>>
+export const secondWord = (key: keyof typeof SECOND, lang: string) => (SECOND[key] as Record<string, string>)[lang] ?? SECOND[key].en
+
+/** «Launch» (Roma to the core, 2354, 2357): the line under the screens about the home computer and the server, and from there to the document that compares the two. */
+const LAUNCH: Record<string, { line: string; place: string }> = {
+  ru: { line: "Семь способов запустить ИИ-агента", place: "Домашний компьютер или сервер: что выбрать" },
+  en: { line: "Seven ways to set up an AI agent", place: "Home computer or server: which to choose" },
+  de: { line: "Sieben Wege, einen KI-Agenten einzurichten", place: "Computer zu Hause oder Server: was passt" },
+  es: { line: "Siete formas de instalar un agente de IA", place: "Ordenador de casa o servidor: qué elegir" },
+  fr: { line: "Sept façons d’installer un agent IA", place: "Ordinateur à la maison ou serveur : que choisir" },
+  it: { line: "Sette modi per installare un agente IA", place: "Computer di casa o server: che cosa scegliere" },
+  pt: { line: "Sete formas de instalar um agente de IA", place: "Computador de casa ou servidor: o que escolher" },
+  tr: { line: "Yapay zekâ ajanı kurmanın yedi yolu", place: "Ev bilgisayarı mı sunucu mu: hangisi" },
+  zh: { line: "部署 AI 智能体的七种方式", place: "家用电脑还是服务器：该选哪个" },
+}
+export const launchLine = (lang: string) => (LAUNCH[lang] ?? LAUNCH.en).line
+export const placeLine = (lang: string) => (LAUNCH[lang] ?? LAUNCH.en).place
+
 export const linkWords = (lang: string): Links => LINKS[lang] ?? LINKS.en
 
 type Card = { name: string; title: string; text: string }
 export type NextCard = OwnPage | "start" | "launch" | "building" | "architecture" | "starters"
 /** The cards in the order of the page; the page itself is left out. */
 export const NEXT_CARDS: readonly NextCard[] = ["launch", "start", "building", "projects", "geochron", "design", "architecture", "starters"]
-/** Launch is written in Russian only until Roma approves its words, so only the Russian pages show its card (Roma to the core, 2354). */
-export const nextCards = (lang: string, current: NextCard) => NEXT_CARDS.filter((x) => x !== current && (x !== "launch" || lang === "ru"))
-/** The line to «Launch» under the screens about the home computer and the server; Russian only for the same reason. */
-export const LAUNCH_LINE = "Семь способов запустить ИИ-агента"
+export const nextCards = (current: NextCard) => NEXT_CARDS.filter((x) => x !== current)
 type Next = { title: string; sub: string; home: string; cards: Record<NextCard, Card> }
 
 const NEXT: Record<"en" | "ru", Next> = {
   en: {
     title: "What to see next", sub: "One system, told from several sides.", home: "Fractera",
     cards: {
-      launch: { name: "Launch", title: "Launch an AI agent: seven ways", text: "On your own computer or server, together with us or ready to use: steps, prices and limits." },
+      launch: { name: "Launch", title: "Set up AI agents for yourself, your family and your team", text: "On your own computer or server, together with us or ready to use: steps, prices and limits." },
       start: { name: "Start", title: "A proactive AI agent in Telegram", text: "What Fractera is and how to get it free." },
       building: { name: "Building", title: "AI agents for websites and apps", text: "What is ready before you begin, how a product is planned and released in versions." },
       projects: { name: "Projects", title: "How the agent runs your projects", text: "One phrase becomes several matters, and each is carried to the end." },
@@ -90,7 +115,7 @@ const NEXT: Record<"en" | "ru", Next> = {
   ru: {
     title: "Что посмотреть дальше", sub: "Одна система с разных сторон.", home: "Fractera",
     cards: {
-      launch: { name: "Запуск", title: "Запуск ИИ-агента: семь способов", text: "На своём компьютере, на сервере, вместе с нами или готовый под ключ: шаги, цены и пределы." },
+      launch: { name: "Запуск", title: "Запуск ИИ-агентов для себя, семьи и команды", text: "На своём компьютере, на сервере, вместе с нами или готовый под ключ: шаги, цены и пределы." },
       start: { name: "Старт", title: "Проактивный ИИ-агент в Telegram", text: "Что такое Fractera и как получить её бесплатно." },
       building: { name: "Строительство", title: "ИИ-агенты для сайтов и приложений", text: "Что готово до начала, как проектируют продукт и выпускают его по версиям." },
       projects: { name: "Проекты", title: "Как агент ведёт ваши проекты", text: "Одна фраза превращается в несколько дел, и каждое доводится до конца." },

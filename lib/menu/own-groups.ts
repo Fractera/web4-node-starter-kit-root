@@ -21,15 +21,15 @@ type Words = {
 }
 
 const WORDS: Record<string, Words> = {
-  en: { start: "Start", home: "Home", building: "Building", projects: "Projects", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Privacy", terms: "Terms", cookies: "Cookies", accessibility: "Accessibility" },
+  en: { start: "Launch", home: "Home", building: "Building", projects: "Projects", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Privacy", terms: "Terms", cookies: "Cookies", accessibility: "Accessibility" },
   ru: { start: "Запуск", home: "Начало", building: "Строительство", projects: "Проекты", geochron: "Геохрон", design: "Дизайн", architecture: "Архитектура", starters: "Стартеры", blog: "Блог", privacy: "Конфиденциальность", terms: "Условия", cookies: "Cookies", accessibility: "Доступность" },
   de: { start: "Start", home: "Startseite", building: "Entwicklung", projects: "Projekte", geochron: "Geochron", design: "Design", architecture: "Architektur", starters: "Starter", blog: "Blog", privacy: "Datenschutz", terms: "Bedingungen", cookies: "Cookies", accessibility: "Barrierefreiheit" },
-  es: { start: "Inicio", home: "Portada", building: "Construcción", projects: "Proyectos", geochron: "Geochron", design: "Diseño", architecture: "Arquitectura", starters: "Starters", blog: "Blog", privacy: "Privacidad", terms: "Términos", cookies: "Cookies", accessibility: "Accesibilidad" },
-  fr: { start: "Départ", home: "Accueil", building: "Construction", projects: "Projets", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Confidentialité", terms: "Conditions", cookies: "Cookies", accessibility: "Accessibilité" },
-  it: { start: "Inizio", home: "Home", building: "Costruzione", projects: "Progetti", geochron: "Geochron", design: "Design", architecture: "Architettura", starters: "Starter", blog: "Blog", privacy: "Privacy", terms: "Termini", cookies: "Cookie", accessibility: "Accessibilità" },
-  pt: { start: "Início", home: "Página inicial", building: "Construção", projects: "Projetos", geochron: "Geochron", design: "Design", architecture: "Arquitetura", starters: "Starters", blog: "Blog", privacy: "Privacidade", terms: "Termos", cookies: "Cookies", accessibility: "Acessibilidade" },
-  tr: { start: "Başla", home: "Ana sayfa", building: "Geliştirme", projects: "Projeler", geochron: "Geochron", design: "Tasarım", architecture: "Mimari", starters: "Başlangıç paketleri", blog: "Blog", privacy: "Gizlilik", terms: "Koşullar", cookies: "Çerezler", accessibility: "Erişilebilirlik" },
-  zh: { start: "开始", home: "首页", building: "构建", projects: "项目", geochron: "Geochron", design: "设计", architecture: "架构", starters: "启动包", blog: "博客", privacy: "隐私", terms: "条款", cookies: "Cookie", accessibility: "无障碍" },
+  es: { start: "Lanzamiento", home: "Portada", building: "Construcción", projects: "Proyectos", geochron: "Geochron", design: "Diseño", architecture: "Arquitectura", starters: "Starters", blog: "Blog", privacy: "Privacidad", terms: "Términos", cookies: "Cookies", accessibility: "Accesibilidad" },
+  fr: { start: "Lancement", home: "Accueil", building: "Construction", projects: "Projets", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Confidentialité", terms: "Conditions", cookies: "Cookies", accessibility: "Accessibilité" },
+  it: { start: "Avvio", home: "Home", building: "Costruzione", projects: "Progetti", geochron: "Geochron", design: "Design", architecture: "Architettura", starters: "Starter", blog: "Blog", privacy: "Privacy", terms: "Termini", cookies: "Cookie", accessibility: "Accessibilità" },
+  pt: { start: "Lançamento", home: "Página inicial", building: "Construção", projects: "Projetos", geochron: "Geochron", design: "Design", architecture: "Arquitetura", starters: "Starters", blog: "Blog", privacy: "Privacidade", terms: "Termos", cookies: "Cookies", accessibility: "Acessibilidade" },
+  tr: { start: "Kurulum", home: "Ana sayfa", building: "Geliştirme", projects: "Projeler", geochron: "Geochron", design: "Tasarım", architecture: "Mimari", starters: "Başlangıç paketleri", blog: "Blog", privacy: "Gizlilik", terms: "Koşullar", cookies: "Çerezler", accessibility: "Erişilebilirlik" },
+  zh: { start: "部署", home: "首页", building: "构建", projects: "项目", geochron: "Geochron", design: "设计", architecture: "架构", starters: "启动包", blog: "博客", privacy: "隐私", terms: "条款", cookies: "Cookie", accessibility: "无障碍" },
 }
 
 /** The font of the header and the footer on the sites: projects.fractera.ai computes the system sans stack for them
@@ -47,8 +47,8 @@ const link = (slug: string, label: string, href: string, order: number): ShellGr
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
-  // «Старт» only opened the home once more; in Russian it is «Запуск» and leads to its own page (Roma to the core, 2179, 2223). The other languages follow when he approves the words.
-  return SITES.map((s, i) => link(s, label[s], s === "start" && lang === "ru" ? launchHref() : siteHref(s, lang), i + 1))
+  // «Start» only opened the home once more; it is «Launch» now and leads to its own page (Roma to the core, 2179, 2356).
+  return SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1))
 }
 
 /** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site. */
@@ -57,5 +57,6 @@ export function ownFooterGroups(lang: string): ShellGroup[] {
   const label = { start: w.home, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   const sites = SITES.map((s, i) => link(s === "start" ? "home" : s, label[s], siteHref(s, lang), i + 1))
   const legal = (["privacy", "terms", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
-  return [...sites, link("blog", w.blog, `/${lang}/blog`, 9), ...legal]
+  const [first, ...rest] = sites
+  return [first, link("launch", w.start, launchHref(lang), 1), ...rest, link("blog", w.blog, `/${lang}/blog`, 9), ...legal]
 }

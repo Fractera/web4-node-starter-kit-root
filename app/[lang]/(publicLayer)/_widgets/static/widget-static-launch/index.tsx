@@ -1,5 +1,5 @@
-// @local — the page «Launch», /ru/launch (Roma to the core, Telegram 2179, 2181, 2183, 2185, 2193, 2198-2285, 2026-12-25): seven ways to launch Fractera, from one's own computer to an introduction in a company.
-// A draft for reading: «страницу в которой будет всё но без медиафайлов, пусть там будут квадраты». Every square says what will stand there. The bands, the type and the buttons are the home's and «Architecture's».
+// @local — the page «Launch», /<lang>/launch (Roma to the core, Telegram 2179, 2181, 2183, 2185, 2193, 2198-2285, 2026-12-25): seven ways to launch Fractera, from one's own computer to an introduction in a company.
+// The bands, the type and the buttons are the home's and the architecture's; every step has the picture Roma drew and a window for its video.
 import "@fontsource-variable/geologica/wght.css"
 import { ArrowDown, ArrowUpRight, Building2, Check, CircleAlert, Clock, Eye, Gift, Globe, Image as ImageIcon, Infinity as NoLimit, ListChecks, Monitor, Package, QrCode, Rocket, Server, Sparkles, UsersRound, type LucideIcon } from "lucide-react"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
@@ -23,13 +23,11 @@ import s from "./launch.module.css"
 
 type Labels = LaunchWords["labels"]
 
-/** The pictures of the steps in their order, by the name of the file (Roma draws them himself, 2246-2274). Without a file a square says what will stand there. */
+/** The pictures of the steps in their order, by the name of the file (Roma drew them himself, 2246-2326). */
 const SHOTS: Record<string, string[]> = { computer: ["claude", "fork", "link", "bot", "start"], server: ["rent", "password", "install"], domain: ["name", "records", "certificates"], person: ["voice", "phone", "agent"], together: ["hour", "screen", "first"], team: ["request", "talk", "plan"] }
 
-function Square({ heading, what, here, big, shot }: { heading: string; what: string; here: string; big?: boolean; shot?: string }) {
-  const src = shot ? (pictures as Record<string, string>)[shot] : undefined
-  if (src) return <div data-block="lc170" data-shot={shot} className={cn(s.shot, big && s.big)}><StaticImage src={src} alt={pictureAlt(heading)} sizes={big ? "(max-width: 68rem) 92vw, 60rem" : shot === "hero" ? "(max-width: 68rem) 92vw, 40vw" : "(max-width: 44rem) 92vw, 17rem"} priority={shot === "hero"} /></div>
-  return <div data-block="lc010" role="img" aria-label={pictureAlt(heading, what)} className={cn(a.picture, s.square, big && s.big)}><span data-block="lc011"><ImageIcon aria-hidden /><small data-block="lc012">{here}: {what}</small></span></div>
+function Square({ heading, big, shot }: { heading: string; big?: boolean; shot: string }) {
+  return <div data-block="lc170" data-shot={shot} className={cn(s.shot, big && s.big)}><StaticImage src={(pictures as Record<string, string>)[shot]} alt={pictureAlt(heading)} sizes={big ? "(max-width: 68rem) 92vw, 60rem" : shot === "hero" ? "(max-width: 68rem) 92vw, 40vw" : "(max-width: 44rem) 92vw, 17rem"} priority={shot === "hero"} /></div>
 }
 
 function Head({ n, L, icon: Icon, t, soon }: { n?: number; L: Labels; icon: LucideIcon; t: { kicker: string; title: string; gold: string; text: string }; soon?: boolean }) {
@@ -50,22 +48,22 @@ export function Links({ items, inside }: { items: string[][]; inside?: boolean }
 }
 
 // Roma, 2235: under every step a button «Video guide» that opens a window in the middle of the screen, with a control for the full width; a drawing of the way through the site will play there, a picture until then.
-function Steps({ id, L, steps, links, telegram = [] }: { id: string; L: Labels; steps: string[][]; links: string[][][]; telegram?: number[] }) {
-  const { guide: g } = launchWords(), ui = appDialogUi("ru")
+function Steps({ id, lang, steps, links, telegram = [] }: { id: string; lang: string; steps: string[][]; links: string[][][]; telegram?: number[] }) {
+  const { guide: g } = launchWords(lang), ui = appDialogUi(lang)
   return (
     <ol data-block="lc030" className={s.steps}>
-      {steps.map(([name, text, what], i) => (
+      {steps.map(([name, text], i) => (
         <li data-block="lc031" key={name}>
-          <Square heading={name} what={what} here={L.here} shot={SHOTS[id][i]} />
+          <Square heading={name} shot={SHOTS[id][i]} />
           <div data-block="lc032">
             <H3 data-block="lc033" className={s.stepName}><span data-block="lc034" aria-hidden>{i + 1}</span>{name}</H3><p data-block="lc035">{text}</p>
             <Links items={links[i]} />
             <div data-block="lc145" className={s.actions}>
-              <StepWindow button={g.button} label={`${g.button}: ${name}`} title={`${g.step} ${i + 1}. ${name}`} description={text} ui={ui} wide={g.wide} narrow={g.narrow} picture={<Square heading={name} what={what} here={L.here} big shot={SHOTS[id][i]} />}>
+              <StepWindow button={g.button} label={`${g.button}: ${name}`} title={`${g.step} ${i + 1}. ${name}`} description={text} ui={ui} wide={g.wide} narrow={g.narrow} picture={<Square heading={name} big shot={SHOTS[id][i]} />}>
                 <p data-block="lc146" className={s.guideNote}>{g.note}</p>
                 <Links items={links[i]} inside />
               </StepWindow>
-              {telegram.includes(i) ? <TelegramHelp /> : null}
+              {telegram.includes(i) ? <TelegramHelp lang={lang} /> : null}
             </div>
           </div>
         </li>
@@ -79,9 +77,9 @@ function Ends({ L, t }: { L: Labels; t: { need?: string; result: string; limit: 
   return <ul data-block="lc040" className={cn(a.rows, s.ends)}>{rows.map(([Icon, name, text]) => text ? <li data-block="lc041" key={name}><Icon aria-hidden /><div data-block="lc042"><H3 data-block="lc043" className={a.rowName}>{name}</H3><p data-block="lc044">{text}</p></div></li> : null)}</ul>
 }
 
-export function Launch() {
-  const w = launchWords(), L = w.labels, way = (id: string, violet: boolean) => ({ id, className: cn(home.sec, violet ? home.bgViolet : home.bgNight, screen.screen) }), inner = cn(home.inner, s.column)
-  const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: w.faq.items.map(([q, text]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text } })) }
+export function Launch({ lang }: { lang: string }) {
+  const w = launchWords(lang), L = w.labels, way = (id: string, violet: boolean) => ({ id, className: cn(home.sec, violet ? home.bgViolet : home.bgNight, screen.screen) }), inner = cn(home.inner, s.column)
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: w.faq.items.map(([q, text]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text } })) }
   const guided = [{ id: "computer", icon: Monitor, t: w.computer, telegram: [3, 4] }, { id: "server", icon: Server, t: w.server }, { id: "domain", icon: Globe, t: w.domain }] as const
   return (
     <div data-block="lc050" className={cn("dark", home.page)}>
@@ -94,19 +92,18 @@ export function Launch() {
             <p data-block="lc057" className={home.sub}>{w.hero.gold}</p>
             <P data-block="lc058" className={cn(screen.body, a.lead)}>{w.hero.lead}</P>
             <P data-block="lc171" className={cn(screen.body, a.lead)}>{w.hero.element}</P>
-            <Buttons lang="ru" get={w.hero.get} code={w.hero.code} />
+            <Buttons lang={lang} get={w.hero.get} code={w.hero.code} to="#computer" second={{ label: w.hero.jump, href: "#compare" }} />
             <ul data-block="lc059" className={home.facts}>{w.hero.facts.map((f) => <li data-block="lc060" key={f}><Check aria-hidden />{f}</li>)}</ul>
-            <a data-block="lc061" href="#compare" className={cn(buttonVariants({ variant: "bare", size: "bare" }), s.jump)}>{w.hero.jump}<ArrowDown aria-hidden /></a>
           </div>
-          <Square heading={w.hero.h1} what={w.hero.picture} here={L.here} shot="hero" />
+          <Square heading={w.hero.h1} shot="hero" />
         </div>
       </section>
       {guided.map(({ id, icon, t, ...more }, i) => (
-        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps id={id} L={L} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} />{id === "computer" ? <MoreLink lang="ru" page="projects" /> : id === "server" ? <PlaceLink /> : null}</div></section>
+        <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps id={id} lang={lang} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} />{id === "computer" ? <MoreLink lang={lang} page="projects" /> : id === "server" ? <PlaceLink lang={lang} /> : null}</div></section>
       ))}
-      <section data-block="lc172" {...way("person", true)}><div data-block="lc173" className={inner}><Head L={L} icon={QrCode} t={w.person} /><Steps id="person" L={L} steps={w.person.steps} links={w.links.person} /><Ends L={L} t={w.person} /></div></section>
-      <section data-block="lc174" {...way("together", false)}><div data-block="lc175" className={inner}><Head n={4} L={L} icon={UsersRound} t={w.together} soon /><Steps id="together" L={L} steps={w.together.steps} links={w.links.together} /><Ends L={L} t={w.together} /></div></section>
-      <section data-block="lc064" {...way("ready", true)}><div data-block="lc065" className={inner}><Head n={5} L={L} icon={Package} t={w.ready} soon /><Ends L={L} t={w.ready} /><Prices /></div></section>
+      <section data-block="lc172" {...way("person", true)}><div data-block="lc173" className={inner}><Head L={L} icon={QrCode} t={w.person} /><Steps id="person" lang={lang} steps={w.person.steps} links={w.links.person} /><Ends L={L} t={w.person} /></div></section>
+      <section data-block="lc174" {...way("together", false)}><div data-block="lc175" className={inner}><Head n={4} L={L} icon={UsersRound} t={w.together} soon /><Steps id="together" lang={lang} steps={w.together.steps} links={w.links.together} /><Ends L={L} t={w.together} /></div></section>
+      <section data-block="lc064" {...way("ready", true)}><div data-block="lc065" className={inner}><Head n={5} L={L} icon={Package} t={w.ready} soon /><Ends L={L} t={w.ready} /><Prices lang={lang} /></div></section>
       <section data-block="lc066" {...way("all", false)}>
         <div data-block="lc067" className={inner}>
           <Head n={6} L={L} icon={Sparkles} t={w.all} soon />
@@ -116,11 +113,11 @@ export function Launch() {
           <H3 data-block="lc072" className={screen.h4}>{w.all.modelTitle}</H3>
           <P data-block="lc073" className={cn(screen.body, s.wide)}>{w.all.model}</P>
           <Ends L={L} t={w.all} />
-          <div data-block="lc176"><StartersLink lang="ru" /></div>
+          <div data-block="lc176"><StartersLink lang={lang} /></div>
           <a data-block="lc074" href="#prices" className={cn(buttonVariants({ variant: "bare", size: "bare" }), s.jump)}>{w.prices.title}<ArrowDown aria-hidden className={s.up} /></a>
         </div>
       </section>
-      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" L={L} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /><BuildingLink lang="ru" /></div></section>
+      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" lang={lang} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /><BuildingLink lang={lang} /></div></section>
       <section data-block="lc080" {...way("compare", false)}>
         <div data-block="lc081" className={inner}>
           <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>
@@ -139,7 +136,7 @@ export function Launch() {
         </div>
       </section>
       <section data-block="lc098" id="get" className={cn(home.sec, home.bgHero, home.final, home.center)}>
-        <div data-block="lc099" className={cn(home.inner, home.narrow)}><H2 data-block="lc100" className={home.finalH}>{w.final.title}</H2><P data-block="lc140" className={cn(screen.body, a.finalText)}>{w.final.text}</P><div data-block="lc141" className={a.finalBtns}><Buttons lang="ru" get={w.final.get} code={w.final.code} /></div></div>
+        <div data-block="lc099" className={cn(home.inner, home.narrow)}><H2 data-block="lc100" className={home.finalH}>{w.final.title}</H2><P data-block="lc140" className={cn(screen.body, a.finalText)}>{w.final.text}</P><div data-block="lc141" className={a.finalBtns}><Buttons lang={lang} get={w.final.get} code={w.final.code} to="#computer" /></div></div>
       </section>
     </div>
   )

@@ -29,6 +29,7 @@ import siteEn from "./site-en.webp"
 import siteRu from "./site-ru.webp"
 import { buildWords, type BuildWords } from "./words"
 import s from "./building.module.css"
+import { secondWord } from "../widget-static-next-pages/words"
 
 export const BUILD_BRANCH = ["(publicLayer)", BUILDING]
 
@@ -54,7 +55,7 @@ function First({ lang, w }: { lang: string; w: BuildWords["hero"] }) {
           <H1 data-block="bd016" className={cn(home.h1, a.h1)}><Whole text={w.h1} /></H1>
           <p data-block="bd017" className={home.sub}>{w.gold}</p>
           <P data-block="bd018" className={cn(screen.body, a.lead)}>{w.lead}</P>
-          <Buttons lang={lang} get={w.get} code={w.code} />
+          <Buttons lang={lang} get={w.get} code={w.code} second={{ label: secondWord("ready", lang), href: `#${PARTS[0].id}` }} />
           <ul data-block="bd019" className={home.facts}>{w.facts.map((f) => <li data-block="bd020" key={f}><Check aria-hidden />{f}</li>)}</ul>
         </div>
         <div data-block="bd021" className={s.phones}>

@@ -24,6 +24,8 @@ import { AnatomyScene, ForkScene, PlanScene, ReviewScene, RoutingScene } from ".
 import { Copy, Recipe, Screen, type Side } from "./screen-parts"
 import { GeochronScreen } from "./geochron-screen"
 import s from "./landing.module.css"
+import { LaunchButton } from "../widget-static-fractera-home/launch-button"
+import { startWord } from "../widget-static-next-pages/start-actions"
 
 // The landing «what Fractera projects are». Roma (Telegram 1656, 2026-12-16): «ровно точно такой же решение … говорить пользователю о том что
 // такое проекты Fractera». One long scroll = one Tuesday around ONE example; a real phone stands where a real screen exists, the other
@@ -92,7 +94,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           <p data-block="fp146" className={s.sub}>{w.hero.sub}</p>
           <P data-block="fp147" className={s.lead}>{w.hero.lead}</P>
           <div data-block="fp148" className={s.buttons}>
-            <Link data-block="fp149" href="#routing" className={cn(btn, s.heroBtn, s.heroPrimary)}>{w.hero.primary}<svg aria-hidden viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></Link>
+            <LaunchButton lang={lang} label={startWord(lang)} look={cn(s.heroBtn, s.heroPrimary)} />
             <Link data-block="fp150" href="#compare" className={cn(btn, s.heroBtn, s.heroGhost)}>{w.hero.second}</Link>
             <a data-block="fp151" href={REPO} aria-label={w.hero.source} title={w.hero.source} className={cn(btn, s.heroBtn, s.heroGhost, s.heroGit)}><Github aria-hidden /><span data-block="fp152" className={s.heroGitText}>{w.hero.source}</span></a>
           </div>
@@ -223,7 +225,7 @@ export function FracteraProjects({ lang }: { lang: string }) {
           <H2 data-block="fp361" className={s.h3}>{w.end.title}</H2>
           <P data-block="fp362" className={s.body}>{w.end.text}</P>
           <div data-block="fp363" className={s.buttons}>
-            <Link data-block="fp364" href={`/${lang}#get`} className={cn(btn, s.btn, s.btnPrimary)}>{w.end.cta}</Link>
+            <LaunchButton lang={lang} label={w.end.cta} look={cn(s.btn, s.btnPrimary)} />
           </div>
           <p data-block="fp365" className={s.small}>{w.end.hint}</p>
           <p data-block="fp366" className={s.waysLead}>{w.end.lead}</p>

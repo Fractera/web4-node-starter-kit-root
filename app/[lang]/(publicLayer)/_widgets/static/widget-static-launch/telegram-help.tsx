@@ -10,10 +10,10 @@ import s from "./launch.module.css"
 
 const out = { target: "_blank", rel: "noopener noreferrer" }
 
-export function TelegramHelp() {
-  const { telegram: t } = launchWords()
+export function TelegramHelp({ lang }: { lang: string }) {
+  const { telegram: t } = launchWords(lang)
   return (
-    <StepWindow button={t.button} label={`${t.button} ${t.title}`} title={t.title} description={t.text} ui={appDialogUi("ru")}>
+    <StepWindow button={t.button} label={`${t.button} ${t.title}`} title={t.title} description={t.text} ui={appDialogUi(lang)}>
       <div data-block="lc150" className={s.help}>
         <div data-block="lc151">
           <H3 data-block="lc152" className={s.helpName}>{t.phone}</H3>

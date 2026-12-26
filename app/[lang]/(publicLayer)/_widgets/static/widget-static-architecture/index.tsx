@@ -4,8 +4,7 @@
 import { pictureAlt } from "@/lib/picture-alt"
 import "@fontsource-variable/geologica/wght.css"
 import Link from "next/link"
-import { ArrowRight, Check, CircleAlert, Github, Image as ImageIcon, PackageOpen, ScanSearch, Waypoints } from "lucide-react"
-import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
+import { ArrowDown, ArrowRight, Check, CircleAlert, Github, Image as ImageIcon, PackageOpen, ScanSearch, Waypoints } from "lucide-react"
 import { StaticImage } from "@/components/media/static-image.server"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
@@ -16,11 +15,12 @@ import { BoardFilm, mainNames } from "../widget-static-fractera-home/architectur
 import film from "../widget-static-fractera-home/architecture/hero.module.css"
 import root from "../widget-static-fractera-home/architecture/landing.module.css"
 import { NO_PICTURE } from "../widget-static-fractera-home/back"
-import { GetFractera } from "../widget-static-fractera-home/get-fractera.client"
+import { LaunchButton } from "../widget-static-fractera-home/launch-button"
 import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
-import { homeWords, installWords } from "../widget-static-fractera-home/words"
+import { homeWords } from "../widget-static-fractera-home/words"
+import { secondWord } from "../widget-static-next-pages/words"
 import { LaunchLink, MoreLink } from "../widget-static-next-pages/more-link"
 import { PARTS, placeLabel, REPO, type Place } from "./parts"
 import pictures from "./pictures.json"
@@ -40,18 +40,20 @@ function Places({ lang, list }: { lang: string; list: Place[] }) {
   )
 }
 
-export function Buttons({ lang, get, code }: { lang: string; get: string; code: string }) {
+/** The standard of the first screen (Roma to the core, 2372): the red «Launch», the button of the page itself, the repository of Fractera as its mark. `to` — where the red one leads when not to «Launch». */
+export function Buttons({ lang, get, code, to, second }: { lang: string; get: string; code: string; to?: string; second?: { label: string; href: string } }) {
   const bare = buttonVariants({ variant: "bare", size: "bare" })
   return (
-    <div data-block="ar014" className={home.btns}>
-      <GetFractera label={get} words={installWords(lang)} ui={appDialogUi(lang)} />
-      <a data-block="ar015" href={REPO} target="_blank" rel="noopener noreferrer" className={cn(bare, home.btn, home.btnG)}><Github aria-hidden />{code}</a>
+    <div data-block="ar014" className={cn(home.btns, second && home.three)}>
+      <LaunchButton lang={lang} label={get} to={to} />
+      {second ? <a data-block="ar016b" href={second.href} className={cn(bare, home.btn, home.btnG)}>{second.label}<ArrowDown aria-hidden /></a> : null}
+      <a data-block="ar015" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={code} className={cn(bare, home.btn, home.btnG, second && home.btnGit)}><Github aria-hidden />{second ? <span className={home.btnGitText}>{code}</span> : code}</a>
     </div>
   )
 }
 
 /** The first screen: the words on the left, the film of the motherboard and the laptop on the right (Roma, Telegram 1780). The page «Starters» opens with it too (1977). */
-export function First({ lang, w }: { lang: string; w: ArchWords["hero"] }) {
+export function First({ lang, w, second }: { lang: string; w: ArchWords["hero"]; second: { label: string; href: string } }) {
   const board = homeWords(lang).architecture.board
   return (
     <div data-block="ar010" className={cn(root.root, "dark")}>
@@ -72,7 +74,7 @@ export function First({ lang, w }: { lang: string; w: ArchWords["hero"] }) {
             <H1 data-block="ar020" className={cn(home.h1, s.h1)}><Whole text={w.h1} /></H1>
             <p data-block="ar021" className={home.sub}>{w.gold}</p>
             <P data-block="ar022" className={cn(screen.body, s.lead)}>{w.lead}</P>
-            <Buttons lang={lang} get={w.get} code={w.code} />
+            <Buttons lang={lang} get={w.get} code={w.code} second={second} />
             <ul data-block="ar023" className={home.facts}>{w.facts.map((f) => <li data-block="ar024" key={f}><Check aria-hidden />{f}</li>)}</ul>
             <p data-block="ar025" className={film.caption}>{w.note}</p>
           </div>
@@ -125,7 +127,7 @@ export function Architecture({ lang }: { lang: string }) {
   return (
     <div data-block="ar001" className={cn("dark", home.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
-      <First lang={lang} w={w.hero} />
+      <First lang={lang} w={w.hero} second={{ label: secondWord("parts", lang), href: `#${PARTS[0].id}` }} />
       {PARTS.map((p, i) => <Part key={p.id} lang={lang} w={w} at={i} />)}
       <Lines id="limits" w={w.limits} band={home.bgNight} />
       <Lines id="faq" w={w.faq} band={home.bgViolet} />

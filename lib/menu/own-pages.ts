@@ -23,6 +23,6 @@ export const docLang = (lang: string) => (SKILL_PAGE_LANGS.includes(lang) ? lang
 /** The router of the starters and their twelve pages (Roma to the core, 1977, 1987; in nine languages since 2004, 2005, 2026-12-24). */
 export const STARTER_LANGS = WRITTEN
 export const startersHref = (lang: string) => `/${ownPageLang(lang)}/starters`
-/** The page «Launch» (Roma to the core, Telegram 2179, 2223, 2026-12-25): Russian only while he reads the draft; next.config.ts leads the other languages to it. */
+/** The page «Launch» (Roma to the core, Telegram 2179, 2223, 2026-12-25): nine languages since 2356. Every start button of the site leads here (2357, 2362). */
 export const LAUNCH = "launch"
-export const launchHref = () => `/ru/${LAUNCH}`
+export const launchHref = (lang: string) => `/${ownPageLang(lang)}/${LAUNCH}`

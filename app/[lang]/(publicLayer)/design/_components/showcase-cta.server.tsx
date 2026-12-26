@@ -2,7 +2,9 @@
 import { ArrowRight, Palette } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { H2, P } from '@/components/ui/typography'
+import { launchHref } from '@/lib/menu/own-pages'
 import { cn } from '@/lib/utils'
+import { startWord } from '../../_widgets/static/widget-static-next-pages/start-actions'
 import { ctaWords, type CtaWords } from '../../_widgets/static/widget-static-showcase-home/cta'
 
 // The look is the core's drawing (SPEC.md, «The look»): the home's red button, two quiet ones, a dark card with two glows. Its colours are
@@ -26,7 +28,7 @@ function GithubMark() {
 }
 
 /** The three buttons. `place` decides the phone layout: top — red full width, then «how» beside a 56 px GitHub square; end — all three full width, GitHub with its label. */
-function Group({ w, place }: { w: CtaWords; place: 'top' | 'end' }) {
+function Group({ lang, w, place }: { lang: string; w: CtaWords; place: 'top' | 'end' }) {
   const quiet = place === 'top' ? QUIET_PAGE : QUIET_CARD
   const btn = (look: string) => cn(buttonVariants({ variant: 'bare', size: 'bare' }), BASE, look)
   return (
@@ -37,12 +39,10 @@ function Group({ w, place }: { w: CtaWords; place: 'top' | 'end' }) {
         place === 'top' ? 'max-[44rem]:grid max-[44rem]:grid-cols-[1fr_56px] max-[44rem]:gap-2.5' : 'max-[44rem]:flex-col max-[44rem]:gap-2.5',
       )}
       data-block={place === 'top' ? 'q3c00' : 'q3c01'}>
-      <a href={w.chooseHref} className={cn(btn(RED), 'max-[44rem]:w-full', place === 'top' && 'max-[44rem]:col-span-full')}>
+      <a href={launchHref(lang)} data-launch className={cn(btn(RED), 'max-[44rem]:w-full', place === 'top' && 'max-[44rem]:col-span-full')}>{startWord(lang)}</a>
+      <a href={w.chooseHref} className={cn(btn(quiet), 'max-[44rem]:w-full')}>
         {w.choose}
         <ArrowRight aria-hidden strokeWidth={2.4} />
-      </a>
-      <a href={w.howHref} className={cn(btn(quiet), 'max-[44rem]:w-full')}>
-        {w.how}
       </a>
       <a
         href={w.repoHref}
@@ -60,7 +60,7 @@ function Group({ w, place }: { w: CtaWords; place: 'top' | 'end' }) {
 
 /** Under the author line of a skill page, above the header's divider. */
 export function ShowcaseCtaTop({ lang }: { lang: string }) {
-  return <div className="mt-2" data-block="q3c02"><Group w={ctaWords(lang)} place="top" /></div>
+  return <div className="mt-2" data-block="q3c02"><Group lang={lang} w={ctaWords(lang)} place="top" /></div>
 }
 
 /** The end card, before the back link: kicker, the question, the home's lead, the three buttons. */
@@ -79,7 +79,7 @@ export function ShowcaseCtaEnd({ lang }: { lang: string }) {
       </div>
       <H2 className="mt-[18px] mb-2.5 text-[clamp(1.75rem,3.2vw,2.5rem)] md:text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] font-bold tracking-[-0.01em] text-white">{w.ask}</H2>
       <P className="mt-0 mb-[22px] max-w-[40rem] text-[1.0625rem] md:text-[1.0625rem] leading-[1.6] text-[#cbd5e1]">{w.lead}</P>
-      <Group w={w} place="end" />
+      <Group lang={lang} w={w} place="end" />
     </aside>
   )
 }

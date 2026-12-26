@@ -16,6 +16,7 @@ import { Chip, ChipDefs } from "./chip"
 import { GIT, PARTS, partHref, type Part } from "./parts"
 import { hubWords, quoted, type StartersHubWords } from "./words"
 import s from "./starters.module.css"
+import { secondWord } from "../widget-static-next-pages/words"
 
 function Why({ w }: { w: StartersHubWords }) {
   return (
@@ -73,7 +74,7 @@ export function StartersHub({ lang, store }: { lang: string; store?: ReactNode }
     <div data-block="su001" className={cn("dark", home.page, s.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
       <ChipDefs />
-      <First lang={lang} w={w.hero} />
+      <First lang={lang} w={w.hero} second={{ label: secondWord("choose", lang), href: "#starters-list" }} />
       <Why w={w} />
       {PARTS.map((p, i) => <Starter key={p.id} lang={lang} w={w} p={p} n={i + 1} />)}
       {store ? (

@@ -3,14 +3,13 @@
 // comparison is Projects' honest comparison with Claude Duet (Roma, Telegram 1175), in place of the old table.
 import { Equal, Minus, Plus, Scale } from "lucide-react"
 import { Faq } from "@/components/sections/section-faq"
-import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { H2, H3, P } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { Duo } from "./duo"
 import { GoldLine } from "./gold-line"
-import { GetFractera } from "./get-fractera.client"
+import { LaunchButton } from "./launch-button"
 import { Whole } from "./whole"
-import { installWords, type HomeWords } from "./words"
+import type { HomeWords } from "./words"
 import { MoreLink } from "../widget-static-next-pages/more-link"
 import c from "./compare.module.css"
 import s from "./home.module.css"
@@ -103,7 +102,7 @@ export function Final({ lang, w }: { lang: string; w: HomeWords }) {
         <H2 data-block="hm902" className={s.finalH}><Whole text={w.final.title} /></H2>
         <GoldLine text={w.final.sub} />
         <div data-block="hm903" className={cn(s.btns, s.btnsCenter)}>
-          <GetFractera label={w.final.get} words={installWords(lang)} ui={appDialogUi(lang)} />
+          <LaunchButton lang={lang} label={w.final.get} />
         </div>
       </div>
     </section>

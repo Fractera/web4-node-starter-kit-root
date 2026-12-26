@@ -85,7 +85,7 @@ core's main agent through this repository while root's Claude account was at its
 - `duo.tsx`, `duo.module.css`, `real-phone.tsx`, `real-phone.module.css` — the picture slot: Geochron's two phones of its section
   «Сегодня · План и Дела» (Fractera/fractera-geochron 3d7d24c, 1:1), its screenshots in `public/home/duo/<plan|deeds>-<en|ru>.webp`.
   Roma replaces the picture of each section with his own: one `<Duo />` element per section.
-- `get-fractera.client.tsx` — the one island: the button opens the install window of the former first screen (AppDialog, the steps of
+- `launch-button.tsx` — the red button of the site: it leads to the page «Launch», `/<lang>/launch` (Roma to the core, 2357, 2362); on that page itself, down to the first way.
   `hello.cta`, the GitHub link). Never a link to a Telegram channel or group.
 - The alt of every picture: `pictureAlt(heading, what?)` of `lib/picture-alt.ts`, «Fractera | the heading of its section» (Roma, 1925); the part that draws a picture takes `heading` from the variable its H2 is drawn from. The old
   descriptions (`altPlan`, `altCore`, `clientsFilm.alt` …) stay in the words as notes of what is drawn; no picture reads them.

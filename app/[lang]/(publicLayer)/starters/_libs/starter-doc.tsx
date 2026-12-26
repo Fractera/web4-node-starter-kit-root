@@ -11,6 +11,7 @@ import { Chip, ChipDefs } from '../../_widgets/static/widget-static-starters/chi
 import { GIT, HUB_BRANCH, PARTS, REPO } from '../../_widgets/static/widget-static-starters/parts'
 import chip from '../../_widgets/static/widget-static-starters/starters.module.css'
 import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
+import { secondWord } from '../../_widgets/static/widget-static-next-pages/words'
 import { hubWords } from '../../_widgets/static/widget-static-starters/words'
 import paper from '../../ai-workspace-architect/_components/document.module.css'
 import s from '../_components/starter-doc.module.css'
@@ -43,7 +44,7 @@ function build(page: TreePage) {
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
     meta: { subPath, ogImage: snippetPath(subPath), sourceCode: { id: `Fractera/${name}`, codeRepository: repo, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } },
-    slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={repo} />, beforeBack: <StartActions lang={lang} repo={repo} foot /> }),
+    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={{ label: secondWord('code', lang), href: repo }} />, beforeBack: <StartActions lang={lang} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     hero: (lang) => <Cover slug={page.slug} lang={lang} title={wordsIn(page, lang).title} />,
     chrome: (lang, c) => ({

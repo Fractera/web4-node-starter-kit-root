@@ -13,6 +13,8 @@ import { cn } from '@/lib/utils'
 import { priceText, type Starter } from '@/lib/starters/store'
 import type { ListView, StarterView } from '../_libs/resolve'
 import { fill, startersWords } from '../_libs/words'
+import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
+import { secondWord } from '../../_widgets/static/widget-static-next-pages/words'
 import { StarterCover } from './starter-cover'
 
 const day = (iso: string, lang: string) =>
@@ -87,6 +89,7 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
           title={view.page > 1 ? `${title} — ${fill(w.page, { n: view.page })}` : title}
           subtitle={view.section?.description || (view.section ? fill(w.sectionDescription, { section: view.section.title }) : w.description)}
         />
+        <div data-block="stl13" className="mt-6"><StartActions lang={lang} second={{ label: secondWord('choose', lang), href: href(lang, '/starters') }} /></div>
       </div>
       {view.starters.length === 0 ? (
         <P data-block="stl05" className="text-muted-foreground">{w.empty}</P>
@@ -108,6 +111,7 @@ export function StartersList({ view, lang }: { view: ListView; lang: string }) {
           </PaginationContent>
         </Pagination>
       ) : null}
+      <StartActions lang={lang} foot />
     </PageShell>
   )
 }
@@ -140,7 +144,7 @@ function AuthorPage({ s, lang, framed }: { s: Starter; lang: string; framed: boo
           <P data-block="stp24" className="text-muted-foreground">{w.noFrame}</P>
         </div>
       )}
-      <div data-app-column data-block="stp25" className="px-6 py-6">{link}</div>
+      <div data-app-column data-block="stp25" className="px-6 py-6">{link}<StartActions lang={lang} foot /></div>
     </section>
   )
 }
@@ -162,6 +166,7 @@ export function StarterPage({ view, lang, framed }: { view: StarterView; lang: s
           subtitle={s.summary}
           metaItems={[<span key="p" className="tabular-nums">{w.price}: {priceText(s.price, w.free)}</span>, ...(s.author ? [<span key="a">{s.author}</span>] : [])]}
         />
+        <div data-block="stp02" className="mt-6"><StartActions lang={lang} second={{ label: secondWord('choose', lang), href: href(lang, '/starters') }} /></div>
       </div>
     </PageShell>
   )

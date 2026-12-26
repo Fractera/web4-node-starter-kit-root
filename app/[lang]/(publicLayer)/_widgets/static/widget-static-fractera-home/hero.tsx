@@ -4,15 +4,14 @@
 // (hero-phones.tsx). A finished screen without JavaScript; the film plays on a computer. The second button is Projects' own «Compare with
 // Claude Duet», down to the comparison (Roma, Telegram 1176). Behind it, quiet, his rockets (to the core, 1662, 1665).
 import { ArrowDown, Check, Github, Send } from "lucide-react"
-import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
 import { H1 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
 import { Back } from "./back"
 import { HeroPhones } from "./hero-phones"
-import { GetFractera } from "./get-fractera.client"
+import { LaunchButton } from "./launch-button"
 import { Whole } from "./whole"
-import { installWords, type HomeWords } from "./words"
+import type { HomeWords } from "./words"
 import s from "./home.module.css"
 
 const REPO = "https://github.com/Fractera/web4-node-starter-kit"
@@ -32,7 +31,7 @@ export function Hero({ lang, w }: { lang: string; w: HomeWords }) {
           <H1 data-block="hm016" className={s.h1}><Whole text={H.title} /></H1>
           <p data-block="hm017" className={s.sub}>{H.lead}</p>
           <div data-block="hm018" className={s.btns}>
-            <GetFractera label={H.get} words={installWords(lang)} ui={appDialogUi(lang)} />
+            <LaunchButton lang={lang} label={H.get} />
             <a data-block="hm019" href="#comparison" className={cn(bare, s.btn, s.btnG)}>{H.compare}<ArrowDown aria-hidden /></a>
             <a data-block="hm022" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={H.github} className={cn(bare, s.btn, s.btnG, s.btnGit)}><Github aria-hidden /><span className={s.btnGitText}>{H.github}</span></a>
           </div>

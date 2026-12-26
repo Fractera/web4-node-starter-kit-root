@@ -1,0 +1,463 @@
+{
+ "hero": {
+  "brand": "Lanzamiento",
+  "h1": "Instalar agentes de IA para ti, tu familia y tu equipo",
+  "gold": "Siete formas: desde tu ordenador hasta la implantación llave en mano.",
+  "lead": "Fractera es la misma en las siete formas: tus agentes, tus proyectos y tu memoria, todo dirigido desde Telegram. Solo cambia dónde vive y cuánto haces tú. La primera forma es gratis, y por ella se empieza.",
+  "facts": [
+   "Tu propio ordenador: 15–25 minutos",
+   "Tu propio servidor: funciona día y noche",
+   "Llave en mano: preparamos el servidor"
+  ],
+  "get": "Instalar Fractera",
+  "code": "Código en GitHub",
+  "jump": "Comparar todas las formas",
+  "element": "Más abajo aparece a menudo la palabra «elemento». Es un pequeño servicio aparte con su propio agente: un sitio web, una tienda o un diario de entrenamiento. En un servidor caben hasta 980, aunque en la práctica el límite lo pone la memoria."
+ },
+ "labels": {
+  "way": "Forma",
+  "need": "Qué necesitas",
+  "result": "Qué verás al final",
+  "limit": "Dónde está el límite",
+  "soon": "Pronto"
+ },
+ "computer": {
+  "kicker": "En tu propio ordenador",
+  "title": "Cómo instalar un agente de IA en tu ordenador",
+  "gold": "La forma principal. Gratis y con un solo enlace.",
+  "text": "Haces tu propia copia de Fractera en GitHub y le das el enlace a Claude. Él lo instala todo, y a partir de ahí ya hablas con tu propio bot en Telegram.",
+  "steps": [
+   [
+    "Instala Claude para el ordenador",
+    "Descárgalo de claude.com/download, entra con tu plan Pro o superior y abre la pestaña Code."
+   ],
+   [
+    "Haz tu propia copia de Fractera",
+    "Crea una cuenta en GitHub si aún no la tienes y pulsa Fork en el repositorio de Fractera. La copia es tuya."
+   ],
+   [
+    "Dale el enlace al agente",
+    "Copia la dirección de tu copia con el botón verde Code y pégala en Claude. Pídele: «Instala Fractera en este ordenador»."
+   ],
+   [
+    "Crea tu propio bot",
+    "En unos segundos, tres minutos como mucho, se abre en el navegador la ventana de instalación. En Telegram abre BotFather, crea un bot y pega su token en esa ventana."
+   ],
+   [
+    "Pulsa «Iniciar» en tu bot",
+    "Confirma la instalación. El bot cuenta cada paso y, cuando todo está listo, abres el panel directamente en Telegram."
+   ]
+  ],
+  "need": "Un ordenador con macOS, Windows o Linux, un plan Claude Pro o superior y cuentas en GitHub y Telegram. De memoria, mejor 8 GB o más.",
+  "result": "Un agente que funciona en tu Telegram. Suele tardar 15–25 minutos, unos 30 en un ordenador con 8 GB de memoria.",
+  "limit": "El agente trabaja mientras el ordenador está encendido. Su dirección en internet es temporal y será permanente con un dominio propio."
+ },
+ "server": {
+  "kicker": "En tu propio servidor",
+  "title": "Un agente de IA en tu servidor trabaja día y noche",
+  "gold": "Puedes apagar el ordenador, el agente sigue.",
+  "text": "Instala primero Fractera en un ordenador: desde su panel se lanza el servidor. Después alquila un servidor a cualquier proveedor e introduce su dirección y su contraseña. El propio nodo instala el programa en el servidor.",
+  "steps": [
+   [
+    "Alquila un servidor",
+    "Sirve Ubuntu, desde 8 GB de memoria y 4 núcleos. Mostraremos toda la compra con Contabo como ejemplo. El enlace es de afiliado: el proveedor nos paga por la recomendación."
+   ],
+   [
+    "Introduce la dirección y la contraseña",
+    "Abre en el panel la página para lanzar un servidor dedicado. La dirección llega en el correo del proveedor; la contraseña la pones al hacer el pedido o viene en ese mismo correo. El acceso dura como mucho un día, y el nodo no guarda la contraseña."
+   ],
+   [
+    "Espera a que termine la instalación",
+    "El nodo comprueba el servidor, instala el programa y conecta el bot. En nuestra medición tardó 41 minutos."
+   ]
+  ],
+  "need": "Fractera en un ordenador, un servidor alquilado y un plan Claude Pro o superior.",
+  "result": "Una segunda Fractera independiente en el servidor. La del ordenador sigue como estaba, y desde ella puedes lanzar el siguiente servidor.",
+  "limit": "El alquiler del servidor lo pagas tú al proveedor. Las actualizaciones y las copias de seguridad también corren de tu cuenta."
+ },
+ "domain": {
+  "kicker": "Tu propio dominio",
+  "title": "Conectar un dominio al servidor: compra y registros",
+  "gold": "Dirección permanente, acceso con contraseña y certificados.",
+  "text": "El dominio sirve para que la dirección no cambie y el sitio se abra con una conexión segura. Compras un nombre y lo diriges a tu servidor con dos registros.",
+  "steps": [
+   [
+    "Compra un nombre",
+    "En cualquier registrador. El nombre se paga una vez al año y el precio depende de la terminación."
+   ],
+   [
+    "Añade dos registros",
+    "Los dos son de tipo A y llevan a la dirección del servidor: uno con el nombre @ y el otro con un asterisco. El nodo muestra en pantalla los valores exactos, solo tienes que copiarlos."
+   ],
+   [
+    "Comprueba y activa",
+    "El nodo comprueba los registros y emite certificados gratuitos. Después funcionan el acceso y una dirección propia para cada uno de tus servicios."
+   ]
+  ],
+  "need": "Un servidor en marcha y acceso a tu cuenta del registrador.",
+  "result": "Tu sitio y tus servicios con tu propio nombre y el candado en la barra de direcciones.",
+  "limit": "Los registros nuevos no se extienden al momento por internet: a veces tardan minutos y a veces varias horas."
+ },
+ "person": {
+  "kicker": "Añadir a una persona",
+  "title": "Cómo dar acceso al agente de IA a tu familia y tu equipo",
+  "gold": "Un código QR, y cada persona tiene su agente.",
+  "text": "En tu servidor puede trabajar algo más que tu agente. Cada persona invitada recibe un elemento aparte y su propio bot en Telegram, y no necesita ordenador: todo se hace desde el teléfono.",
+  "steps": [
+   [
+    "Pídelo con la voz",
+    "Dile a tu agente: «Haz un agente para Marina». O elige en el panel un elemento marcado como libre."
+   ],
+   [
+    "Enseña el código QR",
+    "El código se abre en Telegram. Se escanea desde tu pantalla o se recibe como enlace o en papel. Sirve para una persona y deja de valer tras la primera entrada."
+   ],
+   [
+    "La persona recibe su agente",
+    "Entra con Google o con usuario y contraseña, pulsa el botón que crea su bot de Telegram y conecta su propio plan de Claude. A partir de ahí hablan los dos solos."
+   ]
+  ],
+  "need": "Un servidor en marcha con su dominio. La persona necesita Telegram, su propio plan de Claude y tener al menos 18 años.",
+  "result": "La nueva persona escribe a su agente en su Telegram, y tú ves su elemento en tu panel.",
+  "limit": "El dueño del servidor ve todos los elementos: díselo a quien invites. Cuántas personas caben depende de la memoria; nuestra estimación está en la tabla de servidores."
+ },
+ "together": {
+  "kicker": "Instalarlo juntos",
+  "title": "Instalar un agente de IA con ayuda en una hora",
+  "gold": "Una hora, 150 $, en tu ordenador.",
+  "text": "Nos conectamos a tu pantalla con TeamViewer y hacemos toda la instalación contigo. Ves cada acción, y las contraseñas las escribes tú.",
+  "steps": [
+   [
+    "Acordamos una hora",
+    "Antes de la cita comprobamos si el ordenador sirve y te decimos qué cuentas harán falta."
+   ],
+   [
+    "Hacemos juntos la instalación",
+    "Cuentas, servicios, planes, dominio y bot de Telegram: todo por orden, en tu pantalla."
+   ],
+   [
+    "Te enseñamos a usarlo",
+    "Le das al agente la primera tarea con nosotros delante y haces tus preguntas."
+   ]
+  ],
+  "need": "Un ordenador con al menos 16 GB de memoria y 256 GB libres. El plan de Claude y el dominio los pagas tú.",
+  "result": "Un agente que funciona en tu Telegram y una idea clara de cómo seguir.",
+  "limit": "Como en la primera forma, el agente trabaja mientras el ordenador está encendido. Todavía no se puede reservar cita."
+ },
+ "ready": {
+  "kicker": "Servidor listo",
+  "title": "Un servidor listo con agente de IA para un año",
+  "gold": "Nos ocupamos de la compra, la instalación y los ajustes.",
+  "text": "Eliges la potencia y pagas un año. Alquilamos el servidor, instalamos Fractera, conectamos el dominio y te entregamos el proyecto terminado. El dominio puede ser tuyo, o compramos un nombre libre que tú elijas por 15 $ más al año.",
+  "need": "Un plan Claude Pro o superior. No entra en el precio: lo contratas con Anthropic y se lo pagas directamente.",
+  "result": "Un correo con la dirección del proyecto y el acceso. Solo queda entrar, conectar tu plan y escribir al agente en Telegram.",
+  "limit": "La inteligencia artificial la pagas aparte. Esta forma es experimental y todavía no aceptamos pedidos."
+ },
+ "all": {
+  "kicker": "Todo incluido",
+  "title": "Agente de IA por suscripción: todo incluido",
+  "gold": "Un pago al mes, con la inteligencia artificial dentro.",
+  "text": "El servidor, el dominio, los modelos y los servicios externos ya están conectados y ajustados. Rellenas un formulario, le pones nombre al agente, creas tu cuenta y le escribes enseguida en Telegram. Un dominio propio se añade una sola vez por 15 $.",
+  "freeTitle": "Sin límite",
+  "free": "Asuntos y proyectos, recordatorios, calendario, sitios y servicios terminados. Solo hay un límite: lo que aguante tu servidor. Cincuenta elementos o cien, el precio no cambia.",
+  "startersTitle": "Starters cada mes",
+  "starters": "Un starter es un servicio terminado que se instala en tu nodo: se escribe una vez y se conecta a cualquier proyecto. Cada mes te llevas gratis los que quieras: tres en un servidor con 8 GB de memoria, nueve con 12 GB, treinta con 24 GB. Desde 48 GB no hay límite.",
+  "paidTitle": "De la reserva mensual",
+  "paid": "Construir algo nuevo, imágenes, vídeo, locución, los modelos más caros. Cuando la reserva se acaba, solo se para eso; los asuntos y el chat siguen.",
+  "modelTitle": "Qué inteligencia artificial lleva dentro",
+  "model": "El modelo de este plan lo elige Fractera, que se reserva el derecho de usar un modelo propio en un servidor propio. En ese caso tus peticiones las procesamos nosotros, no otra empresa. ¿Prefieres trabajar con Claude? Conecta tu plan, se paga aparte.",
+  "result": "Un agente que funciona en Telegram justo después del formulario. No hacen falta planes ni claves.",
+  "limit": "Las peticiones pasan por nuestro servidor, así que aquí no podemos prometer que los datos se queden solo contigo. Qué vemos y cuánto tiempo lo guardamos lo escribiremos antes de abrir el plan."
+ },
+ "team": {
+  "kicker": "Enterprise",
+  "title": "Implantar la IA en una empresa, un equipo o una familia",
+  "gold": "Desde tres personas, con un gestor personal.",
+  "text": "Cuentas cómo está organizado el trabajo y qué te gustaría cambiar. El gestor estudia tu caso en persona y propone un plan y unas condiciones: dónde vive el sistema, quién trabaja con qué agente y qué lanzamos primero.",
+  "steps": [
+   [
+    "Envía una solicitud",
+    "Unas preguntas sobre ti, las personas y las tareas. Estudiarla cuesta 10 €, que no se devuelven."
+   ],
+   [
+    "Habla con el gestor",
+    "Una conversación personal: qué estorba hoy y qué resultado necesitas."
+   ],
+   [
+    "Recibe el plan y las condiciones",
+    "El plan de implantación, los plazos y el precio para tu equipo. La decisión es tuya."
+   ]
+  ],
+  "need": "Un equipo o una familia de al menos tres personas.",
+  "result": "Un plan y un precio hechos para ti, y una persona que responde de ellos.",
+  "limit": "El precio se acuerda, no hay tarifa publicada. Todavía no aceptamos solicitudes."
+ },
+ "prices": {
+  "title": "Cuánto cuesta el servidor",
+  "switch": "Con copia de seguridad",
+  "year": "al año",
+  "month": "al mes",
+  "readyNo": "IA no incluida",
+  "allYes": "IA incluida",
+  "memory": "Memoria",
+  "ram": "de memoria",
+  "gb": "GB",
+  "cores": "Núcleos del procesador",
+  "ssd": "Disco SSD",
+  "nvme": "o NVMe, más rápido",
+  "snap": "Instantáneas del sistema",
+  "net": "Velocidad de red, hasta",
+  "traffic": "Tráfico",
+  "unlimited": "sin límite*",
+  "backup": "Copia de seguridad",
+  "starters": "Starters gratis al mes",
+  "every": "sin límite",
+  "no": "no",
+  "auto": "automática",
+  "note": "* Según las reglas del centro de datos, cuyas condiciones aún estamos aclarando. Los precios son provisionales e incluyen un 21 % de impuestos. El precio de la copia incluye nuestra ayuda para restaurar. El número de personas es una estimación nuestra y no una prueba de carga: cada una tiene tres elementos y no todas trabajan a la vez. En el servidor listo, cada persona paga su propio plan de Claude.",
+  "people": "Personas, más o menos"
+ },
+ "compare": {
+  "title": "Qué forma elegir",
+  "gold": "Ventajas y desventajas, una al lado de otra y sin adornos.",
+  "head": [
+   "Forma",
+   "Para quién",
+   "Qué haces tú",
+   "Cuánto cuesta",
+   "Inteligencia artificial",
+   "Desventajas"
+  ],
+  "rows": [
+   [
+    "Tu propio ordenador",
+    "Probar y trabajar para ti",
+    "Cinco pasos guiados",
+    "Gratis",
+    "Tu plan de Claude",
+    "Funciona con el ordenador encendido"
+   ],
+   [
+    "Tu propio servidor",
+    "Lo necesitas día y noche",
+    "Alquilas un servidor, pones dirección y contraseña",
+    "El alquiler, al proveedor",
+    "Tu plan de Claude",
+    "Actualizaciones y copias corren de tu cuenta"
+   ],
+   [
+    "Tu propio servidor y dominio",
+    "Necesitas un sitio y una dirección permanente",
+    "Otros dos registros en el registrador",
+    "El alquiler y el dominio",
+    "Tu plan de Claude",
+    "Los registros tardan en extenderse"
+   ],
+   [
+    "Instalarlo juntos",
+    "Quieres hacerlo tú, pero con ayuda",
+    "Una hora conectados, tú pones las contraseñas",
+    "150 $ una vez",
+    "Tu plan de Claude",
+    "Funciona con el ordenador encendido"
+   ],
+   [
+    "Servidor listo",
+    "No tienes tiempo para ajustes",
+    "Eliges la potencia y el nombre",
+    "desde 167 € al año",
+    "Tu plan de Claude, se paga aparte",
+    "Se paga el año entero de una vez"
+   ],
+   [
+    "Todo incluido",
+    "No quieres pensar en la técnica",
+    "Rellenas un formulario",
+    "desde 49 € al mes, starters de regalo",
+    "Incluida en el precio",
+    "Las peticiones pasan por nuestro servidor; construir y crear contenido tiene límite"
+   ],
+   [
+    "Enterprise",
+    "Una familia o un equipo desde tres personas",
+    "Cuentas tu tarea",
+    "A convenir",
+    "A convenir",
+    "Estudiar la solicitud se paga"
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Preguntas sobre la puesta en marcha",
+  "gold": "Respuestas breves a lo que más se pregunta.",
+  "items": [
+   [
+    "¿Por dónde empiezo si no entiendo de servidores?",
+    "Por tu propio ordenador. Es gratis, y en media hora verás si necesitas un agente así. Al servidor puedes pasar cualquier día."
+   ],
+   [
+    "¿Es obligatorio pagar Claude?",
+    "Para tu ordenador, tu servidor y el servidor listo, sí: hace falta un plan Pro o superior, que se contrata con Anthropic. En «Todo incluido» la inteligencia artificial entra en el precio."
+   ],
+   [
+    "¿Puedo empezar en el ordenador y lanzar un servidor después?",
+    "Sí, está pensado así. El servidor se lanza desde la Fractera que ya está en tu ordenador y vive aparte."
+   ],
+   [
+    "¿Podemos usar un servidor entre varios?",
+    "Sí. Un servidor con 24 GB de memoria está pensado para unas doce personas. Listo cuesta 369 € al año, unos 31 € por persona. Cada una tiene su agente y su propio plan de Claude."
+   ],
+   [
+    "¿De quién son mis datos?",
+    "Tuyos. En tu ordenador y en tu servidor los tienes tú, y Claude recibe lo que hace falta para la tarea. En «Todo incluido» las peticiones se procesan en nuestro servidor."
+   ],
+   [
+    "¿Cuándo se abren las formas de pago?",
+    "La instalación conjunta, el servidor listo, «Todo incluido» y Enterprise aún están en preparación. Los precios y las condiciones de esta página son provisionales."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Empieza por tu propio ordenador",
+  "text": "Es gratis y no te impide elegir otra forma más adelante.",
+  "get": "Instalar Fractera",
+  "code": "Código en GitHub"
+ },
+ "guide": {
+  "button": "Guía en vídeo",
+  "step": "Paso",
+  "wide": "A todo el ancho",
+  "narrow": "Reducir",
+  "note": "Aquí aparecerá el vídeo de este paso. Mientras tanto, guíate por la imagen y el texto."
+ },
+ "telegram": {
+  "button": "¿No tienes Telegram?",
+  "title": "Cómo instalar Telegram",
+  "text": "Telegram es gratis. Elige lo que te venga mejor: el teléfono, la aplicación para el ordenador o el propio navegador.",
+  "phone": "En el teléfono",
+  "scan": "Apunta con la cámara del teléfono al código y se abrirá la tienda de aplicaciones.",
+  "stores": [
+   [
+    "App Store, para iPhone",
+    "https://apps.apple.com/app/telegram-messenger/id686449807"
+   ],
+   [
+    "Google Play, para Android",
+    "https://play.google.com/store/apps/details?id=org.telegram.messenger"
+   ]
+  ],
+  "desk": "En el ordenador, sin teléfono a mano",
+  "deskText": "Puedes quedarte en el navegador o instalar la aplicación.",
+  "desks": [
+   [
+    "Abrir Telegram en el navegador",
+    "https://web.telegram.org/"
+   ],
+   [
+    "Descargar para Windows, macOS y Linux",
+    "https://desktop.telegram.org/"
+   ]
+  ],
+  "note": "La cuenta de Telegram va unida a un número de teléfono, así que lo necesitarás al entrar. Si es tu primera vez en Telegram, es más fácil registrarse en la aplicación del teléfono."
+ },
+ "links": {
+  "computer": [
+   [
+    [
+     "Descargar Claude",
+     "https://claude.com/download"
+    ],
+    [
+     "Planes y precios de Claude",
+     "https://claude.com/pricing"
+    ]
+   ],
+   [
+    [
+     "Fractera en GitHub",
+     "https://github.com/Fractera/web4-node-starter-kit"
+    ],
+    [
+     "Hacer tu propia copia (Fork)",
+     "https://github.com/Fractera/web4-node-starter-kit/fork"
+    ],
+    [
+     "Crear una cuenta en GitHub",
+     "https://github.com/signup"
+    ]
+   ],
+   [
+    [
+     "Mis copias en GitHub",
+     "https://github.com/settings/repositories"
+    ]
+   ],
+   [
+    [
+     "Abrir BotFather",
+     "https://t.me/BotFather"
+    ],
+    [
+     "Telegram en el navegador",
+     "https://web.telegram.org/"
+    ]
+   ],
+   [
+    [
+     "Telegram en el navegador",
+     "https://web.telegram.org/"
+    ]
+   ]
+  ],
+  "server": [
+   [
+    [
+     "Servidores de Contabo, enlace de afiliado",
+     "https://www.anrdoezrs.net/click-101757323-17083170"
+    ]
+   ],
+   [
+    [
+     "Cuenta de Contabo",
+     "https://my.contabo.com/"
+    ]
+   ],
+   []
+  ],
+  "domain": [
+   [
+    [
+     "Namecheap, uno de los registradores",
+     "https://www.namecheap.com/"
+    ]
+   ],
+   [
+    [
+     "Comprobar si los registros se han extendido",
+     "https://dnschecker.org/"
+    ]
+   ],
+   []
+  ],
+  "team": [
+   [],
+   [],
+   []
+  ],
+  "person": [
+   [],
+   [],
+   []
+  ],
+  "together": [
+   [],
+   [
+    [
+     "Descargar TeamViewer",
+     "https://www.teamviewer.com/"
+    ]
+   ],
+   []
+  ]
+ }
+}

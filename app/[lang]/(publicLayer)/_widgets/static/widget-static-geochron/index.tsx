@@ -21,6 +21,8 @@ import { Compare, Faq, MAIN_REPO } from "./compare"
 import { compareOf } from "./compare-data"
 import { pageMeta } from "./page-meta"
 import s from "./geochron.module.css"
+import { LaunchButton } from "../widget-static-fractera-home/launch-button"
+import { startWord } from "../widget-static-next-pages/start-actions"
 
 export function Geochron({ lang }: { lang: string }) {
   const L = langData(lang)
@@ -51,8 +53,8 @@ export function Geochron({ lang }: { lang: string }) {
             <P data-block="gc026" className={s.lead1}>{w.lead1}</P>
             <P data-block="gc027" className={s.lead2}>{w.lead2}</P>
             <div data-block="gc028" className={s.buttons}>
-              <Link data-block="gc029" href="#day" className={cn(btn, s.btn, s.btnPrimary)}>{w.primary}<ArrowDown aria-hidden /></Link>
-              <a data-block="gc032" href={WHY} className={cn(btn, s.btn, s.btnGhost)}>{w.why}</a>
+              <LaunchButton lang={lang} label={startWord(lang)} look={cn(s.btn, s.btnPrimary)} />
+              <Link data-block="gc029" href="#day" className={cn(btn, s.btn, s.btnGhost)}>{w.primary}<ArrowDown aria-hidden /></Link>
               <a data-block="gc030" href={REPO} aria-label={w.source} className={cn(btn, s.btn, s.btnGhost, s.btnGit)}><Github aria-hidden /></a>
             </div>
             <div data-block="gc031" className={s.recipe}>

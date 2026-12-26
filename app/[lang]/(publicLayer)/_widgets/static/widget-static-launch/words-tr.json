@@ -1,0 +1,463 @@
+{
+ "hero": {
+  "brand": "Kurulum",
+  "h1": "Yapay zekâ ajanı kurun: kendiniz, aileniz, ekibiniz için",
+  "gold": "Yedi yol: kendi bilgisayarınızdan anahtar teslim kuruluma.",
+  "lead": "Fractera yedi yolda da aynıdır: ajanlarınız, projeleriniz ve hafızanız, hepsi Telegram’dan yönetilir. Değişen yalnızca nerede yaşadığı ve ne kadarını kendiniz yaptığınızdır. İlk yol ücretsizdir, ondan başlanır.",
+  "facts": [
+   "Kendi bilgisayarınız: 15–25 dakika",
+   "Kendi sunucunuz: gece gündüz çalışır",
+   "Anahtar teslim: sunucuyu biz hazırlarız"
+  ],
+  "get": "Fractera’yı kurun",
+  "code": "Kod GitHub’da",
+  "jump": "Bütün yolları karşılaştırın",
+  "element": "Aşağıda sık sık “öğe” sözcüğünü göreceksiniz. Bu, kendi ajanı olan küçük ve ayrı bir hizmettir: bir site, bir mağaza ya da antrenman günlüğü. Bir sunucuda en çok 980 öğe olabilir, pratikte sınırı bellek belirler."
+ },
+ "labels": {
+  "way": "Yol",
+  "need": "Neye ihtiyacınız var",
+  "result": "Sonunda ne göreceksiniz",
+  "limit": "Sınır nerede",
+  "soon": "Yakında"
+ },
+ "computer": {
+  "kicker": "Kendi bilgisayarınızda",
+  "title": "Yapay zekâ ajanı kendi bilgisayarınıza nasıl kurulur",
+  "gold": "Ana yol. Ücretsiz, tek bağlantıyla.",
+  "text": "GitHub’da Fractera’nın kendi kopyanızı oluşturur ve bağlantısını Claude’a verirsiniz. Her şeyi o kurar, sonrasında sizinle artık Telegram’daki kendi botunuz konuşur.",
+  "steps": [
+   [
+    "Claude’u bilgisayara kurun",
+    "claude.com/download adresinden indirin, Pro ya da daha üst planınızla giriş yapın ve Code sekmesini açın."
+   ],
+   [
+    "Fractera’nın kendi kopyanızı oluşturun",
+    "Henüz yoksa bir GitHub hesabı açın ve Fractera deposunda Fork düğmesine basın. Kopya sizindir."
+   ],
+   [
+    "Bağlantıyı ajana verin",
+    "Kopyanızın adresini yeşil Code düğmesinden alın ve Claude’a yapıştırın. Ondan şunu isteyin: “Fractera’yı bu bilgisayara kur”."
+   ],
+   [
+    "Kendi botunuzu oluşturun",
+    "Birkaç saniye içinde, en geç üç dakikada, tarayıcıda kurulum penceresi açılır. Telegram’da BotFather’ı açın, bir bot oluşturun ve jetonunu bu pencereye yapıştırın."
+   ],
+   [
+    "Botunuzda “Başlat”a basın",
+    "Kurulumu onaylayın. Bot her adımı yazar, her şey hazır olunca paneli doğrudan Telegram’da açarsınız."
+   ]
+  ],
+  "need": "macOS, Windows ya da Linux yüklü bir bilgisayar, Claude Pro ya da daha üst bir plan, GitHub ve Telegram hesapları. Bellek 8 GB ve üzeri olursa daha iyi.",
+  "result": "Telegram’ınızda çalışan bir ajan. Genellikle 15–25 dakika sürer, 8 GB bellekli bir bilgisayarda yaklaşık 30.",
+  "limit": "Ajan, bilgisayar açık olduğu sürece çalışır. İnternet adresi geçicidir, kendi alan adınızla kalıcı olur."
+ },
+ "server": {
+  "kicker": "Kendi sunucunuzda",
+  "title": "Kendi sunucunuzdaki yapay zekâ ajanı gece gündüz çalışır",
+  "gold": "Bilgisayarı kapatabilirsiniz, ajan devam eder.",
+  "text": "Önce Fractera’yı bir bilgisayara kurun: sunucu onun panelinden başlatılır. Sonra istediğiniz sağlayıcıdan bir sunucu kiralayın, adresini ve parolasını girin. Yazılımı sunucuya düğümün kendisi kurar.",
+  "steps": [
+   [
+    "Sunucu kiralayın",
+    "En az 8 GB bellek ve 4 çekirdekli Ubuntu yeterlidir. Satın almanın tamamını Contabo örneğiyle göstereceğiz. Bağlantı ortaklık bağlantısıdır: sağlayıcı bize tavsiye için ödeme yapar."
+   ],
+   [
+    "Adresi ve parolayı girin",
+    "Panelde özel sunucu başlatma sayfasını açın. Adres sağlayıcının e-postasıyla gelir; parolayı sipariş verirken siz belirlersiniz ya da aynı e-postada bulursunuz. Erişim en fazla bir gün geçerlidir ve düğüm parolayı saklamaz."
+   ],
+   [
+    "Kurulumun bitmesini bekleyin",
+    "Düğüm sunucuyu denetler, yazılımı kurar ve botu bağlar. Bizim ölçümümüzde bu 41 dakika sürdü."
+   ]
+  ],
+  "need": "Bir bilgisayarda Fractera, kiralık bir sunucu, Claude Pro ya da daha üst bir plan.",
+  "result": "Sunucuda ikinci ve bağımsız bir Fractera. Bilgisayardaki olduğu gibi kalır ve bir sonraki sunucuyu da oradan başlatabilirsiniz.",
+  "limit": "Sunucu kirasını sağlayıcıya siz ödersiniz. Güncellemeler ve yedekler de size aittir."
+ },
+ "domain": {
+  "kicker": "Kendi alan adınız",
+  "title": "Alan adını sunucuya bağlamak: satın alma ve kayıtlar",
+  "gold": "Kalıcı adres, parolayla giriş ve sertifikalar.",
+  "text": "Alan adı, adresin değişmemesi ve sitenin güvenli bağlantıyla açılması için gerekir. Bir ad satın alır ve onu iki kayıtla sunucunuza yönlendirirsiniz.",
+  "steps": [
+   [
+    "Bir ad satın alın",
+    "İstediğiniz kayıt şirketinden. Ad için yılda bir kez ödenir, fiyat uzantıya bağlıdır."
+   ],
+   [
+    "İki kayıt ekleyin",
+    "İki kayıt da A türündedir ve sunucunun adresine gider: biri @ adıyla, diğeri yıldız işaretiyle. Düğüm tam değerleri ekranda gösterir, size kopyalamak kalır."
+   ],
+   [
+    "Denetleyin ve açın",
+    "Düğüm kayıtları denetler ve ücretsiz sertifikalar çıkarır. Bundan sonra giriş ve her hizmetinizin kendi adresi çalışır."
+   ]
+  ],
+  "need": "Çalışan bir sunucu ve kayıt şirketindeki hesabınıza erişim.",
+  "result": "Siteniz ve hizmetleriniz kendi adınızda, adres çubuğunda kilit işaretiyle.",
+  "limit": "Yeni kayıtlar internete hemen yayılmaz: bazen dakikalar, bazen birkaç saat sürer."
+ },
+ "person": {
+  "kicker": "Birini eklemek",
+  "title": "Ailenize ve ekibinize yapay zekâ ajanına erişim verin",
+  "gold": "Bir QR kodu, ve kişinin kendi ajanı olur.",
+  "text": "Sunucunuzda yalnızca sizin ajanınız çalışmaz. Davet ettiğiniz herkes ayrı bir öğe ve Telegram’da kendi botunu alır, bilgisayara ihtiyacı yoktur: her şey telefondan yapılır.",
+  "steps": [
+   [
+    "Sesle isteyin",
+    "Ajanınıza “Marina için bir ajan yap” deyin. Ya da panelde boş olarak işaretlenmiş bir öğe seçin."
+   ],
+   [
+    "QR kodunu gösterin",
+    "Kod doğrudan Telegram’da açılır. Ekranınızdan okutulur, bağlantı olarak ya da kâğıtta da verilebilir. Tek kişiliktir ve ilk girişten sonra geçersiz olur."
+   ],
+   [
+    "Kişi kendi ajanını alır",
+    "Google ile ya da kullanıcı adı ve parolayla girer, Telegram botunu oluşturan düğmeye basar ve kendi Claude planını bağlar. Sonrasında ikisi baş başa konuşur."
+   ]
+  ],
+  "need": "Kendi alan adı olan çalışan bir sunucu. Kişinin Telegram’ı, kendi Claude planı olmalı ve en az 18 yaşında olmalı.",
+  "result": "Yeni kişi kendi Telegram’ında kendi ajanına yazar, siz de onun öğesini panelinizde görürsünüz.",
+  "limit": "Sunucunun sahibi bütün öğeleri görür, davet ettiğiniz kişiye bunu söyleyin. Kaç kişinin sığacağı belleğe bağlıdır: tahminimiz sunucu tablosunda."
+ },
+ "together": {
+  "kicker": "Birlikte kuralım",
+  "title": "Yapay zekâ ajanını bir yardımcıyla bir saatte kurmak",
+  "gold": "Bir saat, 150 $, sizin bilgisayarınızda.",
+  "text": "TeamViewer ile ekranınıza bağlanır ve bütün kurulumu birlikte yaparız. Her işlemi görürsünüz, parolaları kendiniz yazarsınız.",
+  "steps": [
+   [
+    "Bir saat belirleriz",
+    "Buluşmadan önce bilgisayarın uygun olup olmadığına bakar ve hangi hesapların gerekeceğini söyleriz."
+   ],
+   [
+    "Kurulumu birlikte yaparız",
+    "Hesaplar, hizmetler, planlar, alan adı ve Telegram botu: hepsi sırayla, sizin ekranınızda."
+   ],
+   [
+    "Nasıl kullanılacağını gösteririz",
+    "Biz yanınızdayken ajana ilk görevi verir ve sorularınızı sorarsınız."
+   ]
+  ],
+  "need": "En az 16 GB belleği ve 256 GB boş alanı olan bir bilgisayar. Claude planını ve alan adını kendiniz ödersiniz.",
+  "result": "Telegram’ınızda çalışan bir ajan ve bundan sonra ne yapacağınıza dair net bir fikir.",
+  "limit": "İlk yolda olduğu gibi ajan, bilgisayar açık olduğu sürece çalışır. Randevular henüz açılmadı."
+ },
+ "ready": {
+  "kicker": "Hazır sunucu",
+  "title": "Yapay zekâ ajanlı hazır sunucu, bir yıllığına",
+  "gold": "Satın alma, kurulum ve ayarlar bizden.",
+  "text": "Gücü seçer ve bir yıl için ödersiniz. Sunucuyu kiralar, Fractera’yı kurar, alan adını bağlar ve projeyi hazır teslim ederiz. Alan adı sizin olabilir ya da seçtiğiniz boş bir adı biz alırız: yılda 15 $ daha.",
+  "need": "Claude Pro ya da daha üst bir plan. Fiyata dahil değildir: planı Anthropic’ten alır ve doğrudan onlara ödersiniz.",
+  "result": "Projenin adresini ve erişimi içeren bir e-posta. Size giriş yapmak, planınızı bağlamak ve Telegram’da ajana yazmak kalır.",
+  "limit": "Yapay zekâ giderlerini ayrıca ödersiniz. Bu yol deneme aşamasında, şimdilik sipariş almıyoruz."
+ },
+ "all": {
+  "kicker": "Her şey dahil",
+  "title": "Abonelikle yapay zekâ ajanı: her şey dahil",
+  "gold": "Ayda tek ödeme, yapay zekâ içinde.",
+  "text": "Sunucu, alan adı, modeller ve dış hizmetler zaten bağlı ve ayarlı. Bir form doldurur, ajana ad verir, hesabınızı açar ve hemen Telegram’dan ona yazarsınız. Kendi alan adınız bir kereye mahsus 15 $ karşılığında eklenir.",
+  "freeTitle": "Sınırsız",
+  "free": "İşler ve projeler, hatırlatmalar, takvim, hazır siteler ve hizmetler. Tek bir sınır var: sunucunuzun kaldırabildiği kadar. Elli öğe ya da yüz, fiyat değişmez.",
+  "startersTitle": "Her ay başlangıç paketleri",
+  "starters": "Başlangıç paketi, düğümünüze kurulan hazır bir hizmettir: bir kez yazılır ve her projeye bağlanır. Her ay istediklerinizi ücretsiz alırsınız: 8 GB bellekli sunucuda üç, 12 GB ile dokuz, 24 GB ile otuz. 48 GB ve üzerinde sınır yoktur.",
+  "paidTitle": "Aylık haktan",
+  "paid": "Yeni bir şey inşa etmek, görseller, video, seslendirme, en pahalı modeller. Hak bitince yalnızca bunlar durur, işler ve sohbet devam eder.",
+  "modelTitle": "İçinde hangi yapay zekâ var",
+  "model": "Bu planın modelini Fractera seçer ve kendi sunucusunda kendi modelini kullanma hakkını saklı tutar. O durumda isteklerinizi başka bir şirket değil, biz işleriz. Claude ile çalışmak ister misiniz? Kendi planınızı bağlayın, ayrıca ödenir.",
+  "result": "Formdan hemen sonra Telegram’da çalışan bir ajan. Plan ya da anahtar almanız gerekmez.",
+  "limit": "İstekler bizim sunucumuzdan geçer, bu yüzden verilerin yalnızca sizde kalacağına burada söz veremeyiz. Neyi gördüğümüzü ve ne kadar sakladığımızı plan açılmadan önce yazacağız."
+ },
+ "team": {
+  "kicker": "Enterprise",
+  "title": "Şirkette, ekipte ya da ailede yapay zekâyı devreye almak",
+  "gold": "Üç kişiden başlar, kişisel yöneticiyle.",
+  "text": "İşin nasıl düzenlendiğini ve neyi değiştirmek istediğinizi anlatırsınız. Yönetici durumunuzu bizzat inceler, bir plan ve koşullar önerir: sistem nerede yaşar, kim hangi ajanla çalışır, önce neyi başlatırız.",
+  "steps": [
+   [
+    "Talep gönderin",
+    "Siz, kişiler ve işler hakkında birkaç soru. İnceleme 10 € tutar, bu tutar geri verilmez."
+   ],
+   [
+    "Yöneticiyle konuşun",
+    "Kişisel bir görüşme: şimdi ne engel oluyor ve hangi sonuca ihtiyacınız var."
+   ],
+   [
+    "Planı ve koşulları alın",
+    "Devreye alma planı, süreler ve ekibiniz için fiyat. Karar sizindir."
+   ]
+  ],
+  "need": "En az üç kişilik bir ekip ya da aile.",
+  "result": "Size göre hazırlanmış bir plan ve fiyat, ve bunlardan sorumlu bir kişi.",
+  "limit": "Fiyat görüşülerek belirlenir, hazır bir liste yok. Henüz talep almıyoruz."
+ },
+ "prices": {
+  "title": "Sunucu ne kadar",
+  "switch": "Yedeklemeyle",
+  "year": "yılda",
+  "month": "ayda",
+  "readyNo": "Yapay zekâ dahil değil",
+  "allYes": "Yapay zekâ dahil",
+  "memory": "Bellek",
+  "ram": "bellek",
+  "gb": "GB",
+  "cores": "İşlemci çekirdeği",
+  "ssd": "SSD disk",
+  "nvme": "ya da daha hızlı NVMe",
+  "snap": "Sistem anlık görüntüleri",
+  "net": "Ağ hızı, en çok",
+  "traffic": "Trafik",
+  "unlimited": "sınırsız*",
+  "backup": "Yedekleme",
+  "starters": "Ayda ücretsiz başlangıç paketi",
+  "every": "sınırsız",
+  "no": "yok",
+  "auto": "otomatik",
+  "note": "* Veri merkezinin kurallarına göre, koşullarını hâlâ netleştiriyoruz. Fiyatlar geçicidir, %21 vergi dahildir. Yedekleme fiyatına geri yüklemedeki yardımımız dahildir. Kişi sayısı bizim tahminimizdir, yük testi değildir: kişi başına üç öğe, ve herkes aynı anda çalışmaz. Hazır sunucuda Claude planını herkes kendisi öder.",
+  "people": "Kişi sayısı, yaklaşık"
+ },
+ "compare": {
+  "title": "Hangi yolu seçmeli",
+  "gold": "Artılar ve eksiler yan yana, süslemeden.",
+  "head": [
+   "Yol",
+   "Kime uygun",
+   "Siz ne yaparsınız",
+   "Ne kadar",
+   "Yapay zekâ",
+   "Eksileri"
+  ],
+  "rows": [
+   [
+    "Kendi bilgisayarınız",
+    "Denemek ve kendiniz için çalışmak",
+    "Yönlendirmeli beş adım",
+    "Ücretsiz",
+    "Kendi Claude planınız",
+    "Bilgisayar açıkken çalışır"
+   ],
+   [
+    "Kendi sunucunuz",
+    "Gece gündüz çalışması gerekiyorsa",
+    "Sunucu kiralar, adres ve parolayı girersiniz",
+    "Kira, sağlayıcıya",
+    "Kendi Claude planınız",
+    "Güncelleme ve yedekler sizde"
+   ],
+   [
+    "Kendi sunucunuz ve alan adınız",
+    "Site ve kalıcı adres gerekiyorsa",
+    "Kayıt şirketinde iki kayıt daha",
+    "Kira ve alan adı",
+    "Kendi Claude planınız",
+    "Kayıtlar hemen yayılmaz"
+   ],
+   [
+    "Birlikte kuralım",
+    "Kendiniz yapmak, ama yardımla",
+    "Bir saat bağlantı, parolaları siz yazarsınız",
+    "150 $, bir kez",
+    "Kendi Claude planınız",
+    "Bilgisayar açıkken çalışır"
+   ],
+   [
+    "Hazır sunucu",
+    "Ayarlara vaktiniz yoksa",
+    "Gücü ve adı seçersiniz",
+    "yılda 167 €’dan başlar",
+    "Kendi Claude planınız, ayrıca ödenir",
+    "Bütün yıl tek seferde ödenir"
+   ],
+   [
+    "Her şey dahil",
+    "Tekniği düşünmek istemiyorsanız",
+    "Bir form doldurursunuz",
+    "ayda 49 €’dan başlar, başlangıç paketleri hediye",
+    "Fiyata dahil",
+    "İstekler bizim sunucumuzdan geçer; inşa ve içerik sınırlıdır"
+   ],
+   [
+    "Enterprise",
+    "En az üç kişilik aile ya da ekip",
+    "İşinizi anlatırsınız",
+    "Anlaşmaya göre",
+    "Anlaşmaya göre",
+    "Talebin incelenmesi ücretlidir"
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Başlangıç hakkında sorular",
+  "gold": "En sık sorulanlar, kısaca.",
+  "items": [
+   [
+    "Sunuculardan hiç anlamıyorsam nereden başlamalıyım?",
+    "Kendi bilgisayarınızdan. Ücretsizdir ve yarım saatte böyle bir ajana ihtiyacınız olup olmadığını görürsünüz. Sunucuya istediğiniz gün geçebilirsiniz."
+   ],
+   [
+    "Claude için ödeme yapmak zorunda mıyım?",
+    "Kendi bilgisayarınız, kendi sunucunuz ve hazır sunucu için evet: Anthropic’ten alınan Pro ya da daha üst bir plan gerekir. “Her şey dahil” seçeneğinde yapay zekâ fiyatın içindedir."
+   ],
+   [
+    "Bilgisayarda başlayıp sonra sunucu açabilir miyim?",
+    "Evet, böyle düşünüldü. Sunucu, bilgisayarınızdaki Fractera’nın panelinden başlatılır ve ondan ayrı yaşar."
+   ],
+   [
+    "Bir sunucuyu birlikte kullanabilir miyiz?",
+    "Evet. 24 GB bellekli bir sunucu yaklaşık on iki kişi için düşünülmüştür. Hazır olanı yılda 369 €, kişi başına yaklaşık 31 € eder. Herkesin kendi ajanı ve kendi Claude planı olur."
+   ],
+   [
+    "Verilerim kime ait?",
+    "Size. Kendi bilgisayarınızda ve sunucunuzda sizde durur, Claude ise iş için gerekeni alır. “Her şey dahil” seçeneğinde istekler bizim sunucumuzda işlenir."
+   ],
+   [
+    "Ücretli yollar ne zaman açılacak?",
+    "Birlikte kurulum, hazır sunucu, “Her şey dahil” ve Enterprise hâlâ hazırlanıyor. Bu sayfadaki fiyatlar ve koşullar geçicidir."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Kendi bilgisayarınızla başlayın",
+  "text": "Ücretsizdir ve daha sonra başka bir yol seçmenize engel olmaz.",
+  "get": "Fractera’yı kurun",
+  "code": "Kod GitHub’da"
+ },
+ "guide": {
+  "button": "Video anlatım",
+  "step": "Adım",
+  "wide": "Tam genişlik",
+  "narrow": "Küçült",
+  "note": "Bu adımın videosu burada olacak. Şimdilik görseli ve metni izleyin."
+ },
+ "telegram": {
+  "button": "Telegram’ınız yok mu?",
+  "title": "Telegram nasıl kurulur",
+  "text": "Telegram ücretsizdir. Size uygun olanı seçin: telefon, bilgisayar uygulaması ya da doğrudan tarayıcı.",
+  "phone": "Telefonda",
+  "scan": "Telefonun kamerasını koda tutun, uygulama mağazası açılır.",
+  "stores": [
+   [
+    "App Store, iPhone için",
+    "https://apps.apple.com/app/telegram-messenger/id686449807"
+   ],
+   [
+    "Google Play, Android için",
+    "https://play.google.com/store/apps/details?id=org.telegram.messenger"
+   ]
+  ],
+  "desk": "Bilgisayarda, telefon elinizin altında değilken",
+  "deskText": "Tarayıcıda kalabilir ya da uygulamayı kurabilirsiniz.",
+  "desks": [
+   [
+    "Telegram’ı tarayıcıda açın",
+    "https://web.telegram.org/"
+   ],
+   [
+    "Windows, macOS ve Linux için indirin",
+    "https://desktop.telegram.org/"
+   ]
+  ],
+  "note": "Telegram hesabı bir telefon numarasına bağlıdır, bu yüzden girişte ona ihtiyacınız olur. Telegram’da yeniyseniz telefondaki uygulamadan kaydolmak daha kolaydır."
+ },
+ "links": {
+  "computer": [
+   [
+    [
+     "Claude’u indirin",
+     "https://claude.com/download"
+    ],
+    [
+     "Claude planları ve fiyatları",
+     "https://claude.com/pricing"
+    ]
+   ],
+   [
+    [
+     "GitHub’da Fractera",
+     "https://github.com/Fractera/web4-node-starter-kit"
+    ],
+    [
+     "Kendi kopyanızı oluşturun (Fork)",
+     "https://github.com/Fractera/web4-node-starter-kit/fork"
+    ],
+    [
+     "GitHub hesabı açın",
+     "https://github.com/signup"
+    ]
+   ],
+   [
+    [
+     "GitHub’daki kopyalarım",
+     "https://github.com/settings/repositories"
+    ]
+   ],
+   [
+    [
+     "BotFather’ı açın",
+     "https://t.me/BotFather"
+    ],
+    [
+     "Tarayıcıda Telegram",
+     "https://web.telegram.org/"
+    ]
+   ],
+   [
+    [
+     "Tarayıcıda Telegram",
+     "https://web.telegram.org/"
+    ]
+   ]
+  ],
+  "server": [
+   [
+    [
+     "Contabo sunucuları, ortaklık bağlantısı",
+     "https://www.anrdoezrs.net/click-101757323-17083170"
+    ]
+   ],
+   [
+    [
+     "Contabo hesabı",
+     "https://my.contabo.com/"
+    ]
+   ],
+   []
+  ],
+  "domain": [
+   [
+    [
+     "Namecheap, kayıt şirketlerinden biri",
+     "https://www.namecheap.com/"
+    ]
+   ],
+   [
+    [
+     "Kayıtların yayılıp yayılmadığına bakın",
+     "https://dnschecker.org/"
+    ]
+   ],
+   []
+  ],
+  "team": [
+   [],
+   [],
+   []
+  ],
+  "person": [
+   [],
+   [],
+   []
+  ],
+  "together": [
+   [],
+   [
+    [
+     "TeamViewer’ı indirin",
+     "https://www.teamviewer.com/"
+    ]
+   ],
+   []
+  ]
+ }
+}

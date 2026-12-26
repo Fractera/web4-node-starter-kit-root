@@ -2,6 +2,8 @@
 import { pictureAlt } from '@/lib/picture-alt'
 import { preload } from 'react-dom'
 import { brand } from '@/lib/brand'
+import { launchHref } from '@/lib/menu/own-pages'
+import { startWord } from '../widget-static-next-pages/start-actions'
 import { langOf, partOf, wordsOf } from './say'
 import { cards, cardHtml, liveCount, LIVE, type Lang } from './cards'
 import { HomeIsland } from './home-island.client'
@@ -42,6 +44,17 @@ function calledByTitle(hero: string): string {
   return h1 ? hero.replace(/(<div class="fm"><img [^>]*?alt=")[^"]*"/, (_m, a) => `${a}${pictureAlt(h1).replace(/"/g, '&quot;')}"`) : hero
 }
 
+/** The three of the first screen stand in one row on a computer (Roma to the core, 2372). */
+const THREE_CSS = '@media (min-width:68rem){.dsp.home .hero .acts{flex-wrap:nowrap;width:max-content}}'
+
+/** The first button of the first screen starts Fractera and leads to «Launch»; the drawing's own «Choose a skill» stands beside it, quiet (Roma to the core, 2362). */
+function startFirst(hero: string, lang: string): string {
+  const from = '<a class="cta" href="#skills">'
+  if (!hero.includes(from)) throw new Error('the package has no button <a class="cta" href="#skills">')
+  // the drawing's «See how it works» leads to the home: three buttons are the standard (2372)
+  return hero.replace(/<a class="cta gh" href="\/[a-z]{2}">[^<]*<\/a>/, '').replace(from, `<a class="cta" data-launch href="${launchHref(lang)}">${startWord(lang)}</a><a class="cta gh" href="#skills">`)
+}
+
 export async function ShowcaseHome({ lang }: { lang: string }) {
   const l: Lang = langOf(lang), pics = l === 'ru' ? 'ru' : 'en'
   const part = partOf(l)
@@ -51,7 +64,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
   // The build-time pass (home-html.ts): the hotfix leaves, the film gets its own tag, every picture its blurred placeholder.
   const html = await blurred(filmTag(
-    addressed(calledByTitle(noHotfix(part.hero)), 100) +
+    addressed(startFirst(calledByTitle(noHotfix(part.hero)), lang), 100) +
     addressed(part.story, 200) +
     addressed(flipButton(part.library, w.sorts[0], w.newest, w.short).replace('{{CARDS}}', grid).replace('{{ANCHORS}}', anchorsHtml(all.length)).replace('{{PAGER}}', pagerHtml(all.length, part.pager)), 300),
   ))
@@ -89,7 +102,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
     <>
       <link rel="stylesheet" href={versioned('/design-page/how.css')} precedence="default" />
       <link rel="stylesheet" href={versioned('/design-page/home.css')} precedence="default" />
-      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length)}</style>
+      <style href="home-img" precedence="default">{HOME_IMG_CSS + HOME_SNAP_CSS + pagesCss(all.length) + THREE_CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <div className="dsp home" data-block="hm001" dangerouslySetInnerHTML={{ __html: html.replace(COUNT, n).replace(LIVE, liveCount(all)) }} />
       <div data-block="hm003" data-app-column style={{ '--font-body': 'Geologica', '--font-heading': 'Geologica', '--heading-weight': 740, fontWeight: 350 } as React.CSSProperties} className="font-sans"><div data-block="hm004" className="mx-auto w-full max-w-3xl px-6 pb-16"><Faq title={faqOf(l).title} items={faqOf(l).items} /></div></div>

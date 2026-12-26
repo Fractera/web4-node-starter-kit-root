@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { H3 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
-import { euro, launchWords, PLANS } from "./words"
+import { euro, launchWords, PLANS, speed } from "./words"
 import s from "./launch.module.css"
 
 type Plan = (typeof PLANS)[number]
@@ -14,11 +14,11 @@ function Two({ off, on, big }: { off: ReactNode; on: ReactNode; big?: boolean })
   return <><span data-block="lc101" className={cn(s.off, big && s.price)}>{off}</span><span data-block="lc102" className={cn(s.on, big && s.price)}>{on}</span></>
 }
 
-export function Prices() {
-  const w = launchWords(), p = w.prices, gb = (n: number) => `${n} ${p.gb}`
+export function Prices({ lang }: { lang: string }) {
+  const w = launchWords(lang), p = w.prices, gb = (n: number) => `${n} ${p.gb}`
   const backup = <Two off={p.no} on={p.auto} />
   const facts: [string, (x: Plan) => ReactNode][] = [
-    [p.people, (x) => x.people], [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => x.net], [p.traffic, () => p.unlimited], [p.backup, () => backup],
+    [p.people, (x) => x.people], [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => speed(x.net, lang)], [p.traffic, () => p.unlimited], [p.backup, () => backup],
   ]
   const gifts = (x: Plan) => x.starters || p.every
   const ways = [
@@ -38,12 +38,12 @@ export function Prices() {
               <span data-block="lc112" className={s.pair}>
                 {ways.map((y) => (
                   <span data-block="lc113" key={y.id} className={cn(y.id === "month" && s.grey)}>
-                    {y.name}<Two big off={euro(y.of(x)[0])} on={euro(y.of(x)[1])} />{y.per}<em data-block="lc114" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em>
+                    {y.name}<Two big off={euro(y.of(x)[0], lang)} on={euro(y.of(x)[1], lang)} />{y.per}<em data-block="lc114" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em>
                   </span>
                 ))}
               </span>
             </summary>
-            <dl data-block="lc115">{facts.map(([name, f]) => <div data-block="lc116" key={name}><dt data-block="lc117">{name}</dt><dd data-block="lc118">{f(x)}</dd></div>)}<div data-block="lc132" className={s.gift}><dt data-block="lc133">{w.all.kicker}: {p.starters.toLowerCase()}</dt><dd data-block="lc134">{gifts(x)}</dd></div></dl>
+            <dl data-block="lc115">{facts.map(([name, f]) => <div data-block="lc116" key={name}><dt data-block="lc117">{name}</dt><dd data-block="lc118">{f(x)}</dd></div>)}<div data-block="lc132" className={s.gift}><dt data-block="lc133">{w.all.kicker}: {p.starters.charAt(0).toLowerCase() + p.starters.slice(1)}</dt><dd data-block="lc134">{gifts(x)}</dd></div></dl>
           </details>
         ))}
       </div>
@@ -53,7 +53,7 @@ export function Prices() {
         {ways.map((y) => (
           <div data-block="lc127" role="row" key={y.id} className={cn(s.money, y.id === "month" && s.grey)}>
             <span data-block="lc128" role="rowheader">{y.name}<em data-block="lc129" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em></span>
-            {PLANS.map((x) => <span data-block="lc130" role="cell" key={x.ram}><Two big off={euro(y.of(x)[0])} on={euro(y.of(x)[1])} />{y.per}</span>)}
+            {PLANS.map((x) => <span data-block="lc130" role="cell" key={x.ram}><Two big off={euro(y.of(x)[0], lang)} on={euro(y.of(x)[1], lang)} />{y.per}</span>)}
           </div>
         ))}
         <div data-block="lc135" role="row" className={s.grey}><span data-block="lc136" role="rowheader">{p.starters}</span>{PLANS.map((x) => <span data-block="lc137" role="cell" key={x.ram}>{gifts(x)}</span>)}</div>

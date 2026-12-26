@@ -81,8 +81,6 @@ const nextConfig: NextConfig = {
       // Roma 1737, 1743 (2026-12-24): the pages of the design skills live in English and Russian, the other languages lead to the English one; not permanent, a translation may come.
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/design/:slug([a-z0-9-]+)/:rest*", destination: "/en/design/:slug/:rest*", permanent: false },
       // Roma to the core, 1751, 2079, 2131: the pages Architecture and Building stand in nine languages, their documents in English and Russian.
-      // Roma to the core, 2223 (2026-12-25): the page «Launch» is a draft in Russian; the other languages lead to it until its words are approved.
-      { source: "/:lang(en|de|es|fr|it|pt|tr|zh)/launch/:rest*", destination: "/ru/launch/:rest*", permanent: false },
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-agents-for-websites-and-apps/:rest+", destination: "/en/ai-agents-for-websites-and-apps/:rest+", permanent: false },
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-workspace-architect/:rest+", destination: "/en/ai-workspace-architect/:rest+", permanent: false },
       // The architect pages live in the node's core (280), on its own address. The installer

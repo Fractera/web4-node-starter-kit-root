@@ -67,6 +67,10 @@
 /* ───────── actions ───────── */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btnsCenter { justify-content: center; }
+/* the three of a first screen stand in one row on a computer (Roma to the core, 2372) */
+.three .btnGit { min-height: 52px; }
+@media (max-width: 479px) { .three { flex-direction: column; align-items: stretch; } }
+@media (min-width: 68rem) { .three { flex-wrap: nowrap; width: max-content; } .three .btn { white-space: nowrap; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: auto; padding: 15px 24px; border-radius: 14px; font-family: inherit; font-size: 16.5px; font-weight: 650; line-height: 1.2; color: #fff; text-decoration: none; cursor: pointer; transition: transform 160ms var(--out), background-color 200ms var(--out); }
 .btn svg { width: 17px; height: 17px; opacity: 0.85; }
 .btn:active { transform: scale(0.97); }

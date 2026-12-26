@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { createContentPost } from '@/lib/content/create-content-post'
 import { author } from '@/lib/author'
 import { PostFigure, PostHero } from '../_components/post-hero'
+import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
+import { secondWord } from '../../_widgets/static/widget-static-next-pages/words'
 import { blogUi, postOf, postWords, type Post } from '../_libs/posts'
 
 // A post of the blog: one route for every folder ../_pages/<slug>/ (root step 1-3), drawn on its first visit and kept for 5 minutes.
@@ -40,9 +42,10 @@ function postRoute(post: Post) {
         faq: w.faq,
         ogImage: post.meta.ogImage,
         inLanguage: lang,
-        hero: <PostHero meta={post.meta} caption={w.heroCaption} label={blogUi(lang).watch} lang={lang} />,
+        hero: <><StartActions lang={lang} second={{ label: secondWord('posts', lang), href: `/${lang}/blog` }} /><PostHero meta={post.meta} caption={w.heroCaption} label={blogUi(lang).watch} lang={lang} /></>,
       }
     },
+    afterBody: (lang) => <StartActions lang={lang} foot />,
     widgets: { 'widget-static-blog-figure': (lang) => { const w = postWords(post, lang); return <PostFigure figure={w.figure} heading={headingOf(w.body, 'widget-static-blog-figure') ?? w.title} /> } },
     chrome: (lang, p) => ({
       breadcrumbs: [{ label: blogUi(lang).crumb, href: `/${lang}/blog` }, { label: p.title }],

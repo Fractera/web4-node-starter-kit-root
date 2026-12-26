@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { createContentPage } from '@/lib/content/create-content-page'
 import { branchChild, branchChildren, wordsIn, type TreePage } from '@/lib/page-tree'
 import { ARCHITECTURE, architectureHref } from '@/lib/menu/own-pages'
-import { architectureWords } from '../../_widgets/static/widget-static-next-pages/words'
+import { architectureWords, secondWord } from '../../_widgets/static/widget-static-next-pages/words'
 import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
 import { REPO } from '../../_widgets/static/widget-static-architecture/parts'
 import s from '../_components/document.module.css'
@@ -19,7 +19,7 @@ function build(page: TreePage) {
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
     meta: { subPath, ogImage: snippetPath(subPath) },
-    slots: (lang) => ({ headerActions: <StartActions lang={lang} repo={REPO} />, beforeBack: <StartActions lang={lang} repo={REPO} foot /> }),
+    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={{ label: secondWord('architecture', lang), href: architectureHref(lang) }} />, beforeBack: <StartActions lang={lang} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     chrome: (lang, c) => ({
       breadcrumbs: [{ label: architectureWords(lang).name, href: architectureHref(lang) }, { label: c.title }],

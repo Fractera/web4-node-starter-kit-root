@@ -8,5 +8,5 @@ const place = (x: NextCard, l: string): [string, string] => [l, x === "start" ? 
 /** The same cards for machines: each leads to the Markdown copy of its page. */
 export const markdown = (current: Exclude<NextCard, "start">) => (lang: string) => {
   const l = ownPageLang(lang), w = nextWords(l)
-  return ["", `## ${w.title}`, "", ...nextCards(l, current).map((x) => `- [${w.cards[x].title}](${mdUrlFor(...place(x, l))}): ${w.cards[x].text}`), ""].join("\n")
+  return ["", `## ${w.title}`, "", ...nextCards(current).map((x) => `- [${w.cards[x].title}](${mdUrlFor(...place(x, l))}): ${w.cards[x].text}`), ""].join("\n")
 }

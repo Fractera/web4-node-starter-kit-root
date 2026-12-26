@@ -1,0 +1,463 @@
+{
+ "hero": {
+  "brand": "Start",
+  "h1": "KI-Agenten einrichten: für dich, Familie und Team",
+  "gold": "Sieben Wege: vom eigenen Computer bis zur schlüsselfertigen Einführung.",
+  "lead": "Fractera ist auf allen sieben Wegen gleich: deine Agenten, Projekte und dein Gedächtnis, gesteuert aus Telegram. Verschieden ist nur, wo es läuft und wie viel du selbst machst. Der erste Weg ist kostenlos, und mit ihm fängt man an.",
+  "facts": [
+   "Eigener Computer: 15–25 Minuten",
+   "Eigener Server: läuft rund um die Uhr",
+   "Schlüsselfertig: wir bereiten den Server vor"
+  ],
+  "get": "Fractera installieren",
+  "code": "Code auf GitHub",
+  "jump": "Alle Wege vergleichen",
+  "element": "Weiter unten steht oft das Wort „Element“. Das ist ein kleiner eigener Dienst mit seinem Agenten: eine Website, ein Shop oder ein Trainingstagebuch. Auf einem Server können bis zu 980 davon laufen, in der Praxis setzt der Arbeitsspeicher die Grenze."
+ },
+ "labels": {
+  "way": "Weg",
+  "need": "Was du brauchst",
+  "result": "Was du am Ende siehst",
+  "limit": "Wo die Grenze liegt",
+  "soon": "Bald"
+ },
+ "computer": {
+  "kicker": "Auf dem eigenen Computer",
+  "title": "Einen KI-Agenten auf dem eigenen Computer installieren",
+  "gold": "Der Hauptweg. Kostenlos, mit einem Link.",
+  "text": "Du machst auf GitHub deine eigene Kopie von Fractera und gibst Claude den Link dazu. Er installiert alles selbst, und danach spricht schon dein eigener Bot in Telegram mit dir.",
+  "steps": [
+   [
+    "Claude für den Computer installieren",
+    "Lade es von claude.com/download herunter, melde dich mit deinem Pro-Abo oder höher an und öffne den Tab Code."
+   ],
+   [
+    "Eigene Kopie von Fractera machen",
+    "Lege ein GitHub-Konto an, falls du noch keines hast, und klicke im Repository von Fractera auf Fork. Die Kopie gehört dir."
+   ],
+   [
+    "Dem Agenten den Link geben",
+    "Kopiere die Adresse deiner Kopie über den grünen Knopf Code und füge sie in Claude ein. Bitte ihn: „Installiere Fractera auf diesem Computer“."
+   ],
+   [
+    "Eigenen Bot anlegen",
+    "Nach wenigen Sekunden, spätestens nach drei Minuten, öffnet sich im Browser das Installationsfenster. Öffne in Telegram BotFather, lege einen Bot an und füge sein Token in dieses Fenster ein."
+   ],
+   [
+    "In deinem Bot auf Start tippen",
+    "Bestätige die Installation. Der Bot meldet jeden Schritt, und wenn alles fertig ist, öffnest du das Bedienfeld direkt in Telegram."
+   ]
+  ],
+  "need": "Ein Computer mit macOS, Windows oder Linux, ein Claude-Abo Pro oder höher, Konten bei GitHub und Telegram. Arbeitsspeicher am besten 8 GB und mehr.",
+  "result": "Ein arbeitender Agent in deinem Telegram. Meist dauert es 15–25 Minuten, auf einem Computer mit 8 GB Arbeitsspeicher etwa 30.",
+  "limit": "Der Agent arbeitet, solange der Computer an ist. Die Adresse im Internet ist vorläufig, dauerhaft wird sie mit einer eigenen Domain."
+ },
+ "server": {
+  "kicker": "Auf dem eigenen Server",
+  "title": "Ein KI-Agent auf dem eigenen Server arbeitet rund um die Uhr",
+  "gold": "Der Computer darf aus sein, der Agent macht weiter.",
+  "text": "Installiere Fractera zuerst auf einem Computer: Von dessen Bedienfeld aus wird der Server gestartet. Miete dann einen Server bei einem beliebigen Anbieter und gib seine Adresse und sein Passwort ein. Die Software installiert der Knoten selbst auf dem Server.",
+  "steps": [
+   [
+    "Server mieten",
+    "Ubuntu ab 8 GB Arbeitsspeicher und 4 Kernen genügt. Den ganzen Kauf zeigen wir am Beispiel von Contabo. Der Link dorthin ist ein Partnerlink: Der Anbieter zahlt uns für die Empfehlung."
+   ],
+   [
+    "Adresse und Passwort eingeben",
+    "Öffne im Bedienfeld die Seite zum Starten eines dedizierten Servers. Die Adresse kommt per E-Mail vom Anbieter, das Passwort legst du bei der Bestellung fest oder findest es in derselben E-Mail. Der Zugang gilt höchstens einen Tag, und der Knoten speichert das Passwort nicht."
+   ],
+   [
+    "Auf die Installation warten",
+    "Der Knoten prüft den Server, installiert die Software und verbindet den Bot. In unserer Messung dauerte das 41 Minuten."
+   ]
+  ],
+  "need": "Fractera auf einem Computer, ein gemieteter Server, ein Claude-Abo Pro oder höher.",
+  "result": "Ein zweites, eigenständiges Fractera auf dem Server. Das auf dem Computer bleibt, wie es war, und von dort kannst du den nächsten Server starten.",
+  "limit": "Die Miete für den Server zahlst du selbst an den Anbieter. Auch Updates und Sicherungen sind deine Sache."
+ },
+ "domain": {
+  "kicker": "Eigene Domain",
+  "title": "Domain mit dem Server verbinden: Kauf und Einträge",
+  "gold": "Dauerhafte Adresse, Anmeldung mit Passwort und Zertifikate.",
+  "text": "Die Domain brauchst du, damit die Adresse gleich bleibt und die Website über eine sichere Verbindung öffnet. Du kaufst einen Namen und leitest ihn mit zwei Einträgen auf deinen Server.",
+  "steps": [
+   [
+    "Einen Namen kaufen",
+    "Bei einem beliebigen Registrar. Bezahlt wird einmal im Jahr, der Preis hängt von der Endung ab."
+   ],
+   [
+    "Zwei Einträge anlegen",
+    "Beide Einträge sind vom Typ A und führen zur Adresse des Servers: einer mit dem Namen @, der andere mit einem Sternchen. Die genauen Werte zeigt der Knoten auf dem Bildschirm, du kopierst sie nur."
+   ],
+   [
+    "Prüfen und einschalten",
+    "Der Knoten prüft die Einträge und stellt kostenlose Zertifikate aus. Danach funktioniert die Anmeldung, und jeder deiner Dienste hat eine eigene Adresse."
+   ]
+  ],
+  "need": "Ein laufender Server und Zugang zum Konto beim Registrar.",
+  "result": "Deine Website und deine Dienste unter deinem eigenen Namen, mit einem Schloss in der Adresszeile.",
+  "limit": "Neue Einträge verbreiten sich nicht sofort im Internet: mal dauert es Minuten, mal einige Stunden."
+ },
+ "person": {
+  "kicker": "Einen Menschen dazuholen",
+  "title": "Familie und Team Zugang zum KI-Agenten geben",
+  "gold": "Ein QR-Code, und jeder hat seinen eigenen Agenten.",
+  "text": "Auf deinem Server kann mehr als nur dein Agent arbeiten. Jeder Eingeladene bekommt ein eigenes Element und einen eigenen Bot in Telegram, einen Computer braucht er nicht: Alles geht vom Telefon aus.",
+  "steps": [
+   [
+    "Mit der Stimme bitten",
+    "Sag deinem Agenten: „Mach einen Agenten für Marina“. Oder wähle im Bedienfeld ein Element, das als frei markiert ist."
+   ],
+   [
+    "QR-Code zeigen",
+    "Der Code öffnet sich direkt in Telegram. Man scannt ihn von deinem Bildschirm oder bekommt ihn als Link oder auf Papier. Er gilt für einen Menschen und nach der ersten Anmeldung nicht mehr."
+   ],
+   [
+    "Der Mensch bekommt seinen Agenten",
+    "Er meldet sich mit Google oder mit Login und Passwort an, tippt auf den Knopf für seinen Telegram-Bot und verbindet sein eigenes Claude-Abo. Danach sprechen die beiden allein."
+   ]
+  ],
+  "need": "Ein laufender Server mit eigener Domain. Der Mensch braucht Telegram, ein eigenes Claude-Abo und muss mindestens 18 Jahre alt sein.",
+  "result": "Der neue Mensch schreibt seinem Agenten im eigenen Telegram, und du siehst sein Element in deinem Bedienfeld.",
+  "limit": "Der Besitzer des Servers sieht alle Elemente, sag das dem, den du einlädst. Wie viele Menschen Platz haben, hängt vom Arbeitsspeicher ab: Unsere Schätzung steht in der Tabelle der Server."
+ },
+ "together": {
+  "kicker": "Gemeinsam installieren",
+  "title": "KI-Agenten mit einem Helfer in einer Stunde installieren",
+  "gold": "Eine Stunde, 150 $, auf deinem Computer.",
+  "text": "Wir verbinden uns über TeamViewer mit deinem Bildschirm und gehen die ganze Installation zu zweit durch. Du siehst jeden Schritt, und die Passwörter gibst du selbst ein.",
+  "steps": [
+   [
+    "Wir machen einen Termin aus",
+    "Vor dem Treffen prüfen wir, ob der Computer geeignet ist, und sagen dir, welche Konten du brauchst."
+   ],
+   [
+    "Wir installieren gemeinsam",
+    "Konten, Dienste, Abos, Domain und der Bot in Telegram: alles der Reihe nach, auf deinem Bildschirm."
+   ],
+   [
+    "Wir zeigen, wie man damit arbeitet",
+    "Du gibst dem Agenten in unserem Beisein die erste Aufgabe und stellst deine Fragen."
+   ]
+  ],
+  "need": "Ein Computer ab 16 GB Arbeitsspeicher und mit 256 GB freiem Platz. Das Claude-Abo und die Domain zahlst du selbst.",
+  "result": "Ein arbeitender Agent in deinem Telegram und Klarheit darüber, wie es weitergeht.",
+  "limit": "Wie beim ersten Weg arbeitet der Agent, solange der Computer an ist. Termine lassen sich noch nicht buchen."
+ },
+ "ready": {
+  "kicker": "Fertiger Server",
+  "title": "Fertiger Server mit KI-Agent für ein Jahr",
+  "gold": "Kauf, Installation und Einrichtung übernehmen wir.",
+  "text": "Du wählst die Leistung und zahlst für ein Jahr. Wir mieten den Server, installieren Fractera, verbinden die Domain und übergeben ein fertiges Projekt. Die Domain kann deine sein, oder wir kaufen einen freien Namen, den du nennst: für weitere 15 $ im Jahr.",
+  "need": "Ein Claude-Abo Pro oder höher. Es ist nicht im Preis enthalten: Du schließt es bei Anthropic ab und zahlst direkt dort.",
+  "result": "Eine E-Mail mit der Adresse des Projekts und dem Zugang. Du meldest dich nur noch an, verbindest dein Abo und schreibst dem Agenten in Telegram.",
+  "limit": "Die Kosten für die künstliche Intelligenz zahlst du getrennt. Der Weg ist ein Versuch, Bestellungen nehmen wir noch nicht an."
+ },
+ "all": {
+  "kicker": "Alles inklusive",
+  "title": "KI-Agent im Abo: alles inklusive",
+  "gold": "Eine Zahlung im Monat, künstliche Intelligenz inbegriffen.",
+  "text": "Server, Domain, Modelle und äußere Dienste sind schon verbunden und eingerichtet. Du füllst ein Formular aus, gibst dem Agenten einen Namen, legst dein Konto an und schreibst ihm sofort in Telegram. Eine eigene Domain kommt einmalig für 15 $ dazu.",
+  "freeTitle": "Ohne Limit",
+  "free": "Aufgaben und Projekte, Erinnerungen, Kalender, fertige Websites und Dienste. Es gibt nur eine Grenze: wie viel dein Server schafft. Fünfzig Elemente oder hundert, der Preis bleibt gleich.",
+  "startersTitle": "Starter jeden Monat",
+  "starters": "Ein Starter ist ein fertiger Dienst, der auf deinem Knoten installiert wird: Er wird einmal geschrieben und mit jedem Projekt verbunden. Jeden Monat nimmst du dir beliebige davon kostenlos: drei auf einem Server mit 8 GB Arbeitsspeicher, neun mit 12 GB, dreißig mit 24 GB. Ab 48 GB gibt es kein Limit.",
+  "paidTitle": "Aus dem Monatsvorrat",
+  "paid": "Neues bauen, Bilder, Video, Vertonung, die teuersten Modelle. Ist der Vorrat aufgebraucht, hält nur das an, Aufgaben und Chat laufen weiter.",
+  "modelTitle": "Welche künstliche Intelligenz darin arbeitet",
+  "model": "Das Modell für diesen Tarif wählt Fractera und behält sich vor, ein eigenes Modell auf einem eigenen Server zu verwenden. Dann verarbeiten wir deine Anfragen und kein fremdes Unternehmen. Möchtest du mit Claude arbeiten? Verbinde dein Abo, es wird getrennt bezahlt.",
+  "result": "Ein arbeitender Agent in Telegram gleich nach dem Formular. Abos und Schlüssel brauchst du nicht.",
+  "limit": "Die Anfragen gehen durch unseren Server, deshalb können wir hier nicht versprechen, dass die Daten nur bei dir bleiben. Was wir sehen und wie lange wir es speichern, schreiben wir, bevor der Tarif öffnet."
+ },
+ "team": {
+  "kicker": "Enterprise",
+  "title": "KI im Unternehmen, im Team oder in der Familie einführen",
+  "gold": "Ab drei Menschen, mit persönlichem Manager.",
+  "text": "Du erzählst, wie die Arbeit läuft und was du ändern möchtest. Ein Manager sieht sich deinen Fall persönlich an und schlägt einen Plan und Bedingungen vor: wo das System läuft, wer mit welchem Agenten arbeitet und was wir zuerst starten.",
+  "steps": [
+   [
+    "Anfrage senden",
+    "Einige Fragen zu dir, den Menschen und den Aufgaben. Die Prüfung kostet 10 €, der Betrag wird nicht erstattet."
+   ],
+   [
+    "Mit dem Manager sprechen",
+    "Ein persönliches Gespräch: was heute stört und welches Ergebnis du brauchst."
+   ],
+   [
+    "Plan und Bedingungen bekommen",
+    "Ein Plan für die Einführung, die Termine und der Preis für dein Team. Die Entscheidung bleibt bei dir."
+   ]
+  ],
+  "need": "Ein Team oder eine Familie ab drei Menschen.",
+  "result": "Ein Plan und ein Preis, die zu dir passen, und ein Mensch, der dafür einsteht.",
+  "limit": "Der Preis wird vereinbart, eine fertige Liste gibt es nicht. Anfragen nehmen wir noch nicht an."
+ },
+ "prices": {
+  "title": "Was ein Server kostet",
+  "switch": "Mit Sicherung",
+  "year": "im Jahr",
+  "month": "im Monat",
+  "readyNo": "KI nicht enthalten",
+  "allYes": "KI enthalten",
+  "memory": "Arbeitsspeicher",
+  "ram": "Arbeitsspeicher",
+  "gb": "GB",
+  "cores": "Prozessorkerne",
+  "ssd": "SSD-Speicher",
+  "nvme": "oder schnelleres NVMe",
+  "snap": "System-Snapshots",
+  "net": "Netzgeschwindigkeit, bis",
+  "traffic": "Datenverkehr",
+  "unlimited": "ohne Limit*",
+  "backup": "Sicherung",
+  "starters": "Kostenlose Starter im Monat",
+  "every": "ohne Limit",
+  "no": "nein",
+  "auto": "automatisch",
+  "note": "* Nach den Regeln des Rechenzentrums, dessen Bedingungen wir noch klären. Die Preise sind vorläufig, mit 21 % Steuer. Im Preis der Sicherung ist unsere Hilfe bei der Wiederherstellung enthalten. Die Zahl der Menschen ist unsere Schätzung und kein Lasttest: jeder hat drei Elemente, und nicht alle arbeiten gleichzeitig. Das Claude-Abo zahlt auf dem fertigen Server jeder selbst.",
+  "people": "Menschen, ungefähr"
+ },
+ "compare": {
+  "title": "Welcher Weg passt",
+  "gold": "Vor- und Nachteile nebeneinander, ungeschönt.",
+  "head": [
+   "Weg",
+   "Für wen",
+   "Was du machst",
+   "Was es kostet",
+   "Künstliche Intelligenz",
+   "Nachteile"
+  ],
+  "rows": [
+   [
+    "Eigener Computer",
+    "Ausprobieren und für sich arbeiten",
+    "Fünf Schritte mit Anleitung",
+    "Kostenlos",
+    "Eigenes Claude-Abo",
+    "Läuft, solange der Computer an ist"
+   ],
+   [
+    "Eigener Server",
+    "Es soll rund um die Uhr laufen",
+    "Server mieten, Adresse und Passwort eingeben",
+    "Miete an den Anbieter",
+    "Eigenes Claude-Abo",
+    "Updates und Sicherungen machst du"
+   ],
+   [
+    "Eigener Server und Domain",
+    "Du brauchst eine Website und eine feste Adresse",
+    "Zwei weitere Einträge beim Registrar",
+    "Miete und Domain",
+    "Eigenes Claude-Abo",
+    "Einträge brauchen Zeit"
+   ],
+   [
+    "Gemeinsam installieren",
+    "Selbst machen, aber mit Helfer",
+    "Eine Stunde dabei sein, Passwörter eingeben",
+    "150 $ einmalig",
+    "Eigenes Claude-Abo",
+    "Läuft, solange der Computer an ist"
+   ],
+   [
+    "Fertiger Server",
+    "Keine Zeit zum Einrichten",
+    "Leistung und Namen wählen",
+    "ab 167 € im Jahr",
+    "Eigenes Claude-Abo, getrennt bezahlt",
+    "Ein ganzes Jahr auf einmal zahlen"
+   ],
+   [
+    "Alles inklusive",
+    "Nicht an Technik denken wollen",
+    "Ein Formular ausfüllen",
+    "ab 49 € im Monat, Starter geschenkt",
+    "Im Preis enthalten",
+    "Anfragen gehen über unseren Server, Bauen und Inhalte haben ein Limit"
+   ],
+   [
+    "Enterprise",
+    "Familie oder Team ab drei Menschen",
+    "Von der Aufgabe erzählen",
+    "Nach Vereinbarung",
+    "Nach Vereinbarung",
+    "Die Prüfung der Anfrage kostet Geld"
+   ]
+  ]
+ },
+ "faq": {
+  "title": "Fragen zum Start",
+  "gold": "Kurz beantwortet, was am häufigsten gefragt wird.",
+  "items": [
+   [
+    "Womit fange ich an, wenn ich nichts von Servern verstehe?",
+    "Mit deinem eigenen Computer. Das ist kostenlos, und nach einer halben Stunde siehst du, ob du so einen Agenten brauchst. Auf einen Server kannst du an jedem Tag gehen."
+   ],
+   [
+    "Muss ich für Claude bezahlen?",
+    "Für den eigenen Computer, den eigenen und den fertigen Server ja: Du brauchst ein Abo Pro oder höher von Anthropic. Bei „Alles inklusive“ gehört die künstliche Intelligenz zum Preis."
+   ],
+   [
+    "Kann ich auf dem Computer anfangen und später einen Server starten?",
+    "Ja, so ist es gedacht. Der Server wird aus dem Fractera gestartet, das schon auf deinem Computer läuft, und lebt getrennt davon."
+   ],
+   [
+    "Können mehrere Menschen einen Server nutzen?",
+    "Ja. Ein Server mit 24 GB Arbeitsspeicher ist für etwa zwölf Menschen gedacht. Ein fertiger kostet 369 € im Jahr, das sind etwa 31 € für jeden. Jeder hat seinen eigenen Agenten und sein eigenes Claude-Abo."
+   ],
+   [
+    "Wem gehören meine Daten?",
+    "Dir. Auf deinem Computer und deinem Server liegen sie bei dir, und Claude bekommt, was für die Aufgabe nötig ist. Bei „Alles inklusive“ werden die Anfragen auf unserem Server verarbeitet."
+   ],
+   [
+    "Wann öffnen die bezahlten Wege?",
+    "Das gemeinsame Installieren, den fertigen Server, „Alles inklusive“ und Enterprise bereiten wir noch vor. Die Preise und Bedingungen auf dieser Seite sind vorläufig."
+   ]
+  ]
+ },
+ "final": {
+  "title": "Fang mit deinem eigenen Computer an",
+  "text": "Das ist kostenlos, und du kannst später einen anderen Weg wählen.",
+  "get": "Fractera installieren",
+  "code": "Code auf GitHub"
+ },
+ "guide": {
+  "button": "Videoanleitung",
+  "step": "Schritt",
+  "wide": "Volle Breite",
+  "narrow": "Verkleinern",
+  "note": "Hier erscheint das Video zu diesem Schritt. Bis dahin helfen dir Bild und Text."
+ },
+ "telegram": {
+  "button": "Kein Telegram?",
+  "title": "Telegram installieren",
+  "text": "Telegram ist kostenlos. Wähle, was dir passt: das Telefon, die App für den Computer oder einfach den Browser.",
+  "phone": "Auf dem Telefon",
+  "scan": "Richte die Kamera des Telefons auf den Code, dann öffnet sich der App-Store.",
+  "stores": [
+   [
+    "App Store, für iPhone",
+    "https://apps.apple.com/app/telegram-messenger/id686449807"
+   ],
+   [
+    "Google Play, für Android",
+    "https://play.google.com/store/apps/details?id=org.telegram.messenger"
+   ]
+  ],
+  "desk": "Am Computer, ohne Telefon zur Hand",
+  "deskText": "Du kannst im Browser bleiben oder die App installieren.",
+  "desks": [
+   [
+    "Telegram im Browser öffnen",
+    "https://web.telegram.org/"
+   ],
+   [
+    "Für Windows, macOS und Linux herunterladen",
+    "https://desktop.telegram.org/"
+   ]
+  ],
+  "note": "Ein Telegram-Konto hängt an einer Telefonnummer, beim Anmelden brauchst du sie also. Wenn du neu bei Telegram bist, geht die Registrierung in der App auf dem Telefon leichter."
+ },
+ "links": {
+  "computer": [
+   [
+    [
+     "Claude herunterladen",
+     "https://claude.com/download"
+    ],
+    [
+     "Abos und Preise von Claude",
+     "https://claude.com/pricing"
+    ]
+   ],
+   [
+    [
+     "Fractera auf GitHub",
+     "https://github.com/Fractera/web4-node-starter-kit"
+    ],
+    [
+     "Eigene Kopie machen (Fork)",
+     "https://github.com/Fractera/web4-node-starter-kit/fork"
+    ],
+    [
+     "GitHub-Konto anlegen",
+     "https://github.com/signup"
+    ]
+   ],
+   [
+    [
+     "Meine Kopien auf GitHub",
+     "https://github.com/settings/repositories"
+    ]
+   ],
+   [
+    [
+     "BotFather öffnen",
+     "https://t.me/BotFather"
+    ],
+    [
+     "Telegram im Browser",
+     "https://web.telegram.org/"
+    ]
+   ],
+   [
+    [
+     "Telegram im Browser",
+     "https://web.telegram.org/"
+    ]
+   ]
+  ],
+  "server": [
+   [
+    [
+     "Server von Contabo, Partnerlink",
+     "https://www.anrdoezrs.net/click-101757323-17083170"
+    ]
+   ],
+   [
+    [
+     "Konto bei Contabo",
+     "https://my.contabo.com/"
+    ]
+   ],
+   []
+  ],
+  "domain": [
+   [
+    [
+     "Namecheap, einer der Registrare",
+     "https://www.namecheap.com/"
+    ]
+   ],
+   [
+    [
+     "Prüfen, ob die Einträge verbreitet sind",
+     "https://dnschecker.org/"
+    ]
+   ],
+   []
+  ],
+  "team": [
+   [],
+   [],
+   []
+  ],
+  "person": [
+   [],
+   [],
+   []
+  ],
+  "together": [
+   [],
+   [
+    [
+     "TeamViewer herunterladen",
+     "https://www.teamviewer.com/"
+    ]
+   ],
+   []
+  ]
+ }
+}

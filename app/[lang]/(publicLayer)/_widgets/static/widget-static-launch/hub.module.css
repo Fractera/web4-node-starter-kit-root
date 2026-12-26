@@ -1,11 +1,11 @@
 /* «Launch» made anew (Roma, 2596) and the pages of the ways: only what the home does not have. The bands, the type, the buttons and the short screens are the home's own. */
 .anchor { position: absolute; top: -4rem; }
 /* the scene begins at the heading, not at the middle of the words (2589-2591) */
-.first { padding-top: clamp(48px, 5vw, 80px); }
+.first.first { padding-top: clamp(48px, 5vw, 80px); }
 @media (min-width: 68.01rem) { .first [data-block="lc230"] { margin-top: -4.5rem; } }
 
 /* the map: three columns by whose hands do the work, one line under another, the price of each in gold */
-.map { padding-block: clamp(56px, 5.5vw, 88px); }
+.map.map { padding-block: clamp(56px, 5.5vw, 88px); }
 .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); margin-top: 2.25rem; }
 .group { border-top: 2px solid rgb(255 217 164 / 0.55); }
 .groupName { margin: 0; padding: 1rem 0 0.35rem; font-family: inherit; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
@@ -23,7 +23,7 @@
 @media (hover: hover) { .entry:hover { background: rgb(255 255 255 / 0.07); } }
 
 /* a way in short */
-.short { padding-block: clamp(56px, 5vw, 84px); }
+.short.short { padding-block: clamp(56px, 5vw, 84px); }
 .picture > div > img { aspect-ratio: 16 / 10; border-radius: 28px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 80px -30px rgb(3 4 20 / 0.85); }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.25rem; margin: 1.25rem 0 0; }
 .price b { font-size: 1.75rem; font-weight: 740; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #fff; }
@@ -61,13 +61,13 @@
 
 /* the page of a way: its first screen, the facts beside the words */
 .opening { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 2.5rem clamp(32px, 5vw, 88px); }
-.trail { row-gap: 10px; }
+.trail.trail { row-gap: 10px; }
 .opening .lead { margin-top: 1.25rem; }
 .trail a { text-decoration: none; }
 .trail a:focus-visible { outline: 3px solid #ffd9a4; outline-offset: 4px; border-radius: 10px; }
 .here { display: inline-flex; align-items: center; gap: 0.5rem; padding-left: 0.85rem; border-left: 1px solid rgb(255 255 255 / 0.28); font-size: 1rem; font-weight: 560; color: #dcd8f3; }
 .here svg { width: 1.05rem; height: 1.05rem; color: #ffd9a4; }
-.keys { align-items: center; gap: 14px 16px; }
+.keys.keys { align-items: center; gap: 14px 16px; }
 .keys button { margin: 0 0 6px; }
 .facts { margin-top: 3.6rem; padding: clamp(1.4rem, 2.2vw, 2rem); border-radius: 26px; background: rgb(9 11 40 / 0.62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
 .factsPrice { display: grid; gap: 0.3rem; margin: 0 0 1.1rem; }
@@ -80,7 +80,7 @@
 .facts dd { margin: 0.2rem 0 0; font-size: 1.125rem; line-height: 1.45; color: #fff; text-wrap: pretty; }
 .scene { width: 100%; height: auto; margin-top: 2.5rem; }
 .others ul p:first-child::first-letter { text-transform: uppercase; }
-.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eight.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 @media (max-width: 68rem) {
   .groups, .chooser, .opening { grid-template-columns: minmax(0, 1fr); }
@@ -88,10 +88,10 @@
   .group { max-width: 40rem; }
   .answer { position: static; min-height: 0; }
   .facts, .scene { margin-top: 0; }
-  .eight { grid-template-columns: minmax(0, 1fr); }
+  .eight.eight { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
-  .map, .short { padding-block: 48px; }
+  .map.map, .short.short { padding-block: 48px; }
   .options { display: grid; }
   .option { width: 100%; }
   .door, .answer a[class*="btnP"] { width: 100%; }

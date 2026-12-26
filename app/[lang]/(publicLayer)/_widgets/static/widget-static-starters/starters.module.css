@@ -20,7 +20,7 @@
 .still { display: none; }
 
 /* one starter */
-.part { padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(28px, 3vw, 48px); content-visibility: auto; contain-intrinsic-size: auto 27rem; }
+.part.part { padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(28px, 3vw, 48px); content-visibility: auto; contain-intrinsic-size: auto 27rem; }
 .pair { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); margin: 0 auto; max-width: min(var(--home-w), 78rem); }
 .right { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .right .chip { order: 2; }
@@ -46,7 +46,7 @@
 .store { --font-heading: "Geologica Variable", system-ui, sans-serif; --font-body: "Geologica Variable", system-ui, sans-serif; }
 .store :is(h3, h3 a) { font-family: inherit; letter-spacing: -0.02em; }
 
-.finalText { margin: 1.25rem auto 0; max-width: 36rem; }
+.finalText.finalText { margin: 1.25rem auto 0; max-width: 36rem; }
 .finalBtns > div { justify-content: center; }
 
 @media (max-width: 68rem) {
@@ -56,7 +56,7 @@
   .right .chip { order: 0; }
   .chip { max-width: 12.5rem; justify-self: start; margin-left: -0.5rem; }
   .first .chip { max-width: 17rem; }
-  .part { padding-top: 1.5rem; padding-bottom: 1.75rem; }
+  .part.part { padding-top: 1.5rem; padding-bottom: 1.75rem; }
   .body { margin-bottom: 0.6rem; }
 }
 

@@ -350,6 +350,17 @@
    "repo": "https://github.com/wondelai/skills"
   },
   {
+   "id": "wondelai/skills@microinteractions",
+   "name": "Microinteractions",
+   "by": "wondelai/skills",
+   "href": "/en/design/microinteractions-skill",
+   "ready": true,
+   "preview": "microinteractions",
+   "note": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation…",
+   "stars": 2563,
+   "repo": "https://github.com/wondelai/skills"
+  },
+  {
    "id": "cursor/plugins@principle-exhaust-the-design-space",
    "name": "Principle Exhaust The Design Space",
    "by": "cursor/plugins",
@@ -404,15 +415,15 @@
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   },
   {
-   "id": "wondelai/skills@microinteractions",
-   "name": "Microinteractions",
-   "by": "wondelai/skills",
-   "href": "/en/design/microinteractions-skill",
+   "id": "hamen/material-3-skill@material-3",
+   "name": "Material 3",
+   "by": "hamen/material-3-skill",
+   "href": "/en/design/material-3-skill",
    "ready": true,
-   "preview": "microinteractions",
-   "note": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation…",
-   "stars": 2563,
-   "repo": "https://github.com/wondelai/skills"
+   "preview": "material-3",
+   "note": "The skill guides an agent through implementing Google's Material Design 3 interface system, with Jetpack Compose Material3 as the primary…",
+   "stars": 1540,
+   "repo": "https://github.com/hamen/material-3-skill"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -671,16 +682,6 @@
    "note": "This skill gives an agent a local search tool over bundled design datasets: styles, color palettes, font pairings, UX rules, chart types…",
    "stars": 49052,
    "repo": "https://github.com/sickn33/agentic-awesome-skills"
-  },
-  {
-   "id": "hamen/material-3-skill@material-3",
-   "name": "Material 3",
-   "by": "hamen/material-3-skill",
-   "href": "https://design.fractera.ai/en/material-3-skill",
-   "ready": false,
-   "note": "The skill guides an agent through implementing Google's Material Design 3 interface system, with Jetpack Compose Material3 as the primary…",
-   "stars": 1540,
-   "repo": "https://github.com/hamen/material-3-skill"
   }
  ]
 }

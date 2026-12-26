@@ -1,0 +1,317 @@
+{
+ "key": "865a7db0bc2fda17",
+ "problems": [],
+ "films": {
+  "yes": {
+   "answers": 25,
+   "shape": 42,
+   "half": 166,
+   "gone": 140,
+   "told": 244,
+   "still": 609,
+   "ends": 0.002,
+   "wrong": 0,
+   "low": 360,
+   "jumps": 0,
+   "both": 0,
+   "pictures": 35,
+   "depths": [
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     0.99
+    ],
+    [
+     100,
+     0.8
+    ],
+    [
+     150,
+     0.52
+    ],
+    [
+     200,
+     0.35
+    ],
+    [
+     300,
+     0.16
+    ],
+    [
+     400,
+     0.07
+    ],
+    [
+     600,
+     0
+    ]
+   ]
+  },
+  "undo": {
+   "answers": 9,
+   "shape": 25,
+   "half": 75,
+   "gone": 9,
+   "told": 9,
+   "still": 317,
+   "ends": 1,
+   "wrong": 0,
+   "low": 360,
+   "jumps": 0,
+   "both": 0,
+   "pictures": 29,
+   "depths": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0.19
+    ],
+    [
+     100,
+     0.65
+    ],
+    [
+     150,
+     0.84
+    ],
+    [
+     200,
+     0.93
+    ],
+    [
+     300,
+     1
+    ],
+    [
+     400,
+     1
+    ],
+    [
+     600,
+     1
+    ]
+   ]
+  },
+  "lengths": [
+   [
+    615,
+    317
+   ],
+   [
+    593,
+    306
+   ],
+   [
+    600,
+    322
+   ],
+   [
+    625,
+    315
+   ],
+   [
+    609,
+    332
+   ]
+  ]
+ },
+ "late": {
+  "320": 0.0009638671875,
+  "360": 0.0019260253906249998,
+  "390": 0.0022320711228754624,
+  "430": 0.0017998153294148844,
+  "820": 0.0024161265686198944,
+  "1440": 0.004790499614197531
+ },
+ "fill": {
+  "answers": 25,
+  "half": 166,
+  "gone": 140,
+  "told": 244,
+  "still": 609,
+  "back": 317,
+  "undoAnswers": 9,
+  "pictures": 35,
+  "depths": "| 0 | 1.00 |\n| 50 | 0.99 |\n| 100 | 0.80 |\n| 150 | 0.52 |\n| 200 | 0.35 |\n| 300 | 0.16 |\n| 400 | 0.07 |\n| 600 | 0.00 |",
+  "word": 16,
+  "air": 12,
+  "high": 48,
+  "end": 52,
+  "side": 18,
+  "smallest": 13,
+  "words": "0.20",
+  "spacesN": 1078,
+  "waiting": 9,
+  "press": 21,
+  "headings": 26,
+  "yes390": 515,
+  "yes360": 481,
+  "yes320": 441,
+  "lowest": "4.58",
+  "pairsN": 25,
+  "late": "0.0048",
+  "moved": 0,
+  "jumped": 368,
+  "things": 21,
+  "tried": "| «Yes» by Enter | key | at once, nothing moves | as promised |\n| Enter again | key | at once, nothing moves | as promised |\n| Escape | key | at once, nothing moves | as promised |\n| «Yes» by Space, Tab, «Undo» by Space | key | at once, nothing moves | as promised |\n| Enter and Escape as fast as it goes | key | at once, nothing moves | as promised |\n| Escape in the middle | mouse, then key | wavy again at once | as promised |\n| «Yes» twice at once | finger | at once | as promised |\n| «Yes» twice at once | mouse | stays yes, nothing happens twice | as promised |\n| «Yes» again while the waves draw in | finger | at once | as promised |\n| «Yes» again when it is still | finger | at once | as promised |\n| «Undo» while the request fades | finger | at once | as promised |\n| «Yes» again while the waves draw in | mouse | stays yes, the waves go on | as promised |\n| «Undo» in the middle | finger | at once | as promised |\n| «Yes» while the waves come back | finger | at once | as promised |\n| «Yes», «Undo», «Yes» as fast as it goes | finger | at once | as promised |\n| «Yes» again when it is still | mouse | stays yes | as promised |\n| «Undo» while the request fades | mouse | wavy again | as promised |\n| «Undo» in the middle | mouse | the waves come back from where they are | as promised |\n| «Yes» while the waves come back | mouse | they draw in from where they are | as promised |\n| «Yes», «Undo», «Yes» as fast as it goes | mouse | the last press wins | as promised |",
+  "triedN": 20
+ },
+ "pairs": [
+  {
+   "text": "#FFF7FB",
+   "ground": "#D11C9B",
+   "ratio": 4.59,
+   "what": "open «#D11C9B»"
+  },
+  {
+   "text": "#FFF8F5",
+   "ground": "#B94A00",
+   "ratio": 4.95,
+   "what": "last «Everything is ready. It waits for »"
+  },
+  {
+   "text": "#B94A00",
+   "ground": "#FFF8F5",
+   "ratio": 4.95,
+   "what": "first screen «Yes»"
+  },
+  {
+   "text": "#2F001F",
+   "ground": "#F64ABB",
+   "ratio": 5.8,
+   "what": "open «#F64ABB»"
+  },
+  {
+   "text": "#FFF7FB",
+   "ground": "#B40083",
+   "ratio": 6.1,
+   "what": "open «#B40083»"
+  },
+  {
+   "text": "#FFF8F5",
+   "ground": "#A24000",
+   "ratio": 6.12,
+   "what": "open «#A24000»"
+  },
+  {
+   "text": "#890064",
+   "ground": "#FFD0E9",
+   "ratio": 6.87,
+   "what": "versus «An account with the company»"
+  },
+  {
+   "text": "#581E00",
+   "ground": "#FFA67E",
+   "ratio": 6.88,
+   "what": "open «#FFA67E»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FF89D0",
+   "ratio": 7.91,
+   "what": "open «#FF89D0»"
+  },
+  {
+   "text": "#890064",
+   "ground": "#FFECF6",
+   "ratio": 8.27,
+   "what": "open «The skill has an audit of ten part»"
+  },
+  {
+   "text": "#FFF7FB",
+   "ground": "#890064",
+   "ratio": 8.88,
+   "what": "open «#890064»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FFAEDC",
+   "ratio": 10.02,
+   "what": "open «#FFAEDC»"
+  },
+  {
+   "text": "#FFAEDC",
+   "ground": "#2F001F",
+   "ratio": 10.82,
+   "what": "hours «The larger a shape, the more was f»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FFBFE3",
+   "ratio": 11.21,
+   "what": "open «#FFBFE3»"
+  },
+  {
+   "text": "#FFF7FB",
+   "ground": "#620046",
+   "ratio": 12.41,
+   "what": "open «#620046»"
+  },
+  {
+   "text": "#581E00",
+   "ground": "#FFF8F5",
+   "ratio": 12.49,
+   "what": "open «#FFF8F5»"
+  },
+  {
+   "text": "#FFF8F5",
+   "ground": "#581E00",
+   "ratio": 12.49,
+   "what": "open «#581E00»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FFD0E9",
+   "ratio": 12.54,
+   "what": "last «Your assistant. Finally yours.»"
+  },
+  {
+   "text": "#FFD0E9",
+   "ground": "#3D002A",
+   "ratio": 12.54,
+   "what": "last «Get Fractera free»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FFECF6",
+   "ratio": 15.08,
+   "what": "open «#FFECF6»"
+  },
+  {
+   "text": "#FFECF6",
+   "ground": "#3D002A",
+   "ratio": 15.08,
+   "what": "open «Read the code»"
+  },
+  {
+   "text": "#FFF7FB",
+   "ground": "#3D002A",
+   "ratio": 16.19,
+   "what": "open «#3D002A»"
+  },
+  {
+   "text": "#3D002A",
+   "ground": "#FFF7FB",
+   "ratio": 16.19,
+   "what": "open «#FFF7FB»"
+  },
+  {
+   "text": "#FFECF6",
+   "ground": "#2F001F",
+   "ratio": 16.29,
+   "what": "hours «It remembers, so you can focus on »"
+  },
+  {
+   "text": "#FFF7FB",
+   "ground": "#2F001F",
+   "ratio": 17.49,
+   "what": "open «#2F001F»"
+  }
+ ]
+}

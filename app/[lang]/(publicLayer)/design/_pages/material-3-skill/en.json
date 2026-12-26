@@ -1,0 +1,284 @@
+{
+  "title": "Material 3 — design skill by hamen",
+  "description": "Gives an AI agent a ready system of colour, shape and type, retold from Google's Material Design 3. Android first. Our two audits of one page, and what stayed.",
+  "keywords": "material 3, hamen/material-3-skill, Material Design 3, Material You, tonal palette, seed colour, Jetpack Compose, design audit, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Pick one colour and get the rest worked out for you: the ground, the words, the buttons, the night version. That is roughly what this skill gives an AI agent. It brings a whole ready system, Google's Material Design 3, so that the agent follows rules where it would otherwise go by eye.",
+      "bid": "fxekp"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Material 3 skill is",
+      "bid": "ij8oz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Whom it is for",
+      "bid": "y0kcw"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is for people who build for Android, or who want one ready system of colour, shape and type instead of choosing by eye. For a web page it gives you less. The skill says so itself: Google's web components are only kept alive, and the newest shapes, the ones that change into one another, do not exist for the web.",
+      "bid": "kc4hs"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Who made it, and who did not",
+      "bid": "o0fwn"
+    },
+    {
+      "kind": "text-p",
+      "text": "Material Design 3 belongs to Google. This skill is a retelling of it by hamen, whose licence names CWTI Ltd. Google did not write it and has nothing to do with our preview. Its README calls it \"a best-effort distillation\" and warns that it may drift as Google changes the original. A person and an AI agent put it together from public documents and from what the model had learned before. When we quote rules here, they are the skill's words, and we did not compare them with Google's own pages.",
+      "bid": "zfyxc"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "su2f0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One seed, many tones",
+      "bid": "etah9"
+    },
+    {
+      "kind": "text-p",
+      "text": "You give the agent a single colour, the seed. It makes rows of tones from it, numbered from 0, which is black, to 100, which is white. Each tone gets a job by name. In a light design the main colour is tone 40 and the text on it tone 100. In a dark one the main colour is tone 80. Colours are used in fixed pairs, so words stay readable when the seed changes.",
+      "bid": "cya0a"
+    },
+    {
+      "kind": "text-p",
+      "text": "Depth works the same way. What lies higher has another tone. Shadows are kept for busy backgrounds.",
+      "bid": "xisdj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Named shapes, named widths",
+      "bid": "fio78"
+    },
+    {
+      "kind": "text-p",
+      "text": "Corners come from a list of ten, from square to fully round. Buttons are fully round, cards have a medium corner. Text has five steps, from display down to label, each in three sizes. The layout is asked to change at four widths: 600, 840, 1200 and 1600. Whatever you touch should be at least 48 units wide and high.",
+      "bid": "fop9k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "An audit in ten parts",
+      "bid": "iul4z"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ask for an audit and the agent scores a page or an app from 0 to 10 in ten parts: colour, typography, shape, elevation, components, layout, navigation, motion, accessibility and theming. Seven or more passes. You get the scores, the reasons, and a list of repairs with the heaviest first.",
+      "bid": "o0467"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "d00df"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good when the system may decide",
+      "bid": "tcth5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill covers more than thirty components, first of all for Jetpack Compose, the Android toolkit. Flutter comes second. If you build an Android app and are happy for it to look like one, the agent has an answer for nearly everything. If you want a page that looks like nobody else's, the skill will not bring the idea. It brings order to an idea you already have.",
+      "bid": "hifc8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "y7oeb"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring a seed colour, and say what you build for: Compose, Flutter or the web. You can ask for a component, a theme, a layout, a whole app frame or an audit. If you want a typeface of your own, say so. The skill calls Roboto the right default, though it also explains how to replace it.",
+      "bid": "twilf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "g5240"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "j46z1"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a link to its code, and you search it in your own words.",
+      "bid": "xot7x"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round on a test page",
+      "bid": "ysaqj"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills and, if you like, add a brief. The element's own agent then builds the same test home page with each of them, one at a time, usually in about ten minutes, on your Claude subscription. You compare them on a computer and a phone, and your live site stays as it is. The studio and its skills are free. When you approve a winner, its colours, fonts and shapes become the design of the element.",
+      "bid": "esjbq"
+    },
+    {
+      "kind": "text-p",
+      "text": "For this skill, put a colour and an idea into the brief. A Fractera page is a web page, so what helps there is the rules for colour, shape and type, and not the Android parts.",
+      "bid": "t0k9c"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "pcdfa"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Sixty, then seventy-four",
+      "bid": "rt79t"
+    },
+    {
+      "kind": "text-p",
+      "text": "We ran the audit twice on our own preview. The page as first drawn got 60 of 100. The headline was cut off on a phone, one huge shape lay over text, and two of the three links at the top were missing on smaller screens. The orange had turned brown. We mended these, and a few shapes that ran into each other, and counted 74. Both counts are ours.",
+      "bid": "qk4fr"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What stayed",
+      "bid": "u54v6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Two parts still do not pass. Components have 5 of 10, because our buttons, table and questions are plain HTML and not parts of the system. Navigation has 6. The skill offers bars, rails and floating buttons for apps with several screens. Ours is a single page with three links, and on a phone only the link to the code is left.",
+      "bid": "k3hv3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Tones we counted ourselves",
+      "bid": "xj14t"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill counts tones with a library from Google. We used no library. Our own small script does the count in another colour space, so our numbers may differ a little from the official tool. We did not measure by how much. What we did measure is contrast, for all three seeds you can choose on the page, and every pair of words passes 4.5 to 1.",
+      "bid": "l27c5"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow",
+      "bid": "hddme"
+    },
+    {
+      "kind": "text-p",
+      "text": "Our type is larger than the skill's, because its sizes are made for an app in the hand. The ground is darker than its table asks, so that you can see the seed. The typeface is Parkinsans and not Roboto. Corners in the drawings grow with the window and do not keep to the ten names. The page does not switch to dark when your device does, because night means something in its story. And the wave that becomes a circle is drawn by our own script, since the web has no such thing in this system.",
+      "bid": "uk9gl"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What is still open",
+      "bid": "ivtm3"
+    },
+    {
+      "kind": "text-p",
+      "text": "We measured windows from 320 to 1920 pixels wide in one browser engine. We have not tried a real phone, Safari, Firefox, Windows, a folding device or a screen reader, and we asked nobody whether they understand the wavy edge. We did not build an Android app with the skill either, and that is its main purpose. The idea of the page, its seed and its scene came with our task, so they are no merit of the skill.",
+      "bid": "wbujm"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "zqtjg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "ya8ad"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`hamen/material-3-skill@material-3`"
+        ],
+        [
+          "Source",
+          "[hamen/material-3-skill](https://github.com/hamen/material-3-skill/tree/master/skills/material-3)"
+        ],
+        [
+          "Author",
+          "hamen (CWTI Ltd)"
+        ],
+        [
+          "Licence",
+          "MIT License, Copyright (c) 2026 CWTI Ltd"
+        ],
+        [
+          "GitHub stars",
+          "1,685 on 26 December 2026, for the whole repository, which holds this one skill"
+        ],
+        [
+          "Version we read",
+          "1.1.1"
+        ],
+        [
+          "Install",
+          "`npx --yes skills add hamen/material-3-skill --skill material-3 -y`"
+        ]
+      ],
+      "bid": "vadxt"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "d94oi"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/material-3/index.html) opens with one enormous orange shape with a wavy edge. In it stands \"Lunch for eight on Sunday. Order it?\" Press \"Yes\". The waves draw in, the edge becomes a true circle, the orange turns pink, and a sentence says \"Now it fills in the order. You press the pay button.\" \"Undo\" or the Escape key brings the waves back. On a phone, and when you use the keyboard, the change happens at once.",
+      "bid": "u18xj"
+    },
+    {
+      "kind": "text-p",
+      "text": "The words are the Fractera landing page. In the section \"Open code.\" you can press \"Orchid\", \"Teal\" or \"Blue\": the whole section takes its colours from that seed, and the row of tones shows the new numbers. The button \"Read how it was drawn\" opens the full report, with both audits.",
+      "bid": "nbqj0"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Material 3",
+      "page": "/design-live/material-3/index.html",
+      "shot": "/design-live/material-3/desktop.png",
+      "bid": "c7s9v"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Material 3 skill?",
+          "a": "A set of instructions that lets an AI agent build and review interfaces by the rules of Google's Material Design 3: colour, shape, type, layout, components."
+        },
+        {
+          "q": "Is it made by Google?",
+          "a": "No. Google made Material Design 3. The skill retells it and comes from hamen, CWTI Ltd."
+        },
+        {
+          "q": "Can I use it for a website?",
+          "a": "Yes, with less to gain. Its rules for colour, shape and type work anywhere. But it is written for Android first, and the newest shapes are not there for the web."
+        },
+        {
+          "q": "Does it need extra software?",
+          "a": "The skill has no scripts of its own. For exact tones it points to a library from Google, and for web components to another one. Our preview used neither."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "g4ech"
+    }
+  ]
+}

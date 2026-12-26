@@ -1,0 +1,31 @@
+{
+ "first": {
+  "commit": "80d8dfe",
+  "rows": [
+   ["Color tokens", 6, "Every colour comes from the seed and carries the name of a role; the style sheet holds no raw colour. But at 390 and 820 px the words of «Knows you» lay on the huge orange shape: a pair nobody meant. The orange, tone 40, looked brown."],
+   ["Typography", 7, "Five steps, two names for the typeface, sizes as variables. Sizes are larger than the skill's, and the headline has a size of its own."],
+   ["Shape", 6, "Buttons are full, one formula for the rest. The two openings stood out of the wall of the house; two shapes of the night and two of the steps ran into each other."],
+   ["Elevation", 9, "Depth is tone alone. No shadow anywhere."],
+   ["Components", 5, "Plain HTML that follows the filled and the outlined button; no component of the system, and a whole tone in the place of its state layers."],
+   ["Layout", 4, "The five classes were there. At 1440 px the headline touched the scene and the question of the morning lay on its first answer; at 390 and 820 px the huge shape covered text and showed four waves, not two."],
+   ["Navigation", 4, "Three links in a small top bar on a computer; under 1200 px two of them were simply gone."],
+   ["Motion", 8, "The skill's curve and its durations by name. No springs."],
+   ["Accessibility", 4, "Buttons of 48 px and more, visible focus, one heading level after another. But at 390 px the headline was cut by the window, and dark words stood on dark orange."],
+   ["Theming", 7, "Roles on the root, a dark scheme for one section, three seeds for another. The page does not follow the dark setting of a device."]
+  ]
+ },
+ "last": {
+  "rows": [
+   ["Color tokens", 8, "Every pair is measured for all three seeds. The drawings name a tone and not always a role, and the ground is darker than the skill's table has it."],
+   ["Typography", 7, "As before: the five steps are kept, the sizes are ours."],
+   ["Shape", 8, "Every outline is tested, nothing runs into anything. The corners of the drawings are not the named steps."],
+   ["Elevation", 9, "Depth is tone alone. No shadow anywhere."],
+   ["Components", 5, "Not changed: still plain HTML."],
+   ["Layout", 8, "Looked at on both sides of every border; no word is cut or covered. The drawings are wider than the skill allows for content."],
+   ["Navigation", 6, "The three links stay down to 600 px. On a phone only the link to the code is left. There is no bar, rail or drawer, by choice."],
+   ["Motion", 8, "Measured picture by picture; no movement for a key, a phone or a wish for less. No springs."],
+   ["Accessibility", 8, "Contrast read from pictures, buttons of 48 px and more, keys tried, 200 % zoom. No screen reader and no person has tried it."],
+   ["Theming", 7, "As before: the device's dark setting is not followed."]
+  ]
+ }
+}

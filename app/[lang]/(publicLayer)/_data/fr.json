@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Équipe et famille",
+      "title": "Des agents IA pour l’équipe et la famille sur un seul serveur",
+      "sub": "Un serveur pour tous, et à chacun son agent.",
+      "how": "Montrez un QR code à quelqu’un, et son propre agent apparaît dans son Telegram. La base de données, les fichiers et la mémoire du serveur sont communs, mais chacun y a sa place. Un service que vous avez créé ou acheté sur la marketplace est aussitôt ouvert à tous.",
+      "gain": "Vous achetez un service une fois et toute l’équipe s’en sert : deux personnes sur un petit serveur, ou une soixantaine sur un grand. L’abonnement Claude et la génération payante restent propres à chacun.",
+      "recipe": "vous avez un studio de publicité et vous avez acheté un service de clips vidéo avec montage, musique et effets spéciaux. Le matin, une graphiste en fait un clip pour un café ; l’après-midi, un responsable monte une vidéo pour un garage.",
+      "caption": "Le studio et le service sont inventés pour l’exemple. 60 personnes, c’est notre estimation pour 96 Go de mémoire."
+    },
     "talk": {
       "kicker": "Modèles et effort",
       "title": "Opus, Sonnet ou Haiku : le bon modèle Claude pour chaque tâche",
@@ -472,7 +481,7 @@
       "title": "Deux Mini Apps Telegram pour piloter votre équipe IA",
       "sub": "Le QG personnel mène les projets, le Pult gère le serveur.",
       "how": "Votre nœud a deux applications dans Telegram. Le QG personnel mène les projets : affaires, sites et applications. Le Pult pilote le serveur : abonnements, charge, questions des agents. Par le Pult, les agents du cœur observent aussi de l’extérieur le travail du QG personnel : ils jugent la marche des affaires et repèrent où les requêtes à l’IA peuvent coûter moins et viser plus juste.",
-      "gain": "Un seul Pult garde à l’œil plusieurs QG personnels de personnes différentes : un pour chaque employé et chaque membre de la famille, chacun avec sa propre vie. Un seul ordinateur peut en héberger jusqu’à mille.",
+      "gain": "Un seul Pult garde à l’œil plusieurs QG personnels de personnes différentes : un pour chaque employé et chaque membre de la famille, chacun avec sa propre vie. Un grand serveur en héberge une soixantaine, selon notre estimation.",
       "recipe": "dans le QG personnel du café Cherry, vous gérez les achats, les équipes et les commandes, et le Pult remarque où ses requêtes à l’IA pourraient coûter moins et propose la correction.",
       "caption": "À gauche, le Pult ; à droite, un QG personnel. Données d’exemple.",
       "pult": "Le Pult de votre serveur",

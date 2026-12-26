@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Team e famiglia",
+      "title": "Agenti IA per il team e la famiglia su un solo server",
+      "sub": "Un server per tutti e un agente per ciascuno.",
+      "how": "Mostra a una persona un codice QR e nel suo Telegram compare un agente tutto suo. Database, file e memoria del server sono in comune, ma ognuno ha il proprio posto. Un servizio che hai creato o comprato nel marketplace è subito a disposizione di tutti.",
+      "gain": "Compri un servizio una volta e ci lavora tutto il team: due persone su un server piccolo o circa 60 su uno grande. L’abbonamento a Claude e la generazione a pagamento sono di ciascuno.",
+      "recipe": "hai uno studio pubblicitario e hai comprato un servizio per videoclip con montaggio, musica ed effetti speciali. La mattina una designer ci fa un clip per un bar, il pomeriggio un responsabile monta un video per una concessionaria.",
+      "caption": "Lo studio e il servizio sono inventati per l’esempio. 60 persone è la nostra stima per 96 GB di memoria."
+    },
     "talk": {
       "kicker": "Modelli e impegno",
       "title": "Opus, Sonnet o Haiku: il modello Claude giusto per ogni compito",
@@ -472,7 +481,7 @@
       "title": "Due Mini App di Telegram per guidare il tuo team IA",
       "sub": "Il Quartier generale personale segue i progetti, il Pult gestisce il server.",
       "how": "Il tuo nodo ha due app su Telegram. Il Quartier generale personale porta avanti i progetti: faccende, siti e app. Il Pult governa il server: abbonamenti, carico, domande degli agenti. Attraverso il Pult, inoltre, gli agenti del nucleo osservano dall’esterno il lavoro del Quartier generale: valutano come vanno le faccende e trovano dove le richieste all’IA possono costare meno ed essere più precise.",
-      "gain": "Un solo Pult tiene d’occhio insieme più Quartier generali personali di persone diverse: uno per ogni dipendente e familiare, ciascuno con la propria vita. Un solo computer può ospitarne fino a mille.",
+      "gain": "Un solo Pult tiene d’occhio insieme più Quartier generali personali di persone diverse: uno per ogni dipendente e familiare, ciascuno con la propria vita. Un server grande ne ospita circa 60, secondo la nostra stima.",
       "recipe": "nel Quartier generale personale del caffè Cherry gestisci acquisti, turni e ordini, e il Pult nota dove le sue richieste all’IA potrebbero costare meno e propone la correzione.",
       "caption": "A sinistra il Pult, a destra un Quartier generale personale. Dati di esempio.",
       "pult": "Il Pult del tuo server",

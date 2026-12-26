@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Equipo y familia",
+      "title": "Agentes de IA para equipos y familias en un solo servidor",
+      "sub": "Un servidor para todos y un agente propio para cada uno.",
+      "how": "Muestra a alguien un código QR y en su Telegram aparece su propio agente. La base de datos, los archivos y la memoria del servidor son comunes, pero cada persona tiene su lugar. Un servicio que creaste o compraste en el marketplace queda al momento a disposición de todos.",
+      "gain": "Compras un servicio una vez y todo el equipo trabaja con él: dos personas en un servidor pequeño o unas 60 en uno grande. La suscripción a Claude y la generación de pago son de cada uno.",
+      "recipe": "tienes un estudio de publicidad y compraste un servicio de videoclips con montaje, música y efectos especiales. Por la mañana una diseñadora hace un clip para una cafetería y por la tarde un gestor monta un vídeo para un concesionario.",
+      "caption": "El estudio y el servicio son inventados. 60 personas es nuestra estimación para 96 GB de memoria."
+    },
     "talk": {
       "kicker": "Modelos y esfuerzo",
       "title": "Opus, Sonnet o Haiku: el modelo de Claude adecuado para cada tarea",
@@ -472,7 +481,7 @@
       "title": "Dos Mini Apps de Telegram para dirigir tu equipo de IA",
       "sub": "El Cuartel personal lleva los proyectos, el Pult gestiona el servidor.",
       "how": "Tu nodo tiene dos aplicaciones en Telegram. El Cuartel personal lleva los proyectos: asuntos, sitios y aplicaciones. El Pult gestiona el servidor: suscripciones, carga, las preguntas de los agentes. Además, a través del Pult los agentes del núcleo observan desde fuera cómo trabaja el Cuartel personal: valoran cómo van los asuntos y encuentran dónde las peticiones a la IA pueden costar menos y acertar más.",
-      "gain": "Un solo Pult vigila a la vez varios Cuarteles personales de distintas personas: uno para cada empleado y cada miembro de la familia, cada uno con su propia vida. Un solo ordenador puede alojar hasta mil.",
+      "gain": "Un solo Pult vigila a la vez varios Cuarteles personales de distintas personas: uno para cada empleado y cada miembro de la familia, cada uno con su propia vida. Un servidor grande aloja unos 60, según nuestra estimación.",
       "recipe": "en el Cuartel personal de la cafetería Cherry llevas las compras, los turnos y los pedidos, y el Pult detecta dónde sus peticiones a la IA podrían costar menos y propone el cambio.",
       "caption": "A la izquierda, el Pult; a la derecha, un Cuartel personal. Datos de ejemplo.",
       "pult": "El Pult de tu servidor",

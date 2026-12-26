@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Team und Familie",
+      "title": "KI-Agenten für Team und Familie auf einem Server",
+      "sub": "Ein Server für alle, und jeder hat seinen eigenen Agenten.",
+      "how": "Zeig jemandem einen QR-Code, und in seinem Telegram erscheint ein eigener Agent. Datenbank, Dateien und Gedächtnis des Servers sind gemeinsam, doch jeder hat dort seinen eigenen Platz. Ein Dienst, den du gebaut oder im Marktplatz gekauft hast, steht sofort allen offen.",
+      "gain": "Du kaufst einen Dienst einmal, und das ganze Team arbeitet damit: zwei Personen auf einem kleinen Server oder etwa 60 auf einem großen. Das Claude-Abo und kostenpflichtige Generierung hat jeder selbst.",
+      "recipe": "du hast eine Werbeagentur und einen Dienst für Videoclips mit Schnitt, Musik und Spezialeffekten gekauft. Morgens macht eine Designerin damit einen Clip für ein Café, nachmittags ein Manager ein Video für ein Autohaus.",
+      "caption": "Agentur und Dienst sind für das Beispiel erfunden. 60 Personen sind unsere Schätzung für 96 GB Arbeitsspeicher."
+    },
     "talk": {
       "kicker": "Modelle und Aufwand",
       "title": "Opus, Sonnet oder Haiku: das passende Claude-Modell für jede Aufgabe",
@@ -472,7 +481,7 @@
       "title": "Zwei Telegram Mini Apps für dein KI-Team",
       "sub": "Das persönliche Hauptquartier führt die Projekte, das Pult steuert den Server.",
       "how": "Dein Knoten hat in Telegram zwei Apps. Das persönliche Hauptquartier führt Projekte: Aufgaben, Websites und Apps. Das Pult steuert den Server: Abos, Auslastung, die Fragen der Agenten. Über das Pult sehen die Agenten des Kerns außerdem von außen zu, wie das Hauptquartier arbeitet: Sie bewerten, wie die Aufgaben laufen, und finden, wo KI-Anfragen günstiger und treffsicherer werden können.",
-      "gain": "Ein Pult behält mehrere persönliche Hauptquartiere verschiedener Menschen zugleich im Blick: eines für jeden Mitarbeiter und jedes Familienmitglied, jedes mit eigenem Leben. Auf einem Computer können bis zu tausend davon laufen.",
+      "gain": "Ein Pult behält mehrere persönliche Hauptquartiere verschiedener Menschen zugleich im Blick: eines für jeden Mitarbeiter und jedes Familienmitglied, jedes mit eigenem Leben. Auf einem großen Server laufen nach unserer Schätzung etwa 60 davon.",
       "recipe": "im persönlichen Hauptquartier des Cafés Cherry führst du Einkauf, Schichten und Bestellungen, und das Pult bemerkt, wo seine KI-Anfragen günstiger sein könnten, und schlägt die Korrektur vor.",
       "caption": "Links das Pult, rechts ein persönliches Hauptquartier. Beispieldaten.",
       "pult": "Das Pult deines Servers",

@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Team and family",
+      "title": "AI agents for teams and families on one server",
+      "sub": "One server for everybody, and an agent of their own for each.",
+      "how": "Show a person a QR code, and an agent of their own appears in their Telegram. The server’s database, files and memory are shared, but each person has their own place there. A service you built or bought in the marketplace is available to everyone at once.",
+      "gain": "You buy a service once and the whole team works with it: two people on a small server, or about 60 on a large one. Each person has their own Claude subscription and pays for their own paid generation.",
+      "recipe": "you run an advertising studio and bought a service that makes video clips with editing, music and special effects. In the morning a designer uses it for a café’s clip, in the afternoon a manager puts together a video for a car dealer.",
+      "caption": "The studio and the service are made up for this example. 60 people is our estimate for 96 GB of memory."
+    },
     "talk": {
       "kicker": "Models and effort",
       "title": "Opus, Sonnet or Haiku: the right Claude model for every task",
@@ -472,7 +481,7 @@
       "title": "Two Telegram Mini Apps to run your AI team",
       "sub": "The Personal HQ runs the projects, the Pult manages the server.",
       "how": "Your node has two apps in Telegram. The Personal HQ runs projects: matters, sites and apps. The Pult runs the server: subscriptions, load, the agents' questions. Through the Pult the core's agents also watch the Personal HQ at work from the side: they judge how the matters are going and find where AI requests could cost less and hit closer.",
-      "gain": "One Pult keeps several Personal HQs of different people in view at once: one for every employee and family member, each with a life of its own. A single computer can hold up to a thousand of them.",
+      "gain": "One Pult keeps several Personal HQs of different people in view at once: one for every employee and family member, each with a life of its own. A large server holds about 60 of them, by our estimate.",
       "recipe": "in the Personal HQ of the Cherry café you run its purchasing, shifts and orders, and the Pult notices where its AI requests could cost less and suggests the fix.",
       "caption": "Left, the Pult; right, a Personal HQ. Sample data.",
       "pult": "Your server's Pult",

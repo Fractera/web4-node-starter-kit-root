@@ -12,7 +12,8 @@ import v from "./video.module.css"
 /** The same line as in the styles. */
 const GATE = "(hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference)"
 
-export function FilmVideo({ src, control, children }: { src: string; control: ControlWords; children: ReactNode }) {
+/** `once` — the film plays one time and stands on its last picture, the button begins it anew (Roma to the core, Telegram 2436: «видео останавливается»); `fit` — the place of the film on the stage, when it is not the market's. */
+export function FilmVideo({ src, control, once = false, fit = v.film, children }: { src: string; control: ControlWords; once?: boolean; fit?: string; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLVideoElement>(null)
   const press = useRef(() => {})
@@ -42,6 +43,7 @@ export function FilmVideo({ src, control, children }: { src: string; control: Co
       m.play().catch((e: DOMException) => { if (e.name === "NotAllowedError") { stopped = true; setHeld(true); setReady(true) } })
     }
     const seen = () => { box.dataset.on = ""; setReady(true) }
+    const over = () => { stopped = true; setHeld(true) }
     const fail = () => { delete box.dataset.on; setReady(false) }
     press.current = () => { stopped = !stopped; setHeld(stopped); sync() }
 
@@ -51,12 +53,14 @@ export function FilmVideo({ src, control, children }: { src: string; control: Co
     eyes.observe(box)
     m.addEventListener("playing", seen)
     m.addEventListener("error", fail)
+    m.addEventListener("ended", over)
     document.addEventListener("visibilitychange", sync)
     return () => {
       near.disconnect()
       eyes.disconnect()
       m.removeEventListener("playing", seen)
       m.removeEventListener("error", fail)
+      m.removeEventListener("ended", over)
       document.removeEventListener("visibilitychange", sync)
       m.pause()
       m.removeAttribute("src")
@@ -69,7 +73,7 @@ export function FilmVideo({ src, control, children }: { src: string; control: Co
   return (
     <div data-block="bu020" ref={stage} className={p.stage}>
       {children}
-      {alive && <video ref={film} loop muted playsInline disablePictureInPicture disableRemotePlayback preload="metadata" tabIndex={-1} aria-hidden className={v.film} />}
+      {alive && <video ref={film} loop={!once} muted playsInline disablePictureInPicture disableRemotePlayback preload="metadata" tabIndex={-1} aria-hidden className={fit} />}
       {ready && <Button variant="bare" size="bare" className={p.key} onClick={() => press.current()} aria-label={held ? control.play : control.pause}>{held ? <Play aria-hidden /> : <Pause aria-hidden />}</Button>}
     </div>
   )

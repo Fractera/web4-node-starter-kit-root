@@ -29,6 +29,7 @@ export function markdown(lang: string): string {
     ...screen({ ...w.architecture.hero, kicker: "", title: w.architecture.hero.h1, sub: w.architecture.hero.gold }),
     ...pairs(Object.values(w.architecture.board.notes).map(({ name, text }): [string, string] => [name, text])), "",
     w.architecture.board.caption, w.architecture.hero.caption, "",
+    ...screen(w.team), w.team.caption ?? "", "",
     ...screen(w.talk),
     `## ${w.benefits.label}`, "", ...under(w.benefits.sub),
     ...w.benefits.items.flatMap(([t, x]) => [`### ${t}`, "", x, ""]),

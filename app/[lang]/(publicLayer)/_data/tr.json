@@ -436,6 +436,15 @@
       ],
       "money": "${n}"
     },
+    "team": {
+      "kicker": "Ekip ve aile",
+      "title": "Ekip ve aile için tek sunucuda yapay zekâ ajanları",
+      "sub": "Sunucu herkes için tek, ajan herkesin kendisine ait.",
+      "how": "Birine QR kodu gösterin, Telegram’ında kendi ajanı belirsin. Sunucudaki veritabanı, dosyalar ve hafıza ortaktır ama herkesin kendi yeri vardır. Yaptığınız ya da pazaryerinden satın aldığınız bir hizmet hemen herkese açılır.",
+      "gain": "Hizmeti bir kez alırsınız, tüm ekip kullanır: küçük sunucuda iki kişi, büyük sunucuda yaklaşık 60 kişi. Claude aboneliği ve ücretli üretim herkesin kendisine aittir.",
+      "recipe": "bir reklam stüdyonuz var ve kurgu, müzik ve özel efektlerle video klip hazırlayan bir hizmet satın aldınız. Sabah tasarımcı bununla bir kafe için klip yapar, öğleden sonra yönetici bir oto galeri için video hazırlar.",
+      "caption": "Stüdyo ve hizmet örnek için uyduruldu. 60 kişi, 96 GB bellek için bizim tahminimizdir."
+    },
     "talk": {
       "kicker": "Modeller ve çaba",
       "title": "Opus, Sonnet ya da Haiku: her iş için doğru Claude modeli",
@@ -472,7 +481,7 @@
       "title": "Yapay zekâ ekibinizi yönetmek için iki Telegram Mini App",
       "sub": "Kişisel Karargâh projeleri yürütür, Pult sunucuyu yönetir.",
       "how": "Düğümünüzün Telegram'da iki uygulaması var. Kişisel Karargâh projeleri yürütür: işler, siteler ve uygulamalar. Pult sunucuyu yönetir: abonelikler, yük, ajanların soruları. Ayrıca çekirdeğin ajanları Pult üzerinden Kişisel Karargâh'ın çalışmasını dışarıdan izler: işlerin nasıl gittiğini değerlendirir, yapay zekâ isteklerinin nerede daha ucuz ve daha isabetli olabileceğini bulur.",
-      "gain": "Tek bir Pult, farklı kişilerin birkaç Kişisel Karargâh'ını aynı anda göz önünde tutar: her çalışan ve her aile üyesi için bir tane, her birinin kendi hayatı var. Tek bir bilgisayarda bunlardan bine kadar olabilir.",
+      "gain": "Tek bir Pult, farklı kişilerin birkaç Kişisel Karargâh'ını aynı anda göz önünde tutar: her çalışan ve her aile üyesi için bir tane, her birinin kendi hayatı var. Tahminimize göre büyük bir sunucuya bunlardan yaklaşık 60 tane sığar.",
       "recipe": "Cherry kafenin Kişisel Karargâh'ında satın almaları, vardiyaları ve siparişleri yönetirsiniz; Pult da yapay zekâ isteklerinin nerede daha ucuza gelebileceğini fark eder ve düzeltmeyi önerir.",
       "caption": "Solda Pult, sağda bir Kişisel Karargâh. Örnek veriler.",
       "pult": "Sunucunuzun Pult'u",

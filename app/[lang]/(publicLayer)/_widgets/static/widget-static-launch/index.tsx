@@ -12,7 +12,10 @@ import { Buttons } from "../widget-static-architecture"
 import a from "../widget-static-architecture/architecture.module.css"
 import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
+import { TeamFilm } from "../widget-static-fractera-home/team-film"
+import team from "../widget-static-fractera-home/team.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
+import { homeWords } from "../widget-static-fractera-home/words"
 import { BuildingLink, MoreLink, PlaceLink, StartersLink } from "../widget-static-next-pages/more-link"
 import { Prices } from "./prices"
 import { TelegramHelp } from "./telegram-help"
@@ -27,7 +30,7 @@ type Labels = LaunchWords["labels"]
 const SHOTS: Record<string, string[]> = { computer: ["claude", "fork", "link", "bot", "start"], server: ["rent", "password", "install"], domain: ["name", "records", "certificates"], person: ["voice", "phone", "agent"], together: ["hour", "screen", "first"], team: ["request", "talk", "plan"] }
 
 function Square({ heading, big, shot }: { heading: string; big?: boolean; shot: string }) {
-  return <div data-block="lc170" data-shot={shot} className={cn(s.shot, big && s.big)}><StaticImage src={(pictures as Record<string, string>)[shot]} alt={pictureAlt(heading)} sizes={big ? "(max-width: 68rem) 92vw, 60rem" : shot === "hero" ? "(max-width: 68rem) 92vw, 40vw" : "(max-width: 44rem) 92vw, 17rem"} priority={shot === "hero"} /></div>
+  return <div data-block="lc170" data-shot={shot} className={cn(s.shot, big && s.big)}><StaticImage src={(pictures as Record<string, string>)[shot]} alt={pictureAlt(heading)} sizes={big ? "(max-width: 68rem) 92vw, 60rem" : "(max-width: 44rem) 92vw, 17rem"} /></div>
 }
 
 function Head({ n, L, icon: Icon, t, soon }: { n?: number; L: Labels; icon: LucideIcon; t: { kicker: string; title: string; gold: string; text: string }; soon?: boolean }) {
@@ -95,7 +98,7 @@ export function Launch({ lang }: { lang: string }) {
             <Buttons lang={lang} get={w.hero.get} code={w.hero.code} to="#computer" second={{ label: w.hero.jump, href: "#compare" }} />
             <ul data-block="lc059" className={home.facts}>{w.hero.facts.map((f) => <li data-block="lc060" key={f}><Check aria-hidden />{f}</li>)}</ul>
           </div>
-          <Square heading={w.hero.h1} shot="hero" />
+          <TeamFilm lang={lang} heading={w.hero.h1} control={homeWords(lang).architecture.board.control} sizes="(max-width: 68rem) 92vw, 46vw" className={team.card} first />
         </div>
       </section>
       {guided.map(({ id, icon, t, ...more }, i) => (

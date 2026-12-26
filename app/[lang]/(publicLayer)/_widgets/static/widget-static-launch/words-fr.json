@@ -534,6 +534,17 @@
     "Remboursement et annulation",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "Payer {first}",
+   "test": "Mode test, visible du seul architecte : rien n’est débité, la carte est 4242 4242 4242 4242.",
+   "agree": "Je demande que le travail commence tout de suite et j’accepte les [conditions]({terms}) et les [règles de remboursement]({refunds}) : les premiers {first} paient la préparation et ne sont pas remboursés.",
+   "title": "Le premier paiement",
+   "wait": "Ouverture du formulaire de paiement…",
+   "fail": "Le formulaire ne s’est pas ouvert. Fermez la fenêtre et réessayez.",
+   "done": "Votre paiement de {first} est passé",
+   "doneText": "Nous envoyons maintenant les instructions à l’e-mail indiqué.",
+   "first": "le premier paiement"
+  }
  }
 }

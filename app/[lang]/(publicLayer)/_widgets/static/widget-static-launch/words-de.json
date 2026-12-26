@@ -534,6 +534,17 @@
     "Rückerstattung und Stornierung",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "{first} bezahlen",
+   "test": "Testmodus, nur für den Architekten sichtbar: Es wird kein Geld abgebucht, die Karte ist 4242 4242 4242 4242.",
+   "agree": "Bitte beginnt sofort mit der Arbeit. Ich stimme den [Bedingungen]({terms}) und den [Regeln zur Rückerstattung]({refunds}) zu: Die ersten {first} bezahlen die Vorbereitung und werden nicht erstattet.",
+   "title": "Die erste Zahlung",
+   "wait": "Das Zahlungsformular öffnet sich…",
+   "fail": "Das Formular ließ sich nicht öffnen. Schließ das Fenster und versuch es noch einmal.",
+   "done": "Deine Zahlung über {first} ist eingegangen",
+   "doneText": "Als Nächstes schicken wir die Anleitung an die angegebene E-Mail.",
+   "first": "die erste Zahlung"
+  }
  }
 }

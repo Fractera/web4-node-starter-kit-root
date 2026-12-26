@@ -534,6 +534,17 @@
     "İade ve iptal",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "{first} öde",
+   "test": "Test modu, yalnızca mimar görür: para çekilmez, kart 4242 4242 4242 4242.",
+   "agree": "İşe hemen başlanmasını istiyorum; [koşulları]({terms}) ve [iade kurallarını]({refunds}) kabul ediyorum: ilk {first} hazırlığı karşılar ve iade edilmez.",
+   "title": "İlk ödeme",
+   "wait": "Ödeme formu açılıyor…",
+   "fail": "Form açılmadı. Pencereyi kapatıp yeniden deneyin.",
+   "done": "{first} ödemeniz alındı",
+   "doneText": "Şimdi yönergeyi verdiğiniz e-postaya göndereceğiz.",
+   "first": "ilk ödeme"
+  }
  }
 }

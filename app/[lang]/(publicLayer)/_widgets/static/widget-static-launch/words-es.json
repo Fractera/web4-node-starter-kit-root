@@ -534,6 +534,17 @@
     "Devoluciones y cancelación",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "Pagar {first}",
+   "test": "Modo de prueba, solo lo ve el arquitecto: no se cobra nada, la tarjeta es 4242 4242 4242 4242.",
+   "agree": "Pido que empecéis el trabajo de inmediato y acepto las [condiciones]({terms}) y las [reglas de devolución]({refunds}): los primeros {first} pagan la preparación y no se devuelven.",
+   "title": "El primer pago",
+   "wait": "Abriendo el formulario de pago…",
+   "fail": "El formulario no se ha abierto. Cierra la ventana e inténtalo de nuevo.",
+   "done": "Tu pago de {first} se ha realizado",
+   "doneText": "Ahora te enviaremos las instrucciones al correo que indicaste.",
+   "first": "el primer pago"
+  }
  }
 }

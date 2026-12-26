@@ -1650,6 +1650,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-pay.client.tsx",
         "components/menu/drawer/drawer-panel.client.tsx",
         "components/shell/shell-account.client.tsx"
       ]

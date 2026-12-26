@@ -534,6 +534,17 @@
     "Reembolso e cancelamento",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "Pagar {first}",
+   "test": "Modo de teste, visível só para o arquiteto: nada é cobrado, o cartão é 4242 4242 4242 4242.",
+   "agree": "Peço que o trabalho comece já e aceito os [termos]({terms}) e as [regras de reembolso]({refunds}): os primeiros {first} pagam a preparação e não são devolvidos.",
+   "title": "O primeiro pagamento",
+   "wait": "Abrindo o formulário de pagamento…",
+   "fail": "O formulário não abriu. Feche a janela e tente de novo.",
+   "done": "Seu pagamento de {first} foi aprovado",
+   "doneText": "Agora enviamos as instruções para o e-mail que você informou.",
+   "first": "o primeiro pagamento"
+  }
  }
 }

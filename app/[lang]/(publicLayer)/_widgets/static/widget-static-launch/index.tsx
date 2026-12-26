@@ -90,7 +90,7 @@ export function Launch({ lang }: { lang: string }) {
     together: { name: w.together.kicker, line: w.together.gold, steps: w.order.together }, team: { name: w.team.kicker, line: w.team.gold, steps: w.order.team },
   }
   return (
-    <OrderWindow lang={lang} words={{ kinds, gb: w.prices.gb, backup: w.prices.switch, open: w.order.open, law: w.order.law }} ui={appDialogUi(lang)}>
+    <OrderWindow lang={lang} words={{ kinds, gb: w.prices.gb, backup: w.prices.switch, open: w.order.open, law: w.order.law, pay: w.order.pay }} ui={appDialogUi(lang)}>
     <div data-block="lc050" className={cn("dark", home.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <section data-block="lc051" id="top" className={cn(home.sec, home.bgHero, screen.screen)}>

@@ -534,6 +534,17 @@
     "Rimborsi e annullamento",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "Paga {first}",
+   "test": "Modalità di prova, la vede solo l’architetto: non viene addebitato nulla, la carta è 4242 4242 4242 4242.",
+   "agree": "Chiedo di iniziare subito il lavoro e accetto le [condizioni]({terms}) e le [regole di rimborso]({refunds}): i primi {first} pagano la preparazione e non vengono rimborsati.",
+   "title": "Il primo pagamento",
+   "wait": "Apertura del modulo di pagamento…",
+   "fail": "Il modulo non si è aperto. Chiudi la finestra e riprova.",
+   "done": "Il tuo pagamento di {first} è andato a buon fine",
+   "doneText": "Ora mandiamo le istruzioni all’e-mail che hai indicato.",
+   "first": "il primo pagamento"
+  }
  }
 }

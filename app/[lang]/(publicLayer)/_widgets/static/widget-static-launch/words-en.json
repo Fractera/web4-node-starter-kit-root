@@ -534,6 +534,17 @@
     "Refunds and cancellation",
     "refunds"
    ]
-  ]
+  ],
+  "pay": {
+   "key": "Pay {first}",
+   "test": "Test mode, visible only to the architect: no money is taken, the card is 4242 4242 4242 4242.",
+   "agree": "Please start the work at once. I agree with the [terms]({terms}) and the [refund rules]({refunds}): the first {first} pays for the preparation and is not returned.",
+   "title": "The first payment",
+   "wait": "Opening the payment form…",
+   "fail": "The form did not open. Close the window and try again.",
+   "done": "Your payment of {first} went through",
+   "doneText": "Next we send the instructions to the email you gave.",
+   "first": "the first payment"
+  }
  }
 }

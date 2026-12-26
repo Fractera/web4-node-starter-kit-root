@@ -1,0 +1,290 @@
+{
+  "title": "Interface Design — design skill by dammyjay93",
+  "description": "Makes an AI agent work out four things before it draws a dashboard, a panel or a tool, then run four checks. Not made for landing pages; we tried one anyway.",
+  "keywords": "interface-design, dammyjay93/interface-design, interface design skill, dashboard design, admin panel design, design system file, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Ask an agent for a dashboard and you tend to get a dashboard you have already seen: six equal cards, grey text, one blue button. This skill makes the agent explain its choices before it draws and test them afterwards.",
+      "bid": "dfj3n"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Interface Design skill is",
+      "bid": "fxnz2"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A skill for screens people work in",
+      "bid": "f4pa1"
+    },
+    {
+      "kind": "text-p",
+      "text": "Interface Design by dammyjay93 is for product screens: dashboards, admin panels, settings pages, tools and other places where somebody gets a job done. Its author says plainly that it is not for landing pages, marketing sites or campaigns. We used it for a landing page all the same, outside its field, and further down you can read what of it still held.",
+      "bid": "f2xif"
+    },
+    {
+      "kind": "text-p",
+      "text": "The starting point is a blunt sentence to the agent: \"You will generate generic output.\" The idea of a page lives in words, the skill says, while the code comes from habit, and in the gap between the two the habit wins. So it sets a bar. If another AI with a similar request would make much the same screen, the work has failed.",
+      "bid": "r7zuv"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it changes on a screen",
+      "bid": "z7rd3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Every view gets one thing that leads, named out loud, and everything else is made quieter on purpose. Weight and colour do more of that work than size. Surfaces share one hue and differ by very little, and there is one accent that has to mean something. Spacing is a number somebody chose and then kept.",
+      "bid": "mbimf"
+    },
+    {
+      "kind": "text-p",
+      "text": "It also tells the agent to use what your project already has. An existing button or a real browser control comes before anything built from scratch.",
+      "bid": "xo88r"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "c6vcs"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Four answers before the first line",
+      "bid": "tw6jz"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent first says who the person at the screen is, what they have to get done and how the screen should feel. \"Clean and modern\" does not count as an answer. Then it has to produce four things. The domain is a list of at least five ideas from the world of the product. The colour world is at least five colours you would really see there. The signature is one element that only this product could have. The defaults are three obvious choices, named so that they can be turned down.",
+      "bid": "q9s20"
+    },
+    {
+      "kind": "text-p",
+      "text": "From these it makes a short proposal and asks you whether the direction feels right. While it builds, it writes a note of seven lines before each part of the screen, with a reason in every line.",
+      "bid": "vepnu"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Four checks, a review and a memory",
+      "bid": "m58ut"
+    },
+    {
+      "kind": "text-p",
+      "text": "Before showing you the result, the agent runs four checks. Swap: would a usual typeface or a standard layout feel any different? Squint: with blurred eyes, can you still see what matters most? Signature: can it point to five places where the special element appears? Token: do the names of the colours in the code belong to this product, or could they be from any project?",
+      "bid": "m5oe3"
+    },
+    {
+      "kind": "text-p",
+      "text": "There is a stricter review as a separate command. It looks through six lenses, from rank to content, sorts what it finds by weight, and can refuse the work. At the end the agent offers to save its decisions in a file called `.interface-design/system.md`. The next session reads that file and holds to it, so buttons do not slowly drift apart.",
+      "bid": "pqkrv"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "sg1pd"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good for a product that keeps growing",
+      "bid": "wnx2r"
+    },
+    {
+      "kind": "text-p",
+      "text": "It suits you if you are building something people will use every day, and above all if you build it in many small sessions, because the saved file carries the decisions from one to the next. It suits you less if you need a page that sells. The skill has nothing to say about a headline, an offer or the order of a landing page. It also brings no finished look. Its README names six broad directions, such as Precision & Density or Warmth & Approachability, and the rest is worked out for your product.",
+      "bid": "fge2n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "wwqfv"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tell it about one real person: where they are when they open the screen and what they need to finish. Say how it should feel, in words that mean something to you. If you have colours, components or a design system, point to them, since the skill would rather reuse than invent. And keep time for the end. Somebody has to look at the real screen on a phone and on a computer, and press things.",
+      "bid": "zs3do"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "r4mic"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "nsbf2"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a link to its code, and you search it in your own words.",
+      "bid": "romhd"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round on a test page",
+      "bid": "rzcv0"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills and, if you like, add a brief. The element's own agent then builds the same test home page with each of them, one at a time, usually in about ten minutes, on your Claude subscription. You compare them on a computer and a phone, and your live site stays as it is. The studio and its skills are free. When you approve a winner, its colours, fonts and shapes become the design of the element.",
+      "bid": "pxaij"
+    },
+    {
+      "kind": "text-p",
+      "text": "Keep in mind that the test page is a home page, and this skill is made for working screens. Judge it by its order and its restraint, and tell it in the brief who will use the element and for what.",
+      "bid": "qkhh4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "hchlz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Our four answers",
+      "bid": "yldnz"
+    },
+    {
+      "kind": "text-p",
+      "text": "We wrote the four answers down and saved them before anything was drawn. The domain was an old cabinet: drawers, a front line, a pull, a paper label, a tray of cards, an empty slot. The colours came from the same place, dark oak, straw-coloured paper and one apricot thing somebody left out for you. The signature is a drawer that stands out because it waits for you, and your yes slides it home. We turned down a phone with a chat beside the headline, six equal cards with icons, and soft shadows with several accents.",
+      "bid": "jztb0"
+    },
+    {
+      "kind": "text-p",
+      "text": "The drawer and the colours came with our task, so the skill gets no credit for them. The typeface, the names and the build of each cabinet were our own decisions. The question about the direction was not put to a person, because the task had answered it.",
+      "bid": "sejyf"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What the first review found",
+      "bid": "d9q7f"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first drawing did not pass. The squint test showed that open drawers lying next to each other melted into one orange field. The token check found colour names that could have come from any project. The review added that the question \"Post it?\" was about half the size of the sentence before it, although it is the very thing you answer. It also found a headline that touched the line below, words centred on two drawers only, and an empty half of a screen.",
+      "bid": "q2bug"
+    },
+    {
+      "kind": "text-p",
+      "text": "The worst fault came from our own measuring and from no rule of the skill. On a phone an empty layer lay over the button \"Yes\", so a finger could not press it. In a picture everything looked fine. All of this was mended before the page was handed over.",
+      "bid": "kb61h"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What held outside its field, and what did not",
+      "bid": "byunh"
+    },
+    {
+      "kind": "text-p",
+      "text": "Naming the one leading thing worked for every section of a landing page. So did rank by weight, surfaces of one hue, a single accent with a single meaning, and the four checks. Its small text sizes and tight spacing are meant for people who sit in front of a screen all day, and they did not fit. Its advice on loading, empty and error states had nothing to work on here.",
+      "bid": "jvw5k"
+    },
+    {
+      "kind": "text-p",
+      "text": "We also left some rules aside. The page has no shadows, because the cabinet is seen flat from the side. A pressed button changes colour and does not shrink. The skill wants an accent on about a tenth of the screen, and our orange covers about 16 % of the first one, because that screen has one job. The lines between drawers are easy to see, since the browns are so close that the drawers would disappear without them. There are two levels of text colour where the skill asks for four.",
+      "bid": "maeiz"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What is still open",
+      "bid": "wl7hr"
+    },
+    {
+      "kind": "text-p",
+      "text": "After our review the main agent of our node found one more fault. On a phone the small pull of the drawer that had just closed hung beside it in the air. That is mended, and the measuring compares the drawer with its neighbours now. We checked in one browser engine only. A real telephone, Safari, Firefox, a screen reader and the opinion of a designer are missing. The second command of the skill, a quick pass that removes signs of generated design, we read and did not run.",
+      "bid": "zsq96"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "mb3hw"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "xsfh9"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`dammyjay93/interface-design@interface-design`"
+        ],
+        [
+          "Source",
+          "[dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design)"
+        ],
+        [
+          "Author",
+          "dammyjay93"
+        ],
+        [
+          "Licence",
+          "MIT License, Copyright (c) 2026 Damola Akinleye"
+        ],
+        [
+          "GitHub stars",
+          "6,254 on 25 December 2026, for the whole repository"
+        ],
+        [
+          "Install",
+          "`npx skills add https://github.com/dammyjay93/interface-design --skill interface-design --agent claude-code -g`, then `/interface-design` in Claude Code"
+        ]
+      ],
+      "bid": "wlg42"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "dimdw"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/interface-design/index.html) opens with a tall cabinet at the right edge. One drawer stands out of it, long and orange, with a request on its side, \"We open on Saturday at nine.\", and the question \"Post it?\" Press \"Yes\" on its front end. The words fade, the drawer slides home and turns brown like the others, and a line says \"It goes to your channel at noon.\" \"Undo\" or the Escape key lets it out again. On a phone, and when you use the keyboard, the change happens at once.",
+      "bid": "gtbzc"
+    },
+    {
+      "kind": "text-p",
+      "text": "Further down every section has a cabinet of its own, and wherever a drawer is orange, something waits for a yes. The words are the Fractera landing page. In the section \"Open code.\" you find our four answers in four drawers and the squint test as a small drawing. The button \"Read the whole review\" there opens the full report.",
+      "bid": "sdm2o"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Interface Design",
+      "page": "/design-live/interface-design/index.html",
+      "shot": "/design-live/interface-design/desktop.png",
+      "bid": "y5bd7"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Interface Design skill?",
+          "a": "A set of instructions for an AI agent that designs, builds and reviews product screens such as dashboards, admin panels and settings. The agent first works out four things about the world of the product, and at the end it runs four checks."
+        },
+        {
+          "q": "Can I use it for a landing page?",
+          "a": "Its author says it is not for that. We tried, and its rules on rank, colour and surfaces held. The words and the order of the page had to come from somewhere else."
+        },
+        {
+          "q": "Does it bring a style of its own?",
+          "a": "No. It asks for colours and one special element from the world of your product. Its examples show how to write decisions down; they are not themes to pick from."
+        },
+        {
+          "q": "What is the system.md file?",
+          "a": "The place where the skill saves its decisions when you agree to it: direction, spacing, depth, sizes and repeated parts. It lies in the folder .interface-design of your project, and the next session reads it."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "g4s43"
+    }
+  ]
+}

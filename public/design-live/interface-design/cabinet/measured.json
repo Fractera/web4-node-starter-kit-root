@@ -1,0 +1,174 @@
+{
+ "key": "0d6385fa8893da31",
+ "problems": [],
+ "pairs": [
+  {
+   "text": "#DCC59A",
+   "ground": "#663A28",
+   "ratio": 5.68,
+   "what": "open «Three obvious choices, turned »"
+  },
+  {
+   "text": "#4A2417",
+   "ground": "#FF8A3D",
+   "ratio": 5.76,
+   "what": "last «A personal AI assistant in Tel»"
+  },
+  {
+   "text": "#DCC59A",
+   "ground": "#5B3121",
+   "ratio": 6.56,
+   "what": "open «What you would see if you stoo»"
+  },
+  {
+   "text": "#DCC59A",
+   "ground": "#512A1B",
+   "ratio": 7.36,
+   "what": "open «The one thing only this produc»"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#663A28",
+   "ratio": 7.89,
+   "what": "open «Defaults»"
+  },
+  {
+   "text": "#DCC59A",
+   "ground": "#4A2417",
+   "ratio": 8.03,
+   "what": "faq «What you send in the chat. You»"
+  },
+  {
+   "text": "#DCC59A",
+   "ground": "#3E1C11",
+   "ratio": 9.06,
+   "what": "open «What the world of the product »"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#5B3121",
+   "ratio": 9.11,
+   "what": "open «Colour world»"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#512A1B",
+   "ratio": 10.23,
+   "what": "open «Signature»"
+  },
+  {
+   "text": "#DCC59A",
+   "ground": "#241009",
+   "ratio": 10.84,
+   "what": "hours «It remembers, so you can focus»"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#4A2417",
+   "ratio": 11.16,
+   "what": "last «Finally yours.»"
+  },
+  {
+   "text": "#4A2417",
+   "ground": "#F7E9BF",
+   "ratio": 11.16,
+   "what": "last «Get Fractera free»"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#3E1C11",
+   "ratio": 12.59,
+   "what": "open «Domain»"
+  },
+  {
+   "text": "#F7E9BF",
+   "ground": "#241009",
+   "ratio": 15.06,
+   "what": "hours «Carry less in your head.»"
+  }
+ ],
+ "late": {
+  "320": 0.0008829345703125,
+  "360": 0.0008569335937500001,
+  "390": 0.00048283178379088183,
+  "430": 0.00013887240851823593,
+  "820": 0.0022763696302576355,
+  "1440": 0.0045380497685185185
+ },
+ "fill": {
+  "end": 40,
+  "nearest": 29,
+  "ends390": 497,
+  "ends360": 467,
+  "h1": 142,
+  "h2": 80,
+  "ratio": "1.77",
+  "press": 18,
+  "headings": 33,
+  "lowest": "5.68",
+  "outs": 9,
+  "orange": "7.9",
+  "away": "0.0",
+  "orangeFirst": "16.2",
+  "system": {
+   "sizes": "19 (181), 25 (51), 34 (19), 45 (4), 60 (6), 80 (14), 107 (3), 142 (4)",
+   "weights": "430, 600, 700, 800",
+   "btn": [
+    56,
+    56,
+    24,
+    19,
+    700
+   ],
+   "yes": [
+    188,
+    146,
+    60
+   ],
+   "seam": 2,
+   "gap": 152,
+   "side": 48,
+   "body": [
+    19,
+    28.5
+   ],
+   "row": 18,
+   "question": 76
+  },
+  "phone": {
+   "sizes": "14 (13), 15 (12), 17 (193), 19 (4), 21 (60), 24 (3), 26 (8), 30 (3), 31 (1), 32 (3), 40 (2), 46 (16), 54 (4), 72 (1)",
+   "weights": "430, 600, 700, 800",
+   "btn": [
+    46,
+    56,
+    24,
+    17,
+    700
+   ],
+   "yes": [
+    84,
+    104,
+    31.2
+   ],
+   "seam": 2,
+   "gap": 96,
+   "side": 19.5,
+   "body": [
+    17,
+    25.5
+   ],
+   "row": 0,
+   "question": 68
+  },
+  "late": "0.0045",
+  "moved": 0,
+  "jumped": 300,
+  "done": 320,
+  "rose": 120,
+  "starts": 95,
+  "gave": 10,
+  "things": 19,
+  "looks": 40,
+  "clicks": "| Link «Skip to the content» | scrolls to the section `#content` | PASS |\n| Link «Fractera» | leads to https://fractera.ai | PASS |\n| Link «Your data» | scrolls to the section `#home` | PASS |\n| Link «Questions» | scrolls to the section `#faq` | PASS |\n| Link «Code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «Get the link» | leads to https://fractera.ai | PASS |\n| Link «Read the code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Read the whole review» | opens `DIRECTION.md` beside the page | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Button «Yes» | the request fades, the drawer slides home until its front is flush and takes a quiet brown; the line says «It goes to your channel at noon.» | PASS |\n| Button «Undo» | the drawer comes out again, the request can be read again | PASS |\n| Keys on the scene: Enter, Space, Escape | Enter and Space say yes or take it back, Escape takes it back, at once and without a movement; the focus goes to the button that is there | PASS |\n| Question «Do I need a server?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Do I need to code?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Which AI models work?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What computer do I need?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Can my team use it?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Is it really free?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What does Telegram see?» | opens and closes, by mouse and by Enter | PASS |"
+ }
+}

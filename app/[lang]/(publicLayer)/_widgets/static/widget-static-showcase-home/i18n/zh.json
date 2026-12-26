@@ -258,10 +258,12 @@
   "ecc-design-system": "从页面中提取颜色、字体和间距，记录下来，并从十个方面给页面打分。",
   "emilkowalski-prototype": "为同一个界面元素做出三个真正不同的版本，您可以现场比较并选择。",
   "grill-with-docs": "分几轮询问你的计划，把你们商定的说法记下来。",
+  "interface-design": "面向产品界面：每个页面只确立一个重点，并把设计决定保存在文件里。",
   "mattpocock-prototype": "把同一个页面画成三种样子，让你来回切换。",
   "nexu-io-design-brief": "把模糊的愿望变成八个明确的决定，并指出您没有说明的部分。",
   "open-design-creative-director": "用固定的方法想出多个创意，逐个打分，淘汰较弱的。",
   "principle-exhaust-the-design-space": "先做出两三个不同的方案，并排比较，再选定一个。",
+  "refactoring-ui": "先用灰度搭建页面，间距与字号遵循固定比例，最后才加入颜色。",
   "shadcn-ui-shadcn": "先找现成的组件，再用这些组件搭出页面。",
   "uupm-banner-design": "从横幅的准确尺寸出发，让每个字都留在安全区域里。",
   "uupm-design-system": "把颜色和尺寸分成三层，只改一处，整个页面就换了颜色。",
@@ -271,6 +273,7 @@
   "waza-ui": "写代码前先用五个问题定下方向，完成后再对照禁用清单检查实际页面。",
   "web-design-engineer": "分步完成设计：先用文字定下体系，再做草稿，最后给出带评分的点评。",
   "web-design-guidelines": "按固定的规则清单检查已完成的页面，并指出文件、行号和问题。",
+  "web-typography": "帮助为网站挑选字体，并检查字号、行长、行高与字体文件大小。",
   "wshobson-tailwind-design-system": "颜色、间距和动效只在样式表里定义一次，再由此传到每个组件。"
  }
 }

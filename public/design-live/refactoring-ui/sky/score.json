@@ -1,0 +1,91 @@
+{
+ "grey": {
+  "commit": "e1a5559",
+  "rows": [
+   [
+    "Does the rank read when squinting?",
+    true,
+    "The page was blurred in a picture. The held balloon stands out in every scene that has one, then the headings"
+   ],
+   [
+    "Does it work in greys?",
+    true,
+    "It is in greys. What is held is a dark face on a straight cord, what has gone is a pale face with an outline"
+   ],
+   [
+    "Is there enough white space?",
+    true,
+    "Sections stand 128 px apart, groups 48 or 64, words of one group 8 to 24"
+   ],
+   [
+    "Are labels quieter than their values?",
+    false,
+    "Under the small drawing «Seen first», «Seen second» and «Seen third» were large, bold and dark, and what is seen was small and grey"
+   ],
+   [
+    "Is every distance on the scale?",
+    true,
+    "The script reads every margin, padding and gap and refuses any other"
+   ],
+   [
+    "Is the width of text held?",
+    true,
+    "The longest line of running text is counted in letters, in every window"
+   ],
+   [
+    "Is there enough contrast?",
+    true,
+    "Every word on its real ground, every state, 4.5 : 1 or more"
+   ],
+   [
+    "Do shadows fit the height of things?",
+    true,
+    "There is no shadow. A nearer balloon overlaps a farther one and is darker"
+   ]
+  ]
+ },
+ "colour": {
+  "rows": [
+   [
+    "Does the rank read when squinting?",
+    true,
+    "The page was blurred in a picture. The held balloon stands out in every scene that has one, then the headings"
+   ],
+   [
+    "Does it work in greys?",
+    true,
+    "The colour is as light as the grey it replaced, to a hundredth of the ratio (part 3), so the rank does not rest on it"
+   ],
+   [
+    "Is there enough white space?",
+    true,
+    "Sections stand 128 px apart, groups 48 or 64, words of one group 8 to 24"
+   ],
+   [
+    "Are labels quieter than their values?",
+    true,
+    "Mended: «Seen first» is small and grey, what is seen is large and dark. In the table the names of the rows are small, in the night the hour is the thing to read"
+   ],
+   [
+    "Is every distance on the scale?",
+    true,
+    "The script reads every margin, padding and gap and refuses any other"
+   ],
+   [
+    "Is the width of text held?",
+    true,
+    "The longest line of running text is counted in letters, in every window"
+   ],
+   [
+    "Is there enough contrast?",
+    true,
+    "Every word on its real ground, every state, 4.5 : 1 or more"
+   ],
+   [
+    "Do shadows fit the height of things?",
+    true,
+    "There is no shadow. A nearer balloon overlaps a farther one and is darker"
+   ]
+  ]
+ }
+}

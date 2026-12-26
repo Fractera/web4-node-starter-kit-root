@@ -1,0 +1,304 @@
+{
+  "title": "Web Typography — design skill by wondelai",
+  "description": "Makes an AI agent test typefaces before it chooses one, and set text people can read to the end. What it did with our page, which fonts failed, and where it stops.",
+  "keywords": "web-typography, wondelai/skills, web typography skill, choose website fonts, font pairing, line length, readable text, web font loading, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Some type is seen for a second, like a headline or a button. Other type you live with for ten minutes. This skill keeps the two apart, tests a typeface before it is chosen, and then sets the text so that people can read it to the end.",
+      "bid": "zjjbh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Web Typography skill is",
+      "bid": "qw5b3"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Whom it is for",
+      "bid": "ndz71"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is for people who choose fonts for a site, or whose text is hard to read. It is a retelling of the book \"On Web Typography\" by Jason Santa Maria, written by other people: its authors are Wondel.ai. He wrote the book and not the skill. The rules we quote here are the skill's words, and the book may put them differently.",
+      "bid": "p8cie"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it does with a page",
+      "bid": "zbcze"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent looks at the text you have and asks which job each piece does. Headlines, buttons and menus may have character. Articles, answers and descriptions have to be comfortable for a long time. A typeface gets a job only after it has passed the tests for that job, and the skill allows one or two typefaces, plainly different from each other.",
+      "bid": "wqfqx"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then come three measures, and the skill says they matter more than the choice of the font. Text starts at 16 pixels. A line has 45 to 75 characters, counted on your real words. The height of a line is 1.4 to 1.8 times the size of the letters.",
+      "bid": "p5hq5"
+    },
+    {
+      "kind": "text-p",
+      "text": "It has a neighbour in our catalog, [Better Typography](/en/design/better-typography-skill): that one sets and reviews text and proposes no new typeface unless you ask, while this one is loaded before you choose or pair fonts and gives you tests for the choice.",
+      "bid": "dgbm0"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "cimfq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Tests for a typeface",
+      "bid": "g5yy3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Are the strokes even, so that a paragraph looks like one calm grey? Are letters such as e and c open? Can you tell a capital I from a small l and a 1, or an O from a zero? Do pairs like AV, To and Ty sit close enough? Are all the characters you need in the file, and does the licence allow a website? The skill wants these answers from real words at the size you will use.",
+      "bid": "kl4yk"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Ten steps and ten questions",
+      "bid": "oyvvp"
+    },
+    {
+      "kind": "text-p",
+      "text": "A request goes through ten steps. The agent lists the facts, looks for a separate cause behind each complaint, works with the sizes a browser really shows and counts the fonts that a first visit downloads. It settles on one choice, adds up what it costs, and checks that the spare font can do the same work. The last step is to write tests that can fail.",
+      "bid": "bww51"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ten yes-or-no questions close the work. They cover the size of the text, the length and height of lines, clear levels, real screens, fonts under 200 kilobytes, spare fonts, zoom at 200 percent, headings that leave no word alone, and links that look like links. Each yes is a point. You see the score when you ask for a rating or an audit; otherwise the agent uses it to check itself.",
+      "bid": "bhfyb"
+    },
+    {
+      "kind": "text-p",
+      "text": "Five longer texts lie beside the main one: parts of a letter, judging a typeface, pairs of fonts, sizes from phone to desktop, and the CSS that goes with all of it. There are no scripts.",
+      "bid": "goj5m"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "o447j"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good for words that are hard to read",
+      "bid": "msmcg"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits when visitors complain that text is small or tiring, when fonts arrive late and the page jumps, or when you have to pick a typeface and want reasons. It fits less when you need an idea for a whole page. It sets words well and will not invent a world around them. For the look of the whole interface it points to `refactoring-ui` from the same collection.",
+      "bid": "d0vx7"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "t1zon"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the real text, because dummy text hides problems. Say which languages and devices matter, which fonts and licences you already have, and whether there is a limit on weight or money. If the site exists, bring its CSS as well.",
+      "bid": "h4w1w"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "oly9i"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "b1ov7"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a link to its code, and you search it in your own words.",
+      "bid": "iutk0"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round on a test page",
+      "bid": "wulao"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills and, if you like, add a brief. The element's own agent then builds the same test home page with each of them, one at a time, usually in about ten minutes, on your Claude subscription. You compare them on a computer and a phone, and your live site stays as it is. The studio and its skills are free. When you approve a winner, its colours, fonts and shapes become the design of the element.",
+      "bid": "yscq0"
+    },
+    {
+      "kind": "text-p",
+      "text": "Say in the brief what the page should feel like. The skill will find the letters for it, but the idea and the colours have to come from you.",
+      "bid": "pvv31"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "dku5o"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Twelve typefaces, two chosen",
+      "bid": "dnd3h"
+    },
+    {
+      "kind": "text-p",
+      "text": "We put six free families through the tests for reading and six for headlines, with a script that measures the letters. For reading we took STIX Two Text. Newsreader has low small letters, and its I and l are too much alike. Merriweather weighs 104 kilobytes. Lora leaves a gap in \"Ty\". Roboto Serif has a nearly closed e. Source Serif 4 passed just as well, but a paragraph in it looks less even and its file is larger.",
+      "bid": "zmjea"
+    },
+    {
+      "kind": "text-p",
+      "text": "The headlines were decided by one word. Our headline says \"AI\", and in five of the six families that can be read as \"Al\", with a small l. Chivo puts serifs on its capital I. The same tests also found its weak side: the heaviest cut does not close pairs such as \"Te\" at all. We close them where a heading begins with such a letter. In \"Telegram\", in the middle of the headline, the gap stays.",
+      "bid": "ah13l"
+    },
+    {
+      "kind": "text-p",
+      "text": "No typeface passed everything. All twelve files lack the instructions that help letters on coarse screens. For some tests the skill gives no number, so we set the limits ourselves, one of them after a first look at the results.",
+      "bid": "s4f4k"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Counted lines and light fonts",
+      "bid": "m5pjg"
+    },
+    {
+      "kind": "text-p",
+      "text": "No line of running text on our page has more than 68 characters, in any window we tried. The two fonts weigh 62.9 kilobytes together. When we made them arrive more than a second late, the first screen hardly moved, because the spare fonts are fitted to the width of our words.",
+      "bid": "weual"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Six of ten, then nine",
+      "bid": "iflxw"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page as first drawn got six points. At 200 percent zoom the button \"Yes\" could not be pressed. Three headings left a word alone on their last line, and the links at the top looked like plain words. The fourth no was about real screens. We mended the first three and counted nine. The last no is still a no: we have not looked at the page on a real phone. We did the counting ourselves.",
+      "bid": "p2uom"
+    },
+    {
+      "kind": "text-p",
+      "text": "The questions did not catch everything. Handwriting lay over printed words, and our own measuring found that. After we handed the page over, the main agent of our node found five more small things, among them a button too close to the edge of its paper on the smallest phone. They are mended, and the script now looks for them.",
+      "bid": "pl4dg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow",
+      "bid": "q2swa"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill keeps a headline near 48 to 56 pixels. Ours has 116 on a screen 1440 pixels wide, with its lines set closer than the skill advises, because it is the promise of the page. The skill allows captions of 12 pixels, and we stopped at 13. On a phone most of our lines are shorter than 45 characters: we kept the letters at 18 pixels, and a phone has no room for both.",
+      "bid": "hgklk"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What is still open",
+      "bid": "wd7ea"
+    },
+    {
+      "kind": "text-p",
+      "text": "We checked in one browser engine only, without Safari, Firefox, Windows or a screen reader. The papers, the colours and the line that waits for your hand came with our task, so the skill gets no credit for them. It chose the letters and set the words.",
+      "bid": "hbis3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "fv63w"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "ljcqg"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@web-typography`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills/tree/main/web-typography)"
+        ],
+        [
+          "Author",
+          "wondelai (Wondel.ai)"
+        ],
+        [
+          "Licence",
+          "MIT License, Copyright (c) 2025 Wondel.ai sp. z o.o."
+        ],
+        [
+          "GitHub stars",
+          "3,983 on 25 December 2026, for the whole repository of many skills"
+        ],
+        [
+          "Version we read",
+          "1.7.0"
+        ],
+        [
+          "Install",
+          "`npx skills add wondelai/skills/web-typography --global`"
+        ]
+      ],
+      "bid": "mfia8"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "l9mq5"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/web-typography/index.html) opens with one enormous sheet of paper. On it is printed \"The flyer for Saturday is ready. Send it to the printer?\", and under that a coral line waits. Press \"Yes\". The word is written on the line by hand, the line turns quiet, and a sentence says \"It goes to the printer at nine.\" \"Undo\" or the Escape key takes it back. On a phone, and when you use the keyboard, the change happens at once.",
+      "bid": "rpmk8"
+    },
+    {
+      "kind": "text-p",
+      "text": "The words are the Fractera landing page. In the section \"Open code.\" one text stands twice, true to size: as a browser sets it and as the page sets it, each with the number of characters in its longest line. Both scores are there too. The button \"Read how it was drawn\" opens the full report.",
+      "bid": "kzgzo"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Web Typography",
+      "page": "/design-live/web-typography/index.html",
+      "shot": "/design-live/web-typography/desktop.png",
+      "bid": "v1xb7"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Web Typography skill?",
+          "a": "A set of instructions for an AI agent that chooses or pairs fonts for a website, sets the size and height of lines, mends slow or jumping fonts, and judges whether text can be read."
+        },
+        {
+          "q": "Did the author of the book make it?",
+          "a": "No. Jason Santa Maria wrote the book On Web Typography. The skill retells it and comes from Wondel.ai."
+        },
+        {
+          "q": "Does it work with free fonts?",
+          "a": "Yes. Both typefaces on our preview are free, under the SIL Open Font License. The skill asks you to check the licence of any font before it goes on a website."
+        },
+        {
+          "q": "Can it help if I keep my fonts?",
+          "a": "Yes. Size, length of lines and height of lines matter more to it than the choice of the typeface, and late or heavy font files are a task of their own."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "gz6cl"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "title": "Refactoring UI — design skill by wondelai",
+  "description": "Makes an AI agent design a web screen in greys first and add colour last, then ask eight questions about it. What it did with our page, and where it stops.",
+  "keywords": "refactoring-ui, wondelai/skills, refactoring ui skill, grayscale first design, visual hierarchy, spacing scale, UI review, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Take the colour out of a page and look again. If you can no longer tell what matters, the colour was hiding a problem. That is the starting point of this skill: the agent designs a screen in greys, and colour comes last.",
+      "bid": "aoyq1"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Refactoring UI skill is",
+      "bid": "hed9y"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A book, retold for an agent",
+      "bid": "v8ftl"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill is for people who restyle, build or review web screens without a designer. It retells the book \"Refactoring UI\" by Adam Wathan and Steve Schoger. They did not write the skill: it comes from Wondel.ai, a company that turns the methods of well-known books into skills. When we quote rules on this page, they are the skill's words, and the book may put them differently.",
+      "bid": "kcous"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it changes on a page",
+      "bid": "jrsc0"
+    },
+    {
+      "kind": "text-p",
+      "text": "Size, weight and white space decide what you notice first. Labels get quieter so that the facts beside them stand out. Spacing comes from a short list of steps, 4, 8, 16, 24, 32, 48 and 64 pixels, and text sizes grow by about a fifth each time. Lines of text stay between 45 and 75 letters.",
+      "bid": "ohcx5"
+    },
+    {
+      "kind": "text-p",
+      "text": "Colours are treated as sets of shades. Greys get a slight tint, the darkest one is never pure black, and each colour has one job. A status also needs a word, a symbol or a shape, so that nobody has to tell it by colour alone.",
+      "bid": "ns7nf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "v54el"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Ten steps for a real request",
+      "bid": "he2it"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent starts by checking what it was told, sums and contrast figures included. Then it lists what may not change, counts what competes for attention and names what should be seen first, second and third. Only after that does it give colours their jobs and measure each pair of text and background. Near the end it prepares a second-best option in case somebody says no, and tests the complaint that would cost the most.",
+      "bid": "an0zy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Eight questions and a score",
+      "bid": "pyajk"
+    },
+    {
+      "kind": "text-p",
+      "text": "At the end the agent asks eight yes-or-no questions. Can you still see what matters with half-closed eyes? Does the page work in greys? The others ask about white space, labels, spacing steps, the width of text, contrast and shadows. The number of yeses becomes a mark out of ten. You get to see it when you ask for a rating or an audit. Otherwise the agent uses it to check its own work.",
+      "bid": "cq84m"
+    },
+    {
+      "kind": "text-p",
+      "text": "Five longer texts lie beside the main one, and the agent opens them when a task calls for them: components and their states, accessibility, dark mode, movement, and charts and tables. There are no scripts. The examples are plain CSS and Tailwind classes.",
+      "bid": "clmlf"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "jrwnk"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good for a screen that works and looks wrong",
+      "bid": "c094w"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits best when you already have something: a form, a dashboard or a page that does its job and looks crowded, loud or homemade. It also fits if you want a reason and a number behind each change. It fits less if you are looking for an idea or a character. The skill puts in order what is there, and it will not invent a world for your brand. If visitors get lost on your site, it sends you to another skill from the same collection, `ux-heuristics`.",
+      "bid": "pks0f"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "aq31k"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the screen or its code. Say who looks at it, on what device and in what light, and which parts are frozen. Above all, name the one thing that has to be seen first. The agent can count and measure, but that choice is yours.",
+      "bid": "iauga"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "kulva"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "br813"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a link to its code, and you search it in your own words.",
+      "bid": "rv650"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round on a test page",
+      "bid": "zal3m"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills and, if you like, add a brief. The element's own agent then builds the same test home page with each of them, one at a time, usually in about ten minutes, on your Claude subscription. You compare them on a computer and a phone, and your live site stays as it is. The studio and its skills are free. When you approve a winner, its colours, fonts and shapes become the design of the element.",
+      "bid": "wivtf"
+    },
+    {
+      "kind": "text-p",
+      "text": "Put your colour and its one job into the brief. The skill has no colour of its own to offer, and a page that starts in greys needs to know what the first colour is for.",
+      "bid": "x7w31"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "nhl6e"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Greys first, for real",
+      "bid": "q2nwt"
+    },
+    {
+      "kind": "text-p",
+      "text": "We took the main rule literally. Before drawing, we wrote down what should be seen first, second and third: a balloon on a cord, the headline, the dark button. Then we built the whole page in greys and saved it as a version of its own. The colour went in afterwards, in a separate version, so anyone can look up the order in the code.",
+      "bid": "kodp9"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page in greys got seven yeses out of eight. In one place the labels \"Seen first\", \"Seen second\" and \"Seen third\" were louder than the things they named. We mended that, added the red and counted eight out of eight. We did the counting ourselves, so take it as a checklist and not as a prize. A full score does not tell you whether a page is beautiful.",
+      "bid": "t3ohb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One colour with one job",
+      "bid": "z5iih"
+    },
+    {
+      "kind": "text-p",
+      "text": "On a wide screen 19 things are red: nine balloons that are held, their nine cords and the button \"Yes\". Each belongs to something that waits for your yes. Leaving aside the studio's own strip of buttons at the very bottom, the only other red is in a small drawing that shows how the colour was added. The red is as light as the grey it replaced, which means the page does not depend on it to be understood.",
+      "bid": "h2aek"
+    },
+    {
+      "kind": "text-p",
+      "text": "The balloons, the red and the scene came with our task, so the skill gets no credit for them. The typeface and the build of each section were our own choice.",
+      "bid": "ya0c6"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow",
+      "bid": "j70vg"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill gives a headline 36 pixels. Ours has 130 on a screen 1440 pixels wide, because it is the promise of the page. The skill allows 12-pixel captions and small capital labels, and we used neither, because we expect many readers on a phone. We drew no shadows: the skill offers overlap as another way to show depth, and a flat side view has no light in it anyway. One spacing value, the 20-pixel margin on a phone, is not on its list. It also advises against red for a main button that deletes nothing. Here red means that something waits for you, and the buttons that lead to Fractera are nearly black.",
+      "bid": "t9p6f"
+    },
+    {
+      "kind": "text-p",
+      "text": "This also shows its limit on a landing page. It can tell you how large a headline should be and has nothing to say about what the headline should promise.",
+      "bid": "hq0dk"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What is still open",
+      "bid": "m6tms"
+    },
+    {
+      "kind": "text-p",
+      "text": "The eight questions did not catch everything. After we handed the page over, the main agent of our node saw that on a phone a line ran straight across two openings in the drawing of a house. It is mended, and our measuring now looks for such lines. We checked in one browser engine only, without a real telephone, Safari, Firefox or a screen reader. For the half-closed eyes, the agent that drew the page looked at blurred pictures, and the main agent looked at the page small and from afar. No designer has judged it.",
+      "bid": "mnp2d"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "n36um"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "e9c84"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@refactoring-ui`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills/tree/main/refactoring-ui)"
+        ],
+        [
+          "Author",
+          "wondelai (Wondel.ai)"
+        ],
+        [
+          "Licence",
+          "MIT License, Copyright (c) 2025 Wondel.ai sp. z o.o."
+        ],
+        [
+          "GitHub stars",
+          "3,979 on 25 December 2026, for the whole repository of many skills"
+        ],
+        [
+          "Version we read",
+          "1.7.0"
+        ],
+        [
+          "Install",
+          "`npx skills add wondelai/skills/refactoring-ui --global`"
+        ]
+      ],
+      "bid": "hh9t4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "sipnu"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/refactoring-ui/index.html) opens with one enormous red balloon on a cord. On it stands a request, \"The new menu is ready.\", and the question \"Post it?\" Press \"Yes\" at the ring on the ground. The words fade, the cord lets go, the balloon rises and turns grey like the others, and a line says \"It goes to your channel at nine.\" \"Undo\" or the Escape key brings it back. On a phone, and when you use the keyboard, the change happens at once.",
+      "bid": "w4inm"
+    },
+    {
+      "kind": "text-p",
+      "text": "The words are the Fractera landing page. In the section \"Open code.\" you find the first screen drawn small, once in greys and once with its colour, and both scores. The button \"Read how it was drawn\" there opens the full report.",
+      "bid": "zvjk2"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Refactoring UI",
+      "page": "/design-live/refactoring-ui/index.html",
+      "shot": "/design-live/refactoring-ui/desktop.png",
+      "bid": "w85at"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Refactoring UI skill?",
+          "a": "A set of instructions for an AI agent that restyles, builds or reviews web screens. The agent works in greys first, keeps spacing and text sizes on fixed steps, adds colour last and checks the result with eight questions."
+        },
+        {
+          "q": "Is it made by the authors of the book?",
+          "a": "No. Adam Wathan and Steve Schoger wrote the book Refactoring UI. The skill retells it and comes from Wondel.ai."
+        },
+        {
+          "q": "Will my page end up grey?",
+          "a": "No. The greys are a stage of the work. They show whether size, weight and white space already carry the page, and colour is added after that."
+        },
+        {
+          "q": "Does it work without Tailwind?",
+          "a": "Yes. Many examples are Tailwind classes, but the rules are given in plain values such as pixels, weights and contrast ratios."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "ayma8"
+    }
+  ]
+}

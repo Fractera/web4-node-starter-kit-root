@@ -1,0 +1,133 @@
+{
+ "key": "cf8f6db080f18f4c",
+ "problems": [],
+ "pairs": [
+  {
+   "text": "#F1F3F5",
+   "ground": "#C8102E",
+   "ratio": 5.29,
+   "what": "last «It waits for your yes.»"
+  },
+  {
+   "text": "#4B5563",
+   "ground": "#E1E4E8",
+   "ratio": 5.93,
+   "what": "open «Seen third»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#FF6B78",
+   "ratio": 6.29,
+   "what": "hours «Monday»"
+  },
+  {
+   "text": "#4B5563",
+   "ground": "#F1F3F5",
+   "ratio": 6.79,
+   "what": "faq «What you send in the chat. You»"
+  },
+  {
+   "text": "#F1F3F5",
+   "ground": "#4B5563",
+   "ratio": 6.79,
+   "what": "hours «04:35 Web addresses looked up»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#A3ABB5",
+   "ratio": 7.46,
+   "what": "home «Keys»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#B3BAC3",
+   "ratio": 8.85,
+   "what": "home «Memory»"
+  },
+  {
+   "text": "#B3BAC3",
+   "ground": "#161B21",
+   "ratio": 8.85,
+   "what": "hours «It remembers, so you can focus»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#C3C9D0",
+   "ratio": 10.38,
+   "what": "home «Calendar»"
+  },
+  {
+   "text": "#F1F3F5",
+   "ground": "#2B333D",
+   "ratio": 11.49,
+   "what": "hours «06:10 Short list made»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#E1E4E8",
+   "ratio": 13.57,
+   "what": "last «Finally yours.»"
+  },
+  {
+   "text": "#E1E4E8",
+   "ground": "#161B21",
+   "ratio": 13.57,
+   "what": "last «Get Fractera free»"
+  },
+  {
+   "text": "#161B21",
+   "ground": "#F1F3F5",
+   "ratio": 15.57,
+   "what": "faq «What does Telegram see?»"
+  },
+  {
+   "text": "#F1F3F5",
+   "ground": "#161B21",
+   "ratio": 15.57,
+   "what": "hours «Carry less in your head.»"
+  }
+ ],
+ "late": {
+  "320": 0.000495758056640625,
+  "360": 0.0011581217447916667,
+  "390": 0.00044085720999424645,
+  "430": 0.00036485131040722203,
+  "820": 0.0016615012857252962,
+  "1440": 0.0012883632330246914
+ },
+ "fill": {
+  "doors": 40,
+  "end": 41,
+  "closest": "20.0",
+  "clearest": 18,
+  "gap": "0.03",
+  "long": 69,
+  "ends390": 744,
+  "ends360": 631,
+  "share390": 88,
+  "share360": 82,
+  "tallNow": 69,
+  "h1": 130,
+  "h2": 75,
+  "press": 18,
+  "headings": 27,
+  "lowest": "5.29",
+  "lit": 19,
+  "litBalloons": 9,
+  "litCords": 9,
+  "area": "9.3",
+  "areaFirst": "18.1",
+  "sizesWide": "14 (3), 16 (34), 18 (102), 19 (6), 20 (20), 21 (5), 22 (18), 24 (46), 25 (3), 26 (7), 27 (1), 28 (1), 30 (8), 32 (6), 36 (2), 38 (2), 64 (5), 75 (12), 80 (2), 108 (2), 130 (4), 160 (1)",
+  "sizesPhone": "14 (6), 15 (4), 16 (29), 17 (15), 18 (138), 19 (3), 20 (32), 21 (5), 22 (7), 24 (23), 27 (4), 28 (3), 30 (4), 38 (5), 43 (16), 52 (4), 90 (1)",
+  "late": "0.0017",
+  "moved": 0,
+  "jumped": 500,
+  "done": 561,
+  "sunk": 260,
+  "starts": 183,
+  "gave": 6,
+  "things": 18,
+  "looks": 60,
+  "clicks": "| Link «Skip to the content» | scrolls to the section `#content` | PASS |\n| Link «Fractera» | leads to https://fractera.ai | PASS |\n| Link «Your data» | scrolls to the section `#home` | PASS |\n| Link «Questions» | scrolls to the section `#faq` | PASS |\n| Link «Code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «Get the link» | leads to https://fractera.ai | PASS |\n| Link «Read the code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Read how it was drawn» | opens `DIRECTION.md` beside the page | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Button «Yes» | the request fades, the cord lets go, the balloon rises and takes the grey of the others; the line says «It goes to your channel at nine.» | PASS |\n| Button «Undo» | the balloon comes down to its ring, held and in its colour, and the request can be read again | PASS |\n| Keys on the scene: Enter, Space, Escape | Enter and Space say yes or take it back, Escape takes it back, at once and without a movement; the focus goes to the button that is there | PASS |\n| Question «Do I need a server?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Do I need to code?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Which AI models work?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What computer do I need?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Can my team use it?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Is it really free?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What does Telegram see?» | opens and closes, by mouse and by Enter | PASS |"
+ }
+}

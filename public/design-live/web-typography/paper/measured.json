@@ -1,0 +1,122 @@
+{
+ "key": "c736ec5bf9987ebf",
+ "problems": [],
+ "pairs": [
+  {
+   "text": "#FFFFFF",
+   "ground": "#D63A1E",
+   "ratio": 4.68,
+   "what": "first screen «Yes»"
+  },
+  {
+   "text": "#5A5488",
+   "ground": "#FBF6EA",
+   "ratio": 6.37,
+   "what": "versus «An account with the company»"
+  },
+  {
+   "text": "#FFFFFF",
+   "ground": "#A92A12",
+   "ratio": 6.94,
+   "what": "first screen «Yes»"
+  },
+  {
+   "text": "#C9C2EE",
+   "ground": "#2C2272",
+   "ratio": 7.88,
+   "what": "open «As this page sets it. The longest »"
+  },
+  {
+   "text": "#1F1850",
+   "ground": "#DDD0B0",
+   "ratio": 10.52,
+   "what": "open «Life and work have become one flow»"
+  },
+  {
+   "text": "#C9C2EE",
+   "ground": "#140F38",
+   "ratio": 10.76,
+   "what": "hours «The space between two sheets is th»"
+  },
+  {
+   "text": "#FBF6EA",
+   "ground": "#2C2272",
+   "ratio": 12.33,
+   "what": "last «Finally yours.»"
+  },
+  {
+   "text": "#2C2272",
+   "ground": "#FBF6EA",
+   "ratio": 12.33,
+   "what": "last «Get Fractera free»"
+  },
+  {
+   "text": "#1F1850",
+   "ground": "#F0E7D0",
+   "ratio": 13.06,
+   "what": "steps «Set it?»"
+  },
+  {
+   "text": "#1F1850",
+   "ground": "#FBF6EA",
+   "ratio": 14.92,
+   "what": "open «Life and work have become one flow»"
+  },
+  {
+   "text": "#FBF6EA",
+   "ground": "#140F38",
+   "ratio": 16.86,
+   "what": "hours «It remembers, so you can focus on »"
+  }
+ ],
+ "late": {
+  "320": 0.00044201660156250005,
+  "360": 0.0004468587239583334,
+  "390": 0.0004726809992864214,
+  "430": 0.0003914129677218435,
+  "820": 0.0015503324668408995,
+  "1440": 0.0020406378600823045
+ },
+ "fill": {
+  "rawCount": 118,
+  "setCount": 50,
+  "rawPhone": 53,
+  "setPhone": 40,
+  "end": 80,
+  "near": 20,
+  "air": 14.5,
+  "side": 24.6,
+  "nearSlip": 13,
+  "smallest": 13.2267,
+  "wideN": 38,
+  "wideMin": 30,
+  "wideMid": 56,
+  "wideMax": 68,
+  "wideUnder": 10,
+  "phoneN": 49,
+  "phoneMin": 22,
+  "phoneMid": 43,
+  "phoneMax": 49,
+  "phoneUnder": 32,
+  "longest": 68,
+  "ends390": 670,
+  "ends360": 599,
+  "waiting": 9,
+  "signedNow": 4,
+  "press": 18,
+  "headings": 26,
+  "lowest": "4.68",
+  "rolesWide": "| The headline | Chivo | 116 | 900 | 1.00 | 13 |\n| Headings of sections | Chivo | 85 | 900 | 1.00 | 12 |\n| Heading of the night | Chivo | 64 | 900 | 1.00 | 15 |\n| Small headings | Chivo | 27 | 800 | 1.15 | 22 |\n| The request on the sheet | STIX Two Text | 64 | 400 | 1.08 | 18 |\n| Lead lines | STIX Two Text | 27 | 400 | 1.40 | 41 |\n| Running text | STIX Two Text | 20 | 400 | 1.55 | 65 |\n| Answers | STIX Two Text | 20 | 400 | 1.55 | 61 |\n| Cells of the table | STIX Two Text | 27 | 600 | 1.20 | 14 |\n| Jobs on papers | Chivo | 60 | 900 | 1.06 | 12 |\n| Print on papers | STIX Two Text | 19.5 | 400 | 1.40 | 13 |\n| Dates of the notebook | STIX Two Text | 17 | 400 | 1.25 | 5 |\n| The four facts | STIX Two Text | 18 | 400 | 1.40 | 77 |\n| Buttons | Chivo | 20 | 700 | 1.10 | 17 |\n| «Yes» | Chivo | 27 | 800 | 1.00 | 3 |",
+  "rolesPhone": "| The headline | Chivo | 52 | 900 | 1.00 | 13 |\n| Headings of sections | Chivo | 40 | 900 | 1.00 | 12 |\n| Heading of the night | Chivo | 36 | 900 | 1.00 | 21 |\n| Small headings | Chivo | 27 | 800 | 1.15 | 22 |\n| The request on the sheet | STIX Two Text | 40 | 400 | 1.08 | 18 |\n| Lead lines | STIX Two Text | 22 | 400 | 1.40 | 33 |\n| Running text | STIX Two Text | 18 | 400 | 1.55 | 45 |\n| Answers | STIX Two Text | 18 | 400 | 1.55 | 43 |\n| Cells of the table | STIX Two Text | 20 | 600 | 1.20 | 14 |\n| Jobs on papers | Chivo | 31 | 900 | 1.06 | 12 |\n| Print on papers | STIX Two Text | 14.3 | 400 | 1.40 | 13 |\n| Dates of the notebook | STIX Two Text | 17 | 400 | 1.25 | 5 |\n| The four facts | STIX Two Text | 16 | 400 | 1.40 | 41 |\n| Buttons | Chivo | 20 | 700 | 1.10 | 17 |\n| «Yes» | Chivo | 27 | 800 | 1.00 | 3 |",
+  "late": "0.0020",
+  "moved": 0,
+  "jumped": 300,
+  "things": 18,
+  "covered": 100,
+  "early": 0,
+  "done": 538,
+  "back": 213,
+  "looks": 63,
+  "clicks": "| Link «Skip to the content» | scrolls to the section `#content` | PASS |\n| Link «Fractera» | leads to https://fractera.ai | PASS |\n| Link «Your data» | scrolls to the section `#home` | PASS |\n| Link «Questions» | scrolls to the section `#faq` | PASS |\n| Link «Code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Link «See how it works» | scrolls to the section `#jobs` | PASS |\n| Link «Get the link» | leads to https://fractera.ai | PASS |\n| Link «Read the code» | leads to https://github.com/Fractera/web4-node-starter-kit | PASS |\n| Link «Read how it was drawn» | opens `DIRECTION.md` beside the page | PASS |\n| Link «Get Fractera free» | leads to https://fractera.ai | PASS |\n| Button «Yes» | the word is written on the line in 540 ms, the line and its cross take the quiet colour, «It goes to the printer at nine.» stands beside the button | PASS |\n| Button «Undo» | the writing goes the way it came, faster, and the line waits again | PASS |\n| Keys on the sheet: Enter, Space, Escape | Enter and Space say yes or take it back, Escape takes it back, at once and without a movement; the focus goes to the button that is there | PASS |\n| Question «Do I need a server?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Do I need to code?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Which AI models work?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What computer do I need?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Can my team use it?» | opens and closes, by mouse and by Enter | PASS |\n| Question «Is it really free?» | opens and closes, by mouse and by Enter | PASS |\n| Question «What does Telegram see?» | opens and closes, by mouse and by Enter | PASS |"
+ }
+}

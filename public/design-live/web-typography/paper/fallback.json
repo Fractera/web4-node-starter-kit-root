@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Head Spare",
+  "device": "Arial Bold",
+  "stands": "Chivo",
+  "size-adjust": "103.31%",
+  "ascent-override": "90.99%",
+  "descent-override": "24.2%",
+  "line-gap-override": "0%",
+  "sum": "ours 52 x 0.511 = 26.57 px; theirs 52 x 0.528 = 27.46 px, resized x 1.033 = 28.36 px; by x-height alone it would be 96.78%"
+ },
+ {
+  "name": "Head Spare Roboto",
+  "device": "Roboto Bold",
+  "stands": "Chivo",
+  "size-adjust": "110.17%",
+  "ascent-override": "85.32%",
+  "descent-override": "22.69%",
+  "line-gap-override": "0%",
+  "sum": "ours 52 x 0.511 = 26.57 px; theirs 52 x 0.528 = 27.46 px, resized x 1.102 = 30.25 px; by x-height alone it would be 96.78%"
+ },
+ {
+  "name": "Text Spare",
+  "device": "Times New Roman",
+  "stands": "STIX Two Text",
+  "size-adjust": "105.62%",
+  "ascent-override": "72.14%",
+  "descent-override": "22.53%",
+  "line-gap-override": "0%",
+  "sum": "ours 20 x 0.473 = 9.46 px; theirs 20 x 0.459 = 9.18 px, resized x 1.056 = 9.70 px; by x-height alone it would be 103.05%"
+ },
+ {
+  "name": "Text Spare Noto",
+  "device": "Noto Serif",
+  "stands": "STIX Two Text",
+  "size-adjust": "89.18%",
+  "ascent-override": "85.45%",
+  "descent-override": "26.69%",
+  "line-gap-override": "0%",
+  "sum": "ours 20 x 0.473 = 9.46 px; theirs 20 x 0.536 = 10.72 px, resized x 0.892 = 9.56 px; by x-height alone it would be 88.25%"
+ }
+]

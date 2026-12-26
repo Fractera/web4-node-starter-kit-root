@@ -1,0 +1,31 @@
+{
+ "first": {
+  "commit": "d95dbdf",
+  "rows": [
+   ["Is body text 16px or larger?", true, "20 px on a computer, 18 px on a phone"],
+   ["Is line length under 75 characters?", true, "the longest line of running text had 68"],
+   ["Is line height 1.4+ for body?", true, "1.55"],
+   ["Is there clear contrast between type levels?", true, "116, 85, 27 and 20 px, and two faces that cannot be taken for one another"],
+   ["Tested at actual sizes on real screens?", false, "only in a browser without a window"],
+   ["Is total font payload under 200KB?", true, "two files, 62.9 KB"],
+   ["Are fallback fonts specified?", true, "Arial and Georgia were named, but not yet matched"],
+   ["Does the page work at 200% zoom?", false, "in a window of 720 px the sheet was cut above «Yes», and «Yes» could not be pressed"],
+   ["Are headings free of orphaned words?", false, "«domain», «dos» and «place» stood alone at the end of three headings"],
+   ["Are links visually distinct?", false, "the three links of the header looked like plain words"]
+  ]
+ },
+ "last": {
+  "rows": [
+   ["Is body text 16px or larger?", true, "20 px on a computer, 18 px on a phone; the print on the small papers is a picture of small print and never under 13 px"],
+   ["Is line length under 75 characters?", true, "the longest line of running text has 68, counted in every window"],
+   ["Is line height 1.4+ for body?", true, "1.55"],
+   ["Is there clear contrast between type levels?", true, "116, 85, 27 and 20 px, and two faces"],
+   ["Tested at actual sizes on real screens?", false, "still no: no real phone, no Safari, no Firefox, no Windows"],
+   ["Is total font payload under 200KB?", true, "two files, 62.9 KB on a first visit"],
+   ["Are fallback fonts specified?", true, "four, matched to the width of our own words; late files move nothing by more than 0.0023"],
+   ["Does the page work at 200% zoom?", true, "windows of 1440 and 1280 px at 200 %: nothing cut, «Yes» and every other thing can be pressed"],
+   ["Are headings free of orphaned words?", true, "none in 18 windows and at 200 %, looked for by the script"],
+   ["Are links visually distinct?", true, "the links of the header are underlined, every other one is a button"]
+  ]
+ }
+}

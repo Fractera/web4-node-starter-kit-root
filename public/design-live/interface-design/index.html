@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A2417">
+<meta name="robots" content="noindex, nofollow">
+<title>Fractera: your personal AI assistant in Telegram</title>
+<meta name="description" content="A personal AI assistant in Telegram that runs on your own computer or server. It prepares things and waits for your yes.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preload" href="../assets/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Work Spare";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 600;size-adjust:111.2%;ascent-override:83.63%;descent-override:21.85%;line-gap-override:0%}
+@font-face{font-family:"Work Spare Roboto";src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");font-weight:100 600;size-adjust:112.4%;ascent-override:82.74%;descent-override:21.62%;line-gap-override:0%}
+@font-face{font-family:"Work Spare";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:601 900;size-adjust:104%;ascent-override:89.42%;descent-override:23.36%;line-gap-override:0%}
+@font-face{font-family:"Work Spare Roboto";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");font-weight:601 900;size-adjust:111.04%;ascent-override:83.76%;descent-override:21.88%;line-gap-override:0%}
+@font-face{font-family:"Work Sans";src:url(../assets/fonts/work-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--carcase:#4A2417;--inside:#241009;--label:#F7E9BF;--worn:#DCC59A;--seam:#A9835C;--oak:#5B3121;--oak-shade:#3E1C11;--oak-rubbed:#663A28;--oak-stain:#512A1B;--waiting:#FF8A3D;
+--ground:var(--carcase);--words:var(--label);--quiet:var(--worn);--inset:max(env(safe-area-inset-left),env(safe-area-inset-right));--side:max(48px,var(--inset));--gap:152px;--seam-w:2px;--s0:14;--s1:19;--s2:25;--s3:34;--s4:45;--s5:60;--s6:80;--s7:107;--s8:142}
+.night{--ground:var(--inside)}
+#home{--ground:var(--label);--words:var(--carcase);--quiet:var(--carcase)}
+*{box-sizing:border-box}
+html{background:var(--carcase);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--carcase);color:var(--label);font-family:"Work Sans","Work Spare","Work Spare Roboto",sans-serif;font-size:calc(var(--s1)*1px);font-weight:430;line-height:1.5;overflow-x:hidden;overflow-x:clip}
+main{container-type:inline-size;overflow-x:clip}
+section{--ux:calc(100cqw/1440);--uy:max(var(--ux),.86px);--tu:var(--uy);padding:var(--gap) var(--side) 0;background:var(--ground);color:var(--words)}
+h1,h2,h3,p,ol,table,figure{margin:0;padding:0}
+ol{list-style:none}
+h1,h2{font-weight:800;line-height:.94;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(3.25rem,calc(100cqw/1440*var(--s6)),7rem)}
+h3{font-size:calc(var(--s2)*1px);font-weight:700;line-height:1.16;letter-spacing:-.018em}
+h1,h2,h3,[id]{scroll-margin-top:24px}
+h3+p{margin-top:8px}
+p{max-width:34em;text-wrap:pretty}
+section p{color:var(--quiet)}
+i{font-style:normal}
+a{color:inherit}
+time{font-variant-numeric:tabular-nums}
+a,button,summary{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--words);outline-offset:4px}
+[hidden]{display:none!important}
+section .lead{font-size:calc(var(--s2)*1px);line-height:1.32;color:var(--words)}
+section .big{font-size:clamp(1.625rem,calc(100cqw/1440*var(--s3)),3rem);font-weight:700;line-height:1.14;letter-spacing:-.025em;color:var(--words);text-wrap:balance}
+.words{position:relative;z-index:1}
+.words>*+*{margin-top:24px}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:end}
+.cab{position:relative;height:calc(var(--H)*var(--uy) + var(--seam-w));margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));overflow:hidden;overflow:clip}
+.body,.dr{--X:var(--x);--Y:var(--y);--W:var(--w);--K:var(--h);position:absolute;left:calc(var(--X)*var(--ux));top:calc(var(--Y)*var(--uy));width:calc(var(--W)*var(--ux));height:calc(var(--K)*var(--uy) + var(--seam-w));border:var(--seam-w) solid var(--seam)}
+.body{background:var(--inside)}
+.dr{--pull:10;background:var(--face);color:var(--label)}
+.dr::before{content:"";position:absolute;left:calc(-1*var(--pull)*var(--ux) - var(--seam-w));top:33%;width:calc(var(--pull)*var(--ux));height:34%;background:var(--seam)}
+.dr.right::before{left:auto;right:calc(-1*var(--pull)*var(--ux) - var(--seam-w))}
+.tone-a{--face:var(--oak)}
+.tone-b{--face:var(--oak-shade)}
+.tone-c{--face:var(--oak-rubbed)}
+.tone-d{--face:var(--oak-stain)}
+.dr.waits{border-color:var(--ground);background:var(--waiting);color:var(--carcase)}
+.dr.waits::before{left:calc(-1*var(--pull)*var(--ux));background:var(--label)}
+.dr.waits.right::before{left:auto;right:calc(-1*var(--pull)*var(--ux))}
+.in{--TX:var(--tx);--TW:var(--tw);position:absolute;left:calc(var(--TX)*var(--ux));top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:calc(var(--TW)*var(--ux))}
+.right .in{align-items:flex-end}
+.whole{white-space:nowrap}
+.in p{max-width:none;font-size:max(13px,calc(var(--s1)*var(--tu)));line-height:1.36;color:inherit}
+.in h3{font-size:calc(var(--s2)*var(--tu))}
+.tone-a p,.tone-b p,.tone-c p,.tone-d p{color:var(--worn)}
+.only-m,.near,.slim{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px 24px;border:2px solid var(--words);background:var(--words);color:var(--ground);font-family:inherit;font-size:calc(var(--s1)*1px);font-weight:700;line-height:1.1;letter-spacing:-.01em;text-align:center;text-decoration:none;white-space:nowrap}
+.btn.line{background:none;border-color:var(--seam);color:var(--words)}
+.btn:active{background:var(--worn);border-color:var(--worn);color:var(--carcase)}
+.acts{display:flex;flex-wrap:wrap;gap:16px;max-width:none}
+.skip{position:absolute;left:16px;top:-120px;z-index:5;color:var(--carcase);background:var(--label)}
+.skip:focus-visible{top:16px}
+.hero{--uy:min(max(calc(100svh/900),.74px),calc(1.3*var(--ux)));--tu:min(var(--ux),var(--uy));position:relative;display:grid;grid-template-rows:calc(var(--top)*var(--uy)) calc(var(--tall)*var(--uy)) calc((900 - var(--top) - var(--tall))*var(--uy));padding:0;overflow:hidden;overflow:clip}
+.upper{display:flex;flex-direction:column;padding:0 var(--side)}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:36px;width:max-content;height:calc(76*var(--uy) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);font-weight:600}
+.top a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+.top nav{display:flex;gap:28px;color:var(--worn)}
+.top nav a{justify-content:center;min-width:48px}
+.mark{gap:10px;font-size:calc(var(--s2)*1px);font-weight:700;letter-spacing:-.018em}
+.mark img{display:block;width:34px;height:34px}
+h1{margin-left:calc(-5*var(--tu));font-size:calc(var(--s8)*var(--tu));line-height:.9;letter-spacing:-.036em;white-space:nowrap}
+.say{display:flex;align-items:center;gap:calc(20*var(--ux));margin-top:auto;padding-bottom:calc(40*var(--uy));width:calc(988*var(--ux))}
+.say .lead{flex:1;font-size:max(17px,calc(var(--s2)*var(--tu)));line-height:1.26}
+#undo{pointer-events:auto}
+.say .btn,.after .btn{flex:none;min-height:max(44px,calc(56*var(--uy)));padding:4px max(14px,calc(24*var(--tu)));font-size:max(15px,calc(var(--s1)*var(--tu)))}
+.scene{position:relative}
+.scene>.cab{position:absolute;left:0;right:0;top:calc(-1*var(--top)*var(--uy));height:calc(900*var(--uy));margin:0;pointer-events:none}
+.scene .dr{pointer-events:auto}
+#ask{position:absolute;left:calc(238*var(--ux));right:calc(40*var(--ux));top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:none;font-size:calc(var(--s4)*var(--tu));font-weight:700;line-height:1.16;letter-spacing:-.03em;color:var(--carcase)}
+#ask>*{display:block}
+#ask b{font-size:inherit;font-weight:430;letter-spacing:inherit;line-height:inherit}
+#yes{position:absolute;left:calc(20*var(--ux));top:calc(20*var(--uy));bottom:calc(20*var(--uy));width:calc(188*var(--ux));padding:0;border:0;background:var(--inside);color:var(--label);font-family:inherit;font-size:calc(var(--s5)*var(--tu));font-weight:800;line-height:1;letter-spacing:-.035em}
+#yes:active{background:var(--label);color:var(--carcase)}
+#yes:focus-visible{outline-color:var(--carcase);outline-offset:3px}
+.after{pointer-events:none;position:absolute;left:var(--side);top:0;bottom:0;display:flex;align-items:center;gap:calc(36*var(--ux))}
+#then{max-width:none;font-size:calc(var(--s4)*var(--tu));font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--label)}
+.foot{display:flex;align-items:center;padding:0 var(--side)}
+.facts{max-width:none;font-size:max(14px,calc(var(--s1)*var(--tu)));line-height:1.4}
+.facts span{white-space:nowrap}
+#drawer{transform:translateX(calc(-1*var(--reach)*var(--ux)))}
+#scene[data-said="yes"] #drawer{transform:none;border-color:var(--seam);background:var(--oak)}
+#scene[data-said="yes"] #drawer::before{left:calc(-1*var(--pull)*var(--ux) - var(--seam-w));background:var(--seam)}
+#scene[data-said="no"] .after{opacity:0}
+#scene[data-said="yes"] #ask,#scene[data-said="yes"] #yes{opacity:0;visibility:hidden}
+#jobs .words{width:calc(484*var(--ux))}
+#jobs .cab{margin-top:0}
+#jobs,#hours,#open{display:grid}
+#jobs>.words,#jobs>.cab,#hours>.words,#hours>.cab,#open>.words{grid-area:1/1}
+#open{grid-template-rows:auto 1fr}
+#open>.cab{grid-area:1/1/3/2}
+#open>.squint{grid-area:2/1;align-self:end}
+#jobs .in,#open .in{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:center;align-content:center}
+.in h3+p{margin-top:0}
+#jobs .waits .in{display:flex;align-items:flex-start}
+#jobs .waits h3{font-size:calc(var(--s3)*var(--tu));letter-spacing:-.025em}
+#jobs .waits h3+p{margin-top:8px}
+#home{margin-top:var(--gap);padding-top:112px;padding-bottom:112px}
+#home .cab{margin-top:64px}
+.wall{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--carcase);stroke-width:3}
+.wall path,.cards path{vector-effect:non-scaling-stroke}
+.dr b{font-size:calc(var(--s2)*var(--tu));font-weight:600;letter-spacing:-.018em;line-height:1.1}
+.guest{position:absolute;line-height:1.3}
+.guest b{display:block;font-size:calc(var(--s4)*var(--tu));font-weight:700;line-height:1;letter-spacing:-.03em}
+.guest span{display:block;margin-top:8px}
+.one{left:var(--side);top:calc(306*var(--uy));width:calc(272*var(--ux))}
+.two{left:calc(1120*var(--ux));top:calc(460*var(--uy));width:calc(272*var(--ux))}
+.three{display:grid;grid-template-columns:6fr 5fr 3fr;column-gap:56px;margin-top:64px}
+#asks{display:grid}
+#asks>*{grid-area:1/1}
+#asks .words{justify-self:end;align-self:center;width:calc(532*var(--ux))}
+#asks .in b{font-size:calc(var(--s7)*var(--tu));font-weight:800;letter-spacing:-.045em;line-height:1;text-align:right}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:64px;align-items:end}
+.pair p{margin-top:24px}
+#memory .card{align-self:end;padding:36px 40px 32px;background:var(--label);color:var(--carcase)}
+#memory .card *{color:var(--carcase)}
+.card figcaption{font-size:calc(var(--s2)*1px);line-height:1.2}
+.card strong{display:block;font-size:clamp(2.125rem,calc(100cqw/1440*var(--s5)),5rem);font-weight:800;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.card p{margin-top:20px;max-width:none}
+.card time{font-weight:700}
+#memory .cab{margin-top:36px}
+.cards{position:absolute;left:0;top:0;width:100%;height:calc(92*var(--uy));fill:var(--label)}
+.cards .worn{fill:var(--seam)}
+.fine{max-width:44em;margin-top:36px}
+.night{margin-top:var(--gap);padding-top:112px;padding-bottom:112px}
+#hours .words{width:calc(688*var(--ux))}
+#hours .words p:not(.big){max-width:30em}
+#hours .in p{display:flex;gap:calc(24*var(--ux));align-items:baseline}
+#hours .in time{color:var(--label);font-weight:700}
+#hours .waits p{font-size:calc(var(--s3)*var(--tu));font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.moments{display:grid;grid-template-columns:392fr 382fr 570fr;margin-top:64px}
+.moments p{padding-right:48px}
+.own{margin:0 0 28px;overflow:visible}
+#steps>.btn{margin-top:40px}
+.own .in p{font-size:calc(var(--s2)*var(--tu));line-height:1.16;letter-spacing:-.018em}
+.own .in b{font-size:inherit;font-weight:700}
+table{width:100%;margin-top:56px;border-collapse:collapse}
+th,td{padding:18px 24px 18px 0;text-align:start;vertical-align:baseline}
+tr>:first-child{width:24%}
+thead th{padding-top:0;font-weight:700}
+tbody tr{border-top:1px solid var(--seam)}
+tbody th{font-weight:430;color:var(--worn)}
+tbody td{width:38%;color:var(--worn)}
+tbody td:nth-child(2){font-weight:700;color:var(--label)}
+#open .words{width:calc(520*var(--ux))}
+#open .in{grid-template-columns:220fr 524fr}
+#open .in h3{font-size:calc(var(--s3)*var(--tu));letter-spacing:-.025em}
+.squint{width:calc(360*var(--ux));margin-top:40px}
+.squint .cab{--f:calc(var(--ux)*360/1440);height:calc(900*var(--f));margin:0 0 20px}
+.squint .body,.squint .dr{--ux:var(--f);--uy:var(--f)}
+.squint .cab{background:var(--inside)}
+.squint .body{border:0;background:var(--inside)}
+.squint .dr{border:0;--face:var(--oak-rubbed)}
+.squint .dr::before{display:none}
+.found{margin-top:80px}
+.found .big+ul{margin-top:28px}
+.found ul{display:grid;grid-template-columns:4fr 5fr 4fr;gap:24px 56px;margin:0;padding:0;list-style:none}
+#open>.acts{margin-top:56px}
+.answers{margin-top:48px}
+details{border-top:1px solid var(--seam)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;font-size:calc(var(--s2)*1px);font-weight:600;line-height:1.16;letter-spacing:-.018em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:inherit}
+summary i{flex:none;position:relative;width:44px;height:44px}
+summary i::before,summary i::after{content:"";position:absolute;left:12px;top:20px;width:20px;height:4px;background:var(--worn)}
+summary i::after{transform:rotate(90deg)}
+[open]>summary i::after{display:none}
+details p{padding-bottom:28px}
+#last{position:relative}
+#last .in{flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(56*var(--ux))}
+#last .in p{width:calc(480*var(--ux));font-size:calc(var(--s3)*var(--tu));font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.go{flex:none;display:flex;align-items:center;justify-content:center;gap:.24em;width:calc(656*var(--ux));height:calc(266*var(--uy));border:4px solid var(--carcase);background:var(--label);color:var(--carcase);font-size:calc(var(--s5)*var(--tu));font-weight:800;line-height:1;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.go:active{background:var(--carcase);color:var(--label)}
+.go:focus-visible{outline-color:var(--carcase)}
+#last h2{position:absolute;left:var(--side);bottom:calc(64*var(--uy));font-size:calc(var(--s7)*var(--ux));white-space:nowrap}
+#last h2 span{display:block}
+@media (hover:hover){.btn:hover,#yes:hover{background:var(--worn);border-color:var(--worn);color:var(--carcase)}.top a:hover,summary:hover,.go:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}}
+@media (min-width:68.01rem) and (hover:hover) and (prefers-reduced-motion:no-preference){#scene[data-touched]:not([data-keys]) #drawer{transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+#scene[data-touched]:not([data-keys]) #ask,#scene[data-touched]:not([data-keys]) #yes{transition:opacity 80ms linear 80ms}
+#scene[data-touched]:not([data-keys])[data-said="yes"] #drawer{transition:transform 270ms cubic-bezier(.23,1,.32,1) 80ms,background-color 90ms linear 200ms,border-color 90ms linear 200ms}
+#scene[data-touched]:not([data-keys])[data-said="yes"] #ask,#scene[data-touched]:not([data-keys])[data-said="yes"] #yes{transition:opacity 80ms linear,visibility 0s linear 80ms}
+#scene[data-touched]:not([data-keys])[data-said="yes"] .after{transition:opacity 80ms linear 250ms}
+#scene[data-hand][data-said="no"] #drawer{transform:translateX(calc((10 - var(--reach))*var(--ux)))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.dr,.body,.cards,.wall{forced-color-adjust:none}}
+@media (max-width:68rem),(hover:none){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:1279px){#jobs .in,#open .in{column-gap:20px}.three{column-gap:36px}}
+@media (max-width:1088px){:root{--side:max(32px,var(--inset));--gap:120px}}
+@media (max-width:999px){:root{--s0:14;--s1:17;--s2:21;--s3:26;--s4:33;--s5:41;--s6:46;--s7:52;--s8:54}
+section{--ux:calc(100cqw/390);--uy:min(var(--ux),1.5px)}
+.only-d,.far{display:none!important}
+.only-m{display:block!important}
+.near{display:inline-flex!important}
+.cab{height:calc(var(--mH)*var(--uy) + var(--seam-w))}
+.body,.dr{--X:var(--mx);--Y:var(--my);--W:var(--mw);--K:var(--mh)}
+.in{--TX:var(--mtx);--TW:var(--mtw)}
+.dr{--pull:5}
+h2{font-size:clamp(2.3rem,calc(100cqw/390*var(--s6)),5.5rem)}
+.head,.pair{display:block}
+.head>*+*{margin-top:20px}
+.pair .card{margin-top:36px}
+#jobs .words,#hours .words,#asks .words,#open .words{width:auto}
+#jobs,#hours,#open,#asks{display:block}
+#jobs .cab,#hours .cab,#asks .cab,#open .cab{margin-top:40px}
+#jobs .in,#open .in{display:flex;align-items:flex-start}
+.in h3+p,#jobs .waits h3+p{margin-top:6px}
+.in p{line-height:1.3}
+#jobs .waits h3,#open .in h3{font-size:calc(var(--s2)*var(--tu));letter-spacing:-.018em}
+.words>*+*{margin-top:20px}
+.hero{--uy:var(--ux);--tu:var(--ux);display:block}
+.top{justify-content:space-between;width:100%;height:calc(48px + env(safe-area-inset-top))}
+h1{margin-left:calc(-2*var(--tu));padding-top:calc(4*var(--uy))}
+.say{display:block;width:auto;padding:calc(12*var(--uy)) 0 calc(24*var(--uy))}
+.say .lead{font-size:max(16px,calc(var(--s1)*var(--tu)))}
+.say .btn{margin-top:12px;min-height:46px;font-size:max(17px,calc(12*var(--ux)))}
+.scene>.cab{position:relative;top:auto;height:calc(var(--mH)*var(--uy) + var(--seam-w))}
+#ask{left:calc(106*var(--ux));right:calc(12*var(--ux));font-size:calc(var(--s2)*1.12*var(--tu));line-height:1.12}
+#yes{left:calc(10*var(--ux));top:calc(10*var(--uy));bottom:calc(10*var(--uy));width:calc(84*var(--ux));font-size:calc(var(--s3)*1.2*var(--tu))}
+.after{left:var(--side);top:calc(var(--mtop)*var(--uy));bottom:auto;height:calc(var(--mtall)*var(--uy));width:calc(304*var(--ux));justify-content:space-between;gap:12px}
+.after .btn{min-height:44px;padding:4px 14px;font-size:17px}
+#then{font-size:calc(var(--s2)*1.12*var(--tu));line-height:1.12}
+#scene[data-said="no"] #drawer{transform:translateX(calc(-1*var(--mreach)*var(--ux)))}
+.foot{display:block;padding-top:28px}
+.facts{font-size:max(15px,calc(8*var(--ux)))}
+.foot .btn{margin-top:16px}
+#home .cab{height:calc(424*var(--uy) + max(48px,calc(42*var(--uy))));margin-top:36px}
+.wall{height:calc((var(--mH) + 44)*var(--uy))}
+.wall{stroke-width:2.5}
+.guest{font-size:max(14px,calc(14*var(--tu)))}
+.guest b{font-size:calc(var(--s2)*var(--tu))}
+.guest span{margin-top:4px}
+.one{left:var(--side);top:calc(398*var(--uy));width:calc(150*var(--ux))}
+.two{left:calc(222*var(--ux));top:calc(398*var(--uy));width:calc(150*var(--ux))}
+#home .dr b{font-size:calc(var(--s1)*1.1*var(--tu))}
+.three{margin-top:44px}
+#asks .in b{font-size:calc(72*var(--tu))}
+#memory .card{padding:22px 22px 20px}
+.card strong{font-size:clamp(1.75rem,calc(100cqw/390*var(--s3)*1.15),3.5rem)}
+.card p{margin-top:14px}
+.cards{height:calc(46*var(--uy))}
+#memory .cab{margin-top:24px}
+#hours .in p{gap:calc(10*var(--ux));font-size:max(13px,calc(15*var(--tu)))}
+#hours .waits p{font-size:calc(var(--s2)*var(--tu))}
+.own .in p{font-size:max(14px,calc(var(--s1)*var(--tu)))}
+.moments{display:block;margin-top:40px}
+.moments li+li{margin-top:44px}
+.moments p{padding-right:0}
+.own{margin-bottom:32px}
+.found ul{grid-template-columns:1fr}
+.squint{margin-top:44px;width:auto}
+.squint .cab,#open .squint .cab{margin-top:0;height:calc(900*354/1440*var(--ux))}
+.squint .body,.squint .dr{--ux:calc(100cqw*354/390/1440);--uy:calc(100cqw*354/390/1440);--X:var(--x);--Y:var(--y);--W:var(--w);--K:var(--h)}
+.squint .only-d{display:block!important}
+.squint .only-m{display:none!important}
+.found{margin-top:44px}
+#last .cab{height:calc(var(--mH)*var(--uy) + var(--seam-w))}
+#last .in{flex-direction:column-reverse;align-items:stretch;justify-content:center;gap:calc(16*var(--uy))}
+#last .in p{width:auto;font-size:calc(var(--s2)*var(--tu))}
+.go{width:auto;height:calc(74*var(--uy));border-width:3px;font-size:calc(var(--s5)*.78*var(--tu))}
+#last h2{bottom:calc(52*var(--uy));font-size:calc(40*var(--tu))}}
+@media (max-width:699px){:root{--side:max(clamp(18px,5vw,20px),var(--inset));--gap:96px}
+.three{grid-template-columns:1fr;row-gap:30px}
+.night,#home{padding-top:72px;padding-bottom:72px}
+table,tbody,thead{display:block}
+table{margin-top:36px}
+tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+thead td{display:none}
+thead th{padding:0 0 12px}
+tbody tr{padding:14px 0}
+tr>:first-child,tbody th,tbody td{width:auto;padding:0}
+tbody th{grid-column:1/-1;padding-bottom:4px}
+.fine{margin-top:28px}
+.slim{display:inline!important}
+.facts{font-size:max(13px,min(calc(14.2*var(--ux)),17px));letter-spacing:-.015em}
+summary{min-height:68px}
+#steps>.btn,#open>.acts .btn{width:100%}}</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="btn skip" href="#content">Skip to the content</a>
+<main>
+
+<section class="hero" aria-labelledby="t-hero" style="--reach:1016;--top:604;--tall:188;--front:1064;--mreach:336;--mtop:34;--mtall:126;--mfront:354;--give:10">
+  <div class="upper">
+  <header class="top">
+    <a class="mark" href="https://fractera.ai"><img style="background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 100 -1' result='s'/%3E%3CfeFlood x='0' y='0' width='100%25' height='100%25'/%3E%3CfeComposite operator='out' in='s'/%3E%3CfeComposite in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Cimage width='100%25' height='100%25' x='0' y='0' preserveAspectRatio='none' style='filter: url(%23b);' href='data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoIAAgAA4BaJaQAApz9zgAA/ubyTNm+/VP9beHP/hsmJSJgrmVtH5BXjTE1WY+eTLY29mXEYkmvWkFMUAAAAA=='/%3E%3C/svg%3E&quot;)" src="../assets/fractera-mark.webp" alt="Fractera | Your personal AI assistant in Telegram" width="34" height="34" data-eager><span><span translate="no">Fractera</span></span></a>
+    <nav aria-label="Page">
+      <a class="far" href="#home">Your data</a>
+      <a class="far" href="#faq">Questions</a>
+      <a href="https://github.com/Fractera/web4-node-starter-kit">Code</a>
+    </nav>
+  </header>
+  <h1 id="t-hero"><span id="content">Your personal <br>AI assistant <br>in <span translate="no">Telegram</span></span></h1>
+  <div class="say">
+    <p class="lead"><span translate="no">Fractera</span> runs AI agents privately, on your own computer or server.</p>
+    <a class="btn" href="https://fractera.ai"><span>Get <span translate="no">Fractera</span> free</span></a>
+    <a class="btn line far" href="#jobs">See how it works</a>
+  </div>
+  </div>
+  <div class="scene" id="scene" data-scene data-said="no" role="group" aria-label="A cabinet of drawers. One stands out: a post that waits for your yes">
+    <div class="cab" style="--H:900;--mH:244"><i class="body" style="--x:1064;--y:0;--w:1280;--h:900;--mx:354;--my:0;--mw:430;--mh:244"></i><div class="dr tone-a only-d" style="--x:1064;--y:0;--w:1280;--h:122"></div><div class="dr tone-b only-d" style="--x:1064;--y:122;--w:1280;--h:258"></div><div class="dr tone-c only-d" style="--x:1064;--y:380;--w:1280;--h:72"></div><div class="dr tone-d only-d" style="--x:1064;--y:452;--w:1280;--h:152"></div><div class="dr tone-b only-d" style="--x:1064;--y:792;--w:1280;--h:68"></div><div class="dr tone-a only-d" style="--x:1064;--y:860;--w:1280;--h:40"></div><div class="dr tone-a only-m" style="--mx:354;--my:0;--mw:430;--mh:34"></div><div class="dr tone-b only-m" style="--mx:354;--my:160;--mw:430;--mh:58"></div><div class="dr tone-c only-m" style="--mx:354;--my:218;--mw:430;--mh:26"></div><div class="dr waits" id="drawer" style="--x:1064;--y:604;--w:1280;--h:188;--mx:354;--my:34;--mw:430;--mh:126"><p id="ask"><span>We open on Saturday at nine.</span> <b>Post it?</b></p><button type="button" id="yes" aria-describedby="ask">Yes</button></div></div>
+    <div class="after"><p id="then" role="status"></p><button type="button" class="btn line" id="undo" hidden>Undo</button></div>
+  </div>
+  <div class="foot">
+    <p class="facts"><span>Open source <i>·</i></span> <span>Your data stays yours <i>·</i></span> <br class="slim"><span>Works with your <span translate="no">Claude</span> subscription <i>·</i></span> <span>Free</span></p>
+    <a class="btn line near" href="#jobs">See how it works</a>
+  </div>
+  <script>(function () {
+  const $ = (id) => document.getElementById(id), scene = $('scene'), yes = $('yes'), undo = $('undo'), then = $('then'), ask = $('ask')
+  let sx = null, sy = null, over = false
+  function set(said, keys) {
+    // a person is behind it; what the keys do is done at once, without a movement
+    scene.dataset.touched = ''
+    if (keys) scene.dataset.keys = ''
+    else delete scene.dataset.keys
+    delete scene.dataset.hand
+    scene.dataset.said = said ? 'yes' : 'no'
+    then.textContent = said ? 'It goes to your channel at noon.' : ''
+    ask.setAttribute('aria-hidden', said)
+    undo.hidden = !said
+    ;(said ? undo : yes).focus({ preventScroll: true })
+  }
+  ask.setAttribute('aria-hidden', false)
+  yes.addEventListener('click', (e) => set(true, e.detail === 0))
+  undo.addEventListener('click', (e) => set(false, e.detail === 0))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !e.defaultPrevented && scene.dataset.said === 'yes' && (over || scene.contains(document.activeElement))) set(false, true)
+  })
+  // The drawer gives a little under a mouse that really moves over the scene. A page scrolled under a still mouse sends the same place on the screen again.
+  function mouse(e, inside) {
+    const first = sx === null, moved = e.screenX !== sx || e.screenY !== sy
+    sx = e.screenX; sy = e.screenY
+    if (first || !moved) return
+    over = inside
+    if (over && scene.dataset.said === 'no') { scene.dataset.touched = ''; delete scene.dataset.keys; scene.dataset.hand = '' }
+    else delete scene.dataset.hand
+  }
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mouse(e, scene.contains(e.target)) }, { passive: true })
+  document.documentElement.addEventListener('mouseleave', (e) => mouse(e, false))
+})()</script>
+</section>
+
+<section id="jobs" aria-labelledby="t-jobs">
+  <div class="words">
+    <h2 id="t-jobs">What it does</h2>
+    <p>Four of the six have your yes already and simply get done. Posting and paying stand out each time, until you say yes.</p>
+  </div>
+  <div class="cab" style="--H:900;--mH:796"><i class="body" style="--x:580;--y:0;--w:920;--h:900;--mx:64;--my:0;--mw:400;--mh:796"></i><div class="dr tone-a" style="--x:580;--y:0;--w:920;--h:104;--tx:28;--tw:800;--mx:64;--my:0;--mw:400;--mh:130;--mtx:14;--mtw:298"><div class="in"><h3>Reminds you at the right time and place</h3><p>At six o’clock, or when you open the app near the shop.</p></div></div><div class="dr tone-b" style="--x:580;--y:104;--w:920;--h:158;--tx:28;--tw:800;--mx:64;--my:130;--mw:400;--mh:146;--mtx:14;--mtw:298"><div class="in"><h3>Builds sites and shops on your domain</h3><p>Say what you sell, and the pages get ready.</p></div></div><div class="dr tone-d" style="--x:580;--y:262;--w:920;--h:88;--tx:28;--tw:800;--mx:64;--my:276;--mw:400;--mh:120;--mtx:14;--mtw:298"><div class="in"><h3>Runs your projects and <span class="whole">to-dos</span></h3><p>You see what is done and what is left.</p></div></div><div class="dr tone-c" style="--x:580;--y:350;--w:920;--h:182;--tx:28;--tw:800;--mx:64;--my:396;--mw:400;--mh:98;--mtx:14;--mtw:298"><div class="in"><h3>Turns books into courses</h3><p>Send the book. Lessons come back.</p></div></div><div class="dr waits" style="--x:48;--y:532;--w:920;--h:226;--tx:32;--tw:860;--mx:18;--my:494;--mw:400;--mh:164;--mtx:14;--mtw:330"><div class="in"><h3>Writes posts, tracks competitors, crunches data</h3><p>You read the draft. It goes out on your yes.</p></div></div><div class="dr waits" style="--x:270;--y:758;--w:920;--h:142;--tx:32;--tw:860;--mx:38;--my:658;--mw:400;--mh:138;--mtx:14;--mtw:312"><div class="in"><h3>Shops for you, and you press the pay button</h3><p>The basket is packed. The rest is up to you.</p></div></div></div>
+</section>
+
+<section id="home" aria-labelledby="t-home">
+  <div class="head">
+    <h2 id="t-home">Your assistant lives with you.</h2>
+    <p class="lead">Most AI assistants run in their company’s cloud. <span translate="no">Fractera</span> runs on yours: your home computer, or a server you rent.</p>
+  </div>
+  <div class="cab" style="--H:624;--mH:346" role="group" aria-label="A house with one cabinet inside. Telegram and Claude stand outside, each at one narrow opening"><svg class="wall only-d" viewBox="0 0 1440 624" preserveAspectRatio="none" aria-hidden="true"><path d="M440 316V168L720 2L1000 168V470M440 342V624H1000V496M330 329h110M1000 483h110"/></svg><svg class="wall only-m" viewBox="0 0 390 390" preserveAspectRatio="none" aria-hidden="true"><path d="M18 346V74L195 2L372 74V346M18 346H60M76 346H300M316 346H372M68 346v44M308 346v44"/></svg><i class="body" style="--x:530;--y:196;--w:380;--h:396;--mx:74;--my:88;--mw:242;--mh:236"></i><div class="dr tone-a" style="--x:530;--y:196;--w:380;--h:84;--tx:28;--tw:320;--mx:74;--my:88;--mw:242;--mh:50;--mtx:16;--mtw:200"><div class="in"><b>Files</b></div></div><div class="dr tone-b" style="--x:530;--y:280;--w:380;--h:142;--tx:28;--tw:320;--mx:74;--my:138;--mw:242;--mh:82;--mtx:16;--mtw:200"><div class="in"><b>Calendar</b></div></div><div class="dr tone-c" style="--x:530;--y:422;--w:380;--h:62;--tx:28;--tw:320;--mx:74;--my:220;--mw:242;--mh:42;--mtx:16;--mtw:200"><div class="in"><b>Memory</b></div></div><div class="dr tone-d" style="--x:530;--y:484;--w:380;--h:108;--tx:28;--tw:320;--mx:74;--my:262;--mw:242;--mh:62;--mtx:16;--mtw:200"><div class="in"><b>Keys</b></div></div>
+    <p class="guest one"><b><span translate="no">Telegram</span></b> <span>gets what you send in the chat</span></p>
+    <p class="guest two"><b><span translate="no">Claude</span></b> <span>gets what a task needs</span></p>
+  </div>
+  <div class="three">
+    <div><h3 id="telegram">Lives in <span translate="no">Telegram</span>.</h3><p>Text it or send a voice note. Each topic gets its own section in a <span translate="no">Telegram</span> mini app, created by the <span translate="no">Fractera</span> agent once you install it. Files, tasks and notes are one tap away.</p></div>
+    <div><h3 id="data">Your data stays yours.</h3><p>Other assistants keep your inbox, calendar and files in their cloud. <span translate="no">Fractera</span> runs on your own computer or server.</p></div>
+    <div><h3>Your keys.</h3><p>AI accounts and passwords stay with you.</p></div>
+  </div>
+</section>
+
+<section id="asks" aria-labelledby="t-asks">
+  <div class="words">
+    <h2 id="t-asks">Knows you. Acts for you.</h2>
+    <p>It learns your habits, people and priorities, and keeps the right context for every task. It brings things up before you ask, and asks before it acts.</p>
+    <p class="big">Asks first. Nothing is paid, posted or sent without your yes.</p>
+  </div>
+  <div class="cab" style="--H:608;--mH:248"><i class="body" style="--x:-180;--y:0;--w:560;--h:608;--mx:-284;--my:0;--mw:350;--mh:248"></i><div class="dr tone-a right" style="--x:-180;--y:0;--w:560;--h:66;--mx:-284;--my:0;--mw:350;--mh:24"></div><div class="dr tone-c right" style="--x:-180;--y:66;--w:560;--h:148;--mx:-284;--my:24;--mw:350;--mh:50"></div><div class="dr tone-b right" style="--x:-180;--y:214;--w:560;--h:56;--mx:-284;--my:74;--mw:350;--mh:20"></div><div class="dr waits right" style="--x:240;--y:270;--w:560;--h:204;--tx:132;--tw:400;--mx:-8;--my:94;--mw:350;--mh:100;--mtx:66;--mtw:270"><div class="in"><b>Send?</b></div></div><div class="dr tone-d right" style="--x:-180;--y:474;--w:560;--h:92;--mx:-284;--my:194;--mw:350;--mh:36"></div><div class="dr tone-b right" style="--x:-180;--y:566;--w:560;--h:42;--mx:-284;--my:230;--mw:350;--mh:18"></div></div>
+</section>
+
+<section id="memory" aria-labelledby="t-memory">
+  <div class="pair">
+    <div>
+      <h2 id="t-memory">Smart memory.</h2>
+      <p><span translate="no">Fractera</span> comes with a built-in memory. It remembers what matters and gives the AI only what the task needs. You see what it remembers, with the date and the source.</p>
+    </div>
+    <figure class="card">
+      <figcaption>“Which paint did we use in the hall?”</figcaption>
+      <p><strong>Warm white, matt. Two tins are left in the cellar.</strong></p>
+      <p class="from"><time>12 May</time> <span>from your voice note</span></p>
+    </figure>
+  </div>
+  <div class="cab" style="--H:340;--mH:164"><svg class="cards only-d" viewBox="0 0 1440 92" preserveAspectRatio="none" aria-hidden="true"><path d="M68 15.7h9.2V92h-9.2zM115.2 21.8h10.8V92h-10.8zM138.9 18.7h11.7V92h-11.7zM186.1 3.5h12V92h-12zM209.7 24.7h12.9V92h-12.9zM257 25.2h9.4V92h-9.4zM280.6 3.6h11.4V92h-11.4zM327.8 16.9h10.4V92h-10.4zM351.4 19.4h13.9V92h-13.9zM398.7 22.3h12.7V92h-12.7zM422.3 17h13.8V92h-13.8zM469.6 8.2h11.2V92h-11.2zM493.2 20.9h11.1V92h-11.1zM540.4 9.2h12.8V92h-12.8zM564 12.3h12.5V92h-12.5zM611.3 19.6h14.5V92h-14.5zM634.9 5.4h11.4V92h-11.4zM682.1 20.2h11.8V92h-11.8zM753 22.5h12.3V92h-12.3zM776.6 20.8h11.4V92h-11.4zM823.9 2.3h12.6V92h-12.6zM847.5 23.8h11.5V92h-11.5zM894.7 22.6h9.4V92h-9.4zM918.3 3.2h10.5V92h-10.5zM965.6 22.8h10.6V92h-10.6zM989.2 18.8h13.7V92h-13.7zM1036.4 14.8h11.7V92h-11.7zM1060.1 24h13.4V92h-13.4zM1107.3 9.6h9.9V92h-9.9zM1130.9 11.8h11.8V92h-11.8zM1178.2 12.1h12.4V92h-12.4zM1201.8 14.7h13.8V92h-13.8zM1249 25.6h13.9V92h-13.9zM1272.7 9.7h11.9V92h-11.9zM1319.9 9.2h11.8V92h-11.8zM1343.5 25.7h9.7V92h-9.7zM1390.8 24.7h13.5V92h-13.5zM1414.4 9.8h11.7V92h-11.7z"/><path class="worn" d="M91.6 5h11.9V92h-11.9zM162.5 20.7h14.4V92h-14.4zM233.3 17.5h12.6V92h-12.6zM304.2 24.3h10.8V92h-10.8zM375.1 5.2h12.4V92h-12.4zM445.9 13.9h10.2V92h-10.2zM516.8 17.9h9.4V92h-9.4zM587.7 20.2h12.2V92h-12.2zM658.5 17.2h11.2V92h-11.2zM729.4 3.1h11.6V92h-11.6zM800.2 25.4h14.5V92h-14.5zM871.1 21.7h12.6V92h-12.6zM942 18.9h12V92h-12zM1012.8 5.6h13.5V92h-13.5zM1083.7 15.2h10.5V92h-10.5zM1154.6 25h9.9V92h-9.9zM1225.4 9.8h11.8V92h-11.8zM1296.3 20.5h9.9V92h-9.9zM1367.1 8.4h11V92h-11z"/></svg><svg class="cards only-m" viewBox="0 0 390 46" preserveAspectRatio="none" aria-hidden="true"><path d="M26 7.8h2.4V46h-2.4zM38.6 10.9h2.9V46h-2.9zM44.8 9.4h3.1V46h-3.1zM57.4 1.7h3.2V46h-3.2zM63.7 12.3h3.4V46h-3.4zM76.2 12.6h2.5V46h-2.5zM82.5 1.8h3V46h-3zM95 8.4h2.8V46h-2.8zM101.3 9.7h3.7V46h-3.7zM113.9 11.1h3.4V46h-3.4zM120.1 8.5h3.7V46h-3.7zM132.7 4.1h3V46h-3zM139 10.5h2.9V46h-2.9zM151.5 4.6h3.4V46h-3.4zM157.8 6.2h3.3V46h-3.3zM170.3 9.8h3.9V46h-3.9zM176.6 2.7h3V46h-3zM189.2 10.1h3.1V46h-3.1zM208 11.2h3.3V46h-3.3zM214.3 10.4h3V46h-3zM226.8 1.1h3.4V46h-3.4zM233.1 11.9h3V46h-3zM245.7 11.3h2.5V46h-2.5zM251.9 1.6h2.8V46h-2.8zM264.5 11.4h2.8V46h-2.8zM270.8 9.4h3.6V46h-3.6zM283.3 7.4h3.1V46h-3.1zM289.6 12h3.6V46h-3.6zM302.1 4.8h2.6V46h-2.6zM308.4 5.9h3.1V46h-3.1zM321 6h3.3V46h-3.3zM327.2 7.3h3.7V46h-3.7zM339.8 12.8h3.7V46h-3.7zM346.1 4.9h3.2V46h-3.2zM358.6 4.6h3.1V46h-3.1zM364.9 12.9h2.6V46h-2.6zM377.4 12.4h3.6V46h-3.6zM383.7 4.9h3.1V46h-3.1z"/><path class="worn" d="M32.3 2.5h3.2V46h-3.2zM51.1 10.4h3.8V46h-3.8zM69.9 8.8h3.3V46h-3.3zM88.8 12.1h2.9V46h-2.9zM107.6 2.6h3.3V46h-3.3zM126.4 7h2.7V46h-2.7zM145.2 8.9h2.5V46h-2.5zM164.1 10.1h3.3V46h-3.3zM182.9 8.6h3V46h-3zM201.7 1.5h3.1V46h-3.1zM220.6 12.7h3.8V46h-3.8zM239.4 10.8h3.4V46h-3.4zM258.2 9.5h3.2V46h-3.2zM277 2.8h3.6V46h-3.6zM295.9 7.6h2.8V46h-2.8zM314.7 12.5h2.6V46h-2.6zM333.5 4.9h3.1V46h-3.1zM352.3 10.3h2.6V46h-2.6zM371.2 4.2h2.9V46h-2.9z"/></svg><i class="body" style="--x:48;--y:92;--w:1520;--h:248;--mx:18;--my:46;--mw:420;--mh:118"></i><div class="dr tone-a" style="--x:48;--y:92;--w:1520;--h:64;--mx:18;--my:46;--mw:420;--mh:30"></div><div class="dr tone-b" style="--x:48;--y:156;--w:1520;--h:136;--mx:18;--my:76;--mw:420;--mh:66"></div><div class="dr tone-d" style="--x:48;--y:292;--w:1520;--h:48;--mx:18;--my:142;--mw:420;--mh:22"></div></div>
+  <p class="fine">58 cards in one long drawer, one of them lifted out. They are made up to show how it looks. So are the post above, and the talk and the call below.</p>
+</section>
+
+<section id="hours" class="night" aria-labelledby="t-hours">
+  <div class="words">
+    <h2 id="t-hours">Your best ideas don’t keep office hours.</h2>
+    <p>Life and work have become one flow. An idea hits on a walk. A deal moves over dinner. Groceries sit right next to your next launch. <span translate="no">Fractera</span> is built for that rhythm, so you can switch in a second and never lose the thread.</p>
+    <p class="big"><time>23:40</time> “Three openings for my talk on Thursday.”</p>
+  </div>
+  <div class="cab" style="--H:907;--mH:698"><i class="body" style="--x:800;--y:0;--w:960;--h:907;--mx:92;--my:0;--mw:420;--mh:698"></i><div class="dr tone-a" style="--x:800;--y:0;--w:960;--h:50;--tx:28;--tw:580;--mx:92;--my:0;--mw:420;--mh:38;--mtx:12;--mtw:270"><div class="in"><p><time>00:20</time> <span>Voice note written down</span></p></div></div><div class="dr tone-b" style="--x:800;--y:50;--w:960;--h:106;--tx:28;--tw:580;--mx:92;--my:38;--mw:420;--mh:82;--mtx:12;--mtw:270"><div class="in"><p><time>01:45</time> <span>Nine openings drafted</span></p></div></div><div class="dr tone-d" style="--x:800;--y:156;--w:960;--h:69;--tx:28;--tw:580;--mx:92;--my:120;--mw:420;--mh:53;--mtx:12;--mtw:270"><div class="in"><p><time>02:40</time> <span>Six of them dropped</span></p></div></div><div class="dr tone-c" style="--x:800;--y:225;--w:960;--h:144;--tx:28;--tw:580;--mx:92;--my:173;--mw:420;--mh:110;--mtx:12;--mtw:270"><div class="in"><p><time>04:35</time> <span>The three left made shorter</span></p></div></div><div class="dr tone-b" style="--x:800;--y:369;--w:960;--h:119;--tx:28;--tw:580;--mx:92;--my:283;--mw:420;--mh:91;--mtx:12;--mtw:270"><div class="in"><p><time>06:10</time> <span>Names and dates checked</span></p></div></div><div class="dr tone-a" style="--x:800;--y:488;--w:960;--h:63;--tx:28;--tw:580;--mx:92;--my:374;--mw:420;--mh:48;--mtx:12;--mtw:270"><div class="in"><p><time>07:00</time> <span>Three ready for you</span></p></div></div><div class="dr waits" style="--x:300;--y:551;--w:960;--h:110;--tx:32;--tw:860;--mx:18;--my:422;--mw:420;--mh:86;--mtx:14;--mtw:330"><div class="in"><p>“My first shop closed in nine weeks.”</p></div></div><div class="dr waits" style="--x:48;--y:661;--w:960;--h:154;--tx:32;--tw:860;--mx:40;--my:508;--mw:420;--mh:112;--mtx:14;--mtw:318"><div class="in"><p>“Who here has ever sold a broken chair?”</p></div></div><div class="dr waits" style="--x:190;--y:815;--w:960;--h:92;--tx:32;--tw:860;--mx:28;--my:620;--mw:420;--mh:78;--mtx:14;--mtw:330"><div class="in"><p>“I counted the empty tables.”</p></div></div></div>
+  <p class="fine">Each drawer is as high as the time it took. A home computer works while it is on. A rented server works day and night.</p>
+  <div class="three">
+    <div><h3>Think anywhere.</h3><p>Talk an idea through on a walk. It’s waiting, organised, when you sit down.</p></div>
+    <div><h3>Switch without friction.</h3><p>Every topic keeps its own context. Jump in, jump out, pick up exactly where you left off.</p></div>
+    <div><h3>Carry less in your head.</h3><p>It remembers, so you can focus on creating.</p></div>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="t-steps">
+  <h2 id="t-steps">Ready in 3 steps.</h2>
+  <ol class="moments" role="list">
+    <li><div class="cab own" style="--H:310;--mH:162"><i class="body empty" style="--x:0;--y:0;--w:320;--h:310;--mx:0;--my:0;--mw:200;--mh:162"></i></div><h3>Install.</h3><p>Give <span translate="no">Claude</span> on your computer or server one link. It sets <span translate="no">Fractera</span> up.</p></li>
+    <li><div class="cab own" style="--H:310;--mH:162"><i class="body" style="--x:0;--y:0;--w:320;--h:310;--mx:0;--my:0;--mw:200;--mh:162"></i><div class="dr tone-a" style="--x:0;--y:0;--w:320;--h:64;--mx:0;--my:0;--mw:200;--mh:32"></div><div class="dr tone-b" style="--x:0;--y:64;--w:320;--h:118;--mx:0;--my:32;--mw:200;--mh:64"></div><div class="dr tone-c" style="--x:0;--y:182;--w:320;--h:46;--mx:0;--my:96;--mw:200;--mh:24"></div><div class="dr tone-d" style="--x:0;--y:228;--w:320;--h:82;--mx:0;--my:120;--mw:200;--mh:42"></div></div><h3>Connect your AI.</h3><p>Your <span translate="no">Claude</span> subscription, Pro or higher.</p></li>
+    <li><div class="cab own" style="--H:310;--mH:162"><i class="body" style="--x:250;--y:0;--w:320;--h:310;--mx:154;--my:0;--mw:200;--mh:162"></i><div class="dr tone-a" style="--x:250;--y:0;--w:320;--h:64;--mx:154;--my:0;--mw:200;--mh:32"></div><div class="dr waits" style="--x:0;--y:64;--w:320;--h:118;--tx:22;--tw:280;--mx:0;--my:32;--mw:200;--mh:64;--mtx:12;--mtw:180"><div class="in"><p>Call Mum on Sunday at six. <b>Set it?</b></p></div></div><div class="dr tone-c" style="--x:250;--y:182;--w:320;--h:46;--mx:154;--my:96;--mw:200;--mh:24"></div><div class="dr tone-d" style="--x:250;--y:228;--w:320;--h:82;--mx:154;--my:120;--mw:200;--mh:42"></div></div><h3>Chat in <span translate="no">Telegram</span>.</h3><p>That’s it. Your first request stands out and waits.</p></li>
+  </ol>
+  <a class="btn" href="https://fractera.ai">Get the link</a>
+</section>
+
+<section id="versus" aria-labelledby="t-versus">
+  <h2 id="t-versus">Why not a hosted assistant?</h2>
+  <table role="table" aria-labelledby="t-versus">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader"><span translate="no">Fractera</span></th><th scope="col" role="columnheader">Hosted assistants</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Your data</th><td role="cell">Stays with you</td><td role="cell">In their cloud</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Code</th><td role="cell">Open</td><td role="cell">Usually closed</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">AI model</th><td role="cell"><span translate="no">Claude</span>: <span translate="no">Haiku</span>, <span translate="no">Sonnet</span> or <span translate="no">Opus</span>, by the kind of task</td><td role="cell">What the service offers</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell">Free, on your own <span translate="no">Claude</span> subscription</td><td role="cell">Usually a monthly fee</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Your topics</th><td role="cell">Each in its own space</td><td role="cell">Depends on the service</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Access</th><td role="cell">Install today</td><td role="cell">An account with the company</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="open" aria-labelledby="t-open">
+  <div class="words">
+    <h2 id="t-open">Open code.</h2>
+    <p>Anyone can check what it does. <span translate="no">Fractera</span> is free, and you can change your own copy.</p>
+    <p>This page is open too. The skill that drew it is made for dashboards and tools, and says itself that it is not for landing pages. Here it works outside its field. Before it draws, it has to fill these four drawers.</p>
+  </div>
+  <div class="cab" style="--H:662;--mH:544"><i class="body" style="--x:620;--y:0;--w:900;--h:662;--mx:18;--my:0;--mw:420;--mh:544"></i><div class="dr tone-b" style="--x:620;--y:0;--w:900;--h:150;--tx:28;--tw:744;--mx:18;--my:0;--mw:420;--mh:134;--mtx:16;--mtw:338"><div class="in"><h3>Domain</h3><p>What the world of the product is made of. A cabinet, a front line, a pull, a paper label, a tray of cards, an empty slot.</p></div></div><div class="dr tone-a" style="--x:620;--y:150;--w:900;--h:208;--tx:28;--tw:744;--mx:18;--my:134;--mw:420;--mh:158;--mtx:16;--mtw:338"><div class="in"><h3>Colour world</h3><p>What you would see if you stood there. Stained oak, oak rubbed lighter by hands, the dark of an open slot, paper, worn paper, and one apricot thing left out for you.</p></div></div><div class="dr tone-d" style="--x:620;--y:358;--w:900;--h:126;--tx:28;--tw:744;--mx:18;--my:292;--mw:420;--mh:112;--mtx:16;--mtw:338"><div class="in"><h3>Signature</h3><p>The one thing only this product could have. A drawer stands out, and your yes slides it home.</p></div></div><div class="dr tone-c" style="--x:620;--y:484;--w:900;--h:178;--tx:28;--tw:744;--mx:18;--my:404;--mw:420;--mh:140;--mtx:16;--mtw:338"><div class="in"><h3>Defaults</h3><p>Three obvious choices, turned down. A phone with a chat beside the headline. Six equal cards with icons. Soft shadows and many accents.</p></div></div></div>
+  <figure class="squint"><div class="cab" style="--H:900;--mH:244" aria-hidden="true"><i class="body" style="--x:1064;--y:0;--w:1280;--h:900;--mx:354;--my:0;--mw:430;--mh:244"></i><div class="dr tone-a only-d" style="--x:1064;--y:0;--w:1280;--h:122"></div><div class="dr tone-b only-d" style="--x:1064;--y:122;--w:1280;--h:258"></div><div class="dr tone-c only-d" style="--x:1064;--y:380;--w:1280;--h:72"></div><div class="dr tone-d only-d" style="--x:1064;--y:452;--w:1280;--h:152"></div><div class="dr tone-b only-d" style="--x:1064;--y:792;--w:1280;--h:68"></div><div class="dr tone-a only-d" style="--x:1064;--y:860;--w:1280;--h:40"></div><div class="dr tone-a only-m" style="--mx:354;--my:0;--mw:430;--mh:34"></div><div class="dr tone-b only-m" style="--mx:354;--my:160;--mw:430;--mh:58"></div><div class="dr tone-c only-m" style="--mx:354;--my:218;--mw:430;--mh:26"></div><div class="dr waits" style="--x:48;--y:604;--w:1280;--h:188;--mx:18;--my:34;--mw:430;--mh:126"></div></div><figcaption>Its squint test: the first scene again, in two tones and without a word. One thing still stands out.</figcaption></figure>
+  <div class="found"><p class="big">What the review of our first drawing found.</p><ul role="list"><li><h3>Two open drawers ran into one.</h3><p>Posting and paying met as one orange field. A dark seam parts them now.</p></li><li><h3>The question was too quiet.</h3><p>“Post it?” was half the size of the sentence before it. It is what you answer, so both are one size now.</p></li><li><h3>On a phone “Yes” did nothing.</h3><p>An empty layer lay over the button. No eye could see it, the measuring did. It is gone.</p></li></ul></div>
+  <p class="acts"><a class="btn" href="https://github.com/Fractera/web4-node-starter-kit">Read the code</a><a class="btn line" href="DIRECTION.md">Read the whole review</a></p>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Questions</h2>
+  <div class="answers">
+    <details open><summary><b>Do I need a server?</b><i aria-hidden="true"></i></summary><p>No. A home computer works. Rent a server if you want it awake day and night.</p></details>
+    <details><summary><b>Do I need to code?</b><i aria-hidden="true"></i></summary><p>No. You give <span translate="no">Claude</span> one link to install it. After that you just talk in <span translate="no">Telegram</span>.</p></details>
+    <details><summary><b>Which AI models work?</b><i aria-hidden="true"></i></summary><p><span translate="no">Claude</span>, through your own subscription, Pro or higher. <span translate="no">Haiku</span>, <span translate="no">Sonnet</span> and <span translate="no">Opus</span> take different kinds of task.</p></details>
+    <details><summary><b>What computer do I need?</b><i aria-hidden="true"></i></summary><p>One with 8&nbsp;GB of memory. 16&nbsp;GB is better.</p></details>
+    <details><summary><b>Can my team use it?</b><i aria-hidden="true"></i></summary><p>Yes. There are shared work spaces, and each person has a role.</p></details>
+    <details><summary><b>Is it really free?</b><i aria-hidden="true"></i></summary><p>Yes. You pay for your <span translate="no">Claude</span> subscription, and for a server if you rent one.</p></details>
+    <details><summary><b><span>What does <span translate="no">Telegram</span> see?</span></b><i aria-hidden="true"></i></summary><p>What you send in the chat. Your files and memory are stored on your computer, and <span translate="no">Claude</span> receives what a task needs.</p></details>
+  </div>
+</section>
+
+<section id="last" aria-labelledby="t-last">
+  <div class="cab" style="--H:742;--mH:400"><i class="body" style="--x:1316;--y:0;--w:1600;--h:742;--mx:354;--my:0;--mw:430;--mh:400"></i><div class="dr tone-a" style="--x:1316;--y:0;--w:1600;--h:96;--mx:354;--my:0;--mw:430;--mh:28"></div><div class="dr waits" style="--x:48;--y:96;--w:1600;--h:330;--tx:32;--tw:1200;--mx:18;--my:28;--mw:430;--mh:206;--mtx:14;--mtw:308"><div class="in"><a class="go" href="https://fractera.ai">Get <span translate="no">Fractera</span> free</a><p>A personal AI assistant in <span translate="no">Telegram</span>, on your own computer or server.</p></div></div><div class="dr tone-c" style="--x:1316;--y:426;--w:1600;--h:262;--mx:354;--my:234;--mw:430;--mh:122"></div><div class="dr tone-b" style="--x:1316;--y:688;--w:1600;--h:54;--mx:354;--my:356;--mw:430;--mh:44"></div></div>
+  <h2 id="t-last"><span>Your assistant.</span> <span>Finally yours.</span></h2>
+</section>
+
+</main>
+<!-- fractera-cta:start -->
+<style>.fxcta.fxcta{all:initial;display:block;box-sizing:border-box;width:100%;clear:both;position:relative;z-index:0;margin:0;padding:44px 24px 120px;background:radial-gradient(90% 140% at 85% 0%,rgb(209 32 58/.22),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgb(124 58 237/.22),transparent 60%),#0d1526;box-shadow:inset 0 1px 0 rgb(255 255 255/.12);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#cbd5e1;text-align:left;-webkit-font-smoothing:antialiased}
+.fxcta.fxcta *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal;text-transform:none;text-shadow:none;transition:none;animation:none}
+.fxcta.fxcta .fxcta-in{display:block;max-width:72rem;margin:0 auto}
+.fxcta.fxcta .fxcta-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:#e2e8f0;letter-spacing:.01em}
+.fxcta.fxcta .fxcta-k i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgb(168 85 247/.22);color:#e9d5ff;box-shadow:inset 0 0 0 1px rgb(192 132 252/.45);font-style:normal}
+.fxcta.fxcta .fxcta-l{display:block;max-width:44rem;margin:14px 0 22px;font-size:1.0625rem;line-height:1.6;color:#cbd5e1}
+.fxcta.fxcta .fxcta-g{display:flex;flex-wrap:wrap;gap:12px}
+.fxcta.fxcta a.fxcta-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;background:#d1203a;color:#fff;font-weight:640;font-size:1.0938rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 20px 36px -14px rgb(209 32 58/.7);cursor:pointer}
+.fxcta.fxcta a.fxcta-b.q{background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34)}
+.fxcta.fxcta a.fxcta-b.i{width:56px;padding:0}.fxcta.fxcta a.fxcta-b.i span{display:none}
+.fxcta.fxcta a.fxcta-b svg{display:block;flex:none}
+.fxcta.fxcta a.fxcta-b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (min-width:68rem){.fxcta.fxcta a.fxcta-b:hover{filter:brightness(1.1)}}
+@media (max-width:44rem){.fxcta.fxcta{padding:28px 20px 120px}.fxcta.fxcta .fxcta-g{flex-direction:column;gap:10px}.fxcta.fxcta a.fxcta-b,.fxcta.fxcta a.fxcta-b.i{width:100%;padding:0 24px}.fxcta.fxcta a.fxcta-b.i span{display:inline}}</style>
+<aside class="fxcta" lang="en" data-block="q3c10" aria-label="Fractera design studio"><div class="fxcta-in" data-block="q3c11">
+<div class="fxcta-k" data-block="q3c12"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i>Fractera design studio</div>
+<p class="fxcta-l">A Claude agent drew this page with the Interface Design skill in the Fractera design studio.</p>
+<div class="fxcta-g" data-block="q3c13">
+<a class="fxcta-b" href="https://fractera.ai/en/design#skills">Choose a skill <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="fxcta-b q" href="https://fractera.ai/en">See how it works</a>
+<a class="fxcta-b q i" href="https://github.com/Fractera/web4-node-starter-kit" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Source code on GitHub</span></a>
+</div></div></aside>
+<!-- fractera-cta:end -->
+</body>
+</html>

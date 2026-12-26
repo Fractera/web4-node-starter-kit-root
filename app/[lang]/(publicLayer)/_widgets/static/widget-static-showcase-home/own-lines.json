@@ -99,6 +99,16 @@
    "ru": "Расспрашивает о плане раундами и записывает слова, о которых вы договорились."
   }
  },
+ "interface-design": {
+  "tone": [
+   "#4a2417",
+   "#ff8a3d"
+  ],
+  "line": {
+   "en": "Explores the world of a product first, then names the one thing that matters on a screen and quiets the rest.",
+   "ru": "Сначала изучает мир продукта, потом называет одно главное на экране и делает остальное тихим."
+  }
+ },
  "mattpocock-prototype": {
   "tone": [
    "#e0995d",
@@ -137,6 +147,16 @@
   "line": {
    "en": "When a screen has no precedent, it has you build two or three versions and compare them before you choose.",
    "ru": "Если такого экрана ещё не было, велит построить два-три варианта и сравнить их, прежде чем выбрать."
+  }
+ },
+ "refactoring-ui": {
+  "tone": [
+   "#e1e4e8",
+   "#c8102e"
+  ],
+  "line": {
+   "en": "Designs a page in greys first and adds colour last.",
+   "ru": "Сначала строит страницу в серых тонах, а цвет добавляет последним."
   }
  },
  "shadcn-ui-shadcn": {
@@ -227,6 +247,16 @@
   "line": {
    "en": "It reads a finished page against a fixed list of rules and says, line by line, what to mend.",
    "ru": "Читает готовую страницу по постоянному списку правил и построчно говорит, что исправить."
+  }
+ },
+ "web-typography": {
+  "tone": [
+   "#2c2272",
+   "#d63a1e"
+  ],
+  "line": {
+   "en": "Chooses typefaces by test and sets text that is easy to read.",
+   "ru": "Выбирает шрифты по проверкам и набирает текст, который легко читать."
   }
  },
  "wshobson-tailwind-design-system": {

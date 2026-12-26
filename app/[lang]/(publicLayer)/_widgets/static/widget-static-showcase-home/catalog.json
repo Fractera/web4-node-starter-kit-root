@@ -241,6 +241,17 @@
    "repo": "https://github.com/jakubkrehel/skills"
   },
   {
+   "id": "dammyjay93/interface-design@interface-design",
+   "name": "Interface Design",
+   "by": "dammyjay93/interface-design",
+   "href": "/en/design/interface-design-skill",
+   "ready": true,
+   "preview": "interface-design",
+   "note": "The skill guides an agent through designing product interfaces such as dashboards, admin panels, SaaS apps, settings pages and data tools…",
+   "stars": 5909,
+   "repo": "https://github.com/dammyjay93/interface-design"
+  },
+  {
    "id": "jakubkrehel/skills@variant",
    "name": "Variant",
    "by": "jakubkrehel/skills",
@@ -271,6 +282,17 @@
    "preview": "ecc-design-system",
    "note": "This skill lets an agent look at an existing codebase and produce a design system: tokens for colour, type, spacing, radius and shadows…",
    "repo": "https://github.com/affaan-m/ecc"
+  },
+  {
+   "id": "wondelai/skills@refactoring-ui",
+   "name": "Refactoring UI",
+   "by": "wondelai/skills",
+   "href": "/en/design/refactoring-ui-skill",
+   "ready": true,
+   "preview": "refactoring-ui",
+   "note": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and…",
+   "stars": 2563,
+   "repo": "https://github.com/wondelai/skills"
   },
   {
    "id": "miqdadbadjuber/anti-slop@antislop",
@@ -328,6 +350,16 @@
    "repo": "https://github.com/cursor/plugins"
   },
   {
+   "id": "tw93/waza@ui",
+   "name": "UI",
+   "by": "tw93/waza",
+   "href": "/en/design/waza-ui-skill",
+   "ready": true,
+   "preview": "waza-ui",
+   "note": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual…",
+   "repo": "https://github.com/tw93/waza"
+  },
+  {
    "id": "nexu-io/open-design@creative-director",
    "name": "Creative Director",
    "by": "nexu-io/open-design",
@@ -337,6 +369,17 @@
    "note": "This entry describes a creative-direction helper that is meant to guide an agent through a design project, from defining what good looks…",
    "stars": 105591,
    "repo": "https://github.com/nexu-io/open-design"
+  },
+  {
+   "id": "wondelai/skills@web-typography",
+   "name": "Web Typography",
+   "by": "wondelai/skills",
+   "href": "/en/design/web-typography-skill",
+   "ready": true,
+   "preview": "web-typography",
+   "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…",
+   "stars": 2563,
+   "repo": "https://github.com/wondelai/skills"
   },
   {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
@@ -359,16 +402,6 @@
    "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-  },
-  {
-   "id": "tw93/waza@ui",
-   "name": "UI",
-   "by": "tw93/waza",
-   "href": "/en/design/waza-ui-skill",
-   "ready": true,
-   "preview": "waza-ui",
-   "note": "This skill guides an agent through building new pages, components and visual systems, or fixing existing screens, with a stated visual…",
-   "repo": "https://github.com/tw93/waza"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -488,16 +521,6 @@
    "note": "This skill tells an agent to design and build distinctive, production-grade frontend interfaces (components, pages, apps) with a deliberate…"
   },
   {
-   "id": "wondelai/skills@web-typography",
-   "name": "Web Typography",
-   "by": "wondelai/skills",
-   "href": "https://design.fractera.ai/en/web-typography-skill",
-   "ready": false,
-   "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…",
-   "stars": 2563,
-   "repo": "https://github.com/wondelai/skills"
-  },
-  {
    "id": "designed-by-ai/skills@design-mobile-apps",
    "name": "Design Mobile Apps",
    "by": "designed-by-ai/skills",
@@ -583,16 +606,6 @@
    "note": "This skill tells an agent to scrape a reference website with the Firecrawl CLI, capture a full-page screenshot, and read its branding data…",
    "stars": 214,
    "repo": "https://github.com/firecrawl/firecrawl-workflows"
-  },
-  {
-   "id": "dammyjay93/interface-design@interface-design",
-   "name": "Interface Design",
-   "by": "dammyjay93/interface-design",
-   "href": "https://design.fractera.ai/en/interface-design-skill",
-   "ready": false,
-   "note": "The skill guides an agent through designing product interfaces such as dashboards, admin panels, SaaS apps, settings pages and data tools…",
-   "stars": 5909,
-   "repo": "https://github.com/dammyjay93/interface-design"
   },
   {
    "id": "firecrawl/firecrawl-workflows@firecrawl-demo-walkthrough",
@@ -710,16 +723,6 @@
    "href": "https://design.fractera.ai/en/ux-heuristics-skill",
    "ready": false,
    "note": "This skill guides an agent through reviewing an interface for usability problems.",
-   "stars": 2563,
-   "repo": "https://github.com/wondelai/skills"
-  },
-  {
-   "id": "wondelai/skills@refactoring-ui",
-   "name": "Refactoring UI",
-   "by": "wondelai/skills",
-   "href": "https://design.fractera.ai/en/refactoring-ui-skill",
-   "ready": false,
-   "note": "This skill gives an agent a set of visual design rules for web interfaces: build hierarchy with size, weight and color, keep spacing and…",
    "stars": 2563,
    "repo": "https://github.com/wondelai/skills"
   },

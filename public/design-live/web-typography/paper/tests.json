@@ -1,0 +1,399 @@
+{
+ "same": {
+  "text": {
+   "xHeight": 0.458,
+   "openE": 0.397,
+   "openC": 0.734,
+   "thin": 0.432,
+   "Il": 0.255,
+   "I1": 0.251,
+   "l1": 0.225,
+   "O0": 0.904,
+   "kern": [
+    -129,
+    -70,
+    -70
+   ],
+   "missing": "",
+   "tabular": false,
+   "weights": 2,
+   "plainZero": true,
+   "even": 0.129
+  },
+  "head": {
+   "xHeight": 0.526,
+   "openE": 0.186,
+   "openC": 0.338,
+   "thin": 0.653,
+   "Il": 0.087,
+   "I1": 0.382,
+   "l1": 0.409,
+   "O0": 0.614,
+   "kern": [
+    -74,
+    -74,
+    -74
+   ],
+   "missing": "",
+   "tabular": false,
+   "weights": 2,
+   "plainZero": true,
+   "even": 0.118
+  }
+ },
+ "text": {
+  "source-serif-4": {
+   "xHeight": 0.474,
+   "openE": 0.333,
+   "openC": 0.502,
+   "thin": 0.479,
+   "Il": 0.272,
+   "I1": 0.295,
+   "l1": 0.297,
+   "O0": 0.829,
+   "kern": [
+    -119,
+    -70,
+    -40
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 7,
+   "plainZero": true,
+   "even": 0.13,
+   "hinted": false,
+   "kb": 49.3,
+   "italic": 51.3,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "not hinted"
+   ]
+  },
+  "newsreader": {
+   "xHeight": 0.424,
+   "openE": 0.429,
+   "openC": 0.623,
+   "thin": 0.463,
+   "Il": 0.174,
+   "I1": 0.509,
+   "l1": 0.569,
+   "O0": 0.857,
+   "kern": [
+    -88,
+    -116,
+    -94
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 7,
+   "plainZero": true,
+   "even": 0.121,
+   "hinted": false,
+   "kb": 53.7,
+   "italic": 59.3,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "x-height 0.424, under 0.458",
+    "Il1: 0.174",
+    "not hinted",
+    "53.7 KB, over 50"
+   ]
+  },
+  "merriweather": {
+   "xHeight": 0.554,
+   "openE": 0.347,
+   "openC": 0.556,
+   "thin": 0.492,
+   "Il": 0.234,
+   "I1": 0.335,
+   "l1": 0.391,
+   "O0": 0.524,
+   "kern": [
+    -93,
+    -34,
+    13
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 7,
+   "plainZero": true,
+   "even": 0.131,
+   "hinted": false,
+   "kb": 103.9,
+   "italic": 106,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "not hinted",
+    "103.9 KB, over 50"
+   ]
+  },
+  "lora": {
+   "xHeight": 0.498,
+   "openE": 0.434,
+   "openC": 0.522,
+   "thin": 0.373,
+   "Il": 0.233,
+   "I1": 0.478,
+   "l1": 0.45,
+   "O0": 0.832,
+   "kern": [
+    -39,
+    -49,
+    0
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 4,
+   "plainZero": true,
+   "even": 0.13,
+   "hinted": false,
+   "kb": 36,
+   "italic": 38.8,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "no kerning in Ty",
+    "not hinted"
+   ]
+  },
+  "stix-two-text": {
+   "xHeight": 0.472,
+   "openE": 0.347,
+   "openC": 0.479,
+   "thin": 0.404,
+   "Il": 0.235,
+   "I1": 0.224,
+   "l1": 0.276,
+   "O0": 0.891,
+   "kern": [
+    -100,
+    -70,
+    -50
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 4,
+   "plainZero": true,
+   "even": 0.106,
+   "hinted": false,
+   "kb": 29.5,
+   "italic": 31.7,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "not hinted"
+   ]
+  },
+  "roboto-serif": {
+   "xHeight": 0.506,
+   "openE": 0.206,
+   "openC": 0.403,
+   "thin": 0.617,
+   "Il": 0.168,
+   "I1": 0.402,
+   "l1": 0.412,
+   "O0": 0.901,
+   "kern": [
+    -60,
+    -65,
+    0
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 9,
+   "plainZero": true,
+   "even": 0.124,
+   "hinted": false,
+   "kb": 64.5,
+   "italic": 72.1,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "closed: e 0.206, c 0.403",
+    "Il1: 0.168",
+    "no kerning in Ty",
+    "not hinted",
+    "64.5 KB, over 50"
+   ]
+  }
+ },
+ "head": {
+  "chivo": {
+   "xHeight": 0.51,
+   "openE": 0.071,
+   "openC": 0.188,
+   "thin": 0.575,
+   "Il": 0.321,
+   "I1": 0.275,
+   "l1": 0.373,
+   "O0": 0.218,
+   "kern": [
+    0,
+    0,
+    0
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 7,
+   "plainZero": true,
+   "even": 0.088,
+   "hinted": false,
+   "kb": 33.4,
+   "italic": 37.2,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "no kerning in AV, To, Ty at 900",
+    "not hinted"
+   ]
+  },
+  "libre-franklin": {
+   "xHeight": 0.528,
+   "openE": 0.121,
+   "openC": 0.284,
+   "thin": 0.62,
+   "Il": 0.125,
+   "I1": 0.27,
+   "l1": 0.357,
+   "O0": 0.158,
+   "kern": [
+    -120,
+    -120,
+    -100
+   ],
+   "missing": "",
+   "tabular": false,
+   "weights": 9,
+   "plainZero": true,
+   "even": 0.094,
+   "hinted": false,
+   "kb": 27.9,
+   "italic": 31.2,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "Il1: 0.125, «AI» reads as «Al»",
+    "not hinted"
+   ]
+  },
+  "overpass": {
+   "xHeight": 0.51,
+   "openE": 0.161,
+   "openC": 0.302,
+   "thin": 0.96,
+   "Il": 0.076,
+   "I1": 0.462,
+   "l1": 0.472,
+   "O0": 0.255,
+   "kern": [
+    -105,
+    -85,
+    -40
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 9,
+   "plainZero": true,
+   "even": 0.122,
+   "hinted": false,
+   "kb": 37.4,
+   "italic": 38.8,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "Il1: 0.076, «AI» reads as «Al»",
+    "not hinted"
+   ]
+  },
+  "epilogue": {
+   "xHeight": 0.53,
+   "openE": 0.079,
+   "openC": 0.196,
+   "thin": 0.748,
+   "Il": 0.065,
+   "I1": 0.489,
+   "l1": 0.508,
+   "O0": 0.366,
+   "kern": [
+    -60,
+    -60,
+    -50
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 9,
+   "plainZero": true,
+   "even": 0.125,
+   "hinted": false,
+   "kb": 33.9,
+   "italic": 35.7,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "Il1: 0.065, «AI» reads as «Al»",
+    "not hinted"
+   ]
+  },
+  "league-spartan": {
+   "xHeight": 0.408,
+   "openE": 0.167,
+   "openC": 0.446,
+   "thin": 0.851,
+   "Il": 0.06,
+   "I1": 0.395,
+   "l1": 0.408,
+   "O0": 0.277,
+   "kern": [
+    -72,
+    -80,
+    -72
+   ],
+   "missing": "",
+   "tabular": false,
+   "weights": 9,
+   "plainZero": true,
+   "even": 0.13,
+   "hinted": false,
+   "kb": 22.6,
+   "italic": null,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "Il1: 0.06, «AI» reads as «Al»",
+    "not hinted"
+   ]
+  },
+  "rethink-sans": {
+   "xHeight": 0.494,
+   "openE": 0.093,
+   "openC": 0.283,
+   "thin": 0.883,
+   "Il": 0.013,
+   "I1": 0.397,
+   "l1": 0.405,
+   "O0": 0.498,
+   "kern": [
+    -84,
+    -130,
+    -100
+   ],
+   "missing": "",
+   "tabular": true,
+   "weights": 4,
+   "plainZero": true,
+   "even": 0.101,
+   "hinted": false,
+   "kb": 34,
+   "italic": 35.3,
+   "licence": "OFL 1.1",
+   "version": "6.0.0",
+   "failed": [
+    "Il1: 0.013, «AI» reads as «Al»",
+    "not hinted"
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "first": {
+  "commit": "dc62a18",
+  "rows": [
+   ["Is there a clear, discoverable trigger?", true, "one yellow-green button on a quiet page, at the peg that holds the string"],
+   ["Does the trigger show its current state?", false, "after the press «Yes» looked like every other outlined button of the page, as if it still waited for a press"],
+   ["Are the rules simple and predictable?", true, "Yes lets go, Undo pulls it back, the last press wins"],
+   ["Is there immediate feedback?", true, "the peg and the button change in the first picture after the finger, in under 100 ms"],
+   ["Does feedback match the event's significance?", true, "the largest thing on the screen moves, for less than a second; Undo takes less"],
+   ["Does scaffolding fade with use? (Pass if there is none to remove.)", true, "there is none: no hint and no tour"],
+   ["Is the interaction free of unnecessary modes?", true, "one button never does two things"],
+   ["Could a first-time user figure it out without help?", false, "in a window of 320 px «Undo» was cut by the edge, and at 1000 px it touched the words beside it: the way back could be missed"]
+  ]
+ },
+ "last": {
+  "rows": [
+   ["Is there a clear, discoverable trigger?", true, "one yellow-green button at the peg, on the first screen of every window that stands upright"],
+   ["Does the trigger show its current state?", true, "waiting it is a filled pill, under a finger it darkens, done it has lost its pill and lies on a straight quiet string"],
+   ["Are the rules simple and predictable?", true, "Yes lets go, Undo pulls it back, the last press wins, a second Yes changes nothing"],
+   ["Is there immediate feedback?", true, "the peg and the button change in the first picture after the finger, in under 100 ms"],
+   ["Does feedback match the event's significance?", true, "the largest thing on the screen moves, for less than a second; Undo takes less than half of that"],
+   ["Does scaffolding fade with use? (Pass if there is none to remove.)", true, "there is none: no hint and no tour"],
+   ["Is the interaction free of unnecessary modes?", true, "one button never does two things; Undo has a place of its own"],
+   ["Could a first-time user figure it out without help?", true, "our judgement, asked of nobody else: a question, a held string, a Yes; and Undo stands whole beside it in every window we measured"]
+  ]
+ }
+}

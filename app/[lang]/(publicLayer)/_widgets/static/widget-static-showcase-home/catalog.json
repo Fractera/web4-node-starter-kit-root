@@ -77,6 +77,17 @@
    "repo": "https://github.com/anthropics/skills"
   },
   {
+   "id": "wondelai/skills@web-typography",
+   "name": "Web Typography",
+   "by": "wondelai/skills",
+   "href": "/en/design/web-typography-skill",
+   "ready": true,
+   "preview": "web-typography",
+   "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…",
+   "stars": 2563,
+   "repo": "https://github.com/wondelai/skills"
+  },
+  {
    "id": "jakubkrehel/skills@better-typography",
    "name": "Better Typography",
    "by": "jakubkrehel/skills",
@@ -371,17 +382,6 @@
    "repo": "https://github.com/nexu-io/open-design"
   },
   {
-   "id": "wondelai/skills@web-typography",
-   "name": "Web Typography",
-   "by": "wondelai/skills",
-   "href": "/en/design/web-typography-skill",
-   "ready": true,
-   "preview": "web-typography",
-   "note": "The skill guides an agent through choosing, pairing and coding web typefaces: picking body and heading faces, setting readable sizes, line…",
-   "stars": 2563,
-   "repo": "https://github.com/wondelai/skills"
-  },
-  {
    "id": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling",
    "name": "UI Styling",
    "by": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -402,6 +402,17 @@
    "note": "This skill guides an agent through designing banners for social networks, ads, website heroes and print.",
    "stars": 144274,
    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  {
+   "id": "wondelai/skills@microinteractions",
+   "name": "Microinteractions",
+   "by": "wondelai/skills",
+   "href": "/en/design/microinteractions-skill",
+   "ready": true,
+   "preview": "microinteractions",
+   "note": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation…",
+   "stars": 2563,
+   "repo": "https://github.com/wondelai/skills"
   },
   {
    "id": "cline/skills@frontend-design",
@@ -765,16 +776,6 @@
    "note": "Guides an agent through managing shadcn-svelte components in a Svelte project: adding, updating, debugging and styling UI pieces through…",
    "stars": 9236,
    "repo": "https://github.com/huntabyte/shadcn-svelte"
-  },
-  {
-   "id": "wondelai/skills@microinteractions",
-   "name": "Microinteractions",
-   "by": "wondelai/skills",
-   "href": "https://design.fractera.ai/en/microinteractions-skill",
-   "ready": false,
-   "note": "This skill guides an agent through designing small, contained interaction moments such as toggles, buttons, loading states, form validation…",
-   "stars": 2563,
-   "repo": "https://github.com/wondelai/skills"
   },
   {
    "id": "jimliu/baoyu-design@baoyu-design",

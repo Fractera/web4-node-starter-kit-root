@@ -1,0 +1,304 @@
+{
+  "title": "Microinteractions — design skill by wondelai",
+  "description": "Makes an AI agent work out what a button shows when it is pressed, waits, fails or is undone. One press we measured, what we mended, and where the skill stops.",
+  "keywords": "microinteractions, wondelai/skills, microinteractions skill, button feedback, loading state, undo design, error messages, toggle design, AI agent skill, Claude Code skill",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "You press a button and nothing seems to happen, so you press again. Did it work twice? This skill deals with that one second. It makes an AI agent work out what a control shows when it is pressed, while it waits, when it fails, and when you change your mind.",
+      "bid": "sdd1k"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the Microinteractions skill is",
+      "bid": "dyu6d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Whom it is for",
+      "bid": "hdn2w"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is for people whose buttons, switches and waiting states feel dead, or tell visitors something that is not true. It is a retelling of the book \"Microinteractions\" by Dan Saffer, made by other people: its authors are Wondel.ai. Saffer wrote the book and not the skill. What we quote here are the skill's words.",
+      "bid": "lhyih"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What it does with a page",
+      "bid": "n7wns"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent takes one small moment and splits it into four parts. A trigger starts it, for example a button. Rules say what happens next. Feedback shows it to the person. The fourth part is time: does the control behave the same on the hundredth press, and does it ever change its job without saying so?",
+      "bid": "o6qmi"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then it writes down every state. A button at rest and a button under a finger are the easy ones. The skill also asks about a second press, a slow answer, a refusal, no answer at all, and a press in the opposite direction while the first is still running. For each it wants the look, the exact words, what a press does and how the state ends.",
+      "bid": "rzsrx"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "usvx1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Refused is not the same as no answer",
+      "bid": "y0lc9"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is the rule we would keep if we could keep only one. When a connection drops, nobody knows whether the order went through, so the screen must not say that it failed. The skill has the agent try again with the same number, so that nothing is ordered twice. It is just as strict about undo, which must never promise to take back something that has already gone.",
+      "bid": "ci5je"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Ten steps and eight questions",
+      "bid": "xkwz1"
+    },
+    {
+      "kind": "text-p",
+      "text": "A request goes through ten steps. The agent first puts what happens now on one timeline, from the press to the result, and checks what people believe about it against the figures. Further on it settles the states and looks for trouble that its own change could bring. The last step repeats the failure that was reported.",
+      "bid": "aertz"
+    },
+    {
+      "kind": "text-p",
+      "text": "Eight yes-or-no questions give a score out of ten. Can people find the control and see its state? Are the rules simple, does an answer come at once, and is it as large as the event? Do hints go away with use, is the control free of hidden modes, and can a newcomer manage without help? You see the score if you ask for a rating or an audit. Otherwise the agent uses it to check itself.",
+      "bid": "tybta"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill gives numbers too. An answer to a press should come in under 100 milliseconds. Things to touch are at least 44 points wide and high. Progress bars that only pretend are ruled out. Six longer texts lie beside the main one, with worked cases such as a form, a switch and pull-to-refresh. There are no scripts.",
+      "bid": "hd4ph"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "h373d"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Good for one control that misbehaves",
+      "bid": "fq1q5"
+    },
+    {
+      "kind": "text-p",
+      "text": "It fits when people press a button twice, when a wait has no sign, when an error message blames the visitor, or when you add undo. It fits less when you want a look for a whole page: it settles moments and does not invent a world. For how things look at rest it points to its neighbour `refactoring-ui`, which has [its own page](/en/design/refactoring-ui-skill) in our catalog.",
+      "bid": "d4gpg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What to bring",
+      "bid": "xu992"
+    },
+    {
+      "kind": "text-p",
+      "text": "Tell it what happens now after a press, with times if you have them. Say what can be taken back and what cannot, how the thing fails, and where people are looking at that moment. Without this the agent has to guess, and the first two steps have little to work on.",
+      "bid": "sjy6s"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this skill is used in Fractera",
+      "bid": "s7hvy"
+    },
+    {
+      "kind": "text-h3",
+      "text": "In the design studio",
+      "bid": "d7v5v"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio. You open it from the panel's Build and Design page or from the element's Telegram Mini App. The library holds more than a hundred design skills by third-party developers, each with a link to its code, and you search it in your own words.",
+      "bid": "aydtj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A round on a test page",
+      "bid": "gy3z3"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a round you pick up to five skills and, if you like, add a brief. The element's own agent then builds the same test home page with each of them, one at a time, usually in about ten minutes, on your Claude subscription. You compare them on a computer and a phone, and your live site stays as it is. The studio and its skills are free. When you approve a winner, its colours, fonts and shapes become the design of the element.",
+      "bid": "g33dd"
+    },
+    {
+      "kind": "text-p",
+      "text": "Give this skill a brief with a look in it. It knows what should happen after a press, but colours and an idea for the page have to come from you.",
+      "bid": "rt38b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we saw, and where it fails",
+      "bid": "zts45"
+    },
+    {
+      "kind": "text-h3",
+      "text": "One press, picture by picture",
+      "bid": "m30ie"
+    },
+    {
+      "kind": "text-p",
+      "text": "We ran the skill on a single button, the \"Yes\" on the first screen of our preview. A string is pulled down and held at a peg. \"Yes\" lets it go, and it swings until it lies straight. We filmed five presses in a browser and took the middle one. The peg and the button had changed in the first picture after the finger, 3 milliseconds later. The request faded, and at 110 milliseconds the string left the peg. At 277 the words of the result were there, and at 735 the string was still. \"Undo\" took 312.",
+      "bid": "xorbb"
+    },
+    {
+      "kind": "text-p",
+      "text": "These are the times of one computer without a screen. On yours they will differ a little, and the first number changed from run to run.",
+      "bid": "wqrbb"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A second press, and undo in the middle",
+      "bid": "qfx4v"
+    },
+    {
+      "kind": "text-p",
+      "text": "Then we tried to break it, twenty times, by mouse, by finger and by keyboard. We pressed \"Yes\" twice at once and again during the swing. We pressed \"Undo\" while the string was moving, and \"Yes\" while it was being pulled back. The last press won every time, and a second \"Yes\" changed nothing. \"Undo\" has a place of its own beside \"Yes\", so a double click cannot take back what you have just said.",
+      "bid": "sl4na"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Three states that cannot happen here",
+      "bid": "x1e3o"
+    },
+    {
+      "kind": "text-p",
+      "text": "The preview sends nothing, so it can never be slow, refused or left without an answer. The skill wants those states settled all the same. We drew them in the section \"Open code.\", with their words, and the page says that they are a drawing. That part is untested.",
+      "bid": "vbh02"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Eight of ten, then ten",
+      "bid": "q2eqc"
+    },
+    {
+      "kind": "text-p",
+      "text": "The page as first drawn got six yeses out of eight, which the skill rounds to 8 of 10. After the press, \"Yes\" still looked like a button that waits. In a window 320 pixels wide \"Undo\" was cut off by the edge. We mended both, along with a small fade that should not have been there after a key, and counted 10 of 10. The count is our own.",
+      "bid": "zarv6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Ten of ten did not mean that all was well. The main agent of our node looked at the page and found two things the questions had missed: the words of the headings ran together, and two strings in the drawing of the house reached much further in than they should. Both are mended, and our script now measures them.",
+      "bid": "ikg28"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules we did not follow",
+      "bid": "ex1xp"
+    },
+    {
+      "kind": "text-p",
+      "text": "The skill likes a second signal such as a sound or a vibration. Our page has neither, because a page that rings is a rude guest. It likes hints that fade with use. Our page remembers nothing about you, so nothing can fade, and it has no hints. It asks for movements under 500 milliseconds, and our string needs longer to come to rest. You do not have to wait for it: every press is taken at once.",
+      "bid": "bbe2n"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What is still open",
+      "bid": "p6pbm"
+    },
+    {
+      "kind": "text-p",
+      "text": "We measured windows from 320 to 1920 pixels wide in one browser engine. We have not tried a real phone, Safari, Firefox, Windows or a screen reader, and we asked nobody whether they see that the string is waiting. On a phone lying on its side, \"Yes\" is below the first screen. The string, the colours and the scene came with our task, so they are no merit of the skill.",
+      "bid": "ypi9f"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "qxmck"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "qsfld"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Catalog id",
+          "`wondelai/skills@microinteractions`"
+        ],
+        [
+          "Source",
+          "[wondelai/skills](https://github.com/wondelai/skills/tree/main/microinteractions)"
+        ],
+        [
+          "Author",
+          "wondelai (Wondel.ai)"
+        ],
+        [
+          "Licence",
+          "MIT License, Copyright (c) 2025 Wondel.ai sp. z o.o."
+        ],
+        [
+          "GitHub stars",
+          "4,001 on 26 December 2026, for the whole repository of many skills"
+        ],
+        [
+          "Version we read",
+          "1.6.0"
+        ],
+        [
+          "Install",
+          "`npx skills add wondelai/skills/microinteractions --global`"
+        ]
+      ],
+      "bid": "rfylj"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "axk7r"
+    },
+    {
+      "kind": "text-p",
+      "text": "The [preview](/design-live/microinteractions/index.html) opens with six strings across the whole window. The thickest is pulled down to a peg, and above the peg stands \"Tickets for two, Friday at eight. Book them?\" Press \"Yes\". The string goes up, swings and lies straight, and a sentence says \"Now it books them and tells you when it is done.\" \"Undo\" or the Escape key pulls it back. On a phone, and when you use the keyboard, the change happens at once.",
+      "bid": "vwkca"
+    },
+    {
+      "kind": "text-p",
+      "text": "The words are the Fractera landing page. The section \"Open code.\" shows one press at six moments with its milliseconds, the three drawn states and both scores. The button \"Read how it was drawn\" opens the full report.",
+      "bid": "m9eby"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Microinteractions",
+      "page": "/design-live/microinteractions/index.html",
+      "shot": "/design-live/microinteractions/desktop.png",
+      "bid": "d4pn2"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "What is the Microinteractions skill?",
+          "a": "A set of instructions for an AI agent that designs or reviews how one control responds: a button, a switch, a loading state, an error message, an undo."
+        },
+        {
+          "q": "Did the author of the book make it?",
+          "a": "No. Dan Saffer wrote the book Microinteractions. The skill retells it and comes from Wondel.ai."
+        },
+        {
+          "q": "Does it write animations?",
+          "a": "It says what should be shown, when and for how long. The agent then writes the code for your page. The skill itself has no scripts."
+        },
+        {
+          "q": "Can it make my whole site look better?",
+          "a": "That is not its job. It works on single moments. For the look of the page, take another skill from the catalog and use this one for the controls."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, it is under the MIT licence."
+        }
+      ],
+      "bid": "j0kq8"
+    }
+  ]
+}

@@ -177,7 +177,7 @@
   "steps": [
    [
     "Envía una solicitud",
-    "Unas preguntas sobre ti, las personas y las tareas. Estudiarla cuesta 10 €, que no se devuelven."
+    "Unas preguntas sobre ti, las personas y las tareas. Estudiarla cuesta 10 $, que no se devuelven."
    ],
    [
     "Habla con el gestor",
@@ -270,7 +270,7 @@
     "Servidor listo",
     "No tienes tiempo para ajustes",
     "Eliges la potencia y el nombre",
-    "desde 167 € al año",
+    "desde 167 $ al año",
     "Tu plan de Claude, se paga aparte",
     "Se paga el año entero de una vez"
    ],
@@ -278,7 +278,7 @@
     "Todo incluido",
     "No quieres pensar en la técnica",
     "Rellenas un formulario",
-    "desde 49 € al mes, starters de regalo",
+    "desde 49 $ al mes, starters de regalo",
     "Incluida en el precio",
     "Las peticiones pasan por nuestro servidor; construir y crear contenido tiene límite"
    ],
@@ -310,7 +310,7 @@
    ],
    [
     "¿Podemos usar un servidor entre varios?",
-    "Sí. Un servidor con 24 GB de memoria está pensado para unas doce personas. Listo cuesta 369 € al año, unos 31 € por persona. Cada una tiene su agente y su propio plan de Claude."
+    "Sí. Un servidor con 24 GB de memoria está pensado para unas doce personas. Listo cuesta 369 $ al año, unos 31 $ por persona. Cada una tiene su agente y su propio plan de Claude."
    ],
    [
     "¿De quién son mis datos?",
@@ -463,6 +463,67 @@
     ]
    ],
    []
+  ]
+ },
+ "order": {
+  "button": "Encargar, {price}",
+  "teamButton": "Encargar el estudio, {price}",
+  "open": "El pago se abre el 1 de enero. Precios en dólares estadounidenses.",
+  "year": [
+   [
+    "Ahora {first}",
+    "Te enviamos las instrucciones: comprar un dominio, crear una cuenta de Claude, instalar Telegram. Estos {first} forman parte del precio."
+   ],
+   [
+    "Cuando todo esté listo, {rest}",
+    "Confirmas que has hecho todos los pasos y recibes la factura por el resto."
+   ],
+   [
+    "Instalación en 1–3 horas",
+    "Instalamos y ajustamos el servidor nosotros, en día laborable desde las 8 de la mañana, hora de Londres. Si el pago llega de noche, empezamos por la mañana. El enlace de acceso llega a Telegram."
+   ]
+  ],
+  "month": [
+   [
+    "Ahora {first}",
+    "Te enviamos las instrucciones: instalar Telegram, pensar un nombre para el agente y, si quieres una dirección propia, elegir un dominio. Estos {first} forman parte del precio."
+   ],
+   [
+    "Cuando todo esté listo, {rest}",
+    "Confirmas que has hecho todos los pasos y recibes la factura por el resto del primer mes. Después, {price} cada mes."
+   ],
+   [
+    "Instalación en 1–3 horas",
+    "Instalamos y ajustamos el servidor nosotros, en día laborable desde las 8 de la mañana, hora de Londres. Si el pago llega de noche, empezamos por la mañana. El enlace de acceso llega a Telegram."
+   ]
+  ],
+  "together": [
+   [
+    "Ahora {first}",
+    "Te enviamos una lista para prepararte: qué ordenador hace falta, qué cuentas crear y qué comprobar. Estos {first} forman parte del precio."
+   ],
+   [
+    "Cuando todo esté listo, {rest}",
+    "Confirmas la reserva y se abre el calendario. Eliges una hora en los próximos tres días, hora de Londres."
+   ],
+   [
+    "Nos vemos en tu pantalla",
+    "En una hora el agente te responde en Telegram."
+   ]
+  ],
+  "team": [
+   [
+    "Ahora {first}",
+    "Te enviamos unas preguntas sobre las personas y las tareas y abrimos el calendario. Esta suma no se devuelve."
+   ],
+   [
+    "Hablamos",
+    "Una llamada con el gestor a la hora que elegiste, hora de Londres."
+   ],
+   [
+    "Recibes el plan, los plazos y el precio",
+    "La decisión es tuya."
+   ]
   ]
  }
 }

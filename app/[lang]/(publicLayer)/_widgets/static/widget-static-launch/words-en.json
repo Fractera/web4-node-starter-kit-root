@@ -177,7 +177,7 @@
   "steps": [
    [
     "Send a request",
-    "A few questions about you, your people and your tasks. Reviewing it costs €10, and this sum is not refunded."
+    "A few questions about you, your people and your tasks. Reviewing it costs $10, and this sum is not refunded."
    ],
    [
     "Talk to the manager",
@@ -270,7 +270,7 @@
     "A ready server",
     "No time for setup",
     "Choose the power and a name",
-    "from €167 a year",
+    "from $167 a year",
     "Your own Claude plan, paid separately",
     "A whole year is paid at once"
    ],
@@ -278,7 +278,7 @@
     "All inclusive",
     "You do not want to think about technology",
     "Fill in one form",
-    "from €49 a month, starters as a gift",
+    "from $49 a month, starters as a gift",
     "Included in the price",
     "Requests go through our server; building and content have a limit"
    ],
@@ -310,7 +310,7 @@
    ],
    [
     "Can several people use one server?",
-    "Yes. A server with 24 GB of memory is meant for about twelve people. A ready one costs €369 a year, which is about €31 each. Everyone has their own agent and their own Claude plan."
+    "Yes. A server with 24 GB of memory is meant for about twelve people. A ready one costs $369 a year, which is about $31 each. Everyone has their own agent and their own Claude plan."
    ],
    [
     "Who owns my data?",
@@ -463,6 +463,67 @@
     ]
    ],
    []
+  ]
+ },
+ "order": {
+  "button": "Order, {price}",
+  "teamButton": "Order a review, {price}",
+  "open": "Payment opens on January 1. Prices are in US dollars.",
+  "year": [
+   [
+    "Now {first}",
+    "We send you the instructions: buy a domain, open a Claude account, install Telegram. These {first} are part of the price."
+   ],
+   [
+    "When everything is ready, {rest}",
+    "You confirm that every step is done and get an invoice for the rest."
+   ],
+   [
+    "Installed in 1–3 hours",
+    "We install and set up the server ourselves, on a working day from 8 am London time. If the payment came at night, we start in the morning. The sign-in link arrives in Telegram."
+   ]
+  ],
+  "month": [
+   [
+    "Now {first}",
+    "We send you the instructions: install Telegram, think of a name for your agent and, if you want an address of your own, choose a domain. These {first} are part of the price."
+   ],
+   [
+    "When everything is ready, {rest}",
+    "You confirm that every step is done and get an invoice for the rest of the first month. After that it is {price} every month."
+   ],
+   [
+    "Installed in 1–3 hours",
+    "We install and set up the server ourselves, on a working day from 8 am London time. If the payment came at night, we start in the morning. The sign-in link arrives in Telegram."
+   ]
+  ],
+  "together": [
+   [
+    "Now {first}",
+    "We send you a list to prepare: what computer you need, which accounts to open and what to check. These {first} are part of the price."
+   ],
+   [
+    "When everything is ready, {rest}",
+    "You confirm the booking and the calendar opens. Choose a time in the next three days, London time."
+   ],
+   [
+    "We meet on your screen",
+    "In an hour your agent answers you in Telegram."
+   ]
+  ],
+  "team": [
+   [
+    "Now {first}",
+    "We send you a few questions about your people and tasks and open the calendar. This sum is not refunded."
+   ],
+   [
+    "We talk",
+    "A call with a manager at the time you chose, London time."
+   ],
+   [
+    "You get a plan, dates and a price",
+    "The decision stays yours."
+   ]
   ]
  }
 }

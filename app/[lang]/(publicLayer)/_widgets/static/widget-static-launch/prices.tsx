@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { H3 } from "@/components/ui/typography"
 import { cn } from "@/lib/utils"
-import { euro, launchWords, PLANS, speed } from "./words"
+import { OrderKey } from "./order.client"
+import { dollars, launchWords, PLANS, speed } from "./words"
 import s from "./launch.module.css"
 
 type Plan = (typeof PLANS)[number]
@@ -27,6 +28,12 @@ export function Prices({ lang }: { lang: string }) {
     { id: "year", name: w.ready.kicker, tag: p.readyNo, per: p.year, of: (x: Plan) => x.year },
     { id: "month", name: w.all.kicker, tag: p.allYes, per: p.month, of: (x: Plan) => x.month },
   ] as const
+  // a price is a key (Roma, 2461): it sinks under the pointer and the finger and opens the terms of the order
+  const keyOf = (y: (typeof ways)[number], x: Plan) => (
+    <OrderKey kind={y.id} ram={x.ram} tone={y.id === "month" ? "grey" : undefined}>
+      <span data-block="lc200" className="sr-only">{y.name}, {gb(x.ram)}: </span><Two big off={dollars(y.of(x)[0], lang)} on={dollars(y.of(x)[1], lang)} /><small data-block="lc201">{y.per}</small>
+    </OrderKey>
+  )
   return (
     <div data-block="lc103" id="prices" className={s.prices}>
       <H3 data-block="lc104" className={s.pricesTitle}>{p.title}</H3>
@@ -35,20 +42,18 @@ export function Prices({ lang }: { lang: string }) {
       <Label data-block="lc106" htmlFor="backup" className={s.switch}>{p.switch}<i data-block="lc107" aria-hidden /></Label>
       <div data-block="lc108" className={s.list}>
         {PLANS.map((x, i) => (
-          <details data-block="lc109" key={x.ram} open={i === 0} className={s.plan}>{/* @no-js the list must open without JavaScript */}
+          <div data-block="lc198" key={x.ram} className={s.plan}>
+          <details data-block="lc109" open={i === 0}>{/* @no-js the list must open without JavaScript */}
             <summary data-block="lc110">
               <span data-block="lc111" className={s.ram}><b data-block="lc179" className={s.staff}>{staff(x)}</b></span>
               <span data-block="lc180" className={s.size}>{gb(x.ram)} {p.ram}</span>
-              <span data-block="lc112" className={s.pair}>
-                {ways.map((y) => (
-                  <span data-block="lc113" key={y.id} className={cn(y.id === "month" && s.grey)}>
-                    {y.name}<Two big off={euro(y.of(x)[0], lang)} on={euro(y.of(x)[1], lang)} />{y.per}<em data-block="lc114" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em>
-                  </span>
-                ))}
-              </span>
             </summary>
             <dl data-block="lc115">{facts.map(([name, f]) => <div data-block="lc116" key={name}><dt data-block="lc117">{name}</dt><dd data-block="lc118">{f(x)}</dd></div>)}<div data-block="lc132" className={s.gift}><dt data-block="lc133">{w.all.kicker}: {p.starters.charAt(0).toLowerCase() + p.starters.slice(1)}</dt><dd data-block="lc134">{gifts(x)}</dd></div></dl>
           </details>
+          <div data-block="lc112" className={s.pair}>
+            {ways.map((y) => <div data-block="lc113" key={y.id} className={cn(y.id === "month" && s.grey)}><span data-block="lc199">{y.name}</span>{keyOf(y, x)}<em data-block="lc114" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em></div>)}
+          </div>
+          </div>
         ))}
       </div>
       <div data-block="lc120" className={s.table} role="table" aria-label={p.title}>
@@ -58,7 +63,7 @@ export function Prices({ lang }: { lang: string }) {
         {ways.map((y) => (
           <div data-block="lc127" role="row" key={y.id} className={cn(s.money, y.id === "month" && s.grey)}>
             <span data-block="lc128" role="rowheader">{y.name}<em data-block="lc129" className={cn(s.tag, y.id === "month" && s.yes)}>{y.tag}</em></span>
-            {PLANS.map((x) => <span data-block="lc130" role="cell" key={x.ram}><Two big off={euro(y.of(x)[0], lang)} on={euro(y.of(x)[1], lang)} />{y.per}</span>)}
+            {PLANS.map((x) => <span data-block="lc130" role="cell" key={x.ram}>{keyOf(y, x)}</span>)}
           </div>
         ))}
         <div data-block="lc135" role="row" className={s.grey}><span data-block="lc136" role="rowheader">{p.starters}</span>{PLANS.map((x) => <span data-block="lc137" role="cell" key={x.ram}>{gifts(x)}</span>)}</div>

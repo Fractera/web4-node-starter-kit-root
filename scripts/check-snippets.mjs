@@ -11,7 +11,7 @@ const pages = {
   architecture: slugs('ai-workspace-architect').map((s) => [`/ai-workspace-architect/${s}`, `architecture/main/${s}.webp`]),
   building: slugs('ai-agents-for-websites-and-apps').map((s) => [`/ai-agents-for-websites-and-apps/${s}`, `building/main/${parts[s]}.webp`]),
   starters: slugs('starters').map((s) => [`/starters/${s}`, `starters/${s}.jpg`]),
-  first: [['/ai-workspace-architect', 'architecture/main/microservices-for-ai-agents.webp'], ['/starters', 'starters/core.jpg'], ['/projects', 'starters/projects.jpg'], ['/geochron', 'starters/geochron.jpg'], ['/launch', 'launch/launch-hero.webp'], ...['home', 'building'].flatMap((f) => ['en', 'ru'].map((l) => [`/${f} ${l}`, `${f}/snippet/${l}.png`]))],
+  first: [['/ai-workspace-architect', 'architecture/main/microservices-for-ai-agents.webp'], ['/starters', 'starters/core.jpg'], ['/projects', 'starters/projects.jpg'], ['/geochron', 'starters/geochron.jpg'], ['/launch ru', 'launch/scene-ru.webp'], ['/launch en', 'launch/scene-en.webp'], ...['home', 'building'].flatMap((f) => ['en', 'ru'].map((l) => [`/${f} ${l}`, `${f}/snippet/${l}.png`]))],
 }
 const png = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
 

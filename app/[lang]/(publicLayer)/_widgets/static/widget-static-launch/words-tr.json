@@ -177,7 +177,7 @@
   "steps": [
    [
     "Talep gönderin",
-    "Siz, kişiler ve işler hakkında birkaç soru. İnceleme 10 € tutar, bu tutar geri verilmez."
+    "Siz, kişiler ve işler hakkında birkaç soru. İnceleme 10 $ tutar, bu tutar geri verilmez."
    ],
    [
     "Yöneticiyle konuşun",
@@ -270,7 +270,7 @@
     "Hazır sunucu",
     "Ayarlara vaktiniz yoksa",
     "Gücü ve adı seçersiniz",
-    "yılda 167 €’dan başlar",
+    "yılda 167 $’dan başlar",
     "Kendi Claude planınız, ayrıca ödenir",
     "Bütün yıl tek seferde ödenir"
    ],
@@ -278,7 +278,7 @@
     "Her şey dahil",
     "Tekniği düşünmek istemiyorsanız",
     "Bir form doldurursunuz",
-    "ayda 49 €’dan başlar, başlangıç paketleri hediye",
+    "ayda 49 $’dan başlar, başlangıç paketleri hediye",
     "Fiyata dahil",
     "İstekler bizim sunucumuzdan geçer; inşa ve içerik sınırlıdır"
    ],
@@ -310,7 +310,7 @@
    ],
    [
     "Bir sunucuyu birlikte kullanabilir miyiz?",
-    "Evet. 24 GB bellekli bir sunucu yaklaşık on iki kişi için düşünülmüştür. Hazır olanı yılda 369 €, kişi başına yaklaşık 31 € eder. Herkesin kendi ajanı ve kendi Claude planı olur."
+    "Evet. 24 GB bellekli bir sunucu yaklaşık on iki kişi için düşünülmüştür. Hazır olanı yılda 369 $, kişi başına yaklaşık 31 $ eder. Herkesin kendi ajanı ve kendi Claude planı olur."
    ],
    [
     "Verilerim kime ait?",
@@ -463,6 +463,67 @@
     ]
    ],
    []
+  ]
+ },
+ "order": {
+  "button": "Sipariş ver, {price}",
+  "teamButton": "İnceleme sipariş et, {price}",
+  "open": "Ödeme 1 Ocak’ta açılıyor. Fiyatlar ABD doları cinsindendir.",
+  "year": [
+   [
+    "Şimdi {first}",
+    "Size yönergeyi göndeririz: alan adı almak, Claude hesabı açmak, Telegram’ı kurmak. Bu {first} fiyata dahildir."
+   ],
+   [
+    "Her şey hazır olunca {rest}",
+    "Bütün adımların tamam olduğunu onaylar, kalan tutarın faturasını alırsınız."
+   ],
+   [
+    "Kurulum 1–3 saat",
+    "Sunucuyu biz kurar ve ayarlarız; iş günü, Londra saatiyle sabah 8’den itibaren. Ödeme gece gelirse sabah başlarız. Giriş bağlantısı Telegram’a gelir."
+   ]
+  ],
+  "month": [
+   [
+    "Şimdi {first}",
+    "Size yönergeyi göndeririz: Telegram’ı kurmak, ajana bir ad bulmak ve kendi adresinizi isterseniz bir alan adı seçmek. Bu {first} fiyata dahildir."
+   ],
+   [
+    "Her şey hazır olunca {rest}",
+    "Bütün adımların tamam olduğunu onaylar, ilk ayın kalan tutarının faturasını alırsınız. Sonrasında her ay {price}."
+   ],
+   [
+    "Kurulum 1–3 saat",
+    "Sunucuyu biz kurar ve ayarlarız; iş günü, Londra saatiyle sabah 8’den itibaren. Ödeme gece gelirse sabah başlarız. Giriş bağlantısı Telegram’a gelir."
+   ]
+  ],
+  "together": [
+   [
+    "Şimdi {first}",
+    "Size bir hazırlık listesi göndeririz: hangi bilgisayar gerekir, hangi hesaplar açılır, ne kontrol edilir. Bu {first} fiyata dahildir."
+   ],
+   [
+    "Her şey hazır olunca {rest}",
+    "Kaydı onaylarsınız ve takvim açılır. Önümüzdeki üç gün içinde bir saat seçersiniz, Londra saatiyle."
+   ],
+   [
+    "Ekranınızda buluşuruz",
+    "Bir saat sonra ajan size Telegram’da cevap verir."
+   ]
+  ],
+  "team": [
+   [
+    "Şimdi {first}",
+    "Kişiler ve işler hakkında birkaç soru gönderir, takvimi açarız. Bu tutar geri verilmez."
+   ],
+   [
+    "Konuşuruz",
+    "Seçtiğiniz saatte yöneticiyle bir görüşme, Londra saatiyle."
+   ],
+   [
+    "Planı, süreleri ve fiyatı alırsınız",
+    "Karar sizindir."
+   ]
   ]
  }
 }

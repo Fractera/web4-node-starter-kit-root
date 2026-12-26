@@ -17,11 +17,12 @@ import team from "../widget-static-fractera-home/team.module.css"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords } from "../widget-static-fractera-home/words"
 import { BuildingLink, MoreLink, PlaceLink, StartersLink } from "../widget-static-next-pages/more-link"
+import { OrderKey, OrderWindow } from "./order.client"
 import { Prices } from "./prices"
 import { TelegramHelp } from "./telegram-help"
 import { StepWindow } from "./step-window.client"
 import pictures from "./pictures.json"
-import { launchWords, type LaunchWords } from "./words"
+import { dollars, FIRST, launchWords, TOGETHER, type LaunchWords } from "./words"
 import s from "./launch.module.css"
 
 type Labels = LaunchWords["labels"]
@@ -84,7 +85,12 @@ export function Launch({ lang }: { lang: string }) {
   const w = launchWords(lang), L = w.labels, way = (id: string, violet: boolean) => ({ id, className: cn(home.sec, violet ? home.bgViolet : home.bgNight, screen.screen) }), inner = cn(home.inner, s.column)
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: w.faq.items.map(([q, text]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text } })) }
   const guided = [{ id: "computer", icon: Monitor, t: w.computer, telegram: [3, 4] }, { id: "server", icon: Server, t: w.server }, { id: "domain", icon: Globe, t: w.domain }] as const
+  const kinds = {
+    year: { name: w.ready.kicker, line: w.ready.gold, per: w.prices.year, steps: w.order.year }, month: { name: w.all.kicker, line: w.all.gold, per: w.prices.month, steps: w.order.month },
+    together: { name: w.together.kicker, line: w.together.gold, steps: w.order.together }, team: { name: w.team.kicker, line: w.team.gold, steps: w.order.team },
+  }
   return (
+    <OrderWindow lang={lang} words={{ kinds, gb: w.prices.gb, backup: w.prices.switch, open: w.order.open }} ui={appDialogUi(lang)}>
     <div data-block="lc050" className={cn("dark", home.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <section data-block="lc051" id="top" className={cn(home.sec, home.bgHero, screen.screen)}>
@@ -105,7 +111,7 @@ export function Launch({ lang }: { lang: string }) {
         <section data-block="lc062" key={id} {...way(id, i % 2 === 1)}><div data-block="lc063" className={inner}><Head n={i + 1} L={L} icon={icon} t={t} /><Steps id={id} lang={lang} steps={t.steps} links={w.links[id]} telegram={"telegram" in more ? [...more.telegram] : []} /><Ends L={L} t={t} />{id === "computer" ? <MoreLink lang={lang} page="projects" /> : id === "server" ? <PlaceLink lang={lang} /> : null}</div></section>
       ))}
       <section data-block="lc172" {...way("person", true)}><div data-block="lc173" className={inner}><Head L={L} icon={QrCode} t={w.person} /><Steps id="person" lang={lang} steps={w.person.steps} links={w.links.person} /><Ends L={L} t={w.person} /></div></section>
-      <section data-block="lc174" {...way("together", false)}><div data-block="lc175" className={inner}><Head n={4} L={L} icon={UsersRound} t={w.together} soon /><Steps id="together" lang={lang} steps={w.together.steps} links={w.links.together} /><Ends L={L} t={w.together} /></div></section>
+      <section data-block="lc174" {...way("together", false)}><div data-block="lc175" className={inner}><Head n={4} L={L} icon={UsersRound} t={w.together} soon /><Steps id="together" lang={lang} steps={w.together.steps} links={w.links.together} /><Ends L={L} t={w.together} /><OrderKey kind="together" tone="red">{w.order.button.replace("{price}", dollars(TOGETHER, lang))}</OrderKey></div></section>
       <section data-block="lc064" {...way("ready", true)}><div data-block="lc065" className={inner}><Head n={5} L={L} icon={Package} t={w.ready} soon /><Ends L={L} t={w.ready} /><Prices lang={lang} /></div></section>
       <section data-block="lc066" {...way("all", false)}>
         <div data-block="lc067" className={inner}>
@@ -120,7 +126,7 @@ export function Launch({ lang }: { lang: string }) {
           <a data-block="lc074" href="#prices" className={cn(buttonVariants({ variant: "bare", size: "bare" }), s.jump)}>{w.prices.title}<ArrowDown aria-hidden className={s.up} /></a>
         </div>
       </section>
-      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" lang={lang} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /><BuildingLink lang={lang} /></div></section>
+      <section data-block="lc075" {...way("team", true)}><div data-block="lc076" className={inner}><Head n={7} L={L} icon={Building2} t={w.team} soon /><Steps id="team" lang={lang} steps={w.team.steps} links={w.links.team} /><Ends L={L} t={w.team} /><OrderKey kind="team" tone="red">{w.order.teamButton.replace("{price}", dollars(FIRST, lang))}</OrderKey><BuildingLink lang={lang} /></div></section>
       <section data-block="lc080" {...way("compare", false)}>
         <div data-block="lc081" className={inner}>
           <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>
@@ -142,5 +148,6 @@ export function Launch({ lang }: { lang: string }) {
         <div data-block="lc099" className={cn(home.inner, home.narrow)}><H2 data-block="lc100" className={home.finalH}>{w.final.title}</H2><P data-block="lc140" className={cn(screen.body, a.finalText)}>{w.final.text}</P><div data-block="lc141" className={a.finalBtns}><Buttons lang={lang} get={w.final.get} code={w.final.code} to="#computer" /></div></div>
       </section>
     </div>
+    </OrderWindow>
   )
 }

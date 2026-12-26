@@ -215,7 +215,12 @@
   "no": "yok",
   "auto": "otomatik",
   "note": "* Veri merkezinin kurallarına göre, koşullarını hâlâ netleştiriyoruz. Fiyatlar geçicidir, %21 vergi dahildir. Yedekleme fiyatına geri yüklemedeki yardımımız dahildir. Kişi sayısı bizim tahminimizdir, yük testi değildir: kişi başına üç öğe, ve herkes aynı anda çalışmaz. Hazır sunucuda Claude planını herkes kendisi öder.",
-  "people": "Kişi sayısı, yaklaşık"
+  "people": "Kişi sayısı, yaklaşık",
+  "team": "Bütün ekip ya da aile için tek sunucu: bir kişiden 60 kişiye kadar, ve herkesin kendi ajanı var.",
+  "staff": [
+   "kişi",
+   "kişi"
+  ]
  },
  "compare": {
   "title": "Hangi yolu seçmeli",

@@ -215,7 +215,12 @@
   "no": "no",
   "auto": "automática",
   "note": "* Según las reglas del centro de datos, cuyas condiciones aún estamos aclarando. Los precios son provisionales e incluyen un 21 % de impuestos. El precio de la copia incluye nuestra ayuda para restaurar. El número de personas es una estimación nuestra y no una prueba de carga: cada una tiene tres elementos y no todas trabajan a la vez. En el servidor listo, cada persona paga su propio plan de Claude.",
-  "people": "Personas, más o menos"
+  "people": "Personas, más o menos",
+  "team": "Un solo servidor para todo el equipo o la familia: de una persona a 60, y cada una con su propio agente.",
+  "staff": [
+   "personas",
+   "personas"
+  ]
  },
  "compare": {
   "title": "Qué forma elegir",

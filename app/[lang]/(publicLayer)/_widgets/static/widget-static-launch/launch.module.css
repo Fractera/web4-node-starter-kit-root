@@ -59,6 +59,7 @@
 /* the prices: one switch, one price at a time */
 .prices { position: relative; margin-top: 3rem; scroll-margin-top: 5rem; }
 .pricesTitle { margin: 0 0 1rem; font-family: inherit; font-size: 1.6rem; font-weight: 720; color: #fff; }
+.team { margin: -0.25rem 0 1.25rem; max-width: 40rem; font-size: 1.1875rem; line-height: 1.45; font-weight: 500; color: #ffd9a4; text-wrap: pretty; }
 .box { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 27rem; min-height: 3.5rem; padding: 0.75rem 1.1rem; border-radius: 16px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22); font-size: 1.0625rem; font-weight: 600; color: #fff; cursor: pointer; }
 .switch i { flex: none; position: relative; width: 3.6rem; height: 2rem; border-radius: 99px; background: #55608a; }
@@ -80,6 +81,9 @@
 .table > div > span { padding: 0.75rem 0.4rem; }
 .table > div > span:first-child { padding-left: 1rem; text-align: left; }
 .table .top { font-size: 1.35rem; font-weight: 700; color: #fff; }
+/* the number of people leads: the gold of the page, the largest figure of the table */
+.table .crowd { background: rgb(255 217 164 / 0.1); font-size: 1.9rem; font-weight: 740; font-variant-numeric: tabular-nums; color: #ffd9a4; }
+.table .crowd > span:first-child { font-size: 1.0625rem; font-weight: 700; color: #fff; }
 .money > span { display: grid; justify-items: center; font-size: 0.9375rem; }
 .money > span:first-child { justify-items: start; font-size: 1.0625rem; font-weight: 700; color: #fff; }
 .box:checked ~ .table .money .on { display: block; }
@@ -98,7 +102,10 @@
   .plan summary { list-style: none; cursor: pointer; }
   .plan summary::-webkit-details-marker { display: none; }
   .plan summary:focus-visible { outline: 3px solid #ffd9a4; outline-offset: -3px; border-radius: 16px; }
-  .ram { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem 0.5rem; font-size: 1.4rem; font-weight: 700; color: #fff; }
+  .ram { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem 0; font-size: 1.4rem; font-weight: 700; color: #fff; }
+  .staff { font-size: 2rem; line-height: 1.15; font-weight: 740; letter-spacing: -0.01em; color: #ffd9a4; }
+  .staff small { font-size: 1.1875rem; font-weight: 650; letter-spacing: 0; }
+  .size { display: block; padding: 0.15rem 1.1rem 0.5rem; font-size: 1.0625rem; font-weight: 600; color: #dcd8f3; }
   .ram::after { content: "+"; font-size: 1.75rem; line-height: 1; color: #ffd9a4; }
   .plan[open] .ram::after { content: "−"; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; }

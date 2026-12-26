@@ -18,8 +18,10 @@ export function Prices({ lang }: { lang: string }) {
   const w = launchWords(lang), p = w.prices, gb = (n: number) => `${n} ${p.gb}`
   const backup = <Two off={p.no} on={p.auto} />
   const facts: [string, (x: Plan) => ReactNode][] = [
-    [p.people, (x) => x.people], [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => speed(x.net, lang)], [p.traffic, () => p.unlimited], [p.backup, () => backup],
+    [p.cores, (x) => x.cores], [p.ssd, (x) => gb(x.ssd)], [p.nvme, (x) => (x.nvme ? gb(x.nvme) : "—")], [p.snap, (x) => x.snap], [p.net, (x) => speed(x.net, lang)], [p.traffic, () => p.unlimited], [p.backup, () => backup],
   ]
+  // how many people one server carries is the trump card (Roma, 2388): first and largest in both forms, never a row between the disk and the processor
+  const staff = (x: Plan) => <>≈ {x.people} <small data-block="lc177">{p.staff[x.people === "1–2" ? 0 : 1]}</small></>
   const gifts = (x: Plan) => x.starters || p.every
   const ways = [
     { id: "year", name: w.ready.kicker, tag: p.readyNo, per: p.year, of: (x: Plan) => x.year },
@@ -28,13 +30,15 @@ export function Prices({ lang }: { lang: string }) {
   return (
     <div data-block="lc103" id="prices" className={s.prices}>
       <H3 data-block="lc104" className={s.pricesTitle}>{p.title}</H3>
+      <p data-block="lc178" className={s.team}>{p.team}</p>
       <Input data-block="lc105" type="checkbox" id="backup" className={s.box} />{/* @no-js the switch must work without JavaScript */}
       <Label data-block="lc106" htmlFor="backup" className={s.switch}>{p.switch}<i data-block="lc107" aria-hidden /></Label>
       <div data-block="lc108" className={s.list}>
         {PLANS.map((x, i) => (
           <details data-block="lc109" key={x.ram} open={i === 0} className={s.plan}>{/* @no-js the list must open without JavaScript */}
             <summary data-block="lc110">
-              <span data-block="lc111" className={s.ram}>{gb(x.ram)} {p.ram}</span>
+              <span data-block="lc111" className={s.ram}><b data-block="lc179" className={s.staff}>{staff(x)}</b></span>
+              <span data-block="lc180" className={s.size}>{gb(x.ram)} {p.ram}</span>
               <span data-block="lc112" className={s.pair}>
                 {ways.map((y) => (
                   <span data-block="lc113" key={y.id} className={cn(y.id === "month" && s.grey)}>
@@ -49,6 +53,7 @@ export function Prices({ lang }: { lang: string }) {
       </div>
       <div data-block="lc120" className={s.table} role="table" aria-label={p.title}>
         <div data-block="lc121" role="row" className={s.top}><span data-block="lc122" role="columnheader">{p.memory}</span>{PLANS.map((x) => <span data-block="lc123" role="columnheader" key={x.ram}>{gb(x.ram)}</span>)}</div>
+        <div data-block="lc181" role="row" className={s.crowd}><span data-block="lc182" role="rowheader">{p.people}</span>{PLANS.map((x) => <span data-block="lc183" role="cell" key={x.ram}>{x.people}</span>)}</div>
         {facts.map(([name, f]) => <div data-block="lc124" role="row" key={name}><span data-block="lc125" role="rowheader">{name}</span>{PLANS.map((x) => <span data-block="lc126" role="cell" key={x.ram}>{f(x)}</span>)}</div>)}
         {ways.map((y) => (
           <div data-block="lc127" role="row" key={y.id} className={cn(s.money, y.id === "month" && s.grey)}>

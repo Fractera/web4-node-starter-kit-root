@@ -13,7 +13,7 @@ export function markdown(lang: string): string {
     ...([["person", w.person], ["together", w.together]] as const).flatMap(([id, t]) => [...head(t), ...steps(t.steps, w.links[id]), ...tail(t)]),
     ...head(w.ready), ...tail(w.ready),
     ...head(w.all), `**${w.all.freeTitle}.** ${w.all.free}`, "", `**${w.all.startersTitle}.** ${w.all.starters}`, "", `**${w.all.paidTitle}.** ${w.all.paid}`, "", `**${w.all.modelTitle}.** ${w.all.model}`, ...tail(w.all),
-    `### ${p.title}`, "", `| ${p.memory} | ${p.people} | ${p.cores} | ${p.ssd} | ${w.ready.kicker}, ${p.year} | ${w.all.kicker}, ${p.month} |`, "|---|---|---|---|---|---|",
+    `### ${p.title}`, "", p.team, "", `| ${p.memory} | ${p.people} | ${p.cores} | ${p.ssd} | ${w.ready.kicker}, ${p.year} | ${w.all.kicker}, ${p.month} |`, "|---|---|---|---|---|---|",
     ...PLANS.map((x) => `| ${x.ram} ${p.gb} | ${x.people} | ${x.cores} | ${x.ssd} ${p.gb} | ${euro(x.year[0], lang)} (${euro(x.year[1], lang)}) | ${euro(x.month[0], lang)} (${euro(x.month[1], lang)}) |`), "", `(${p.switch}). ${p.note}`, "",
     ...head(w.team), ...steps(w.team.steps, w.links.team), ...tail(w.team),
     `## ${w.compare.title}`, "", `| ${w.compare.head.join(" | ")} |`, `|${w.compare.head.map(() => "---").join("|")}|`, ...w.compare.rows.map((r) => `| ${r.join(" | ")} |`), "",

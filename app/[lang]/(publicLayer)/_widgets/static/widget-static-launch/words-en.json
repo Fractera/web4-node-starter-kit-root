@@ -215,7 +215,12 @@
   "no": "no",
   "auto": "automatic",
   "note": "* By the rules of the data centre; we are still checking its terms. The prices are preliminary and include 21% tax. The price of the backup includes our help with restoring. The number of people is our estimate, not a load test: three elements each, and not everyone works at once. On a ready server everyone pays for their own Claude plan.",
-  "people": "People, roughly"
+  "people": "People, roughly",
+  "team": "One server for the whole team or family: from one person to 60, and everyone has their own agent.",
+  "staff": [
+   "people",
+   "people"
+  ]
  },
  "compare": {
   "title": "Which way to choose",

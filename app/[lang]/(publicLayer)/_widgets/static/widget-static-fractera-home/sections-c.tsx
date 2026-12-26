@@ -4,7 +4,6 @@
 // (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
 import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, Route, ShoppingBag, Smartphone, Store } from "lucide-react"
-import { pictureAlt } from "@/lib/picture-alt"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
@@ -14,7 +13,7 @@ import { Cherry } from "./cherry"
 import { FilmScene, VideoScene, videoBand } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
-import { Copy, EmptyPlace, SceneStage, StepScreen } from "./screens"
+import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import { BuildingLink, MoreLink, StarterLink } from "../widget-static-next-pages/more-link"
 import h from "./home.module.css"
@@ -66,12 +65,12 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   )
 }
 
-/** The agent and the mail (Roma to the core, Telegram 2525). Its picture is his scene of 2527, folders and letters around a phone; until it is drawn an empty square holds the place. */
+/** The agent and the mail (Roma to the core, Telegram 2525) with its film (2527, 2541, 2546): `mail/`, folders and letters around a phone with the real screens; Russian and English inside. */
 export function Mail({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="mail" addr={["hs560", "hs561"]} band={cn(h.sec, backBand("r"))} side="r">
+    <StepScreen id="mail" addr={["hs560", "hs561"]} band={cn(h.sec, backBand("r"))} side="r" back="parcels">
       <Copy labels={w.screens} step={w.mail} icon={<MailIcon />} more={<StarterLink lang={lang} slug="mail" />} />
-      <SceneStage fills caption={w.mail.caption}><EmptyPlace label={pictureAlt(w.mail.title)} /></SceneStage>
+      <SceneStage fills caption={w.mail.caption}><FilmScene film="mail" lang={lang === "ru" ? "ru" : "en"} words={w.mailFilm} heading={w.mail.title} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>
   )
 }

@@ -24,8 +24,6 @@
 .grows { zoom: var(--home-pic, 1); }
 .cap { margin: 1.25rem 0 0; text-align: center; font-size: 0.82rem; color: var(--tx); opacity: 0.85; }
 
-.empty { width: min(100%, 34rem); aspect-ratio: 1; margin: 0 auto; border-radius: 28px; border: 1px solid rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.05); }
-
 /* ───────── type ───────── */
 .copy { max-width: var(--home-copy, 32.5rem); }
 /* the headings take the page's Geologica, as on Projects: the H2/H3 primitives would bring this element's theme font (JetBrains Mono) */

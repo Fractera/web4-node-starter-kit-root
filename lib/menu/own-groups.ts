@@ -43,12 +43,12 @@ const words = (lang: string) => WORDS[lang] ?? WORDS.en
 const link = (slug: string, label: string, href: string, order: number): ShellGroup =>
   ({ slug, label, href, order, childrenAsDropdown: false, roles: "public", children: [] })
 
-/** The header: Start, Projects, Geochron, Design — all pages of this site. */
+/** The header: Launch, Building, Projects, Geochron, Design, Architecture, Starters and, last, the blog (Roma to the core, 2549, 2026-12-26: no more keys will come). All pages of this site. */
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   // «Start» only opened the home once more; it is «Launch» now and leads to its own page (Roma to the core, 2179, 2356).
-  return SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1))
+  return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), link("blog", w.blog, `/${lang}/blog`, SITES.length + 1)]
 }
 
 /** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site. */

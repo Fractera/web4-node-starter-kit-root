@@ -261,12 +261,176 @@
     },
     "mail": {
       "kicker": "Agent und deine Post",
-      "title": "KI-Assistent für E-Mails, der deine Aufgaben kennt",
+      "title": "KI-Assistent für E‑Mails, der deine Aufgaben kennt",
       "sub": "Man schreibt dir E-Mails, und du siehst fertige Aufgaben und Antworten in Telegram.",
       "how": "Der Agent schaut in dein gewöhnliches Gmail und merkt, wo du gebraucht wirst: antworten, bezahlen, eine Frist einhalten. Eine E-Mail mit einer Bitte macht er zur Aufgabe, für den Rest bereitet er eine Antwort vor und sendet sie nach deinem Ja. Dann wartet er selbst auf die Reaktion und findet sie auch im Spam. Und hat eine Website nur ein Formular, füllt es der Agent im Browser aus, und die Antwort landet in derselben Aufgabe.",
       "gain": "Dein Postfach ist keine zweite To-do-Liste mehr. Du musst dir nicht merken, wer bis wann antworten wollte: Morgens kommt eine kurze Zusammenfassung, und die Newsletter warten daneben.",
       "recipe": "Maria schreibt dir und möchte bis Samstag eine Napoleontorte mit Kirschen. Der Agent legt eine Aufgabe an, setzt die Frist und bereitet eine Antwort mit dem Preis vor. Auf dem Heimweg tippst du auf „Senden“. Am Abend kommt ihr Ja, und in der Aufgabe steht schon der nächste Schritt: Kirschen kaufen.",
       "caption": "Namen und E-Mails sind für dieses Beispiel erfunden."
+    },
+    "mailFilm": {
+      "bot": "Personal HQ",
+      "botSub": "bot",
+      "back": "Chats",
+      "hint": "Message",
+      "open": "Open",
+      "project": "💬 To Projects",
+      "unread": "1 unread",
+      "hello": "Good morning! I'm watching your mail and tasks.",
+      "ask": "The drawer squeaks, it needs fixing",
+      "folders": [
+        "Cake",
+        "Repair",
+        "Meeting"
+      ],
+      "letters": [
+        "Maria",
+        "To Peter",
+        "School"
+      ],
+      "mails": [
+        {
+          "name": "Personal",
+          "line": "Maria: “Could I have a Napoleon cake with cherries by Saturday?”",
+          "at": "10:48",
+          "read": "Read 26 Dec, 10:50"
+        },
+        {
+          "name": "School",
+          "line": "Parents' meeting on Thursday, 18:00",
+          "at": "14:31",
+          "read": "Read 26 Dec, 14:32"
+        }
+      ],
+      "matters": [
+        {
+          "emoji": "💼",
+          "path": "Orders › Napoleon cake",
+          "made": "Created 26.12.26 · steps 2",
+          "gist": "Maria's order for Saturday. Next step: buy cherries.",
+          "name": "Napoleon cake",
+          "at": "10:51",
+          "done": "You marked it 26 Dec, 10:52"
+        },
+        {
+          "emoji": "❤️",
+          "path": "Home › Drawer repair",
+          "made": "Created 26.12.26 · steps 3",
+          "gist": "The drawer squeaks. First step: send a request to Peter.",
+          "name": "Drawer repair",
+          "at": "12:11",
+          "done": "You marked it 26 Dec, 12:13"
+        },
+        {
+          "emoji": "❤️",
+          "path": "School › Meeting",
+          "made": "Created 26.12.26 · steps 1",
+          "gist": "Thursday, 18:00. I'll remind you an hour before.",
+          "name": "Parents' meeting",
+          "at": "14:33",
+          "done": "You marked it 26 Dec, 14:34"
+        }
+      ],
+      "app": {
+        "mail": "Mail",
+        "today": "Today",
+        "chat": "Chat",
+        "letters": "Letters",
+        "artifact": "Artifact",
+        "map": "Map",
+        "hint": "Press a button or write…",
+        "effort": "medium effort"
+      },
+      "cake": {
+        "title": "Maria wants a Napoleon cake",
+        "sub": "By Saturday. Looks like a new task.",
+        "facts": [
+          [
+            "Due",
+            "Saturday"
+          ],
+          [
+            "Topic",
+            "Orders"
+          ]
+        ],
+        "quote": "“Could I have a Napoleon cake with cherries by Saturday?”",
+        "key": "Create a task",
+        "more": [
+          "Just reply",
+          "Not needed"
+        ],
+        "chose": "You chose: Create a task",
+        "from": "from Maria's email",
+        "done": "Task “Napoleon cake”",
+        "doneSub": "The deadline, the person and the email are inside.",
+        "rows": [
+          [
+            "Contact",
+            "Maria"
+          ],
+          [
+            "Due",
+            "Saturday"
+          ],
+          [
+            "Emails",
+            "1"
+          ]
+        ],
+        "note": "Order from Maria: a Napoleon cake"
+      },
+      "fix": {
+        "here": "Repair",
+        "title": "Send to Peter?",
+        "sub": "The email leaves after your yes.",
+        "facts": [
+          [
+            "To",
+            "Peter"
+          ],
+          [
+            "Subject",
+            "Drawer repair"
+          ]
+        ],
+        "text": "Hello! A drawer in my chest squeaks and sticks. What would the repair cost?",
+        "key": "Send",
+        "more": [
+          "Edit",
+          "To whom and how"
+        ],
+        "chose": "You chose: Send",
+        "done": "Sent to Peter",
+        "doneSub": "I'm watching the inbox and spam and will tell you when he answers.",
+        "look": "View the email"
+      },
+      "meet": {
+        "name": "School",
+        "title": "Meeting on Thursday, 18:00",
+        "sub": "The school invites parents and asks them to be on time.",
+        "from": "School · today, 14:31",
+        "gmail": "Email from Gmail",
+        "todo": "WHAT TO DO",
+        "rows": [
+          [
+            "Reply",
+            "I'll draft it and send after your yes"
+          ],
+          [
+            "Add to plan",
+            "Thursday, 18:00"
+          ],
+          [
+            "Make it a task",
+            "Due by Thursday"
+          ],
+          [
+            "Not important",
+            "I'll remember that"
+          ]
+        ]
+      }
     },
     "browserFilm": {
       "alt": "Ein Laptop mit einem Video über einen Rover auf Rädern und ein Handy mit dem Projekt: Der Agent hat das Video gefunden, den Text ausgelesen und die Teileliste erstellt",

@@ -268,6 +268,170 @@
       "recipe": "Maria ti scrive e chiede una torta Napoleone con le ciliegie per sabato. L’agente apre un’attività, fissa la scadenza e prepara una risposta con il prezzo. Tu premi «Invia» tornando a casa. La sera arriva il suo sì, e nell’attività c’è già il passo successivo: comprare le ciliegie.",
       "caption": "I nomi e le e-mail sono inventati per questo esempio."
     },
+    "mailFilm": {
+      "bot": "Personal HQ",
+      "botSub": "bot",
+      "back": "Chats",
+      "hint": "Message",
+      "open": "Open",
+      "project": "💬 To Projects",
+      "unread": "1 unread",
+      "hello": "Good morning! I'm watching your mail and tasks.",
+      "ask": "The drawer squeaks, it needs fixing",
+      "folders": [
+        "Cake",
+        "Repair",
+        "Meeting"
+      ],
+      "letters": [
+        "Maria",
+        "To Peter",
+        "School"
+      ],
+      "mails": [
+        {
+          "name": "Personal",
+          "line": "Maria: “Could I have a Napoleon cake with cherries by Saturday?”",
+          "at": "10:48",
+          "read": "Read 26 Dec, 10:50"
+        },
+        {
+          "name": "School",
+          "line": "Parents' meeting on Thursday, 18:00",
+          "at": "14:31",
+          "read": "Read 26 Dec, 14:32"
+        }
+      ],
+      "matters": [
+        {
+          "emoji": "💼",
+          "path": "Orders › Napoleon cake",
+          "made": "Created 26.12.26 · steps 2",
+          "gist": "Maria's order for Saturday. Next step: buy cherries.",
+          "name": "Napoleon cake",
+          "at": "10:51",
+          "done": "You marked it 26 Dec, 10:52"
+        },
+        {
+          "emoji": "❤️",
+          "path": "Home › Drawer repair",
+          "made": "Created 26.12.26 · steps 3",
+          "gist": "The drawer squeaks. First step: send a request to Peter.",
+          "name": "Drawer repair",
+          "at": "12:11",
+          "done": "You marked it 26 Dec, 12:13"
+        },
+        {
+          "emoji": "❤️",
+          "path": "School › Meeting",
+          "made": "Created 26.12.26 · steps 1",
+          "gist": "Thursday, 18:00. I'll remind you an hour before.",
+          "name": "Parents' meeting",
+          "at": "14:33",
+          "done": "You marked it 26 Dec, 14:34"
+        }
+      ],
+      "app": {
+        "mail": "Mail",
+        "today": "Today",
+        "chat": "Chat",
+        "letters": "Letters",
+        "artifact": "Artifact",
+        "map": "Map",
+        "hint": "Press a button or write…",
+        "effort": "medium effort"
+      },
+      "cake": {
+        "title": "Maria wants a Napoleon cake",
+        "sub": "By Saturday. Looks like a new task.",
+        "facts": [
+          [
+            "Due",
+            "Saturday"
+          ],
+          [
+            "Topic",
+            "Orders"
+          ]
+        ],
+        "quote": "“Could I have a Napoleon cake with cherries by Saturday?”",
+        "key": "Create a task",
+        "more": [
+          "Just reply",
+          "Not needed"
+        ],
+        "chose": "You chose: Create a task",
+        "from": "from Maria's email",
+        "done": "Task “Napoleon cake”",
+        "doneSub": "The deadline, the person and the email are inside.",
+        "rows": [
+          [
+            "Contact",
+            "Maria"
+          ],
+          [
+            "Due",
+            "Saturday"
+          ],
+          [
+            "Emails",
+            "1"
+          ]
+        ],
+        "note": "Order from Maria: a Napoleon cake"
+      },
+      "fix": {
+        "here": "Repair",
+        "title": "Send to Peter?",
+        "sub": "The email leaves after your yes.",
+        "facts": [
+          [
+            "To",
+            "Peter"
+          ],
+          [
+            "Subject",
+            "Drawer repair"
+          ]
+        ],
+        "text": "Hello! A drawer in my chest squeaks and sticks. What would the repair cost?",
+        "key": "Send",
+        "more": [
+          "Edit",
+          "To whom and how"
+        ],
+        "chose": "You chose: Send",
+        "done": "Sent to Peter",
+        "doneSub": "I'm watching the inbox and spam and will tell you when he answers.",
+        "look": "View the email"
+      },
+      "meet": {
+        "name": "School",
+        "title": "Meeting on Thursday, 18:00",
+        "sub": "The school invites parents and asks them to be on time.",
+        "from": "School · today, 14:31",
+        "gmail": "Email from Gmail",
+        "todo": "WHAT TO DO",
+        "rows": [
+          [
+            "Reply",
+            "I'll draft it and send after your yes"
+          ],
+          [
+            "Add to plan",
+            "Thursday, 18:00"
+          ],
+          [
+            "Make it a task",
+            "Due by Thursday"
+          ],
+          [
+            "Not important",
+            "I'll remember that"
+          ]
+        ]
+      }
+    },
     "browserFilm": {
       "alt": "Un portatile con un video su un robot a ruote e un telefono con il progetto: l’agente ha trovato il video, estratto il testo e preparato la lista dei pezzi",
       "video": "Robot fuoristrada a quattro ruote fai da te",

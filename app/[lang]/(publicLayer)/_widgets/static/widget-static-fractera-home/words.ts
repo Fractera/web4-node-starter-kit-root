@@ -27,6 +27,8 @@ export type HomeWords = {
   proactive: StepWords
   /** the agent and the mail (Roma to the core, Telegram 2525), under the screen of the browser */
   mail: StepWords
+  /** what is written inside the film of that screen (Roma to the core, Telegram 2527, 2541): Russian and English */
+  mailFilm: MailFilmWords
   /** what is written inside the film of that screen (Roma to the core, Telegram 1495, 1519) */
   clientsFilm: ClientsFilmWords
   /** the agent in the browser (Roma, Telegram 1529), between the sales screen and «talk the way you like» */
@@ -74,6 +76,17 @@ export type ClientsFilmWords = {
 
 /** The words inside the film «the agent in the browser». `rule` — the card under the laptop: the agent holds the browser, the agent let it go; `parts` — a name,
  *  its maker and number, how many; `money` — how a sum is written, `decimal` — its decimal sign. Brands, numbers and prices are invented. */
+/** The chat, the letters, the matters and the screens of the Mini App in the film «matters and letters». */
+export type MailFilmWords = {
+  bot: string; botSub: string; back: string; hint: string; open: string; project: string; unread: string; hello: string; ask: string
+  folders: string[]; letters: string[]
+  mails: { name: string; line: string; at: string; read: string }[]
+  matters: { emoji: string; path: string; made: string; gist: string; name: string; at: string; done: string }[]
+  app: { mail: string; today: string; chat: string; letters: string; artifact: string; map: string; hint: string; effort: string }
+  cake: { title: string; sub: string; facts: Pair[]; quote: string; key: string; more: string[]; chose: string; from: string; done: string; doneSub: string; rows: Pair[]; note: string }
+  fix: { here: string; title: string; sub: string; facts: Pair[]; text: string; key: string; more: string[]; chose: string; done: string; doneSub: string; look: string }
+  meet: { name: string; title: string; sub: string; from: string; gmail: string; todo: string; rows: Pair[] }
+}
 export type BrowserFilmWords = {
   alt: string
   video: string; views: string; site: string; shop: string; tabV: string; tabS: string; group: string; drives: string; rule: Pair; stop: string
@@ -122,6 +135,7 @@ const EMPTY: HomeWords = {
   clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,
   mail: STEP,
+  mailFilm: {} as MailFilmWords,
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   market: STEP,
   marketFilm: { alt: "", shots: "en", hq: "", hqSub: "", hint: "", find: "", ask: "", today: "", tiles: [], talk: [], site: ["", ""], projects: ["", ""], found: "", own: "", shops: [], money: "{n}" },

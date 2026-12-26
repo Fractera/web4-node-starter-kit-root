@@ -94,8 +94,8 @@ function MegaItem({ lang, group }: { lang: string; group: ShellGroup }) {
   if (!group.childrenAsDropdown || group.children.length === 0) {
     return (
       <NavigationMenuItem>
-        <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-          <Link href={groupHref}>{cap(group.label)}</Link>
+        <NavigationMenuLink asChild className={`${navigationMenuTriggerStyle()} flex w-full min-w-0`}>
+          <Link href={groupHref} title={cap(group.label)}><span className="block max-w-full truncate">{cap(group.label)}</span></Link>
         </NavigationMenuLink>
       </NavigationMenuItem>
     )
@@ -138,7 +138,7 @@ function MegaDropdown({ group, groupHref, childHref }: { group: ShellGroup; grou
   const count = group.children.length + (group.catalog ? 0 : 1)
   return (
     <NavigationMenuItem>
-      <NavigationMenuTrigger ref={trigger} className="h-8 px-3">{cap(group.label)}</NavigationMenuTrigger>
+      <NavigationMenuTrigger ref={trigger} className="h-8 w-full min-w-0 px-3"><span className="truncate">{cap(group.label)}</span></NavigationMenuTrigger>
       <NavigationMenuContent
         ref={content}
         forceMount
@@ -167,12 +167,13 @@ export function DesktopNav({ lang, groups, meUrl }: { lang: string; groups: Shel
   return (
     <>
       <span className="hidden min-[780px]:block h-5 w-px bg-border" aria-hidden />
-      {/* Кнопки не помещаются — полоса прокручивается по горизонтали, полоса прокрутки самая тонкая (`scrollbar-width: thin`). */}
+      {/* Кнопки не помещаются — слова в них укорачиваются с «…», отступы те же, прокрутки нет (Рома, 2549, 2026-12-26; до этого была прокрутка, 507). Колонки `minmax(0, max-content)`:
+          место делится поровну, пока слово не поместится целиком, поэтому первыми укорачиваются самые длинные, а короткие остаются целыми. */}
       <NavigationMenu
         viewport={false}
-        className="hidden min-[780px]:flex min-w-0 max-w-none flex-1 justify-start overflow-x-auto overflow-y-hidden pb-0.5 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+        className="hidden min-[780px]:flex min-w-0 max-w-none flex-1 justify-start [&>div]:w-full [&>div]:min-w-0"
       >
-        <NavigationMenuList className="w-max flex-none flex-nowrap justify-start gap-1">
+        <NavigationMenuList className="grid w-full grid-flow-col auto-cols-[minmax(0,max-content)] justify-start gap-1">
           {visible.map((g) => (
             <MegaItem key={g.slug} lang={lang} group={g} />
           ))}

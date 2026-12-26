@@ -122,7 +122,7 @@ export function Launch({ lang }: { lang: string }) {
         <div data-block="lc081" className={inner}>
           <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>
           <p data-block="lc083" className={home.goldLine}>{w.compare.gold}</p>
-          <div data-block="lc084" className={s.compare} role="table" aria-label={w.compare.title}>
+          <div data-block="lc084" className={s.striped} role="table" aria-label={w.compare.title}>
             <div data-block="lc085" role="row" className={s.compareTop}>{w.compare.head.map((h) => <span data-block="lc086" role="columnheader" key={h}>{h}</span>)}</div>
             {w.compare.rows.map((r) => <div data-block="lc087" role="row" key={r[0]}>{r.map((c, i) => <span data-block="lc088" role={i ? "cell" : "rowheader"} data-name={w.compare.head[i]} key={w.compare.head[i]}>{c}</span>)}</div>)}
           </div>

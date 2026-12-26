@@ -88,11 +88,15 @@
 .money > span:first-child { justify-items: start; font-size: 1.0625rem; font-weight: 700; color: #fff; }
 .box:checked ~ .table .money .on { display: block; }
 
-/* the comparison */
-.compare > div { display: grid; grid-template-columns: 0.9fr 1fr 1.15fr 0.95fr 1.1fr 1.25fr; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.compare > div > span { padding: 1rem 0.75rem 1rem 0; font-size: 1rem; line-height: 1.45; color: #dcd8f3; }
-.compare > div > span:first-child { font-weight: 680; color: #fff; }
-.compare .compareTop > span { font-size: 0.9375rem; font-weight: 600; color: #ffd9a4; }
+/* the comparison: its rows go in turn, dark blue and grey blue (Roma to the core, Telegram 2456: «таблица тяжело читается») */
+.striped { overflow: hidden; margin-top: 1.5rem; border-radius: 16px; }
+.striped > div { display: grid; grid-template-columns: 0.95fr 1fr 1.15fr 0.95fr 1.1fr 1.25fr; align-items: center; background: #121a4a; }
+.striped > div:nth-child(odd) { background: #2c3764; }
+.striped > div > span { padding: 1.1rem 0.75rem 1.1rem 0; font-size: 1rem; line-height: 1.45; color: #eceafb; }
+.striped > div > span:first-child { padding-left: 1.25rem; }
+.striped > div > span:first-child { font-weight: 680; color: #fff; }
+.striped > div.compareTop:first-child { background: #0a0f30; }
+.striped .compareTop > span { font-size: 0.9375rem; font-weight: 600; color: #ffd9a4; }
 
 @media (max-width: 68rem) {
   .halves, .boxes { grid-template-columns: minmax(0, 1fr); }
@@ -117,11 +121,11 @@
   .plan dl > .gift { margin: 0.25rem -1.1rem -1rem; padding: 0.75rem 1.1rem 0.9rem; border-top: 0; background: #33363f; }
   .plan dt { color: #cfcaf0; }
   .plan dd { margin: 0; text-align: right; font-weight: 600; color: #fff; }
-  .compare .compareTop { display: none; }
-  .compare > div { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 0; }
-  .compare > div > span { padding: 0.2rem 0; }
-  .compare > div > span:first-child { font-size: 1.25rem; }
-  .compare > div > span:not(:first-child)::before { content: attr(data-name) ": "; color: #ffd9a4; }
+  .striped .compareTop { display: none; }
+  .striped > div { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.1rem; }
+  .striped > div > span, .striped > div > span:first-child { padding: 0.2rem 0; }
+  .striped > div > span:first-child { font-size: 1.25rem; }
+  .striped > div > span:not(:first-child)::before { content: attr(data-name) ": "; color: #ffd9a4; }
 }
 @media (max-width: 40rem) { .expand, .scan, .code { display: none; } .codes, .desks { display: grid; grid-template-columns: minmax(0, 1fr); } .codes > div { justify-items: stretch; } }
 @media (max-width: 44rem) { .steps { gap: 2.25rem; } .steps li { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }

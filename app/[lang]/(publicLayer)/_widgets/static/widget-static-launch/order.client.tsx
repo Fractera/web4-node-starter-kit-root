@@ -12,7 +12,7 @@ import s from "./launch.module.css"
 
 export type OrderKind = "year" | "month" | "together" | "team"
 type Kind = { name: string; line: string; per?: string; steps: string[][] }
-type Words = { kinds: Record<OrderKind, Kind>; gb: string; backup: string; open: string }
+type Words = { kinds: Record<OrderKind, Kind>; gb: string; backup: string; open: string; law: string[][] }
 type Order = { kind: OrderKind; ram?: number; backup: boolean }
 
 const Open = createContext<(kind: OrderKind, ram?: number) => void>(() => {})
@@ -44,6 +44,7 @@ export function OrderWindow({ lang, words, ui, children }: { lang: string; words
             </li>
           ))}
         </ol>
+        <p data-block="lc202" className={s.termsLaw}>{words.law.map(([name, slug]) => <a data-block="lc203" key={slug} href={`/${lang}/${slug}`} target="_blank" rel="noopener">{name}</a>)}</p>
       </AppDialog>
     </Open.Provider>
   )

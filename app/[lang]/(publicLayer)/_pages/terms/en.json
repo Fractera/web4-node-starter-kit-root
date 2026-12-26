@@ -1,23 +1,88 @@
 {
   "title": "Terms of Service",
-  "description": "The rules for using this site and its services.",
-  "keywords": "terms of service, terms and conditions",
+  "description": "Who sells, what you buy, how payment works and when your server is ready.",
+  "keywords": "terms of service, payment terms, ready server, AI agent installation",
   "body": [
     {
-      "kind": "section-head",
-      "id": "terms-h1",
-      "title": "What belongs here",
-      "bid": "xwas3"
+      "kind": "text-lead",
+      "text": "In plain words: what we promise and what we expect from you. These terms apply from December 26, 2026.",
+      "bid": "bhwuh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who sells",
+      "bid": "orey1"
     },
     {
       "kind": "text-p",
-      "text": "Replace this placeholder with your own text. Until you do the page still works: it is fully static and indexable, and search engines receive its title, description and structured data exactly as they do for an article. Back to [%SITE%](/en).",
-      "bid": "pheqr"
+      "text": "The seller is Fractera, 1111B S Governors Ave STE 45122, Dover, DE 19904, USA. Our mail and Telegram are on the page [Contacts](/en/contacts).",
+      "bid": "yariy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What you buy",
+      "bid": "nkfm1"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The Fractera software itself is free; its code is open on [GitHub](https://github.com/Fractera/web4-node-starter-kit) under the MIT licence.",
+        "**Installing it together**: an hour with a helper on your computer, paid once.",
+        "**A ready server**: rent, installation and setup for a year. You pay for your Claude plan yourself.",
+        "**All inclusive**: a server with artificial intelligence, paid every month.",
+        "**Enterprise**: a review of your task, a plan and a price."
+      ],
+      "bid": "gm8d4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Prices and payment",
+      "bid": "rvydg"
     },
     {
       "kind": "text-p",
-      "text": "Terms of service set out what you promise your visitors and what you expect from them.",
-      "bid": "dpago"
+      "text": "The prices are on the page [Launch](/en/launch#prices), all in US dollars. The payment comes in two parts: $10 first, then we send you the instructions, and you pay the rest when everything is prepared. Stripe takes the card, and its number never reaches us. A ready server is paid for a year and does not renew by itself. All inclusive is paid every month until you cancel.",
+      "bid": "nrei4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "When it is ready",
+      "bid": "i6aqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "We install and set up the server within 1–3 hours after the second payment, on a working day, starting at 8 am London time. If the payment came at night, we start in the morning. The hour with a helper takes place at the time you chose in the calendar.",
+      "bid": "rf2r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What we need from you",
+      "bid": "ew3ck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Prepare everything in the instructions and use the server lawfully. Claude, Telegram, the domain registrar and the data centre have rules of their own, which you accept separately.",
+      "bid": "eurkh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "If something goes wrong",
+      "bid": "bnh69"
+    },
+    {
+      "kind": "text-p",
+      "text": "We are a small team at the very start, so write to us at once and we will sort it out personally. An AI agent can make mistakes: check important decisions yourself. How to get your money back is on the page [Refunds and cancellation](/en/refunds).",
+      "bid": "abwj9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Language and changes",
+      "bid": "ntb9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "If the translations differ, the English text applies. When the terms change, what you have already paid for stays under the earlier ones. The rights the law of your country gives you remain yours.",
+      "bid": "sngx2"
     }
   ]
 }

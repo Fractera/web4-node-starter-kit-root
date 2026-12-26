@@ -1,23 +1,88 @@
 {
-  "title": "Conditions d'utilisation",
-  "description": "Les règles d'utilisation de ce site et de ses services.",
-  "keywords": "terms of service, terms and conditions",
+  "title": "Conditions d’utilisation",
+  "description": "Qui vend, ce que vous achetez, comment payer et quand le serveur est prêt.",
+  "keywords": "conditions d’utilisation, conditions de paiement, serveur prêt, installer un agent IA",
   "body": [
     {
-      "kind": "section-head",
-      "id": "terms-h1",
-      "title": "Ce qui a sa place ici",
-      "bid": "xwas3"
+      "kind": "text-lead",
+      "text": "En mots simples : ce que nous promettons et ce que nous attendons de vous. Ces conditions s’appliquent depuis le 26 décembre 2026.",
+      "bid": "bhwuh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Qui vend",
+      "bid": "orey1"
     },
     {
       "kind": "text-p",
-      "text": "Remplacez ce texte provisoire par le vôtre. D'ici là, la page fonctionne quand même : elle est entièrement statique et indexable, et les moteurs de recherche reçoivent son titre, sa description et ses données structurées exactement comme pour un article. Retour à [%SITE%](/fr).",
-      "bid": "pheqr"
+      "text": "Le vendeur est Fractera, 1111B S Governors Ave STE 45122, Dover, DE 19904, USA. L’e-mail et Telegram figurent sur la page [Contact](/fr/contacts).",
+      "bid": "yariy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce que vous achetez",
+      "bid": "nkfm1"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Le logiciel Fractera est gratuit, son code est ouvert sur [GitHub](https://github.com/Fractera/web4-node-starter-kit) sous licence MIT.",
+        "**Installer ensemble** : une heure avec un assistant sur votre ordinateur, payée une fois.",
+        "**Serveur prêt** : location, installation et réglages pour un an. Vous payez vous-même votre abonnement Claude.",
+        "**Tout compris** : un serveur avec l’intelligence artificielle, payé chaque mois.",
+        "**Enterprise** : l’étude de votre besoin, un plan et un prix."
+      ],
+      "bid": "gm8d4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Prix et paiement",
+      "bid": "rvydg"
     },
     {
       "kind": "text-p",
-      "text": "Les conditions d'utilisation fixent ce que vous promettez à vos visiteurs et ce que vous attendez d'eux.",
-      "bid": "dpago"
+      "text": "Les prix sont sur la page [Lancement](/fr/launch#prices), tous en dollars américains. Le paiement se fait en deux fois : d’abord 10 $, puis nous envoyons les instructions, et vous payez le reste quand tout est préparé. Stripe encaisse la carte, son numéro ne nous parvient pas. Le serveur prêt se paie pour un an et ne se renouvelle pas tout seul. « Tout compris » se paie chaque mois jusqu’à votre résiliation.",
+      "bid": "nrei4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quand tout sera prêt",
+      "bid": "i6aqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "Nous installons et réglons le serveur en 1 à 3 heures après le second paiement, un jour ouvré, à partir de 8 h, heure de Londres. Si le paiement arrive la nuit, nous commençons le matin. L’heure avec un assistant a lieu au moment choisi dans le calendrier.",
+      "bid": "rf2r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ce qu’il nous faut de vous",
+      "bid": "ew3ck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Préparez tout selon les instructions et utilisez le serveur dans le respect de la loi. Claude, Telegram, le registraire du domaine et le centre de données ont leurs propres règles, que vous acceptez séparément.",
+      "bid": "eurkh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Si quelque chose se passe mal",
+      "bid": "bnh69"
+    },
+    {
+      "kind": "text-p",
+      "text": "Nous sommes une petite équipe qui débute, alors écrivez-nous tout de suite et nous réglerons cela personnellement. Un agent IA peut se tromper : vérifiez vous-même les décisions importantes. La page [Remboursement et annulation](/fr/refunds) explique comment récupérer votre argent.",
+      "bid": "abwj9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Langue et modifications",
+      "bid": "ntb9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Si les traductions diffèrent, le texte anglais fait foi. Quand les conditions changent, ce qui est déjà payé reste soumis aux précédentes. Les droits que vous donne la loi de votre pays restent les vôtres.",
+      "bid": "sngx2"
     }
   ]
 }

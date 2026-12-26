@@ -1,23 +1,88 @@
 {
-  "title": "Termini di servizio",
-  "description": "Le regole per usare questo sito e i suoi servizi.",
-  "keywords": "terms of service, terms and conditions",
+  "title": "Condizioni d’uso",
+  "description": "Chi vende, che cosa compri, come si paga e quando il server è pronto.",
+  "keywords": "condizioni d’uso, condizioni di pagamento, server pronto, installare un agente IA",
   "body": [
     {
-      "kind": "section-head",
-      "id": "terms-h1",
-      "title": "Cosa va qui",
-      "bid": "xwas3"
+      "kind": "text-lead",
+      "text": "In parole semplici: che cosa promettiamo e che cosa ci aspettiamo da te. Le condizioni valgono dal 26 dicembre 2026.",
+      "bid": "bhwuh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Chi vende",
+      "bid": "orey1"
     },
     {
       "kind": "text-p",
-      "text": "Sostituisci questo segnaposto con il tuo testo. Finché non lo fai la pagina funziona comunque: è completamente statica e indicizzabile, e i motori di ricerca ricevono titolo, descrizione e dati strutturati esattamente come per un articolo. Torna a [%SITE%](/it).",
-      "bid": "pheqr"
+      "text": "Il venditore è Fractera, 1111B S Governors Ave STE 45122, Dover, DE 19904, USA. E-mail e Telegram sono nella pagina [Contatti](/it/contacts).",
+      "bid": "yariy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa compri",
+      "bid": "nkfm1"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Il programma Fractera è gratuito e il suo codice è aperto su [GitHub](https://github.com/Fractera/web4-node-starter-kit) con licenza MIT.",
+        "**Installiamo insieme**: un’ora con un aiuto sul tuo computer, pagata una volta.",
+        "**Server pronto**: noleggio, installazione e impostazioni per un anno. L’abbonamento a Claude lo paghi tu.",
+        "**Tutto incluso**: un server con l’intelligenza artificiale, pagato ogni mese.",
+        "**Enterprise**: esame del tuo caso, piano e prezzo."
+      ],
+      "bid": "gm8d4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Prezzi e pagamento",
+      "bid": "rvydg"
     },
     {
       "kind": "text-p",
-      "text": "I termini di servizio stabiliscono cosa prometti ai tuoi visitatori e cosa ti aspetti da loro.",
-      "bid": "dpago"
+      "text": "I prezzi sono nella pagina [Avvio](/it/launch#prices), tutti in dollari statunitensi. Il pagamento è in due parti: prima 10 $, poi ti mandiamo le istruzioni, e paghi il resto quando tutto è preparato. La carta la incassa Stripe e il suo numero non arriva a noi. Il server pronto si paga per un anno e non si rinnova da solo. «Tutto incluso» si paga ogni mese finché non disdici.",
+      "bid": "nrei4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Quando sarà pronto",
+      "bid": "i6aqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "Installiamo e impostiamo il server in 1–3 ore dopo il secondo pagamento, in un giorno lavorativo, dalle 8 del mattino, ora di Londra. Se il pagamento arriva di notte, iniziamo la mattina. L’ora con l’aiuto si svolge all’orario che hai scelto nel calendario.",
+      "bid": "rf2r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Che cosa serve da te",
+      "bid": "ew3ck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Prepara tutto secondo le istruzioni e usa il server nel rispetto della legge. Claude, Telegram, il registrar del dominio e il data center hanno regole proprie, che accetti a parte.",
+      "bid": "eurkh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Se qualcosa va storto",
+      "bid": "bnh69"
+    },
+    {
+      "kind": "text-p",
+      "text": "Siamo un piccolo team all’inizio del cammino, quindi scrivici subito e risolviamo di persona. Un agente IA può sbagliare: verifica tu le decisioni importanti. Come riavere i soldi è spiegato nella pagina [Rimborsi e annullamento](/it/refunds).",
+      "bid": "abwj9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Lingua e modifiche",
+      "bid": "ntb9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Se le traduzioni differiscono, vale il testo inglese. Quando le condizioni cambiano, per ciò che è già pagato valgono le precedenti. I diritti che ti dà la legge del tuo paese restano tuoi.",
+      "bid": "sngx2"
     }
   ]
 }

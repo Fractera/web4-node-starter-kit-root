@@ -1,23 +1,88 @@
 {
-  "title": "Hizmet Şartları",
-  "description": "Bu siteyi ve hizmetlerini kullanma kuralları.",
-  "keywords": "terms of service, terms and conditions",
+  "title": "Kullanım koşulları",
+  "description": "Kim satıyor, ne alıyorsunuz, ödeme nasıl yapılıyor ve sunucu ne zaman hazır.",
+  "keywords": "kullanım koşulları, ödeme koşulları, hazır sunucu, yapay zekâ ajanı kurulumu",
   "body": [
     {
-      "kind": "section-head",
-      "id": "terms-h1",
-      "title": "Buraya ne gelir",
-      "bid": "xwas3"
+      "kind": "text-lead",
+      "text": "Sade sözlerle: ne söz veriyoruz, sizden ne bekliyoruz. Bu koşullar 26 Aralık 2026’dan itibaren geçerlidir.",
+      "bid": "bhwuh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Kim satıyor",
+      "bid": "orey1"
     },
     {
       "kind": "text-p",
-      "text": "Bu yer tutucuyu kendi metninizle değiştirin. Bunu yapana kadar sayfa yine de çalışır: tamamen statiktir ve dizine eklenebilir; arama motorları başlığını, açıklamasını ve yapılandırılmış verisini tıpkı bir makalede olduğu gibi alır. [%SITE%](/tr) sayfasına dön.",
-      "bid": "pheqr"
+      "text": "Satıcı: Fractera, 1111B S Governors Ave STE 45122, Dover, DE 19904, USA. E-posta ve Telegram [İletişim](/tr/contacts) sayfasındadır.",
+      "bid": "yariy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne alıyorsunuz",
+      "bid": "nkfm1"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Fractera yazılımının kendisi ücretsizdir; kodu [GitHub](https://github.com/Fractera/web4-node-starter-kit) üzerinde MIT lisansıyla açıktır.",
+        "**Birlikte kuralım**: bilgisayarınızda bir yardımcıyla bir saat, tek ödeme.",
+        "**Hazır sunucu**: bir yıllık kira, kurulum ve ayarlar. Claude aboneliğinizi kendiniz ödersiniz.",
+        "**Her şey dahil**: yapay zekâlı bir sunucu, her ay ödenir.",
+        "**Enterprise**: işinizin incelenmesi, plan ve fiyat."
+      ],
+      "bid": "gm8d4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Fiyatlar ve ödeme",
+      "bid": "rvydg"
     },
     {
       "kind": "text-p",
-      "text": "Hizmet şartları, ziyaretçilerinize ne vaat ettiğinizi ve onlardan ne beklediğinizi belirler.",
-      "bid": "dpago"
+      "text": "Fiyatlar [Kurulum](/tr/launch#prices) sayfasındadır, hepsi ABD dolarıdır. Ödeme iki parçadır: önce 10 $, ardından yönergeyi göndeririz; her şey hazır olunca kalanı ödersiniz. Kartı Stripe tahsil eder, kart numarası bize ulaşmaz. Hazır sunucu bir yıl için ödenir ve kendiliğinden yenilenmez. «Her şey dahil», siz iptal edene kadar her ay ödenir.",
+      "bid": "nrei4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Ne zaman hazır olur",
+      "bid": "i6aqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "Sunucuyu ikinci ödemeden sonra 1–3 saat içinde kurar ve ayarlarız; iş günü, Londra saatiyle sabah 8’den itibaren. Ödeme gece gelirse sabah başlarız. Yardımcıyla geçen saat, takvimde seçtiğiniz zamanda yapılır.",
+      "bid": "rf2r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sizden ne gerekiyor",
+      "bid": "ew3ck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Her şeyi yönergeye göre hazırlayın ve sunucuyu yasalara uygun kullanın. Claude, Telegram, alan adı kayıt firması ve veri merkezinin kendi kuralları vardır; onları ayrıca kabul edersiniz.",
+      "bid": "eurkh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Bir şey ters giderse",
+      "bid": "bnh69"
+    },
+    {
+      "kind": "text-p",
+      "text": "Yolun başında küçük bir ekibiz; hemen yazın, bizzat çözelim. Yapay zekâ ajanı yanılabilir: önemli kararları kendiniz kontrol edin. Paranızı nasıl geri alacağınız [İade ve iptal](/tr/refunds) sayfasında yazar.",
+      "bid": "abwj9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Dil ve değişiklikler",
+      "bid": "ntb9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Çeviriler farklıysa İngilizce metin geçerlidir. Koşullar değişince, önceden ödenmiş olanlar için eskileri geçerli kalır. Ülkenizin yasalarının size verdiği haklar sizindir.",
+      "bid": "sngx2"
     }
   ]
 }

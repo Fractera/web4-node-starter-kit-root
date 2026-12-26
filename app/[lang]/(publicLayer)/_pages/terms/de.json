@@ -1,23 +1,88 @@
 {
   "title": "Nutzungsbedingungen",
-  "description": "Die Regeln für die Nutzung dieser Website und ihrer Dienste.",
-  "keywords": "terms of service, terms and conditions",
+  "description": "Wer verkauft, was du kaufst, wie du zahlst und wann der Server fertig ist.",
+  "keywords": "Nutzungsbedingungen, Zahlungsbedingungen, fertiger Server, KI-Agent installieren",
   "body": [
     {
-      "kind": "section-head",
-      "id": "terms-h1",
-      "title": "Was hierher gehört",
-      "bid": "xwas3"
+      "kind": "text-lead",
+      "text": "In einfachen Worten: was wir versprechen und was wir von dir erwarten. Die Bedingungen gelten ab dem 26. Dezember 2026.",
+      "bid": "bhwuh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Wer verkauft",
+      "bid": "orey1"
     },
     {
       "kind": "text-p",
-      "text": "Ersetze diesen Platzhalter durch deinen eigenen Text. Bis dahin funktioniert die Seite trotzdem: Sie ist vollständig statisch und indexierbar, und Suchmaschinen erhalten Titel, Beschreibung und strukturierte Daten genau wie bei einem Artikel. Zurück zu [%SITE%](/de).",
-      "bid": "pheqr"
+      "text": "Verkäufer ist Fractera, 1111B S Governors Ave STE 45122, Dover, DE 19904, USA. E-Mail und Telegram stehen auf der Seite [Kontakt](/de/contacts).",
+      "bid": "yariy"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was du kaufst",
+      "bid": "nkfm1"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Die Software Fractera selbst ist kostenlos, ihr Code liegt offen auf [GitHub](https://github.com/Fractera/web4-node-starter-kit) unter der MIT-Lizenz.",
+        "**Gemeinsam installieren**: eine Stunde mit einem Helfer an deinem Computer, einmal bezahlt.",
+        "**Fertiger Server**: Miete, Installation und Einrichtung für ein Jahr. Dein Claude-Abo bezahlst du selbst.",
+        "**Alles inklusive**: ein Server mit künstlicher Intelligenz, monatlich bezahlt.",
+        "**Enterprise**: Prüfung deiner Aufgabe, Plan und Preis."
+      ],
+      "bid": "gm8d4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Preise und Zahlung",
+      "bid": "rvydg"
     },
     {
       "kind": "text-p",
-      "text": "Die Nutzungsbedingungen legen fest, was du deinen Besuchern versprichst und was du von ihnen erwartest.",
-      "bid": "dpago"
+      "text": "Die Preise stehen auf der Seite [Start](/de/launch#prices), alle in US-Dollar. Die Zahlung hat zwei Teile: zuerst 10 $, danach schicken wir die Anleitung, und den Rest zahlst du, wenn alles vorbereitet ist. Die Karte nimmt Stripe entgegen, die Kartennummer erreicht uns nicht. Ein fertiger Server wird für ein Jahr bezahlt und verlängert sich nicht von selbst. «Alles inklusive» wird jeden Monat bezahlt, bis du kündigst.",
+      "bid": "nrei4"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Wann alles fertig ist",
+      "bid": "i6aqi"
+    },
+    {
+      "kind": "text-p",
+      "text": "Wir installieren und richten den Server in 1–3 Stunden nach der zweiten Zahlung ein, an einem Werktag ab 8 Uhr Londoner Zeit. Kam die Zahlung nachts, fangen wir am Morgen an. Die Stunde mit dem Helfer findet zu der Zeit statt, die du im Kalender gewählt hast.",
+      "bid": "rf2r5"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Was wir von dir brauchen",
+      "bid": "ew3ck"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bereite alles nach der Anleitung vor und nutze den Server im Rahmen der Gesetze. Claude, Telegram, der Domain-Registrar und das Rechenzentrum haben eigene Regeln, denen du gesondert zustimmst.",
+      "bid": "eurkh"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Wenn etwas schiefgeht",
+      "bid": "bnh69"
+    },
+    {
+      "kind": "text-p",
+      "text": "Wir sind ein kleines Team ganz am Anfang, also schreib uns sofort, wir klären es persönlich. Ein KI-Agent kann sich irren: Prüfe wichtige Entscheidungen selbst. Wie du dein Geld zurückbekommst, steht auf der Seite [Rückerstattung und Stornierung](/de/refunds).",
+      "bid": "abwj9"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Sprache und Änderungen",
+      "bid": "ntb9g"
+    },
+    {
+      "kind": "text-p",
+      "text": "Weichen Übersetzungen voneinander ab, gilt der englische Text. Ändern sich die Bedingungen, gelten für bereits Bezahltes die früheren. Die Rechte, die dir das Gesetz deines Landes gibt, bleiben bestehen.",
+      "bid": "sngx2"
     }
   ]
 }

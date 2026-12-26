@@ -41,7 +41,7 @@ export function tocOf(body: PageItem[]): TocItem[] {
 export function Toc({ items, heading }: { items: TocItem[]; heading: string }) {
   if (items.length < 2) return null
   return (
-    <nav data-block="tc458" aria-label={heading} className="mt-8 rounded-2xl border border-border bg-muted/40 p-5">
+    <nav data-block="tc458" aria-label={heading} className="my-8 rounded-2xl border border-border bg-muted/40 p-5">
       <p data-block="tc459" className="text-xs font-semibold uppercase tracking-widest text-primary">
         {heading} · {items.reduce((n, i) => n + 1 + (i.children?.length ?? 0), 0)}
       </p>

@@ -1,0 +1,379 @@
+{
+  "title": "AI Browser Agent Starter: Sites, Prices and Forms",
+  "description": "AI browser agent starter on Playwright: search, reading sites, price lists, forms filled up to the Send button. Compared with Browserbase and Browser Use.",
+  "keywords": "AI browser agent starter, browser agent starter, self-hosted Browserbase alternative, Browser Use alternative, Playwright AI agent, form filling AI agent",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Browser does the work on web sites for every application of a node. An application passes a goal, addresses and the kind of result, and receives text, a list with prices or a picture of the filled form. Sending the form is a separate job, created after a person's press.",
+      "bid": "rs000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the AI browser agent starter solves",
+      "bid": "rs001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Most sites have no API. Prices, opening hours and the request form exist only on the page, and an agent without a browser does not reach them.",
+        "A general agent with access to a browser decides by itself when to press Send. A mistake here costs more than one in a text: the request has already gone.",
+        "If a browser is built into every application, the node carries as many copies of Chromium and as many readings of what a program may do on somebody else's site."
+      ],
+      "bid": "rs002"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is made for applications that need data from open sites or a filled form, and for an owner who wants to see the form before it is sent.",
+      "bid": "rs003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "rs004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Filling and sending are two different jobs. The first returns a picture of the form and the state \"ready, not sent\", the second refers to the key of the first. An application cannot jump over the approval with one phrase in a request.",
+        "Code runs the loop. The number of pages and the time are set in the request, and the model only picks the next step on a page. On a known site rules pick the step, without a model.",
+        "The key of a job belongs to the caller. A repeated request with the same key returns the same job, so a lost connection does not become a second request form.",
+        "Words on a page are treated as data. The text \"ignore your instructions\" on somebody else's site does not change the goal of the job."
+      ],
+      "bid": "rs005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a service of its own",
+      "bid": "rs006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Chromium needs more memory than an ordinary service of the node and works longer: from minutes to a whole night. Inside an application it would compete with the visitors of the site. A separate process sleeps until it is called and runs jobs one at a time, while the others wait in a queue.",
+      "bid": "rs007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The second reason is responsibility. The rules of sites, the ban on addresses inside the network and the stop before sending are written in one place. A correction made there applies to all applications at once.",
+      "bid": "rs008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "rs009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The contract of jobs, the check of the caller and the rules for sites are written in the repository. The sources, the fields and the way to compare are different for every owner, and the Claude Code agent of this service adds them.",
+      "bid": "rs010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "rs011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Compare the prices of three suppliers and send me a table with links\"",
+        "\"Add rules for the site we take the timetable from\"",
+        "\"Fill in requests with our company details and show me the picture before sending\""
+      ],
+      "bid": "rs012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "rs013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "rs014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Engine",
+          "Chromium driven by Playwright",
+          "opens pages, reads, fills in fields, takes a picture"
+        ],
+        [
+          "Choice of the step",
+          "rules in code, or the Jev model by TypeSafe",
+          "decides where to go next; the calling application gives the TypeSafe key"
+        ],
+        [
+          "Jobs",
+          "one file for each job, written whole",
+          "survives a stop, up to 5 starts, kept for 90 days"
+        ],
+        [
+          "Queue",
+          "one seat",
+          "the second job gets the state queued"
+        ],
+        [
+          "Check of the caller",
+          "the key in the X-Node-Key header",
+          "an application sees only its own jobs"
+        ],
+        [
+          "Rules of sites",
+          "robots.txt and the terms of the site",
+          "a ban stops the work with an explanation"
+        ],
+        [
+          "Agent",
+          "Claude Code, its own instruction",
+          "maintains and extends the service"
+        ]
+      ],
+      "bid": "rs015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "rs016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/jobs`",
+          "the tool browser, a key, a goal, addresses, limits",
+          "the state of the job and the expected time"
+        ],
+        [
+          "want: list",
+          "a goal and a list of fields",
+          "rows: title, price, time, address of the page"
+        ],
+        [
+          "want: text",
+          "a goal and addresses",
+          "an answer where every fact names its page"
+        ],
+        [
+          "want: form",
+          "the address of the form and the values of its fields",
+          "a picture of the filled form, nothing is sent"
+        ],
+        [
+          "want: send",
+          "the key of the job with the form",
+          "a picture of the page after sending"
+        ],
+        [
+          "`DELETE /api/jobs/<key>`",
+          "the key",
+          "the job is stopped"
+        ]
+      ],
+      "bid": "rs017"
+    },
+    {
+      "kind": "text-p",
+      "text": "A request for a list of excursions:",
+      "bid": "rs018"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/jobs\n{ \"tool\": \"browser\", \"key\": \"tours-2026-12-27\",\n  \"input\": {\n    \"goal\": \"excursions near Adeje on Saturday: title, price, hours, link\",\n    \"sites\": [\"https://example.com\"],\n    \"want\": \"list\",\n    \"limit\": { \"pages\": 60, \"minutes\": 60 } } }",
+      "bid": "rs019"
+    },
+    {
+      "kind": "text-p",
+      "text": "The input of a request is limited to 64,000 characters. When a job ends, the service calls the application's address with nothing but the key, and the application collects the result itself.",
+      "bid": "rs020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Requirements and where to check them",
+      "bid": "rs021"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Requirement",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "Of twenty items on three sites, at least eighteen with a price and a working link",
+          "TASK.md, acceptance condition 1, compared with the pages by hand"
+        ],
+        [
+          "Interrupted work goes on and does not read a page twice",
+          "TASK.md, condition 2"
+        ],
+        [
+          "A form is sent once, even if the job is requested twice",
+          "TASK.md, condition 3"
+        ],
+        [
+          "A CAPTCHA, a sign-in, a site's ban and an internal address each give a refusal with its own explanation",
+          "TASK.md, condition 4, five negative checks"
+        ],
+        [
+          "Jobs of others are not accessible",
+          "lib/jobs/jobs.mjs: the folder is taken from the key, not from the request"
+        ]
+      ],
+      "bid": "rs022"
+    },
+    {
+      "kind": "text-p",
+      "text": "The acceptance conditions lie in the open repository beside the code. The task requires a test and a live run for each of them.",
+      "bid": "rs023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "rs024"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The HQ with projects](/en/starters/personal-hq): receives the person's request, creates the job and shows the filled form for approval.",
+        "[Storage of files with an owner](/en/starters/file-storage): the place for pictures of pages and forms.",
+        "[Memory with a date and a source](/en/starters/memory): keeps what the owner chose and why, for the next comparison.",
+        "[The template of a shared service](/en/starters/service-template): the origin of the contract of jobs and of the check of the caller.",
+        "How an outside page is kept from commanding an agent is described in [AI agent security](/en/ai-workspace-architect/ai-agent-security)."
+      ],
+      "bid": "rs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Browserbase, Browser Use and Claude in Chrome",
+      "bid": "rs026"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Browserbase",
+        "Browser Use",
+        "Claude in Chrome"
+      ],
+      "rows": [
+        [
+          "Where the browser is",
+          "your computer or server",
+          "their cloud",
+          "their cloud or your computer",
+          "your Chrome"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "1 hour a month free, then from $20 a month",
+          "$0.06 per browser hour, the open source version is free",
+          "included in the paid plans of Claude"
+        ],
+        [
+          "Who calls it",
+          "any application of the node over HTTP",
+          "your code through their API",
+          "your code through an API or a library",
+          "you, from the Chrome panel or Claude Code"
+        ],
+        [
+          "Sending a form",
+          "a separate job after approval",
+          "your code decides",
+          "the agent can send it by itself",
+          "depends on the permission mode you chose"
+        ],
+        [
+          "CAPTCHA",
+          "a stop",
+          "solved automatically, from a paid plan",
+          "solved automatically",
+          "not described on the pages we read"
+        ],
+        [
+          "Browsers at once",
+          "one",
+          "from 3 to 250 and more",
+          "up to 1,000",
+          "your own"
+        ]
+      ],
+      "bid": "rs027"
+    },
+    {
+      "kind": "text-p",
+      "text": "Playwright MCP by Microsoft gives an agent the browser itself: navigation, clicks, reading the tree of a page. Its description has no queue, no approval before sending and no account of the calling applications. The facts were read on the companies' own pages on 26 December 2026.",
+      "bid": "rs028"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "rs029"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: data from open sites and forms for your own applications, with the decision to send left to a person.",
+        "Browserbase: hundreds of browsers at once and session recordings for a development team.",
+        "Browser Use: tasks that need residential proxies and high concurrency, paid by use.",
+        "Claude in Chrome: one-off work in accounts where you are already signed in, while you watch."
+      ],
+      "bid": "rs030"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "rs031"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A CAPTCHA, a sign-in page and a 403 answer stop the work on that site. There is no way round, no proxies and no disguise as a person.",
+        "The service does not pay, buy, accept terms or create accounts.",
+        "Jobs run one at a time. For hundreds of parallel pages the cloud services in the table are the better choice.",
+        "Accounts where you signed in yourself are not opened: the job ends with the reason needs-sign-in.",
+        "A regular report from one site is more reliable through its official API, if there is one."
+      ],
+      "bid": "rs032"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Does it need a key for an outside model?",
+          "a": "Not when the site is known and the steps are set by rules. For unknown sites Jev by TypeSafe is connected, and the application that called pays for it with its own key."
+        },
+        {
+          "q": "What happens if a site forbids robots?",
+          "a": "The job stops and returns the reason. The application can suggest another site or pass the act to a person."
+        },
+        {
+          "q": "Can a page make the agent do something else?",
+          "a": "By the rules of the service the text of a page is data and does not change the goal. Sending a form still requires the second job."
+        }
+      ],
+      "bid": "rs033"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "The contract, the rules and the acceptance conditions are open in the repository. The Claude Code that lives inside develops the service for your own tasks.",
+      "bid": "rs034"
+    }
+  ]
+}

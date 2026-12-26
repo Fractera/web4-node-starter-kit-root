@@ -6,10 +6,10 @@
     "brand": "Fractera Starter",
     "open": "Offener Code, MIT",
     "h1": "KI-Agenten-Starter: die Teile, aus denen dein Knoten besteht",
-    "gold": "Siebzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
-    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle siebzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
+    "gold": "Achtzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
+    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle achtzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
     "facts": [
-      "17 Starter",
+      "18 Starter",
       "11 Dienste kommen sofort mit",
       "kostenlos"
     ],
@@ -33,7 +33,7 @@
         "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
       ],
       [
-        "Wozu siebzehn Starter",
+        "Wozu achtzehn Starter",
         "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
       ],
       [
@@ -63,6 +63,7 @@
     "keep": "Speicher",
     "think": "Gedächtnis und Suche",
     "run": "Steuerung",
+    "tools": "Werkzeuge",
     "ready": "Fertige Produkte",
     "later": "Warten auf ihren Einsatz",
     "make": "Für neue Dienste"
@@ -177,6 +178,16 @@
         "Der Agent beschreibt die Aufgabe in Worten und erhält passende Starter mit Begründung und Preis. Ein Kauf erfordert die Bestätigung eines Menschen. Der Dienst wird einmal auf dem Knoten installiert und steht allen Apps offen, der Code bleibt bei dir. Die Grenze: Der Katalog ist gerade erst geöffnet und verkauft einen Starter, die Websuche mit Exa."
       ],
       "ask": "Verlange eine zweite Freigabe für Käufe über 100 Dollar"
+    },
+    "browser": {
+      "name": "Browser",
+      "title": "Browser: Aufträge auf Websites für jede Anwendung",
+      "gold": "Suche, Lesen und Formulare auf Websites, gesendet nach Freigabe.",
+      "text": [
+        "Die meisten Websites haben keine API, und ein Agent ohne Browser erreicht ihre Preise und Formulare nicht. Ein eigener Browser in jeder Anwendung bedeutet ebenso viele Kopien von Chromium und ebenso viele Auslegungen dessen, was ein Programm darf. Hier gibt es einen Browser, und die Regeln stehen an einer Stelle.",
+        "Die Anwendung übergibt Ziel, Adressen und Art des Ergebnisses und erhält Text, eine Liste oder ein Bild des ausgefüllten Formulars. Die Engine baut auf Chromium und Playwright auf, Seitenzahl und Zeit steuert der Code, nicht das Modell. Das Absenden ist ein eigener Auftrag, der erst nach dem Klick eines Menschen entsteht. Die Grenze: Captcha, Anmeldeseite oder ein Verbot der Website halten die Arbeit an, umgangen wird nichts."
+      ],
+      "ask": "Vergleiche die Preise von drei Lieferanten und schick mir eine Tabelle mit Links"
     },
     "projects": {
       "name": "Projekte",

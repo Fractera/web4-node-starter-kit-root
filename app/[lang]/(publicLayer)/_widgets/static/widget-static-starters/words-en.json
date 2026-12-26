@@ -6,10 +6,10 @@
     "brand": "Fractera starters",
     "open": "Open source, MIT",
     "h1": "AI agent starters: the parts your node is built from",
-    "gold": "Seventeen independent open source services, each with an HTTP contract and an agent inside.",
-    "lead": "A starter here is an independent service: its own repository, process, port, data and Claude Code agent. All seventeen are below: what each is responsible for, what it is built on, where its limit is and where the code lies.",
+    "gold": "Eighteen independent open source services, each with an HTTP contract and an agent inside.",
+    "lead": "A starter here is an independent service: its own repository, process, port, data and Claude Code agent. All eighteen are below: what each is responsible for, what it is built on, where its limit is and where the code lies.",
     "facts": [
-      "17 starters",
+      "18 starters",
       "11 services come at once",
       "free"
     ],
@@ -33,7 +33,7 @@
         "Each service has its own repository, process, port, version and Claude Code agent. Services communicate over HTTP through published contracts, and each application's key is derived with HMAC-SHA256. There is no access to another service's code or tables. The core keeps the registry, creates services from a template with a pinned version, checks their availability every 30 seconds and restarts those that do not respond. No model is involved."
       ],
       [
-        "Why seventeen starters",
+        "Why eighteen starters",
         "The infrastructure layer is moved out of the products: authentication, SQLite with a separate file per application, file storage, embeddings, vector search, the LightRAG graph, memory, configuration, payments. A new product receives this layer when it is created and contains only business logic. The agent does not generate the layer again and spends no tokens on it."
       ],
       [
@@ -63,6 +63,7 @@
     "keep": "Storage",
     "think": "Memory and search",
     "run": "Control",
+    "tools": "Tools",
     "ready": "Finished products",
     "later": "Waiting their turn",
     "make": "For new services"
@@ -177,6 +178,16 @@
         "The agent describes the task in words and receives matching starters with a reason and a price. A purchase requires a person's confirmation. A service is installed on the node once and is available to every application, and the code stays with you. The limit: the catalogue has just opened and sells one starter, web search on Exa."
       ],
       "ask": "Require a second approval for purchases over 100 dollars"
+    },
+    "browser": {
+      "name": "Browser",
+      "title": "Browser: jobs on web sites for every application",
+      "gold": "Search, reading and forms on web sites, sent after approval.",
+      "text": [
+        "Most sites have no API, and an agent without a browser does not reach their prices and forms. A browser inside every application means as many copies of Chromium and as many readings of what a program may do. Here there is one browser, and the rules are written in one place.",
+        "An application passes a goal, addresses and the kind of result, and receives text, a list or a picture of the filled form. The engine is built on Chromium and Playwright, and code, not a model, controls the number of pages and the time. Sending a form is a separate job, created after a person's press. The limit: a CAPTCHA, a sign-in page or a ban by the site stops the work, and there is no way round."
+      ],
+      "ask": "Compare the prices of three suppliers and send me a table with links"
     },
     "projects": {
       "name": "Projects",

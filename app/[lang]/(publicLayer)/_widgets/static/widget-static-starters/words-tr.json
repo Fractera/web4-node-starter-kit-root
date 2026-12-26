@@ -6,10 +6,10 @@
     "brand": "Fractera başlangıç paketleri",
     "open": "Açık kod, MIT",
     "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
-    "gold": "On yedi bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
-    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On yedisi de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
+    "gold": "On sekiz bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
+    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On sekizi de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
     "facts": [
-      "17 başlangıç paketi",
+      "18 başlangıç paketi",
       "11 servis hemen gelir",
       "ücretsiz"
     ],
@@ -33,7 +33,7 @@
         "Her servisin kendi deposu, süreci, portu, sürümü ve Claude Code ajanı vardır. Servisler yayımlanmış sözleşmeler üzerinden HTTP ile haberleşir, her uygulamanın anahtarı HMAC-SHA256 ile hesaplanır. Başkasının koduna ve tablolarına erişim yoktur. Çekirdek kayıt defterini tutar, sürümü sabitlenmiş şablondan servis üretir, 30 saniyede bir erişilebilirliklerini denetler ve yanıt vermeyenleri yeniden başlatır. Bu işe hiçbir model katılmaz."
       ],
       [
-        "Neden on yedi başlangıç paketi",
+        "Neden on sekiz başlangıç paketi",
         "Altyapı katmanı ürünlerin dışına alınmıştır: kimlik doğrulama, uygulama başına ayrı dosyayla SQLite, dosya deposu, embedding, vektör araması, LightRAG grafı, bellek, yapılandırma, ödemeler. Yeni ürün bu katmanı oluşturulurken alır ve yalnızca iş mantığını içerir. Ajan bu katmanı yeniden üretmez, ona token harcamaz."
       ],
       [
@@ -63,6 +63,7 @@
     "keep": "Depolar",
     "think": "Bellek ve arama",
     "run": "Yönetim",
+    "tools": "Araçlar",
     "ready": "Bitmiş ürünler",
     "later": "Sırasını bekleyenler",
     "make": "Yeni servisler için"
@@ -177,6 +178,16 @@
         "Ajan görevi sözcüklerle anlatır, uygun başlangıç paketlerini gerekçesi ve fiyatıyla alır. Satın alma bir insanın onayını gerektirir. Servis düğüme bir kez kurulur ve bütün uygulamalara açıktır, kod sizde kalır. Sınırı: katalog yeni açıldı, tek bir paket satılıyor, Exa ile web araması."
       ],
       "ask": "100 doları aşan alımlarda ikinci onay iste"
+    },
+    "browser": {
+      "name": "Tarayıcı",
+      "title": "Tarayıcı: her uygulama için sitelerde işler",
+      "gold": "Sitelerde arama, okuma ve formlar; gönderim onaydan sonra.",
+      "text": [
+        "Sitelerin çoğunda API yoktur ve tarayıcısı olmayan bir ajan fiyatlara ve formlara ulaşamaz. Her uygulamada ayrı bir tarayıcı, o kadar Chromium kopyası ve bir programa neyin izinli olduğuna dair o kadar yorum demektir. Burada tek tarayıcı vardır ve kurallar tek yerde yazılıdır.",
+        "Uygulama hedefi, adresleri ve sonuç türünü iletir; metin, liste ya da doldurulmuş formun görüntüsünü alır. Motor Chromium ve Playwright üzerine kuruludur; sayfa sayısını ve süreyi model değil kod denetler. Formun gönderilmesi, bir insanın dokunuşundan sonra oluşturulan ayrı bir iştir. Sınır: captcha, giriş sayfası ya da sitenin yasağı işi durdurur, etrafından dolaşılmaz."
+      ],
+      "ask": "Üç tedarikçinin fiyatlarını karşılaştır ve bağlantılı bir tablo gönder"
     },
     "projects": {
       "name": "Projeler",

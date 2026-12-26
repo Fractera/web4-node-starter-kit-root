@@ -6,10 +6,10 @@
     "brand": "Starters de Fractera",
     "open": "Código abierto, MIT",
     "h1": "Starters de agentes de IA: las partes de las que está hecho tu nodo",
-    "gold": "Diecisiete servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
-    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los diecisiete: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
+    "gold": "Dieciocho servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
+    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los dieciocho: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
     "facts": [
-      "17 starters",
+      "18 starters",
       "11 servicios vienen de golpe",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Cada servicio tiene su propio repositorio, proceso, puerto, versión y agente de Claude Code. Los servicios se comunican por HTTP mediante contratos publicados, y la clave de cada aplicación se calcula con HMAC-SHA256. No hay acceso al código ni a las tablas de otros. El núcleo lleva el registro, crea servicios a partir de una plantilla con versión fijada, comprueba su disponibilidad cada 30 segundos y reinicia los que no responden. Ningún modelo participa en ello."
       ],
       [
-        "Para qué diecisiete starters",
+        "Para qué dieciocho starters",
         "La capa de infraestructura está fuera de los productos: autenticación, SQLite con un archivo por aplicación, almacenamiento de archivos, embeddings, búsqueda vectorial, grafo LightRAG, memoria, configuración, pagos. Un producto nuevo la recibe al crearse y contiene solo lógica de negocio. El agente no vuelve a generar esta capa ni gasta tokens en ella."
       ],
       [
@@ -63,6 +63,7 @@
     "keep": "Almacenes",
     "think": "Memoria y búsqueda",
     "run": "Control",
+    "tools": "Herramientas",
     "ready": "Productos terminados",
     "later": "Esperan su turno",
     "make": "Para servicios nuevos"
@@ -177,6 +178,16 @@
         "El agente describe la tarea con palabras y recibe los starters adecuados con motivo y precio. La compra requiere la confirmación de una persona. El servicio se instala una vez en el nodo y queda disponible para todas las aplicaciones, y el código es tuyo. El límite: el catálogo acaba de abrir y vende un starter, la búsqueda web con Exa."
       ],
       "ask": "Exige una segunda aprobación en compras de más de 100 dólares"
+    },
+    "browser": {
+      "name": "Navegador",
+      "title": "Navegador: tareas en sitios web para cada aplicación",
+      "gold": "Búsqueda, lectura y formularios en sitios web, con envío tras la aprobación.",
+      "text": [
+        "La mayoría de los sitios no tiene API, y un agente sin navegador no llega a sus precios ni a sus formularios. Un navegador propio en cada aplicación significa otras tantas copias de Chromium y otras tantas lecturas de lo que se permite a un programa. Aquí hay un solo navegador y las reglas están escritas en un solo lugar.",
+        "La aplicación entrega el objetivo, las direcciones y el tipo de resultado, y recibe texto, una lista o una imagen del formulario relleno. El motor se basa en Chromium y Playwright; el número de páginas y el tiempo los controla el código, no el modelo. El envío del formulario es una tarea aparte que se crea tras la pulsación de una persona. El límite: un captcha, una página de acceso o la prohibición del sitio detienen el trabajo, sin rodeos."
+      ],
+      "ask": "Compara los precios de tres proveedores y mándame una tabla con enlaces"
     },
     "projects": {
       "name": "Proyectos",

@@ -6,10 +6,10 @@
     "brand": "Gli starter di Fractera",
     "open": "Codice aperto, MIT",
     "h1": "Starter per agenti IA: le parti di cui è fatto il tuo nodo",
-    "gold": "Diciassette servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
-    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono tutti e diciassette: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
+    "gold": "Diciotto servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
+    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono tutti e diciotto: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
     "facts": [
-      "17 starter",
+      "18 starter",
       "11 servizi arrivano subito",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da un template a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
       ],
       [
-        "Perché diciassette starter",
+        "Perché diciotto starter",
         "Lo strato infrastrutturale è fuori dai prodotti: autenticazione, SQLite con un file per applicazione, archivio dei file, embedding, ricerca vettoriale, grafo LightRAG, memoria, configurazione, pagamenti. Un nuovo prodotto lo riceve alla creazione e contiene solo la logica di business. L’agente non genera di nuovo questo strato e non vi spende token."
       ],
       [
@@ -63,6 +63,7 @@
     "keep": "Archivi",
     "think": "Memoria e ricerca",
     "run": "Controllo",
+    "tools": "Strumenti",
     "ready": "Prodotti finiti",
     "later": "Aspettano il loro turno",
     "make": "Per nuovi servizi"
@@ -177,6 +178,16 @@
         "L’agente descrive il compito a parole e riceve gli starter adatti con motivo e prezzo. L’acquisto richiede la conferma di una persona. Il servizio si installa una volta sul nodo ed è disponibile per tutte le applicazioni, il codice resta a te. Il limite: il catalogo ha appena aperto e vende uno starter, la ricerca web con Exa."
       ],
       "ask": "Richiedi una seconda approvazione per gli acquisti oltre i 100 dollari"
+    },
+    "browser": {
+      "name": "Browser",
+      "title": "Browser: attività sui siti per ogni applicazione",
+      "gold": "Ricerca, lettura e moduli sui siti, con invio dopo il consenso.",
+      "text": [
+        "La maggior parte dei siti non ha un’API, e un agente senza browser non raggiunge i loro prezzi e i loro moduli. Un browser dentro ogni applicazione significa altrettante copie di Chromium e altrettante interpretazioni di ciò che è permesso a un programma. Qui il browser è uno solo e le regole sono scritte in un solo posto.",
+        "L’applicazione trasmette l’obiettivo, gli indirizzi e il tipo di risultato, e riceve un testo, un elenco o un’immagine del modulo compilato. Il motore si basa su Chromium e Playwright; il numero di pagine e il tempo li controlla il codice, non il modello. L’invio del modulo è un’attività separata, creata dopo il clic di una persona. Il limite: un captcha, una pagina di accesso o un divieto del sito fermano il lavoro, senza aggiramenti."
+      ],
+      "ask": "Confronta i prezzi di tre fornitori e mandami una tabella con i link"
     },
     "projects": {
       "name": "Progetti",

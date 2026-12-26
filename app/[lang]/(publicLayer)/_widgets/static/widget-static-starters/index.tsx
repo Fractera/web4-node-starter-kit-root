@@ -1,4 +1,4 @@
-// @local — the page «Starters», /<lang>/starters (Roma to the core, Telegram 1977, 1979, 2026-12-24): the router of the seventeen starters. The first screen is that of «Architecture» with the same
+// @local — the page «Starters», /<lang>/starters (Roma to the core, Telegram 1977, 1979, 2026-12-24): the router of the eighteen starters. The first screen is that of «Architecture» with the same
 // motherboard, then why there are so many of them, the Personal HQ, and one low band with one chip for each of the others. The starters of the store stand at the end (`store`). Whole without JavaScript.
 import type { CSSProperties, ReactNode } from "react"
 import "@fontsource-variable/geologica/wght.css"

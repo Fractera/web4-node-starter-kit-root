@@ -103,6 +103,8 @@ const PUBLIC_API_PREFIXES = [
   // 518-7: поиск по страницам отзывов — то же, что и так видно в списке `/reviews`. Запись (POST, DELETE) стережёт сам обработчик:
   // ключ элемента или вход архитектора.
   "/api/reviews",
+  // The window of an order on /launch: a visitor leaves a request without an account (Roma to the core, Telegram 2504). The door guards itself: this site only, five an hour from one address.
+  "/api/order/request",
 ];
 
 // Non-content root pages that live at the ROOT and never take a language prefix

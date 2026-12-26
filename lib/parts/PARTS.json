@@ -966,6 +966,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/today.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-hello-agentic/install-actions.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/index.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-ask.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/step-window.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/telegram-help.tsx",
@@ -1152,6 +1153,7 @@
         "app/[lang]/(protectedLayer)/admin/_components/site-settings-editors/feature-switches.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-ask.client.tsx",
         "components/shell/starter-banner.client.tsx"
       ]
     },
@@ -1374,6 +1376,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/flow-chat.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/flow-road.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-ask.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/prices.tsx",
         "components/auth/google-setup.client.tsx",
         "components/auth/resend-dns.client.tsx",
@@ -1434,6 +1437,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-ask.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/prices.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/index.tsx",
         "components/auth/google-setup.client.tsx",

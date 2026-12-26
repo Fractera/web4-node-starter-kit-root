@@ -142,7 +142,7 @@
   ],
   "need": "Ein Computer ab 16 GB Arbeitsspeicher und mit 256 GB freiem Platz. Das Claude-Abo und die Domain zahlst du selbst.",
   "result": "Ein arbeitender Agent in deinem Telegram und Klarheit darüber, wie es weitergeht.",
-  "limit": "Wie beim ersten Weg arbeitet der Agent, solange der Computer an ist. Termine lassen sich noch nicht buchen."
+  "limit": "Wie beim ersten Weg arbeitet der Agent, solange der Computer an ist. Die Zahlung öffnet am 1. Januar, eine Anfrage kannst du schon jetzt senden."
  },
  "ready": {
   "kicker": "Fertiger Server",
@@ -151,7 +151,7 @@
   "text": "Du wählst die Leistung und zahlst für ein Jahr. Wir mieten den Server, installieren Fractera, verbinden die Domain und übergeben ein fertiges Projekt. Die Domain kann deine sein, oder wir kaufen einen freien Namen, den du nennst: für weitere 15 $ im Jahr.",
   "need": "Ein Claude-Abo Pro oder höher. Es ist nicht im Preis enthalten: Du schließt es bei Anthropic ab und zahlst direkt dort.",
   "result": "Eine E-Mail mit der Adresse des Projekts und dem Zugang. Du meldest dich nur noch an, verbindest dein Abo und schreibst dem Agenten in Telegram.",
-  "limit": "Die Kosten für die künstliche Intelligenz zahlst du getrennt. Der Weg ist ein Versuch, Bestellungen nehmen wir noch nicht an."
+  "limit": "Die Kosten für die künstliche Intelligenz zahlst du getrennt. Die Zahlung öffnet am 1. Januar, eine Anfrage kannst du schon jetzt senden."
  },
  "all": {
   "kicker": "Alles inklusive",
@@ -190,7 +190,7 @@
   ],
   "need": "Ein Team oder eine Familie ab drei Menschen.",
   "result": "Ein Plan und ein Preis, die zu dir passen, und ein Mensch, der dafür einsteht.",
-  "limit": "Der Preis wird vereinbart, eine fertige Liste gibt es nicht. Anfragen nehmen wir noch nicht an."
+  "limit": "Der Preis wird vereinbart, eine fertige Liste gibt es nicht. Die Zahlung öffnet am 1. Januar, eine Anfrage kannst du schon jetzt senden."
  },
  "prices": {
   "title": "Was ein Server kostet",
@@ -318,7 +318,7 @@
    ],
    [
     "Wann öffnen die bezahlten Wege?",
-    "Das gemeinsame Installieren, den fertigen Server, „Alles inklusive“ und Enterprise bereiten wir noch vor. Die Preise und Bedingungen auf dieser Seite sind vorläufig."
+    "Am 1. Januar. Eine Anfrage kannst du schon jetzt senden: Klick auf einen Preis oder auf „Bestellen“, und wir schreiben dir, sobald die Zahlung öffnet. Die Preise und Bedingungen auf dieser Seite sind vorläufig."
    ]
   ]
  },
@@ -537,7 +537,6 @@
   ],
   "pay": {
    "key": "{first} bezahlen",
-   "test": "Testmodus, nur für den Architekten sichtbar: Es wird kein Geld abgebucht, die Karte ist 4242 4242 4242 4242.",
    "agree": "Bitte beginnt sofort mit der Arbeit. Ich stimme den [Bedingungen]({terms}) und den [Regeln zur Rückerstattung]({refunds}) zu: Die ersten {first} bezahlen die Vorbereitung und werden nicht erstattet.",
    "title": "Die erste Zahlung",
    "wait": "Das Zahlungsformular öffnet sich…",
@@ -545,6 +544,16 @@
    "done": "Deine Zahlung über {first} ist eingegangen",
    "doneText": "Als Nächstes schicken wir die Anleitung an die angegebene E-Mail.",
    "first": "die erste Zahlung"
+  },
+  "ask": {
+   "email": "Deine E-Mail",
+   "mailOk": "Meine E-Mail ist ohne Fehler geschrieben",
+   "spamOk": "Ich weiß, dass die E-Mail im Spam landen kann. Ich sehe dort nach und klicke, wenn sie da ist, auf „Kein Spam“.",
+   "go": "Weiter zur Zahlung",
+   "busy": "Wird gesendet…",
+   "failed": "Das Senden hat nicht geklappt. Versuch es noch einmal oder schreib an admin@fractera.ai.",
+   "sent": "Deine Anfrage ist angekommen",
+   "sentText": "Die Zahlung öffnet am 1. Januar, dann schreiben wir sofort an {email}. Kommt keine E-Mail, sieh im Spam-Ordner nach."
   }
  }
 }

@@ -142,7 +142,7 @@
   ],
   "need": "A computer with at least 16 GB of memory and 256 GB of free space. You pay for the Claude plan and the domain yourself.",
   "result": "A working agent in your Telegram and a clear idea of what to do next.",
-  "limit": "As with the first way, the agent works while the computer is on. Booking is not open yet."
+  "limit": "As with the first way, the agent works while the computer is on. Payment opens on January 1; you can leave a request now."
  },
  "ready": {
   "kicker": "A ready server",
@@ -151,7 +151,7 @@
   "text": "You choose the power and pay for a year. We rent the server, install Fractera, connect the domain and hand over a finished project. The domain can be yours, or we buy a free name that you choose, for another $15 a year.",
   "need": "A Claude Pro plan or higher. It is not included in the price: you take it out with Anthropic and pay them directly.",
   "result": "An email with the project's address and access. What is left is to sign in, connect your plan and write to the agent in Telegram.",
-  "limit": "You pay for artificial intelligence separately. This way is experimental, and we are not taking orders yet."
+  "limit": "You pay for artificial intelligence separately. Payment opens on January 1; you can leave a request now."
  },
  "all": {
   "kicker": "All inclusive",
@@ -190,7 +190,7 @@
   ],
   "need": "A team or a family of at least three people.",
   "result": "A plan and a price made for you, and a person who answers for them.",
-  "limit": "The price is agreed individually, there is no price list. We are not taking requests yet."
+  "limit": "The price is agreed individually, there is no price list. Payment opens on January 1; you can leave a request now."
  },
  "prices": {
   "title": "What a server costs",
@@ -318,7 +318,7 @@
    ],
    [
     "When will the paid ways open?",
-    "We are still preparing the installation together, the ready server, the all-inclusive way and Enterprise. Their prices and terms on this page are preliminary."
+    "On January 1. You can leave a request now: press a price or “Order”, and we will write to you when payment opens. The prices and terms on this page are preliminary."
    ]
   ]
  },
@@ -537,7 +537,6 @@
   ],
   "pay": {
    "key": "Pay {first}",
-   "test": "Test mode, visible only to the architect: no money is taken, the card is 4242 4242 4242 4242.",
    "agree": "Please start the work at once. I agree with the [terms]({terms}) and the [refund rules]({refunds}): the first {first} pays for the preparation and is not returned.",
    "title": "The first payment",
    "wait": "Opening the payment form…",
@@ -545,6 +544,16 @@
    "done": "Your payment of {first} went through",
    "doneText": "Next we send the instructions to the email you gave.",
    "first": "the first payment"
+  },
+  "ask": {
+   "email": "Your email",
+   "mailOk": "My email is written without a mistake",
+   "spamOk": "I understand that the letter may land in spam. I will check that folder and, if the letter is there, press “Not spam”.",
+   "go": "Go to payment",
+   "busy": "Sending…",
+   "failed": "It could not be sent. Try again or write to admin@fractera.ai.",
+   "sent": "Your request is accepted",
+   "sentText": "Payment opens on January 1, and we will write to {email} at once. If no letter comes, look in the spam folder."
   }
  }
 }

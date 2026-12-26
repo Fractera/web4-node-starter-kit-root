@@ -142,7 +142,7 @@
   ],
   "need": "En az 16 GB belleği ve 256 GB boş alanı olan bir bilgisayar. Claude planını ve alan adını kendiniz ödersiniz.",
   "result": "Telegram’ınızda çalışan bir ajan ve bundan sonra ne yapacağınıza dair net bir fikir.",
-  "limit": "İlk yolda olduğu gibi ajan, bilgisayar açık olduğu sürece çalışır. Randevular henüz açılmadı."
+  "limit": "İlk yolda olduğu gibi ajan, bilgisayar açık olduğu sürece çalışır. Ödeme 1 Ocak’ta açılıyor, talebinizi şimdiden bırakabilirsiniz."
  },
  "ready": {
   "kicker": "Hazır sunucu",
@@ -151,7 +151,7 @@
   "text": "Gücü seçer ve bir yıl için ödersiniz. Sunucuyu kiralar, Fractera’yı kurar, alan adını bağlar ve projeyi hazır teslim ederiz. Alan adı sizin olabilir ya da seçtiğiniz boş bir adı biz alırız: yılda 15 $ daha.",
   "need": "Claude Pro ya da daha üst bir plan. Fiyata dahil değildir: planı Anthropic’ten alır ve doğrudan onlara ödersiniz.",
   "result": "Projenin adresini ve erişimi içeren bir e-posta. Size giriş yapmak, planınızı bağlamak ve Telegram’da ajana yazmak kalır.",
-  "limit": "Yapay zekâ giderlerini ayrıca ödersiniz. Bu yol deneme aşamasında, şimdilik sipariş almıyoruz."
+  "limit": "Yapay zekâ giderlerini ayrıca ödersiniz. Ödeme 1 Ocak’ta açılıyor, talebinizi şimdiden bırakabilirsiniz."
  },
  "all": {
   "kicker": "Her şey dahil",
@@ -190,7 +190,7 @@
   ],
   "need": "En az üç kişilik bir ekip ya da aile.",
   "result": "Size göre hazırlanmış bir plan ve fiyat, ve bunlardan sorumlu bir kişi.",
-  "limit": "Fiyat görüşülerek belirlenir, hazır bir liste yok. Henüz talep almıyoruz."
+  "limit": "Fiyat görüşülerek belirlenir, hazır bir liste yok. Ödeme 1 Ocak’ta açılıyor, talebinizi şimdiden bırakabilirsiniz."
  },
  "prices": {
   "title": "Sunucu ne kadar",
@@ -318,7 +318,7 @@
    ],
    [
     "Ücretli yollar ne zaman açılacak?",
-    "Birlikte kurulum, hazır sunucu, “Her şey dahil” ve Enterprise hâlâ hazırlanıyor. Bu sayfadaki fiyatlar ve koşullar geçicidir."
+    "1 Ocak’ta. Talebinizi şimdiden bırakabilirsiniz: bir fiyata ya da «Sipariş ver» düğmesine basın, ödeme açılınca size yazalım. Bu sayfadaki fiyatlar ve koşullar geçicidir."
    ]
   ]
  },
@@ -537,7 +537,6 @@
   ],
   "pay": {
    "key": "{first} öde",
-   "test": "Test modu, yalnızca mimar görür: para çekilmez, kart 4242 4242 4242 4242.",
    "agree": "İşe hemen başlanmasını istiyorum; [koşulları]({terms}) ve [iade kurallarını]({refunds}) kabul ediyorum: ilk {first} hazırlığı karşılar ve iade edilmez.",
    "title": "İlk ödeme",
    "wait": "Ödeme formu açılıyor…",
@@ -545,6 +544,16 @@
    "done": "{first} ödemeniz alındı",
    "doneText": "Şimdi yönergeyi verdiğiniz e-postaya göndereceğiz.",
    "first": "ilk ödeme"
+  },
+  "ask": {
+   "email": "E-postanız",
+   "mailOk": "E-postam hatasız yazıldı",
+   "spamOk": "Mektubun spam klasörüne düşebileceğini anlıyorum. O klasöre bakacağım ve mektup oradaysa «Spam değil» düğmesine basacağım.",
+   "go": "Ödemeye geç",
+   "busy": "Gönderiliyor…",
+   "failed": "Gönderilemedi. Yeniden deneyin ya da admin@fractera.ai adresine yazın.",
+   "sent": "Talebiniz alındı",
+   "sentText": "Ödeme 1 Ocak’ta açılıyor; açılır açılmaz {email} adresine yazacağız. Mektup gelmezse spam klasörüne bakın."
   }
  }
 }

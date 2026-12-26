@@ -142,7 +142,7 @@
   ],
   "need": "Un computer con almeno 16 GB di memoria e 256 GB liberi. Il piano Claude e il dominio li paghi tu.",
   "result": "Un agente che lavora nel tuo Telegram e un’idea chiara di come continuare.",
-  "limit": "Come nel primo modo, l’agente lavora finché il computer è acceso. Le prenotazioni non sono ancora aperte."
+  "limit": "Come nel primo modo, l’agente lavora finché il computer è acceso. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
  },
  "ready": {
   "kicker": "Server pronto",
@@ -151,7 +151,7 @@
   "text": "Scegli la potenza e paghi un anno. Noleggiamo il server, installiamo Fractera, colleghiamo il dominio e ti consegniamo il progetto finito. Il dominio può essere tuo, oppure compriamo un nome libero che scegli tu, per altri 15 $ l’anno.",
   "need": "Un piano Claude Pro o superiore. Non è compreso nel prezzo: lo prendi da Anthropic e lo paghi direttamente a loro.",
   "result": "Un’e-mail con l’indirizzo del progetto e l’accesso. Resta da entrare, collegare il tuo piano e scrivere all’agente in Telegram.",
-  "limit": "L’intelligenza artificiale la paghi a parte. È un modo sperimentale, per ora non accettiamo ordini."
+  "limit": "L’intelligenza artificiale la paghi a parte. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
  },
  "all": {
   "kicker": "Tutto incluso",
@@ -190,7 +190,7 @@
   ],
   "need": "Un team o una famiglia di almeno tre persone.",
   "result": "Un piano e un prezzo fatti per te, e una persona che ne risponde.",
-  "limit": "Il prezzo si concorda, un listino non c’è. Per ora non accettiamo richieste."
+  "limit": "Il prezzo si concorda, un listino non c’è. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
  },
  "prices": {
   "title": "Quanto costa il server",
@@ -318,7 +318,7 @@
    ],
    [
     "Quando si aprono i modi a pagamento?",
-    "L’installazione insieme, il server pronto, «Tutto incluso» ed Enterprise sono ancora in preparazione. Prezzi e condizioni di questa pagina sono provvisori."
+    "Il 1º gennaio. Puoi lasciare una richiesta già ora: premi un prezzo o «Ordina» e ti scriveremo quando apre il pagamento. Prezzi e condizioni di questa pagina sono provvisori."
    ]
   ]
  },
@@ -537,7 +537,6 @@
   ],
   "pay": {
    "key": "Paga {first}",
-   "test": "Modalità di prova, la vede solo l’architetto: non viene addebitato nulla, la carta è 4242 4242 4242 4242.",
    "agree": "Chiedo di iniziare subito il lavoro e accetto le [condizioni]({terms}) e le [regole di rimborso]({refunds}): i primi {first} pagano la preparazione e non vengono rimborsati.",
    "title": "Il primo pagamento",
    "wait": "Apertura del modulo di pagamento…",
@@ -545,6 +544,16 @@
    "done": "Il tuo pagamento di {first} è andato a buon fine",
    "doneText": "Ora mandiamo le istruzioni all’e-mail che hai indicato.",
    "first": "il primo pagamento"
+  },
+  "ask": {
+   "email": "La tua e-mail",
+   "mailOk": "La mia e-mail è scritta senza errori",
+   "spamOk": "Capisco che la lettera può finire nello spam. Controllerò quella cartella e, se è lì, premerò «Non è spam».",
+   "go": "Vai al pagamento",
+   "busy": "Invio…",
+   "failed": "Non è stato possibile inviare. Riprova o scrivi a admin@fractera.ai.",
+   "sent": "La tua richiesta è arrivata",
+   "sentText": "Il pagamento apre il 1º gennaio e ti scriveremo subito a {email}. Se non arriva nulla, guarda nella cartella spam."
   }
  }
 }

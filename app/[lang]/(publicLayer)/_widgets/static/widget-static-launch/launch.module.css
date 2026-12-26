@@ -104,14 +104,27 @@
 .table .key { justify-self: stretch; padding-inline: 0.25rem; }
 .table .key .price { font-size: 1.4rem; }
 /* the window of the terms: three steps, the sum of each leads */
-[role="dialog"]:has(.terms) { font-family: "Geologica Variable", ui-sans-serif, system-ui, sans-serif; }
+[role="dialog"]:has(.terms, .paid, .askSent) { font-family: "Geologica Variable", ui-sans-serif, system-ui, sans-serif; }
 .terms { display: grid; gap: 1.35rem; margin: 0; padding: 0.35rem 0; list-style: none; }
 .terms li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.9rem; }
 .terms li > span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary-foreground); background: var(--primary); }
 .terms strong { display: block; font-size: 1.1875rem; font-weight: 700; line-height: 1.6; }
 .terms p { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--muted-foreground); text-wrap: pretty; }
-/* the drawer with Stripe's form (its own white sheet), and what only the architect sees under the terms */
-.payFoot { display: grid; justify-items: start; gap: 0.9rem; width: 100%; padding-bottom: 0.4rem; }
+/* the form of a request: the second tick is dim until the first is given, the key is dim until both are */
+.ask { display: grid; gap: 1rem; margin-top: 1.25rem; padding-top: 1.35rem; border-top: 1px solid var(--border); }
+.askMail { display: grid; gap: 0.45rem; }
+.askMail label { font-size: 1rem; font-weight: 650; }
+.ask .askInput { height: 3rem; font-size: 1.0625rem; font-family: inherit; }
+.askTick { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: start; gap: 0.75rem; transition: opacity 160ms ease-out; }
+.askTick label { display: block; font-size: 1rem; font-weight: 450; line-height: 1.5; cursor: pointer; }
+.ask .askBox { width: 1.5rem; height: 1.5rem; border-width: 2px; border-color: var(--muted-foreground); }
+.dim { opacity: 0.4; }
+.dim label { cursor: default; }
+.ask .key { justify-self: start; margin: 0.25rem 0 0.6rem; }
+.key:disabled { opacity: 0.45; cursor: default; }
+.askFail { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--destructive); }
+.askSent { margin: 0; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+/* the drawer with Stripe's form (its own white sheet) */
 .keyPay { --face: #1f7a45; --body: #0c3d21; padding: 0.8rem 1.5rem; }
 .payDrawer { width: 100%; max-width: 34rem; overflow-y: auto; font-family: "Geologica Variable", ui-sans-serif, system-ui, sans-serif; }
 .payTitle { font-size: 1.25rem; font-weight: 700; }
@@ -123,9 +136,6 @@
 .termsLaw a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-underline-offset: 5px; }
 .termsLaw a:hover { text-decoration-color: currentColor; }
 .termsLaw a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
-.termsOpen { justify-content: flex-start; }
-.termsOpen p { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.termsOpen svg { flex: none; width: 1.2rem; height: 1.2rem; }
 
 /* the comparison: its rows go in turn, dark blue and grey blue (Roma to the core, Telegram 2456: «таблица тяжело читается») */
 .striped { overflow: hidden; margin-top: 1.5rem; border-radius: 16px; }

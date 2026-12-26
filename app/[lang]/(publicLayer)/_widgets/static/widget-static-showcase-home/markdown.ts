@@ -18,7 +18,7 @@ export function markdown(lang: string): string {
   const l: Lang = langOf(lang)
   const w = wordsOf(l) as unknown as W
   const all = cards(l)
-  const n = (s: string) => s.replace(/(?<=\s|^)108(?=\s)/g, String(all.length)).replace(LIVE, liveCount(all))
+  const n = (s: string) => s.replace(/(?<=\s|^)108(?=\s)/g, '108').replace(LIVE, liveCount(all))
   const out: string[] = [`# ${w.home.title}`, '', `## ${w.home.sub}`, '', n(w.home.lead), '', `**${w.home.open}.** [${w.home.code}](${CODE})`, '', `${w.story.eg} ${w.story.open.eg}`, '']
   for (const s of Object.values(w.story.steps)) {
     out.push(`## ${s.t}`, '', `*${s.k}*`, '', `**${w.story.how}.** ${s.how}`, '', `**${w.story.gain}.** ${s.gain}`, '', `**${w.story.eg}** ${s.eg}`, '')

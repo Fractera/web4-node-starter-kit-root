@@ -3,7 +3,7 @@
 // links for the skill pages (components/content-page/showcase-cta.server.tsx) and for the previews' band (scripts/preview-cta.mjs reads
 // the same words.json): the words are the home's own, brought by `home:import`, never written here.
 import { copyOf, langOf, wordsOf } from './say'
-import { cards, type Lang } from './cards'
+import type { Lang } from './cards'
 
 export const CTA_REPO = 'https://github.com/Fractera/web4-node-starter-kit'
 const COUNT = /(?<=^|[\s>])108(?=[\s<,.]|$)/g
@@ -27,7 +27,7 @@ export function ctaWords(lang: string): CtaWords {
   const l: Lang = langOf(lang)
   const w = wordsOf(l) as unknown as { home: { choose: string; how: string; code: string; lead: string }; story: { open: { tag: string } } }
   // «108» in the lead is the number of cards, as on the home (RECIPE.md, «Numbers that must stay true»).
-  const n = String(cards(l).length)
+  const n = '108' // the number is Roma's (2405), not the count of the cards
   return {
     kicker: w.story.open.tag,
     choose: w.home.choose,
@@ -49,7 +49,7 @@ export type AddSkillWords = { kicker: string; title: string; lead: string; cta: 
 export function addSkillWords(lang: string): AddSkillWords {
   const l: Lang = langOf(lang)
   const a = (wordsOf(l) as unknown as { home: { add: { k: string; t: string; lead: string; cta: string; note: string; code: string; steps: [string, string][] } } }).home.add
-  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', String(cards(l).length)), cta: a.cta, note: a.note, code: a.code, copy: wordsOf(l).home.copy, copied: wordsOf(l).home.copied, steps: a.steps, href: ADD_SKILL_HREF }
+  return { kicker: a.k, title: a.t, lead: a.lead.replace('%N%', '108'), cta: a.cta, note: a.note, code: a.code, copy: wordsOf(l).home.copy, copied: wordsOf(l).home.copied, steps: a.steps, href: ADD_SKILL_HREF }
 }
 
 /**

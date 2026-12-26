@@ -60,7 +60,7 @@ export async function ShowcaseHome({ lang }: { lang: string }) {
   const part = partOf(l)
   const w = (wordsOf(l) as unknown as { home: { metaTitle: string; metaText: string; film: string; cat: string; sorts: string[]; newest: string; short: [string, string] } }).home
   const all = cards(l)
-  const n = String(all.length)
+  const n = '108' // the number is Roma's (2405): the cards are those that have or get a live page
   const grid = all.map((c, i) => cardHtml(c, i, l)).join('')
   // The build-time pass (home-html.ts): the hotfix leaves, the film gets its own tag, every picture its blurred placeholder.
   const html = await blurred(filmTag(

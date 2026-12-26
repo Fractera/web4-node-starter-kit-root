@@ -13,9 +13,10 @@ import p from "./player.module.css"
 /** The same line as in the styles. */
 const GATE = "(hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference)"
 
-type Props<K extends keyof FilmWords> = { film: K; words: FilmWords[K]; control: ControlWords; children: ReactNode }
+/** `once` — the film plays one time and stands on its last moment, the button begins it anew; `wide` — the units across its stage. */
+type Props<K extends keyof FilmWords> = { film: K; words: FilmWords[K]; control: ControlWords; once?: boolean; wide?: number; children: ReactNode }
 
-export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, control, children }: Props<K>) {
+export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, control, once = false, wide = 750, children }: Props<K>) {
   const stage = useRef<HTMLDivElement>(null)
   const place = useRef<HTMLDivElement>(null)
   const press = useRef(() => {})
@@ -43,6 +44,7 @@ export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, contr
       if (!film) return
       t += Math.min(0.1, (now - was) / 1000)
       was = now
+      if (t > film.T && once) { film.seek(film.T); t = 0; frame = 0; stopped = true; setHeld(true); return }
       if (t > film.T) t = film.LOOP + (t - film.T)
       film.seek(t)
       frame = requestAnimationFrame(tick)
@@ -56,7 +58,7 @@ export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, contr
       if (asked) return
       asked = true
       const { mount, PICTURES } = await FILMS[name]()
-      await Promise.all([document.fonts.ready, ...PICTURES.map((src) => { const i = new Image(); i.src = src; return i.decode() })])
+      await Promise.all([document.fonts.ready, ...(typeof PICTURES === "function" ? PICTURES(words) : PICTURES).map((src) => { const i = new Image(); i.src = src; return i.decode() })])
       if (gone) return
       film = mount(room, words)
       box.dataset.on = ""
@@ -65,7 +67,7 @@ export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, contr
     }
     press.current = () => { stopped = !stopped; setHeld(stopped); sync() }
 
-    const size = new ResizeObserver(() => { room.style.transform = `scale(${(box.clientWidth / 750).toFixed(5)})` })
+    const size = new ResizeObserver(() => { room.style.transform = `scale(${(box.clientWidth / wide).toFixed(5)})` })
     const near = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { near.disconnect(); load().catch(() => {}) } }, { rootMargin: "100% 0px" })
     const eyes = new IntersectionObserver((list) => { focus = (list.at(-1)?.intersectionRatio ?? 0) >= 0.35; sync() }, { threshold: [0, 0.35, 0.7] })
     size.observe(box)
@@ -82,7 +84,7 @@ export function FilmPlayer<K extends keyof FilmWords>({ film: name, words, contr
       setReady(false)
       setHeld(false)
     }
-  }, [alive, name, words])
+  }, [alive, name, words, once, wide])
 
   return (
     <div data-block="bu010" ref={stage} className={p.stage}>

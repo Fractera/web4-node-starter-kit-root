@@ -12,9 +12,3 @@
 /* one column: one flat colour, as everywhere (Roma, 1709), and the picture as wide as the screen */
 @media (max-width: 68rem) { .band { background: #1b1150; } .stage { width: 100%; margin-left: 0; } }
 @media (max-width: 44rem) { .stage { width: 100vw; margin-inline: calc(50% - 50vw); } }
-
-/* the same scene on the first screen of «Launch» (Roma, 2458): that ground is not flat, so the scene has a card of its own; the empty floor under it is cut, the callouts stay whole */
-.card { position: relative; width: 100%; aspect-ratio: 1080 / 890; overflow: hidden; border-radius: 24px; background: #1b1150; }
-.card > div { width: 100%; aspect-ratio: 1080 / 1000; }
-.card [data-on] > .film { opacity: 1; }
-.card button { left: 0.9rem; bottom: calc(11% + 0.9rem); }

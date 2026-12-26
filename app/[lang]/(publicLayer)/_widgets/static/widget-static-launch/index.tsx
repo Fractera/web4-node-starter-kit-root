@@ -12,8 +12,7 @@ import { Buttons } from "../widget-static-architecture"
 import a from "../widget-static-architecture/architecture.module.css"
 import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
-import { TeamFilm } from "../widget-static-fractera-home/team-film"
-import team from "../widget-static-fractera-home/team.module.css"
+import { TeamScene } from "../widget-static-fractera-home/team-scene"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords } from "../widget-static-fractera-home/words"
 import { BuildingLink, MoreLink, PlaceLink, StartersLink } from "../widget-static-next-pages/more-link"
@@ -104,7 +103,7 @@ export function Launch({ lang }: { lang: string }) {
             <Buttons lang={lang} get={w.hero.get} code={w.hero.code} to="#computer" second={{ label: w.hero.jump, href: "#compare" }} />
             <ul data-block="lc059" className={home.facts}>{w.hero.facts.map((f) => <li data-block="lc060" key={f}><Check aria-hidden />{f}</li>)}</ul>
           </div>
-          <TeamFilm lang={lang} heading={w.hero.h1} control={homeWords(lang).architecture.board.control} sizes="(max-width: 68rem) 92vw, 46vw" className={team.card} first />
+          <TeamScene lang={lang} heading={w.hero.h1} control={homeWords(lang).architecture.board.control} />
         </div>
       </section>
       {guided.map(({ id, icon, t, ...more }, i) => (

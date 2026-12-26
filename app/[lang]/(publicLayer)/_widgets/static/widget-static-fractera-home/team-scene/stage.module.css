@@ -1,0 +1,11 @@
+/* The scene without a ground: 1080 × 890 units, 35 % larger than its column (Roma, 2552). The right side of the last phone, unit 972, stands 40 px from the edge of the window (2560) as long as that
+   does not tear the scene off the words: on a very wide window it stays with its column. */
+.place { --side: max(calc((100vw - var(--home-w)) / 2), clamp(20px, 5vw, 72px)); width: 130%; margin-left: min(0px, calc(-17% + var(--side) - 24px)); }
+@media (min-width: 88rem) { .place { width: 135%; margin-left: min(0px, calc(-21.5% + var(--side) - 40px)); } }
+.place > div { width: 100%; aspect-ratio: 1080 / 890; }
+.picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* the button stands clear of the words and their keys */
+.place button { left: 12%; }
+/* one column: the still picture as wide as the words, a phone gives it the whole screen */
+@media (max-width: 68rem) { .place { width: min(100%, 44rem); margin-inline: auto; } }
+@media (max-width: 44rem) { .place { width: 100vw; margin-inline: calc(50% - 50vw); } }

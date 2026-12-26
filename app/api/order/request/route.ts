@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { takeOrder } from "@/lib/orders/order-request"
 import { brand } from "@/lib/brand"
-import { dollars, FIRST, launchWords, PLANS, TOGETHER } from "@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/words"
+import { dollars, FIRST, HQ, launchWords, PLANS, TOGETHER } from "@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/words"
 
 // Open to everyone, so it is narrow (Roma, Telegram 2504): only this site's own pages, five requests an hour from one address, sixty a day in all; what was chosen is written by the server from its own lists.
 export const dynamic = "force-dynamic"
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   const w = launchWords("ru"), p = w.prices, plan = PLANS.find((x) => x.ram === b?.ram), n = b?.backup === true ? 1 : 0
   const size = plan ? `${plan.ram} ${p.gb}${n ? ", с резервным копированием" : ""}` : ""
   const what = b?.kind === "year" && plan ? `${w.ready.kicker}, ${size}, ${dollars(plan.year[n], "ru")} ${p.year}` : b?.kind === "month" && plan ? `${w.all.kicker}, ${size}, ${dollars(plan.month[n], "ru")} ${p.month}`
-    : b?.kind === "together" ? `${w.together.kicker}, ${dollars(TOGETHER, "ru")}` : b?.kind === "team" ? `${w.team.kicker}, разбор за ${dollars(FIRST, "ru")}` : ""
+    : b?.kind === "hq" ? `${w.hq.kicker}, ${dollars(HQ, "ru")} ${p.month}` : b?.kind === "together" ? `${w.together.kicker}, ${dollars(TOGETHER, "ru")}` : b?.kind === "team" ? `${w.team.kicker}, разбор за ${dollars(FIRST, "ru")}` : ""
   if (!what || !b?.kind) return no("unknown order", 400)
   if (tooMany(req.headers.get("cf-connecting-ip") ?? "local")) return no("too many requests", 429)
   try {

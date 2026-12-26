@@ -1,7 +1,7 @@
 "use client"
 // @local — the order on the page «Launch» (Roma to the core, Telegram 2461, 2465, 2466, 2472): a raised key with a price or «Order» sinks a little under the pointer and deeper under the finger, and opens one
 // window with the terms: what is paid now, what later, when it is ready. One window for all the keys of the page; the words come once, from the server. Under the terms a visitor leaves a mail and two confirmations
-// (2504); the owner gets a letter, the visitor reads when the payment opens. The drawer with Stripe's form waits for that day: the architect opens it by the address ?pay=test.
+// (2504); a Personal HQ is paid whole, so the drawer of the first payment is not for it (2596); the owner gets a letter, the visitor reads when the payment opens. The drawer with Stripe's form waits for that day: the architect opens it by the address ?pay=test.
 import dynamic from "next/dynamic"
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { CircleCheck } from "lucide-react"
@@ -10,12 +10,12 @@ import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { OrderAsk, type AskWords } from "./order-ask.client"
-import { dollars, FIRST, PLANS, TOGETHER } from "./plans"
+import { dollars, FIRST, HQ, PLANS, TOGETHER } from "./plans"
 import s from "./launch.module.css"
 
 const OrderPay = dynamic(() => import("./order-pay.client"), { ssr: false })
 
-export type OrderKind = "year" | "month" | "together" | "team"
+export type OrderKind = "year" | "month" | "together" | "team" | "hq"
 type Kind = { name: string; line: string; per?: string; steps: string[][] }
 type Words = { kinds: Record<OrderKind, Kind>; gb: string; backup: string; law: string[][]; ask: AskWords & { sent: string; sentText: string }; pay: { key: string; title: string; wait: string; fail: string; done: string; doneText: string } }
 type Order = { kind: OrderKind; ram?: number; backup: boolean }
@@ -42,7 +42,7 @@ export function OrderWindow({ lang, words, ui, children }: { lang: string; words
   // the window has many keys and no trigger of its own: the focus goes back to the key that opened it, after the window has left
   const change = (o: boolean) => { setOpen(o); if (!o) setTimeout(() => from.current?.focus({ preventScroll: true }), 250) }
   const { kind, ram, backup } = order, k = words.kinds[kind], plan = PLANS.find((x) => x.ram === ram)
-  const price = plan && (kind === "year" || kind === "month") ? plan[kind][backup ? 1 : 0] : kind === "together" ? TOGETHER : FIRST
+  const price = plan && (kind === "year" || kind === "month") ? plan[kind][backup ? 1 : 0] : kind === "together" ? TOGETHER : kind === "hq" ? HQ : FIRST
   const sum = { first: dollars(FIRST, lang), rest: dollars(price - FIRST, lang), price: dollars(price, lang) }
   const title = kind === "team" ? k.name : [k.name, ram ? `${ram} ${words.gb}` : "", `${sum.price} ${k.per ?? ""}`.trim()].filter(Boolean).join(", ")
   return (
@@ -61,7 +61,7 @@ export function OrderWindow({ lang, words, ui, children }: { lang: string; words
             </ol>
             <p data-block="lc202" className={s.termsLaw}>{words.law.map(([name, slug]) => <a data-block="lc203" key={slug} href={`/${lang}/${slug}`} target="_blank" rel="noopener">{name}</a>)}</p>
             <OrderAsk words={words.ask} order={order} lang={lang} onSent={setSentTo} />
-            {tester ? <Button data-block="lc208" type="button" variant="bare" size="bare" className={cn(s.key, s.keyPay)} onClick={() => { setOpen(false); setPaying(order) }}>{fill(words.pay.key, sum)}</Button> : null}
+            {tester && kind !== "hq" ? <Button data-block="lc208" type="button" variant="bare" size="bare" className={cn(s.key, s.keyPay)} onClick={() => { setOpen(false); setPaying(order) }}>{fill(words.pay.key, sum)}</Button> : null}
           </>
         )}
       </AppDialog>
@@ -71,7 +71,7 @@ export function OrderWindow({ lang, words, ui, children }: { lang: string; words
   )
 }
 
-export function OrderKey({ kind, ram, tone, children }: { kind: OrderKind; ram?: number; tone?: "grey" | "red"; children: ReactNode }) {
+export function OrderKey({ kind, ram, tone, children }: { kind: OrderKind; ram?: number; tone?: "red"; children: ReactNode }) {
   const open = useContext(Open)
-  return <Button data-block="lc197" data-order={kind} type="button" variant="bare" size="bare" aria-haspopup="dialog" className={cn(s.key, tone === "grey" && s.keyGrey, tone === "red" && s.keyRed)} onClick={() => open(kind, ram)}>{children}</Button>
+  return <Button data-block="lc197" data-order={kind} type="button" variant="bare" size="bare" aria-haspopup="dialog" className={cn(s.key, tone === "red" && s.keyRed)} onClick={() => open(kind, ram)}>{children}</Button>
 }

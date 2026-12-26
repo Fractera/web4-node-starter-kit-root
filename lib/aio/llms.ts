@@ -30,6 +30,7 @@ const LLMS_EXTRA = LLMS_EXTRA_JSON as Record<string, { file: string; text: strin
 
 const SECTION_TITLES: Record<Surface['section'], { en: string } & Record<string, string>> = {
   main: { en: "Pages", ru: "Страницы", de: "Seiten", es: "Páginas", fr: "Pages", it: "Pagine", pt: "Páginas", tr: "Sayfalar", zh: "页面" },
+  launch: { en: "Ways to set up an AI agent, one by one", ru: "Способы запуска ИИ-агента по одному", de: "Wege, einen KI-Agenten einzurichten", es: "Formas de instalar un agente de IA", fr: "Façons d’installer un agent IA", it: "Modi per installare un agente IA", pt: "Formas de instalar um agente de IA", tr: "Yapay zekâ ajanı kurmanın yolları", zh: "部署 AI 智能体的方式" },
   starters: { en: "AI agent starters, open source", ru: "Стартеры ИИ-агентов с открытым кодом", de: "KI-Agenten-Starter mit offenem Code", es: "Starters de agentes de IA con código abierto", fr: "Starters d’agents IA à code ouvert", it: "Starter per agenti IA con codice aperto", pt: "Starters de agentes de IA com código aberto", tr: "Açık kodlu yapay zekâ ajanı başlangıç paketleri", zh: "开源 AI 智能体启动包" },
   building: { en: "Building websites and apps, part by part", ru: "Строительство сайтов и приложений по частям" },
   architecture: { en: "Architecture, part by part", ru: "Архитектура по частям" },
@@ -92,7 +93,7 @@ export function buildLlmsTxt(lang: string): string {
     '',
   )
 
-  for (const section of ['main', 'building', 'starters', 'architecture', 'skills', 'articles', 'legal'] as const) {
+  for (const section of ['main', 'launch', 'building', 'starters', 'architecture', 'skills', 'articles', 'legal'] as const) {
     const rows = surfaces.filter(s => s.section === section)
     if (!rows.length) continue
     out.push(`## ${sectionTitle(section, lang)}`, '')

@@ -5,6 +5,7 @@ import { getAppConfig, metaForLang } from '@/config/app-config'
 import { branchChildren, branchRoot, wordsIn } from '@/lib/page-tree'
 import { WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/_widgets/markdown'
 import { WIDGET_MARKDOWN as BLOG_WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/blog/_widgets/markdown'
+import { WIDGET_MARKDOWN as LAUNCH_WIDGET_MARKDOWN } from '@/app/[lang]/(publicLayer)/launch/_widgets/markdown'
 import { allPosts, postWords } from '@/app/[lang]/(publicLayer)/blog/_libs/posts'
 import { hubMarkdown } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/markdown'
 import { hubWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/words'
@@ -31,7 +32,7 @@ export type Surface = {
   title: string
   description: string
   /** Раздел карты, в который попадает ссылка. */
-  section: 'main' | 'building' | 'starters' | 'architecture' | 'skills' | 'articles' | 'legal'
+  section: 'main' | 'launch' | 'building' | 'starters' | 'architecture' | 'skills' | 'articles' | 'legal'
   /** Полный текст в markdown — считается лениво, он нужен не всем читателям. */
   body: () => string
 }
@@ -91,6 +92,15 @@ export function publicSurfaces(lang: string): Surface[] {
         return (first.startsWith('# ') ? [first, '', lead, ...rest] : [`# ${page.title.split("%SITE%").join(home.siteName)}`, '', lead, '', text]).join('\n').trim()
       },
     })
+  }
+
+  // Roma to the core, 2596: a page for every way to launch, in every language like «Launch» itself; its widget brings its own heading.
+  for (const child of branchChildren('(publicLayer)', 'launch')) {
+    const page = wordsIn(child, lang)
+    surfaces.push({ subPath: `/launch/${child.slug}`, title: page.title, description: page.description, section: 'launch', body: () => {
+      const [first, ...rest] = pageToMarkdown(page.body, home.siteName, (k) => LAUNCH_WIDGET_MARKDOWN[k]?.(lang) ?? '').trim().split('\n')
+      return [first, '', `> ${page.description}`, ...rest].join('\n').trim()
+    } })
   }
 
   // Roma to the core, 1977: the router of the starters, a folder of its own beside the store's lists.

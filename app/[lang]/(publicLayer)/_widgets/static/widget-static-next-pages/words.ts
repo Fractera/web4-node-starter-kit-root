@@ -76,15 +76,15 @@ export const secondWord = (key: keyof typeof SECOND, lang: string) => (SECOND[ke
 
 /** «Launch» (Roma to the core, 2354, 2357): the line under the screens about the home computer and the server, and from there to the document that compares the two. */
 const LAUNCH: Record<string, { line: string; place: string }> = {
-  ru: { line: "Семь способов запустить ИИ-агента", place: "Домашний компьютер или сервер: что выбрать" },
-  en: { line: "Seven ways to set up an AI agent", place: "Home computer or server: which to choose" },
-  de: { line: "Sieben Wege, einen KI-Agenten einzurichten", place: "Computer zu Hause oder Server: was passt" },
-  es: { line: "Siete formas de instalar un agente de IA", place: "Ordenador de casa o servidor: qué elegir" },
-  fr: { line: "Sept façons d’installer un agent IA", place: "Ordinateur à la maison ou serveur : que choisir" },
-  it: { line: "Sette modi per installare un agente IA", place: "Computer di casa o server: che cosa scegliere" },
-  pt: { line: "Sete formas de instalar um agente de IA", place: "Computador de casa ou servidor: o que escolher" },
-  tr: { line: "Yapay zekâ ajanı kurmanın yedi yolu", place: "Ev bilgisayarı mı sunucu mu: hangisi" },
-  zh: { line: "部署 AI 智能体的七种方式", place: "家用电脑还是服务器：该选哪个" },
+  ru: { line: "Восемь способов запустить ИИ-агента", place: "Домашний компьютер или сервер: что выбрать" },
+  en: { line: "Eight ways to set up an AI agent", place: "Home computer or server: which to choose" },
+  de: { line: "Acht Wege, einen KI-Agenten einzurichten", place: "Computer zu Hause oder Server: was passt" },
+  es: { line: "Ocho formas de instalar un agente de IA", place: "Ordenador de casa o servidor: qué elegir" },
+  fr: { line: "Huit façons d’installer un agent IA", place: "Ordinateur à la maison ou serveur : que choisir" },
+  it: { line: "Otto modi per installare un agente IA", place: "Computer di casa o server: che cosa scegliere" },
+  pt: { line: "Oito formas de instalar um agente de IA", place: "Computador de casa ou servidor: o que escolher" },
+  tr: { line: "Yapay zekâ ajanı kurmanın sekiz yolu", place: "Ev bilgisayarı mı sunucu mu: hangisi" },
+  zh: { line: "部署 AI 智能体的八种方式", place: "家用电脑还是服务器：该选哪个" },
 }
 export const launchLine = (lang: string) => (LAUNCH[lang] ?? LAUNCH.en).line
 export const placeLine = (lang: string) => (LAUNCH[lang] ?? LAUNCH.en).place

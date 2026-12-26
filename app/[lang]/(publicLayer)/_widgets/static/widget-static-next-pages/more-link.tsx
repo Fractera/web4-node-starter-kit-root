@@ -43,3 +43,8 @@ export function LaunchLink({ lang, hash = "" }: { lang: string; hash?: string })
 export function PlaceLink({ lang }: { lang: string }) {
   return <Link data-block="np025" href={`/${docLang(lang)}/${ARCHITECTURE}/home-server-vs-vps`} hrefLang={docLang(lang)} className={s.more}>{placeLine(lang)}<ArrowRight aria-hidden /></Link>
 }
+
+/** The same line with the words and the address of the caller: between the pages of the ways of «Launch» (Roma to the core, Telegram 2596). */
+export function PlainLink({ href, label }: { href: string; label: string }) {
+  return <Link data-block="np027" href={href} className={s.more}>{label}<ArrowRight aria-hidden /></Link>
+}

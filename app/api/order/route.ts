@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth/get-session"
 import { brand } from "@/lib/brand"
 import { neighbourFetch } from "@/lib/neighbour.mjs"
 import { dollars, FIRST, launchWords, PLANS } from "@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/words"
+import { slugOf } from "@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/ways"
 
 // THE PAYMENT DRAWER OF /launch (Roma to the core, Telegram 2461, 2466, 2026-12-26). The sum is counted here, never taken from the browser: the first payment of every order is FIRST dollars.
 // 🔒 Test mode until January 1: only the signed-in architect gets a form; the Stripe element refuses a live key for it. The keys live in that element, this door knows none of them.
@@ -11,6 +12,8 @@ export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
 const KINDS = ["year", "month", "together", "team"] as const
+// the window that reads the answer of Stripe stands on the page of the way, no more on /launch (Roma, 2596)
+const PAGE = { year: "ready", month: "all", together: "together", team: "team" } as const
 const no = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status, headers: HEADERS })
 
 async function refusal(req: NextRequest) {
@@ -32,7 +35,7 @@ export async function POST(req: NextRequest) {
   const text = pay.agree.replaceAll("{first}", first).replace("{terms}", `${site}/${lang}/terms`).replace("{refunds}", `${site}/${lang}/refunds`)
   const r = await neighbourFetch("stripe", "/api/stripe-checkout", {
     method: "POST", signal: AbortSignal.timeout(20000),
-    body: JSON.stringify({ element: "root", reference: `launch-${kind}${plan ? `-${plan.ram}` : ""}${b?.backup ? "-backup" : ""}-${Date.now()}`, amount: FIRST * 100, currency: "usd", description: `Fractera: ${what}`, ui: "embedded", returnUrl: `${site}/${lang}/launch?paid={CHECKOUT_SESSION_ID}`, consent: { text } }),
+    body: JSON.stringify({ element: "root", reference: `launch-${kind}${plan ? `-${plan.ram}` : ""}${b?.backup ? "-backup" : ""}-${Date.now()}`, amount: FIRST * 100, currency: "usd", description: `Fractera: ${what}`, ui: "embedded", returnUrl: `${site}/${lang}/launch/${slugOf(PAGE[kind])}?paid={CHECKOUT_SESSION_ID}`, consent: { text } }),
   }).catch(() => null)
   const a = (await r?.json().catch(() => null)) as { clientSecret?: string; publishableKey?: string; error?: string } | null
   if (!r?.ok || !a?.clientSecret || !a.publishableKey) return no(a?.error ?? "the payment service did not answer", 502)

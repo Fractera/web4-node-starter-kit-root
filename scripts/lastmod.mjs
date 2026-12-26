@@ -15,9 +15,11 @@ const abs = (p) => path.join(ROOT, p), dirs = (p) => (fs.existsSync(abs(p)) ? fs
 const wordFiles = (dir) => (fs.existsSync(abs(dir)) ? fs.readdirSync(abs(dir), { recursive: true }).map(String).filter((f) => /(^|\/)words[^/]*\.(ts|json)$|(^|\/)words\/.*\.(ts|json)$/.test(f)).sort().map((f) => `${dir}/${f}`) : [])
 
 const pages = {}
-for (const [branch, base] of [['_pages', ''], ['ai-workspace-architect/_pages', '/ai-workspace-architect'], ['ai-agents-for-websites-and-apps/_pages', '/ai-agents-for-websites-and-apps'], ['starters/_pages', '/starters'], ['design/_pages', '/design'], ['blog/_pages', '/blog']]) {
+for (const [branch, base] of [['_pages', ''], ['ai-workspace-architect/_pages', '/ai-workspace-architect'], ['ai-agents-for-websites-and-apps/_pages', '/ai-agents-for-websites-and-apps'], ['launch/_pages', '/launch'], ['starters/_pages', '/starters'], ['design/_pages', '/design'], ['blog/_pages', '/blog']]) {
   for (const slug of dirs(`${PUB}/${branch}`)) pages[`${base}/${slug}`] = [`${PUB}/${branch}/${slug}/${LANG}.json`]
 }
+// the pages of the ways take their words from the files of «Launch»: the English one is what search sees
+for (const slug of dirs(`${PUB}/launch/_pages`)) pages[`/launch/${slug}`].push(`${W}/widget-static-launch/words-${LANG}.json`)
 for (const [sub, w] of Object.entries(WIDGETS)) pages[sub] = [...(pages[sub] ?? []), ...wordFiles(`${W}/${w}`)]
 
 const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {}, today = new Date().toISOString().slice(0, 10), next = {}

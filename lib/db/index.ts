@@ -7,18 +7,6 @@ import { remoteDb } from "./remote-client"
 import { dataService } from "@/lib/fractera/data-service"
 
 const SCHEMA = `
-  -- Requests left in the window of an order on /launch (Roma to the core, Telegram 2504, 2026-12-26). told: mail | telegram | none.
-  CREATE TABLE IF NOT EXISTS launch_orders (
-    id         TEXT PRIMARY KEY NOT NULL,
-    kind       TEXT NOT NULL,
-    ram        INTEGER,
-    backup     INTEGER NOT NULL DEFAULT 0,
-    lang       TEXT NOT NULL,
-    email      TEXT NOT NULL,
-    what       TEXT NOT NULL,
-    told       TEXT NOT NULL DEFAULT 'none',
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  );
   CREATE TABLE IF NOT EXISTS products (
     id         TEXT PRIMARY KEY NOT NULL,
     name       TEXT NOT NULL,

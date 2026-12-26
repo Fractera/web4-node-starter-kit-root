@@ -9,6 +9,13 @@ import { db } from "@/lib/db"
 // which brings the same words into the main chat in Telegram. The buyer's address goes to the owner only; the letter is plain text, so nothing typed by a stranger is ever markup.
 export type OrderRequest = { kind: string; ram: number | null; backup: boolean; lang: string; email: string; what: string }
 
+// The table is made here by one statement of its own: the data element runs one statement a call, so the whole SCHEMA of lib/db is refused there («more than one statement», seen live on 2026-12-26).
+// told: mail | telegram | none.
+const TABLE = `CREATE TABLE IF NOT EXISTS launch_orders (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL, ram INTEGER, backup INTEGER NOT NULL DEFAULT 0, lang TEXT NOT NULL, email TEXT NOT NULL, what TEXT NOT NULL,
+  told TEXT NOT NULL DEFAULT 'none', created_at TEXT NOT NULL DEFAULT (datetime('now')))`
+let table: Promise<unknown> | null = null
+const ready = () => (table ??= Promise.resolve(db.exec(TABLE)).catch((e) => { table = null; throw e }))
+
 const OWNER = "admin@fractera.ai", FROM = `Fractera <${OWNER}>`
 
 async function letter(subject: string, text: string, replyTo: string): Promise<boolean> {
@@ -41,6 +48,7 @@ async function again(o: OrderRequest): Promise<boolean> {
 }
 
 export async function takeOrder(o: OrderRequest): Promise<void> {
+  await ready()
   if (await again(o)) return
   const id = randomUUID()
   await db.prepare("INSERT INTO launch_orders (id, kind, ram, backup, lang, email, what) VALUES (?, ?, ?, ?, ?, ?, ?)").run(id, o.kind, o.ram, o.backup ? 1 : 0, o.lang, o.email, o.what)

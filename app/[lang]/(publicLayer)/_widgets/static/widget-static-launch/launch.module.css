@@ -112,6 +112,11 @@
 .terms p { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--muted-foreground); text-wrap: pretty; }
 /* the form of a request: the second tick is dim until the first is given, the key is dim until both are */
 .ask { display: grid; gap: 1rem; margin-top: 1.25rem; padding-top: 1.35rem; border-top: 1px solid var(--border); }
+.google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--input); border-radius: 12px; font-size: 1.0625rem; font-weight: 600; color: var(--foreground); cursor: default; }
+.google:disabled { opacity: 0.62; }
+.google svg { width: 1.25rem; height: 1.25rem; }
+.googleSoon { padding: 0.05rem 0.55rem; border-radius: 99px; font-size: 0.8125rem; font-weight: 600; color: var(--muted-foreground); background: var(--muted); }
+.or { margin: 0; text-align: center; font-size: 0.9375rem; color: var(--muted-foreground); }
 .askMail { display: grid; gap: 0.45rem; }
 .askMail label { font-size: 1rem; font-weight: 650; }
 .ask .askInput { height: 3rem; font-size: 1.0625rem; font-family: inherit; }

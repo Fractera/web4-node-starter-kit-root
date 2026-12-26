@@ -1,0 +1,572 @@
+{
+  "title": "AI Email Agent Starter: Letters, Answers, Matters",
+  "description": "AI email agent starter: letters from your own mailbox after approval, answers found even in spam, an email becomes a matter. Compared with Fyxer and Shortwave.",
+  "keywords": "AI email agent starter, email agent starter, Fyxer alternative self-hosted, Shortwave alternative, AI inbox assistant open source, Gmail Telegram AI agent, AI email replies",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Mail works with your ordinary mailbox and serves every application of a node. It sends emails after your approval, finds the answers to them even in spam, and determines which matter each answer belongs to. Incoming emails are sorted by topic and state, and you talk about them in Telegram.",
+      "bid": "ss000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the AI email agent starter solves",
+      "bid": "ss001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Correspondence lives apart from work. A request came by email, the agreement stayed in a chat, the deadline is in a calendar, and a person puts them together.",
+        "The answer to an important request lands in spam or comes from another address. An agent that compares names takes somebody else's email for it or finds nothing.",
+        "An agent with direct access to a mailbox can send an email without asking and repeat it after a failure. For the recipient these are two identical requests from one person.",
+        "Emails contain passwords, codes and private matters. If a language model reads them first, it is too late to filter."
+      ],
+      "bid": "ss002"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is made for a person who runs their affairs by correspondence: orders, repairs, school, suppliers, clients. And for applications that need to write to somebody in that person's name and wait for the answer.",
+      "bid": "ss003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "ss004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Code proves whose answer it is. It checks the number of the original email, the address with a tag and the confirmed domain of the sender. A name in a signature is no proof.",
+        "One email is sent once. Its number is written down before sending, and after a failure the service looks for that email in Sent and only then decides what to do.",
+        "An email and a matter are linked. A request in an email becomes a matter, and the answer to your own request returns to the matter it left from.",
+        "Approval applies to the exact text and the exact address. One word changes, and a new approval is required."
+      ],
+      "bid": "ss005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a service of its own",
+      "bid": "ss006"
+    },
+    {
+      "kind": "text-p",
+      "text": "A mailbox password opens all correspondence, so there must be one place for it. The applications of the node never receive the password: they pass a text and recipients, and get back the state of sending and the answers. Every application has its own mailbox and its own history of emails.",
+      "bid": "ss007"
+    },
+    {
+      "kind": "text-p",
+      "text": "Waiting needs a process of its own too. An answer comes in an hour or in two weeks, and all that time the application keeps neither a dialogue with a model nor a connection open.",
+      "bid": "ss008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "ss009"
+    },
+    {
+      "kind": "text-p",
+      "text": "Sending, the search for answers and the protection against a repeat are written and lie in the open code. Topics, rules and the tone of emails are different for everybody, and the Claude Code agent that lives in the folder of this service changes them. It goes on building if you see your mail differently.",
+      "bid": "ss010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ss011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add the topic Investors and tell me about such emails at once\"",
+        "\"Every Friday list the people who have not answered me during the week\"",
+        "\"Write to suppliers in Spanish and show me the translation before sending\""
+      ],
+      "bid": "ss012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "ss013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is made of",
+      "bid": "ss014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Sending",
+          "SMTP, a separate email to each recipient",
+          "a copy stays in Sent, other recipients are not visible"
+        ],
+        [
+          "Reading",
+          "IMAP: inbox, sent, spam",
+          "emails stay in the mailbox, links and attachments are not opened"
+        ],
+        [
+          "Servers of the mailbox",
+          "Gmail, iCloud and Migadu are known in advance, others by the records of the domain",
+          "the servers are found from the email address"
+        ],
+        [
+          "Whose answer it is",
+          "Message-ID, a tag in the address, DMARC and DKIM",
+          "code decides, without a model"
+        ],
+        [
+          "Content of outgoing email",
+          "a model chosen by the core",
+          "refuses advertising, and has no tools"
+        ],
+        [
+          "Sorting of incoming email",
+          "entry: Haiku or Jev; live emails: Sonnet",
+          "topic, state, summary, matter"
+        ],
+        [
+          "Password",
+          "a protected window of the node",
+          "does not reach the chat, the log or the model"
+        ],
+        [
+          "Agent",
+          "Claude Code, its own instruction",
+          "maintains and extends the service"
+        ]
+      ],
+      "bid": "ss015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it takes and what it returns",
+      "bid": "ss016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "It takes",
+        "It returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/mailbox`",
+          "the address of the mailbox and the name of the sender",
+          "the servers found, or a window for the password"
+        ],
+        [
+          "`GET /api/mailbox`",
+          "the key of the application",
+          "the state of the mailbox at this minute"
+        ],
+        [
+          "`POST /api/jobs`",
+          "the tool mail, a key, recipients, subject, text",
+          "the state of the job"
+        ],
+        [
+          "`GET /api/jobs/<key>`",
+          "the key",
+          "the state and the answers: who, when, the text, the spam mark"
+        ],
+        [
+          "`DELETE /api/jobs/<key>`",
+          "the key",
+          "the end of waiting"
+        ]
+      ],
+      "bid": "ss017"
+    },
+    {
+      "kind": "text-p",
+      "text": "A request for a price sent to two craftsmen:",
+      "bid": "ss018"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/jobs\n{ \"tool\": \"mail\", \"key\": \"chest-repair-1\", \"answers\": true,\n  \"input\": {\n    \"to\": [{ \"address\": \"pedro@example.com\", \"name\": \"Pedro\" },\n           { \"address\": \"ana@example.com\", \"name\": \"Ana\" }],\n    \"subject\": \"Repair of a chest of drawers\",\n    \"text\": \"Hello! The drawer squeaks and sticks. What would the repair cost?\" } }",
+      "bid": "ss019"
+    },
+    {
+      "kind": "text-p",
+      "text": "One job takes 1 to 20 recipients and up to 20,000 characters of text. Answers are awaited for 17 days, and all that time the job has the state waiting and occupies no seat.",
+      "bid": "ss020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How an email finds its matter",
+      "bid": "ss021"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service checks the signs in order and stops at the first match.",
+      "bid": "ss022"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The email answers ours. Every email sent has a Message-ID, and the mail program puts it into the answer.",
+        "The email came to an address with a tag. Every recipient has a tag of their own in the return address, so an answer is recognised even in a new conversation.",
+        "The email came from the person we wrote to, or from their organisation. For an email from spam the mail server must confirm the domain through DMARC or DKIM.",
+        "Nothing matched. The email is shown to the person with a question and does not join the matter by itself."
+      ],
+      "ordered": true,
+      "bid": "ss023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Automatic replies such as \"request received\" are told apart from the answers of people by service headers. A notice that an email was not delivered returns to the matter as a line of its own, so that another way of contact can be chosen.",
+      "bid": "ss024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How incoming emails are sorted",
+      "bid": "ss025"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "Topics: family and school, home, money, health, work, travel, shopping, newsletters. You can add a topic of your own.",
+        "States: waiting for me, I am waiting, do without an answer, for information, noise.",
+        "Topics and states become labels in Gmail itself. Emails are not moved and not deleted.",
+        "Urgent emails come to the chat at once, the other important ones in one morning summary.",
+        "Newsletters go into the group Offers. An email about a cancellation, a debt or a disconnection stays among the live ones even if it was sent as a newsletter."
+      ],
+      "bid": "ss026"
+    },
+    {
+      "kind": "text-p",
+      "text": "The full text is kept in your mailbox. The node holds a summary, the link to the matter and the number by which the whole email is opened.",
+      "bid": "ss027"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Passwords and codes in emails",
+      "bid": "ss028"
+    },
+    {
+      "kind": "text-p",
+      "text": "By the rules of the service, code on your computer checks an email first. It looks at the word nearby, the length of the value and the characters it is made of.",
+      "bid": "ss029"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "What the email contains",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "A login together with a password, a key, a sign-in code",
+          "the email is not passed to a model, the chat shows the line \"Sign-in details\" and the button \"In Gmail\""
+        ],
+        [
+          "A password without a login, a card number",
+          "the value is replaced with the word \"hidden\""
+        ],
+        [
+          "A door code",
+          "stays visible: it is needed at the entrance"
+        ]
+      ],
+      "bid": "ss030"
+    },
+    {
+      "kind": "text-p",
+      "text": "In a check on 26 December 2026 the rule hid 19 values in 20 invented emails and spoiled none of 152 ordinary ones. A password in a picture or inside a PDF is not recognised by such a rule.",
+      "bid": "ss031"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Mail and browser: joint work",
+      "bid": "ss032"
+    },
+    {
+      "kind": "text-p",
+      "text": "Mail knows what was written to you, and the [browser starter](/en/starters/browser) sees what is on the site. A record of the request connects them: the site, the time, the text and the address with a tag.",
+      "bid": "ss033"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Situation",
+        "What mail does",
+        "What the browser does"
+      ],
+      "rows": [
+        [
+          "A request through a form on a site",
+          "catches the answer and puts it into the same matter",
+          "fills in the form and sends it after approval"
+        ],
+        [
+          "A site asks to confirm an address",
+          "finds the email and shows one button",
+          "opens the link in a clean window without your sign-ins"
+        ],
+        [
+          "A site does not let programs in",
+          "writes an email to the company",
+          "stops and gives the reason"
+        ],
+        [
+          "A suspicious bill has come",
+          "names the sender and the amount",
+          "checks the debt on the real site, not by the link in the email"
+        ],
+        [
+          "An order is on its way",
+          "takes the number from the email",
+          "looks up the status on the delivery site"
+        ],
+        [
+          "A forgotten subscription",
+          "finds the emails about payments",
+          "goes as far as the cancel button and waits for you"
+        ]
+      ],
+      "bid": "ss034"
+    },
+    {
+      "kind": "text-p",
+      "text": "This is one matter from beginning to end. You write: \"The chest of drawers squeaks, find somebody to repair it\". The browser finds three craftsmen. Mail writes to two of them, and for the third the browser fills in a form. The site asks to confirm the address, and you press one button. The answers come to the chat of the matter, and one of them was found in spam. You choose a craftsman, the others receive a polite refusal, and the day of the repair goes into the plan.",
+      "bid": "ss035"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who decides what",
+      "bid": "ss036"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Decision",
+        "Who makes it"
+      ],
+      "rows": [
+        [
+          "To send this text to this recipient",
+          "the person"
+        ],
+        [
+          "To agree to a price, a prepayment or a contract",
+          "the person"
+        ],
+        [
+          "Whose answer it is, when there is proof",
+          "code"
+        ],
+        [
+          "Whose answer it is, when there is no proof",
+          "the person"
+        ],
+        [
+          "The topic and the summary of an email",
+          "the model"
+        ],
+        [
+          "To repeat sending after a failure",
+          "code, and in doubt the person"
+        ]
+      ],
+      "bid": "ss037"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Advantages and where to check them",
+      "bid": "ss038"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Advantage",
+        "Where to check"
+      ],
+      "rows": [
+        [
+          "An email is not sent twice",
+          "lib/mail/send.mjs: the number of the email is written down before sending"
+        ],
+        [
+          "A stranger with a known name does not get into a matter",
+          "lib/mail/whose.mjs: number, tag, confirmed domain"
+        ],
+        [
+          "An application does not see another one's mailbox",
+          "the folder is taken from the key of the caller"
+        ],
+        [
+          "Advertising is refused",
+          "lib/mail/send.mjs: the text is checked before the first email"
+        ],
+        [
+          "Failure scenarios are described by samples",
+          "lib/mail/mail.test.mjs is part of every build"
+        ]
+      ],
+      "bid": "ss039"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "ss040"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The HQ in Telegram](/en/starters/personal-hq): shows the emails of the day, asks for approval and keeps the matters they belong to.",
+        "[The browser for forms and sites](/en/starters/browser): fills in what cannot be sent by email and checks on the site what an email claims.",
+        "[The knowledge graph](/en/starters/knowledge-graph): the place for the links between people, matters and emails.",
+        "[Storage for attachments](/en/starters/file-storage): an invoice or a layout goes there when you put it into a matter.",
+        "How a request becomes a matter with steps and a deadline is described in [project management for AI agents](/en/ai-workspace-architect/ai-project-management)."
+      ],
+      "bid": "ss041"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Compared with Fyxer, Shortwave and Inbox Zero",
+      "bid": "ss042"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Fyxer",
+        "Shortwave",
+        "Inbox Zero"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a mail service for the agents of a node",
+          "an assistant on top of a mailbox",
+          "an email client with AI",
+          "an open source assistant and client"
+        ],
+        [
+          "Where it runs",
+          "your computer or server",
+          "their cloud",
+          "their cloud",
+          "their cloud or your server"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "a free plan, Pro at $37 a month billed annually",
+          "from $30 per seat a month",
+          "open source, AGPL v3"
+        ],
+        [
+          "Mailboxes",
+          "Gmail, iCloud, Migadu, others by the records of the domain",
+          "Gmail and Outlook",
+          "not described on the page we read",
+          "Gmail and Outlook"
+        ],
+        [
+          "Sends emails",
+          "yes, after approval of the text",
+          "no, it prepares drafts",
+          "not described on the page we read",
+          "the page we read describes drafts"
+        ],
+        [
+          "Control from Telegram",
+          "yes",
+          "not described on the page we read",
+          "not described on the page we read",
+          "yes"
+        ],
+        [
+          "An email becomes a matter with steps",
+          "yes",
+          "a list of follow-ups",
+          "not described on the page we read",
+          "a list of emails awaiting a reply"
+        ],
+        [
+          "Work together with a browser on sites",
+          "yes, through the neighbouring service",
+          "not described on the page we read",
+          "web search",
+          "not described on the page we read"
+        ]
+      ],
+      "bid": "ss043"
+    },
+    {
+      "kind": "text-p",
+      "text": "The facts were read on the companies' own pages and in their repositories on 26 December 2026.",
+      "bid": "ss044"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to take",
+      "bid": "ss045"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: correspondence is linked to matters, the agent writes emails after your approval, and you run it from Telegram.",
+        "Fyxer: a team on Gmail or Outlook that wants drafts in its own tone and meeting recordings without installation.",
+        "Shortwave: you need a fast email client with AI search through an archive of many years.",
+        "Inbox Zero: you need Outlook, bulk unsubscribing and an open source email client."
+      ],
+      "bid": "ss046"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ss047"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This is a personal mailbox and no mailing service: 20 emails a day by default, 200 at most. Advertising and emails to strangers in order to sell are refused.",
+        "The service does not agree to a price or a contract for you, does not write in somebody else's name and does not delete emails.",
+        "A model reads a live email, so Anthropic sees it while it is being sorted, and with a Jev key TypeSafe sees the first lines too. Addresses you have closed are filtered out by code.",
+        "Google does not recommend app passwords and advises signing in with Google. Work and school mailboxes may have no such password.",
+        "While the computer is off, emails wait in the mailbox. After it is on again, the service reads what was missed."
+      ],
+      "bid": "ss048"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Do I need a new mailbox?",
+          "a": "No, your ordinary one is connected. The emails stay in it, and the labels are visible in the Gmail app on your phone too."
+        },
+        {
+          "q": "Will the model or the applications see my password?",
+          "a": "No. It is typed into a protected window of the node and kept apart from the emails. It does not reach the chat, the log or requests to a model."
+        },
+        {
+          "q": "What happens if the connection breaks while sending?",
+          "a": "The service finds the email in Sent by its number. If sending cannot be proven, it asks you and does not send a second time by itself."
+        },
+        {
+          "q": "How does it differ from a mailing service?",
+          "a": "A mailing service sends one message to many subscribers. Here every email is addressed to one person, and an answer is expected."
+        }
+      ],
+      "bid": "ss049"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "The code of sending, the rules and the samples of failures are open in the repository. The Claude Code that lives inside develops the service for your own tasks.",
+      "bid": "ss050"
+    }
+  ]
+}

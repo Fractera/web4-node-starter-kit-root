@@ -128,3 +128,18 @@ const NEXT: Record<"en" | "ru", Next> = {
 }
 
 export const nextWords = (lang: string): Next => (lang === "ru" ? NEXT.ru : over(NEXT.en, (TR as Record<string, unknown>)[lang]))
+
+/** From a screen of the home to the page of the starter that does that work (Roma to the core, Telegram 2525, 2026-12-26). */
+export type StarterSlug = "browser" | "mail"
+const STARTER: Record<string, Record<StarterSlug, string>> = {
+  ru: { browser: "Подробнее о браузере", mail: "Подробнее о почте" },
+  en: { browser: "More about the browser", mail: "More about mail" },
+  de: { browser: "Mehr über den Browser", mail: "Mehr über Mail" },
+  es: { browser: "Más sobre el navegador", mail: "Más sobre el correo" },
+  fr: { browser: "En savoir plus sur le navigateur", mail: "En savoir plus sur le courrier" },
+  it: { browser: "Di più sul browser", mail: "Di più sulla posta" },
+  pt: { browser: "Mais sobre o navegador", mail: "Mais sobre o e-mail" },
+  tr: { browser: "Tarayıcı hakkında daha fazlası", mail: "Posta hakkında daha fazlası" },
+  zh: { browser: "进一步了解浏览器", mail: "进一步了解邮件" },
+}
+export const starterLine = (lang: string, slug: StarterSlug) => (STARTER[lang] ?? STARTER.en)[slug]

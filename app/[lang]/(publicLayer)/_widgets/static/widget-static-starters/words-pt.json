@@ -6,10 +6,10 @@
     "brand": "Starters da Fractera",
     "open": "Código aberto, MIT",
     "h1": "Starters de agentes de IA: as peças de que o seu nó é feito",
-    "gold": "Dezoito serviços open source independentes, cada um com um contrato HTTP e um agente.",
-    "lead": "Um starter é aqui um serviço independente: repositório, processo, porta, dados e agente Claude Code próprios. Abaixo estão os dezoito: pelo que cada um responde, sobre o que foi construído, onde fica o limite e onde está o código.",
+    "gold": "Dezenove serviços open source independentes, cada um com um contrato HTTP e um agente.",
+    "lead": "Um starter é aqui um serviço independente: repositório, processo, porta, dados e agente Claude Code próprios. Abaixo estão os dezenove: pelo que cada um responde, sobre o que foi construído, onde fica o limite e onde está o código.",
     "facts": [
-      "18 starters",
+      "19 starters",
       "11 serviços vêm de uma vez",
       "grátis"
     ],
@@ -33,7 +33,7 @@
         "Cada serviço tem repositório, processo, porta, versão e agente Claude Code próprios. Os serviços se comunicam por HTTP por meio de contratos publicados, e a chave de cada aplicação é calculada com HMAC-SHA256. Não há acesso ao código nem às tabelas dos outros. O núcleo mantém o registro, cria serviços a partir de um template com versão fixada, verifica a disponibilidade deles a cada 30 segundos e reinicia os que não respondem. Nenhum modelo participa disso."
       ],
       [
-        "Para que dezoito starters",
+        "Para que dezenove starters",
         "A camada de infraestrutura fica fora dos produtos: autenticação, SQLite com um arquivo por aplicação, armazenamento de arquivos, embeddings, busca vetorial, grafo LightRAG, memória, configuração, pagamentos. Um produto novo a recebe ao ser criado e contém apenas a lógica de negócio. O agente não gera essa camada de novo nem gasta tokens com ela."
       ],
       [
@@ -188,6 +188,16 @@
         "O aplicativo passa o objetivo, os endereços e o tipo de resultado, e recebe um texto, uma lista ou uma imagem do formulário preenchido. O motor é baseado em Chromium e Playwright; o número de páginas e o tempo são controlados pelo código, não pelo modelo. O envio do formulário é uma tarefa separada, criada depois do toque de uma pessoa. O limite: um captcha, uma página de login ou a proibição do site param o trabalho, sem contorno."
       ],
       "ask": "Compare os preços de três fornecedores e me mande uma tabela com links"
+    },
+    "mail": {
+      "name": "E-mail",
+      "title": "E-mail: cartas e respostas ligadas aos assuntos",
+      "gold": "A sua própria caixa, envio após a aprovação, respostas achadas até no spam.",
+      "text": [
+        "A correspondência guarda pedidos, prazos e acordos, mas vive separada dos assuntos. Um agente com acesso direto à caixa pode enviar um e-mail sem perguntar ou repeti-lo depois de uma falha. Aqui um só serviço tem acesso à caixa: os aplicativos passam o texto a ele e recebem as respostas.",
+        "De quem é a resposta, quem decide é o código: pelo número do e-mail, pela marca no endereço e por um domínio confirmado por DMARC ou DKIM. O nome na assinatura não é prova. O e-mail sai depois da aprovação do texto exato, e as respostas são aguardadas por até 17 dias. Se for preciso um formulário em um site, o serviço vizinho Navegador o preenche, e a resposta volta para o mesmo assunto. O limite: é uma caixa pessoal, no máximo 200 e-mails por dia, e publicidade é recusada."
+      ],
+      "ask": "Lembre-me de quem não respondeu em três dias"
     },
     "projects": {
       "name": "Projetos",

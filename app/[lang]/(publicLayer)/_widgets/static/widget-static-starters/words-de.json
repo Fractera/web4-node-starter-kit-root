@@ -6,10 +6,10 @@
     "brand": "Fractera Starter",
     "open": "Offener Code, MIT",
     "h1": "KI-Agenten-Starter: die Teile, aus denen dein Knoten besteht",
-    "gold": "Achtzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
-    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle achtzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
+    "gold": "Neunzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
+    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle neunzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
     "facts": [
-      "18 Starter",
+      "19 Starter",
       "11 Dienste kommen sofort mit",
       "kostenlos"
     ],
@@ -33,7 +33,7 @@
         "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
       ],
       [
-        "Wozu achtzehn Starter",
+        "Wozu neunzehn Starter",
         "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
       ],
       [
@@ -188,6 +188,16 @@
         "Die Anwendung übergibt Ziel, Adressen und Art des Ergebnisses und erhält Text, eine Liste oder ein Bild des ausgefüllten Formulars. Die Engine baut auf Chromium und Playwright auf, Seitenzahl und Zeit steuert der Code, nicht das Modell. Das Absenden ist ein eigener Auftrag, der erst nach dem Klick eines Menschen entsteht. Die Grenze: Captcha, Anmeldeseite oder ein Verbot der Website halten die Arbeit an, umgangen wird nichts."
       ],
       "ask": "Vergleiche die Preise von drei Lieferanten und schick mir eine Tabelle mit Links"
+    },
+    "mail": {
+      "name": "Mail",
+      "title": "Mail: Briefe und Antworten, verbunden mit Vorgängen",
+      "gold": "Dein eigenes Postfach, Versand nach Freigabe, Antworten auch aus dem Spam.",
+      "text": [
+        "Die Korrespondenz enthält Bitten, Fristen und Absprachen, lebt aber getrennt von den Vorgängen. Ein Agent mit direktem Zugriff auf das Postfach kann eine Mail ungefragt senden oder nach einem Fehler wiederholen. Hier hat ein einziger Dienst Zugriff auf das Postfach, die Anwendungen übergeben ihm den Text und erhalten die Antworten.",
+        "Von wem eine Antwort stammt, entscheidet der Code: anhand der Nummer der Mail, der Markierung in der Adresse und einer über DMARC oder DKIM bestätigten Domain. Ein Name in der Signatur gilt nicht als Beweis. Eine Mail geht nach Freigabe des genauen Textes hinaus, auf Antworten wird bis zu 17 Tage gewartet. Braucht es ein Formular auf einer Website, füllt es der Nachbardienst Browser aus, und die Antwort kommt in denselben Vorgang zurück. Die Grenze: Es ist ein persönliches Postfach, höchstens 200 Mails am Tag, Werbung wird abgelehnt."
+      ],
+      "ask": "Erinnere mich an alle, die drei Tage nicht geantwortet haben"
     },
     "projects": {
       "name": "Projekte",

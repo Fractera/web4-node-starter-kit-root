@@ -259,6 +259,15 @@
       "recipe": "you watched a YouTube video on how to build a home robot with AI. Tell the agent about it: it finds the video in your watch history, studies it, makes a list of parts, puts the order together and sends you the payment link. Then it tracks the delivery and helps you build the same robot.",
       "caption": "The shop, brands and prices are made up for this example."
     },
+    "mail": {
+      "kicker": "Agent and your mail",
+      "title": "AI email assistant that remembers your tasks",
+      "sub": "People write you emails, and you see ready tasks and replies in Telegram.",
+      "how": "The agent looks into your ordinary Gmail and notices where you are needed: to answer, to pay, to make a deadline. It turns an email with a request into a task, prepares a reply to the rest and sends it after your yes. Then it waits for the answer itself and finds it even if it landed in spam. And if a site has nothing but a form, the agent in the browser fills it in, and the answer goes into the same task.",
+      "gain": "Your mail stops being a second to-do list. You don't have to keep in mind who promised to answer and by when: one short summary comes in the morning, and newsletters wait to one side.",
+      "recipe": "Maria writes to you and asks for a Napoleon cake with cherries by Saturday. The agent opens a task, sets the deadline and prepares a reply with the price. You press \"Send\" on your way home. In the evening her yes arrives, and the next step is already in the task: buy cherries.",
+      "caption": "The names and emails are made up for this example."
+    },
     "browserFilm": {
       "alt": "A laptop with a video about a four-wheeled rover and a phone with the project: the agent has found the video, extracted the text and made the list of parts",
       "video": "DIY four-wheeled rover you can build at home",

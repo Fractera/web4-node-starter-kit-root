@@ -3,7 +3,8 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 sales and the talk with clients, with its own film
 // (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, MousePointerClick, Route, ShoppingBag, Smartphone, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, Route, ShoppingBag, Smartphone, Store } from "lucide-react"
+import { pictureAlt } from "@/lib/picture-alt"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
@@ -13,9 +14,9 @@ import { Cherry } from "./cherry"
 import { FilmScene, VideoScene, videoBand } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
-import { Copy, SceneStage, StepScreen } from "./screens"
+import { Copy, EmptyPlace, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
-import { BuildingLink, MoreLink } from "../widget-static-next-pages/more-link"
+import { BuildingLink, MoreLink, StarterLink } from "../widget-static-next-pages/more-link"
 import h from "./home.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
@@ -60,7 +61,17 @@ export function Browser({ lang, w }: { lang: string; w: HomeWords }) {
   return (
     <StepScreen id="browser-use" addr={["hs550", "hs551"]} band={cn(h.sec, backBand("l"))} side="l" back="line">
       <SceneStage fills caption={w.browser.caption}><FilmScene film="browser" lang={lang} words={w.browserFilm} heading={w.browser.title} control={w.architecture.board.control} /></SceneStage>
-      <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} />
+      <Copy labels={w.screens} step={w.browser} icon={<MousePointerClick />} more={<StarterLink lang={lang} slug="browser" />} />
+    </StepScreen>
+  )
+}
+
+/** The agent and the mail (Roma to the core, Telegram 2525). Its picture is his scene of 2527, folders and letters around a phone; until it is drawn an empty square holds the place. */
+export function Mail({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="mail" addr={["hs560", "hs561"]} band={cn(h.sec, backBand("r"))} side="r">
+      <Copy labels={w.screens} step={w.mail} icon={<MailIcon />} more={<StarterLink lang={lang} slug="mail" />} />
+      <SceneStage fills caption={w.mail.caption}><EmptyPlace label={pictureAlt(w.mail.title)} /></SceneStage>
     </StepScreen>
   )
 }

@@ -6,10 +6,10 @@
     "brand": "Les starters Fractera",
     "open": "Code ouvert, MIT",
     "h1": "Starters d’agents IA : les pièces dont votre nœud est fait",
-    "gold": "Dix-huit services open source indépendants, chacun avec un contrat HTTP et un agent.",
-    "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les dix-huit sont ci-dessous : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
+    "gold": "Dix-neuf services open source indépendants, chacun avec un contrat HTTP et un agent.",
+    "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les dix-neuf sont ci-dessous : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
     "facts": [
-      "18 starters",
+      "19 starters",
       "11 services arrivent d’un coup",
       "gratuit"
     ],
@@ -33,7 +33,7 @@
         "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un template à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
       ],
       [
-        "Pourquoi dix-huit starters",
+        "Pourquoi dix-neuf starters",
         "La couche d’infrastructure est sortie des produits : authentification, SQLite avec un fichier par application, stockage de fichiers, embeddings, recherche vectorielle, graphe LightRAG, mémoire, configuration, paiements. Un nouveau produit la reçoit à sa création et ne contient que la logique métier. L’agent ne génère pas cette couche une seconde fois et n’y dépense aucun token."
       ],
       [
@@ -188,6 +188,16 @@
         "L’application transmet l’objectif, les adresses et le type de résultat, et reçoit un texte, une liste ou une image du formulaire rempli. Le moteur repose sur Chromium et Playwright ; le nombre de pages et le temps sont contrôlés par le code, pas par le modèle. L’envoi du formulaire est une tâche distincte, créée après l’appui d’une personne. La limite : un captcha, une page de connexion ou une interdiction du site arrêtent le travail, sans contournement."
       ],
       "ask": "Compare les prix de trois fournisseurs et envoie-moi un tableau avec les liens"
+    },
+    "mail": {
+      "name": "Courrier",
+      "title": "Courrier : lettres et réponses liées aux dossiers",
+      "gold": "Votre propre boîte, envoi après accord, réponses retrouvées même dans le spam.",
+      "text": [
+        "La correspondance contient des demandes, des délais et des accords, mais elle vit à part des dossiers. Un agent qui accède directement à la boîte peut envoyer un e-mail sans demander ou le répéter après une panne. Ici, un seul service a accès à la boîte : les applications lui transmettent le texte et reçoivent les réponses.",
+        "C’est le code qui décide de qui vient la réponse : d’après le numéro de l’e-mail, la marque dans l’adresse et un domaine confirmé par DMARC ou DKIM. Un nom dans la signature n’est pas une preuve. L’e-mail part après accord sur son texte exact, et les réponses sont attendues jusqu’à 17 jours. S’il faut un formulaire sur un site, le service voisin Navigateur le remplit, et la réponse revient dans le même dossier. La limite : c’est une boîte personnelle, 200 e-mails par jour au plus, et la publicité est refusée."
+      ],
+      "ask": "Rappelle-moi ceux qui n’ont pas répondu en trois jours"
     },
     "projects": {
       "name": "Projets",

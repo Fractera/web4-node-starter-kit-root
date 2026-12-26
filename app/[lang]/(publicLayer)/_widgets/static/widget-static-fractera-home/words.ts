@@ -25,6 +25,8 @@ export type HomeWords = {
   /** the picture of `content` (Roma, Telegram 1261): the words of the clip on the top layer and the tags of the four layers */
   studio: { title: string; sub: string; text: string; subscribe: string; tags: [string, string, string, string] }
   proactive: StepWords
+  /** the agent and the mail (Roma to the core, Telegram 2525), under the screen of the browser */
+  mail: StepWords
   /** what is written inside the film of that screen (Roma to the core, Telegram 1495, 1519) */
   clientsFilm: ClientsFilmWords
   /** the agent in the browser (Roma, Telegram 1529), between the sales screen and «talk the way you like» */
@@ -119,6 +121,7 @@ const EMPTY: HomeWords = {
   proactive: STEP,
   clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,
+  mail: STEP,
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   market: STEP,
   marketFilm: { alt: "", shots: "en", hq: "", hqSub: "", hint: "", find: "", ask: "", today: "", tiles: [], talk: [], site: ["", ""], projects: ["", ""], found: "", own: "", shops: [], money: "{n}" },

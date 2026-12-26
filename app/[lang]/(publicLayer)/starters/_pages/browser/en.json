@@ -64,7 +64,7 @@
     },
     {
       "kind": "text-p",
-      "text": "The contract of jobs, the check of the caller and the rules for sites are written in the repository. The sources, the fields and the way to compare are different for every owner, and the Claude Code agent of this service adds them.",
+      "text": "The contract of jobs, the check of the caller and the rules for sites are written in the repository. The sources, the fields and the way to compare are different for every owner, and the Claude Code agent that lives in the folder of this service adds them. It goes on building if you need the service to work differently.",
       "bid": "rs010"
     },
     {
@@ -200,8 +200,123 @@
     },
     {
       "kind": "text-h2",
-      "text": "Requirements and where to check them",
+      "text": "The path of one job",
       "bid": "rs021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "You write a request in the chat of a matter, in plain words: \"compare three excursions for Saturday\".",
+        "The HQ determines that a site is needed and creates a job with a goal, addresses and limits.",
+        "The service checks the address and the rules of the site. A ban or an address inside the network ends the job before a page is opened.",
+        "The engine opens pages one by one and keeps what it read after each. Interrupted work goes on from the last page kept.",
+        "The result returns to the chat of the matter: a table, an answer or a picture of the filled form.",
+        "The form is sent by a second job, after your press. A picture of the page the site showed after sending stays in the chat."
+      ],
+      "ordered": true,
+      "bid": "rs022"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where a person is needed",
+      "bid": "rs023"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Situation",
+        "What the service does",
+        "What you do"
+      ],
+      "rows": [
+        [
+          "A site asks to sign in",
+          "stops with the reason needs-sign-in",
+          "sign in yourself, the agent does not need the password"
+        ],
+        [
+          "A code from a message",
+          "waits",
+          "type the code on the site and do not send it to the chat"
+        ],
+        [
+          "An \"I am not a robot\" check",
+          "stops",
+          "pass it or choose another site"
+        ],
+        [
+          "A form is ready",
+          "shows a picture of all fields",
+          "confirm, correct or cancel"
+        ],
+        [
+          "Payment",
+          "goes as far as a link or the last page",
+          "pay on the page of the shop"
+        ],
+        [
+          "The price has changed",
+          "shows the old and the new one side by side",
+          "decide whether to take the new price"
+        ],
+        [
+          "A site does not let programs in",
+          "gives the reason and suggests another way",
+          "choose an email, a call or another company"
+        ]
+      ],
+      "bid": "rs024"
+    },
+    {
+      "kind": "text-p",
+      "text": "Approval applies to one text and one act. If even one field changes after it, the service asks again.",
+      "bid": "rs025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the service remembers about a site",
+      "bid": "rs026"
+    },
+    {
+      "kind": "text-p",
+      "text": "The first visit is spent on study: where the search is, where the real price is, what covers the page. This road is written down, and the next visit begins with it, so fewer steps and model calls are needed. If the site has been rebuilt, the road is checked again.",
+      "bid": "rs027"
+    },
+    {
+      "kind": "text-p",
+      "text": "The record of the road holds only the structure of the site. Names of goods, your requests, names and passwords do not get there. Pictures and the history of visits are kept separately, with a date: yesterday's price is not passed off as today's.",
+      "bid": "rs028"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Browser and mail: a request from the form to the answer",
+      "bid": "rs029"
+    },
+    {
+      "kind": "text-p",
+      "text": "A form on a site rarely ends the matter. The answer comes by email, sometimes in a week and sometimes into spam, so the browser works in a pair with the [mail starter](/en/starters/mail).",
+      "bid": "rs030"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The browser fills in the form and sends it after approval. The email field holds your address with the tag of this request.",
+        "Mail recognises the answer by the tag, even if it came from another address or landed in spam.",
+        "If the site asks to confirm the address, mail finds the email and the browser opens the link in a clean window after your press.",
+        "The answer, the picture of the form and the next step stand in one matter."
+      ],
+      "ordered": true,
+      "bid": "rs031"
+    },
+    {
+      "kind": "text-p",
+      "text": "The link works in the other direction too. Mail receives \"your site will be switched off for a debt\", the browser goes to the real address of the hosting company, not by the link in the email, and returns a picture: there is a debt or there is none. The number of an order comes by email, and the browser takes the status of the delivery from the carrier's site.",
+      "bid": "rs032"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Requirements and where to check them",
+      "bid": "rs033"
     },
     {
       "kind": "text-table",
@@ -231,33 +346,34 @@
           "lib/jobs/jobs.mjs: the folder is taken from the key, not from the request"
         ]
       ],
-      "bid": "rs022"
+      "bid": "rs034"
     },
     {
       "kind": "text-p",
       "text": "The acceptance conditions lie in the open repository beside the code. The task requires a test and a live run for each of them.",
-      "bid": "rs023"
+      "bid": "rs035"
     },
     {
       "kind": "text-h2",
       "text": "What it works together with",
-      "bid": "rs024"
+      "bid": "rs036"
     },
     {
       "kind": "text-list",
       "items": [
         "[The HQ with projects](/en/starters/personal-hq): receives the person's request, creates the job and shows the filled form for approval.",
+        "[Mail that finds the answer](/en/starters/mail): catches the reply to a form and returns it to the same matter.",
         "[Storage of files with an owner](/en/starters/file-storage): the place for pictures of pages and forms.",
         "[Memory with a date and a source](/en/starters/memory): keeps what the owner chose and why, for the next comparison.",
         "[The template of a shared service](/en/starters/service-template): the origin of the contract of jobs and of the check of the caller.",
         "How an outside page is kept from commanding an agent is described in [AI agent security](/en/ai-workspace-architect/ai-agent-security)."
       ],
-      "bid": "rs025"
+      "bid": "rs037"
     },
     {
       "kind": "text-h2",
       "text": "Compared with Browserbase, Browser Use and Claude in Chrome",
-      "bid": "rs026"
+      "bid": "rs038"
     },
     {
       "kind": "text-table",
@@ -312,17 +428,17 @@
           "your own"
         ]
       ],
-      "bid": "rs027"
+      "bid": "rs039"
     },
     {
       "kind": "text-p",
       "text": "Playwright MCP by Microsoft gives an agent the browser itself: navigation, clicks, reading the tree of a page. Its description has no queue, no approval before sending and no account of the calling applications. The facts were read on the companies' own pages on 26 December 2026.",
-      "bid": "rs028"
+      "bid": "rs040"
     },
     {
       "kind": "text-h2",
       "text": "Which one to take",
-      "bid": "rs029"
+      "bid": "rs041"
     },
     {
       "kind": "text-list",
@@ -332,12 +448,12 @@
         "Browser Use: tasks that need residential proxies and high concurrency, paid by use.",
         "Claude in Chrome: one-off work in accounts where you are already signed in, while you watch."
       ],
-      "bid": "rs030"
+      "bid": "rs042"
     },
     {
       "kind": "text-h2",
       "text": "Limits",
-      "bid": "rs031"
+      "bid": "rs043"
     },
     {
       "kind": "text-list",
@@ -345,10 +461,10 @@
         "A CAPTCHA, a sign-in page and a 403 answer stop the work on that site. There is no way round, no proxies and no disguise as a person.",
         "The service does not pay, buy, accept terms or create accounts.",
         "Jobs run one at a time. For hundreds of parallel pages the cloud services in the table are the better choice.",
-        "Accounts where you signed in yourself are not opened: the job ends with the reason needs-sign-in.",
+        "The service does not type a password or a code from a message: where a sign-in is needed, the person acts.",
         "A regular report from one site is more reliable through its official API, if there is one."
       ],
-      "bid": "rs032"
+      "bid": "rs044"
     },
     {
       "kind": "section-faq",
@@ -367,13 +483,13 @@
           "a": "By the rules of the service the text of a page is data and does not change the goal. Sending a form still requires the second job."
         }
       ],
-      "bid": "rs033"
+      "bid": "rs045"
     },
     {
       "kind": "section-warning-card",
       "title": "❗ Remember: this is a starter",
       "text": "The contract, the rules and the acceptance conditions are open in the repository. The Claude Code that lives inside develops the service for your own tasks.",
-      "bid": "rs034"
+      "bid": "rs046"
     }
   ]
 }

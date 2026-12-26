@@ -259,6 +259,15 @@
       "recipe": "vous avez vu sur YouTube comment construire un robot domestique avec l’IA. Parlez-en à l’agent : il retrouve la vidéo dans votre historique, l’étudie, dresse la liste des pièces, prépare la commande et vous envoie le lien de paiement. Ensuite, il suit la livraison et vous aide à construire le même robot.",
       "caption": "La boutique, les marques et les prix sont inventés pour l’exemple."
     },
+    "mail": {
+      "kicker": "L’agent et votre courrier",
+      "title": "Assistant IA pour vos e-mails qui se souvient de vos tâches",
+      "sub": "On vous écrit des e-mails, et vous voyez des tâches et des réponses prêtes dans Telegram.",
+      "how": "L’agent regarde votre Gmail habituel et remarque où l’on a besoin de vous : répondre, payer, tenir un délai. Il transforme en tâche l’e-mail qui demande quelque chose, prépare une réponse aux autres et l’envoie après votre oui. Ensuite, il attend lui-même le retour et le retrouve même dans le spam. Et si un site n’a qu’un formulaire, l’agent dans le navigateur le remplit, et la réponse rejoint la même tâche.",
+      "gain": "Votre boîte cesse d’être une deuxième liste de tâches. Vous n’avez plus à retenir qui a promis de répondre et pour quand : un court résumé arrive le matin, et les newsletters attendent à l’écart.",
+      "recipe": "Maria vous écrit et demande un gâteau Napoléon aux cerises pour samedi. L’agent ouvre une tâche, fixe le délai et prépare une réponse avec le prix. Vous appuyez sur « Envoyer » en rentrant chez vous. Le soir, son oui arrive, et l’étape suivante est déjà dans la tâche : acheter des cerises.",
+      "caption": "Les noms et les e-mails sont inventés pour cet exemple."
+    },
     "browserFilm": {
       "alt": "Un ordinateur portable avec une vidéo sur un robot à roues et un téléphone avec le projet : l’agent a trouvé la vidéo, extrait le texte et dressé la liste des pièces",
       "video": "Un robot tout-terrain à quatre roues à faire soi-même",

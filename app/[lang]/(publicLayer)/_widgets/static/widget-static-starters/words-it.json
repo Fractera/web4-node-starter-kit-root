@@ -6,10 +6,10 @@
     "brand": "Gli starter di Fractera",
     "open": "Codice aperto, MIT",
     "h1": "Starter per agenti IA: le parti di cui è fatto il tuo nodo",
-    "gold": "Diciotto servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
-    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono tutti e diciotto: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
+    "gold": "Diciannove servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
+    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono tutti e diciannove: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
     "facts": [
-      "18 starter",
+      "19 starter",
       "11 servizi arrivano subito",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da un template a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
       ],
       [
-        "Perché diciotto starter",
+        "Perché diciannove starter",
         "Lo strato infrastrutturale è fuori dai prodotti: autenticazione, SQLite con un file per applicazione, archivio dei file, embedding, ricerca vettoriale, grafo LightRAG, memoria, configurazione, pagamenti. Un nuovo prodotto lo riceve alla creazione e contiene solo la logica di business. L’agente non genera di nuovo questo strato e non vi spende token."
       ],
       [
@@ -188,6 +188,16 @@
         "L’applicazione trasmette l’obiettivo, gli indirizzi e il tipo di risultato, e riceve un testo, un elenco o un’immagine del modulo compilato. Il motore si basa su Chromium e Playwright; il numero di pagine e il tempo li controlla il codice, non il modello. L’invio del modulo è un’attività separata, creata dopo il clic di una persona. Il limite: un captcha, una pagina di accesso o un divieto del sito fermano il lavoro, senza aggiramenti."
       ],
       "ask": "Confronta i prezzi di tre fornitori e mandami una tabella con i link"
+    },
+    "mail": {
+      "name": "Posta",
+      "title": "Posta: lettere e risposte legate alle pratiche",
+      "gold": "La tua casella, invio dopo il consenso, risposte trovate anche nello spam.",
+      "text": [
+        "La corrispondenza contiene richieste, scadenze e accordi, ma vive separata dalle pratiche. Un agente con accesso diretto alla casella può inviare un’e-mail senza chiedere o ripeterla dopo un guasto. Qui un solo servizio ha accesso alla casella: le applicazioni gli passano il testo e ricevono le risposte.",
+        "Di chi sia la risposta lo decide il codice: dal numero dell’e-mail, dal contrassegno nell’indirizzo e da un dominio confermato con DMARC o DKIM. Il nome nella firma non è una prova. L’e-mail parte dopo il consenso al testo esatto, e le risposte si attendono fino a 17 giorni. Se serve un modulo su un sito, lo compila il servizio vicino Browser, e la risposta torna nella stessa pratica. Il limite: è una casella personale, al massimo 200 e-mail al giorno, e la pubblicità viene rifiutata."
+      ],
+      "ask": "Ricordami chi non ha risposto in tre giorni"
     },
     "projects": {
       "name": "Progetti",

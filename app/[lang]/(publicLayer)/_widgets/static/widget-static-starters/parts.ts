@@ -2,7 +2,7 @@ import { ARCHITECTURE, architectureHref, docLang, startersHref } from "@/lib/men
 import { branchChild } from "@/lib/page-tree"
 import type { GroupId, PartId } from "./words"
 
-// The eighteen starters of the project in the order of the page: the repository of each, the colour of its chip, the page of this site that tells of it at length.
+// The nineteen starters of the project in the order of the page: the repository of each, the colour of its chip, the page of this site that tells of it at length.
 export const GIT = "https://github.com/Fractera/"
 export const REPO = `${GIT}web4-node-starter-kit`
 /** The pages of the single starters: starters/_pages/<slug>/. Until a page stands there, the button leads to `page`. */
@@ -24,6 +24,7 @@ export const PARTS: Part[] = [
   { id: "config", group: "run", repo: "fractera-config-starter", hue: "#ff8fd0", slug: "settings", page: ARCH },
   { id: "market", group: "run", repo: "fractera-market-client-starter", hue: "#58e6b0", slug: "marketplace", page: `${ARCH}/ai-microservices-marketplace` },
   { id: "browser", group: "tools", repo: "fractera-browser-starter", hue: "#8fb6ff", slug: "browser", page: ARCH },
+  { id: "mail", group: "tools", repo: "fractera-mail-starter", hue: "#ffb45c", slug: "mail", page: ARCH },
   { id: "projects", group: "ready", repo: "fractera-projects", hue: "#ff8fd0", slug: "projects", page: "/projects" },
   { id: "geochron", group: "ready", repo: "fractera-geochron", hue: "#ffb45c", slug: "geochron", page: "/geochron" },
   { id: "design", group: "ready", repo: "fractera-design", hue: "#5cc8ff", slug: "design", page: "/design" },

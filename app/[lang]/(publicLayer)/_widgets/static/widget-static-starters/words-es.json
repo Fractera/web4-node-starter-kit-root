@@ -6,10 +6,10 @@
     "brand": "Starters de Fractera",
     "open": "Código abierto, MIT",
     "h1": "Starters de agentes de IA: las partes de las que está hecho tu nodo",
-    "gold": "Dieciocho servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
-    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los dieciocho: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
+    "gold": "Diecinueve servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
+    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los diecinueve: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
     "facts": [
-      "18 starters",
+      "19 starters",
       "11 servicios vienen de golpe",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Cada servicio tiene su propio repositorio, proceso, puerto, versión y agente de Claude Code. Los servicios se comunican por HTTP mediante contratos publicados, y la clave de cada aplicación se calcula con HMAC-SHA256. No hay acceso al código ni a las tablas de otros. El núcleo lleva el registro, crea servicios a partir de una plantilla con versión fijada, comprueba su disponibilidad cada 30 segundos y reinicia los que no responden. Ningún modelo participa en ello."
       ],
       [
-        "Para qué dieciocho starters",
+        "Para qué diecinueve starters",
         "La capa de infraestructura está fuera de los productos: autenticación, SQLite con un archivo por aplicación, almacenamiento de archivos, embeddings, búsqueda vectorial, grafo LightRAG, memoria, configuración, pagos. Un producto nuevo la recibe al crearse y contiene solo lógica de negocio. El agente no vuelve a generar esta capa ni gasta tokens en ella."
       ],
       [
@@ -188,6 +188,16 @@
         "La aplicación entrega el objetivo, las direcciones y el tipo de resultado, y recibe texto, una lista o una imagen del formulario relleno. El motor se basa en Chromium y Playwright; el número de páginas y el tiempo los controla el código, no el modelo. El envío del formulario es una tarea aparte que se crea tras la pulsación de una persona. El límite: un captcha, una página de acceso o la prohibición del sitio detienen el trabajo, sin rodeos."
       ],
       "ask": "Compara los precios de tres proveedores y mándame una tabla con enlaces"
+    },
+    "mail": {
+      "name": "Correo",
+      "title": "Correo: cartas y respuestas ligadas a los asuntos",
+      "gold": "Tu propio buzón, envío tras la aprobación, respuestas halladas incluso en spam.",
+      "text": [
+        "La correspondencia guarda peticiones, plazos y acuerdos, pero vive aparte de los asuntos. Un agente con acceso directo al buzón puede enviar un correo sin preguntar o repetirlo tras un fallo. Aquí un solo servicio tiene acceso al buzón: las aplicaciones le pasan el texto y reciben las respuestas.",
+        "De quién es la respuesta lo decide el código: por el número del correo, la marca en la dirección y un dominio confirmado con DMARC o DKIM. El nombre en la firma no es una prueba. El correo sale tras aprobar su texto exacto, y las respuestas se esperan hasta 17 días. Si hace falta un formulario en un sitio, lo rellena el servicio vecino Navegador, y la respuesta vuelve al mismo asunto. El límite: es un buzón personal, 200 correos al día como máximo, y la publicidad se rechaza."
+      ],
+      "ask": "Recuérdame quién no ha respondido en tres días"
     },
     "projects": {
       "name": "Proyectos",

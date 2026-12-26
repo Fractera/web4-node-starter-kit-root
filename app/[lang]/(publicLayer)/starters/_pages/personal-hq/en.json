@@ -226,6 +226,7 @@
         "[A SQLite file per application](/en/starters/database): the tables of this HQ live in its own file and cannot be reached from the others.",
         "[Memory shared by agents](/en/starters/memory): the agent of the HQ keeps its facts there in a space of its own.",
         "[Payments on your Stripe account](/en/starters/payments): the HQ passes an amount and an order number and receives a payment link.",
+        "[Email with answers](/en/starters/mail): the HQ passes a text and recipients and receives the replies in the chat of a matter.",
         "[Jobs on web sites](/en/starters/browser): the HQ passes a goal and receives a list, a text or a picture of the filled form.",
         "How such a workplace is given to an employee is described in [AI workspace for teams](/en/ai-workspace-architect/ai-workspace-for-teams)."
       ],

@@ -6,10 +6,10 @@
     "brand": "Fractera başlangıç paketleri",
     "open": "Açık kod, MIT",
     "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
-    "gold": "On sekiz bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
-    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On sekizi de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
+    "gold": "On dokuz bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
+    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On dokuzu de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
     "facts": [
-      "18 başlangıç paketi",
+      "19 başlangıç paketi",
       "11 servis hemen gelir",
       "ücretsiz"
     ],
@@ -33,7 +33,7 @@
         "Her servisin kendi deposu, süreci, portu, sürümü ve Claude Code ajanı vardır. Servisler yayımlanmış sözleşmeler üzerinden HTTP ile haberleşir, her uygulamanın anahtarı HMAC-SHA256 ile hesaplanır. Başkasının koduna ve tablolarına erişim yoktur. Çekirdek kayıt defterini tutar, sürümü sabitlenmiş şablondan servis üretir, 30 saniyede bir erişilebilirliklerini denetler ve yanıt vermeyenleri yeniden başlatır. Bu işe hiçbir model katılmaz."
       ],
       [
-        "Neden on sekiz başlangıç paketi",
+        "Neden on dokuz başlangıç paketi",
         "Altyapı katmanı ürünlerin dışına alınmıştır: kimlik doğrulama, uygulama başına ayrı dosyayla SQLite, dosya deposu, embedding, vektör araması, LightRAG grafı, bellek, yapılandırma, ödemeler. Yeni ürün bu katmanı oluşturulurken alır ve yalnızca iş mantığını içerir. Ajan bu katmanı yeniden üretmez, ona token harcamaz."
       ],
       [
@@ -188,6 +188,16 @@
         "Uygulama hedefi, adresleri ve sonuç türünü iletir; metin, liste ya da doldurulmuş formun görüntüsünü alır. Motor Chromium ve Playwright üzerine kuruludur; sayfa sayısını ve süreyi model değil kod denetler. Formun gönderilmesi, bir insanın dokunuşundan sonra oluşturulan ayrı bir iştir. Sınır: captcha, giriş sayfası ya da sitenin yasağı işi durdurur, etrafından dolaşılmaz."
       ],
       "ask": "Üç tedarikçinin fiyatlarını karşılaştır ve bağlantılı bir tablo gönder"
+    },
+    "mail": {
+      "name": "Posta",
+      "title": "Posta: işlere bağlı mektuplar ve yanıtlar",
+      "gold": "Kendi posta kutunuz, onaydan sonra gönderim, spamda bile bulunan yanıtlar.",
+      "text": [
+        "Yazışmalar istekleri, süreleri ve anlaşmaları tutar, ama işlerden ayrı yaşar. Posta kutusuna doğrudan erişen bir ajan, sormadan e-posta gönderebilir ya da bir arızadan sonra onu yineleyebilir. Burada kutuya yalnızca bir servis erişir; uygulamalar ona metni verir ve yanıtları alır.",
+        "Yanıtın kime ait olduğuna kod karar verir: e-postanın numarasına, adresteki işarete ve DMARC ya da DKIM ile doğrulanmış alan adına bakar. İmzadaki ad kanıt sayılmaz. E-posta, tam metni onaylandıktan sonra gider; yanıtlar 17 güne kadar beklenir. Bir sitede form gerekiyorsa onu komşu servis Tarayıcı doldurur, yanıt aynı işe döner. Sınır: bu kişisel bir kutudur, günde en çok 200 e-posta gider ve reklam reddedilir."
+      ],
+      "ask": "Üç gündür yanıt vermeyenleri bana hatırlat"
     },
     "projects": {
       "name": "Projeler",

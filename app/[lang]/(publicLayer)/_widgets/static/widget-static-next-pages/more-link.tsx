@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ARCHITECTURE, architectureHref, buildingHref, docLang, launchHref, ownPageHref, ownPageLang, startersHref, type OwnPage } from "@/lib/menu/own-pages"
-import { architectureWords, buildingLine, launchLine, linkWords, placeLine, startersLine } from "./words"
+import { architectureWords, buildingLine, launchLine, linkWords, placeLine, starterLine, startersLine, type StarterSlug } from "./words"
 import s from "./next-pages.module.css"
 
 /** `about` — the words of the link when they are not the page's own line; `hash` — a screen of that page. */
@@ -22,6 +22,11 @@ export function ArchitectureLink({ lang }: { lang: string }) {
 /** And the line to the starters under it (Roma to the core, Telegram 2004, 2005): the board of that screen is made of them. */
 export function StartersLink({ lang }: { lang: string }) {
   return <Link data-block="np022" href={startersHref(lang)} hrefLang={ownPageLang(lang)} className={s.more}>{startersLine(lang)}<ArrowRight aria-hidden /></Link>
+}
+
+/** From a screen of the home to the page of one starter: English and Russian, like every document (Roma to the core, Telegram 2525). */
+export function StarterLink({ lang, slug }: { lang: string; slug: StarterSlug }) {
+  return <Link data-block="np026" href={`${startersHref(docLang(lang))}/${slug}`} hrefLang={docLang(lang)} className={s.more}>{starterLine(lang, slug)}<ArrowRight aria-hidden /></Link>
 }
 
 /** The line to «Building» under the screen about a site or a Telegram app (Roma to the core, Telegram 2167). */

@@ -1,14 +1,8 @@
-/* The film of «A team or a family on one server» (Roma to the core, Telegram 2425, 2436, 2438). It cannot be seen through: its ground is the flat violet of the home, #1b1150, and the section lies on the same colour, so no
-   edge is seen; the thin fade takes the last trace of the codec away. 1080 × 1000, made by the core's data/main-agent/team-scene/. */
-.band { background: linear-gradient(#1d1660, #1b1150 9%); }
-/* the scene stands inside wide empty margins, kept for the callouts: on a computer it goes over the edges of its column */
+/* The scene of «A team or a family on one server» (Roma to the core, Telegram 2425, 2436): 1080 × 890 units on nothing, his class behind it (2707, `back.tsx`). It stands inside empty margins kept for the callouts: on a
+   computer it goes over the edges of its column. */
 .stage { width: 118%; margin-left: -15%; }
-.stage > div { width: 100%; aspect-ratio: 1080 / 1000; }
-.picture, .film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.film { object-fit: fill; opacity: 0; pointer-events: none; }
-.stage [data-on] > .film { opacity: 1; }
-.picture, .film { -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 2.5%, #000 97.5%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent), linear-gradient(transparent, #000 2.5%, #000 97.5%, transparent); mask-composite: intersect; }
-/* one column: one flat colour, as everywhere (Roma, 1709), and the picture as wide as the screen */
-@media (max-width: 68rem) { .band { background: #1b1150; } .stage { width: 100%; margin-left: 0; } }
+.stage > div { width: 100%; aspect-ratio: 1080 / 890; }
+.picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.stage button { left: 12%; }
+@media (max-width: 68rem) { .stage { width: 100%; margin-left: 0; } }
 @media (max-width: 44rem) { .stage { width: 100vw; margin-inline: calc(50% - 50vw); } }

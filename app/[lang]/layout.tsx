@@ -22,6 +22,8 @@ import { CookieBanner } from "./_components/cookie-banner/cookie-banner.client";
 import { bannerUi } from "./_components/cookie-banner/cookie-banner.i18n";
 import { PartnerLine } from "./_components/partner/partner-line.client";
 import { partnerUi } from "./_components/partner/partner.i18n";
+import { FollowBanner } from "./_components/follow-banner/follow-banner.client";
+import { followUi } from "./_components/follow-banner/follow-banner.i18n";
 import { featureOn } from "@/config/platform-config";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw.client";
 import { InstallPrompt } from "@/components/pwa/install-prompt.client";
@@ -204,6 +206,8 @@ export default async function LangLayout({
                 он не проверялся: баннер показывался всегда, а переключатель в
                 панели не значил ничего. */}
             {bannerOn && <CookieBanner lang={lang} strings={bannerStrings} />}
+            {/* Roma to the core, 2607: «на всех страницах сайта снизу» — the invitation to Telegram and X, after the cookie question is answered. */}
+            <FollowBanner lang={lang} strings={followUi(lang)} afterConsent={bannerOn} />
             <Toaster position="bottom-right" richColors closeButton />
             {/* 260-3: плашка «вы вошли» — сверху, своим контейнером, как просил владелец. */}
             <Toaster id={SIGN_IN_TOASTER} position="top-center" richColors closeButton />

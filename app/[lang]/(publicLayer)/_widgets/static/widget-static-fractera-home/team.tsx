@@ -3,16 +3,16 @@
 // Pult lifts a phone and names its Personal HQ. It plays once and stands. The words inside it are Russian on the Russian home and English on every other one, only the alt is translated.
 import { Users } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { backBand } from "./back"
 import { LaunchLink } from "../widget-static-next-pages/more-link"
 import h from "./home.module.css"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import { TeamFilm } from "./team-film"
-import t from "./team.module.css"
 import type { HomeWords } from "./words"
 
 export function Team({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="team" addr={["hs580", "hs581"]} band={cn(h.sec, t.band)} side="l">
+    <StepScreen id="team" addr={["hs580", "hs581"]} band={cn(h.sec, backBand("l"))} side="l" back="class">
       <SceneStage fills caption={w.team.caption}>
         <TeamFilm lang={lang} heading={w.team.title} control={w.architecture.board.control} sizes="(max-width: 44rem) 100vw, (max-width: 68rem) 86vw, 50vw" />
       </SceneStage>

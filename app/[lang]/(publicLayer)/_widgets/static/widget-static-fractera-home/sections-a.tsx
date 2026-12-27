@@ -74,7 +74,8 @@ export function Rhythm({ w }: { w: HomeWords }) {
 export function Does({ lang, w }: { lang: string; w: HomeWords }) {
   const D = w.does
   return (
-    <section data-block="hm400" id="what-it-does" className={cn(s.sec, s.bgNight)}>
+    <section data-block="hm400" id="what-it-does" className={cn(s.sec, backBand("l"))}>
+      <Back name="robots" />
       <div data-block="hm401" className={cn(s.inner, s.split)}>
         <Duo words={w.duo} heading={D.label} />
         <div data-block="hm402" className={s.copy}>

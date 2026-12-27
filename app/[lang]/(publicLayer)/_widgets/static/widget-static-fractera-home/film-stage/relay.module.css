@@ -1,12 +1,18 @@
-/* A film in two videos (relay.client.tsx; Roma, 2654, 2666). A video cannot be seen through, so its ground is the one flat colour of the page, #1b1150, and the band keeps the same colour under it: the glow lights the words
-   only. The recording is 830 × 960 units, 40 around the stage of 750 × 880; the fade of its edges takes the last trace of the codec away. Made by the core's data/main-agent/web4-network-scene/film/site-video.mjs. */
+/* A film in two videos (relay.client.tsx; Roma, 2666) and the night Earth behind it (2691, 2694). A video cannot be seen through, so it carries its piece of the Earth inside; the page lays the very same picture by the units
+   of the stage (750 × 880) and not by the section, and the two are one ground at every width: film/ground.mjs makes it, a change of a number here asks for the videos again. The recording is 830 × 960 units, 40 around the stage of 750 × 880; the fade of its edges takes the last trace of the codec away. Made by the core's data/main-agent/web4-network-scene/film/site-video.mjs. */
 .film { position: absolute; left: -5.3333%; top: -4.5455%; width: 110.6667%; height: 109.0909%; max-width: none; object-fit: fill; opacity: 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
 :global([data-on]) > .film[data-top="yes"] { opacity: 1; }
 .still { position: absolute; inset: 0; }
-.band.band { background: #1b1150; }
-@media (min-width: 68.01rem) { .band.band { background: radial-gradient(38% 80% at 14% 46%, #37249a 0%, #251868 52%, #1b1150 100%); } }
+/* one column has no picture behind it (Roma, 1709) */
+.hall { display: none; }
+@media (min-width: 68.01rem) {
+  .hall { display: block; position: absolute; z-index: -1; left: -168.1555%; top: -30.9392%; width: 329.4108%; height: 167.4185%; max-width: none; pointer-events: none; }
+  /* the glow of back.module.css under the Earth, and over everything the soft ends of the band */
+  .band::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42% 62% at 70% 50%, rgb(96 66 214 / 0.5) 0%, rgb(70 46 176 / 0.28) 45%, transparent 78%); }
+  .band::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: inherit; -webkit-mask: linear-gradient(#000 0, transparent 9%, transparent 91%, #000 100%); mask: linear-gradient(#000 0, transparent 9%, transparent 91%, #000 100%); }
+}
 
 /* the same line as in relay.client.tsx: where the film plays, its picture is not shown before it, only instead of it */
 @media (hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {

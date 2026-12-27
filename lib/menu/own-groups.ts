@@ -1,5 +1,6 @@
 import "server-only"
 import type { ShellGroup } from "@/components/shell/shell-types"
+import { ownSocials } from "./own-socials"
 import { architectureHref, buildingHref, launchHref, ownPageHref, PARTNERS, PARTNERS_LANGS, partnersHref, startersHref, WEB4, WEB4_LANGS } from "./own-pages"
 
 // ROOT'S OWN HEADER AND FOOTER LINKS — the one place (root step 1-27; Roma, Telegram 913 and 915, 2026-12-17).
@@ -57,12 +58,12 @@ export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), ...web4(lang), link("blog", w.blog, `/${lang}/blog`, SITES.length + 2)]
 }
 
-/** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site. */
+/** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site and, last, Telegram and X (2629, 2703). */
 export function ownFooterGroups(lang: string): ShellGroup[] {
   const w = words(lang)
   const label = { start: w.home, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   const sites = SITES.map((s, i) => link(s === "start" ? "home" : s, label[s], siteHref(s, lang), i + 1))
   const legal = (["terms", "refunds", "contacts", "privacy", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
   const [first, ...rest] = sites
-  return [first, link("launch", w.start, launchHref(lang), 1), ...rest, ...web4(lang), link("blog", w.blog, `/${lang}/blog`, 9), ...partners(lang), ...legal]
+  return [first, link("launch", w.start, launchHref(lang), 1), ...rest, ...web4(lang), link("blog", w.blog, `/${lang}/blog`, 9), ...partners(lang), ...legal, ...ownSocials(lang).map((x, i) => link(x.icon, x.label, x.href, 30 + i))]
 }

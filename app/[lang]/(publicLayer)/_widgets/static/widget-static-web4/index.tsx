@@ -70,7 +70,7 @@ export function Web4({ lang }: { lang: string }) {
   const w = web4Words(lang)
   return (
     <div data-block="w4a50" className={cn("dark", home.page)}>
-      <section data-block="w4a51" id="top" className={cn(home.sec, networkBand, screen.screen, h.first)}>
+      <section data-block="w4a51" id="top" className={cn(home.sec, backBand("r"), networkBand, screen.screen, h.first)}>
         <div data-block="w4a52" className={cn(home.inner, l.halves)}>
           <div data-block="w4a53">
             <div data-block="w4a54" className={home.brandRow}><span data-block="w4a55" className={home.brand}><i aria-hidden><Waypoints /></i>{w.brand}</span></div>

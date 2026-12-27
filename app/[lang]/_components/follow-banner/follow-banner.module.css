@@ -1,0 +1,42 @@
+/* The strip «follow us»: a cream sheet lying on the lower edge of the screen, the robot of «Launch» looks out above it. Tried on the live home on 1440 and 390 before it was built. */
+.room { height: 132px; }
+.strip { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; justify-content: center; padding: 0 24px; pointer-events: none; font-family: "Geologica Variable", system-ui, sans-serif; }
+.sheet { pointer-events: auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; width: min(1240px, 100%); min-height: 124px; padding: 18px 84px 20px 262px; border-radius: 30px 30px 0 0; color: #3a2418; background: linear-gradient(#fffdf7, #fff3dc); box-shadow: 0 -1px 0 rgb(255 255 255 / .7) inset, 0 -18px 60px rgb(3 4 20 / .55), 0 0 0 1px rgb(255 217 164 / .55); }
+.robot { position: absolute; left: 34px; bottom: 0; width: 214px; height: 226px; overflow: hidden; pointer-events: none; }
+.robot img { position: absolute; left: 0; top: 0; width: 214px; height: auto; max-width: none; }
+.robot svg { position: absolute; left: 23px; top: 85px; width: 40px; height: 40px; color: #3a2418; transform: rotate(-3deg); }
+.sheet .hand { margin: 0; font-family: "Shantell Sans Variable", "Geologica Variable", sans-serif; font-size: 19px; font-weight: 700; line-height: 1.25; color: #b3122f; }
+.sheet .title { margin: 4px 0 0; font-size: 23px; font-weight: 720; line-height: 1.2; letter-spacing: -.02em; color: #2b0f16; text-wrap: balance; }
+.keys { display: flex; gap: 12px; }
+.keys a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 16px; font-size: 17.5px; font-weight: 660; color: #fff; white-space: nowrap; }
+.keys a:hover { filter: brightness(1.12); }
+.keys a:focus-visible, .sheet .close:focus-visible { outline: 3px solid #b3122f; outline-offset: 3px; }
+.keys svg { width: 21px; height: 21px; }
+.keys .telegram { background: #17709f; box-shadow: 0 10px 24px -12px #17709f; }
+.keys .x { background: #14100f; }
+.sheet .close { position: absolute; right: 18px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #5d4048; background: rgb(43 15 22 / .07); }
+.sheet .close:hover { background: rgb(43 15 22 / .14); }
+.sheet .close svg { width: 20px; height: 20px; }
+
+/* it slides in on a computer only: on a phone nothing moves */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .sheet { animation: up .45s cubic-bezier(.23, 1, .32, 1); }
+}
+@keyframes up { from { transform: translateY(100%); opacity: 0; } }
+
+@media (max-width: 68rem) {
+  .sheet { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-right: 74px; }
+  .room { height: 190px; }
+}
+@media (max-width: 44rem) {
+  .strip { padding: 0; }
+  .sheet { gap: 12px; min-height: 0; padding: 14px 14px 16px; border-radius: 26px 26px 0 0; }
+  .words { padding-left: 112px; padding-right: 26px; min-height: 78px; display: flex; flex-direction: column; justify-content: center; }
+  .robot { left: 4px; bottom: 76px; width: 116px; height: 132px; }
+  .robot img { width: 116px; }
+  .robot svg { left: 12px; top: 45px; width: 22px; height: 22px; }
+  .sheet .hand { font-size: 15.5px; }
+  .sheet .title { font-size: 17px; line-height: 1.24; letter-spacing: -.025em; text-wrap: wrap; }
+  .keys a { flex: 1; min-height: 48px; padding: 0 10px; font-size: 16.5px; border-radius: 14px; }
+  .sheet .close { right: 0; top: 0; translate: 0; width: 44px; height: 44px; background: none; }
+}

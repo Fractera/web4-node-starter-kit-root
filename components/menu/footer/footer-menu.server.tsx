@@ -1,6 +1,7 @@
 import { ProjectFooter } from "@/components/shell/project-footer";
 import { siteShellData } from "@/lib/shell/site-shell-data";
 import { CHROME_FONT, ownFooterGroups } from "@/lib/menu/own-groups";
+import { ownSocials } from "@/lib/menu/own-socials";
 
 // ПОДВАЛ САЙТА = ПОДВАЛ ПРОЕКТА (285-3). Вид — `components/shell/project-footer.tsx`, одна копия для сайта,
 // входа, ядра и каждой новой службы; данные — `siteShellData(lang)`, та же функция, что у двери `/api/shell`.
@@ -16,7 +17,7 @@ export function FooterMenu({ lang }: { lang: string }) {
   const data = siteShellData(lang);
   return (
     <div data-block="rch02" className={`contents ${CHROME_FONT}`}>
-      <ProjectFooter data={{ ...data, footer: ownFooterGroups(lang), words: { ...data.words, footerPages: "" } }} />
+      <ProjectFooter data={{ ...data, socials: ownSocials(lang), footer: ownFooterGroups(lang), words: { ...data.words, footerPages: "" } }} />
     </div>
   );
 }

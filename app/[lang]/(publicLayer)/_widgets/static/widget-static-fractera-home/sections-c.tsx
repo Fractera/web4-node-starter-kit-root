@@ -90,7 +90,7 @@ export function Market({ lang, w }: { lang: string; w: HomeWords }) {
 /** The network of Web4 (Roma to the core, Telegram 2635, 2666): agents of different people through super-nodes; the film — `film-stage/network.tsx`. */
 export function Network({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="network" addr={["hs590", "hs591"]} band={cn(h.sec, networkBand)} side="r">
+    <StepScreen id="network" addr={["hs590", "hs591"]} band={cn(h.sec, backBand("r"), networkBand)} side="r">
       <Copy labels={w.screens} step={w.network} icon={<Waypoints />} more={WEB4_LANGS.includes(lang) ? <PlainLink href={`/${lang}/${WEB4}`} label={w.network.more} /> : null} />
       <SceneStage fills caption={w.network.caption}><NetworkScene lang={lang} heading={w.network.title} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>

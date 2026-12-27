@@ -37,6 +37,7 @@ export function CookieBanner({
       w.gtag("consent", "update", { analytics_storage: choice === "accepted" ? "granted" : "denied" });
     }
     setVisible(false);
+    window.dispatchEvent(new Event("cookie-consent-decided")); // the strip «follow us» waits for this answer
   }
 
   // Root (Roma, Telegram 91): the banner stands on the first screen's night — `dark` tokens and `.night` (styles/globals.css)

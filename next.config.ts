@@ -83,8 +83,7 @@ const nextConfig: NextConfig = {
       // Roma to the core, 1751, 2079, 2131: the pages Architecture and Building stand in nine languages, their documents in English and Russian.
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-agents-for-websites-and-apps/:rest+", destination: "/en/ai-agents-for-websites-and-apps/:rest+", permanent: false },
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-workspace-architect/:rest+", destination: "/en/ai-workspace-architect/:rest+", permanent: false },
-      // Roma to the core, 2622: «Web4-A2A» is read in Russian first; not permanent, the translations come after his word.
-      { source: "/:lang(en|de|es|fr|it|pt|tr|zh)/web4-a2a", destination: "/ru/web4-a2a", permanent: false },
+      // Roma to the core, 2607: the partner programme is read in Russian first; not permanent, the translations come after his word.
       { source: "/:lang(en|de|es|fr|it|pt|tr|zh)/ai-agent-affiliate-program", destination: "/ru/ai-agent-affiliate-program", permanent: false },
       // The architect pages live in the node's core (280), on its own address. The installer
       // writes that address into ARCHITECT_URL; without it the link has nowhere to go and

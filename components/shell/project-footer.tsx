@@ -36,7 +36,7 @@ export function ProjectFooter({ data, surface = {} }: { data: ShellData; surface
               {data.footer.map((g) => {
                 const href = shellHref(lang, g.href, `/${lang}/${g.slug}`)
                 return isAbsolute(href) ? (
-                  <a key={g.slug} href={href} className="hover:text-primary transition-colors">{g.label}</a>
+                  <a key={g.slug} href={href} {...(/^https:\/\/(t\.me|x\.com)\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-primary transition-colors">{g.label}</a>
                 ) : (
                   <Link key={g.slug} href={href} className="hover:text-primary transition-colors">{g.label}</Link>
                 )

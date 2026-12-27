@@ -3,19 +3,21 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 sales and the talk with clients, with its own film
 // (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, Route, ShoppingBag, Smartphone, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, Route, Waypoints, ShoppingBag, Smartphone, Store } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
 import { AppsMotion } from "./apps-motion.client"
 import { backBand } from "./back"
 import { Cherry } from "./cherry"
+import { NetworkScene, networkBand } from "./film-stage/network"
 import { FilmScene, VideoScene, videoBand } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
 import { Copy, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
-import { BuildingLink, MoreLink, StarterLink } from "../widget-static-next-pages/more-link"
+import { WEB4, WEB4_LANGS } from "@/lib/menu/own-pages"
+import { BuildingLink, MoreLink, PlainLink, StarterLink } from "../widget-static-next-pages/more-link"
 import h from "./home.module.css"
 
 export function Matter({ lang, w }: { lang: string; w: HomeWords }) {
@@ -81,6 +83,16 @@ export function Market({ lang, w }: { lang: string; w: HomeWords }) {
     <StepScreen id="marketplace" addr={["hs570", "hs571"]} band={cn(h.sec, backBand("l"), videoBand)} side="l">
       <SceneStage fills caption={w.market.caption}><VideoScene film="market" lang={lang} heading={w.market.title} spoken={w.marketFilm.shots} hall="mall-film" control={w.architecture.board.control} /></SceneStage>
       <Copy labels={w.screens} step={w.market} icon={<ShoppingBag />} />
+    </StepScreen>
+  )
+}
+
+/** The network of Web4 (Roma to the core, Telegram 2635, 2666): agents of different people through super-nodes; the film — `film-stage/network.tsx`. */
+export function Network({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="network" addr={["hs590", "hs591"]} band={cn(h.sec, networkBand)} side="r">
+      <Copy labels={w.screens} step={w.network} icon={<Waypoints />} more={WEB4_LANGS.includes(lang) ? <PlainLink href={`/${lang}/${WEB4}`} label={w.network.more} /> : null} />
+      <SceneStage fills caption={w.network.caption}><NetworkScene lang={lang} heading={w.network.title} control={w.architecture.board.control} /></SceneStage>
     </StepScreen>
   )
 }

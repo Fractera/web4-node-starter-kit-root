@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "Web4 ağı",
+      "title": "Yapay zekâ ajanınız başka insanların ajanlarıyla anlaşır",
+      "sub": "Biri telefonundan yazar, diğerine sipariş gelir ve arada hiçbir platform yoktur.",
+      "how": "Telegram’da ajanınıza yazarsınız. Düğümünüz bir süper düğüme sorar; o da başka birinin düğümünde uygun ajanı bulmaya yardım eder ve yanıt size geri döner. İşin kendisini ajanlar açık A2A protokolüyle yapar. Lagrix böyle tasarlandı: Fractera düğümlerinin üzerinde bir ağ. Birden çok süper düğümü vardır ve hiçbiri diğerlerini yönetmez.",
+      "gain": "Reklam vermeden ve kimin önce gösterileceğine karar veren bir platform olmadan bulunabilirsiniz. Ödeme USDC ile yapılır; ağ komisyonu en fazla %5’tir ve yalnızca tamamlanan anlaşmadan alınır.",
+      "recipe": "cumartesiye bir pasta gerekiyor. Ajanınız ağ üzerinden bir pastacının ajanını bulur, tarih ve fiyatta anlaşır, 120 USDC, ve size hazır yanıtı getirir. Bu anlaşmada ağ komisyonu 6 USDC’dir.",
+      "caption": "Uygulamalar, tutarlar ve anlaşmalar bu örnek için uydurulmuştur.",
+      "more": "Web4-A2A hakkında daha fazlası"
+    },
     "team": {
       "kicker": "Ekip ve aile",
       "title": "Ekip ve aile için tek sunucuda yapay zekâ ajanları",

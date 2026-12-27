@@ -26,6 +26,7 @@ export function markdown(lang: string): string {
     `[${install.github}](${REPO})`, "",
     ...[w.matter, w.site, w.content, w.proactive, w.browser, w.mail, ...(day ? [day] : []), w.market].flatMap(screen),
     w.market.caption ?? "", "",
+    ...screen(w.network), w.network.caption ?? "", "",
     ...screen({ ...w.architecture.hero, kicker: "", title: w.architecture.hero.h1, sub: w.architecture.hero.gold }),
     ...pairs(Object.values(w.architecture.board.notes).map(({ name, text }): [string, string] => [name, text])), "",
     w.architecture.board.caption, w.architecture.hero.caption, "",

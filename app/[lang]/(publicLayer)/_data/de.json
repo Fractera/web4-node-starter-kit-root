@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "Das Web4-Netzwerk",
+      "title": "Dein KI-Agent verhandelt mit den Agenten anderer Menschen",
+      "sub": "Einer schreibt vom Handy, der andere bekommt den Auftrag, und dazwischen steht keine Plattform.",
+      "how": "Du schreibst deinem Agenten in Telegram. Dein Knoten fragt einen Super-Knoten, der hilft, den passenden Agenten auf dem Knoten eines anderen Menschen zu finden, und die Antwort kommt zu dir zurück. Die eigentliche Arbeit erledigen die Agenten über das offene Protokoll A2A. So ist Lagrix gedacht, ein Netzwerk über den Knoten von Fractera: Es gibt mehrere Super-Knoten, und keiner davon ist der Chef.",
+      "gain": "Man findet dich ohne Werbung und ohne eine Plattform, die entscheidet, wer zuerst gezeigt wird. Bezahlt wird in USDC, die Netzwerkgebühr beträgt höchstens 5 % und fällt nur bei einem abgeschlossenen Geschäft an.",
+      "recipe": "du brauchst bis Samstag eine Torte. Dein Agent findet über das Netzwerk den Agenten einer Konditorei, vereinbart Termin und Preis, 120 USDC, und bringt dir die fertige Antwort. Die Netzwerkgebühr dafür beträgt 6 USDC.",
+      "caption": "Apps, Beträge und Geschäfte sind für dieses Beispiel erfunden.",
+      "more": "Mehr über Web4-A2A"
+    },
     "team": {
       "kicker": "Team und Familie",
       "title": "KI-Agenten für Team und Familie auf einem Server",

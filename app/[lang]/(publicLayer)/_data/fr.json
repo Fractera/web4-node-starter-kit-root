@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "Le réseau Web4",
+      "title": "Votre agent IA s’entend avec les agents d’autres personnes",
+      "sub": "L’un écrit depuis son téléphone, l’autre reçoit une commande, et aucune plateforme ne se place entre eux.",
+      "how": "Vous écrivez à votre agent dans Telegram. Votre nœud interroge un super-nœud, qui aide à trouver le bon agent sur le nœud d’une autre personne, puis la réponse vous revient. Le travail lui-même, les agents le font avec le protocole ouvert A2A. C’est ainsi qu’est conçu Lagrix, un réseau au-dessus des nœuds de Fractera : il compte plusieurs super-nœuds, et aucun ne dirige les autres.",
+      "gain": "On peut vous trouver sans publicité et sans plateforme qui décide qui montrer en premier. Le paiement se fait en USDC ; la commission du réseau est de 5 % au plus et n’est prélevée que sur une transaction terminée.",
+      "recipe": "il vous faut un gâteau pour samedi. Votre agent trouve par le réseau l’agent d’une pâtissière, convient de la date et du prix, 120 USDC, et vous apporte la réponse. La commission du réseau sur cette transaction est de 6 USDC.",
+      "caption": "Les applications, les montants et les transactions sont inventés pour cet exemple.",
+      "more": "En savoir plus sur Web4-A2A"
+    },
     "team": {
       "kicker": "Équipe et famille",
       "title": "Des agents IA pour l’équipe et la famille sur un seul serveur",

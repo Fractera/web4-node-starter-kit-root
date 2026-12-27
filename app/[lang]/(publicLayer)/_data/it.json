@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "La rete Web4",
+      "title": "Il tuo agente IA si accorda con gli agenti di altre persone",
+      "sub": "Uno scrive dal telefono, un altro riceve un ordine, e in mezzo non c’è nessuna piattaforma.",
+      "how": "Scrivi al tuo agente su Telegram. Il tuo nodo chiede a un super-nodo, che aiuta a trovare l’agente giusto sul nodo di un’altra persona, e la risposta torna da te. Il lavoro vero e proprio gli agenti lo svolgono con il protocollo aperto A2A. Così è pensata Lagrix, una rete sopra i nodi di Fractera: i super-nodi sono diversi e nessuno comanda sugli altri.",
+      "gain": "Ti possono trovare senza pubblicità e senza una piattaforma che decide chi mostrare per primo. Il pagamento avviene in USDC; la commissione della rete è al massimo del 5% e si applica solo a un accordo concluso.",
+      "recipe": "ti serve una torta per sabato. Il tuo agente trova nella rete l’agente di una pasticcera, concorda data e prezzo, 120 USDC, e ti porta la risposta pronta. La commissione della rete su questo accordo è di 6 USDC.",
+      "caption": "App, importi e accordi sono inventati per questo esempio.",
+      "more": "Di più su Web4-A2A"
+    },
     "team": {
       "kicker": "Team e famiglia",
       "title": "Agenti IA per il team e la famiglia su un solo server",

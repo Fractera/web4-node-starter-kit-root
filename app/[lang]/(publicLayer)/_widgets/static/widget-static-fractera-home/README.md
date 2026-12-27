@@ -67,6 +67,9 @@ core's main agent through this repository while root's Claude account was at its
 - `film-stage/` — the stage of the home's films. A film of the marketplace is a video since 1805 (`VideoScene`, `video.client.tsx`, `video.module.css`: the player goes round and round, stands out of the eyes; the hall behind it is laid by the units of the stage, the same picture as inside the video). The two others are drawn live (1469): `films.ts` — which films there are; `scene.tsx` — two still pictures from the
   server, the browser takes one; `player.client.tsx` — a computer with a mouse and motion loads the film one window away, plays it before the eyes, stands elsewhere and goes on from the
   same second, one round button. A phone, a touch screen and «reduce motion» get the still picture and none of the film's code.
+- `film-stage/network.tsx`, `relay.client.tsx`, `relay.module.css` — the network of Web4 (`#network` and the first screen of «Web4-A2A»; Roma, 2635–2666): two videos, the beginning once and then the circle
+  for ever, handed from one `<video>` to the other at the last frame. The band is flat under the film, #1b1150, the colour inside the videos. Files: `public/home/network/{start,round}-{ru,en}.mp4`,
+  `still-{ru,en}.webp` (a phone, no motion), `snippet.webp`. Words: `home.network`. Made by the core's `data/main-agent/web4-network-scene/film/`.
 - `clients/` — the film of `#proactive` (1495, 1513, 1519, 1525): the strip of clients from the CRM, a red one, the offer the AI writes, three ways back: a call, WhatsApp, a letter; 42 seconds, then
   a circle without a seam. Words: `home.clientsFilm`; the numbers and faces: `people.ts`, `public/home/clients/`. Made by the core's `data/main-agent/client-section/site/port.mjs`.
 - `browser/` — the film of `#browser-use` (1540, 1559, 1563, 1571): a laptop where the agent finds a video, gathers the parts and fills the cart, a phone with the bot's chat and the project;

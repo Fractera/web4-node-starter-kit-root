@@ -39,6 +39,8 @@ export type HomeWords = {
   market: StepWords
   /** what is written inside the film of that screen (Roma to the core, Telegram 1609, 1615) */
   marketFilm: MarketFilmWords
+  /** the network of Web4 (Roma to the core, Telegram 2635, 2666), after the marketplace; `more` — the words of the link to «Web4-A2A», shown where that page is written */
+  network: StepWords & { more: string }
   /** a team or a family on one server (Roma to the core, Telegram 2418), after «Architecture»; no picture yet */
   team: StepWords
   talk: StepWords
@@ -139,6 +141,7 @@ const EMPTY: HomeWords = {
   browserFilm: { alt: "", video: "", views: "", site: "", shop: "", tabV: "", tabS: "", group: "", drives: "", rule: ["", ""], stop: "", bot: "", botSub: "", hint: "", ask: "", link: "", card: ["", "", "", ""], pic: "", open: "", project: "", close: "", steps: [], need: "", parts: [], body: ["", ""], mode: ["", ""], buy: "", order: "", cardNo: "", pay: "", paid: "", act: ["", ""], ok: ["", ""], money: "{n}", decimal: "." },
   market: STEP,
   marketFilm: { alt: "", shots: "en", hq: "", hqSub: "", hint: "", find: "", ask: "", today: "", tiles: [], talk: [], site: ["", ""], projects: ["", ""], found: "", own: "", shops: [], money: "{n}" },
+  network: { ...STEP, more: "" },
   team: STEP,
   talk: STEP,
   apps: { ...STEP, pult: "", hq: "", altCore: "", altHq: "" },

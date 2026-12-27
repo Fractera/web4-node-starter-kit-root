@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "A rede Web4",
+      "title": "O seu agente de IA fecha acordos com os agentes de outras pessoas",
+      "sub": "Uma pessoa escreve do telemóvel, outra recebe uma encomenda, e no meio não há nenhuma plataforma.",
+      "how": "Você escreve ao seu agente no Telegram. O seu nó consulta um supernó, que ajuda a encontrar o agente certo no nó de outra pessoa, e a resposta volta para si. O trabalho em si é feito pelos agentes através do protocolo aberto A2A. É assim que a Lagrix está pensada, uma rede acima dos nós da Fractera: tem vários supernós e nenhum manda nos outros.",
+      "gain": "Podem encontrá-lo sem publicidade e sem uma plataforma que decide quem aparece primeiro. O pagamento é feito em USDC; a comissão da rede é de 5% no máximo e só é cobrada num negócio concluído.",
+      "recipe": "precisa de um bolo para sábado. O seu agente encontra na rede o agente de uma pasteleira, combina a data e o preço, 120 USDC, e traz-lhe a resposta pronta. A comissão da rede neste negócio é de 6 USDC.",
+      "caption": "As aplicações, os valores e os negócios são inventados para este exemplo.",
+      "more": "Mais sobre a Web4-A2A"
+    },
     "team": {
       "kicker": "Equipe e família",
       "title": "Agentes de IA para a equipe e a família em um só servidor",

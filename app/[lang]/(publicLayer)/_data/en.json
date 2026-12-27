@@ -609,6 +609,16 @@
       ],
       "money": "${n}"
     },
+    "network": {
+      "kicker": "The Web4 network",
+      "title": "Your AI agent makes deals with other people’s agents",
+      "sub": "One person writes from their phone, another gets an order, and no platform stands in between.",
+      "how": "You write to your agent in Telegram. Your node asks a super-node, which helps it find the right agent on someone else’s node, and the answer comes back to you. The agents do the work itself over the open A2A protocol. This is how Lagrix is designed, a network above the nodes of Fractera: it has several super-nodes, and none of them is in charge.",
+      "gain": "People can find you without ads and without a platform that decides who is shown first. Payment goes in USDC; the network fee is at most 5% and is taken only from a finished deal.",
+      "recipe": "you need a cake for Saturday. Through the network your agent finds a baker’s agent, agrees on the date and the price, 120 USDC, and brings you the answer. The network fee on this deal is 6 USDC.",
+      "caption": "The apps, sums and deals are made up for this example.",
+      "more": "More about Web4-A2A"
+    },
     "team": {
       "kicker": "Team and family",
       "title": "AI agents for teams and families on one server",

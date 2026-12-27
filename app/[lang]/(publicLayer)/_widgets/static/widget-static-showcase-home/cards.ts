@@ -40,7 +40,7 @@ export const liveCount = (all: Card[]) => String(all.filter((c) => c.live).lengt
 const title = (s: string) => s.replace(/\s*\(.*\)\s*$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
 /** All cards in the «previews first» order: the catalog's order, and a preview the catalog does not list (Dithered, Roma Telegram 504)
- *  stands second — it leads to its live page until its skill page is written. */
+ *  joins them — it leads to its own page (`skillPage`, step 3-58), or to its live preview until that page is written. */
 export function cards(lang: Lang): Card[] {
   const items = (catalog as { items: Item[] }).items
   const previews = (index as { previews: Preview[] }).previews
@@ -60,7 +60,7 @@ export function cards(lang: Lang): Card[] {
     .map((p) => ({
       name: title(p.skill ?? p.slug),
       by: p.source ?? '',
-      href: p.page!,
+      href: p.skillPage ?? p.page!,
       live: true,
       slug: p.slug,
       stars: items.find((i) => i.by === p.source && i.stars != null)?.stars ?? null,

@@ -1,0 +1,255 @@
+{
+  "title": "Dithered — design system by nexu-io",
+  "description": "Dithered from Open Design gives an agent rules, colours and sample components for a retro look built from dots. A design system, not a skill.",
+  "keywords": "dithered, nexu-io/open-design, design system, DESIGN.md, dithering, retro web design, design system for AI agents",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Dithered is a design system, not a skill. It is a folder of written rules, colours and sample components that an agent reads before it draws. Its theme is the dot picture of early computers, where a few inks have to stand in for many shades.",
+      "bid": "vcdc2"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What Dithered is",
+      "bid": "gspmi"
+    },
+    {
+      "kind": "text-h3",
+      "text": "A folder of rules",
+      "bid": "jsqi6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Most pages in this catalog describe a skill, a SKILL.md file that tells an agent how to work. Dithered has no such file. It is one of the 151 design systems kept in the nexu-io Open Design repository, each in its own folder. The main document, DESIGN.md, is 71 lines long and has nine parts: atmosphere, colour, typography, spacing, layout, components, motion, voice and a list of things to avoid. Beside it are a stylesheet with 56 named values, a copy of those values for Tailwind, a page of sample components, a few example pages and a usage note written for agents.",
+      "bid": "avdu4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Where the name comes from",
+      "bid": "rzon3"
+    },
+    {
+      "kind": "text-p",
+      "text": "Dithering is a way to show shades you do not have. You scatter light dots over a dark ground: where they crowd together the eye sees light, where they thin out it sees dark. DESIGN.md describes a dot pattern that simulates shades with a limited palette, for nostalgic, retro pictures with high contrast. Open Design files it under Retro & Nostalgic.",
+      "bid": "d8j2b"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How it works",
+      "bid": "kjbf4"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How it is given to an agent",
+      "bid": "fcs88"
+    },
+    {
+      "kind": "text-p",
+      "text": "In Open Design you pick Dithered among the design systems, and the program adds its files to the agent's prompt. From a terminal you can ask by name. The project's README shows the sentence \"Use open-design to generate a landing page with the Linear design system\", and you would put Dithered in place of Linear. The files are plain text, so you can also send an agent that reads GitHub straight to the folder.",
+      "bid": "ee1gg"
+    },
+    {
+      "kind": "text-p",
+      "text": "The usage note sets the order. The agent reads that note first and DESIGN.md second. It pastes tokens.css into the page before writing any styles of its own, and it looks through the list of ready components before inventing a new one. It should not add raw colour codes outside that pasted stylesheet.",
+      "bid": "y6uwh"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What the rules ask for",
+      "bid": "vlp8i"
+    },
+    {
+      "kind": "text-p",
+      "text": "DESIGN.md names blue #3B82F6 for the main action, violet as a second colour, white for large surfaces and the near-black #111827 for text. Success, warning and danger have colours of their own. Headings are set in Space Grotesk, text in Open Sans and code in IBM Plex Mono, in sizes from 14 to 40 pixels. Distances go from 4 to 32 pixels. Transitions take 150 to 250 milliseconds, and hover, focus, pressed, disabled and loading states all have to be drawn.",
+      "bid": "jdtce"
+    },
+    {
+      "kind": "text-p",
+      "text": "The list of things to avoid is short. Do not bring in a colour from outside the palette when an existing one will do. Do not give all text the same size and weight. Do not add decoration that makes the page harder to read, and do not mix visual ideas that have nothing to do with each other.",
+      "bid": "r5b5v"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Who it suits and what it asks of you",
+      "bid": "kksvg"
+    },
+    {
+      "kind": "text-h3",
+      "text": "When to choose it",
+      "bid": "zv848"
+    },
+    {
+      "kind": "text-p",
+      "text": "Choose it when you already know you want the look of an old computer screen and need fixed colours and sizes to hand to an agent. A game, a personal site or a small event could carry it well. The main document takes a few minutes to read, so you can see for yourself what your agent was told.",
+      "bid": "bxe2i"
+    },
+    {
+      "kind": "text-p",
+      "text": "Look elsewhere if you are still searching for a direction, because Dithered asks no questions and compares nothing. Two skills from the same repository do that work. [Design Brief](/en/design/nexu-io-design-brief-skill) settles eight design choices and writes them down, and [Frontend Design](/en/design/nexu-io-frontend-design-skill) asks the agent for a strong visual direction before it builds.",
+      "bid": "b2d47"
+    },
+    {
+      "kind": "text-h3",
+      "text": "What you have to bring",
+      "bid": "bv3zh"
+    },
+    {
+      "kind": "text-p",
+      "text": "Bring the picture. The system says how a page should look, but it does not explain how to make the dots. We looked through its sample components and example pages and found no dot pattern, no image and no script that draws one. The sample components stand on a smooth cream gradient. If you want dithered pictures, say so plainly, describe what should be in them, and use an agent that can write drawing code. Bring your own words too: the part about voice is three lines of general advice.",
+      "bid": "yvlkw"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How this design system is used in Fractera",
+      "bid": "bm489"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Why it stands in this catalog",
+      "bid": "gdnq6"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each custom element of a Fractera node has its own design studio with a library of more than a hundred design skills. Dithered is not in that library. It is here because we drew a page with it, the same landing page the skills around it draw, so you can compare the results side by side.",
+      "bid": "s9dd1"
+    },
+    {
+      "kind": "text-h3",
+      "text": "How to ask for it",
+      "bid": "b93nq"
+    },
+    {
+      "kind": "text-p",
+      "text": "Send your element's agent the link to the folder from the table below and ask it to build a page from this design system, starting with the usage note. Say which of the two sets of colours you want; the next part explains why there are two. The files are free. The agent's work runs on your own Claude subscription.",
+      "bid": "nv5n3"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Where it falls short",
+      "bid": "tpptq"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Two files, two palettes",
+      "bid": "cl7do"
+    },
+    {
+      "kind": "text-p",
+      "text": "The two main files describe different designs. DESIGN.md speaks of blue on white with Space Grotesk and Open Sans. The stylesheet, tokens.css, has a cream background, brown text and a burnt orange accent, #d24b1f, with Courier New for headings and Inter for text. The largest size is 40 pixels in the first and 56 in the second. The sample components follow the stylesheet.",
+      "bid": "e7ao7"
+    },
+    {
+      "kind": "text-p",
+      "text": "The agent is told to read one and paste in the other, so the same request may give you a blue page or an orange one. A report inside the folder gives the package a score of 100 and the grade \"excellent\", but it traces the values to the stylesheet alone and mentions no comparison with the text of DESIGN.md. Name the version you want in your request.",
+      "bid": "bd6wp"
+    },
+    {
+      "kind": "text-h3",
+      "text": "Rules that would fit any tidy site",
+      "bid": "xfjzt"
+    },
+    {
+      "kind": "text-p",
+      "text": "Much of DESIGN.md is general. It calls the style modern and minimal, asks for a clear order of headline, supporting text and action, and speaks of dots only in its opening description. The folder itself says it was put together from Open Design's own set and does not claim an original source.",
+      "bid": "boz3a"
+    },
+    {
+      "kind": "text-p",
+      "text": "Check one thing by eye. White words on the blue of DESIGN.md have a contrast of 3.68 to 1, less than the 4.5 usually asked for normal text. On our page the words on the blue buttons are nearly black, which gives 5.15.",
+      "bid": "k7yj7"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Source, licence and preview",
+      "bid": "q1s2c"
+    },
+    {
+      "kind": "text-h3",
+      "text": "At a glance",
+      "bid": "sh6nn"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Detail",
+        "Value"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "A design system: rules, colours and sample components"
+        ],
+        [
+          "Catalog id",
+          "`nexu-io/open-design#design-systems/dithered`"
+        ],
+        [
+          "Source",
+          "[the Dithered folder in Open Design](https://github.com/nexu-io/open-design/tree/main/design-systems/dithered)"
+        ],
+        [
+          "Licence",
+          "Apache-2.0, the licence of the repository"
+        ],
+        [
+          "Open Design stars",
+          "113,736 on 27 December 2026, for the whole repository"
+        ],
+        [
+          "Folder last changed",
+          "18 August 2026"
+        ]
+      ],
+      "bid": "ef678"
+    },
+    {
+      "kind": "text-h3",
+      "text": "The preview",
+      "bid": "mqrk9"
+    },
+    {
+      "kind": "text-p",
+      "text": "An agent drew the page on 10 December 2026 from the blue version in DESIGN.md. Its pictures use three inks, near-black navy, blue and white, and an even grid of eight by eight dots decides which ink each point gets. On the right of the first screen a rounded old computer smiles at you from behind its keyboard. Press \"Say hi\" and \"hi!\" appears on its screen. Further down, the same computer shows the time of day, sits inside a house with its front wall cut away, and looks out from behind the comparison table. Where one background meets the next, the edge breaks up into dots.",
+      "bid": "xdsjz"
+    },
+    {
+      "kind": "text-p",
+      "text": "We changed two typefaces: Inter stands in for Open Sans and JetBrains Mono for IBM Plex Mono. The computer, the house and the dots are our own drawing, made by code on the page. The design system gave us the colours, the headline typeface and the idea of the dots, so expect your agent to draw its own pictures.",
+      "bid": "jn5pk"
+    },
+    {
+      "kind": "section-design-preview",
+      "name": "Dithered",
+      "page": "/design-live/open-design-dithered/index.html",
+      "shot": "/design-live/open-design-dithered/desktop.png",
+      "bid": "a9ma5"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Is Dithered a skill?",
+          "a": "No. It is a design system: a folder of rules, colours and sample components in the nexu-io Open Design repository. It has no SKILL.md file."
+        },
+        {
+          "q": "Will it turn my photographs into dots?",
+          "a": "No. The folder holds no tool for that. An agent has to write the drawing code itself, as ours did for the preview."
+        },
+        {
+          "q": "Which colours will I get?",
+          "a": "It depends on the file your agent follows. DESIGN.md is blue on white, tokens.css is burnt orange on cream. Say which one you want."
+        },
+        {
+          "q": "Do I need Open Design to use it?",
+          "a": "No. Open Design adds the files to the prompt for you, but they are plain text and any agent that can read GitHub can open them."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes, the repository is under the Apache-2.0 licence. The agent that builds your page still needs its own subscription or plan."
+        }
+      ],
+      "bid": "ylxaw"
+    }
+  ]
+}

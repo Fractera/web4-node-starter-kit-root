@@ -10,6 +10,7 @@ import { FracteraProjects } from './static/widget-static-fractera-projects'
 import { Geochron } from './static/widget-static-geochron'
 import { NextPages } from './static/widget-static-next-pages'
 import { ShowcaseHome } from './static/widget-static-showcase-home'
+import { Web4 } from './static/widget-static-web4'
 
 // ВИДЖЕТЫ ЭТОЙ ВЕТКИ (владелец 2026-10-07: «удалили маршрут — проект чистый»). Страница ветки называет виджет в `meta.json` →
 // `"widget"`; ищется он только здесь. Удалили ветку — список ушёл вместе с ней.
@@ -31,6 +32,8 @@ export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
   // Roma to the core, Telegram 2079 (2026-12-25): what agents build for a business, from the finished base to the apps.
   // Roma to the core, Telegram 2179, 2223 (2026-12-25): seven ways to launch; nine languages since 2356.
   'widget-static-launch': (lang) => <><Launch lang={lang} /><NextPages lang={lang} current="launch" /></>,
+  // Roma to the core, Telegram 2618 (2026-12-27): Lagrix as the layer above the nodes; its last word is lagrix.dev, so no cards of the other pages stand after it.
+  'widget-static-web4': (lang) => <Web4 lang={lang} />,
   'widget-static-building': (lang) => <><Building lang={lang} /><NextPages lang={lang} current="building" /></>,
   'widget-static-showcase-home': (lang) => <><ShowcaseHome lang={lang} /><NextPages lang={lang} current="design" /></>,
 }

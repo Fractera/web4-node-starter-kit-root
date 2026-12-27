@@ -1,6 +1,6 @@
 import "server-only"
 import type { ShellGroup } from "@/components/shell/shell-types"
-import { architectureHref, buildingHref, launchHref, ownPageHref, startersHref } from "./own-pages"
+import { architectureHref, buildingHref, launchHref, ownPageHref, startersHref, WEB4, WEB4_LANGS } from "./own-pages"
 
 // ROOT'S OWN HEADER AND FOOTER LINKS — the one place (root step 1-27; Roma, Telegram 913 and 915, 2026-12-17).
 // One header and one footer on the sites fractera.ai, projects.fractera.ai, geochron.fractera.ai and design.fractera.ai, the model
@@ -43,12 +43,15 @@ const words = (lang: string) => WORDS[lang] ?? WORDS.en
 const link = (slug: string, label: string, href: string, order: number): ShellGroup =>
   ({ slug, label, href, order, childrenAsDropdown: false, roles: "public", children: [] })
 
+// Before the blog (Roma to the core, 2618); one word in every language, shown where the page is written.
+const web4 = (lang: string): ShellGroup[] => (WEB4_LANGS.includes(lang) ? [link(WEB4, "Web4-A2A", `/${lang}/${WEB4}`, SITES.length + 1)] : [])
+
 /** The header: Launch, Building, Projects, Geochron, Design, Architecture, Starters and, last, the blog (Roma to the core, 2549, 2026-12-26: no more keys will come). All pages of this site. */
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   // «Start» only opened the home once more; it is «Launch» now and leads to its own page (Roma to the core, 2179, 2356).
-  return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), link("blog", w.blog, `/${lang}/blog`, SITES.length + 1)]
+  return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), ...web4(lang), link("blog", w.blog, `/${lang}/blog`, SITES.length + 2)]
 }
 
 /** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site. */
@@ -58,5 +61,5 @@ export function ownFooterGroups(lang: string): ShellGroup[] {
   const sites = SITES.map((s, i) => link(s === "start" ? "home" : s, label[s], siteHref(s, lang), i + 1))
   const legal = (["terms", "refunds", "contacts", "privacy", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
   const [first, ...rest] = sites
-  return [first, link("launch", w.start, launchHref(lang), 1), ...rest, link("blog", w.blog, `/${lang}/blog`, 9), ...legal]
+  return [first, link("launch", w.start, launchHref(lang), 1), ...rest, ...web4(lang), link("blog", w.blog, `/${lang}/blog`, 9), ...legal]
 }

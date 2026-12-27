@@ -26,3 +26,6 @@ export const startersHref = (lang: string) => `/${ownPageLang(lang)}/starters`
 /** The page «Launch» (Roma to the core, Telegram 2179, 2223, 2026-12-25): nine languages since 2356. Every start button of the site leads here (2357, 2362). */
 export const LAUNCH = "launch"
 export const launchHref = (lang: string) => `/${ownPageLang(lang)}/${LAUNCH}`
+/** The page «Web4-A2A» (Roma to the core, Telegram 2618, 2622, 2026-12-27): Russian first, he reads it live; until it is translated only the Russian header and footer lead here, the other languages are led to the Russian page (next.config.ts). */
+export const WEB4 = "web4-a2a"
+export const WEB4_LANGS: readonly string[] = ["ru"]

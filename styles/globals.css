@@ -1142,3 +1142,7 @@ html[data-app-width="narrow"] { --app-w: 64rem; }
 .night.night {
   background-color: #020834;
 }
+
+/* A guest who came by a partner's link (Roma to the core, 2607): the header, the second line under it and the footer stand in violet. The mark is set by app/[lang]/_components/partner. */
+html[data-partner] :is([data-project-header], [data-project-footer]) { --background: #4c1d95; --foreground: #ffffff; --muted-foreground: #ddd6fe; --border: #7c5ad6; --primary: #fde3b5; --accent: #5b2bb0; background: #4c1d95; color: #ffffff; }
+[data-partner-line] { background: #6d3fd1; color: #ffffff; }

@@ -85,6 +85,7 @@ const nextConfig: NextConfig = {
       { source: "/:lang(de|es|fr|it|pt|tr|zh)/ai-workspace-architect/:rest+", destination: "/en/ai-workspace-architect/:rest+", permanent: false },
       // Roma to the core, 2622: «Web4-A2A» is read in Russian first; not permanent, the translations come after his word.
       { source: "/:lang(en|de|es|fr|it|pt|tr|zh)/web4-a2a", destination: "/ru/web4-a2a", permanent: false },
+      { source: "/:lang(en|de|es|fr|it|pt|tr|zh)/ai-agent-affiliate-program", destination: "/ru/ai-agent-affiliate-program", permanent: false },
       // The architect pages live in the node's core (280), on its own address. The installer
       // writes that address into ARCHITECT_URL; without it the link has nowhere to go and
       // no rule is made, so the page answers 404 instead of pointing at a wrong host.

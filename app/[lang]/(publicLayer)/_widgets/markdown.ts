@@ -9,6 +9,7 @@ import { markdown as architecture } from "./static/widget-static-architecture/ma
 import { markdown as building } from "./static/widget-static-building/markdown"
 import { markdown as launch } from "./static/widget-static-launch/markdown"
 import { markdown as web4 } from "./static/widget-static-web4/markdown"
+import { markdown as partners } from "./static/widget-static-partners/markdown"
 import { markdown as design } from "./static/widget-static-showcase-home/markdown"
 
 // ТЕКСТ ВИДЖЕТОВ ЭТОЙ ВЕТКИ ДЛЯ МАШИН (узел, шаг 428). Пара к `index.tsx`: там виджет рисуется для человека, здесь его текст
@@ -24,6 +25,7 @@ export const WIDGET_MARKDOWN: Record<string, (lang: string) => string> = {
   "widget-static-architecture": (lang) => architecture(lang) + nextPages("architecture")(lang),
   "widget-static-launch": (lang) => launch(lang) + nextPages("launch")(lang),
   "widget-static-web4": web4,
+  "widget-static-partners": partners,
   "widget-static-building": (lang) => building(lang) + nextPages("building")(lang),
   "widget-static-showcase-home": (lang) => design(lang) + nextPages("design")(lang),
 }

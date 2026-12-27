@@ -20,6 +20,8 @@ import { SUPPORTED_LANGUAGES } from "@/config/translations/translations.config";
 import { readBannerConfig } from "./_components/cookie-banner/banner-config";
 import { CookieBanner } from "./_components/cookie-banner/cookie-banner.client";
 import { bannerUi } from "./_components/cookie-banner/cookie-banner.i18n";
+import { PartnerLine } from "./_components/partner/partner-line.client";
+import { partnerUi } from "./_components/partner/partner.i18n";
 import { featureOn } from "@/config/platform-config";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw.client";
 import { InstallPrompt } from "@/components/pwa/install-prompt.client";
@@ -167,6 +169,8 @@ export default async function LangLayout({
               Footer is always present (site furniture + theme/language). */}
           <DrawerProvider>
             <TopMenu lang={lang} />
+            {/* Roma to the core, 2607: ?partnerId=… — a second line with the name of the partner, the header and the footer in violet. */}
+            <PartnerLine lang={lang} words={partnerUi(lang)} />
             {/* 🔒 ПОЛОСА-ПОДСКАЗКА НА ВСЕХ СТРАНИЦАХ — решение владельца
                 2026-09-20: «этот нотификейшн должен быть на всех страницах».
                 Прежде она жила только на главной, то есть человек, пришедший по

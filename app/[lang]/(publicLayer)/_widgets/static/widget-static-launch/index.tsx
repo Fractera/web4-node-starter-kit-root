@@ -16,6 +16,7 @@ import { Recipe, StepScreen } from "../widget-static-fractera-home/screens"
 import { TeamScene } from "../widget-static-fractera-home/team-scene"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords } from "../widget-static-fractera-home/words"
+import { PartnerSection } from "../widget-static-partners/partner-section"
 import { PlainLink } from "../widget-static-next-pages/more-link"
 import { Chooser } from "./chooser.client"
 import { Shot } from "./steps"
@@ -124,6 +125,7 @@ export function Launch({ lang }: { lang: string }) {
       <WayMap lang={lang} w={w} />
       {WAYS.map((x, at) => <Short key={x.id} lang={lang} w={w} x={x} at={at} />)}
       <Compare lang={lang} w={w} />
+      <PartnerSection lang={lang} />
       <section data-block="lc090" id="faq" className={cn(home.sec, h.fall)}>
         <div data-block="lc091" className={cn(home.inner, home.narrow)}>
           <H2 data-block="lc092" className={cn("font-sans", home.h2)}>{w.faq.title}</H2>

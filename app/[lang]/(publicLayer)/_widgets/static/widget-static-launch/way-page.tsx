@@ -17,6 +17,7 @@ import screen from "../widget-static-fractera-home/screens.module.css"
 import { teamSceneWords } from "../widget-static-fractera-home/team-scene/words"
 import { Whole } from "../widget-static-fractera-home/whole"
 import { homeWords } from "../widget-static-fractera-home/words"
+import { PartnerSection } from "../widget-static-partners/partner-section"
 import { BuildingLink, MoreLink, PlaceLink, PlainLink, StartersLink } from "../widget-static-next-pages/more-link"
 import { OrderKey, OrderWindow, type OrderKind } from "./order.client"
 import { OtherWays } from "./other-ways"
@@ -110,6 +111,7 @@ export function WayPage({ lang, id }: { lang: string; id: PageId }) {
         </div>
       </section>
       {kind === "year" || kind === "month" ? <section data-block="lw019" className={cn(home.sec, home.bgViolet)}><div data-block="lw030" className={home.inner}><Prices lang={lang} way={kind} /></div></section> : null}
+      {id === "together" || id === "team" ? <PartnerSection lang={lang} of={id} /> : null}
       <OtherWays lang={lang} current={id} />
     </div>
   )

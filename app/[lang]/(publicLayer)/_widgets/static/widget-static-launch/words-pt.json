@@ -178,7 +178,7 @@
     "steps": [
       [
         "Reserve a primeira reunião",
-        "Você paga 10 $ e o calendário se abre. Com ele chega um questionário sobre você, as pessoas e as tarefas. Esses 10 $ não entram no preço da hora e não são devolvidos."
+        "Você paga 10 $ e o calendário se abre. Com ele chega um questionário sobre você, as pessoas e as tarefas. Esses 10 $ não entram no preço da hora e não são devolvidos."
       ],
       [
         "Responda ao questionário",
@@ -186,7 +186,7 @@
       ],
       [
         "Confirme o horário",
-        "Quando tudo está pronto para a reunião, você paga 150 $ pela hora, e o horário escolhido fica reservado para você."
+        "Quando tudo está pronto para a reunião, você paga 150 $ pela hora, e o horário escolhido fica reservado para você. Se a reunião for cancelada, nós os devolvemos em até 14 dias."
       ],
       [
         "Projetem a arquitetura juntos",
@@ -195,7 +195,7 @@
     ],
     "need": "Uma equipe ou família de pelo menos três pessoas.",
     "result": "Um plano e um preço feitos para você, e uma pessoa que responde por eles.",
-    "limit": "150 $ é uma hora de projeto. O preço da implantação em si você conhece junto com o plano. O pagamento abre em 1º de janeiro; você já pode deixar um pedido."
+    "limit": "150 $ é uma hora de projeto. O preço da implantação em si você conhece junto com o plano. O pagamento abre em 1º de janeiro; você já pode deixar um pedido."
   },
   "prices": {
     "title": "Quanto custa o servidor",
@@ -268,7 +268,7 @@
         "QG pessoal",
         "Precisa de um agente agora, sem instalar",
         "Conecta um bot e o seu plano",
-        "19 $ por mês",
+        "19 $ por mês",
         "O seu plano do Claude",
         "Só starters do conjunto da Fractera, os dados ficam no nosso servidor"
       ],
@@ -276,7 +276,7 @@
         "Servidor pronto",
         "Não tem tempo para ajustes",
         "Escolhe a potência e o nome",
-        "a partir de 167 $ por ano",
+        "a partir de 167 $ por ano",
         "O seu plano do Claude, pago à parte",
         "O ano inteiro é pago de uma vez"
       ],
@@ -284,7 +284,7 @@
         "Tudo incluído",
         "Não quer pensar em técnica",
         "Preenche um formulário",
-        "a partir de 49 $ por mês, starters de presente",
+        "a partir de 49 $ por mês, starters de presente",
         "Incluída no preço",
         "Os pedidos passam pelo nosso servidor; construção e conteúdo têm limite"
       ],
@@ -300,9 +300,9 @@
         "Enterprise",
         "Família ou equipe a partir de três pessoas",
         "Responde a um questionário e se reúne com o gerente",
-        "150 $ por hora de reunião",
+        "150 $ por hora de reunião",
         "A combinar",
-        "A preparação da primeira reunião, 10 $, é paga à parte"
+        "A preparação da primeira reunião, 10 $, é paga à parte"
       ]
     ]
   },
@@ -320,7 +320,7 @@
       ],
       [
         "Qual é a diferença entre o QG pessoal e “Tudo incluído”?",
-        "O QG pessoal custa 19 $ por mês: um conjunto de ferramentas pronto e o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
+        "O QG pessoal custa 19 $ por mês: um conjunto de ferramentas pronto e o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
       ],
       [
         "Posso começar no computador e lançar um servidor depois?",
@@ -328,7 +328,7 @@
       ],
       [
         "Várias pessoas podem usar um servidor?",
-        "Sim. Um servidor com 24 GB de memória é pensado para cerca de doze pessoas. Pronto, custa 369 $ por ano, cerca de 31 $ para cada uma. Cada pessoa tem o próprio agente e o próprio plano do Claude."
+        "Sim. Um servidor com 24 GB de memória é pensado para cerca de doze pessoas. Pronto, custa 369 $ por ano, cerca de 31 $ para cada uma. Cada pessoa tem o próprio agente e o próprio plano do Claude."
       ],
       [
         "De quem são os meus dados?",
@@ -642,7 +642,7 @@
         "h": "Servidor pronto: os ajustes são por nossa conta",
         "gold": "Você escolhe a potência, o resto fazemos nós.",
         "text": "Alugamos o servidor, instalamos a Fractera, conectamos o domínio e entregamos o projeto pronto. Há servidores para uma pessoa e para equipes de até 60.",
-        "example": "você tem um estúdio com doze pessoas. Um servidor de 24 GB sai por cerca de 31 $ por ano para cada uma, e cada uma tem o seu agente.",
+        "example": "você tem um estúdio com doze pessoas. Um servidor de 24 GB sai por cerca de 31 $ por ano para cada uma, e cada uma tem o seu agente.",
         "price": "a partir de {year} por ano"
       },
       "all": {
@@ -662,7 +662,7 @@
       "team": {
         "h": "Equipe e empresa: implantação com um gerente",
         "gold": "Primeiro uma conversa, depois o plano e o preço.",
-        "text": "Você conta como o trabalho funciona e o que quer mudar. O gerente propõe onde o sistema vai viver, quem trabalha com qual agente e por onde começar. Uma hora com o gerente custa 150 $; a preparação da primeira reunião, 10 $ à parte.",
+        "text": "Você conta como o trabalho funciona e o que quer mudar. O gerente propõe onde o sistema vai viver, quem trabalha com qual agente e por onde começar. Uma hora com o gerente custa 150 $; a preparação da primeira reunião, 10 $ à parte.",
         "example": "os pedidos chegam por e-mail, por chat e por telefone. O gerente vai dizer por onde começar e quem da equipe precisa de um agente próprio.",
         "price": "{hour} por hora"
       }

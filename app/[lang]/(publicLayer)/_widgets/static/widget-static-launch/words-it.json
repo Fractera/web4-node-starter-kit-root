@@ -125,7 +125,7 @@
   "together": {
     "kicker": "Installiamo insieme",
     "title": "Installare un agente IA con un aiuto in un’ora",
-    "gold": "Un’ora, 150 $, sul tuo computer.",
+    "gold": "Un’ora, 150 $, sul tuo computer.",
     "text": "Ci colleghiamo al tuo schermo con TeamViewer e facciamo insieme tutta l’installazione. Vedi ogni azione, e le password le scrivi tu.",
     "steps": [
       [
@@ -149,7 +149,7 @@
     "kicker": "Server pronto",
     "title": "Un server pronto con agente IA per un anno",
     "gold": "Acquisto, installazione e impostazioni li facciamo noi.",
-    "text": "Scegli la potenza e paghi un anno. Noleggiamo il server, installiamo Fractera, colleghiamo il dominio e ti consegniamo il progetto finito. Il dominio può essere tuo, oppure compriamo un nome libero che scegli tu, per altri 15 $ l’anno.",
+    "text": "Scegli la potenza e paghi un anno. Noleggiamo il server, installiamo Fractera, colleghiamo il dominio e ti consegniamo il progetto finito. Il dominio può essere tuo, oppure compriamo un nome libero che scegli tu, per altri 15 $ l’anno.",
     "need": "Un piano Claude Pro o superiore. Non è compreso nel prezzo: lo prendi da Anthropic e lo paghi direttamente a loro.",
     "result": "Un’e-mail con l’indirizzo del progetto e l’accesso. Resta da entrare, collegare il tuo piano e scrivere all’agente in Telegram.",
     "limit": "L’intelligenza artificiale la paghi a parte. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
@@ -158,7 +158,7 @@
     "kicker": "Tutto incluso",
     "title": "Agente IA in abbonamento: tutto incluso",
     "gold": "Un pagamento al mese, intelligenza artificiale compresa.",
-    "text": "Server, dominio, modelli e servizi esterni sono già collegati e impostati. Compili un modulo, dai un nome all’agente, crei il tuo account e gli scrivi subito in Telegram. Un dominio tuo si aggiunge una volta sola per 15 $.",
+    "text": "Server, dominio, modelli e servizi esterni sono già collegati e impostati. Compili un modulo, dai un nome all’agente, crei il tuo account e gli scrivi subito in Telegram. Un dominio tuo si aggiunge una volta sola per 15 $.",
     "freeTitle": "Senza limite",
     "free": "Faccende e progetti, promemoria, calendario, siti e servizi finiti. Il limite è uno: quanto regge il tuo server. Cinquanta elementi o cento, il prezzo non cambia.",
     "startersTitle": "Starter ogni mese",
@@ -178,7 +178,7 @@
     "steps": [
       [
         "Prenota il primo incontro",
-        "Versi 10 $ e si apre il calendario. Insieme arriva un questionario su di te, sulle persone e sui compiti. Questi 10 $ non rientrano nel prezzo dell’ora e non vengono restituiti."
+        "Versi 10 $ e si apre il calendario. Insieme arriva un questionario su di te, sulle persone e sui compiti. Questi 10 $ non rientrano nel prezzo dell’ora e non vengono restituiti."
       ],
       [
         "Rispondi al questionario",
@@ -186,7 +186,7 @@
       ],
       [
         "Conferma l’orario",
-        "Quando tutto è pronto per l’incontro, versi 150 $ per l’ora e l’orario scelto è riservato a te."
+        "Quando tutto è pronto per l’incontro, versi 150 $ per l’ora e l’orario scelto è riservato a te. Se l’incontro viene annullato, te li restituiamo entro 14 giorni."
       ],
       [
         "Progettate insieme l’architettura",
@@ -195,7 +195,7 @@
     ],
     "need": "Un team o una famiglia di almeno tre persone.",
     "result": "Un piano e un prezzo fatti per te, e una persona che ne risponde.",
-    "limit": "150 $ sono un’ora di progettazione. Il prezzo dell’introduzione vera e propria lo conosci insieme al piano. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
+    "limit": "150 $ sono un’ora di progettazione. Il prezzo dell’introduzione vera e propria lo conosci insieme al piano. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
   },
   "prices": {
     "title": "Quanto costa il server",
@@ -268,7 +268,7 @@
         "Quartier generale",
         "Ti serve subito un agente, senza installare",
         "Colleghi un bot e il tuo piano",
-        "19 $ al mese",
+        "19 $ al mese",
         "Il tuo piano Claude",
         "Solo starter scelti da Fractera, i dati sono sul nostro server"
       ],
@@ -276,7 +276,7 @@
         "Server pronto",
         "Non hai tempo per le impostazioni",
         "Scegli la potenza e il nome",
-        "da 167 $ all’anno",
+        "da 167 $ all’anno",
         "Il tuo piano Claude, pagato a parte",
         "Si paga tutto l’anno in una volta"
       ],
@@ -284,7 +284,7 @@
         "Tutto incluso",
         "Non vuoi pensare alla tecnica",
         "Compili un modulo",
-        "da 49 $ al mese, starter in regalo",
+        "da 49 $ al mese, starter in regalo",
         "Compresa nel prezzo",
         "Le richieste passano dal nostro server; costruzione e contenuti hanno un limite"
       ],
@@ -292,7 +292,7 @@
         "Installiamo insieme",
         "Vuoi farlo tu, ma con un aiuto",
         "Un’ora in linea, le password le scrivi tu",
-        "150 $ una volta",
+        "150 $ una volta",
         "Il tuo piano Claude",
         "Lavora finché il computer è acceso"
       ],
@@ -300,9 +300,9 @@
         "Enterprise",
         "Una famiglia o un team da tre persone",
         "Rispondi a un questionario e incontri il responsabile",
-        "150 $ per un’ora di incontro",
+        "150 $ per un’ora di incontro",
         "Da concordare",
-        "La preparazione del primo incontro, 10 $, si paga a parte"
+        "La preparazione del primo incontro, 10 $, si paga a parte"
       ]
     ]
   },
@@ -320,7 +320,7 @@
       ],
       [
         "In che cosa il Quartier generale è diverso da «Tutto incluso»?",
-        "Il Quartier generale costa 19 $ al mese: una raccolta di strumenti pronta e il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
+        "Il Quartier generale costa 19 $ al mese: una raccolta di strumenti pronta e il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
       ],
       [
         "Posso cominciare dal computer e avviare un server dopo?",
@@ -328,7 +328,7 @@
       ],
       [
         "Si può usare un server in più persone?",
-        "Sì. Un server con 24 GB di memoria è pensato per circa dodici persone. Pronto costa 369 $ all’anno, circa 31 $ a testa. Ognuno ha il suo agente e il proprio piano Claude."
+        "Sì. Un server con 24 GB di memoria è pensato per circa dodici persone. Pronto costa 369 $ all’anno, circa 31 $ a testa. Ognuno ha il suo agente e il proprio piano Claude."
       ],
       [
         "Di chi sono i miei dati?",
@@ -642,7 +642,7 @@
         "h": "Server pronto: le impostazioni le facciamo noi",
         "gold": "Tu scegli la potenza, al resto pensiamo noi.",
         "text": "Noleggiamo il server, installiamo Fractera, colleghiamo il dominio e ti consegniamo il progetto finito. Ci sono server per una persona e per un team fino a 60.",
-        "example": "hai uno studio di dodici persone. Un server da 24 GB costa circa 31 $ all’anno a testa, e ognuno ha il suo agente.",
+        "example": "hai uno studio di dodici persone. Un server da 24 GB costa circa 31 $ all’anno a testa, e ognuno ha il suo agente.",
         "price": "da {year} all’anno"
       },
       "all": {
@@ -662,7 +662,7 @@
       "team": {
         "h": "Team e azienda: con un responsabile",
         "gold": "Prima un colloquio, poi il piano e il prezzo.",
-        "text": "Racconti come funziona il lavoro e che cosa vuoi cambiare. Il responsabile propone dove vivrà il sistema, chi lavora con quale agente e da che cosa partire. Un’ora con il responsabile costa 150 $; la preparazione del primo incontro, 10 $ a parte.",
+        "text": "Racconti come funziona il lavoro e che cosa vuoi cambiare. Il responsabile propone dove vivrà il sistema, chi lavora con quale agente e da che cosa partire. Un’ora con il responsabile costa 150 $; la preparazione del primo incontro, 10 $ a parte.",
         "example": "le richieste ti arrivano per posta, in chat e al telefono. Il responsabile ti dirà da dove cominciare e a chi del team serve un agente suo.",
         "price": "{hour} l’ora"
       }

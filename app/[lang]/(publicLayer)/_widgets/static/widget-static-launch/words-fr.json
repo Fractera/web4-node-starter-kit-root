@@ -125,7 +125,7 @@
   "together": {
     "kicker": "Installer ensemble",
     "title": "Installer un agent IA avec un assistant en une heure",
-    "gold": "Une heure, 150 $, sur votre ordinateur.",
+    "gold": "Une heure, 150 $, sur votre ordinateur.",
     "text": "Nous nous connectons à votre écran avec TeamViewer et nous faisons toute l’installation à deux. Vous voyez chaque action, et vous tapez vous-même les mots de passe.",
     "steps": [
       [
@@ -149,7 +149,7 @@
     "kicker": "Serveur prêt",
     "title": "Un serveur prêt avec un agent IA pour un an",
     "gold": "Nous nous chargeons de l’achat, de l’installation et des réglages.",
-    "text": "Vous choisissez la puissance et vous payez pour un an. Nous louons le serveur, installons Fractera, relions le domaine et vous remettons un projet prêt. Le domaine peut être le vôtre, ou nous achetons un nom libre de votre choix pour 15 $ de plus par an.",
+    "text": "Vous choisissez la puissance et vous payez pour un an. Nous louons le serveur, installons Fractera, relions le domaine et vous remettons un projet prêt. Le domaine peut être le vôtre, ou nous achetons un nom libre de votre choix pour 15 $ de plus par an.",
     "need": "Un forfait Claude Pro ou supérieur. Il n’est pas compris dans le prix : vous le prenez chez Anthropic et vous le payez directement.",
     "result": "Un e-mail avec l’adresse du projet et les accès. Il ne reste qu’à se connecter, à relier votre forfait et à écrire à l’agent dans Telegram.",
     "limit": "Vous payez l’intelligence artificielle à part. Le paiement ouvre le 1er janvier ; vous pouvez déjà laisser une demande."
@@ -158,7 +158,7 @@
     "kicker": "Tout compris",
     "title": "Un agent IA par abonnement : tout compris",
     "gold": "Un paiement par mois, intelligence artificielle comprise.",
-    "text": "Le serveur, le domaine, les modèles et les services extérieurs sont déjà reliés et réglés. Vous remplissez un formulaire, donnez un nom à l’agent, créez votre compte et lui écrivez aussitôt dans Telegram. Votre propre domaine s’ajoute une seule fois pour 15 $.",
+    "text": "Le serveur, le domaine, les modèles et les services extérieurs sont déjà reliés et réglés. Vous remplissez un formulaire, donnez un nom à l’agent, créez votre compte et lui écrivez aussitôt dans Telegram. Votre propre domaine s’ajoute une seule fois pour 15 $.",
     "freeTitle": "Sans limite",
     "free": "Les affaires et les projets, les rappels, le calendrier, les sites et services terminés. Il y a une seule limite : ce que votre serveur peut porter. Cinquante éléments ou cent, le prix ne change pas.",
     "startersTitle": "Des starters chaque mois",
@@ -178,7 +178,7 @@
     "steps": [
       [
         "Réservez le premier rendez-vous",
-        "Vous payez 10 $ et le calendrier s’ouvre. Un questionnaire l’accompagne : vous, les personnes, les tâches. Ces 10 $ ne font pas partie du prix de l’heure et ne sont pas remboursés."
+        "Vous payez 10 $ et le calendrier s’ouvre. Un questionnaire l’accompagne : vous, les personnes, les tâches. Ces 10 $ ne font pas partie du prix de l’heure et ne sont pas remboursés."
       ],
       [
         "Répondez au questionnaire",
@@ -186,7 +186,7 @@
       ],
       [
         "Confirmez l’horaire",
-        "Quand tout est prêt pour le rendez-vous, vous payez 150 $ pour l’heure, et l’horaire choisi vous est réservé."
+        "Quand tout est prêt pour le rendez-vous, vous payez 150 $ pour l’heure, et l’horaire choisi vous est réservé. Si le rendez-vous est annulé, nous vous les remboursons sous 14 jours."
       ],
       [
         "Concevez l’architecture ensemble",
@@ -195,7 +195,7 @@
     ],
     "need": "Une équipe ou une famille d’au moins trois personnes.",
     "result": "Un plan et un prix faits pour vous, et une personne qui en répond.",
-    "limit": "150 $, c’est une heure de conception. Vous connaissez le prix de la mise en place en même temps que le plan. Le paiement ouvre le 1er janvier ; vous pouvez déjà laisser une demande."
+    "limit": "150 $, c’est une heure de conception. Vous connaissez le prix de la mise en place en même temps que le plan. Le paiement ouvre le 1er janvier ; vous pouvez déjà laisser une demande."
   },
   "prices": {
     "title": "Combien coûte le serveur",
@@ -268,7 +268,7 @@
         "QG personnel",
         "Il vous faut un agent tout de suite, sans installation",
         "Relier un bot et votre forfait",
-        "19 $ par mois",
+        "19 $ par mois",
         "Votre forfait Claude",
         "Seulement les starters choisis par Fractera, les données sont sur notre serveur"
       ],
@@ -276,7 +276,7 @@
         "Serveur prêt",
         "Pas le temps de tout régler",
         "Choisir la puissance et le nom",
-        "à partir de 167 $ par an",
+        "à partir de 167 $ par an",
         "Votre forfait Claude, payé à part",
         "L’année entière se paie d’un coup"
       ],
@@ -284,7 +284,7 @@
         "Tout compris",
         "Ne pas vouloir penser à la technique",
         "Remplir un formulaire",
-        "à partir de 49 $ par mois, starters offerts",
+        "à partir de 49 $ par mois, starters offerts",
         "Comprise dans le prix",
         "Les demandes passent par notre serveur ; la construction et les contenus ont une limite"
       ],
@@ -292,7 +292,7 @@
         "Installer ensemble",
         "Faire soi-même, mais avec un assistant",
         "Une heure en ligne, vous tapez les mots de passe",
-        "150 $ une fois",
+        "150 $ une fois",
         "Votre forfait Claude",
         "Marche tant que l’ordinateur est allumé"
       ],
@@ -300,9 +300,9 @@
         "Enterprise",
         "Une famille ou une équipe dès trois personnes",
         "Répondre à un questionnaire et rencontrer le responsable",
-        "150 $ par heure de rendez-vous",
+        "150 $ par heure de rendez-vous",
         "Sur accord",
-        "La préparation du premier rendez-vous, 10 $, se paie à part"
+        "La préparation du premier rendez-vous, 10 $, se paie à part"
       ]
     ]
   },
@@ -320,7 +320,7 @@
       ],
       [
         "Quelle différence entre le QG personnel et « Tout compris » ?",
-        "Le QG personnel coûte 19 $ par mois : un ensemble d’outils prêt et votre propre forfait Claude Code. « Tout compris » commence à 49 $ : c’est un serveur entier où vous pouvez construire vos projets, et l’intelligence artificielle est dans le prix."
+        "Le QG personnel coûte 19 $ par mois : un ensemble d’outils prêt et votre propre forfait Claude Code. « Tout compris » commence à 49 $ : c’est un serveur entier où vous pouvez construire vos projets, et l’intelligence artificielle est dans le prix."
       ],
       [
         "Peut-on commencer sur un ordinateur et lancer un serveur ensuite ?",
@@ -328,7 +328,7 @@
       ],
       [
         "Peut-on utiliser un serveur à plusieurs ?",
-        "Oui. Un serveur avec 24 Go de mémoire est prévu pour une douzaine de personnes. Prêt, il coûte 369 $ par an, soit environ 31 $ par personne. Chacun a son agent et son propre forfait Claude."
+        "Oui. Un serveur avec 24 Go de mémoire est prévu pour une douzaine de personnes. Prêt, il coûte 369 $ par an, soit environ 31 $ par personne. Chacun a son agent et son propre forfait Claude."
       ],
       [
         "À qui appartiennent mes données ?",
@@ -642,7 +642,7 @@
         "h": "Serveur prêt : nous faisons les réglages",
         "gold": "Vous choisissez la puissance, nous faisons le reste.",
         "text": "Nous louons le serveur, installons Fractera, relions le domaine et vous remettons un projet terminé. Il y a des serveurs pour une personne et pour une équipe allant jusqu’à 60.",
-        "example": "vous avez un studio de douze personnes. Un serveur de 24 Go revient à environ 31 $ par an et par personne, et chacun a son agent.",
+        "example": "vous avez un studio de douze personnes. Un serveur de 24 Go revient à environ 31 $ par an et par personne, et chacun a son agent.",
         "price": "dès {year} par an"
       },
       "all": {
@@ -662,7 +662,7 @@
       "team": {
         "h": "Équipe et entreprise : avec un responsable",
         "gold": "D’abord un échange, puis un plan et un prix.",
-        "text": "Vous racontez comment se passe le travail et ce que vous voulez changer. Le responsable propose où vivra le système, qui travaille avec quel agent et par quoi commencer. Une heure avec le responsable coûte 150 $ ; la préparation du premier rendez-vous, 10 $ en plus.",
+        "text": "Vous racontez comment se passe le travail et ce que vous voulez changer. Le responsable propose où vivra le système, qui travaille avec quel agent et par quoi commencer. Une heure avec le responsable coûte 150 $ ; la préparation du premier rendez-vous, 10 $ en plus.",
         "example": "les demandes vous arrivent par courrier, par chat et par téléphone. Le responsable vous dira par où commencer et qui, dans l’équipe, a besoin de son agent.",
         "price": "{hour} de l’heure"
       }

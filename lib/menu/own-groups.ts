@@ -47,8 +47,9 @@ const link = (slug: string, label: string, href: string, order: number): ShellGr
 // Before the blog (Roma to the core, 2618); one word in every language, shown where the page is written.
 const web4 = (lang: string): ShellGroup[] => (WEB4_LANGS.includes(lang) ? [link(WEB4, "Web4-A2A", `/${lang}/${WEB4}`, SITES.length + 1)] : [])
 
-// The partner programme stands in the footer only (Roma to the core, 2607).
-const partners = (lang: string): ShellGroup[] => (PARTNERS_LANGS.includes(lang) ? [link(PARTNERS, "Партнёрская программа", partnersHref(lang), 9)] : [])
+// The partner programme stands in the footer only (Roma to the core, 2607; nine languages 2718).
+const PARTNER_LINE: Record<string, string> = { en: "Affiliate program", ru: "Партнёрская программа", de: "Partnerprogramm", es: "Programa de afiliados", fr: "Programme partenaire", it: "Programma partner", pt: "Programa de parceiros", tr: "Ortaklık programı", zh: "合作伙伴计划" }
+const partners = (lang: string): ShellGroup[] => (PARTNERS_LANGS.includes(lang) ? [link(PARTNERS, PARTNER_LINE[lang] ?? PARTNER_LINE.en, partnersHref(lang), 9)] : [])
 
 /** The header: Launch, Building, Projects, Geochron, Design, Architecture, Starters and, last, the blog (Roma to the core, 2549, 2026-12-26: no more keys will come). All pages of this site. */
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {

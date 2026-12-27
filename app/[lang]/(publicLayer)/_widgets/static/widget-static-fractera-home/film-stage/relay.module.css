@@ -1,8 +1,8 @@
 /* A film in two videos (relay.client.tsx; Roma, 2666) and the night Earth behind it (2691, 2694). A video cannot be seen through, so it carries its piece of the Earth inside; the page lays the very same picture by the units
-   of the stage (750 × 880) and not by the section, and the two are one ground at every width: film/ground.mjs makes it, a change of a number here asks for the videos again. The recording is 830 × 960 units, 40 around the stage of 750 × 880; the fade of its edges takes the last trace of the codec away. Made by the core's data/main-agent/web4-network-scene/film/site-video.mjs. */
+   of the stage (750 × 880) and not by the section, and the two are one ground at every width: film/ground.mjs makes it, a change of a number here asks for the videos again. The recording is 830 × 960 units, 40 around the stage of 750 × 880; the fade of its edges takes the last trace of the codec away; above and below, the outer 40 units have no Earth in them, so the fade ends before them. Made by the core's data/main-agent/web4-network-scene/film/site-video.mjs. */
 .film { position: absolute; left: -5.3333%; top: -4.5455%; width: 110.6667%; height: 109.0909%; max-width: none; object-fit: fill; opacity: 0; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent 4.4%, #000 8%, #000 92%, transparent 95.6%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent 4.4%, #000 8%, #000 92%, transparent 95.6%); mask-composite: intersect; }
 :global([data-on]) > .film[data-top="yes"] { opacity: 1; }
 .still { position: absolute; inset: 0; }
 /* one column has no picture behind it (Roma, 1709) */

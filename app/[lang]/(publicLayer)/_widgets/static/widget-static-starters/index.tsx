@@ -1,4 +1,4 @@
-// @local — the page «Starters», /<lang>/starters (Roma to the core, Telegram 1977, 1979, 2026-12-24): the router of the nineteen starters. The first screen is that of «Architecture» with the same
+// @local — the page «Starters», /<lang>/starters (Roma to the core, Telegram 1977, 1979, 2026-12-24): the router of the starters (their number is never named: 2723). The first screen is that of «Architecture» with the same
 // motherboard, then why there are so many of them, the Personal HQ, and one low band with one chip for each of the others. The starters of the store stand at the end (`store`). Whole without JavaScript.
 import type { CSSProperties, ReactNode } from "react"
 import "@fontsource-variable/geologica/wght.css"
@@ -18,6 +18,21 @@ import { hubWords, quoted, type StartersHubWords } from "./words"
 import s from "./starters.module.css"
 import { secondWord } from "../widget-static-next-pages/words"
 
+/** The menu of the page, right under the first screen (Roma, 2722). */
+function List({ w }: { w: StartersHubWords }) {
+  return (
+    <section data-block="su008" className={cn(home.sec, home.bgNight, s.menu)}>
+      <nav data-block="su016" aria-labelledby="starters-list" className={home.inner}>
+        <H2 data-block="su017" id="starters-list" className={s.listName}>{w.why.list}</H2>
+        <ol data-block="su018" className={s.list}>
+          {PARTS.map((p) => <li data-block="su019" key={p.id}><a data-block="su020" href={`#${p.id}`} style={{ "--hue": p.hue } as CSSProperties}><i aria-hidden />{w.parts[p.id].name}</a></li>)}
+        </ol>
+        <Label data-block="su021" className={s.still}><Switch data-block="su022" />{w.why.still}</Label>
+      </nav>
+    </section>
+  )
+}
+
 function Why({ w }: { w: StartersHubWords }) {
   return (
     <section data-block="su010" id="why" className={cn(home.sec, home.bgNight)}>
@@ -33,13 +48,6 @@ function Why({ w }: { w: StartersHubWords }) {
             </div>
           ))}
         </div>
-        <nav data-block="su016" aria-labelledby="starters-list">
-          <H3 data-block="su017" id="starters-list" className={s.listName}>{w.why.list}</H3>
-          <ol data-block="su018" className={s.list}>
-            {PARTS.map((p) => <li data-block="su019" key={p.id}><a data-block="su020" href={`#${p.id}`} style={{ "--hue": p.hue } as CSSProperties}><i aria-hidden />{w.parts[p.id].name}</a></li>)}
-          </ol>
-          <Label data-block="su021" className={s.still}><Switch data-block="su022" />{w.why.still}</Label>
-        </nav>
       </div>
     </section>
   )
@@ -50,7 +58,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
   return (
     <section data-block="su030" id={p.id} className={cn(home.sec, right ? home.bgNight : home.bgViolet, s.part, n === 1 && s.first)}>
       <div data-block="su031" className={cn(s.pair, right && s.right)}>
-        <Chip id={p.id} name={t.name} hue={p.hue} label={pictureAlt(t.title)} flip={!right} slot={"slot" in t ? t.slot : undefined} className={s.chip} />
+        <div data-block="su043" className={s.chip}><Chip id={p.id} name={t.name} hue={p.hue} label={pictureAlt(t.title)} flip={!right} slot={"slot" in t ? t.slot : undefined} /></div>
         <div data-block="su032">
           <p data-block="su033" className={s.kicker}><span data-block="su034" aria-hidden className={s.num}>{n}</span>{w.groups[p.group]}</p>
           <H2 data-block="su035" className={cn("font-sans", s.title)}>{t.title}</H2>
@@ -75,6 +83,7 @@ export function StartersHub({ lang, store }: { lang: string; store?: ReactNode }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
       <ChipDefs />
       <First lang={lang} w={w.hero} second={{ label: secondWord("choose", lang), href: "#starters-list" }} />
+      <List w={w} />
       <Why w={w} />
       {PARTS.map((p, i) => <Starter key={p.id} lang={lang} w={w} p={p} n={i + 1} />)}
       {store ? (

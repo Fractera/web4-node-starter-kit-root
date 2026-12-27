@@ -1,8 +1,9 @@
 // @local — the page «Web4-A2A», /<lang>/web4-a2a (Roma to the core, Telegram 2618, 2622, 2026-12-27): Lagrix, the concept of a network of agents, as a layer above the nodes of Fractera.
-// Built of the home's own parts: its bands, type, buttons, step screens and the film of the network (2662); the six drawings are Roma's (2677-2682, `public/web4/web4-<screen>.webp`). Whole without JavaScript.
+// Built of the home's own parts: its bands, type, buttons, step screens and the film of the network (2662); the six drawings are Roma's (2677-2682, `public/web4/melt-<screen>.webp`; no blurred preview, for they are transparent). Whole without JavaScript.
 import "@fontsource-variable/geologica/wght.css"
 import "@fontsource-variable/shantell-sans/wght.css"
 import { ArrowUpRight, Check, FileCheck2, Layers2, type LucideIcon, Network, Radar, Route, Scale, Send, Star, Waypoints } from "lucide-react"
+import Image from "next/image"
 import { StaticImage } from "@/components/media/static-image.server"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
@@ -48,7 +49,7 @@ function Proof({ p }: { p: Web4Words["equal"]["proof"] }) {
 
 function Screen({ x, at, proof }: { x: Web4Words["screens"][number]; at: number; proof?: Web4Words["equal"]["proof"] }) {
   const { icon: Icon, back } = LOOK[x.id], side = at % 2 ? "l" : "r"
-  const shot = proof ? <Proof p={proof} /> : <div data-block="w4a30" className={cn(screen.sceneStage, h.picture)}><div data-block="w4a29"><StaticImage src={`/web4/web4-${x.id}.webp`} alt={pictureAlt(x.title)} sizes="(max-width: 68rem) 92vw, 46vw" className={s.drawing} /></div></div>
+  const shot = proof ? <Proof p={proof} /> : <div data-block="w4a30" className={cn(screen.sceneStage, h.picture)}><div data-block="w4a29"><Image src={`/web4/melt-${x.id}.webp`} alt={pictureAlt(x.title)} width={1280} height={720} sizes="(max-width: 68rem) 92vw, 46vw" className={s.drawing} /></div></div>
   return (
     <StepScreen id={x.id} addr={["w4a31", "w4a32"]} band={cn(home.sec, backBand(side), h.fall, h.short)} side={side} back={back}>
       {side === "l" ? shot : null}

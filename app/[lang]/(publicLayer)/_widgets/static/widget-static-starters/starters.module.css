@@ -2,6 +2,9 @@
    огромной»: a starter takes a low band, its chip beside a few lines. */
 .defs { position: absolute; }
 
+/* the menu under the first screen */
+.menu.menu { padding-block: clamp(28px, 3vw, 44px); }
+
 /* why there are so many */
 .why { display: grid; gap: clamp(36px, 4vw, 56px); }
 .reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(28px, 4.5vw, 72px); }
@@ -20,12 +23,14 @@
 .still { display: none; }
 
 /* one starter */
-.part.part { padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(28px, 3vw, 48px); content-visibility: auto; contain-intrinsic-size: auto 27rem; }
+.part.part { padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(28px, 3vw, 48px); }
 .pair { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); margin: 0 auto; max-width: min(var(--home-w), 78rem); }
 .right { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .right .chip { order: 2; }
-.chip { display: block; width: 100%; max-width: 27rem; height: auto; justify-self: center; overflow: visible; font-family: "Geologica Variable", system-ui, sans-serif; }
+/* A chip out of sight is not drawn at all. Only the chip: its size is known before it is drawn, while a whole band without its content was guessed too low, and the links of the menu stopped a screen and a half too early (Roma, 2722). */
+.chip { width: 100%; max-width: 27rem; aspect-ratio: 300 / 232; justify-self: center; content-visibility: auto; font-family: "Geologica Variable", system-ui, sans-serif; }
 .first .chip { max-width: 34rem; }
+.chip > svg { display: block; width: 100%; height: 100%; }
 .kicker { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.97rem; font-weight: 560; color: var(--tx); }
 .num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.65rem; background: rgb(255 255 255 / 0.12); color: var(--gold); font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .title { margin: 0.8rem 0 1rem; font-family: inherit; font-size: clamp(1.7rem, 2.5vw, 2.3rem); font-weight: 740; line-height: 1.1; letter-spacing: -0.032em; color: #fff; text-wrap: balance; }
@@ -63,7 +68,7 @@
 /* The spark is seen only while it runs. */
 .chip [data-m="sparks"] { opacity: 0; }
 
-/* A computer with a mouse whose person allows motion; a phone gets still pictures (Roma, 544–551). A band out of sight is not drawn at all (content-visibility), so only the one or two chips in front of
+/* A computer with a mouse whose person allows motion; a phone gets still pictures (Roma, 544–551). A chip out of sight is not drawn at all (content-visibility), so only the one or two chips in front of
    the eyes move. The small switch beside the list stops them all. */
 @media (hover: hover) and (pointer: fine) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
   .still { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; font-size: 0.95rem; color: var(--tx); cursor: pointer; }

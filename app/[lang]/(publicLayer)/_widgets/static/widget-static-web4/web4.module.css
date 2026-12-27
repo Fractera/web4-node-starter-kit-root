@@ -5,7 +5,8 @@
 .sheetGold { margin: 0.7rem 0 0; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 640; line-height: 1.35; color: #b3122f; }
 .sheet .sheetText { margin: 0.9rem 0 0; max-width: min(44rem, var(--app-w)); font-family: inherit; font-size: 1.0938rem; line-height: 1.6; color: #4b2a30; text-wrap: pretty; }
 .sheet a:focus-visible { outline-color: #b3122f; }
-.drawing { display: block; width: 100%; height: auto; object-fit: cover; }
+/* a drawing is no card: its floor and its edges are transparent in the file itself (Roma, 2696, 2725; the core's web4-a2a/pictures/matte.mjs), so it stands on the ground of the screen */
+.drawing.drawing { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; }
 /* the proof: the condition of the contracts, word for word */
 .proof.proof { margin: 0; padding: clamp(1.5rem, 2.6vw, 2.4rem); background: rgb(9 11 40 / 0.8); }
 .proof figcaption { font-size: 1rem; font-weight: 640; line-height: 1.4; color: #ffd9a4; }

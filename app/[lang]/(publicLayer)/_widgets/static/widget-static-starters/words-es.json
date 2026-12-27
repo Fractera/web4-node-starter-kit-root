@@ -6,10 +6,10 @@
     "brand": "Starters de Fractera",
     "open": "Código abierto, MIT",
     "h1": "Starters de agentes de IA: las partes de las que está hecho tu nodo",
-    "gold": "Diecinueve servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
-    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los diecinueve: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
+    "gold": "Servicios independientes de código abierto, cada uno con un contrato HTTP y un agente.",
+    "lead": "Un starter es aquí un servicio independiente: su propio repositorio, proceso, puerto, datos y agente de Claude Code. Abajo están los starters de Fractera, cada vez más: de qué responde cada uno, sobre qué está construido, dónde está su límite y dónde está el código.",
     "facts": [
-      "19 starters",
+      "La lista sigue creciendo",
       "11 servicios vienen de golpe",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Cada servicio tiene su propio repositorio, proceso, puerto, versión y agente de Claude Code. Los servicios se comunican por HTTP mediante contratos publicados, y la clave de cada aplicación se calcula con HMAC-SHA256. No hay acceso al código ni a las tablas de otros. El núcleo lleva el registro, crea servicios a partir de una plantilla con versión fijada, comprueba su disponibilidad cada 30 segundos y reinicia los que no responden. Ningún modelo participa en ello."
       ],
       [
-        "Para qué diecinueve starters",
+        "Para qué tantos starters",
         "La capa de infraestructura está fuera de los productos: autenticación, SQLite con un archivo por aplicación, almacenamiento de archivos, embeddings, búsqueda vectorial, grafo LightRAG, memoria, configuración, pagos. Un producto nuevo la recibe al crearse y contiene solo lógica de negocio. El agente no vuelve a generar esta capa ni gasta tokens en ella."
       ],
       [

@@ -6,10 +6,10 @@
     "brand": "Fractera Starter",
     "open": "Offener Code, MIT",
     "h1": "KI-Agenten-Starter: die Teile, aus denen dein Knoten besteht",
-    "gold": "Neunzehn unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
-    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen alle neunzehn: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
+    "gold": "Unabhängige Open-Source-Dienste, jeder mit HTTP-Vertrag und einem Agenten.",
+    "lead": "Ein Starter ist hier ein eigenständiger Dienst: eigenes Repository, eigener Prozess, Port, Datenbestand und Agent mit Claude Code. Unten stehen die Starter von Fractera, und es werden immer mehr: wofür jeder verantwortlich ist, worauf er aufbaut, wo seine Grenze liegt und wo der Code.",
     "facts": [
-      "19 Starter",
+      "Die Liste wächst",
       "11 Dienste kommen sofort mit",
       "kostenlos"
     ],
@@ -33,7 +33,7 @@
         "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
       ],
       [
-        "Wozu neunzehn Starter",
+        "Wozu so viele Starter",
         "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
       ],
       [

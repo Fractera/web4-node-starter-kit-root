@@ -6,10 +6,10 @@
     "brand": "Gli starter di Fractera",
     "open": "Codice aperto, MIT",
     "h1": "Starter per agenti IA: le parti di cui è fatto il tuo nodo",
-    "gold": "Diciannove servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
-    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono tutti e diciannove: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
+    "gold": "Servizi open source indipendenti, ciascuno con un contratto HTTP e un agente.",
+    "lead": "Uno starter è qui un servizio indipendente: repository, processo, porta, dati e agente Claude Code propri. Sotto ci sono gli starter di Fractera, sempre di più: di che cosa risponde ciascuno, su che cosa è costruito, dov’è il suo limite e dove sta il codice.",
     "facts": [
-      "19 starter",
+      "La lista cresce",
       "11 servizi arrivano subito",
       "gratis"
     ],
@@ -33,7 +33,7 @@
         "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da un template a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
       ],
       [
-        "Perché diciannove starter",
+        "Perché così tanti starter",
         "Lo strato infrastrutturale è fuori dai prodotti: autenticazione, SQLite con un file per applicazione, archivio dei file, embedding, ricerca vettoriale, grafo LightRAG, memoria, configurazione, pagamenti. Un nuovo prodotto lo riceve alla creazione e contiene solo la logica di business. L’agente non genera di nuovo questo strato e non vi spende token."
       ],
       [

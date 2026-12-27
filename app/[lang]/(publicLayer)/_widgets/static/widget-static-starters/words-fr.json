@@ -6,10 +6,10 @@
     "brand": "Les starters Fractera",
     "open": "Code ouvert, MIT",
     "h1": "Starters d’agents IA : les pièces dont votre nœud est fait",
-    "gold": "Dix-neuf services open source indépendants, chacun avec un contrat HTTP et un agent.",
-    "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les dix-neuf sont ci-dessous : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
+    "gold": "Des services open source indépendants, chacun avec un contrat HTTP et un agent.",
+    "lead": "Un starter est ici un service indépendant : son dépôt, son processus, son port, ses données et son agent Claude Code. Les starters de Fractera sont ci-dessous, et leur nombre augmente : de quoi chacun est responsable, sur quoi il est bâti, où est sa limite et où se trouve le code.",
     "facts": [
-      "19 starters",
+      "La liste s’allonge",
       "11 services arrivent d’un coup",
       "gratuit"
     ],
@@ -33,7 +33,7 @@
         "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un template à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
       ],
       [
-        "Pourquoi dix-neuf starters",
+        "Pourquoi autant de starters",
         "La couche d’infrastructure est sortie des produits : authentification, SQLite avec un fichier par application, stockage de fichiers, embeddings, recherche vectorielle, graphe LightRAG, mémoire, configuration, paiements. Un nouveau produit la reçoit à sa création et ne contient que la logique métier. L’agent ne génère pas cette couche une seconde fois et n’y dépense aucun token."
       ],
       [

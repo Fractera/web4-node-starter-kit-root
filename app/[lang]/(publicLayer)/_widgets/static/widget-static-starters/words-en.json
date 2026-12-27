@@ -6,10 +6,10 @@
     "brand": "Fractera starters",
     "open": "Open source, MIT",
     "h1": "AI agent starters: the parts your node is built from",
-    "gold": "Nineteen independent open source services, each with an HTTP contract and an agent inside.",
-    "lead": "A starter here is an independent service: its own repository, process, port, data and Claude Code agent. All nineteen are below: what each is responsible for, what it is built on, where its limit is and where the code lies.",
+    "gold": "Independent open source services, each with an HTTP contract and an agent inside.",
+    "lead": "A starter here is an independent service: its own repository, process, port, data and Claude Code agent. Below are the starters made by Fractera, and their number keeps growing: what each is responsible for, what it is built on, where its limit is and where the code lies.",
     "facts": [
-      "19 starters",
+      "The list keeps growing",
       "11 services come at once",
       "free"
     ],
@@ -33,7 +33,7 @@
         "Each service has its own repository, process, port, version and Claude Code agent. Services communicate over HTTP through published contracts, and each application's key is derived with HMAC-SHA256. There is no access to another service's code or tables. The core keeps the registry, creates services from a template with a pinned version, checks their availability every 30 seconds and restarts those that do not respond. No model is involved."
       ],
       [
-        "Why nineteen starters",
+        "Why so many starters",
         "The infrastructure layer is moved out of the products: authentication, SQLite with a separate file per application, file storage, embeddings, vector search, the LightRAG graph, memory, configuration, payments. A new product receives this layer when it is created and contains only business logic. The agent does not generate the layer again and spends no tokens on it."
       ],
       [

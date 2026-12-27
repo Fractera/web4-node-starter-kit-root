@@ -6,10 +6,10 @@
     "brand": "Fractera başlangıç paketleri",
     "open": "Açık kod, MIT",
     "h1": "Yapay zekâ ajanı başlangıç paketleri: düğümünüzün yapıldığı parçalar",
-    "gold": "On dokuz bağımsız açık kaynak servis; her birinin HTTP sözleşmesi ve bir ajanı var.",
-    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. On dokuzu de aşağıda: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
+    "gold": "Bağımsız açık kaynak servisler; her birinin HTTP sözleşmesi ve bir ajanı var.",
+    "lead": "Başlangıç paketi burada bağımsız bir servistir: kendi deposu, süreci, portu, verisi ve Claude Code ajanı vardır. Fractera’nın başlangıç paketleri aşağıda, sayıları da artıyor: her biri neden sorumlu, neyin üzerine kurulu, sınırı nerede ve kodu nerede.",
     "facts": [
-      "19 başlangıç paketi",
+      "Liste büyüyor",
       "11 servis hemen gelir",
       "ücretsiz"
     ],
@@ -33,7 +33,7 @@
         "Her servisin kendi deposu, süreci, portu, sürümü ve Claude Code ajanı vardır. Servisler yayımlanmış sözleşmeler üzerinden HTTP ile haberleşir, her uygulamanın anahtarı HMAC-SHA256 ile hesaplanır. Başkasının koduna ve tablolarına erişim yoktur. Çekirdek kayıt defterini tutar, sürümü sabitlenmiş şablondan servis üretir, 30 saniyede bir erişilebilirliklerini denetler ve yanıt vermeyenleri yeniden başlatır. Bu işe hiçbir model katılmaz."
       ],
       [
-        "Neden on dokuz başlangıç paketi",
+        "Neden bu kadar çok başlangıç paketi",
         "Altyapı katmanı ürünlerin dışına alınmıştır: kimlik doğrulama, uygulama başına ayrı dosyayla SQLite, dosya deposu, embedding, vektör araması, LightRAG grafı, bellek, yapılandırma, ödemeler. Yeni ürün bu katmanı oluşturulurken alır ve yalnızca iş mantığını içerir. Ajan bu katmanı yeniden üretmez, ona token harcamaz."
       ],
       [

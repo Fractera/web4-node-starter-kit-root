@@ -177,21 +177,25 @@
     "text": "Du erzählst, wie die Arbeit läuft und was du ändern möchtest. Ein Manager sieht sich deinen Fall persönlich an und schlägt einen Plan und Bedingungen vor: wo das System läuft, wer mit welchem Agenten arbeitet und was wir zuerst starten.",
     "steps": [
       [
-        "Anfrage senden",
-        "Einige Fragen zu dir, den Menschen und den Aufgaben. Die Prüfung kostet 10 $, der Betrag wird nicht erstattet."
+        "Das erste Treffen buchen",
+        "Du zahlst 10 $, und der Kalender öffnet sich. Dazu kommt ein Fragebogen: Fragen zu dir, den Menschen und den Aufgaben. Diese 10 $ gehören nicht zum Stundenpreis und werden nicht erstattet."
       ],
       [
-        "Mit dem Manager sprechen",
-        "Ein persönliches Gespräch: was heute stört und welches Ergebnis du brauchst."
+        "Den Fragebogen beantworten",
+        "Aus deinen Antworten bereitet der Manager eine Präsentation für deinen Fall vor."
       ],
       [
-        "Plan und Bedingungen bekommen",
-        "Ein Plan für die Einführung, die Termine und der Preis für dein Team. Die Entscheidung bleibt bei dir."
+        "Die Zeit bestätigen",
+        "Wenn alles für das Treffen bereit ist, zahlst du 150 $ für die Stunde, und die gewählte Zeit gehört dir."
+      ],
+      [
+        "Die Architektur gemeinsam entwerfen",
+        "Beim Treffen entscheidet ihr, wo das System läuft, wer mit welchem Agenten arbeitet und was wir zuerst starten. Reicht ein Treffen nicht, planen wir das nächste."
       ]
     ],
     "need": "Ein Team oder eine Familie ab drei Menschen.",
     "result": "Ein Plan und ein Preis, die zu dir passen, und ein Mensch, der dafür einsteht.",
-    "limit": "Der Preis wird vereinbart, eine fertige Liste gibt es nicht. Die Zahlung öffnet am 1. Januar, eine Anfrage kannst du schon jetzt senden."
+    "limit": "150 $ ist eine Stunde Entwurfsarbeit. Den Preis der Einführung selbst erfährst du zusammen mit dem Plan. Die Zahlung öffnet am 1. Januar, eine Anfrage kannst du schon jetzt senden."
   },
   "prices": {
     "title": "Was ein Server kostet",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "Familie oder Team ab drei Menschen",
-        "Von der Aufgabe erzählen",
+        "Fragebogen beantworten und den Manager treffen",
+        "150 $ pro Stunde Gespräch",
         "Nach Vereinbarung",
-        "Nach Vereinbarung",
-        "Die Prüfung der Anfrage kostet Geld"
+        "Die Vorbereitung des ersten Treffens, 10 $, wird getrennt bezahlt"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Bestellen, {price}",
-    "teamButton": "Prüfung bestellen, {price}",
+    "teamButton": "Termin buchen, {price}",
     "open": "Die Zahlung öffnet am 1. Januar. Preise in US-Dollar.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Jetzt {first}",
-        "Wir schicken dir einige Fragen zu den Menschen und Aufgaben und öffnen den Kalender. Dieser Betrag wird nicht erstattet."
+        "Wir öffnen den Kalender für das erste Treffen und schicken dir einen Fragebogen. Aus deinen Antworten bereitet der Manager eine Präsentation vor. Diese {first} gehören nicht zum Stundenpreis und werden nicht erstattet."
       ],
       [
-        "Wir sprechen miteinander",
-        "Ein Gespräch mit dem Manager zu der Zeit, die du gewählt hast, Londoner Zeit."
+        "Vor dem Treffen {hour}",
+        "Wenn alles bereit ist, zahlst du den vollen Stundenpreis, und die Zeit im Kalender gehört dir. Londoner Zeit."
       ],
       [
-        "Du bekommst Plan, Termine und Preis",
-        "Die Entscheidung bleibt bei dir."
+        "Wir entwerfen gemeinsam",
+        "Du bekommst Plan, Termine und den Preis der Einführung. Reicht ein Treffen nicht, planen wir das nächste."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Team und Firma: Einführung mit Manager",
         "gold": "Erst ein Gespräch, dann Plan und Preis.",
-        "text": "Du erzählst, wie die Arbeit läuft und was sich ändern soll. Der Manager schlägt vor, wo das System laufen soll, wer mit welchem Agenten arbeitet und womit wir anfangen.",
+        "text": "Du erzählst, wie die Arbeit läuft und was sich ändern soll. Der Manager schlägt vor, wo das System laufen soll, wer mit welchem Agenten arbeitet und womit wir anfangen. Eine Stunde mit dem Manager kostet 150 $, die Vorbereitung des ersten Treffens 10 $ extra.",
         "example": "Anfragen erreichen dich per Mail, im Chat und am Telefon. Der Manager sagt dir, womit du anfängst und wer im Team einen eigenen Agenten braucht.",
-        "price": "Prüfung {first}"
+        "price": "{hour} pro Stunde"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Server, Installation und Domain übernehmen wir. Die Leistung wählst du für eine Person oder für ein Team.",
         "all": "Nur hier ist die künstliche Intelligenz im Preis, du brauchst weder Abos noch Schlüssel.",
         "together": "Ein Helfer verbindet sich mit deinem Bildschirm und geht die Installation in einer Stunde mit dir durch.",
-        "team": "Ein Manager sieht sich deine Aufgabe an und schlägt Plan, Zeitrahmen und Preis vor."
+        "team": "Der Manager bereitet sich anhand deiner Antworten vor, und beim Treffen entwerft ihr gemeinsam die Architektur. Du bekommst Plan und Preis."
       }
     }
   },

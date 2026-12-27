@@ -10,7 +10,7 @@ import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { OrderAsk, type AskWords } from "./order-ask.client"
-import { dollars, FIRST, HQ, PLANS, TOGETHER } from "./plans"
+import { dollars, FIRST, HOUR, HQ, PLANS, TOGETHER } from "./plans"
 import s from "./launch.module.css"
 
 const OrderPay = dynamic(() => import("./order-pay.client"), { ssr: false })
@@ -43,7 +43,7 @@ export function OrderWindow({ lang, words, ui, children }: { lang: string; words
   const change = (o: boolean) => { setOpen(o); if (!o) setTimeout(() => from.current?.focus({ preventScroll: true }), 250) }
   const { kind, ram, backup } = order, k = words.kinds[kind], plan = PLANS.find((x) => x.ram === ram)
   const price = plan && (kind === "year" || kind === "month") ? plan[kind][backup ? 1 : 0] : kind === "together" ? TOGETHER : kind === "hq" ? HQ : FIRST
-  const sum = { first: dollars(FIRST, lang), rest: dollars(price - FIRST, lang), price: dollars(price, lang) }
+  const sum = { first: dollars(FIRST, lang), rest: dollars(price - FIRST, lang), price: dollars(price, lang), hour: dollars(HOUR, lang) }
   const title = kind === "team" ? k.name : [k.name, ram ? `${ram} ${words.gb}` : "", `${sum.price} ${k.per ?? ""}`.trim()].filter(Boolean).join(", ")
   return (
     <Open.Provider value={show}>

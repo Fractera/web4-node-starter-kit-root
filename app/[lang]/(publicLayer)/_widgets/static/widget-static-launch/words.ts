@@ -13,4 +13,4 @@ import zh from "./words-zh.json"
 export type LaunchWords = typeof en
 const WORDS: Record<string, LaunchWords> = { en, ru, de, es, fr, it, pt, tr, zh }
 export const launchWords = (lang: string): LaunchWords => WORDS[lang] ?? en
-export { dollars, FIRST, HQ, PLANS, priced, speed, TOGETHER } from "./plans"
+export { dollars, FIRST, HOUR, HQ, PLANS, priced, speed, TOGETHER } from "./plans"

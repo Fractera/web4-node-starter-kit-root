@@ -177,21 +177,25 @@
     "text": "İşin nasıl düzenlendiğini ve neyi değiştirmek istediğinizi anlatırsınız. Yönetici durumunuzu bizzat inceler, bir plan ve koşullar önerir: sistem nerede yaşar, kim hangi ajanla çalışır, önce neyi başlatırız.",
     "steps": [
       [
-        "Talep gönderin",
-        "Siz, kişiler ve işler hakkında birkaç soru. İnceleme 10 $ tutar, bu tutar geri verilmez."
+        "İlk görüşmeyi ayırtın",
+        "10 $ ödersiniz, takvim açılır. Yanında siz, kişiler ve işler hakkında bir soru formu gelir. Bu 10 $ saat ücretine dahil değildir ve geri verilmez."
       ],
       [
-        "Yöneticiyle konuşun",
-        "Kişisel bir görüşme: şimdi ne engel oluyor ve hangi sonuca ihtiyacınız var."
+        "Soru formunu yanıtlayın",
+        "Yönetici yanıtlarınıza göre durumunuza özel bir sunum hazırlar."
       ],
       [
-        "Planı ve koşulları alın",
-        "Devreye alma planı, süreler ve ekibiniz için fiyat. Karar sizindir."
+        "Saati onaylayın",
+        "Görüşme için her şey hazır olunca bir saatlik 150 $’ı ödersiniz, seçtiğiniz saat sizin olur."
+      ],
+      [
+        "Mimariyi birlikte tasarlayın",
+        "Görüşmede sistemin nerede yaşayacağına, kimin hangi ajanla çalışacağına ve önce neyi başlatacağımıza karar verirsiniz. Bir görüşme yetmezse sonrakini planlarız."
       ]
     ],
     "need": "En az üç kişilik bir ekip ya da aile.",
     "result": "Size göre hazırlanmış bir plan ve fiyat, ve bunlardan sorumlu bir kişi.",
-    "limit": "Fiyat görüşülerek belirlenir, hazır bir liste yok. Ödeme 1 Ocak’ta açılıyor, talebinizi şimdiden bırakabilirsiniz."
+    "limit": "150 $ bir saatlik tasarım çalışmasıdır. Devreye almanın fiyatını planla birlikte öğrenirsiniz. Ödeme 1 Ocak’ta açılıyor, talebinizi şimdiden bırakabilirsiniz."
   },
   "prices": {
     "title": "Sunucu ne kadar",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "En az üç kişilik aile ya da ekip",
-        "İşinizi anlatırsınız",
+        "Bir soru formunu yanıtlar, yöneticiyle görüşürsünüz",
+        "görüşmenin saati 150 $",
         "Anlaşmaya göre",
-        "Anlaşmaya göre",
-        "Talebin incelenmesi ücretlidir"
+        "İlk görüşmenin hazırlığı, 10 $, ayrıca ödenir"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Sipariş ver, {price}",
-    "teamButton": "İnceleme sipariş et, {price}",
+    "teamButton": "Görüşme ayırtın, {price}",
     "open": "Ödeme 1 Ocak’ta açılıyor. Fiyatlar ABD doları cinsindendir.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Şimdi {first}",
-        "Kişiler ve işler hakkında birkaç soru gönderir, takvimi açarız. Bu tutar geri verilmez."
+        "İlk görüşmenin takvimini açar, size bir soru formu göndeririz. Yönetici yanıtlarınıza göre bir sunum hazırlar. Bu {first} saat ücretine dahil değildir ve geri verilmez."
       ],
       [
-        "Konuşuruz",
-        "Seçtiğiniz saatte yöneticiyle bir görüşme, Londra saatiyle."
+        "Görüşmeden önce {hour}",
+        "Her şey hazır olunca saatin tamamını ödersiniz, takvimdeki saat sizin olur. Londra saatiyle."
       ],
       [
-        "Planı, süreleri ve fiyatı alırsınız",
-        "Karar sizindir."
+        "Birlikte tasarlarız",
+        "Planı, süreleri ve devreye almanın fiyatını alırsınız. Bir görüşme yetmezse sonrakini planlarız."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Ekip ve şirket: yöneticiyle devreye alma",
         "gold": "Önce görüşme, sonra plan ve fiyat.",
-        "text": "İşin nasıl yürüdüğünü ve neyi değiştirmek istediğinizi anlatırsınız. Yönetici sistemin nerede yaşayacağını, kimin hangi ajanla çalışacağını ve neyle başlanacağını önerir.",
+        "text": "İşin nasıl yürüdüğünü ve neyi değiştirmek istediğinizi anlatırsınız. Yönetici sistemin nerede yaşayacağını, kimin hangi ajanla çalışacağını ve neyle başlanacağını önerir. Yöneticiyle bir saat 150 $’dır; ilk görüşmenin hazırlığı ayrıca 10 $ tutar.",
         "example": "talepler size postayla, sohbetten ve telefonla geliyor. Yönetici nereden başlayacağınızı ve ekipte kime ayrı bir ajan gerektiğini söyler.",
-        "price": "inceleme {first}"
+        "price": "saati {hour}"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Sunucu, kurulum ve alan adı bizden. Gücü tek kişi ya da ekip için seçebilirsiniz.",
         "all": "Yapay zekânın fiyata dahil olduğu tek yol budur; plan ya da anahtar almanız gerekmez.",
         "together": "Bir yardımcı ekranınıza bağlanır ve kurulumu bir saatte sizinle birlikte yapar.",
-        "team": "Bir yönetici işinizi inceler; plan, süre ve fiyat önerir."
+        "team": "Yönetici yanıtlarınıza göre hazırlanır, görüşmede mimariyi birlikte tasarlarsınız. Bir plan ve fiyat alırsınız."
       }
     }
   },

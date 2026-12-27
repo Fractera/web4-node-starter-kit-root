@@ -177,21 +177,25 @@
     "text": "Vous racontez comment le travail est organisé et ce que vous aimeriez changer. Un responsable étudie votre cas en personne et propose un plan et des conditions : où vit le système, qui travaille avec quel agent, ce que nous lançons en premier.",
     "steps": [
       [
-        "Envoyez une demande",
-        "Quelques questions sur vous, les personnes et les tâches. L’étude coûte 10 $, une somme non remboursée."
+        "Réservez le premier rendez-vous",
+        "Vous payez 10 $ et le calendrier s’ouvre. Un questionnaire l’accompagne : vous, les personnes, les tâches. Ces 10 $ ne font pas partie du prix de l’heure et ne sont pas remboursés."
       ],
       [
-        "Parlez avec le responsable",
-        "Une conversation personnelle : ce qui gêne aujourd’hui et le résultat dont vous avez besoin."
+        "Répondez au questionnaire",
+        "À partir de vos réponses, le responsable prépare une présentation pour votre cas."
       ],
       [
-        "Recevez le plan et les conditions",
-        "Le plan de mise en place, les délais et le prix pour votre équipe. La décision vous revient."
+        "Confirmez l’horaire",
+        "Quand tout est prêt pour le rendez-vous, vous payez 150 $ pour l’heure, et l’horaire choisi vous est réservé."
+      ],
+      [
+        "Concevez l’architecture ensemble",
+        "Au rendez-vous, vous décidez où vit le système, qui travaille avec quel agent et ce que nous lançons en premier. Si un rendez-vous ne suffit pas, nous fixons le suivant."
       ]
     ],
     "need": "Une équipe ou une famille d’au moins trois personnes.",
     "result": "Un plan et un prix faits pour vous, et une personne qui en répond.",
-    "limit": "Le prix se négocie, il n’y a pas de tarif tout fait. Le paiement ouvre le 1er janvier ; vous pouvez déjà laisser une demande."
+    "limit": "150 $, c’est une heure de conception. Vous connaissez le prix de la mise en place en même temps que le plan. Le paiement ouvre le 1er janvier ; vous pouvez déjà laisser une demande."
   },
   "prices": {
     "title": "Combien coûte le serveur",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "Une famille ou une équipe dès trois personnes",
-        "Raconter votre besoin",
+        "Répondre à un questionnaire et rencontrer le responsable",
+        "150 $ par heure de rendez-vous",
         "Sur accord",
-        "Sur accord",
-        "L’étude de la demande est payante"
+        "La préparation du premier rendez-vous, 10 $, se paie à part"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Commander, {price}",
-    "teamButton": "Commander l’étude, {price}",
+    "teamButton": "Réserver un rendez-vous, {price}",
     "open": "Le paiement ouvre le 1er janvier. Prix en dollars américains.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Maintenant {first}",
-        "Nous vous envoyons quelques questions sur les personnes et les tâches et ouvrons le calendrier. Cette somme n’est pas remboursée."
+        "Nous ouvrons le calendrier du premier rendez-vous et vous envoyons un questionnaire. À partir de vos réponses, le responsable prépare une présentation. Ces {first} ne font pas partie du prix de l’heure et ne sont pas remboursés."
       ],
       [
-        "Nous nous parlons",
-        "Un appel avec le responsable à l’heure choisie, heure de Londres."
+        "Avant le rendez-vous {hour}",
+        "Quand tout est prêt, vous payez l’heure entière et l’horaire du calendrier vous est réservé, heure de Londres."
       ],
       [
-        "Vous recevez le plan, les délais et le prix",
-        "La décision vous appartient."
+        "Nous concevons ensemble",
+        "Vous recevez le plan, les délais et le prix de la mise en place. Si un rendez-vous ne suffit pas, nous fixons le suivant."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Équipe et entreprise : avec un responsable",
         "gold": "D’abord un échange, puis un plan et un prix.",
-        "text": "Vous racontez comment se passe le travail et ce que vous voulez changer. Le responsable propose où vivra le système, qui travaille avec quel agent et par quoi commencer.",
+        "text": "Vous racontez comment se passe le travail et ce que vous voulez changer. Le responsable propose où vivra le système, qui travaille avec quel agent et par quoi commencer. Une heure avec le responsable coûte 150 $ ; la préparation du premier rendez-vous, 10 $ en plus.",
         "example": "les demandes vous arrivent par courrier, par chat et par téléphone. Le responsable vous dira par où commencer et qui, dans l’équipe, a besoin de son agent.",
-        "price": "étude {first}"
+        "price": "{hour} de l’heure"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Nous nous chargeons du serveur, de l’installation et du domaine. La puissance se choisit pour une personne ou pour une équipe.",
         "all": "C’est la seule façon où l’intelligence artificielle est dans le prix : ni forfait ni clé à prévoir.",
         "together": "Un assistant se connecte à votre écran et fait l’installation avec vous en une heure.",
-        "team": "Un responsable étudiera votre besoin et proposera un plan, des délais et un prix."
+        "team": "Le responsable se prépare à partir de vos réponses et, au rendez-vous, vous concevez l’architecture ensemble. Vous recevez un plan et un prix."
       }
     }
   },

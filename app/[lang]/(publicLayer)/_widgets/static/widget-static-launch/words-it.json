@@ -177,21 +177,25 @@
     "text": "Racconti come è organizzato il lavoro e che cosa vorresti cambiare. Un responsabile studia di persona il tuo caso e propone un piano e le condizioni: dove vive il sistema, chi lavora con quale agente, che cosa avviamo per primo.",
     "steps": [
       [
-        "Invia una richiesta",
-        "Alcune domande su di te, sulle persone e sui compiti. L’esame costa 10 $, somma che non viene restituita."
+        "Prenota il primo incontro",
+        "Versi 10 $ e si apre il calendario. Insieme arriva un questionario su di te, sulle persone e sui compiti. Questi 10 $ non rientrano nel prezzo dell’ora e non vengono restituiti."
       ],
       [
-        "Parla con il responsabile",
-        "Una conversazione personale: che cosa ostacola oggi e quale risultato ti serve."
+        "Rispondi al questionario",
+        "Dalle tue risposte il responsabile prepara una presentazione per il tuo caso."
       ],
       [
-        "Ricevi il piano e le condizioni",
-        "Il piano di introduzione, i tempi e il prezzo per il tuo team. La decisione resta tua."
+        "Conferma l’orario",
+        "Quando tutto è pronto per l’incontro, versi 150 $ per l’ora e l’orario scelto è riservato a te."
+      ],
+      [
+        "Progettate insieme l’architettura",
+        "All’incontro decidete dove vive il sistema, chi lavora con quale agente e che cosa avviamo per primo. Se un incontro non basta, fissiamo il successivo."
       ]
     ],
     "need": "Un team o una famiglia di almeno tre persone.",
     "result": "Un piano e un prezzo fatti per te, e una persona che ne risponde.",
-    "limit": "Il prezzo si concorda, un listino non c’è. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
+    "limit": "150 $ sono un’ora di progettazione. Il prezzo dell’introduzione vera e propria lo conosci insieme al piano. Il pagamento apre il 1º gennaio; puoi lasciare una richiesta già ora."
   },
   "prices": {
     "title": "Quanto costa il server",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "Una famiglia o un team da tre persone",
-        "Racconti il tuo compito",
+        "Rispondi a un questionario e incontri il responsabile",
+        "150 $ per un’ora di incontro",
         "Da concordare",
-        "Da concordare",
-        "L’esame della richiesta si paga"
+        "La preparazione del primo incontro, 10 $, si paga a parte"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Ordina, {price}",
-    "teamButton": "Ordina l’esame, {price}",
+    "teamButton": "Prenota un incontro, {price}",
     "open": "Il pagamento apre il 1º gennaio. Prezzi in dollari statunitensi.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Ora {first}",
-        "Ti mandiamo alcune domande sulle persone e sui compiti e apriamo il calendario. Questa somma non viene restituita."
+        "Apriamo il calendario del primo incontro e ti mandiamo un questionario. Dalle tue risposte il responsabile prepara una presentazione. Questi {first} non rientrano nel prezzo dell’ora e non vengono restituiti."
       ],
       [
-        "Ci sentiamo",
-        "Una chiamata con il responsabile all’orario che hai scelto, ora di Londra."
+        "Prima dell’incontro {hour}",
+        "Quando tutto è pronto, versi l’intero prezzo dell’ora e l’orario nel calendario è riservato a te, ora di Londra."
       ],
       [
-        "Ricevi il piano, i tempi e il prezzo",
-        "La decisione resta tua."
+        "Progettiamo insieme",
+        "Ricevi il piano, i tempi e il prezzo dell’introduzione. Se un incontro non basta, fissiamo il successivo."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Team e azienda: con un responsabile",
         "gold": "Prima un colloquio, poi il piano e il prezzo.",
-        "text": "Racconti come funziona il lavoro e che cosa vuoi cambiare. Il responsabile propone dove vivrà il sistema, chi lavora con quale agente e da che cosa partire.",
+        "text": "Racconti come funziona il lavoro e che cosa vuoi cambiare. Il responsabile propone dove vivrà il sistema, chi lavora con quale agente e da che cosa partire. Un’ora con il responsabile costa 150 $; la preparazione del primo incontro, 10 $ a parte.",
         "example": "le richieste ti arrivano per posta, in chat e al telefono. Il responsabile ti dirà da dove cominciare e a chi del team serve un agente suo.",
-        "price": "esame {first}"
+        "price": "{hour} l’ora"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Server, installazione e dominio li facciamo noi. La potenza si sceglie per una persona o per un team.",
         "all": "È l’unico modo con l’intelligenza artificiale nel prezzo: niente piani né chiavi da attivare.",
         "together": "Un aiutante si collega al tuo schermo e fa l’installazione con te in un’ora.",
-        "team": "Un responsabile esaminerà il tuo caso e proporrà un piano, i tempi e il prezzo."
+        "team": "Il responsabile si prepara sulle tue risposte e all’incontro progettate insieme l’architettura. Ricevi un piano e un prezzo."
       }
     }
   },

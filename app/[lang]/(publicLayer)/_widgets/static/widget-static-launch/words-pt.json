@@ -177,21 +177,25 @@
     "text": "Você conta como o trabalho é organizado e o que gostaria de mudar. O gerente estuda o seu caso pessoalmente e propõe um plano e condições: onde o sistema vive, quem trabalha com qual agente e o que lançamos primeiro.",
     "steps": [
       [
-        "Envie um pedido",
-        "Algumas perguntas sobre você, as pessoas e as tarefas. A análise custa 10 $, valor que não é devolvido."
+        "Reserve a primeira reunião",
+        "Você paga 10 $ e o calendário se abre. Com ele chega um questionário sobre você, as pessoas e as tarefas. Esses 10 $ não entram no preço da hora e não são devolvidos."
       ],
       [
-        "Converse com o gerente",
-        "Uma conversa pessoal: o que atrapalha hoje e de que resultado você precisa."
+        "Responda ao questionário",
+        "Com as suas respostas, o gerente prepara uma apresentação para o seu caso."
       ],
       [
-        "Receba o plano e as condições",
-        "O plano de implantação, os prazos e o preço para a sua equipe. A decisão continua sendo sua."
+        "Confirme o horário",
+        "Quando tudo está pronto para a reunião, você paga 150 $ pela hora, e o horário escolhido fica reservado para você."
+      ],
+      [
+        "Projetem a arquitetura juntos",
+        "Na reunião vocês decidem onde o sistema vive, quem trabalha com qual agente e o que lançamos primeiro. Se uma reunião não bastar, marcamos a próxima."
       ]
     ],
     "need": "Uma equipe ou família de pelo menos três pessoas.",
     "result": "Um plano e um preço feitos para você, e uma pessoa que responde por eles.",
-    "limit": "O preço é combinado, não há tabela pronta. O pagamento abre em 1º de janeiro; você já pode deixar um pedido."
+    "limit": "150 $ é uma hora de projeto. O preço da implantação em si você conhece junto com o plano. O pagamento abre em 1º de janeiro; você já pode deixar um pedido."
   },
   "prices": {
     "title": "Quanto custa o servidor",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "Família ou equipe a partir de três pessoas",
-        "Conta a sua tarefa",
+        "Responde a um questionário e se reúne com o gerente",
+        "150 $ por hora de reunião",
         "A combinar",
-        "A combinar",
-        "A análise do pedido é paga"
+        "A preparação da primeira reunião, 10 $, é paga à parte"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Encomendar, {price}",
-    "teamButton": "Encomendar a análise, {price}",
+    "teamButton": "Reservar uma reunião, {price}",
     "open": "O pagamento abre em 1º de janeiro. Preços em dólares americanos.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Agora {first}",
-        "Enviamos algumas perguntas sobre as pessoas e as tarefas e abrimos o calendário. Esse valor não é devolvido."
+        "Abrimos o calendário da primeira reunião e enviamos um questionário. Com as suas respostas, o gerente prepara uma apresentação. Esses {first} não entram no preço da hora e não são devolvidos."
       ],
       [
-        "Conversamos",
-        "Uma chamada com o gerente no horário que você escolheu, horário de Londres."
+        "Antes da reunião {hour}",
+        "Quando tudo está pronto, você paga o valor inteiro da hora, e o horário no calendário fica reservado para você, horário de Londres."
       ],
       [
-        "Você recebe o plano, os prazos e o preço",
-        "A decisão é sua."
+        "Projetamos juntos",
+        "Você recebe o plano, os prazos e o preço da implantação. Se uma reunião não bastar, marcamos a próxima."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Equipe e empresa: implantação com um gerente",
         "gold": "Primeiro uma conversa, depois o plano e o preço.",
-        "text": "Você conta como o trabalho funciona e o que quer mudar. O gerente propõe onde o sistema vai viver, quem trabalha com qual agente e por onde começar.",
+        "text": "Você conta como o trabalho funciona e o que quer mudar. O gerente propõe onde o sistema vai viver, quem trabalha com qual agente e por onde começar. Uma hora com o gerente custa 150 $; a preparação da primeira reunião, 10 $ à parte.",
         "example": "os pedidos chegam por e-mail, por chat e por telefone. O gerente vai dizer por onde começar e quem da equipe precisa de um agente próprio.",
-        "price": "análise {first}"
+        "price": "{hour} por hora"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Servidor, instalação e domínio ficam por nossa conta. A potência se escolhe para uma pessoa ou para uma equipe.",
         "all": "É a única forma com a inteligência artificial no preço: não é preciso contratar planos nem chaves.",
         "together": "Um ajudante se conecta à sua tela e faz a instalação com você em uma hora.",
-        "team": "Um gerente vai estudar o seu caso e propor um plano, os prazos e o preço."
+        "team": "O gerente se prepara com as suas respostas e, na reunião, vocês projetam a arquitetura juntos. Você recebe um plano e um preço."
       }
     }
   },

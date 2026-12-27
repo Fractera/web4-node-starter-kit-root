@@ -1,6 +1,6 @@
 import { mdUrlFor } from "@/lib/seo/alternates"
 import { slugOf, WAYS, type PageId } from "./ways"
-import { dollars, FIRST, HQ, launchWords, PLANS, priced, speed, TOGETHER, type LaunchWords } from "./words"
+import { dollars, FIRST, HOUR, HQ, launchWords, PLANS, priced, speed, TOGETHER, type LaunchWords } from "./words"
 
 const md = (lang: string, id: PageId) => mdUrlFor(lang, `/launch/${slugOf(id)}`)
 
@@ -32,7 +32,7 @@ export const wayMarkdown = (id: PageId) => (lang: string): string => {
   const w = launchWords(lang), L = w.labels, t = w[id], links = (w.links as Record<string, string[][][]>)[id] ?? []
   const first = { ready: [w.order.year, PLANS[0].year[0]], all: [w.order.month, PLANS[0].month[0]], together: [w.order.together, TOGETHER], team: [w.order.team, FIRST], hq: [w.order.hq, HQ] } as Partial<Record<PageId, [string[][], number]>>
   const terms = ([list, price]: [string[][], number]) => {
-    const v: Record<string, string> = { first: dollars(FIRST, lang), rest: dollars(price - FIRST, lang), price: dollars(price, lang) }, fill = (x: string) => x.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "")
+    const v: Record<string, string> = { first: dollars(FIRST, lang), rest: dollars(price - FIRST, lang), price: dollars(price, lang), hour: dollars(HOUR, lang) }, fill = (x: string) => x.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "")
     return [...list.map(([name, text], i) => `${i + 1}. **${fill(name)}.** ${fill(text)}`), "", w.order.open, ""]
   }
   const boxes = id === "hq" ? w.hq.boxes : id === "all" ? [[w.all.freeTitle, w.all.free], [w.all.startersTitle, w.all.starters], [w.all.paidTitle, w.all.paid], [w.all.modelTitle, w.all.model]] : []

@@ -15,10 +15,12 @@ export const speed = (n: number, lang: string) => { const [m, g] = SPEED[lang] ?
 /** The first payment of every order, and the hour with a helper (Roma, 2466): the first payment is a part of the price. */
 export const FIRST = 10
 export const TOGETHER = 150
+/** An hour of designing with the manager (Roma, 2602): paid whole before every meeting; the FIRST of Enterprise is apart from it, for the calendar, the brief and the preparation. */
+export const HOUR = 150
 /** A Personal HQ on Fractera's own server, a month (Roma, 2596): paid whole, there is no first part. */
 export const HQ = 19
-/** The figures inside the words: {hq} {year} {month} {together} {first}; the words never carry a price of their own where it can be filled. */
+/** The figures inside the words: {hq} {year} {month} {together} {first} {hour}; the words never carry a price of their own where it can be filled. */
 export const priced = (text: string, lang: string) => {
-  const v: Record<string, number> = { hq: HQ, year: PLANS[0].year[0], month: PLANS[0].month[0], together: TOGETHER, first: FIRST }
+  const v: Record<string, number> = { hq: HQ, year: PLANS[0].year[0], month: PLANS[0].month[0], together: TOGETHER, first: FIRST, hour: HOUR }
   return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? dollars(v[k], lang) : m))
 }

@@ -177,21 +177,25 @@
     "text": "You tell us how the work is organised and what you would like to change. A manager looks into your case in person and proposes a plan and terms: where the system lives, who works with which agent and what we launch first.",
     "steps": [
       [
-        "Send a request",
-        "A few questions about you, your people and your tasks. Reviewing it costs $10, and this sum is not refunded."
+        "Book the first meeting",
+        "You pay $10 and the calendar opens. With it comes a brief: questions about you, your people and your tasks. These $10 are not part of the hourly price and are not refunded."
       ],
       [
-        "Talk to the manager",
-        "A personal conversation: what gets in the way now and what result you need."
+        "Answer the brief",
+        "From your answers the manager prepares a presentation for your case."
       ],
       [
-        "Get a plan and terms",
-        "A plan for bringing it in, the dates and the price for your team. The decision stays with you."
+        "Confirm the time",
+        "When everything is ready for the meeting, you pay $150 for the hour, and the time you chose is yours."
+      ],
+      [
+        "Design the architecture together",
+        "At the meeting you decide where the system lives, who works with which agent and what we launch first. If one meeting is not enough, we plan the next one."
       ]
     ],
     "need": "A team or a family of at least three people.",
     "result": "A plan and a price made for you, and a person who answers for them.",
-    "limit": "The price is agreed individually, there is no price list. Payment opens on January 1; you can leave a request now."
+    "limit": "$150 is an hour of design work. You learn the price of the rollout itself together with the plan. Payment opens on January 1; you can leave a request now."
   },
   "prices": {
     "title": "What a server costs",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "A family or a team of at least three",
-        "Tell us about your task",
+        "Answer a brief and meet the manager",
+        "$150 for an hour of meeting",
         "By agreement",
-        "By agreement",
-        "Reviewing the request is paid"
+        "Preparing the first meeting, $10, is paid separately"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Order, {price}",
-    "teamButton": "Order a review, {price}",
+    "teamButton": "Book a meeting, {price}",
     "open": "Payment opens on January 1. Prices are in US dollars.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Now {first}",
-        "We send you a few questions about your people and tasks and open the calendar. This sum is not refunded."
+        "We open the calendar of the first meeting and send you a brief. From your answers the manager prepares a presentation. These {first} are not part of the hourly price and are not refunded."
       ],
       [
-        "We talk",
-        "A call with a manager at the time you chose, London time."
+        "Before the meeting {hour}",
+        "When everything is ready, you pay the full price of the hour, and the time in the calendar is yours, London time."
       ],
       [
-        "You get a plan, dates and a price",
-        "The decision stays yours."
+        "We design it together",
+        "You get a plan, dates and the price of the rollout. If one meeting is not enough, we plan the next one."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Teams and companies: a rollout with a manager",
         "gold": "First a talk, then a plan and a price.",
-        "text": "You tell us how the work goes and what you want to change. The manager suggests where the system will live, who works with which agent and what to start with.",
+        "text": "You tell us how the work goes and what you want to change. The manager suggests where the system will live, who works with which agent and what to start with. An hour with the manager costs $150; preparing the first meeting is $10 on top.",
         "example": "requests reach you by mail, in chat and by phone. The manager will tell you where to begin and which of your people need an agent of their own.",
-        "price": "review {first}"
+        "price": "{hour} an hour"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "We take care of the server, the installation and the domain. You can choose the power for one person or for a team.",
         "all": "This is the only way with artificial intelligence in the price, so there are no plans or keys to arrange.",
         "together": "A helper connects to your screen and goes through the installation with you in an hour.",
-        "team": "A manager will look at your case and suggest a plan, the timing and a price."
+        "team": "The manager prepares from your answers, and at the meeting you design the architecture together and get a plan and a price."
       }
     }
   },

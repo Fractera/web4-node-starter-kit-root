@@ -177,21 +177,25 @@
     "text": "Cuentas cómo está organizado el trabajo y qué te gustaría cambiar. El gestor estudia tu caso en persona y propone un plan y unas condiciones: dónde vive el sistema, quién trabaja con qué agente y qué lanzamos primero.",
     "steps": [
       [
-        "Envía una solicitud",
-        "Unas preguntas sobre ti, las personas y las tareas. Estudiarla cuesta 10 $, que no se devuelven."
+        "Reserva la primera reunión",
+        "Pagas 10 $ y se abre el calendario. Con él llega un cuestionario sobre ti, las personas y las tareas. Estos 10 $ no entran en el precio de la hora y no se devuelven."
       ],
       [
-        "Habla con el gestor",
-        "Una conversación personal: qué estorba hoy y qué resultado necesitas."
+        "Responde el cuestionario",
+        "Con tus respuestas el gestor prepara una presentación para tu caso."
       ],
       [
-        "Recibe el plan y las condiciones",
-        "El plan de implantación, los plazos y el precio para tu equipo. La decisión es tuya."
+        "Confirma la hora",
+        "Cuando todo está listo para la reunión, pagas 150 $ por la hora y el horario elegido queda reservado para ti."
+      ],
+      [
+        "Diseñad juntos la arquitectura",
+        "En la reunión decidís dónde vive el sistema, quién trabaja con qué agente y qué lanzamos primero. Si una reunión no basta, fijamos la siguiente."
       ]
     ],
     "need": "Un equipo o una familia de al menos tres personas.",
     "result": "Un plan y un precio hechos para ti, y una persona que responde de ellos.",
-    "limit": "El precio se acuerda, no hay tarifa publicada. El pago se abre el 1 de enero; ya puedes dejar tu solicitud."
+    "limit": "150 $ es una hora de diseño. El precio de la implantación lo conoces junto con el plan. El pago se abre el 1 de enero; ya puedes dejar tu solicitud."
   },
   "prices": {
     "title": "Cuánto cuesta el servidor",
@@ -295,10 +299,10 @@
       [
         "Enterprise",
         "Una familia o un equipo desde tres personas",
-        "Cuentas tu tarea",
+        "Respondes un cuestionario y te reúnes con el gestor",
+        "150 $ por hora de reunión",
         "A convenir",
-        "A convenir",
-        "Estudiar la solicitud se paga"
+        "Preparar la primera reunión, 10 $, se paga aparte"
       ]
     ]
   },
@@ -461,6 +465,7 @@
     "team": [
       [],
       [],
+      [],
       []
     ],
     "person": [
@@ -481,7 +486,7 @@
   },
   "order": {
     "button": "Encargar, {price}",
-    "teamButton": "Encargar el estudio, {price}",
+    "teamButton": "Reservar una reunión, {price}",
     "open": "El pago se abre el 1 de enero. Precios en dólares estadounidenses.",
     "year": [
       [
@@ -528,15 +533,15 @@
     "team": [
       [
         "Ahora {first}",
-        "Te enviamos unas preguntas sobre las personas y las tareas y abrimos el calendario. Esta suma no se devuelve."
+        "Abrimos el calendario de la primera reunión y te enviamos un cuestionario. Con tus respuestas el gestor prepara una presentación. Estos {first} no entran en el precio de la hora y no se devuelven."
       ],
       [
-        "Hablamos",
-        "Una llamada con el gestor a la hora que elegiste, hora de Londres."
+        "Antes de la reunión {hour}",
+        "Cuando todo está listo, pagas la hora completa y el horario del calendario queda reservado para ti, hora de Londres."
       ],
       [
-        "Recibes el plan, los plazos y el precio",
-        "La decisión es tuya."
+        "Diseñamos juntos",
+        "Recibes el plan, los plazos y el precio de la implantación. Si una reunión no basta, fijamos la siguiente."
       ]
     ],
     "law": [
@@ -657,9 +662,9 @@
       "team": {
         "h": "Equipo y empresa: implantación con un gestor",
         "gold": "Primero una conversación, luego el plan y el precio.",
-        "text": "Cuentas cómo se trabaja y qué quieres cambiar. El gestor propone dónde vivirá el sistema, quién trabaja con qué agente y por dónde empezar.",
+        "text": "Cuentas cómo se trabaja y qué quieres cambiar. El gestor propone dónde vivirá el sistema, quién trabaja con qué agente y por dónde empezar. Una hora con el gestor cuesta 150 $; preparar la primera reunión, 10 $ aparte.",
         "example": "las solicitudes te llegan por correo, por chat y por teléfono. El gestor te dirá por dónde empezar y quién de tu equipo necesita su propio agente.",
-        "price": "estudio {first}"
+        "price": "{hour} la hora"
       }
     },
     "choose": {
@@ -701,7 +706,7 @@
         "ready": "Nos ocupamos del servidor, la instalación y el dominio. La potencia se elige para una persona o para un equipo.",
         "all": "Es la única forma con la inteligencia artificial en el precio: no hacen falta planes ni claves.",
         "together": "Un ayudante se conecta a tu pantalla y hace la instalación contigo en una hora.",
-        "team": "Un gestor estudiará tu caso y te propondrá un plan, los plazos y el precio."
+        "team": "El gestor se prepara con tus respuestas y en la reunión diseñáis juntos la arquitectura. Recibes un plan y un precio."
       }
     }
   },

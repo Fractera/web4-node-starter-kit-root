@@ -15,7 +15,7 @@ import { launchWords, type LaunchWords } from "./words"
 import s from "./launch.module.css"
 
 /** The pictures of the steps in their order, by the name of the file (Roma drew them himself, 2246-2326); an empty name is a place that waits for its picture. */
-const SHOTS: Partial<Record<PageId, string[]>> = { computer: ["claude", "fork", "link", "bot", "start"], server: ["rent", "password", "install"], domain: ["name", "records", "certificates"], hq: ["", "bot", "first"], person: ["voice", "phone", "agent"], together: ["hour", "screen", "first"], team: ["request", "talk", "plan"] }
+const SHOTS: Partial<Record<PageId, string[]>> = { computer: ["claude", "fork", "link", "bot", "start"], server: ["rent", "password", "install"], domain: ["name", "records", "certificates"], hq: ["", "bot", "first"], person: ["voice", "phone", "agent"], together: ["hour", "screen", "first"], team: ["request", "plan", "hour", "talk"] }
 const WITH_TELEGRAM: Partial<Record<PageId, number[]>> = { computer: [3, 4], hq: [1] }
 
 export function Shot({ heading, what, big, shot, sizes }: { heading: string; what?: string; big?: boolean; shot: string; sizes?: string }) {

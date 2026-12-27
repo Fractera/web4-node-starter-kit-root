@@ -1,9 +1,12 @@
 // @local — the page «Web4-A2A», /<lang>/web4-a2a (Roma to the core, Telegram 2618, 2622, 2026-12-27): Lagrix, the concept of a network of agents, as a layer above the nodes of Fractera.
 // Built of the home's own parts: its bands, type, buttons and step screens. A square without a picture waits for Roma's drawing (the core's data/main-agent/web4-a2a/pictures). Whole without JavaScript.
 import "@fontsource-variable/geologica/wght.css"
-import { ArrowUpRight, Check, FileCheck2, Layers2, type LucideIcon, Network, Radar, Route, Send, Star, Waypoints } from "lucide-react"
+import "@fontsource-variable/shantell-sans/wght.css"
+import { ArrowUpRight, Check, FileCheck2, Layers2, type LucideIcon, Network, Radar, Route, Scale, Send, Star, Waypoints } from "lucide-react"
+import { StaticImage } from "@/components/media/static-image.server"
 import { buttonVariants } from "@/components/ui/button"
 import { H1, H2, H3, P } from "@/components/ui/typography"
+import { pictureAlt } from "@/lib/picture-alt"
 import { cn } from "@/lib/utils"
 import { Buttons } from "../widget-static-architecture"
 import a from "../widget-static-architecture/architecture.module.css"
@@ -27,11 +30,24 @@ const LOOK: Record<string, { icon: LucideIcon; back: BackName }> = {
   payments: { icon: FileCheck2, back: "banks" },
   network: { icon: Network, back: "city" },
   migration: { icon: Route, back: "airport" },
+  equal: { icon: Scale, back: "liberty" },
 }
 
-function Screen({ x, at }: { x: Web4Words["screens"][number]; at: number }) {
+/** The proof beside «equal terms» (Roma, 2625): the condition the contracts must meet, word for word, and the links that open it at its line. */
+function Proof({ p }: { p: Web4Words["equal"]["proof"] }) {
+  return (
+    <figure data-block="w4a43" className={cn(screen.sceneStage, h.facts, s.proof)}>
+      <figcaption data-block="w4a44">{p.label}</figcaption>
+      <blockquote data-block="w4a45"><b data-block="w4a46">{p.head}</b> {p.quote}</blockquote>
+      <p data-block="w4a47">{p.how}</p>
+      <ul data-block="w4a48">{p.links.map(([name, href]) => <li data-block="w4a49" key={href}><a data-block="w4a62" href={href} target="_blank" rel="noopener">{name}<ArrowUpRight aria-hidden /></a></li>)}</ul>
+    </figure>
+  )
+}
+
+function Screen({ x, at, proof }: { x: Web4Words["screens"][number]; at: number; proof?: Web4Words["equal"]["proof"] }) {
   const { icon: Icon, back } = LOOK[x.id], side = at % 2 ? "l" : "r"
-  const shot = <div data-block="w4a30" className={cn(screen.sceneStage, h.picture, s.waits)}><Shot heading={x.title} shot="" /></div>
+  const shot = proof ? <Proof p={proof} /> : <div data-block="w4a30" className={cn(screen.sceneStage, h.picture, s.waits)}><Shot heading={x.title} shot="" /></div>
   return (
     <StepScreen id={x.id} addr={["w4a31", "w4a32"]} band={cn(home.sec, backBand(side), h.fall, h.short)} side={side} back={back}>
       {side === "l" ? shot : null}
@@ -67,6 +83,7 @@ export function Web4({ lang }: { lang: string }) {
         </div>
       </section>
       {w.screens.map((x, at) => <Screen key={x.id} x={x} at={at} />)}
+      <Screen x={w.equal} at={w.screens.length} proof={w.equal.proof} />
       <section data-block="w4a70" id="sponsors" className={cn(home.sec, h.fall)}>
         <div data-block="w4a71" className={cn(home.inner, s.sheet)}>
           <div data-block="w4a72">
@@ -82,6 +99,10 @@ export function Web4({ lang }: { lang: string }) {
           <H2 data-block="w4a82" className={home.finalH}>{w.final.title}</H2>
           <P data-block="w4a83" className={cn(screen.body, a.finalText)}>{w.final.text}</P>
           <div data-block="w4a84" className={cn(home.btns, home.btnsCenter)}><a data-block="w4a85" href={lagrixHref(lang)} target="_blank" rel="noopener" className={cn(bare, home.btn, home.btnP)}>{w.final.button}<ArrowUpRight aria-hidden /></a></div>
+          <div data-block="w4a86" className={s.founder}>
+            <StaticImage src="/web4/roma-armstrong.webp" alt={pictureAlt(w.final.title, w.founder.name)} sizes="9rem" />
+            <div data-block="w4a87"><p data-block="w4a88" className={s.note}>{w.founder.note}</p><p data-block="w4a89"><b data-block="w4a90">{w.founder.name}</b><span data-block="w4a91">{w.founder.role}</span></p></div>
+          </div>
         </div>
       </section>
     </div>

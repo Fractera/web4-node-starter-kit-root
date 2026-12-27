@@ -31,7 +31,7 @@ const rowOf = (w: LaunchWords, x: Way) => w.compare.rows[WAYS.indexOf(x)]
 /** The eight ways on one screen, in three columns by whose hands do the work; each leads down to its short screen. */
 function WayMap({ lang, w }: { lang: string; w: LaunchWords }) {
   return (
-    <section data-block="lh010" id="ways" className={cn(home.sec, home.bgNight, h.map)}>
+    <section data-block="lh010" id="ways" className={cn(home.sec, h.fall, h.map)}>
       <nav data-block="lh011" aria-labelledby="ways-title" className={home.inner}>
         <H2 data-block="lh012" id="ways-title" className={cn("font-sans", home.h2)}>{w.hub.map.title}</H2>
         <GoldLine text={w.hub.map.gold} />
@@ -67,7 +67,7 @@ function Short({ lang, w, x, at }: { lang: string; w: LaunchWords; x: Way; at: n
   const t = w.hub.ways[x.id], side = at % 2 ? "l" : "r", Icon = WAY_ICON[x.id], [name, , , , ai] = rowOf(w, x)
   const shot = <div data-block="lh030" className={cn(screen.sceneStage, h.picture)}><Shot heading={t.h} shot={x.shot} sizes="(max-width: 68rem) 92vw, 46vw" /></div>
   return (
-    <StepScreen id={x.id} addr={["lh031", "lh032"]} band={cn(home.sec, backBand(side), h.short)} side={side} back={x.back}>
+    <StepScreen id={x.id} addr={["lh031", "lh032"]} band={cn(home.sec, backBand(side), h.fall, h.short)} side={side} back={x.back}>
       {side === "l" ? shot : null}
       <div data-block="lh033" className={screen.copy}>
         <p data-block="lh034" className={screen.kicker}><span data-block="lh035" aria-hidden className={screen.tile}><Icon /></span>{name}</p>
@@ -85,7 +85,7 @@ function Short({ lang, w, x, at }: { lang: string; w: LaunchWords; x: Way; at: n
 
 function Compare({ lang, w }: { lang: string; w: LaunchWords }) {
   return (
-    <section data-block="lc080" id="compare" className={cn(home.sec, home.bgNight, screen.screen)}>
+    <section data-block="lc080" id="compare" className={cn(home.sec, h.fall, screen.screen)}>
       <div data-block="lc081" className={home.inner}>
         <span data-block="lh050" id="prices" className={h.anchor} />
         <H2 data-block="lc082" className={cn("font-sans", home.h2)}>{w.compare.title}</H2>
@@ -108,7 +108,7 @@ export function Launch({ lang }: { lang: string }) {
   return (
     <div data-block="lc050" className={cn("dark", home.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
-      <section data-block="lc051" id="top" className={cn(home.sec, home.bgHero, screen.screen, h.first)}>
+      <section data-block="lc051" id="top" className={cn(home.sec, h.glow, screen.screen, h.first)}>
         <div data-block="lc052" className={cn(home.inner, s.halves)}>
           <div data-block="lc053">
             <div data-block="lc054" className={home.brandRow}><span data-block="lc055" className={home.brand}><i aria-hidden><Rocket /></i>{w.hero.brand}</span></div>
@@ -124,21 +124,21 @@ export function Launch({ lang }: { lang: string }) {
       <WayMap lang={lang} w={w} />
       {WAYS.map((x, at) => <Short key={x.id} lang={lang} w={w} x={x} at={at} />)}
       <Compare lang={lang} w={w} />
-      <section data-block="lc090" id="faq" className={cn(home.sec, home.bgViolet)}>
+      <section data-block="lc090" id="faq" className={cn(home.sec, h.fall)}>
         <div data-block="lc091" className={cn(home.inner, home.narrow)}>
           <H2 data-block="lc092" className={cn("font-sans", home.h2)}>{w.faq.title}</H2>
           <p data-block="lc093" className={home.goldLine}>{w.faq.gold}</p>
           <dl data-block="lc094" className={a.lines}>{w.faq.items.map(([q, text]) => <div data-block="lc095" key={q}><dt data-block="lc096">{q}</dt><dd data-block="lc097">{text}</dd></div>)}</dl>
         </div>
       </section>
-      <section data-block="lh060" id="choose" className={cn(home.sec, home.bgNight)}>
+      <section data-block="lh060" id="choose" className={cn(home.sec, h.fall)}>
         <div data-block="lh061" className={home.inner}>
           <H2 data-block="lh062" className={cn("font-sans", home.h2)}>{w.hub.choose.title}</H2>
           <GoldLine text={w.hub.choose.gold} />
           <Chooser words={w.hub.choose} cards={cards} />
         </div>
       </section>
-      <section data-block="lc098" id="get" className={cn(home.sec, home.bgHero, home.final, home.center)}>
+      <section data-block="lc098" id="get" className={cn(home.sec, h.glow, home.final, home.center)}>
         <div data-block="lc099" className={cn(home.inner, home.narrow)}><H2 data-block="lc100" className={home.finalH}>{w.final.title}</H2><P data-block="lc140" className={cn(screen.body, a.finalText)}>{w.final.text}</P><div data-block="lc141" className={a.finalBtns}><Buttons lang={lang} get={w.final.get} code={w.final.code} to={wayHref(lang, "computer")} /></div></div>
       </section>
     </div>

@@ -15,7 +15,7 @@ export type Column = { name: string; tag: string; items: [string, string, string
 export type StepWords = { kicker: string; title: string; sub?: string; how: string; gain: string; recipe: string; caption?: string }
 export type HomeWords = {
   /** `compare` — the second button, «Compare with Claude Duet», down to the comparison (Roma, Telegram 1176) */
-  hero: { brand: string; badge: string; title: string; lead: string; get: string; compare: string; github: string; facts: string[] }
+  hero: { brand: string; badge: string; title: string; lead: string; get: string; compare: string; github: string; fast: string; facts: string[] }
   duo: { plan: Pair; deeds: Pair; altPlan: string; altDeeds: string; planSrc: string; deedsSrc: string }
   /** the callouts of the first screen's two living phones (Roma, Telegram 1086): the bot's chat on the left, the Mini App on the right */
   film: { bot: Pair; deeds: Pair }
@@ -133,7 +133,7 @@ export type InstallWords = { pcTitle: string; pcText: string; steps: string[]; g
 const STEP: StepWords = { kicker: "", title: "", how: "", gain: "", recipe: "" }
 const COLUMN: Column = { name: "", tag: "", items: [] }
 const EMPTY: HomeWords = {
-  hero: { brand: "", badge: "", title: "", lead: "", get: "", compare: "", github: "", facts: [] },
+  hero: { brand: "", badge: "", title: "", lead: "", get: "", compare: "", github: "", fast: "", facts: [] },
   duo: { plan: ["", ""], deeds: ["", ""], altPlan: "", altDeeds: "", planSrc: "", deedsSrc: "" },
   film: { bot: ["", ""], deeds: ["", ""] },
   screens: { how: "", gain: "", example: "" },

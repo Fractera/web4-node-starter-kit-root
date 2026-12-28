@@ -50,7 +50,7 @@
 .heroGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; column-gap: clamp(24px, 3.5vw, 56px); row-gap: 2.5rem; }
 .heroCopy { max-width: 36rem; }
 /* the words stand 150 px higher than the middle of the phones on a computer (Roma, Telegram 1133) */
-@media (min-width: 68.01rem) { .heroCopy { translate: 0 -150px; } }
+@media (min-width: 68.01rem) { .heroCopy { translate: 0 -116px; } }
 .brandRow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 650; color: #fff; }
 .brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
@@ -63,6 +63,22 @@
 .facts { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 500; color: #cfcaf0; }
 .facts li { display: inline-flex; align-items: center; gap: 7px; }
 .facts svg { width: 15px; height: 15px; color: #6ee7b7; }
+
+/* the green key under the actions: a launch on Fractera's own server and its price (Roma to the core, 2972, 2984); on a computer a light runs over it from left to right and its glow breathes, as on «Launch» (2834), a phone gets it at rest */
+.fast.fast { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; height: auto; min-height: 60px; margin-top: 12px; padding: 10px 12px 10px 20px; border-radius: 18px; font-family: inherit; text-align: left; white-space: normal; color: #14260a; background: linear-gradient(90deg, #a6ea52 0%, #a6ea52 36%, #e6ffbe 50%, #a6ea52 64%, #a6ea52 100%) 100% 0 / 300% 100%; text-decoration: none; transition: transform 160ms var(--out); }
+.fast::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; box-shadow: 0 0 16px rgb(174 240 80 / 0.45), 0 0 46px rgb(150 226 60 / 0.32); opacity: 0.75; }
+.fast.fast svg { flex: none; width: 21px; height: 21px; fill: currentColor; }
+.fast b { flex: 1; min-width: 0; font-size: 17.5px; font-weight: 740; line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
+.fast span { flex: none; padding: 10px 14px; border-radius: 11px; font-size: 16px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; color: #e9ffc9; background: #14260a; }
+.fast:active { transform: scale(0.985); }
+.fast:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 479px) { .fast.fast { min-height: 64px; padding: 10px 10px 10px 14px; gap: 9px; } .fast.fast svg { width: 19px; height: 19px; } .fast span { padding: 9px 9px; font-size: 14.5px; } .fast b { font-size: 16px; } }
+@media (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .fast.fast { animation: fast-run 3.2s linear infinite; }
+  .fast::after { animation: fast-breathe 3.2s ease-in-out infinite; }
+}
+@keyframes fast-run { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes fast-breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 
 /* ───────── actions ───────── */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -86,6 +102,8 @@
 /* a wide computer: the three in one row, as on Projects; the words' column takes a little more of the screen for it */
 @media (min-width: 80rem) {
   .hero .btns { flex-wrap: nowrap; }
+  /* the row is as wide as the green key under it */
+  .hero .btns .btnG:not(.btnGit) { flex: 1 1 auto; }
   .heroGrid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
   .heroCopy { max-width: 38.5rem; }
   /* the headline keeps its own measure, three lines as before: never broken at «ИИ-» */

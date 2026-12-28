@@ -51,7 +51,7 @@ export function Content({ w }: { w: HomeWords }) {
 /** Posts in the author's own voice, posting on schedule and the figures that come back (Roma to the core, Telegram 2804). An empty square holds the place of its picture. */
 export function Posts({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="social-media" addr={["hs410", "hs411"]} band={cn(h.sec, backBand("r"))} side="r">
+    <StepScreen id="social-media" addr={["hs410", "hs411"]} band={cn(h.sec, backBand("r"))} side="r" back="podcast">
       <Copy labels={w.screens} step={w.posts} icon={<PenLine />} more={<StarterLink lang={lang} slug="social-media" />} />
       <SceneStage fills caption={w.posts.caption}><EmptyPlace label={pictureAlt(w.posts.title)} /></SceneStage>
     </StepScreen>
@@ -61,7 +61,7 @@ export function Posts({ lang, w }: { lang: string; w: HomeWords }) {
 /** The watch over competitors: the server looks, the model reads only the difference (Roma to the core, Telegram 2804). An empty square holds the place of its picture. */
 export function Rivals({ lang, w }: { lang: string; w: HomeWords }) {
   return (
-    <StepScreen id="competitors" addr={["hs420", "hs421"]} band={cn(h.sec, backBand("l"))} side="l">
+    <StepScreen id="competitors" addr={["hs420", "hs421"]} band={cn(h.sec, backBand("l"))} side="l" back="race">
       <SceneStage fills caption={w.rivals.caption}><EmptyPlace label={pictureAlt(w.rivals.title)} /></SceneStage>
       <Copy labels={w.screens} step={w.rivals} icon={<Radar />} more={<StarterLink lang={lang} slug="competitor-monitoring" />} />
     </StepScreen>

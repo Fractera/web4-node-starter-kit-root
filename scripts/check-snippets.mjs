@@ -31,7 +31,8 @@ function look(has) {
 }
 
 if (process.argv.includes('--self-test')) {
-  const gone = Object.values(pages).flat().map(([, f]) => f), deaf = gone.filter((g) => !look((f) => !f.endsWith(g) && existsSync(f)).bad.length)
+  // on Windows join() writes «\\»: without the turn no drawing ever counted as gone, and every push was red there from 25 to 28 December
+  const gone = Object.values(pages).flat().map(([, f]) => f), deaf = gone.filter((g) => !look((f) => !f.replaceAll('\\', '/').endsWith(g) && existsSync(f)).bad.length)
   if (deaf.length) { console.error('===SNIPPETS_SELF_TEST_FAILED===', deaf.join('; ')); process.exit(1) }
   console.log(`===SNIPPETS_SELF_TEST_OK=== red for each of ${gone.length} drawings when it is gone`)
 } else {

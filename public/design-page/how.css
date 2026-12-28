@@ -206,3 +206,8 @@
 .dsp .end .g{opacity:1!important;animation:none!important}
 @media (max-width:68rem){.dsp .end .g{--gx:378px!important;--gy:156px!important}.dsp .end .lp{margin-left:-420px}}
 @media (max-width:44rem){.dsp .end .g{scale:.328;--gx:368px!important;--gy:462px!important}.dsp .end .lp{margin-left:-409px}.dsp .end .v{margin-bottom:-92px}}
+/* Roma 2026-12-28 (Telegram 2903, 2906): his own MacBook instead of the drawn laptop: a photograph with the glass cut out over the live page */
+.dsp .lp.mac{transform:translateY(-38px) scale(.92)}.dsp .mac .ls{padding:12px;border-radius:0;background:none;box-shadow:none}.dsp .mac .lb{border-radius:0}.dsp .mac .dk{border-radius:0}
+.dsp .mac .mb{position:absolute;left:-133.4px;top:-28.3px;width:1046.8px;height:auto;max-width:none}
+.dsp .mac .ls::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(104deg,transparent 62%,rgb(255 255 255/.1) 62.3%,rgb(255 255 255/.02) 88%)}
+@media (max-width:44rem){.dsp .lp.mac{transform:translateY(-38px) scale(.88)}}

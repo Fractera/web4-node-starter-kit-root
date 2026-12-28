@@ -42,7 +42,7 @@ export function CookieBanner({
 
   // Root (Roma, Telegram 91): the banner stands on the first screen's night — `dark` tokens and `.night` (styles/globals.css)
   return (
-    <div className="night dark fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/98 text-foreground backdrop-blur-sm">
+    <div data-cookie-strip className="night dark fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/98 text-foreground backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
         <p className="text-sm leading-relaxed text-muted-foreground">
           {before}

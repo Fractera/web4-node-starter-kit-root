@@ -2,6 +2,8 @@
 // (Design, Projects, Geochron); since 1106–1110 the hero is followed by his screens 2–6 (sections-c.tsx), then the sections built before. The page is bare (`_data/meta.json`): this widget draws the whole screen between the header and the
 // footer. Its words are `_data/<lang>.json` → `home`; its machine copy is `./markdown.ts`.
 import "@fontsource-variable/geologica/wght.css"
+import { DailyBanner } from "@/app/[lang]/_components/daily-banner/daily-banner.client"
+import { dailyUi } from "@/app/[lang]/_components/daily-banner/daily-banner.i18n"
 import { cn } from "@/lib/utils"
 import { Architecture } from "./architecture/first-screen"
 import { DayPlan } from "./day/scene"
@@ -42,6 +44,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Compare lang={lang} w={w} />
       <Questions w={w} />
       <Final lang={lang} w={w} />
+      <DailyBanner lang={lang} strings={dailyUi(lang)} after="proactive" before="marketplace" />
     </div>
   )
 }

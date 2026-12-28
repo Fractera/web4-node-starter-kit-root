@@ -40,6 +40,9 @@ export function FollowBanner({ lang, strings, afterConsent }: { lang: string; st
     }
   }, [afterConsent])
 
+  // the strip of the home gives way to this one (daily-banner)
+  useEffect(() => { window.dispatchEvent(new Event("follow-strip")) }, [open])
+
   if (!open || !isPublicPath(path)) return null
 
   const remember = (gone: boolean) => {

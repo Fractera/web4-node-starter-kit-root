@@ -1,0 +1,38 @@
+/* The strip «a new template every day»: the cream sheet of «follow us», three chips of the page «Starters» look out above it. The design was shown to Roma over the live home (2896). */
+.strip { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: center; padding: 0 24px; pointer-events: none; visibility: hidden; font-family: "Geologica Variable", system-ui, sans-serif; }
+.strip[data-open] { visibility: visible; }
+.sheet { pointer-events: auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 36px; width: min(1240px, 100%); min-height: 148px; padding: 20px 92px 22px 272px; border-radius: 30px 30px 0 0; color: #3a2418; background: linear-gradient(#fffdf7, #fff3dc); box-shadow: 0 -1px 0 rgb(255 255 255 / .7) inset, 0 -18px 60px rgb(3 4 20 / .55), 0 0 0 1px rgb(255 217 164 / .55); }
+.chips { position: absolute; left: 26px; bottom: -2px; width: 240px; height: auto; max-width: none; pointer-events: none; }
+.sheet .hand { margin: 0; font-family: "Shantell Sans Variable", "Geologica Variable", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; color: #b3122f; }
+.sheet .title { margin: 3px 0 0; font-size: 23px; font-weight: 720; line-height: 1.2; letter-spacing: -.02em; color: #2b0f16; text-wrap: balance; }
+.sheet .text { margin: 7px 0 0; font-size: 16px; line-height: 1.42; color: #5d4048; text-wrap: pretty; }
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 16px; font-size: 17.5px; font-weight: 660; color: #fff; background: #17709f; box-shadow: 0 10px 24px -12px #17709f; white-space: nowrap; }
+.go:hover { filter: brightness(1.12); }
+.go:focus-visible, .sheet .close:focus-visible { outline: 3px solid #b3122f; outline-offset: 3px; }
+.go svg { width: 21px; height: 21px; }
+.sheet .close { position: absolute; right: 20px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #5d4048; background: rgb(43 15 22 / .07); }
+.sheet .close:hover { background: rgb(43 15 22 / .14); }
+.sheet .close svg { width: 20px; height: 20px; }
+
+/* it rises and goes down on a computer only: on a phone nothing moves */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .strip { transition: visibility .5s; }
+  .sheet { transform: translateY(calc(100% + 100px)); transition: transform .5s cubic-bezier(.4, 0, .7, .2); }
+  .strip[data-open] .sheet { transform: none; transition-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  @starting-style { .strip[data-open] .sheet { transform: translateY(calc(100% + 100px)); } }
+}
+
+@media (max-width: 68rem) {
+  .sheet { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-right: 84px; }
+  .go { justify-self: start; }
+}
+@media (max-width: 44rem) {
+  .strip { padding: 0; }
+  .sheet { gap: 12px; min-height: 0; padding: 14px 14px 16px; border-radius: 26px 26px 0 0; }
+  .chips { left: 4px; bottom: auto; top: -56px; width: 130px; }
+  .sheet .hand { display: flex; align-items: center; min-height: 66px; padding: 0 34px 0 124px; font-size: 18px; line-height: 1.22; }
+  .sheet .title { font-size: 18px; line-height: 1.24; }
+  .sheet .text { font-size: 15.5px; }
+  .go { justify-self: stretch; min-height: 50px; font-size: 16.5px; border-radius: 14px; }
+  .sheet .close { right: 0; top: 0; translate: 0; width: 44px; height: 44px; background: none; }
+}

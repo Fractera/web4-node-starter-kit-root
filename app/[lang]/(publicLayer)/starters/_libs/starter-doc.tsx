@@ -40,11 +40,13 @@ const NEXT: Record<string, string> = { en: 'Next starter', ru: 'Следующи
 
 function build(page: TreePage) {
   const subPath = `/starters/${page.slug}`, all = branchChildren(...HUB_BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
-  const name = PARTS.find((p) => p.slug === page.slug)?.repo // none — the starter has no public repository: no button of its code, no SoftwareSourceCode
+  const part = PARTS.find((p) => p.slug === page.slug), name = part?.repo // none — the starter has no public repository: no button of its code, no SoftwareSourceCode
+  const repo = part?.guide && name ? GIT + name : undefined // a starter with a site of its own (Roma, 2948): «Guide» leads there, «Code on GitHub» to its repository
+  const second = (lang: string) => (part?.guide ? { label: secondWord('guide', lang), href: part.guide } : name ? { label: secondWord('code', lang), href: GIT + name } : undefined)
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
     meta: { subPath, ogImage: snippetPath(subPath), ...(name ? { sourceCode: { id: `Fractera/${name}`, codeRepository: GIT + name, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } } : {}) },
-    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={name ? { label: secondWord('code', lang), href: GIT + name } : undefined} />, beforeBack: <StartActions lang={lang} foot /> }),
+    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={second(lang)} repo={repo} />, beforeBack: <StartActions lang={lang} repo={repo} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     hero: (lang) => <Cover slug={page.slug} lang={lang} title={wordsIn(page, lang).title} />,
     chrome: (lang, c) => ({

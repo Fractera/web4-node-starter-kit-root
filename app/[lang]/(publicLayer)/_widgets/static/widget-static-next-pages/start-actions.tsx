@@ -24,14 +24,15 @@ const WORDS: Record<string, { start: string; code: string; line: string }> = {
 export const START_LOOK = cn(buttonVariants({ size: "lg" }), "h-12 bg-[#d1203a] px-6 text-base text-white hover:bg-[#b3122f]")
 export const startWord = (lang: string) => (WORDS[lang] ?? WORDS.en).start
 
-/** The standard of the first screen (Roma to the core, 2372): «Launch», the button of the page itself, the main repository of Fractera. `second` — the page's own; at the foot the first and the last are enough. */
-export function StartActions({ lang, second, foot = false }: { lang: string; second?: { label: string; href: string }; foot?: boolean }) {
+/** The standard of the first screen (Roma to the core, 2372): «Launch», the button of the page itself, the main repository of Fractera. `second` — the page's own; at the foot the first and the last are enough.
+ *  `repo` — the repository of the starter itself, for a starter with a site of its own (Roma to the core, 2948, 2026-12-28). */
+export function StartActions({ lang, second, repo = REPO, foot = false }: { lang: string; second?: { label: string; href: string }; repo?: string; foot?: boolean }) {
   const w = WORDS[lang] ?? WORDS.en
   const buttons = (
     <div data-block="sa001" className="flex flex-wrap gap-3">
       <LaunchButton lang={lang} label={w.start} look={START_LOOK} />
       {second ? <a data-block="sa005" href={second.href} {...(second.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 px-6 text-base")}>{second.label}</a> : null}
-      <a data-block="sa002" href={REPO} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 px-6 text-base")}><Github aria-hidden />{w.code}</a>
+      <a data-block="sa002" href={repo} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 px-6 text-base")}><Github aria-hidden />{w.code}</a>
     </div>
   )
   return foot ? <div data-block="sa003" className="mt-10 flex flex-col gap-5 border-t border-border pt-8"><P data-block="sa004">{w.line}</P>{buttons}</div> : buttons

@@ -8,7 +8,7 @@ export const REPO = `${GIT}web4-node-starter-kit`
 /** The pages of the single starters: starters/_pages/<slug>/. Until a page stands there, the button leads to `page`. */
 export const HUB_BRANCH = ["(publicLayer)", "starters"]
 
-export type Part = { id: PartId; group: GroupId; /** left out while the starter has no public repository: no button of the code then */ repo?: string; hue: string; slug?: string; page: string }
+export type Part = { id: PartId; group: GroupId; /** left out while the starter has no public repository: no button of the code then */ repo?: string; /** the starter's own site with its guide: its page leads there, and «Code on GitHub» to the starter's repository */ guide?: string; hue: string; slug?: string; page: string }
 
 const ARCH = `/${ARCHITECTURE}`
 export const PARTS: Part[] = [
@@ -24,7 +24,7 @@ export const PARTS: Part[] = [
   { id: "config", group: "run", repo: "fractera-config-starter", hue: "#ff8fd0", slug: "settings", page: ARCH },
   { id: "market", group: "run", repo: "fractera-market-client-starter", hue: "#58e6b0", slug: "marketplace", page: `${ARCH}/ai-microservices-marketplace` },
   { id: "browser", group: "tools", repo: "fractera-browser-starter", hue: "#8fb6ff", slug: "browser", page: ARCH },
-  { id: "mail", group: "tools", repo: "fractera-mail-starter", hue: "#ffb45c", slug: "mail", page: ARCH },
+  { id: "mail", group: "tools", repo: "fractera-mail-starter", guide: "https://mail.fractera.ai", hue: "#ffb45c", slug: "mail", page: ARCH },
   { id: "posts", group: "tools", hue: "#ff8fd0", slug: "social-media", page: ARCH },
   { id: "rivals", group: "tools", hue: "#58e6b0", slug: "competitor-monitoring", page: ARCH },
   { id: "projects", group: "ready", repo: "fractera-projects", hue: "#ff8fd0", slug: "projects", page: "/projects" },

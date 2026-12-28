@@ -14,20 +14,6 @@
     "Il cliente paga 19 $ per il primo mese e scrive subito al suo agente. 10 $ sono tuoi, una volta per ogni cliente.",
     "Vedi Quartier generale",
     "hq"
-   ],
-   [
-    "75 $",
-    "Per ogni installazione",
-    "Il cliente paga 150 $ per «Installiamo insieme»: un’ora con noi tramite TeamViewer.",
-    "Vedi «Installiamo insieme»",
-    "together"
-   ],
-   [
-    "75 $",
-    "Per ogni ora Enterprise",
-    "Il team paga 150 $ per un’ora in cui progettiamo insieme l’adozione.",
-    "Vedi Enterprise",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "Quando riceverò i soldi?",
-    "Dopo il primo pagamento del cliente. Per un’installazione e un’ora Enterprise, dopo l’incontro con il cliente. Se abbiamo rimborsato il cliente, non c’è alcun compenso."
+    "Dopo il primo pagamento del cliente. Se abbiamo rimborsato il cliente, non c’è alcun compenso."
    ],
    [
     "Pago qualcosa, e vengo pagato ogni mese?",
@@ -132,7 +118,7 @@
   "list": [
    "chi è il tuo pubblico e quante persone lo compongono",
    "dove comunichi con loro",
-   "che cosa vuoi mostrare: il Quartier generale o il lavoro per le aziende"
+   "come vuoi presentare il Quartier generale: un video, un post o una diretta"
   ],
   "listTitle": "Nel messaggio scrivi:",
   "go": "Apri la chat"
@@ -142,9 +128,6 @@
   "title": "Porta clienti e ricevi 10 $",
   "text": "Hai un canale, un blog o una community? Dai alle persone il tuo link. Per ogni persona che prende il Quartier generale a 19 $ ricevi 10 $.",
   "hq": "Parla del Quartier generale al tuo pubblico. Per ogni persona che lo prende ricevi 10 $, una sola volta.",
-  "together": "Parla di questa installazione al tuo pubblico. Il cliente paga 150 $, di cui 75 $ vanno a te.",
-  "team": "Conosci un’azienda o un team a cui serve? Per ogni ora di progettazione da 150 $ ricevi 75 $.",
-  "link": "Condizioni per i partner",
-  "bigTitle": "Porta clienti e ricevi 75 $"
+  "link": "Condizioni per i partner"
  }
 }

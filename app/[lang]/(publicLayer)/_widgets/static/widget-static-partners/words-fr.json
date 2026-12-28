@@ -14,20 +14,6 @@
     "Le client paie 19 $ pour le premier mois et écrit aussitôt à son agent. 10 $ sont à vous, une fois pour chaque client.",
     "Voir le QG personnel",
     "hq"
-   ],
-   [
-    "75 $",
-    "Sur chaque installation",
-    "La personne paie 150 $ pour « Installer ensemble » : une heure avec nous via TeamViewer.",
-    "Voir « Installer ensemble »",
-    "together"
-   ],
-   [
-    "75 $",
-    "Sur chaque heure Enterprise",
-    "L’équipe paie 150 $ pour une heure pendant laquelle nous concevons ensemble le déploiement.",
-    "Voir Enterprise",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "Quand vais-je recevoir l’argent ?",
-    "Après le premier paiement du client. Pour une installation et une heure Enterprise, après la séance avec le client. Si nous avons remboursé le client, il n’y a pas de rémunération."
+    "Après le premier paiement du client. Si nous avons remboursé le client, il n’y a pas de rémunération."
    ],
    [
     "Dois-je payer quelque chose, et suis-je payé chaque mois ?",
@@ -132,7 +118,7 @@
   "list": [
    "qui compose votre audience et combien de personnes elle compte",
    "où vous échangez avec elle",
-   "ce que vous voulez montrer : le QG personnel ou le travail pour les entreprises"
+   "comment vous voulez présenter le QG personnel : vidéo, post ou direct"
   ],
   "listTitle": "Indiquez dans votre message :",
   "go": "Ouvrir le chat"
@@ -142,9 +128,6 @@
   "title": "Amenez des clients, touchez 10 $",
   "text": "Vous avez une chaîne, un blog ou une communauté ? Partagez votre lien. Pour chaque personne qui prend le QG personnel à 19 $, vous touchez 10 $.",
   "hq": "Parlez du QG personnel à votre audience. Pour chaque personne qui le prend, vous touchez 10 $, une seule fois.",
-  "together": "Parlez de cette installation à votre audience. La personne paie 150 $, dont 75 $ pour vous.",
-  "team": "Une entreprise ou une équipe en a besoin ? Sur chaque heure de conception à 150 $, vous touchez 75 $.",
-  "link": "Conditions partenaires",
-  "bigTitle": "Amenez des clients, touchez 75 $"
+  "link": "Conditions partenaires"
  }
 }

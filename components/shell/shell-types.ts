@@ -28,6 +28,8 @@ export type ShellGroup = {
   href?: string
   /** Кнопка без перехода: место зарезервировано, страницы ещё нет. */
   inert?: boolean
+  /** The footer: this link is bold and stands a little apart from its neighbours (Roma to the core, 2842). */
+  strong?: boolean
   // 553: вкладка «Все проекты» — группа из каталога узла (CONFIG); у неё нет своей страницы и своей карточки
   catalog?: boolean
 }

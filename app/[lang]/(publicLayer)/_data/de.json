@@ -100,14 +100,109 @@
       "recipe": "du bist Lauftrainerin und gibst dem Agenten zwanzig deiner alten Posts. Er merkt, dass du mit der Geschichte eines Schülers beginnst und kaum Ausrufezeichen setzt. Am Donnerstagmorgen kommt in Telegram ein Entwurf über den ersten Marathon, du änderst ein Wort und tippst auf „Veröffentlichen“. Eine Woche später schreibt der Agent: Posts mit Zielfoto werden doppelt so oft gespeichert, nehmen wir nächstes Mal wieder eins?",
       "caption": "Trainerin, Posts und Zahlen sind für dieses Beispiel erfunden."
     },
+    "socialFilm": {
+      "alt": "A Mac mini in the middle, the content publisher and the media generator on the left, three phones with LinkedIn, Instagram and YouTube on the right: the node puts a post together from a text and a picture",
+      "node": "Your node",
+      "publisher": "Content publisher",
+      "media": "Media generator"
+    },
     "rivals": {
       "kicker": "Konkurrenz",
       "title": "Regelmäßige Konkurrenzanalyse mit KI",
       "sub": "Frag, was es bei ihnen Neues gibt, und du bekommst eine Antwort mit Datum und Link.",
       "how": "Du nennst die Firmen, die du beobachten möchtest. Der Server besucht ihre offenen Seiten von selbst: Preise, Neuheiten, Blog, Stellenangebote. Solange sich nichts ändert, ruht die KI und es werden keine Tokens verbraucht. Taucht ein Unterschied auf, liest der Agent nur diesen: was vorher war, was jetzt ist und wozu die Konkurrenz das braucht. Alles Gefundene kommt ins Gedächtnis, also kannst du nach gestern fragen und nach dem letzten Frühjahr.",
       "gain": "Ein gewöhnlicher KI-Chat liest die Seiten jedes Mal neu und verbraucht schnell das Limit deines Abos. Hier macht der Server die grobe Arbeit, und du bekommst eine kurze Übersicht und Antworten auf deine Fragen: wer den Preis erhöht hat, was in einen Tarif dazukam, wo du schon vorn liegst.",
-      "recipe": "du hast eine Englischschule, und in der Nähe gibt es fünf weitere. Am Montag schreibt der Agent: Eine davon hat die Jahreszahlung gestrichen und samstags einen Gesprächsclub eröffnet. Du fragst, was sie noch getan hat, um ihre Schüler zu halten. Der Agent zeigt vier Änderungen aus einem halben Jahr mit Datum und schlägt vor, wie du antworten kannst.",
-      "caption": "Schulen und Änderungen sind für dieses Beispiel erfunden."
+      "recipe": "du hast das Café Cherry, und gegenüber hat Strawberry Cakes eröffnet. Du bittest den Agenten einmal, ihre Website im Auge zu behalten. Später fragst du, was es Neues gibt, und bekommst drei Antworten: Die Erdbeertorte kostet statt 10 $ nur noch 8 $, der Rabatt ist von 20 auf 10 % gesunken, und es gibt jetzt ein Abo mit 12 Torten im Jahr für je 5 $. Dazu gleich ein Vorschlag, wie du antworten kannst.",
+      "caption": "Konditorei, Preise und Änderungen sind für dieses Beispiel erfunden."
+    },
+    "rivalsFilm": {
+      "alt": "Two laptops with the website of a competitor, Strawberry Cakes: a cake for $10 on the left, already $8 on the right; below, a phone where your Personal HQ names three updates in the chat",
+      "app": "Your competitor's app",
+      "hq": "Your Personal HQ",
+      "site": {
+        "brand": "Strawberry",
+        "nav": [
+          "Cakes",
+          "Delivery",
+          "Basket"
+        ],
+        "title": [
+          "Strawberry",
+          "Cakes"
+        ],
+        "sub": "Fresh berries every day",
+        "choose": "Choose a cake",
+        "cake": "Strawberry cake",
+        "price": [
+          "$10",
+          "$8"
+        ],
+        "add": "Add to basket",
+        "sale": "Sale on all cakes",
+        "off": [
+          "−20%",
+          "−10%"
+        ],
+        "look": "See the cakes",
+        "ship": [
+          "Delivery",
+          "in the city"
+        ],
+        "shipSub": "At your door in two hours",
+        "order": "Order now",
+        "plan": "12 cakes a year",
+        "each": "$5 each",
+        "join": "Subscribe"
+      },
+      "chat": {
+        "back": "Chats",
+        "name": "Personal HQ",
+        "sub": "bot",
+        "hint": "Message",
+        "day": "January 15",
+        "you": "You"
+      },
+      "say": [
+        {
+          "me": true,
+          "at": "9:41",
+          "text": "Analyse my competitor"
+        },
+        {
+          "at": "9:42",
+          "text": "Added to deep memory"
+        },
+        {
+          "me": true,
+          "at": "10:05",
+          "text": "What's new with my competitors?"
+        },
+        {
+          "at": "10:05",
+          "text": "Your competitor has three updates"
+        },
+        {
+          "at": "10:05",
+          "text": "Strawberry cake: was $10, now $8",
+          "head": "Strawberry cake",
+          "big": "Was $10, now ",
+          "hot": "$8"
+        },
+        {
+          "at": "10:05",
+          "text": "Discount: was 20%, now 10%",
+          "head": "Discount",
+          "big": "Was 20%, now ",
+          "hot": "10%"
+        },
+        {
+          "at": "10:05",
+          "text": "Subscription: 12 cakes a year, $5 each",
+          "head": "New subscription",
+          "big": "12 cakes a year, each ",
+          "hot": "$5"
+        }
+      ]
     },
     "proactive": {
       "kicker": "Proaktiver Modus",

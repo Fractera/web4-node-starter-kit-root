@@ -47,16 +47,18 @@ const link = (slug: string, label: string, href: string, order: number): ShellGr
 // Before the blog (Roma to the core, 2618); one word in every language, shown where the page is written.
 const web4 = (lang: string): ShellGroup[] => (WEB4_LANGS.includes(lang) ? [link(WEB4, "Web4-A2A", `/${lang}/${WEB4}`, SITES.length + 1)] : [])
 
-// The partner programme stands in the footer only (Roma to the core, 2607; nine languages 2718).
+// The partner programme (Roma to the core, 2607; nine languages 2718): in the footer bold and a little apart from its neighbours (2842), in the header one word, left of the blog (2844, 2890).
 const PARTNER_LINE: Record<string, string> = { en: "Affiliate program", ru: "Партнёрская программа", de: "Partnerprogramm", es: "Programa de afiliados", fr: "Programme partenaire", it: "Programma partner", pt: "Programa de parceiros", tr: "Ortaklık programı", zh: "合作伙伴计划" }
-const partners = (lang: string): ShellGroup[] => (PARTNERS_LANGS.includes(lang) ? [link(PARTNERS, PARTNER_LINE[lang] ?? PARTNER_LINE.en, partnersHref(lang), 9)] : [])
+const partners = (lang: string): ShellGroup[] => (PARTNERS_LANGS.includes(lang) ? [{ ...link(PARTNERS, PARTNER_LINE[lang] ?? PARTNER_LINE.en, partnersHref(lang), 9), strong: true }] : [])
+const PARTNER_WORD: Record<string, string> = { en: "Partners", ru: "Партнёрам", de: "Partner", es: "Afiliados", fr: "Partenaires", it: "Partner", pt: "Parceiros", tr: "Ortaklar", zh: "合作" }
+const partnersTop = (lang: string): ShellGroup[] => (PARTNERS_LANGS.includes(lang) ? [link(PARTNERS, PARTNER_WORD[lang] ?? PARTNER_WORD.en, partnersHref(lang), SITES.length + 2)] : [])
 
-/** The header: Launch, Building, Projects, Geochron, Design, Architecture, Starters and, last, the blog (Roma to the core, 2549, 2026-12-26: no more keys will come). All pages of this site. */
+/** The header: Launch, Building, Projects, Geochron, Design, Architecture, Starters, Web4-A2A, the partners (2844) and, last, the blog (Roma to the core, 2549). All pages of this site. */
 export async function ownHeaderGroups(lang: string): Promise<ShellGroup[]> {
   const w = words(lang)
   const label = { start: w.start, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   // «Start» only opened the home once more; it is «Launch» now and leads to its own page (Roma to the core, 2179, 2356).
-  return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), ...web4(lang), link("blog", w.blog, `/${lang}/blog`, SITES.length + 2)]
+  return [...SITES.map((s, i) => link(s, label[s], s === "start" ? launchHref(lang) : siteHref(s, lang), i + 1)), ...web4(lang), ...partnersTop(lang), link("blog", w.blog, `/${lang}/blog`, SITES.length + 3)]
 }
 
 /** The footer: Home, Projects, Geochron, Design, the blog (Roma to root 2026-12-22, to the core 1736: no page led to it), then the legal pages of this site and, last, Telegram and X (2629, 2703). */

@@ -100,14 +100,109 @@
       "recipe": "você treina corredores e entrega ao agente vinte posts antigos seus. Ele percebe que você começa pela história de um aluno e quase não usa pontos de exclamação. Na quinta de manhã chega ao Telegram um rascunho sobre a primeira maratona; você troca uma palavra e toca em “Publicar”. Uma semana depois o agente escreve: posts com foto da chegada são salvos duas vezes mais, usamos uma de novo na próxima?",
       "caption": "O treinador, os posts e os números foram inventados para este exemplo."
     },
+    "socialFilm": {
+      "alt": "A Mac mini in the middle, the content publisher and the media generator on the left, three phones with LinkedIn, Instagram and YouTube on the right: the node puts a post together from a text and a picture",
+      "node": "Your node",
+      "publisher": "Content publisher",
+      "media": "Media generator"
+    },
     "rivals": {
       "kicker": "Concorrentes",
       "title": "Análise regular da concorrência com IA",
       "sub": "Pergunte o que eles têm de novo e receba uma resposta com data e link.",
       "how": "Você diz quais empresas quer acompanhar. O servidor visita sozinho as páginas abertas delas: preços, novidades, blog, vagas. Enquanto nada muda, a IA descansa e nenhum token é gasto. Quando surge uma diferença, o agente lê só ela: o que era, o que ficou e para que isso serve ao concorrente. Tudo o que ele encontra vai para a memória, então dá para perguntar sobre ontem e sobre a primavera passada.",
       "gain": "Um chat de IA comum relê os sites a cada vez e consome rápido o limite da sua assinatura. Aqui o servidor faz o trabalho pesado, e você recebe um resumo curto e respostas às suas perguntas: quem aumentou o preço, o que entrou em um plano, onde você já está na frente.",
-      "recipe": "você tem uma escola de inglês, e há mais cinco por perto. Na segunda o agente escreve: uma delas acabou com o pagamento anual e abriu um clube de conversação aos sábados. Você pergunta o que mais ela fez para manter os alunos. O agente mostra quatro mudanças em meio ano com as datas e sugere como você pode responder.",
-      "caption": "As escolas e as mudanças foram inventadas para este exemplo."
+      "recipe": "você tem o café Cherry, e a Strawberry Cakes abriu do outro lado da rua. Você pede uma única vez ao agente que fique de olho no site deles. Depois pergunta o que há de novo e recebe três respostas: o bolo de morango caiu de US$ 10 para US$ 8, o desconto baixou de 20% para 10% e agora há uma assinatura de 12 bolos por ano a US$ 5 cada. E, junto, uma sugestão de como você pode responder.",
+      "caption": "A confeitaria, os preços e as mudanças foram inventados para este exemplo."
+    },
+    "rivalsFilm": {
+      "alt": "Two laptops with the website of a competitor, Strawberry Cakes: a cake for $10 on the left, already $8 on the right; below, a phone where your Personal HQ names three updates in the chat",
+      "app": "Your competitor's app",
+      "hq": "Your Personal HQ",
+      "site": {
+        "brand": "Strawberry",
+        "nav": [
+          "Cakes",
+          "Delivery",
+          "Basket"
+        ],
+        "title": [
+          "Strawberry",
+          "Cakes"
+        ],
+        "sub": "Fresh berries every day",
+        "choose": "Choose a cake",
+        "cake": "Strawberry cake",
+        "price": [
+          "$10",
+          "$8"
+        ],
+        "add": "Add to basket",
+        "sale": "Sale on all cakes",
+        "off": [
+          "−20%",
+          "−10%"
+        ],
+        "look": "See the cakes",
+        "ship": [
+          "Delivery",
+          "in the city"
+        ],
+        "shipSub": "At your door in two hours",
+        "order": "Order now",
+        "plan": "12 cakes a year",
+        "each": "$5 each",
+        "join": "Subscribe"
+      },
+      "chat": {
+        "back": "Chats",
+        "name": "Personal HQ",
+        "sub": "bot",
+        "hint": "Message",
+        "day": "January 15",
+        "you": "You"
+      },
+      "say": [
+        {
+          "me": true,
+          "at": "9:41",
+          "text": "Analyse my competitor"
+        },
+        {
+          "at": "9:42",
+          "text": "Added to deep memory"
+        },
+        {
+          "me": true,
+          "at": "10:05",
+          "text": "What's new with my competitors?"
+        },
+        {
+          "at": "10:05",
+          "text": "Your competitor has three updates"
+        },
+        {
+          "at": "10:05",
+          "text": "Strawberry cake: was $10, now $8",
+          "head": "Strawberry cake",
+          "big": "Was $10, now ",
+          "hot": "$8"
+        },
+        {
+          "at": "10:05",
+          "text": "Discount: was 20%, now 10%",
+          "head": "Discount",
+          "big": "Was 20%, now ",
+          "hot": "10%"
+        },
+        {
+          "at": "10:05",
+          "text": "Subscription: 12 cakes a year, $5 each",
+          "head": "New subscription",
+          "big": "12 cakes a year, each ",
+          "hot": "$5"
+        }
+      ]
     },
     "proactive": {
       "kicker": "Modo proativo",

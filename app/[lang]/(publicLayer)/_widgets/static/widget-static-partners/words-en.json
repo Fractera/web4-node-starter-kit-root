@@ -14,20 +14,6 @@
     "The client pays $19 for the first month and starts writing to their agent at once. $10 of it is yours, once for every client.",
     "See Personal HQ",
     "hq"
-   ],
-   [
-    "$75",
-    "For every installation",
-    "The client pays $150 for “Installing it together”: an hour with us over TeamViewer.",
-    "See “Installing it together”",
-    "together"
-   ],
-   [
-    "$75",
-    "For every Enterprise hour",
-    "A team pays $150 for an hour in which we design the rollout together.",
-    "See Enterprise",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "When will I get the money?",
-    "After the client’s first payment. For an installation and an Enterprise hour, after the meeting with the client. If we refunded the client, there is no reward."
+    "After the client’s first payment. If we refunded the client, there is no reward."
    ],
    [
     "Do I pay anything, and am I paid every month?",
@@ -132,7 +118,7 @@
   "list": [
    "who your audience is and how many people are in it",
    "where you talk to them",
-   "what you want to show: the Personal HQ or work for companies"
+   "how you want to present the Personal HQ: a video, a post or a live stream"
   ],
   "listTitle": "Include in your message:",
   "go": "Open the chat"
@@ -142,9 +128,6 @@
   "title": "Bring clients and get $10",
   "text": "Have a channel, blog or community? Give people your link. For everyone who takes a Personal HQ for $19 you get $10.",
   "hq": "Tell your audience about the Personal HQ. For everyone who takes it you get $10, once.",
-  "together": "Tell your audience about this installation. The client pays $150, and you get $75 of it.",
-  "team": "Know a company or team that needs this? For every $150 hour of design work you get $75.",
-  "link": "Partner terms",
-  "bigTitle": "Bring clients and get $75"
+  "link": "Partner terms"
  }
 }

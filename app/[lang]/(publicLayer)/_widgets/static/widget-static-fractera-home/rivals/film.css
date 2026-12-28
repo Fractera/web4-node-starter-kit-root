@@ -1,0 +1,42 @@
+/* the film «competitors» (Roma, 2831): a stage of 900 × 1056 laid on the 750 × 880 of the scenes of the home */
+.r-stage { position: absolute; left: 0; top: 0; width: 900px; height: 1056px; transform: scale(0.833333); transform-origin: 0 0; font-family: "Geologica Variable", Geologica, sans-serif; line-height: 1.2; text-align: left; }
+.r-stage *, .r-stage *::before { box-sizing: border-box; }
+.r-stage p, .r-stage h1, .r-stage h2 { margin: 0; }
+.r-stage i, .r-stage em, .r-stage u, .r-stage s, .r-stage q { font-style: normal; text-decoration: none; quotes: none; }
+/* the race behind goes quieter, so that a car does not argue with the phone */
+.r-dusk { position: absolute; inset: -48px; background: radial-gradient(closest-side, rgb(18 11 62 / 0.86) 0%, rgb(18 11 62 / 0.7) 58%, rgb(18 11 62 / 0)); }
+.r-lap { position: absolute; left: 0; top: 0; width: 1012px; height: 704px; transform-origin: 0 0; }
+.r-lap > img { position: absolute; inset: 0; width: 100%; max-width: none; filter: drop-shadow(0 30px 34px rgb(2 3 20 / 0.6)); }
+.r-glow { position: absolute; inset: -190px -130px -60px; background: radial-gradient(closest-side, rgb(196 93 240 / 0.85), rgb(139 92 246 / 0.42) 52%, rgb(139 92 246 / 0)); }
+.r-view, .r-glare { position: absolute; left: 143px; top: 40px; width: 726px; height: 459px; overflow: hidden; }
+.r-glare { background: linear-gradient(105deg, transparent 58%, rgb(255 255 255 / 0.13) 58.5%, rgb(255 255 255 / 0.04) 82%); }
+/* the site of the rival: a page of 772 × 488 a screen, its header stays while the page rolls */
+.r-fit { --r-page: linear-gradient(90deg, #fff4f2 8%, #fcebe9 26%, #f8dcdb 42%, #f3cfd1 56%, #efcbcc 78%, #e8bfc1); position: relative; width: 772px; height: 488px; transform: scale(0.940415); transform-origin: 0 0; background: #fff5f2; color: #4a1220; }
+.r-roll { position: absolute; left: 0; top: 0; width: 100%; }
+.r-roll section { position: relative; overflow: hidden; height: 488px; padding: 78px 36px 0; background: var(--r-page); }
+.r-roll section > img { position: absolute; left: 386px; top: 66px; width: 410px; max-width: none; mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
+.r-fit nav { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 30px; height: 78px; padding: 0 36px; background: var(--r-page); font-size: 21px; font-weight: 560; color: #8a4a56; }
+.r-fit nav p { display: flex; align-items: center; gap: 8px; margin-right: auto; font-size: 32px; font-weight: 820; letter-spacing: -0.03em; color: #e0263c; } .r-fit nav svg { width: 36px; } .r-fit nav b { padding: 9px 20px; border-radius: 30px; background: #e0263c; color: #fff; font-weight: 650; }
+.r-two { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 400px; }
+.r-two h1 { font-size: 57px; line-height: 0.98; font-weight: 850; letter-spacing: -0.045em; color: #c4152c; } .r-two h1 span { display: block; white-space: nowrap; }
+.r-two h2 { font-size: 42px; line-height: 1.05; font-weight: 780; letter-spacing: -0.03em; white-space: nowrap; color: #4a1220; }
+.r-sub { padding-top: 16px; font-size: 23px; color: #8a4a56; } .r-btn { width: max-content; margin-top: 22px; padding: 13px 28px; border-radius: 40px; background: #e0263c; color: #fff; font-size: 23px; font-weight: 680; }
+.r-price { position: relative; width: max-content; padding-top: 8px; font-size: 112px; line-height: 1.12; font-weight: 860; letter-spacing: -0.055em; white-space: nowrap; color: #c4152c; } .r-price b { position: relative; font-weight: inherit; }
+.r-roll section:last-child .r-price { font-size: 96px; } .r-roll section:last-child > img { left: 374px; width: 394px; top: 78px; }
+.r-hot, .r-was { opacity: 0; position: absolute; inset: 14px -20px 0 -12px; border-radius: 24px; } .r-hot { background: #ffe08a; box-shadow: 0 0 0 5px #ffb020; } .r-was { background: #fff; box-shadow: inset 0 0 0 4px #efb8bf; }
+.r-dark u { display: block; height: 488.5px; background: rgb(10 7 44 / 0.88); }
+.r-fit > s { position: absolute; left: 0; right: 0; top: -4px; height: 8px; background: #fff; box-shadow: 0 0 20px 7px #ff5fd2, 0 0 60px 24px rgb(139 92 246 / 0.9); }
+.r-clock { position: absolute; left: 404px; top: 150px; width: 92px; height: 92px; overflow: visible; filter: drop-shadow(0 0 18px rgb(255 95 210 / 0.75)); }
+/* the phone with the chat of the Personal HQ */
+.r-phone { position: absolute; left: 76px; top: 462px; width: 280px; height: 566px; padding: 9px; border-radius: 50px; background: #07070c; box-shadow: 0 0 0 2.5px #c9ccdc, 0 26px 44px rgb(2 3 20 / 0.65); }
+.r-glass { position: relative; height: 100%; overflow: hidden; border-radius: 41px; background: linear-gradient(160deg, #d3e6ae, #b2d597 48%, #8fc08c); color: #000; } .r-glass > s { position: absolute; z-index: 3; left: 50%; top: 9px; width: 78px; height: 22px; margin-left: -39px; border-radius: 20px; background: #000; }
+.r-glass header { position: absolute; inset: 0 0 auto; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; padding: 38px 10px 0; background: #f7f7f7; font-size: 13px; } .r-glass header u { color: #007aff; } .r-glass header p { text-align: center; line-height: 1.15; } .r-glass header b { display: block; font-size: 14.5px; font-weight: 660; } .r-glass header small { font-size: 11px; color: #8e8e93; }
+.r-glass header q { justify-self: end; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #ff6aa0, #7c3aed); font-size: 15px; }
+.r-glass main { position: absolute; inset: 84px 8px 59px; font-size: 15px; line-height: 1.28; }
+.r-bub { position: absolute; left: 0; bottom: 0; width: max-content; max-width: 88%; padding: 7px 11px 19px; border-radius: 15px 15px 15px 5px; background: #fff; } .r-bub.r-me { left: auto; right: 0; border-radius: 15px 15px 5px 15px; background: #e2fbcb; } .r-bub em { position: absolute; right: 10px; bottom: 4px; font-size: 10px; color: #8e8e93; }
+.r-bub.r-day { left: 0; right: 0; margin: 0 auto; padding: 2px 11px; border-radius: 20px; background: rgb(60 90 50 / 0.42); color: #fff; font-size: 11.5px; font-weight: 600; }
+.r-glass footer { position: absolute; inset: auto 0 0; height: 52px; padding: 9px 12px; background: #f7f7f7; } .r-glass footer span { display: block; height: 32px; padding: 6px 14px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px #d8d8de; font-size: 14px; color: #a0a0a8; }
+/* the same words, large */
+.r-push { position: absolute; left: 404px; top: 706px; width: 462px; padding: 20px 26px 24px; border-radius: 28px 28px 28px 9px; background: #fff; color: #15123a; font-size: 36px; line-height: 1.16; font-weight: 740; letter-spacing: -0.025em; transform-origin: 0 100%; box-shadow: 0 24px 50px rgb(2 3 20 / 0.55); } .r-push.r-mine { background: #e2fbcb; }
+.r-push b { color: #c4152c; font-weight: 840; white-space: nowrap; } .r-push small { display: block; margin-bottom: 7px; font-size: 19px; font-weight: 620; letter-spacing: 0; color: #6b6f92; }
+.r-call { position: absolute; inset: 0; width: 900px; height: 1056px; overflow: visible; } .r-call path { fill: none; stroke: #ffd9a4; stroke-width: 1.8; stroke-dasharray: 1; } .r-call circle, .r-call text { fill: #ffd9a4; } .r-call text { font: 660 26px "Geologica Variable", Geologica, sans-serif; }

@@ -14,20 +14,6 @@
     "O cliente paga 19 $ pelo primeiro mês e começa logo a escrever ao seu agente. 10 $ são seus, uma vez por cada cliente.",
     "Ver QG pessoal",
     "hq"
-   ],
-   [
-    "75 $",
-    "Por cada instalação",
-    "A pessoa paga 150 $ por «Instalar juntos»: uma hora connosco através do TeamViewer.",
-    "Ver «Instalar juntos»",
-    "together"
-   ],
-   [
-    "75 $",
-    "Por cada hora Enterprise",
-    "A equipa paga 150 $ por uma hora em que concebemos em conjunto a implementação.",
-    "Ver Enterprise",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "Quando recebo o dinheiro?",
-    "Depois do primeiro pagamento do cliente. Por uma instalação e uma hora Enterprise, depois da reunião com o cliente. Se devolvemos o pagamento ao cliente, não há recompensa."
+    "Depois do primeiro pagamento do cliente. Se devolvemos o pagamento ao cliente, não há recompensa."
    ],
    [
     "Pago alguma coisa, e recebo todos os meses?",
@@ -132,7 +118,7 @@
   "list": [
    "quem é o seu público e quantas pessoas o compõem",
    "onde comunica com ele",
-   "o que quer mostrar: o QG pessoal ou o trabalho para empresas"
+   "como quer apresentar o QG pessoal: um vídeo, um post ou um direto"
   ],
   "listTitle": "Indique na mensagem:",
   "go": "Abrir o chat"
@@ -142,9 +128,6 @@
   "title": "Traga clientes e receba 10 $",
   "text": "Tem um canal, blogue ou comunidade? Dê às pessoas o seu link. Por cada pessoa que aderir ao QG pessoal por 19 $, recebe 10 $.",
   "hq": "Fale do QG pessoal ao seu público. Por cada pessoa que aderir, recebe 10 $, uma única vez.",
-  "together": "Fale desta instalação ao seu público. A pessoa paga 150 $ e 75 $ são para si.",
-  "team": "Conhece uma empresa ou equipa que precise disto? Por cada hora de conceção a 150 $, recebe 75 $.",
-  "link": "Condições para parceiros",
-  "bigTitle": "Traga clientes e receba 75 $"
+  "link": "Condições para parceiros"
  }
 }

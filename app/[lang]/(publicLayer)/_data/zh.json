@@ -100,14 +100,109 @@
       "recipe": "你是跑步教练，把二十篇旧帖子交给智能体。它发现你总是从学员的故事讲起，而且几乎不用感叹号。星期四早上，Telegram 里收到一篇关于首次马拉松的草稿，你改了一个词，点了“发布”。一周后智能体写道：带冲线照片的帖子收藏量是其他帖子的两倍，下次也用一张吗？",
       "caption": "教练、帖子和数字都是为这个例子编的。"
     },
+    "socialFilm": {
+      "alt": "A Mac mini in the middle, the content publisher and the media generator on the left, three phones with LinkedIn, Instagram and YouTube on the right: the node puts a post together from a text and a picture",
+      "node": "Your node",
+      "publisher": "Content publisher",
+      "media": "Media generator"
+    },
     "rivals": {
       "kicker": "竞争对手",
       "title": "用 AI 定期分析竞争对手",
       "sub": "问问他们有什么新动作，得到带日期和链接的回答。",
       "how": "你说出想关注的公司。服务器会自己访问它们的公开页面：价格、新品、博客、招聘。没有变化时，AI 在休息，不消耗 token。一旦出现差异，智能体只读这一部分：原来是什么，现在是什么，对方为什么这样做。找到的内容都会存入记忆，所以你可以问昨天的事，也可以问去年春天的事。",
       "gain": "普通的 AI 聊天每次都要重新读一遍网站，很快就用完订阅额度。在这里，粗活由服务器来做，你收到的是简短的摘要和问题的答案：谁涨了价，套餐里加了什么，你在哪些方面已经领先。",
-      "recipe": "你开了一所英语学校，附近还有五所。星期一智能体写道：其中一所取消了按年付费，并在星期六开了口语俱乐部。你问它为了留住学生还做了什么。智能体列出半年里的四项变化和日期，并建议你可以怎样回应。",
-      "caption": "学校和变化都是为这个例子编的。"
+      "recipe": "你开着 Cherry 咖啡馆，街对面新开了一家 Strawberry Cakes。你只需请智能体留意他们的网站一次。之后你问有什么新变化，会得到三个回答：草莓蛋糕从 10 美元降到 8 美元，折扣从 20% 减到 10%，还新增了订阅：每年 12 个蛋糕，每个 5 美元。同时它会建议你可以怎样回应。",
+      "caption": "蛋糕店、价格和变化都是为这个例子编的。"
+    },
+    "rivalsFilm": {
+      "alt": "Two laptops with the website of a competitor, Strawberry Cakes: a cake for $10 on the left, already $8 on the right; below, a phone where your Personal HQ names three updates in the chat",
+      "app": "Your competitor's app",
+      "hq": "Your Personal HQ",
+      "site": {
+        "brand": "Strawberry",
+        "nav": [
+          "Cakes",
+          "Delivery",
+          "Basket"
+        ],
+        "title": [
+          "Strawberry",
+          "Cakes"
+        ],
+        "sub": "Fresh berries every day",
+        "choose": "Choose a cake",
+        "cake": "Strawberry cake",
+        "price": [
+          "$10",
+          "$8"
+        ],
+        "add": "Add to basket",
+        "sale": "Sale on all cakes",
+        "off": [
+          "−20%",
+          "−10%"
+        ],
+        "look": "See the cakes",
+        "ship": [
+          "Delivery",
+          "in the city"
+        ],
+        "shipSub": "At your door in two hours",
+        "order": "Order now",
+        "plan": "12 cakes a year",
+        "each": "$5 each",
+        "join": "Subscribe"
+      },
+      "chat": {
+        "back": "Chats",
+        "name": "Personal HQ",
+        "sub": "bot",
+        "hint": "Message",
+        "day": "January 15",
+        "you": "You"
+      },
+      "say": [
+        {
+          "me": true,
+          "at": "9:41",
+          "text": "Analyse my competitor"
+        },
+        {
+          "at": "9:42",
+          "text": "Added to deep memory"
+        },
+        {
+          "me": true,
+          "at": "10:05",
+          "text": "What's new with my competitors?"
+        },
+        {
+          "at": "10:05",
+          "text": "Your competitor has three updates"
+        },
+        {
+          "at": "10:05",
+          "text": "Strawberry cake: was $10, now $8",
+          "head": "Strawberry cake",
+          "big": "Was $10, now ",
+          "hot": "$8"
+        },
+        {
+          "at": "10:05",
+          "text": "Discount: was 20%, now 10%",
+          "head": "Discount",
+          "big": "Was 20%, now ",
+          "hot": "10%"
+        },
+        {
+          "at": "10:05",
+          "text": "Subscription: 12 cakes a year, $5 each",
+          "head": "New subscription",
+          "big": "12 cakes a year, each ",
+          "hot": "$5"
+        }
+      ]
     },
     "proactive": {
       "kicker": "主动模式",

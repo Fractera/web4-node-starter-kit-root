@@ -1,3 +1,5 @@
+import type { RivalsFilmWords } from "./rivals/markup"
+import type { SocialFilmWords } from "./social/markup"
 import { branchRoot } from "@/lib/page-tree"
 
 // The words of the home (Roma, Telegram 1078, 2026-12-20): `(publicLayer)/_data/<lang>.json` → `home`. English is his text word for
@@ -26,7 +28,10 @@ export type HomeWords = {
   studio: { title: string; sub: string; text: string; subscribe: string; tags: [string, string, string, string] }
   /** posts in the author's own voice, posting by API and the figures that come back; the watch over competitors (both Roma to the core, Telegram 2804), after the video */
   posts: StepWords
+  /** what is written inside the films of the next two screens (Roma to the core, Telegram 2825, 2831): Russian and English */
+  socialFilm: SocialFilmWords
   rivals: StepWords
+  rivalsFilm: RivalsFilmWords
   proactive: StepWords
   /** the agent and the mail (Roma to the core, Telegram 2525), under the screen of the browser */
   mail: StepWords
@@ -137,7 +142,9 @@ const EMPTY: HomeWords = {
   content: STEP,
   studio: { title: "", sub: "", text: "", subscribe: "", tags: ["", "", "", ""] },
   posts: STEP,
+  socialFilm: {} as SocialFilmWords,
   rivals: STEP,
+  rivalsFilm: {} as RivalsFilmWords,
   proactive: STEP,
   clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,

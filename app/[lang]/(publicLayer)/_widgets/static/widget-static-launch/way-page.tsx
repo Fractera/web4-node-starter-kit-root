@@ -111,7 +111,7 @@ export function WayPage({ lang, id }: { lang: string; id: PageId }) {
         </div>
       </section>
       {kind === "year" || kind === "month" ? <section data-block="lw019" className={cn(home.sec, home.bgViolet)}><div data-block="lw030" className={home.inner}><Prices lang={lang} way={kind} /></div></section> : null}
-      {id === "hq" || id === "together" || id === "team" ? <PartnerSection lang={lang} of={id} /> : null}
+      {id === "hq" ? <PartnerSection lang={lang} of={id} /> : null}
       <OtherWays lang={lang} current={id} />
     </div>
   )

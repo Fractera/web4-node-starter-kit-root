@@ -56,11 +56,6 @@ export function SceneStage({ caption, fills = false, children }: { caption?: str
   )
 }
 
-/** An empty square that holds the place of a picture which is still being drawn. */
-export function EmptyPlace({ label }: { label: string }) {
-  return <div data-block="fp543" role="img" aria-label={label} className={s.empty} />
-}
-
 /** `addr` — the highlight addresses of the section and of its grid (`data-block`). */
 type Screen = { id: string; addr: [section: string, inner: string]; band: string; side: "l" | "r"; back?: BackName; children: ReactNode }
 

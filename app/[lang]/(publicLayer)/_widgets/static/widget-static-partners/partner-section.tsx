@@ -1,4 +1,4 @@
-// @local — the partner programme in short: on «Launch» and at the foot of the three ways it pays for (Roma to the core, 2607, 2627). Drawn only where its page is written.
+// @local — the partner programme in short: on «Launch» and at the foot of the Personal HQ, the one way it pays for (Roma to the core, 2607, 2892). Drawn only where its page is written.
 import Link from "next/link"
 import { ArrowRight, Handshake } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
@@ -10,7 +10,7 @@ import h from "../widget-static-launch/hub.module.css"
 import s from "./partners.module.css"
 import { partnerWords } from "./words"
 
-export function PartnerSection({ lang, of }: { lang: string; of?: "hq" | "together" | "team" }) {
+export function PartnerSection({ lang, of }: { lang: string; of?: "hq" }) {
   if (!PARTNERS_LANGS.includes(lang)) return null
   const w = partnerWords(lang).short
   return (
@@ -18,7 +18,7 @@ export function PartnerSection({ lang, of }: { lang: string; of?: "hq" | "togeth
       <div data-block="pn081" className={cn(home.inner, s.sheet)}>
         <div data-block="pn082">
           <p data-block="pn083" className={s.kick}><Handshake aria-hidden />{w.kicker}</p>
-          <H2 data-block="pn084" className={cn("font-sans", s.sheetTitle)}>{of === "together" || of === "team" ? w.bigTitle : w.title}</H2>
+          <H2 data-block="pn084" className={cn("font-sans", s.sheetTitle)}>{w.title}</H2>
           <P data-block="pn085" className={s.sheetText}>{of ? w[of] : w.text}</P>
         </div>
         <Link data-block="pn086" href={partnersHref(lang)} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnP)}>{w.link}<ArrowRight aria-hidden /></Link>

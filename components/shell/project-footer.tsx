@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Boxes } from "lucide-react"
+import { cn } from "@/lib/utils"
 import type { ShellData, ShellSurface } from "./shell-types"
 import { isAbsolute, shellHref } from "./shell-href"
 import { findSocialIcon } from "./socials"
@@ -35,10 +36,11 @@ export function ProjectFooter({ data, surface = {} }: { data: ShellData; surface
             <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground font-medium">
               {data.footer.map((g) => {
                 const href = shellHref(lang, g.href, `/${lang}/${g.slug}`)
+                const look = cn("hover:text-primary transition-colors", g.strong && "mx-2 font-bold")
                 return isAbsolute(href) ? (
-                  <a key={g.slug} href={href} {...(/^https:\/\/(t\.me|x\.com)\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-primary transition-colors">{g.label}</a>
+                  <a key={g.slug} href={href} {...(/^https:\/\/(t\.me|x\.com)\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={look}>{g.label}</a>
                 ) : (
-                  <Link key={g.slug} href={href} className="hover:text-primary transition-colors">{g.label}</Link>
+                  <Link key={g.slug} href={href} className={look}>{g.label}</Link>
                 )
               })}
             </nav>

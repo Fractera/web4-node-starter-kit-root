@@ -14,20 +14,6 @@
     "El cliente paga 19 $ por el primer mes y empieza a escribir a su agente enseguida. 10 $ son tuyos, una vez por cada cliente.",
     "Ver Centro personal",
     "hq"
-   ],
-   [
-    "75 $",
-    "Por cada instalación",
-    "El cliente paga 150 $ por «Instalarlo juntos»: una hora con nosotros a través de TeamViewer.",
-    "Ver «Instalarlo juntos»",
-    "together"
-   ],
-   [
-    "75 $",
-    "Por cada hora de Enterprise",
-    "Un equipo paga 150 $ por una hora en la que diseñamos juntos la implantación.",
-    "Ver Enterprise",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "¿Cuándo recibiré el dinero?",
-    "Después del primer pago del cliente. Por una instalación y una hora de Enterprise, después de la reunión con el cliente. Si le hemos devuelto el pago al cliente, no hay recompensa."
+    "Después del primer pago del cliente. Si le hemos devuelto el pago al cliente, no hay recompensa."
    ],
    [
     "¿Pago algo y cobro cada mes?",
@@ -132,7 +118,7 @@
   "list": [
    "quién es tu audiencia y cuántas personas la forman",
    "dónde hablas con ella",
-   "qué quieres enseñar: el Centro personal o el trabajo para empresas"
+   "cómo quieres presentar el Centro personal: vídeo, post o directo"
   ],
   "listTitle": "Escribe en el mensaje:",
   "go": "Abrir el chat"
@@ -142,9 +128,6 @@
   "title": "Trae clientes y recibe 10 $",
   "text": "¿Tienes un canal, un blog o una comunidad? Dales tu enlace. Por cada persona que contrate el Centro personal por 19 $ recibes 10 $.",
   "hq": "Habla del Centro personal a tu audiencia. Por cada persona que lo contrate recibes 10 $, una sola vez.",
-  "together": "Habla de esta instalación a tu audiencia. El cliente paga 150 $ y 75 $ son para ti.",
-  "team": "¿Conoces una empresa o un equipo que lo necesite? Por cada hora de diseño de 150 $ recibes 75 $.",
-  "link": "Condiciones para afiliados",
-  "bigTitle": "Trae clientes y recibe 75 $"
+  "link": "Condiciones para afiliados"
  }
 }

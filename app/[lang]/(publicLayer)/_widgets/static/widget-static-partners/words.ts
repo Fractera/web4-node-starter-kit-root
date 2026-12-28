@@ -8,7 +8,7 @@ import ru from "./words-ru.json"
 import tr from "./words-tr.json"
 import zh from "./words-zh.json"
 
-// The partner programme (Roma to the core, Telegram 2607, 2627, 2026-12-27): half of 150 dollars for whoever brings a client. Nine languages since 2718, translated from the Russian by Claude Sonnet (the core's data/main-agent/partners/i18n).
+// The partner programme (Roma to the core, Telegram 2607, 2627, 2026-12-27): 10 dollars for every client of the Personal HQ and nothing else (2871, 2892). Nine languages since 2718, translated from the Russian by Claude Sonnet (the core's data/main-agent/partners/i18n).
 export type PartnerWords = typeof ru
 const WORDS: Record<string, PartnerWords> = { de, en, es, fr, it, pt, ru, tr, zh }
 export const partnerWords = (lang: string): PartnerWords => WORDS[lang] ?? en

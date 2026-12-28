@@ -14,20 +14,6 @@
     "Müşteri ilk ay için $19 öder ve hemen ajanına yazmaya başlar. Bunun $10’ı sizindir, her müşteri için bir kez.",
     "Kişisel Karargâh sayfasına bakın",
     "hq"
-   ],
-   [
-    "$75",
-    "Her kurulumdan",
-    "Kişi “Birlikte kuralım” için $150 öder: TeamViewer üzerinden bizimle bir saat.",
-    "“Birlikte kuralım” sayfasına bakın",
-    "together"
-   ],
-   [
-    "$75",
-    "Her Enterprise saatinden",
-    "Ekip, sisteme geçişi birlikte tasarladığımız bir saat için $150 öder.",
-    "Enterprise sayfasına bakın",
-    "team"
    ]
   ]
  },
@@ -106,7 +92,7 @@
   "items": [
    [
     "Paramı ne zaman alacağım?",
-    "Müşterinin ilk ödemesinden sonra. Kurulum ve Enterprise saati için müşteriyle görüşmeden sonra. Müşteriye ödemesini iade ettiysek pay ödenmez."
+    "Müşterinin ilk ödemesinden sonra. Müşteriye ödemesini iade ettiysek pay ödenmez."
    ],
    [
     "Bir şey ödüyor muyum, her ay pay alıyor muyum?",
@@ -132,7 +118,7 @@
   "list": [
    "kitleniz kimlerden oluşuyor ve kaç kişi",
    "onlarla nerede iletişim kuruyorsunuz",
-   "ne göstermek istiyorsunuz: Kişisel Karargâh’ı mı, şirketler için çalışmayı mı"
+   "Kişisel Karargâh’ı nasıl anlatmak istiyorsunuz: video, gönderi veya canlı yayın"
   ],
   "listTitle": "Mesajınızda şunları yazın:",
   "go": "Sohbeti aç"
@@ -142,9 +128,6 @@
   "title": "Müşteri getirin, $10 kazanın",
   "text": "Kanalınız, blogunuz veya topluluğunuz mu var? İnsanlara bağlantınızı verin. $19’a Kişisel Karargâh alan her kişi için $10 alırsınız.",
   "hq": "Kişisel Karargâh’ı kitlenize anlatın. Onu alan her kişi için bir kez $10 alırsınız.",
-  "together": "Bu kurulumu kitlenize anlatın. Kişi $150 öder, bunun $75’ı sizin olur.",
-  "team": "Buna ihtiyacı olan bir şirket veya ekip tanıyor musunuz? $150’lık her tasarım saatinden $75 alırsınız.",
-  "link": "Ortaklık koşulları",
-  "bigTitle": "Müşteri getirin, $75 kazanın"
+  "link": "Ortaklık koşulları"
  }
 }

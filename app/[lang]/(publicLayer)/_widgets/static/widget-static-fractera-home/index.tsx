@@ -9,7 +9,7 @@ import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
 import { HomeOrServer } from "./home-or-server"
 import { Compare, Final, Questions, Steps } from "./sections-b"
-import { Apps, Browser, Content, Mail, Market, Matter, Network, Proactive, Site, Talk } from "./sections-c"
+import { Apps, Browser, Content, Mail, Market, Matter, Network, Posts, Proactive, Rivals, Site, Talk } from "./sections-c"
 import { Team } from "./team"
 import { homeWords } from "./words"
 import s from "./home.module.css"
@@ -22,6 +22,8 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Matter lang={lang} w={w} />
       <Site lang={lang} w={w} />
       <Content w={w} />
+      <Posts lang={lang} w={w} />
+      <Rivals lang={lang} w={w} />
       <Proactive lang={lang} w={w} />
       <Browser lang={lang} w={w} />
       <Mail lang={lang} w={w} />

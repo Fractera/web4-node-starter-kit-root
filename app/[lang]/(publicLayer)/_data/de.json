@@ -91,6 +91,24 @@
         "Clip"
       ]
     },
+    "posts": {
+      "kicker": "Content und soziale Netzwerke",
+      "title": "KI-Agent für Content und Social-Media-Posts",
+      "sub": "Die Posts klingen nach dir, denn der Agent lernt zuerst von dir.",
+      "how": "Posts von einer KI sehen fast immer gleich aus, und der Grund ist einfach: Ein Modell wiederholt Vorbilder, und ein gutes hat es nicht bekommen. Deshalb beginnt der Agent mit deinen eigenen Texten. Er hält fest, wie du sprichst: Satzlänge, Lieblingswörter, Witze, Stimmung. Genauso zerlegt er den Aufbau von Posts, die dir gefallen. Dann schreibt er einen Entwurf und veröffentlicht ihn nach deinem Ja zur gewählten Stunde in den verbundenen Netzwerken.",
+      "gain": "Der Zeitplan lebt in deinen Projekten: Sie erinnern an die nächste Ausgabe und zeigen, wie viele Tokens jeder Post gekostet hat. Nach einer Woche sieht der Agent nach, was gelesen, gespeichert und geteilt wurde, vergleicht Stil, Aufbau und Bilder und schlägt vor, was beim nächsten Mal besser geht.",
+      "recipe": "du bist Lauftrainerin und gibst dem Agenten zwanzig deiner alten Posts. Er merkt, dass du mit der Geschichte eines Schülers beginnst und kaum Ausrufezeichen setzt. Am Donnerstagmorgen kommt in Telegram ein Entwurf über den ersten Marathon, du änderst ein Wort und tippst auf „Veröffentlichen“. Eine Woche später schreibt der Agent: Posts mit Zielfoto werden doppelt so oft gespeichert, nehmen wir nächstes Mal wieder eins?",
+      "caption": "Trainerin, Posts und Zahlen sind für dieses Beispiel erfunden."
+    },
+    "rivals": {
+      "kicker": "Konkurrenz",
+      "title": "Regelmäßige Konkurrenzanalyse mit KI",
+      "sub": "Frag, was es bei ihnen Neues gibt, und du bekommst eine Antwort mit Datum und Link.",
+      "how": "Du nennst die Firmen, die du beobachten möchtest. Der Server besucht ihre offenen Seiten von selbst: Preise, Neuheiten, Blog, Stellenangebote. Solange sich nichts ändert, ruht die KI und es werden keine Tokens verbraucht. Taucht ein Unterschied auf, liest der Agent nur diesen: was vorher war, was jetzt ist und wozu die Konkurrenz das braucht. Alles Gefundene kommt ins Gedächtnis, also kannst du nach gestern fragen und nach dem letzten Frühjahr.",
+      "gain": "Ein gewöhnlicher KI-Chat liest die Seiten jedes Mal neu und verbraucht schnell das Limit deines Abos. Hier macht der Server die grobe Arbeit, und du bekommst eine kurze Übersicht und Antworten auf deine Fragen: wer den Preis erhöht hat, was in einen Tarif dazukam, wo du schon vorn liegst.",
+      "recipe": "du hast eine Englischschule, und in der Nähe gibt es fünf weitere. Am Montag schreibt der Agent: Eine davon hat die Jahreszahlung gestrichen und samstags einen Gesprächsclub eröffnet. Du fragst, was sie noch getan hat, um ihre Schüler zu halten. Der Agent zeigt vier Änderungen aus einem halben Jahr mit Datum und schlägt vor, wie du antworten kannst.",
+      "caption": "Schulen und Änderungen sind für dieses Beispiel erfunden."
+    },
     "proactive": {
       "kicker": "Proaktiver Modus",
       "title": "Automatisierter Vertrieb für Kundengespräche",

@@ -24,6 +24,9 @@ export type HomeWords = {
   content: StepWords
   /** the picture of `content` (Roma, Telegram 1261): the words of the clip on the top layer and the tags of the four layers */
   studio: { title: string; sub: string; text: string; subscribe: string; tags: [string, string, string, string] }
+  /** posts in the author's own voice, posting by API and the figures that come back; the watch over competitors (both Roma to the core, Telegram 2804), after the video */
+  posts: StepWords
+  rivals: StepWords
   proactive: StepWords
   /** the agent and the mail (Roma to the core, Telegram 2525), under the screen of the browser */
   mail: StepWords
@@ -133,6 +136,8 @@ const EMPTY: HomeWords = {
   site: STEP,
   content: STEP,
   studio: { title: "", sub: "", text: "", subscribe: "", tags: ["", "", "", ""] },
+  posts: STEP,
+  rivals: STEP,
   proactive: STEP,
   clientsFilm: { alt: "", names: [], gifts: { call: "", chat: "", mail: "" }, chart: "", good: "", even: "", bad: "", sent: "", ai: "", aiSub: "", sheet: "", busy: "", done: "", offer: "", offerSub: "", pick: "", call: "", chat: "", mail: "", status: "", info: "", out: { call: ["", "", "", ""], chat: ["", "", "", ""], mail: ["", "", "", ""] }, money: "{n}", decimal: "." },
   browser: STEP,

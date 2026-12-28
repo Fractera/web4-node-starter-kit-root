@@ -91,6 +91,24 @@
         "Vidéo"
       ]
     },
+    "posts": {
+      "kicker": "Contenu et réseaux sociaux",
+      "title": "Agent IA pour le contenu et les réseaux sociaux",
+      "sub": "Les posts vous ressemblent, car l’agent apprend d’abord de vous.",
+      "how": "Les posts écrits par une IA se ressemblent presque toujours, et la raison est simple : un modèle répète des exemples, et personne ne lui en a donné un bon. L’agent commence donc par vos propres textes. Il note votre façon de parler : la longueur des phrases, les mots favoris, les plaisanteries, l’humeur. Il démonte de la même façon la structure des posts qui vous plaisent. Ensuite, il écrit un brouillon et, après votre oui, le publie sur les réseaux connectés à l’heure choisie.",
+      "gain": "Le calendrier vit dans vos projets : ils vous rappellent la prochaine parution et montrent combien de tokens chaque post a coûté. Une semaine plus tard, l’agent regarde ce qui a été lu, enregistré et partagé, compare le style, la structure et les images, et propose quoi améliorer la fois suivante.",
+      "recipe": "vous entraînez des coureurs et confiez à l’agent vingt de vos anciens posts. Il remarque que vous commencez par l’histoire d’un élève et que vous n’utilisez presque pas de points d’exclamation. Jeudi matin, un brouillon sur un premier marathon arrive dans Telegram ; vous changez un mot et appuyez sur « Publier ». Une semaine plus tard, l’agent écrit : les posts avec une photo d’arrivée sont enregistrés deux fois plus souvent, on en reprend une la prochaine fois ?",
+      "caption": "L’entraîneur, les posts et les chiffres sont inventés pour cet exemple."
+    },
+    "rivals": {
+      "kicker": "Concurrents",
+      "title": "Analyse régulière de la concurrence avec l’IA",
+      "sub": "Demandez ce qu’ils ont de nouveau et recevez une réponse avec une date et un lien.",
+      "how": "Vous nommez les entreprises que vous voulez suivre. Le serveur visite lui-même leurs pages ouvertes : prix, nouveautés, blog, offres d’emploi. Tant que rien ne change, l’IA se repose et aucun token n’est dépensé. Dès qu’une différence apparaît, l’agent ne lit qu’elle : ce qu’il y avait, ce qu’il y a maintenant et à quoi cela sert au concurrent. Tout ce qui est trouvé rejoint la mémoire, vous pouvez donc demander ce qui s’est passé hier comme au printemps dernier.",
+      "gain": "Un chat IA ordinaire relit les sites à chaque fois et consomme vite la limite de votre abonnement. Ici, le serveur fait le gros du travail, et vous recevez un court résumé et des réponses à vos questions : qui a augmenté son prix, ce qui a été ajouté à une offre, sur quoi vous êtes déjà en avance.",
+      "recipe": "vous avez une école d’anglais, et il y en a cinq autres à côté. Lundi, l’agent écrit : l’une d’elles a supprimé le paiement annuel et ouvert un club de conversation le samedi. Vous demandez ce qu’elle a fait d’autre pour garder ses élèves. L’agent montre quatre changements en six mois avec leurs dates et propose comment y répondre.",
+      "caption": "Les écoles et les changements sont inventés pour cet exemple."
+    },
     "proactive": {
       "kicker": "Mode proactif",
       "title": "Automatisation des ventes pour vos échanges avec les clients",

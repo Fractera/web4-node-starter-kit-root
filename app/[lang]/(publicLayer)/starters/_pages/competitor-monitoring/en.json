@@ -1,0 +1,539 @@
+{
+  "title": "Competitor monitoring starter: changes, prices, meaning",
+  "description": "Competitor monitoring starter: a server watches pages and prices, AI explains the changes, the history lies in a graph. Compared with changedetection.io.",
+  "keywords": "competitor monitoring starter, AI competitor analysis, competitor price tracking, changedetection.io alternative, Kompyte alternative, competitive intelligence, website change monitoring",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Competitors answers questions about other companies' prices, products and decisions. The service visits open pages on schedule, finds changes with code and passes only them to a language model. Every conclusion is kept with its date and link, so you can return to it half a year later.",
+      "bid": "us000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What problem a competitor monitoring starter solves",
+      "bid": "us001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A change is visible only in a comparison. An AI chat does not have yesterday's state of somebody else's page, and to the question \"what is new\" it describes the whole page.",
+        "Each such question reads the sites again. Ten companies with twenty pages each put two hundred pages into the model, and the subscription limit goes to text that has not changed.",
+        "Checking by hand lasts a week. Then it is put off, and you learn of a competitor's new price from a customer.",
+        "A single piece of news means little. A discount, a new vacancy and another headline on the home page add up to a strategy when they are seen together and in order."
+      ],
+      "bid": "us002"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is made for an owner who sets prices, decides what to build next and wants to do it with open eyes.",
+      "bid": "us003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "us004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The functions of a server come first, the model second. Loading, the snapshot, the comparison and the removal of noise are done by code. If nothing has changed, the spending of tokens is zero.",
+        "The model receives a \"before and after\" fragment instead of a page. The size of a request depends on the size of the change and does not depend on the size of the site.",
+        "A fact is separated from an interpretation. \"The price rose from 29 to 39\" is stored as a fact with a link; \"they are preparing a move to yearly payment\" is stored as an assumption with the facts it rests on.",
+        "The history is searched by meaning. The changes lie in a graph and a vector store, so a question can be asked in your own words."
+      ],
+      "bid": "us005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a service of its own",
+      "bid": "us006"
+    },
+    {
+      "kind": "text-p",
+      "text": "Watching works while nobody is asking anything. The service needs its own clock, a queue of downloads and a memory of past states. An application that lives from a request to an answer does not provide that.",
+      "bid": "us007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The second reason is the rules. How often a foreign site may be asked, the bans of robots.txt and the list of closed sections are written in one place and are the same for every application of the node.",
+      "bid": "us008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "us009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The list of companies, the important topics and the threshold of urgency depend on your market. The Claude Code agent that lives in the folder of this service changes them, and at your request it learns to take apart a new kind of page.",
+      "bid": "us010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "us011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add three suppliers and watch their delivery times only\"",
+        "\"Do not report discounts under ten per cent\"",
+        "\"Send a table of plans next to ours by the first of the month\""
+      ],
+      "bid": "us012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "us013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it consists of",
+      "bid": "us014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Watcher",
+          "the clock of the service, conditional HTTP requests, sitemap, RSS",
+          "loads only what may have changed"
+        ],
+        [
+          "Pages with JavaScript",
+          "the Browser service",
+          "opens them when a simple request is not enough"
+        ],
+        [
+          "Snapshots",
+          "SQLite and file storage",
+          "keeps the cleaned text and the date of each state"
+        ],
+        [
+          "Comparison",
+          "code",
+          "finds the difference and drops dates, counters and the order of fragments"
+        ],
+        [
+          "Prices and plans",
+          "rules in code, a model at the first look at a page",
+          "turns a pricing page into a table"
+        ],
+        [
+          "Interpretation",
+          "a language model",
+          "describes the change and its probable purpose"
+        ],
+        [
+          "Search by meaning",
+          "local embeddings and a vector store",
+          "finds similar changes without a key and without payment"
+        ],
+        [
+          "Links",
+          "a LightRAG graph",
+          "connects a company, a product, a price, a date and an event"
+        ],
+        [
+          "Agent",
+          "Claude Code, instructions of its own",
+          "maintains and develops the service"
+        ]
+      ],
+      "bid": "us015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it accepts and what it returns",
+      "bid": "us016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "Accepts",
+        "Returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/rivals`",
+          "the name of a company and the address of its site",
+          "the pages found: prices, news, blog, vacancies"
+        ],
+        [
+          "`POST /api/watches`",
+          "a page, a frequency, what counts as important",
+          "a watch and the time of the first snapshot"
+        ],
+        [
+          "`GET /api/changes`",
+          "a company, a period, a topic",
+          "changes: before, after, date, link"
+        ],
+        [
+          "`POST /api/questions`",
+          "a question in your own words",
+          "an answer where every fact has a date and a source"
+        ],
+        [
+          "`GET /api/prices`",
+          "a list of companies",
+          "a table of plans next to yours"
+        ],
+        [
+          "`DELETE /api/watches/<id>`",
+          "the number of a watch",
+          "a stop, the history is kept"
+        ]
+      ],
+      "bid": "us017"
+    },
+    {
+      "kind": "text-p",
+      "text": "A question about prices over a quarter:",
+      "bid": "us018"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/questions\n{ \"question\": \"Who changed prices this quarter, and what did they add to the plan?\",\n  \"rivals\": [\"north-school\", \"lingua-club\"],\n  \"since\": \"2026-10-01\",\n  \"ours\": \"https://example.com/pricing\" }",
+      "bid": "us019"
+    },
+    {
+      "kind": "text-p",
+      "text": "The answer consists of facts, assumptions and a list of sources. If there is no data, the service names the day from which it has been watching that company.",
+      "bid": "us020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "How a change becomes a conclusion",
+      "bid": "us021"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The time of a check has come. The service asks the site whether the page has changed, and on the answer \"no\" it finishes.",
+        "The new version is cleaned: the menu, advertising, dates and counters are removed, the content remains.",
+        "Code compares it with the last snapshot. If they match, the check ends without a model.",
+        "The difference is given a kind: a price, the contents of a plan, a new feature, a promise on the home page, a vacancy, terms.",
+        "The model reads the \"before and after\" fragment and writes two lines: what changed and what it may be for.",
+        "The record goes into SQLite, the vector into the vector store, the links into the graph.",
+        "Urgent news comes to Telegram at once, the rest in a summary once a week."
+      ],
+      "ordered": true,
+      "bid": "us022"
+    },
+    {
+      "kind": "text-p",
+      "text": "A sample calculation. You watch ten companies with twenty pages each, and a check runs once a day. That is two hundred requests a day, all made by code. If three pages changed during the day, the model reads three fragments.",
+      "bid": "us023"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What questions it answers",
+      "bid": "us024"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Question",
+        "Where the answer comes from"
+      ],
+      "rows": [
+        [
+          "What is new with the competitors this week?",
+          "the list of changes for the period"
+        ],
+        [
+          "What did they do to keep customers?",
+          "search by meaning across all changes and the links in the graph"
+        ],
+        [
+          "What have they changed in delivery?",
+          "the changes of one topic across all companies"
+        ],
+        [
+          "Who raised the price and what did they add with it?",
+          "the table of plans and the changes next to it in time"
+        ],
+        [
+          "Where are we already ahead?",
+          "a comparison of their plans and promises with your page"
+        ],
+        [
+          "How did their discount of last year end?",
+          "the sequence of events after it"
+        ]
+      ],
+      "bid": "us025"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the meaning is built from",
+      "bid": "us026"
+    },
+    {
+      "kind": "text-p",
+      "text": "The graph keeps companies, products, prices and events. A link appears when two changes concern one product or follow each other. It becomes visible that a vacancy for a head of support opened first, a month later support appeared in the expensive plan, and then its price rose.",
+      "bid": "us027"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service builds an assumption about a strategy on several facts and shows each of them. One change is not enough for a conclusion. When an assumption came true or failed, you mark it with one button, and the mark stays beside it.",
+      "bid": "us028"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What the owner receives",
+      "bid": "us029"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "An urgent message: a price changed, a direct analogue of your product appeared, a plan is gone.",
+        "A weekly summary: up to seven points, each with a date, a link and one line on what it means for you.",
+        "A task in [Projects](/en/starters/projects): you press \"take it on\", and the answer to a competitor's move becomes a matter with a deadline."
+      ],
+      "bid": "us030"
+    },
+    {
+      "kind": "text-p",
+      "text": "You change the topics and the threshold of urgency in words: \"no more about vacancies\", \"discounts under ten per cent do not matter\".",
+      "bid": "us031"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it is allowed to read",
+      "bid": "us032"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Source",
+        "How the service reads it"
+      ],
+      "rows": [
+        [
+          "Open pages of a site",
+          "on schedule, with pauses, respecting robots.txt and the terms of the site"
+        ],
+        [
+          "RSS, the sitemap, public releases",
+          "first of all: this puts the least load on the site"
+        ],
+        [
+          "A competitor's social networks",
+          "only where the official API allows it"
+        ],
+        [
+          "A section behind sign-in or payment",
+          "does not read it"
+        ],
+        [
+          "A site that forbids programs",
+          "does not read it and tells you so"
+        ],
+        [
+          "Personal data of employees and customers",
+          "does not collect it"
+        ]
+      ],
+      "bid": "us033"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Acceptance conditions",
+      "bid": "us034"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Condition",
+        "How it is checked"
+      ],
+      "rows": [
+        [
+          "An unchanged page does not call the model",
+          "the counter of requests to the model is zero"
+        ],
+        [
+          "A new date on a page is not news",
+          "a control snapshot with a changed date"
+        ],
+        [
+          "Every fact in an answer has a date and a link",
+          "an answer without a source is not given"
+        ],
+        [
+          "An assumption can be told from a fact",
+          "it has its own mark and a list of grounds"
+        ],
+        [
+          "A site's ban is respected",
+          "robots.txt is checked before the first request"
+        ],
+        [
+          "The history survives a stop",
+          "the snapshots are read after a restart"
+        ]
+      ],
+      "bid": "us035"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "us036"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[The browser for pages with JavaScript](/en/starters/browser): opens what a simple request does not show and returns the text.",
+        "[The graph of events](/en/starters/knowledge-graph): links a company, a product, a price and a date without calling a language model.",
+        "[Vectors for questions in your own words](/en/starters/vector-database): find changes close in meaning over the whole history.",
+        "[Projects for the answer](/en/starters/projects): turn a competitor's move into a matter with steps and a deadline.",
+        "Why unchanged pages cost no tokens is explained in [zero-token architecture](/en/ai-workspace-architect/zero-token-architecture)."
+      ],
+      "bid": "us037"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparison with changedetection.io and Kompyte",
+      "bid": "us038"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "changedetection.io",
+        "Kompyte"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a watching and analysis service for the agents of a node",
+          "a monitor of page changes",
+          "a competitive intelligence platform for sales teams"
+        ],
+        [
+          "Where it runs",
+          "your computer or server",
+          "your server or their cloud",
+          "their cloud"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "free on your own server, cloud $8.99 a month",
+          "not stated on the page read"
+        ],
+        [
+          "Code licence",
+          "MIT",
+          "Apache-2.0",
+          "not stated on the page read"
+        ],
+        [
+          "Short AI description of a change",
+          "yes",
+          "yes, with your own model key",
+          "yes, daily summaries"
+        ],
+        [
+          "History in a graph and search by meaning",
+          "yes",
+          "not in the description of the repository",
+          "not described on the page read"
+        ],
+        [
+          "A question in your own words",
+          "yes, with dates and links",
+          "through MCP and an outside assistant",
+          "not described on the page read"
+        ],
+        [
+          "Sources",
+          "sites, prices, vacancies, releases",
+          "any pages, PDF and JSON",
+          "sites, reviews, social networks, ads, vacancies"
+        ],
+        [
+          "Cards for a sales team and CRM",
+          "no",
+          "no",
+          "yes"
+        ]
+      ],
+      "bid": "us039"
+    },
+    {
+      "kind": "text-p",
+      "text": "The data was read in the repository of changedetection.io and on the site of Kompyte on 28 December 2026.",
+      "bid": "us040"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to choose",
+      "bid": "us041"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: the owner decides on prices and the product and wants to ask questions about the collected history.",
+        "changedetection.io: you need a signal about changes on hundreds of any pages and draw the conclusions yourself.",
+        "Kompyte: a sales team works in a CRM and needs ready cards against each competitor."
+      ],
+      "bid": "us042"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "us043"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The history begins on the day of connection. The service knows last year's prices only if you added them.",
+        "What is visible is what was published. A competitor's revenue, contracts and internal plans stay outside the watch.",
+        "The service does not get around strong protection against programs and does not solve an \"I am not a robot\" check.",
+        "An assumption of the model can be wrong. That is why the facts it was built on always lie next to it.",
+        "The texts and images of a competitor serve for analysis. The service does not prepare them for publication on your site."
+      ],
+      "bid": "us044"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "Why not ask an ordinary AI chat about it?",
+          "a": "You can, and it will answer a one-time question. Regularly it is expensive: the sites are read in full each time, and the chat does not have the earlier state of the pages."
+        },
+        {
+          "q": "How many tokens are spent if nothing changed with the competitors?",
+          "a": "Zero. Loading and comparison are done by code, and the model is called only for a difference that was found."
+        },
+        {
+          "q": "Is it legal to watch a competitor's site?",
+          "a": "The service reads open pages, respects robots.txt and the terms of the site, and does not collect personal data. Rules differ from country to country, so ask a lawyer in a doubtful case."
+        },
+        {
+          "q": "How often does it check the pages?",
+          "a": "Once a day by default. For a pricing page the frequency can be raised to once an hour if the terms of the site allow it."
+        }
+      ],
+      "bid": "us045"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "The contract, the rules and the acceptance conditions are described above. The Claude Code that lives inside develops the service for your own tasks.",
+      "bid": "us046"
+    }
+  ]
+}

@@ -33,7 +33,7 @@
         "Each service has its own repository, process, port, version and Claude Code agent. Services communicate over HTTP through published contracts, and each application's key is derived with HMAC-SHA256. There is no access to another service's code or tables. The core keeps the registry, creates services from a template with a pinned version, checks their availability every 30 seconds and restarts those that do not respond. No model is involved."
       ],
       [
-        "Why so many starters",
+        "Why nineteen starters",
         "The infrastructure layer is moved out of the products: authentication, SQLite with a separate file per application, file storage, embeddings, vector search, the LightRAG graph, memory, configuration, payments. A new product receives this layer when it is created and contains only business logic. The agent does not generate the layer again and spends no tokens on it."
       ],
       [
@@ -198,6 +198,26 @@
         "Code decides whose answer it is: by the number of the email, the tag in the address and a domain confirmed through DMARC or DKIM. A name in a signature is no proof. An email leaves after approval of its exact text, and answers are awaited for up to 17 days. If a form on a site is needed, the neighbouring service Browser fills it in, and the answer returns to the same matter. The limit: this is a personal mailbox, 200 emails a day at most, and advertising is refused."
       ],
       "ask": "Remind me of those who have not answered in three days"
+    },
+    "posts": {
+      "name": "Posts",
+      "title": "Posts: author's voice, social networks, feedback",
+      "gold": "A profile of your style, official network APIs, every post measured.",
+      "text": [
+        "A language model reproduces patterns, and without a pattern it returns an average text, which is why AI posts are all alike. Here a reference comes before generation. The service extracts a voice profile from your texts, stores the structure of a publication apart and passes both to the model.",
+        "Code counts sentence length, punctuation and word frequency; a model describes the manner and the mood. A post leaves through official APIs after approval, while Projects keep the schedule and the spending of tokens. The figures are read after 1 hour, 24 hours and 7 days and matched with the voice, the structure and the media file, and the proposal for the next post is built on that. The limit: Instagram requires a professional account, Facebook requires a Page, and in TikTok the clip arrives as a draft."
+      ],
+      "ask": "Collect my voice from my old posts and show how the draft differs from it"
+    },
+    "rivals": {
+      "name": "Competitors",
+      "title": "Competitors: tracking changes and their meaning",
+      "gold": "Code finds the change, a model explains it, the history stays with you.",
+      "text": [
+        "The question \"what is new with the competitors\" needs two states of a page: the earlier one and the present one. A chat does not have the earlier one, so it reads the sites in full at every question and spends the subscription limit on text that has not changed. Here the server keeps the states, and the model receives only the difference.",
+        "The service visits open pages on schedule, compares them with the last snapshot in code and drops dates, counters and the order of fragments. A model describes a meaningful change, and the record with its date and link goes into SQLite, the LightRAG graph and the vector store. So it can answer both \"what changed this week\" and \"how do they keep their customers\". The limit: sections behind sign-in and sites that forbid programs are not read, and the history begins on the day of connection."
+      ],
+      "ask": "Watch the plans of five companies and tell me at once when a price changes"
     },
     "projects": {
       "name": "Projects",

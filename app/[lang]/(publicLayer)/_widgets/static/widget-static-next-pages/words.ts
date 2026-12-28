@@ -130,16 +130,16 @@ const NEXT: Record<"en" | "ru", Next> = {
 export const nextWords = (lang: string): Next => (lang === "ru" ? NEXT.ru : over(NEXT.en, (TR as Record<string, unknown>)[lang]))
 
 /** From a screen of the home to the page of the starter that does that work (Roma to the core, Telegram 2525, 2026-12-26). */
-export type StarterSlug = "browser" | "mail"
+export type StarterSlug = "browser" | "mail" | "social-media" | "competitor-monitoring"
 const STARTER: Record<string, Record<StarterSlug, string>> = {
-  ru: { browser: "Подробнее о браузере", mail: "Подробнее о почте" },
-  en: { browser: "More about the browser", mail: "More about mail" },
-  de: { browser: "Mehr über den Browser", mail: "Mehr über Mail" },
-  es: { browser: "Más sobre el navegador", mail: "Más sobre el correo" },
-  fr: { browser: "En savoir plus sur le navigateur", mail: "En savoir plus sur le courrier" },
-  it: { browser: "Di più sul browser", mail: "Di più sulla posta" },
-  pt: { browser: "Mais sobre o navegador", mail: "Mais sobre o e-mail" },
-  tr: { browser: "Tarayıcı hakkında daha fazlası", mail: "Posta hakkında daha fazlası" },
-  zh: { browser: "进一步了解浏览器", mail: "进一步了解邮件" },
+  ru: { browser: "Подробнее о браузере", mail: "Подробнее о почте", "social-media": "Подробнее о постах и соцсетях", "competitor-monitoring": "Подробнее об анализе конкурентов" },
+  en: { browser: "More about the browser", mail: "More about mail", "social-media": "More about posts and social media", "competitor-monitoring": "More about competitor analysis" },
+  de: { browser: "Mehr über den Browser", mail: "Mehr über Mail", "social-media": "Mehr über Posts und soziale Netzwerke", "competitor-monitoring": "Mehr über die Konkurrenzanalyse" },
+  es: { browser: "Más sobre el navegador", mail: "Más sobre el correo", "social-media": "Más sobre posts y redes sociales", "competitor-monitoring": "Más sobre el análisis de la competencia" },
+  fr: { browser: "En savoir plus sur le navigateur", mail: "En savoir plus sur le courrier", "social-media": "En savoir plus sur les posts et les réseaux", "competitor-monitoring": "En savoir plus sur l’analyse de la concurrence" },
+  it: { browser: "Di più sul browser", mail: "Di più sulla posta", "social-media": "Di più su post e social", "competitor-monitoring": "Di più sull’analisi dei concorrenti" },
+  pt: { browser: "Mais sobre o navegador", mail: "Mais sobre o e-mail", "social-media": "Mais sobre posts e redes sociais", "competitor-monitoring": "Mais sobre a análise da concorrência" },
+  tr: { browser: "Tarayıcı hakkında daha fazlası", mail: "Posta hakkında daha fazlası", "social-media": "Gönderiler ve sosyal medya hakkında daha fazlası", "competitor-monitoring": "Rakip analizi hakkında daha fazlası" },
+  zh: { browser: "进一步了解浏览器", mail: "进一步了解邮件", "social-media": "进一步了解帖子和社交媒体", "competitor-monitoring": "进一步了解竞争对手分析" },
 }
 export const starterLine = (lang: string, slug: StarterSlug) => (STARTER[lang] ?? STARTER.en)[slug]

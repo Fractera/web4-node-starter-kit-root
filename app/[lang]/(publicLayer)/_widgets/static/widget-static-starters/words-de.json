@@ -33,7 +33,7 @@
         "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
       ],
       [
-        "Wozu so viele Starter",
+        "Wozu neunzehn Starter",
         "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
       ],
       [
@@ -198,6 +198,26 @@
         "Von wem eine Antwort stammt, entscheidet der Code: anhand der Nummer der Mail, der Markierung in der Adresse und einer über DMARC oder DKIM bestätigten Domain. Ein Name in der Signatur gilt nicht als Beweis. Eine Mail geht nach Freigabe des genauen Textes hinaus, auf Antworten wird bis zu 17 Tage gewartet. Braucht es ein Formular auf einer Website, füllt es der Nachbardienst Browser aus, und die Antwort kommt in denselben Vorgang zurück. Die Grenze: Es ist ein persönliches Postfach, höchstens 200 Mails am Tag, Werbung wird abgelehnt."
       ],
       "ask": "Erinnere mich an alle, die drei Tage nicht geantwortet haben"
+    },
+    "posts": {
+      "name": "Beiträge",
+      "title": "Beiträge: Stimme des Autors, Netzwerke, Rückmeldung",
+      "gold": "Ein Profil deines Stils, offizielle APIs der Netzwerke, jeder Post gemessen.",
+      "text": [
+        "Ein Sprachmodell gibt Muster wieder, und ohne Muster liefert es einen Durchschnittstext, deshalb gleichen sich KI-Posts. Hier steht die Referenz vor der Generierung. Der Dienst gewinnt aus deinen Texten ein Stimmprofil, speichert den Aufbau einer Veröffentlichung getrennt und übergibt dem Modell beides.",
+        "Satzlänge, Zeichensetzung und Worthäufigkeit zählt der Code, Vortrag und Stimmung beschreibt ein Modell. Ein Post geht nach Freigabe über offizielle APIs hinaus, Rhythmus und Token-Verbrauch führt Projects. Die Werte werden nach 1 Stunde, 24 Stunden und 7 Tagen gelesen und mit Stimme, Aufbau und Mediendatei abgeglichen, darauf beruht der Vorschlag für den nächsten Post. Die Grenze: Instagram verlangt ein professionelles Konto, Facebook eine Seite, und in TikTok kommt der Clip als Entwurf an."
+      ],
+      "ask": "Erfasse meine Stimme aus alten Posts und zeig, worin der Entwurf davon abweicht"
+    },
+    "rivals": {
+      "name": "Konkurrenz",
+      "title": "Konkurrenz: Änderungen verfolgen und verstehen",
+      "gold": "Code findet die Änderung, ein Modell erklärt sie, die Historie bleibt bei dir.",
+      "text": [
+        "Die Frage „Was gibt es Neues bei der Konkurrenz“ braucht zwei Zustände einer Seite: den früheren und den heutigen. Ein Chat hat den früheren nicht, also liest er die Seiten bei jeder Frage ganz und verbraucht das Limit des Abos für Text, der sich nicht geändert hat. Hier bewahrt der Server die Zustände auf, und das Modell erhält nur den Unterschied.",
+        "Der Dienst besucht offene Seiten nach Zeitplan, vergleicht sie im Code mit der letzten Aufnahme und verwirft Daten, Zähler und die Reihenfolge der Blöcke. Eine wesentliche Änderung beschreibt ein Modell, der Eintrag mit Datum und Link kommt in SQLite, in den LightRAG-Graphen und in den Vektorspeicher. Darum lässt sich „Was hat sich diese Woche geändert“ ebenso beantworten wie „Womit halten sie ihre Kunden“. Die Grenze: Bereiche hinter einer Anmeldung und Websites, die Programme verbieten, werden nicht gelesen, und die Historie beginnt am Tag der Einrichtung."
+      ],
+      "ask": "Beobachte die Tarife von fünf Firmen und melde jede Preisänderung sofort"
     },
     "projects": {
       "name": "Projekte",

@@ -10,7 +10,7 @@ export function hubMarkdown(lang: string): string {
     `## ${w.why.title}`, "", ...w.why.reasons.flatMap(([head, ...lines]) => [`### ${head}`, "", ...lines.map((t) => t.replace(/^• /, "- ")), ""]),
     ...PARTS.flatMap((p) => {
       const t = w.parts[p.id]
-      return [`## ${t.title}`, "", `*${t.gold}*`, "", ...t.text.flatMap((x) => [x, ""]), `**${w.labels.inside}** ${quoted(l, t.ask)}`, "", `[${w.labels.more}](https://fractera.ai${partHref(p, l)}) · [${p.repo}](${GIT}${p.repo})`, ""]
+      return [`## ${t.title}`, "", `*${t.gold}*`, "", ...t.text.flatMap((x) => [x, ""]), `**${w.labels.inside}** ${quoted(l, t.ask)}`, "", `[${w.labels.more}](https://fractera.ai${partHref(p, l)})${p.repo ? ` · [${p.repo}](${GIT}${p.repo})` : ""}`, ""]
     }),
     `## ${w.final.title}`, "", w.final.text, "",
   ].join("\n")

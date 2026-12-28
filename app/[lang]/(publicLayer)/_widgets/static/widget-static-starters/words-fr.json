@@ -33,7 +33,7 @@
         "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un template à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
       ],
       [
-        "Pourquoi autant de starters",
+        "Pourquoi dix-neuf starters",
         "La couche d’infrastructure est sortie des produits : authentification, SQLite avec un fichier par application, stockage de fichiers, embeddings, recherche vectorielle, graphe LightRAG, mémoire, configuration, paiements. Un nouveau produit la reçoit à sa création et ne contient que la logique métier. L’agent ne génère pas cette couche une seconde fois et n’y dépense aucun token."
       ],
       [
@@ -198,6 +198,26 @@
         "C’est le code qui décide de qui vient la réponse : d’après le numéro de l’e-mail, la marque dans l’adresse et un domaine confirmé par DMARC ou DKIM. Un nom dans la signature n’est pas une preuve. L’e-mail part après accord sur son texte exact, et les réponses sont attendues jusqu’à 17 jours. S’il faut un formulaire sur un site, le service voisin Navigateur le remplit, et la réponse revient dans le même dossier. La limite : c’est une boîte personnelle, 200 e-mails par jour au plus, et la publicité est refusée."
       ],
       "ask": "Rappelle-moi ceux qui n’ont pas répondu en trois jours"
+    },
+    "posts": {
+      "name": "Publications",
+      "title": "Publications : voix de l’auteur, réseaux, retours",
+      "gold": "Un profil de votre style, les API officielles des réseaux, chaque post mesuré.",
+      "text": [
+        "Un modèle de langage reproduit des motifs et, sans motif, il rend un texte moyen : voilà pourquoi les posts d’IA se ressemblent. Ici, la référence précède la génération. Le service extrait de vos textes un profil de voix, conserve à part la structure de la publication et transmet les deux au modèle.",
+        "Le code compte la longueur des phrases, la ponctuation et la fréquence des mots ; un modèle décrit la manière et l’humeur. Le post part par les API officielles après accord, et Projects tient le calendrier et la dépense de tokens. Les chiffres sont relevés après 1 heure, 24 heures et 7 jours, puis rapprochés de la voix, de la structure et du média ; la proposition pour le post suivant repose là-dessus. La limite : Instagram exige un compte professionnel, Facebook exige une Page, et dans TikTok la vidéo arrive en brouillon."
+      ],
+      "ask": "Recueille ma voix dans mes anciens posts et montre en quoi le brouillon s’en écarte"
+    },
+    "rivals": {
+      "name": "Concurrents",
+      "title": "Concurrents : suivi des changements et de leur sens",
+      "gold": "Le code trouve le changement, un modèle l’explique, l’historique reste chez vous.",
+      "text": [
+        "La question « quoi de neuf chez les concurrents » demande deux états d’une page : l’ancien et l’actuel. Un chat n’a pas l’ancien ; il lit donc les sites en entier à chaque question et dépense la limite de l’abonnement pour un texte qui n’a pas changé. Ici, le serveur garde les états, et le modèle ne reçoit que la différence.",
+        "Le service visite les pages ouvertes selon un horaire, les compare dans le code au dernier instantané et écarte les dates, les compteurs et l’ordre des blocs. Un modèle décrit le changement significatif, et l’entrée avec sa date et son lien va dans SQLite, dans le graphe LightRAG et dans la base vectorielle. Il peut donc répondre à « qu’est-ce qui a changé cette semaine » comme à « comment gardent-ils leurs clients ». La limite : les sections derrière une connexion et les sites qui interdisent les programmes ne sont pas lus, et l’historique commence le jour du branchement."
+      ],
+      "ask": "Surveille les offres de cinq entreprises et préviens-moi dès qu’un prix change"
     },
     "projects": {
       "name": "Projets",

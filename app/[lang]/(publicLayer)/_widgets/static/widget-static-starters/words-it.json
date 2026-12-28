@@ -33,7 +33,7 @@
         "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da un template a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
       ],
       [
-        "Perché così tanti starter",
+        "Perché diciannove starter",
         "Lo strato infrastrutturale è fuori dai prodotti: autenticazione, SQLite con un file per applicazione, archivio dei file, embedding, ricerca vettoriale, grafo LightRAG, memoria, configurazione, pagamenti. Un nuovo prodotto lo riceve alla creazione e contiene solo la logica di business. L’agente non genera di nuovo questo strato e non vi spende token."
       ],
       [
@@ -198,6 +198,26 @@
         "Di chi sia la risposta lo decide il codice: dal numero dell’e-mail, dal contrassegno nell’indirizzo e da un dominio confermato con DMARC o DKIM. Il nome nella firma non è una prova. L’e-mail parte dopo il consenso al testo esatto, e le risposte si attendono fino a 17 giorni. Se serve un modulo su un sito, lo compila il servizio vicino Browser, e la risposta torna nella stessa pratica. Il limite: è una casella personale, al massimo 200 e-mail al giorno, e la pubblicità viene rifiutata."
       ],
       "ask": "Ricordami chi non ha risposto in tre giorni"
+    },
+    "posts": {
+      "name": "Pubblicazioni",
+      "title": "Pubblicazioni: voce dell’autore, social, riscontri",
+      "gold": "Un profilo del tuo stile, API ufficiali dei social, ogni post misurato.",
+      "text": [
+        "Un modello linguistico riproduce schemi e senza uno schema restituisce un testo medio: per questo i post dell’IA sono tutti uguali. Qui il riferimento viene prima della generazione. Il servizio ricava dai tuoi testi un profilo di voce, conserva a parte la struttura della pubblicazione e passa entrambi al modello.",
+        "La lunghezza delle frasi, la punteggiatura e la frequenza delle parole le conta il codice; la maniera e l’umore li descrive un modello. Il post parte tramite API ufficiali dopo il consenso, mentre Projects tiene il calendario e la spesa di token. I dati si leggono dopo 1 ora, 24 ore e 7 giorni e si confrontano con la voce, la struttura e il file multimediale; su questo si basa la proposta per il post successivo. Il limite: Instagram richiede un account professionale, Facebook richiede una Pagina, e in TikTok il video arriva come bozza."
+      ],
+      "ask": "Ricava la mia voce dai vecchi post e mostra in che cosa la bozza se ne discosta"
+    },
+    "rivals": {
+      "name": "Concorrenti",
+      "title": "Concorrenti: tracciare i cambiamenti e il loro senso",
+      "gold": "Il codice trova il cambiamento, un modello lo spiega, la storia resta a te.",
+      "text": [
+        "La domanda «che novità hanno i concorrenti» richiede due stati di una pagina: quello precedente e quello attuale. Una chat non ha quello precedente, quindi legge i siti per intero a ogni domanda e spende il limite dell’abbonamento per un testo che non è cambiato. Qui gli stati li conserva il server, e il modello riceve solo la differenza.",
+        "Il servizio visita le pagine aperte secondo un orario, le confronta nel codice con l’ultima istantanea e scarta date, contatori e ordine dei blocchi. Un cambiamento rilevante lo descrive un modello, e la voce con data e link va in SQLite, nel grafo LightRAG e nel database vettoriale. Così può rispondere sia a «che cosa è cambiato questa settimana» sia a «come trattengono i clienti». Il limite: le sezioni dietro accesso e i siti che vietano i programmi non vengono letti, e la storia inizia il giorno del collegamento."
+      ],
+      "ask": "Segui i piani di cinque aziende e avvisami subito se cambia un prezzo"
     },
     "projects": {
       "name": "Progetti",

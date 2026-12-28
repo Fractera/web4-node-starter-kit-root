@@ -91,6 +91,24 @@
         "Clip"
       ]
     },
+    "posts": {
+      "kicker": "Content and social media",
+      "title": "AI agent for content and social media posting",
+      "sub": "The posts sound like you, because the agent learns from you first.",
+      "how": "Posts written by AI almost always look alike, and the reason is simple: a model repeats examples, and nobody gave it a good one. So the agent starts with your own texts. It writes down how you speak: the length of your sentences, favourite words, jokes, mood. It takes apart the posts you like in the same way. Then it writes a draft and, after your yes, publishes it on the connected networks at the hour you set.",
+      "gain": "The schedule lives in your projects: they remind you of the next issue and show how many tokens each post took. A week later the agent looks at what people read, saved and shared, compares the style, the structure and the pictures, and suggests what to improve next time.",
+      "recipe": "you are a running coach and give the agent twenty of your old posts. It notices that you open with a student's story and hardly ever use exclamation marks. On Thursday morning a draft about a first marathon arrives in Telegram; you change one word and press \"Publish\". A week later the agent writes: posts with a finish photo are saved twice as often, shall we take one next time too?",
+      "caption": "The coach, the posts and the figures are made up for this example."
+    },
+    "rivals": {
+      "kicker": "Competitors",
+      "title": "Regular competitor analysis with AI",
+      "sub": "Ask what is new with them and get an answer with a date and a link.",
+      "how": "You name the companies you want to follow. The server visits their open pages by itself: prices, new products, blog, vacancies. While nothing changes, the AI rests and no tokens are spent. When a difference appears, the agent reads only that: what it was, what it became and why the competitor may need it. Everything found goes into memory, so you can ask about yesterday and about last spring.",
+      "gain": "An ordinary AI chat reads the sites again every time and quickly eats up the limit of your subscription. Here the server does the rough work, and you receive a short summary and answers to your questions: who raised a price, what was added to a plan, where you are already ahead.",
+      "recipe": "you run an English school, and there are five more nearby. On Monday the agent writes: one of them dropped yearly payment and opened a speaking club on Saturdays. You ask what else it did to keep its students. The agent shows four changes over half a year with their dates and suggests how you could answer.",
+      "caption": "The schools and the changes are made up for this example."
+    },
     "proactive": {
       "kicker": "Proactive mode",
       "title": "Sales automation for customer conversations",

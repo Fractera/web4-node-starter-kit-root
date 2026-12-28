@@ -24,7 +24,7 @@ export function markdown(lang: string): string {
     install.pcText, "",
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
     `[${install.github}](${REPO})`, "",
-    ...[w.matter, w.site, w.content, w.proactive, w.browser, w.mail, ...(day ? [day] : []), w.market].flatMap(screen),
+    ...[w.matter, w.site, w.content, w.posts, w.rivals, w.proactive, w.browser, w.mail, ...(day ? [day] : []), w.market].flatMap(screen),
     w.market.caption ?? "", "",
     ...screen(w.network), w.network.caption ?? "", "",
     ...screen({ ...w.architecture.hero, kicker: "", title: w.architecture.hero.h1, sub: w.architecture.hero.gold }),

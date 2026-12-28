@@ -91,6 +91,24 @@
         "Vídeo"
       ]
     },
+    "posts": {
+      "kicker": "Conteúdo e redes sociais",
+      "title": "Agente de IA para conteúdo e posts nas redes sociais",
+      "sub": "Os posts soam como você, porque o agente aprende primeiro com você.",
+      "how": "Posts escritos por IA quase sempre se parecem, e o motivo é simples: um modelo repete exemplos, e ninguém deu a ele um bom. Por isso o agente começa pelos seus próprios textos. Ele anota como você fala: o tamanho das frases, as palavras preferidas, as piadas, o humor. Do mesmo jeito, ele desmonta a estrutura dos posts de que você gosta. Depois escreve um rascunho e, após o seu sim, publica nas redes conectadas na hora marcada.",
+      "gain": "O calendário vive nos seus projetos: eles lembram da próxima publicação e mostram quantos tokens cada post consumiu. Uma semana depois, o agente olha o que foi lido, salvo e compartilhado, compara o estilo, a estrutura e as imagens e sugere o que melhorar da próxima vez.",
+      "recipe": "você treina corredores e entrega ao agente vinte posts antigos seus. Ele percebe que você começa pela história de um aluno e quase não usa pontos de exclamação. Na quinta de manhã chega ao Telegram um rascunho sobre a primeira maratona; você troca uma palavra e toca em “Publicar”. Uma semana depois o agente escreve: posts com foto da chegada são salvos duas vezes mais, usamos uma de novo na próxima?",
+      "caption": "O treinador, os posts e os números foram inventados para este exemplo."
+    },
+    "rivals": {
+      "kicker": "Concorrentes",
+      "title": "Análise regular da concorrência com IA",
+      "sub": "Pergunte o que eles têm de novo e receba uma resposta com data e link.",
+      "how": "Você diz quais empresas quer acompanhar. O servidor visita sozinho as páginas abertas delas: preços, novidades, blog, vagas. Enquanto nada muda, a IA descansa e nenhum token é gasto. Quando surge uma diferença, o agente lê só ela: o que era, o que ficou e para que isso serve ao concorrente. Tudo o que ele encontra vai para a memória, então dá para perguntar sobre ontem e sobre a primavera passada.",
+      "gain": "Um chat de IA comum relê os sites a cada vez e consome rápido o limite da sua assinatura. Aqui o servidor faz o trabalho pesado, e você recebe um resumo curto e respostas às suas perguntas: quem aumentou o preço, o que entrou em um plano, onde você já está na frente.",
+      "recipe": "você tem uma escola de inglês, e há mais cinco por perto. Na segunda o agente escreve: uma delas acabou com o pagamento anual e abriu um clube de conversação aos sábados. Você pergunta o que mais ela fez para manter os alunos. O agente mostra quatro mudanças em meio ano com as datas e sugere como você pode responder.",
+      "caption": "As escolas e as mudanças foram inventadas para este exemplo."
+    },
     "proactive": {
       "kicker": "Modo proativo",
       "title": "Automação de vendas para as conversas com clientes",

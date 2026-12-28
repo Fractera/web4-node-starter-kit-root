@@ -91,6 +91,24 @@
         "Video"
       ]
     },
+    "posts": {
+      "kicker": "Contenuti e social",
+      "title": "Agente IA per i contenuti e i post sui social",
+      "sub": "I post suonano come te, perché l’agente prima impara da te.",
+      "how": "I post scritti da un’IA si somigliano quasi sempre, e il motivo è semplice: un modello ripete esempi, e nessuno gliene ha dato uno buono. Per questo l’agente parte dai tuoi testi. Annota come parli: la lunghezza delle frasi, le parole preferite, le battute, l’umore. Allo stesso modo smonta la struttura dei post che ti piacciono. Poi scrive una bozza e, dopo il tuo sì, la pubblica sui social collegati all’ora stabilita.",
+      "gain": "Il calendario vive nei tuoi progetti: ti ricordano la prossima uscita e mostrano quanti token è costato ogni post. Dopo una settimana l’agente guarda che cosa è stato letto, salvato e condiviso, confronta stile, struttura e immagini e propone che cosa migliorare la volta dopo.",
+      "recipe": "alleni i corridori e dai all’agente venti tuoi vecchi post. Lui nota che inizi con la storia di un allievo e non usi quasi mai i punti esclamativi. Giovedì mattina arriva in Telegram una bozza sulla prima maratona; cambi una parola e premi «Pubblica». Una settimana dopo l’agente scrive: i post con la foto del traguardo vengono salvati il doppio delle volte, ne usiamo una anche la prossima volta?",
+      "caption": "L’allenatore, i post e i numeri sono inventati per questo esempio."
+    },
+    "rivals": {
+      "kicker": "Concorrenti",
+      "title": "Analisi regolare dei concorrenti con l’IA",
+      "sub": "Chiedi che novità hanno e ricevi una risposta con data e link.",
+      "how": "Tu indichi le aziende che vuoi seguire. Il server visita da solo le loro pagine aperte: prezzi, novità, blog, offerte di lavoro. Finché non cambia nulla, l’IA riposa e non si spendono token. Quando compare una differenza, l’agente legge solo quella: com’era, com’è adesso e a che cosa serve al concorrente. Tutto ciò che trova finisce nella memoria, quindi puoi chiedere di ieri e della primavera scorsa.",
+      "gain": "Una normale chat con l’IA rilegge i siti ogni volta e consuma in fretta il limite del tuo abbonamento. Qui il lavoro grezzo lo fa il server, e a te arrivano un breve riepilogo e le risposte alle tue domande: chi ha alzato il prezzo, che cosa è stato aggiunto a un piano, dove sei già avanti.",
+      "recipe": "hai una scuola d’inglese e nei dintorni ce ne sono altre cinque. Lunedì l’agente scrive: una di loro ha tolto il pagamento annuale e ha aperto un club di conversazione il sabato. Chiedi che cos’altro ha fatto per trattenere gli allievi. L’agente mostra quattro cambiamenti in sei mesi con le date e propone come puoi rispondere tu.",
+      "caption": "Le scuole e i cambiamenti sono inventati per questo esempio."
+    },
     "proactive": {
       "kicker": "Modalità proattiva",
       "title": "Automazione delle vendite per le conversazioni con i clienti",

@@ -67,7 +67,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
           <p data-block="su041" className={s.inside}><Bot aria-hidden /><span data-block="su042"><strong>{w.labels.inside}</strong> {quoted(lang, t.ask)}</span></p>
           <div data-block="su038" className={s.ways}>
             <Link data-block="su039" href={partHref(p, lang)} aria-label={`${w.labels.more}: ${t.name}`}>{w.labels.more}<ArrowRight aria-hidden /></Link>
-            <a data-block="su040" href={GIT + p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${w.labels.code}: ${p.repo}`} className={s.code}><Github aria-hidden />{w.labels.code}</a>
+            {p.repo ? <a data-block="su040" href={GIT + p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${w.labels.code}: ${p.repo}`} className={s.code}><Github aria-hidden />{w.labels.code}</a> : null}
           </div>
         </div>
       </div>
@@ -77,7 +77,7 @@ function Starter({ lang, w, p, n }: { lang: string; w: StartersHubWords; p: Part
 
 export function StartersHub({ lang, store }: { lang: string; store?: ReactNode }) {
   const w = hubWords(lang)
-  const list = { "@context": "https://schema.org", "@type": "ItemList", name: w.hero.h1, numberOfItems: PARTS.length, itemListElement: PARTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${brand().siteUrl}${partHref(p, lang)}`, item: { "@type": "SoftwareSourceCode", url: `${brand().siteUrl}${partHref(p, lang)}`, name: w.parts[p.id].name, description: w.parts[p.id].gold, codeRepository: GIT + p.repo, license: "https://opensource.org/license/mit" } })) }
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: w.hero.h1, numberOfItems: PARTS.length, itemListElement: PARTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${brand().siteUrl}${partHref(p, lang)}`, item: { "@type": "SoftwareSourceCode", url: `${brand().siteUrl}${partHref(p, lang)}`, name: w.parts[p.id].name, description: w.parts[p.id].gold, ...(p.repo ? { codeRepository: GIT + p.repo } : {}), license: "https://opensource.org/license/mit" } })) }
   return (
     <div data-block="su001" className={cn("dark", home.page, s.page)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />

@@ -8,7 +8,7 @@ import { startersHref } from '@/lib/menu/own-pages'
 import { pictureAlt } from '@/lib/picture-alt'
 import { cn } from '@/lib/utils'
 import { Chip, ChipDefs } from '../../_widgets/static/widget-static-starters/chip'
-import { GIT, HUB_BRANCH, PARTS, REPO } from '../../_widgets/static/widget-static-starters/parts'
+import { GIT, HUB_BRANCH, PARTS } from '../../_widgets/static/widget-static-starters/parts'
 import chip from '../../_widgets/static/widget-static-starters/starters.module.css'
 import { StartActions } from '../../_widgets/static/widget-static-next-pages/start-actions'
 import { secondWord } from '../../_widgets/static/widget-static-next-pages/words'
@@ -40,11 +40,11 @@ const NEXT: Record<string, string> = { en: 'Next starter', ru: 'Следующи
 
 function build(page: TreePage) {
   const subPath = `/starters/${page.slug}`, all = branchChildren(...HUB_BRANCH), after = all[all.findIndex((p) => p.slug === page.slug) + 1]
-  const name = PARTS.find((p) => p.slug === page.slug)?.repo, repo = name ? GIT + name : REPO
+  const name = PARTS.find((p) => p.slug === page.slug)?.repo // none — the starter has no public repository: no button of its code, no SoftwareSourceCode
   return createContentPage({
     data: { overrides: page.overrides, meta: page.meta },
-    meta: { subPath, ogImage: snippetPath(subPath), sourceCode: { id: `Fractera/${name}`, codeRepository: repo, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } },
-    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={{ label: secondWord('code', lang), href: repo }} />, beforeBack: <StartActions lang={lang} foot /> }),
+    meta: { subPath, ogImage: snippetPath(subPath), ...(name ? { sourceCode: { id: `Fractera/${name}`, codeRepository: GIT + name, license: 'MIT', category: 'Self-hosted microservice for AI agents and apps' } } : {}) },
+    slots: (lang) => ({ headerActions: <StartActions lang={lang} second={name ? { label: secondWord('code', lang), href: GIT + name } : undefined} />, beforeBack: <StartActions lang={lang} foot /> }),
     resolve: (lang) => { const w = wordsIn(page, lang); return { ...w, keywords: w.keywords ?? '' } },
     hero: (lang) => <Cover slug={page.slug} lang={lang} title={wordsIn(page, lang).title} />,
     chrome: (lang, c) => ({

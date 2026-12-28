@@ -1,0 +1,609 @@
+{
+  "title": "AI social media agent starter: author's voice and posting",
+  "description": "AI social media agent starter: a profile of the author's voice, post structure, publishing through official APIs, measuring. Compared with Postiz, Mixpost.",
+  "keywords": "AI social media agent starter, AI posts in your voice, brand voice profile, social media posting API, Postiz alternative, Mixpost alternative, post analytics",
+  "body": [
+    {
+      "kind": "text-lead",
+      "text": "Posts prepares publications in your voice, puts them on the connected networks after your approval and measures the result. The service has three parts: the author's voice, access to social networks, and feedback. Every next publication takes the figures of the earlier ones into account.",
+      "bid": "ts000"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What problem an AI social media agent starter solves",
+      "bid": "ts001"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A language model reproduces patterns. Without a pattern it returns an average text: even paragraphs, the same openings, a conclusion in the last line. A reader recognises such a post from its first sentence.",
+        "The request \"write in my style\" is interpreted anew every time. The style is written down nowhere, so today's post differs from yesterday's.",
+        "A publication and its result live in different places. The statistics stay in the app of the network, and nobody reads them while the next post is being prepared.",
+        "Regularity rests on a person's memory. Subscribers notice a missed week before the author does."
+      ],
+      "bid": "ts002"
+    },
+    {
+      "kind": "text-p",
+      "text": "It is made for an author, an expert or a company that runs several channels and wants to keep a recognisable manner.",
+      "bid": "ts003"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What is new here",
+      "bid": "ts004"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "The reference comes first, generation second. Without a collected voice the service writes no draft and asks for samples of text.",
+        "Voice and structure are stored apart. The voice is responsible for how a thing is said, the structure for the order. One voice works with any structure, so it is visible what influenced the result.",
+        "Code checks the draft. Sentence length, punctuation and forbidden words are compared with the profile before you see the text.",
+        "A conclusion about what works rests on the number of publications. While there is little data, the service says so and gives no advice."
+      ],
+      "bid": "ts005"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Why it is a service of its own",
+      "bid": "ts006"
+    },
+    {
+      "kind": "text-p",
+      "text": "An access token of a social network allows publishing in your name, so it has one place. Applications of the node do not receive it: they pass a text and a time, and receive the address of the publication and its figures.",
+      "bid": "ts007"
+    },
+    {
+      "kind": "text-p",
+      "text": "The second reason is time. Measurements are taken an hour, a day and a week after publication. The application that ordered the post finished its work long before that, while the service wakes up on schedule and reads the numbers.",
+      "bid": "ts008"
+    },
+    {
+      "kind": "text-h2",
+      "text": "A Claude Code agent lives inside: make it your own",
+      "bid": "ts009"
+    },
+    {
+      "kind": "text-p",
+      "text": "The voice, the structures and the order of measuring are different for every author, so the service is made to be developed. A Claude Code agent lives in its folder: it knows the contract of publications and changes the code by your words.",
+      "bid": "ts010"
+    },
+    {
+      "kind": "text-p",
+      "text": "For example, ask it:",
+      "bid": "ts011"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "\"Add a series called Question of the week, on Fridays at nine\"",
+        "\"Collect a second voice, for the company page\"",
+        "\"Compare posts with a video and posts with a photo over the last quarter\""
+      ],
+      "bid": "ts012"
+    },
+    {
+      "kind": "text-p",
+      "text": "You write to the agent in its Telegram bot, in plain words. It changes the code in the folder of this service only, shows a preview, and you accept or refuse. You do not have to program; you need a Claude subscription. [How such an agent lives inside a service](/en/ai-workspace-architect/claude-code-agents).",
+      "bid": "ts013"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it consists of",
+      "bid": "ts014"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Part",
+        "Technology",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Voice analysis",
+          "code counts the features, a model describes the manner",
+          "creates a voice profile with samples from your texts"
+        ],
+        [
+          "Library of structures",
+          "cards in SQLite",
+          "keeps the order of the parts of a post, its length and the place of the media file"
+        ],
+        [
+          "Access",
+          "OAuth of each network, a bot for Telegram",
+          "the token stays in the service and never enters the chat or requests to the model"
+        ],
+        [
+          "Publishing",
+          "official APIs, a job key",
+          "one publication goes out once"
+        ],
+        [
+          "Measurements",
+          "statistics APIs, the clock of the service",
+          "figures after 1 hour, 24 hours and 7 days"
+        ],
+        [
+          "Matching",
+          "code and vector search",
+          "links the result with the voice, the structure and the media file"
+        ],
+        [
+          "Schedule and spending",
+          "Projects",
+          "watch regularity and count tokens"
+        ],
+        [
+          "Agent",
+          "Claude Code, instructions of its own",
+          "maintains and develops the service"
+        ]
+      ],
+      "bid": "ts015"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it accepts and what it returns",
+      "bid": "ts016"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Request",
+        "Accepts",
+        "Returns"
+      ],
+      "rows": [
+        [
+          "`POST /api/voices`",
+          "from 10 of your texts or transcripts of voice notes",
+          "a voice profile and a list of features with samples"
+        ],
+        [
+          "`POST /api/structures`",
+          "a publication whose construction you like",
+          "a structure card without the original text"
+        ],
+        [
+          "`POST /api/accounts`",
+          "the name of a network",
+          "a sign-in link that you go through on the network's own site"
+        ],
+        [
+          "`POST /api/jobs`",
+          "voice, structure, topic, media file, channels, time",
+          "a draft and the state of the job"
+        ],
+        [
+          "`GET /api/jobs/<key>`",
+          "a key",
+          "the state, the address of the publication, tokens, the cost of API calls"
+        ],
+        [
+          "`GET /api/results`",
+          "a channel and a period",
+          "figures and a comparison with the channel's median"
+        ]
+      ],
+      "bid": "ts017"
+    },
+    {
+      "kind": "text-p",
+      "text": "A publication in two channels:",
+      "bid": "ts018"
+    },
+    {
+      "kind": "text-code",
+      "text": "POST /api/jobs\n{ \"tool\": \"post\", \"key\": \"first-marathon-2026-12-31\",\n  \"input\": {\n    \"voice\": \"anna\", \"structure\": \"story-lesson-question\",\n    \"topic\": \"What a runner feels at kilometre 35\",\n    \"media\": \"finish-photo.jpg\",\n    \"channels\": [\"telegram\", \"instagram\"],\n    \"at\": \"2026-12-31T08:00:00+00:00\" } }",
+      "bid": "ts019"
+    },
+    {
+      "kind": "text-p",
+      "text": "The answer holds the draft and the state needs-approval. The publication enters the queue after you approve it.",
+      "bid": "ts020"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The author's voice",
+      "bid": "ts021"
+    },
+    {
+      "kind": "text-p",
+      "text": "The profile is built from your own texts: posts, letters, transcripts of voice notes. The features fall into two groups.",
+      "bid": "ts022"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Feature",
+        "Who determines it",
+        "Sample entry in the profile"
+      ],
+      "rows": [
+        [
+          "Length of sentences and paragraphs",
+          "code",
+          "11 words on average, up to three sentences in a paragraph"
+        ],
+        [
+          "Punctuation and emoji",
+          "code",
+          "an exclamation mark once in ten posts"
+        ],
+        [
+          "Frequent and forbidden words",
+          "code and you",
+          "\"let's be honest\" is liked, \"unique\" is forbidden"
+        ],
+        [
+          "Opening and ending",
+          "code and a model",
+          "opens with a scene, ends with a question"
+        ],
+        [
+          "Manner of telling",
+          "model",
+          "explains by example, argues gently"
+        ],
+        [
+          "Mood",
+          "model",
+          "calm, laughs at oneself"
+        ],
+        [
+          "Attitude to the reader",
+          "model",
+          "speaks as to a colleague"
+        ]
+      ],
+      "bid": "ts023"
+    },
+    {
+      "kind": "text-p",
+      "text": "Each feature comes with a quotation from your texts, so the profile can be checked and corrected in words: \"I don't write like that any more\". There may be several voices: a personal one, one for the company, one for a second author. Somebody else's voice is collected only with the consent of its owner.",
+      "bid": "ts024"
+    },
+    {
+      "kind": "text-h2",
+      "text": "The structure of a publication",
+      "bid": "ts025"
+    },
+    {
+      "kind": "text-p",
+      "text": "A structure describes how a post is built: what stands in the first line, where the example is, how many parts there are, where the picture goes, how it ends. It can be taken from a publication you liked. The service keeps the order and the proportions; the words and facts of the original do not enter the card.",
+      "bid": "ts026"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Access to social networks",
+      "bid": "ts027"
+    },
+    {
+      "kind": "text-p",
+      "text": "You connect an account once: the service opens the sign-in page of the network itself, you confirm the permissions, and the password stays with you. Access can be withdrawn in the settings of the network at any moment.",
+      "bid": "ts028"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Network",
+        "What is needed from you",
+        "What the official API allows"
+      ],
+      "rows": [
+        [
+          "Telegram",
+          "a bot made administrator of the channel",
+          "posting to the channel, reaction counts; the Bot API does not return views"
+        ],
+        [
+          "Instagram",
+          "a professional account",
+          "up to 100 publications in 24 hours, images in JPEG, views and interactions"
+        ],
+        [
+          "Threads",
+          "a Threads profile",
+          "up to 250 publications in 24 hours, views, replies, reposts"
+        ],
+        [
+          "Facebook",
+          "a Page, a personal profile does not fit",
+          "publishing at once or at a set time"
+        ],
+        [
+          "LinkedIn",
+          "a member account",
+          "up to 150 requests a day per member, impressions and reactions with a separate permission"
+        ],
+        [
+          "X",
+          "a paid API balance",
+          "$0.015 a post, $0.20 a post with a link"
+        ],
+        [
+          "YouTube",
+          "a channel and a Google Cloud project",
+          "up to 100 video uploads a day"
+        ],
+        [
+          "TikTok",
+          "a TikTok account",
+          "the clip arrives as a draft, and you publish it in the app"
+        ]
+      ],
+      "bid": "ts029"
+    },
+    {
+      "kind": "text-p",
+      "text": "The rules were read in the documentation of the networks themselves on 28 December 2026. The service works through official APIs only: it does not like, comment on other people's posts or press buttons in a browser in your name.",
+      "bid": "ts030"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Regularity and spending: the work with Projects",
+      "bid": "ts031"
+    },
+    {
+      "kind": "text-p",
+      "text": "The service can publish and measure, and [Projects](/en/starters/projects) is responsible for the rhythm. When you agree to a series, the service passes its settings there.",
+      "bid": "ts032"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Setting",
+        "Where it is kept",
+        "Who watches it"
+      ],
+      "rows": [
+        [
+          "Days and hours of publication",
+          "Projects",
+          "remind of a draft and of a missed issue"
+        ],
+        [
+          "Who approves",
+          "Projects",
+          "send a card to Telegram"
+        ],
+        [
+          "Token limit per publication",
+          "Projects",
+          "stop the job and ask you"
+        ],
+        [
+          "Voice, structure, channels",
+          "the publishing service",
+          "applied to every draft"
+        ],
+        [
+          "Tokens and API cost",
+          "the service returns them, Projects add them up",
+          "visible by post, series and month"
+        ]
+      ],
+      "bid": "ts033"
+    },
+    {
+      "kind": "text-p",
+      "text": "Approval comes in two kinds: for each post, or a standing one for one series in one channel. A standing approval can be cancelled with one message.",
+      "bid": "ts034"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Feedback on publications",
+      "bid": "ts035"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "A publication is out. The service records its address, voice, structure, media file, topic, day and hour.",
+        "After 1 hour, 24 hours and 7 days it reads the figures through the API of the network.",
+        "Code compares them with the median of your channel at the same age of a publication. Channels are not compared with each other.",
+        "Records with the same feature are put into groups: posts with a photo and without one, an opening with a scene and an opening with a thesis.",
+        "When each group holds at least 10 publications, the service proposes one change and shows the numbers behind it.",
+        "After your approval one parameter changes. The next publications show whether the assumption held."
+      ],
+      "ordered": true,
+      "bid": "ts036"
+    },
+    {
+      "kind": "text-p",
+      "text": "Code does the counting, a model words the proposal. The voice profile does not change by itself: the service may propose another structure or another hour, and how you speak is edited by you alone.",
+      "bid": "ts037"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Acceptance conditions",
+      "bid": "ts038"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "Condition",
+        "How it is checked"
+      ],
+      "rows": [
+        [
+          "A repeated request creates no second post",
+          "the same key returns the same job"
+        ],
+        [
+          "The draft matches the voice",
+          "code compares it with the profile and names the differences"
+        ],
+        [
+          "Nothing is published without approval",
+          "a job without the mark of approval stays in needs-approval"
+        ],
+        [
+          "The access token is not visible to the model",
+          "a check of the request log"
+        ],
+        [
+          "Little data, no advice",
+          "a group of fewer than 10 publications returns \"not enough data\""
+        ],
+        [
+          "The network refused a post",
+          "you see the network's reason, a repeat only after a correction"
+        ]
+      ],
+      "bid": "ts039"
+    },
+    {
+      "kind": "text-h2",
+      "text": "What it works together with",
+      "bid": "ts040"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "[Projects with a rhythm](/en/starters/projects): keep the days of publication, the approvals and the token limit of every series.",
+        "[Search by meaning in old posts](/en/starters/vector-database): finds publications close in topic so that a post does not repeat itself.",
+        "[Storage for pictures and clips](/en/starters/file-storage): the media file of a post lies there and is passed by its address.",
+        "[Watch over competitors](/en/starters/competitor-monitoring): brings topics that the market is talking about this week.",
+        "Why a person confirms a publication and the token stays out of the model's sight is described in [the security of AI agents](/en/ai-workspace-architect/ai-agent-security)."
+      ],
+      "bid": "ts041"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Comparison with Postiz and Mixpost",
+      "bid": "ts042"
+    },
+    {
+      "kind": "text-table",
+      "head": [
+        "",
+        "This starter",
+        "Postiz",
+        "Mixpost"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "a publishing service for the agents of a node",
+          "a scheduler with AI features",
+          "a scheduler on your own server"
+        ],
+        [
+          "Where it runs",
+          "your computer or server",
+          "their cloud or your server",
+          "their cloud or your server"
+        ],
+        [
+          "Price",
+          "free, MIT",
+          "free on your own server, cloud from $29 a month",
+          "Lite is free, Pro $299 once, cloud from $29 a month"
+        ],
+        [
+          "Code licence",
+          "MIT",
+          "AGPL-3.0",
+          "AGPL-3.0 for Lite"
+        ],
+        [
+          "Networks",
+          "eight, in the table above",
+          "about thirty",
+          "5 in Lite, 12 in Pro"
+        ],
+        [
+          "Voice profile from your texts",
+          "yes, with a quotation for each feature",
+          "not described on the pages read",
+          "not described on the pages read"
+        ],
+        [
+          "Post structure as a card of its own",
+          "yes",
+          "not described on the pages read",
+          "not described on the pages read"
+        ],
+        [
+          "Analytics",
+          "measurements linked to voice, structure and media",
+          "per channel and per post",
+          "basic in Lite, advanced in Pro"
+        ],
+        [
+          "Work with agents",
+          "any application of the node calls the service",
+          "MCP, CLI and API",
+          "MCP, and API in the higher plans"
+        ]
+      ],
+      "bid": "ts043"
+    },
+    {
+      "kind": "text-p",
+      "text": "The data was read on the pages and in the repositories of the projects themselves on 28 December 2026.",
+      "bid": "ts044"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Which one to choose",
+      "bid": "ts045"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "This starter: a recognisable voice, approval in Telegram and the link between a result and the way the post was made matter to you.",
+        "Postiz: you need rare networks, a team calendar and ready applications already approved by the networks.",
+        "Mixpost: you need a scheduler for several brands on your own server with a one-time payment."
+      ],
+      "bid": "ts046"
+    },
+    {
+      "kind": "text-h2",
+      "text": "Limits",
+      "bid": "ts047"
+    },
+    {
+      "kind": "text-list",
+      "items": [
+        "On your own server the developer application in each network is created in your name. The review at Meta, YouTube and TikTok sometimes takes weeks.",
+        "A voice profile from ten short posts will be rough. The more texts there are and the more varied they are, the more exact the features.",
+        "The figures show what coincided with success. The cause may have been the news of the day or a repost by a large author, and the service does not know that.",
+        "The model sees the texts from which a voice is collected. Private correspondence is better left out of the samples.",
+        "Pictures, voice-over and video are made by other services. They arrive here ready."
+      ],
+      "bid": "ts048"
+    },
+    {
+      "kind": "section-faq",
+      "title": "Questions and answers",
+      "items": [
+        {
+          "q": "How many texts does it take to collect a voice?",
+          "a": "At least ten. Thirty from different times are better: posts, letters, transcripts of voice notes. They show what is constant in your speech and what is accidental."
+        },
+        {
+          "q": "Can the service publish by itself, without my approval?",
+          "a": "Yes, if you gave a standing approval for a series in one channel. For all other publications it asks every time."
+        },
+        {
+          "q": "Will the agent see my social network password?",
+          "a": "No. You sign in on the page of the network itself, and the service receives a token with the permissions you confirmed."
+        },
+        {
+          "q": "Can I write in the voice of a famous author?",
+          "a": "Somebody else's voice is collected only with the owner's consent. The structure of somebody else's publication may be taken: the card keeps the order of the parts, without the words of the original."
+        }
+      ],
+      "bid": "ts049"
+    },
+    {
+      "kind": "section-warning-card",
+      "title": "❗ Remember: this is a starter",
+      "text": "The contract, the rules and the acceptance conditions are described above. The Claude Code that lives inside develops the service for your own tasks.",
+      "bid": "ts050"
+    }
+  ]
+}

@@ -33,7 +33,7 @@
         "Her servisin kendi deposu, süreci, portu, sürümü ve Claude Code ajanı vardır. Servisler yayımlanmış sözleşmeler üzerinden HTTP ile haberleşir, her uygulamanın anahtarı HMAC-SHA256 ile hesaplanır. Başkasının koduna ve tablolarına erişim yoktur. Çekirdek kayıt defterini tutar, sürümü sabitlenmiş şablondan servis üretir, 30 saniyede bir erişilebilirliklerini denetler ve yanıt vermeyenleri yeniden başlatır. Bu işe hiçbir model katılmaz."
       ],
       [
-        "Neden bu kadar çok başlangıç paketi",
+        "Neden on dokuz başlangıç paketi",
         "Altyapı katmanı ürünlerin dışına alınmıştır: kimlik doğrulama, uygulama başına ayrı dosyayla SQLite, dosya deposu, embedding, vektör araması, LightRAG grafı, bellek, yapılandırma, ödemeler. Yeni ürün bu katmanı oluşturulurken alır ve yalnızca iş mantığını içerir. Ajan bu katmanı yeniden üretmez, ona token harcamaz."
       ],
       [
@@ -198,6 +198,26 @@
         "Yanıtın kime ait olduğuna kod karar verir: e-postanın numarasına, adresteki işarete ve DMARC ya da DKIM ile doğrulanmış alan adına bakar. İmzadaki ad kanıt sayılmaz. E-posta, tam metni onaylandıktan sonra gider; yanıtlar 17 güne kadar beklenir. Bir sitede form gerekiyorsa onu komşu servis Tarayıcı doldurur, yanıt aynı işe döner. Sınır: bu kişisel bir kutudur, günde en çok 200 e-posta gider ve reklam reddedilir."
       ],
       "ask": "Üç gündür yanıt vermeyenleri bana hatırlat"
+    },
+    "posts": {
+      "name": "Gönderiler",
+      "title": "Gönderiler: yazarın sesi, sosyal ağlar, geri bildirim",
+      "gold": "Üslubunuzun profili, ağların resmî API'leri, ölçülen her gönderi.",
+      "text": [
+        "Dil modeli kalıpları yineler, kalıp olmayınca ortalama bir metin verir; yapay zekâ gönderileri bu yüzden birbirine benzer. Burada üretimden önce referans gelir. Servis metinlerinizden bir ses profili çıkarır, gönderinin yapısını ayrı saklar ve ikisini de modele verir.",
+        "Cümle uzunluğunu, noktalamayı ve sözcük sıklığını kod sayar; anlatımı ve ruh halini model betimler. Gönderi onaydan sonra resmî API'lerle çıkar, takvimi ve token harcamasını Projects tutar. Sayılar 1 saat, 24 saat ve 7 gün sonra okunur, ses, yapı ve medya dosyasıyla eşleştirilir; sonraki gönderi için öneri buna dayanır. Sınır: Instagram profesyonel hesap ister, Facebook bir Sayfa ister, TikTok'ta ise video taslak olarak gelir."
+      ],
+      "ask": "Eski gönderilerimden sesimi çıkar ve taslağın ondan nerede ayrıldığını göster"
+    },
+    "rivals": {
+      "name": "Rakipler",
+      "title": "Rakipler: değişiklikleri izlemek ve anlamak",
+      "gold": "Değişikliği kod bulur, model açıklar, geçmiş sizde kalır.",
+      "text": [
+        "“Rakiplerde ne yenilik var” sorusu bir sayfanın iki hâlini gerektirir: öncekini ve şimdikini. Sohbette önceki hâl yoktur, bu yüzden her soruda siteleri baştan sona okur ve abonelik sınırını değişmemiş metne harcar. Burada hâlleri sunucu saklar, model yalnızca farkı alır.",
+        "Servis açık sayfaları takvime göre dolaşır, onları kodda son kayıtla karşılaştırır ve tarihleri, sayaçları, blok sırasını ayıklar. Anlamlı değişikliği model betimler; tarihli ve bağlantılı kayıt SQLite'a, LightRAG grafına ve vektör deposuna gider. Bu yüzden hem “bu hafta ne değişti” hem “müşterilerini neyle tutuyorlar” sorusuna yanıt verebilir. Sınır: giriş gerektiren bölümler ve programları yasaklayan siteler okunmaz, geçmiş de bağlantının kurulduğu gün başlar."
+      ],
+      "ask": "Beş şirketin paketlerini izle, bir fiyat değişince hemen haber ver"
     },
     "projects": {
       "name": "Projeler",

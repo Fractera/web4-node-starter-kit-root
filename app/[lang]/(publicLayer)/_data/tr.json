@@ -91,6 +91,24 @@
         "Video"
       ]
     },
+    "posts": {
+      "kicker": "İçerik ve sosyal medya",
+      "title": "İçerik ve sosyal medya paylaşımı için yapay zekâ ajanı",
+      "sub": "Gönderiler sizin gibi konuşur, çünkü ajan önce sizden öğrenir.",
+      "how": "Yapay zekânın yazdığı gönderiler neredeyse hep birbirine benzer ve bunun nedeni basittir: model örnekleri yineler, ona iyi bir örnek veren olmamıştır. Bu yüzden ajan sizin metinlerinizle başlar. Nasıl konuştuğunuzu not eder: cümle uzunluğu, sevdiğiniz sözcükler, şakalar, ruh hali. Beğendiğiniz gönderilerin kuruluşunu da aynı şekilde çözer. Sonra bir taslak yazar ve onayınızın ardından belirlediğiniz saatte bağlı ağlarda yayımlar.",
+      "gain": "Takvim projelerinizde durur: projeler sıradaki yayını hatırlatır ve her gönderinin kaç token harcadığını gösterir. Bir hafta sonra ajan neyin okunduğuna, kaydedildiğine ve paylaşıldığına bakar, üslubu, yapıyı ve görselleri karşılaştırır, bir dahaki sefere neyin iyileştirileceğini önerir.",
+      "recipe": "koşu antrenörüsünüz ve ajana yirmi eski gönderinizi veriyorsunuz. Bir öğrencinin hikâyesiyle başladığınızı ve neredeyse hiç ünlem kullanmadığınızı fark ediyor. Perşembe sabahı Telegram'a ilk maraton hakkında bir taslak geliyor; bir sözcüğü değiştirip “Yayımla”ya dokunuyorsunuz. Bir hafta sonra ajan yazıyor: bitiş çizgisi fotoğraflı gönderiler iki kat daha çok kaydediliyor, bir dahakine yine öyle bir fotoğraf koyalım mı?",
+      "caption": "Antrenör, gönderiler ve sayılar bu örnek için uyduruldu."
+    },
+    "rivals": {
+      "kicker": "Rakipler",
+      "title": "Yapay zekâ ile düzenli rakip analizi",
+      "sub": "Onlarda ne yenilik olduğunu sorun, tarihli ve bağlantılı bir yanıt alın.",
+      "how": "İzlemek istediğiniz şirketleri siz söylersiniz. Sunucu onların açık sayfalarını kendisi dolaşır: fiyatlar, yenilikler, blog, iş ilanları. Hiçbir şey değişmedikçe yapay zekâ dinlenir ve token harcanmaz. Bir fark ortaya çıkınca ajan yalnızca onu okur: ne vardı, ne oldu ve bu rakibin ne işine yarar. Bulunan her şey belleğe gider, bu yüzden dünü de geçen baharı da sorabilirsiniz.",
+      "gain": "Sıradan bir yapay zekâ sohbeti siteleri her seferinde yeniden okur ve aboneliğinizin sınırını hızla tüketir. Burada ağır işi sunucu yapar, size kısa bir özet ve sorularınızın yanıtları gelir: kim fiyatı artırdı, bir pakete ne eklendi, siz nerede şimdiden öndesiniz.",
+      "recipe": "bir İngilizce okulunuz var ve yakınınızda beş okul daha bulunuyor. Pazartesi günü ajan yazıyor: içlerinden biri yıllık ödemeyi kaldırdı ve cumartesileri konuşma kulübü açtı. Öğrencilerini tutmak için başka ne yaptığını soruyorsunuz. Ajan yarım yıldaki dört değişikliği tarihleriyle gösteriyor ve sizin nasıl karşılık verebileceğinizi öneriyor.",
+      "caption": "Okullar ve değişiklikler bu örnek için uyduruldu."
+    },
     "proactive": {
       "kicker": "Proaktif mod",
       "title": "Müşteri yazışmaları için satış otomasyonu",

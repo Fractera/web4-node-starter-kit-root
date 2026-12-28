@@ -91,6 +91,24 @@
         "Vídeo"
       ]
     },
+    "posts": {
+      "kicker": "Contenido y redes sociales",
+      "title": "Agente de IA para contenido y publicaciones en redes",
+      "sub": "Los posts suenan a ti, porque el agente aprende primero de ti.",
+      "how": "Los posts escritos por una IA casi siempre se parecen, y la razón es sencilla: un modelo repite ejemplos, y nadie le dio uno bueno. Por eso el agente empieza por tus propios textos. Anota cómo hablas: el largo de las frases, tus palabras favoritas, las bromas, el ánimo. Del mismo modo desmonta la estructura de los posts que te gustan. Después escribe un borrador y, tras tu sí, lo publica en las redes conectadas a la hora fijada.",
+      "gain": "El calendario vive en tus proyectos: te recuerdan la próxima entrega y muestran cuántos tokens costó cada post. Una semana después el agente mira qué se leyó, se guardó y se compartió, compara el estilo, la estructura y las imágenes, y propone qué mejorar la próxima vez.",
+      "recipe": "entrenas a corredores y le das al agente veinte posts antiguos tuyos. Nota que empiezas con la historia de un alumno y que apenas usas signos de exclamación. El jueves por la mañana llega a Telegram un borrador sobre un primer maratón; cambias una palabra y pulsas «Publicar». Una semana después el agente escribe: los posts con foto de la meta se guardan el doble, ¿usamos otra la próxima vez?",
+      "caption": "El entrenador, los posts y las cifras son inventados para este ejemplo."
+    },
+    "rivals": {
+      "kicker": "Competidores",
+      "title": "Análisis regular de la competencia con IA",
+      "sub": "Pregunta qué hay de nuevo y recibe una respuesta con fecha y enlace.",
+      "how": "Tú nombras las empresas que quieres seguir. El servidor visita solo sus páginas abiertas: precios, novedades, blog, vacantes. Mientras nada cambia, la IA descansa y no se gastan tokens. Cuando aparece una diferencia, el agente lee solo eso: qué había, qué hay ahora y para qué le sirve al competidor. Todo lo encontrado va a la memoria, así que puedes preguntar por ayer y por la primavera pasada.",
+      "gain": "Un chat de IA corriente vuelve a leer los sitios cada vez y se come rápido el límite de tu suscripción. Aquí el trabajo pesado lo hace el servidor, y a ti te llegan un resumen corto y respuestas a tus preguntas: quién subió el precio, qué añadieron a un plan, en qué ya vas por delante.",
+      "recipe": "tienes una escuela de inglés y hay cinco más cerca. El lunes el agente escribe: una de ellas quitó el pago anual y abrió un club de conversación los sábados. Preguntas qué más hizo para retener a sus alumnos. El agente muestra cuatro cambios en medio año con sus fechas y propone cómo puedes responder tú.",
+      "caption": "Las escuelas y los cambios son inventados para este ejemplo."
+    },
     "proactive": {
       "kicker": "Modo proactivo",
       "title": "Automatización de ventas para las conversaciones con clientes",

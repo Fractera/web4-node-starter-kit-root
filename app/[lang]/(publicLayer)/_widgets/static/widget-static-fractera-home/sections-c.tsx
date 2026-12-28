@@ -3,7 +3,8 @@
 // stay the home's own (Roma 1136, 1150, 1158); 4 content with AI, with the scene «Студия ролика» (Roma 1261); 5 sales and the talk with clients, with its own film
 // (to the core, 1495); then the agent in the browser with its film (1529, 1540); 6 «talk the way you like» with Projects' scene «Each matter gets its own model». Projects' pattern on the
 // home's bands: the picture and the words side by side, the sides alternating.
-import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, Route, Waypoints, ShoppingBag, Smartphone, Store } from "lucide-react"
+import { Clapperboard, FileText, Handshake, Mail as MailIcon, MousePointerClick, PenLine, Radar, Route, Waypoints, ShoppingBag, Smartphone, Store } from "lucide-react"
+import { pictureAlt } from "@/lib/picture-alt"
 import { cn } from "@/lib/utils"
 import { AppsDuo } from "./apps-duo"
 import a from "./apps-duo.module.css"
@@ -14,7 +15,7 @@ import { NetworkScene, networkBand } from "./film-stage/network"
 import { FilmScene, VideoScene, videoBand } from "./film-stage/scene"
 import { AnatomyScene, ForkScene } from "./scenes.client"
 import { Studio } from "./studio"
-import { Copy, SceneStage, StepScreen } from "./screens"
+import { Copy, EmptyPlace, SceneStage, StepScreen } from "./screens"
 import type { HomeWords } from "./words"
 import { WEB4, WEB4_LANGS } from "@/lib/menu/own-pages"
 import { BuildingLink, MoreLink, PlainLink, StarterLink } from "../widget-static-next-pages/more-link"
@@ -43,6 +44,26 @@ export function Content({ w }: { w: HomeWords }) {
     <StepScreen id="content" addr={["hs400", "hs401"]} band={cn(h.sec, backBand("l"))} side="l" back="studio">
       <SceneStage><Studio w={w.studio} /></SceneStage>
       <Copy labels={w.screens} step={w.content} icon={<Clapperboard />} />
+    </StepScreen>
+  )
+}
+
+/** Posts in the author's own voice, posting on schedule and the figures that come back (Roma to the core, Telegram 2804). An empty square holds the place of its picture. */
+export function Posts({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="social-media" addr={["hs410", "hs411"]} band={cn(h.sec, backBand("r"))} side="r">
+      <Copy labels={w.screens} step={w.posts} icon={<PenLine />} more={<StarterLink lang={lang} slug="social-media" />} />
+      <SceneStage fills caption={w.posts.caption}><EmptyPlace label={pictureAlt(w.posts.title)} /></SceneStage>
+    </StepScreen>
+  )
+}
+
+/** The watch over competitors: the server looks, the model reads only the difference (Roma to the core, Telegram 2804). An empty square holds the place of its picture. */
+export function Rivals({ lang, w }: { lang: string; w: HomeWords }) {
+  return (
+    <StepScreen id="competitors" addr={["hs420", "hs421"]} band={cn(h.sec, backBand("l"))} side="l">
+      <SceneStage fills caption={w.rivals.caption}><EmptyPlace label={pictureAlt(w.rivals.title)} /></SceneStage>
+      <Copy labels={w.screens} step={w.rivals} icon={<Radar />} more={<StarterLink lang={lang} slug="competitor-monitoring" />} />
     </StepScreen>
   )
 }

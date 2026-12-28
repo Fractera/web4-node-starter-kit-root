@@ -18,19 +18,19 @@ const siteHref = (slug: (typeof SITES)[number], lang: string) => (slug === "star
 
 type Words = {
   start: string; home: string; building: string; projects: string; geochron: string; design: string; architecture: string; starters: string; blog: string
-  privacy: string; terms: string; refunds: string; contacts: string; cookies: string; accessibility: string
+  privacy: string; terms: string; refunds: string; contacts: string; about: string; cookies: string; accessibility: string
 }
 
 const WORDS: Record<string, Words> = {
-  en: { start: "Launch", home: "Home", building: "Building", projects: "Projects", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Privacy", terms: "Terms", refunds: "Refunds", contacts: "Contacts", cookies: "Cookies", accessibility: "Accessibility" },
-  ru: { start: "Запуск", home: "Начало", building: "Строительство", projects: "Проекты", geochron: "Геохрон", design: "Дизайн", architecture: "Архитектура", starters: "Стартеры", blog: "Блог", privacy: "Конфиденциальность", terms: "Условия", refunds: "Возвраты", contacts: "Контакты", cookies: "Cookies", accessibility: "Доступность" },
-  de: { start: "Start", home: "Startseite", building: "Entwicklung", projects: "Projekte", geochron: "Geochron", design: "Design", architecture: "Architektur", starters: "Starter", blog: "Blog", privacy: "Datenschutz", terms: "Bedingungen", refunds: "Erstattung", contacts: "Kontakt", cookies: "Cookies", accessibility: "Barrierefreiheit" },
-  es: { start: "Lanzamiento", home: "Portada", building: "Construcción", projects: "Proyectos", geochron: "Geochron", design: "Diseño", architecture: "Arquitectura", starters: "Starters", blog: "Blog", privacy: "Privacidad", terms: "Términos", refunds: "Devoluciones", contacts: "Contacto", cookies: "Cookies", accessibility: "Accesibilidad" },
-  fr: { start: "Lancement", home: "Accueil", building: "Construction", projects: "Projets", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Confidentialité", terms: "Conditions", refunds: "Remboursement", contacts: "Contact", cookies: "Cookies", accessibility: "Accessibilité" },
-  it: { start: "Avvio", home: "Home", building: "Costruzione", projects: "Progetti", geochron: "Geochron", design: "Design", architecture: "Architettura", starters: "Starter", blog: "Blog", privacy: "Privacy", terms: "Termini", refunds: "Rimborsi", contacts: "Contatti", cookies: "Cookie", accessibility: "Accessibilità" },
-  pt: { start: "Lançamento", home: "Página inicial", building: "Construção", projects: "Projetos", geochron: "Geochron", design: "Design", architecture: "Arquitetura", starters: "Starters", blog: "Blog", privacy: "Privacidade", terms: "Termos", refunds: "Reembolso", contacts: "Contatos", cookies: "Cookies", accessibility: "Acessibilidade" },
-  tr: { start: "Kurulum", home: "Ana sayfa", building: "Geliştirme", projects: "Projeler", geochron: "Geochron", design: "Tasarım", architecture: "Mimari", starters: "Başlangıç paketleri", blog: "Blog", privacy: "Gizlilik", terms: "Koşullar", refunds: "İadeler", contacts: "İletişim", cookies: "Çerezler", accessibility: "Erişilebilirlik" },
-  zh: { start: "部署", home: "首页", building: "构建", projects: "项目", geochron: "Geochron", design: "设计", architecture: "架构", starters: "启动包", blog: "博客", privacy: "隐私", terms: "条款", refunds: "退款", contacts: "联系我们", cookies: "Cookie", accessibility: "无障碍" },
+  en: { start: "Launch", home: "Home", building: "Building", projects: "Projects", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Privacy", terms: "Terms", refunds: "Refunds", contacts: "Contacts", about: "About", cookies: "Cookies", accessibility: "Accessibility" },
+  ru: { start: "Запуск", home: "Начало", building: "Строительство", projects: "Проекты", geochron: "Геохрон", design: "Дизайн", architecture: "Архитектура", starters: "Стартеры", blog: "Блог", privacy: "Конфиденциальность", terms: "Условия", refunds: "Возвраты", contacts: "Контакты", about: "О компании", cookies: "Cookies", accessibility: "Доступность" },
+  de: { start: "Start", home: "Startseite", building: "Entwicklung", projects: "Projekte", geochron: "Geochron", design: "Design", architecture: "Architektur", starters: "Starter", blog: "Blog", privacy: "Datenschutz", terms: "Bedingungen", refunds: "Erstattung", contacts: "Kontakt", about: "Über uns", cookies: "Cookies", accessibility: "Barrierefreiheit" },
+  es: { start: "Lanzamiento", home: "Portada", building: "Construcción", projects: "Proyectos", geochron: "Geochron", design: "Diseño", architecture: "Arquitectura", starters: "Starters", blog: "Blog", privacy: "Privacidad", terms: "Términos", refunds: "Devoluciones", contacts: "Contacto", about: "Quiénes somos", cookies: "Cookies", accessibility: "Accesibilidad" },
+  fr: { start: "Lancement", home: "Accueil", building: "Construction", projects: "Projets", geochron: "Geochron", design: "Design", architecture: "Architecture", starters: "Starters", blog: "Blog", privacy: "Confidentialité", terms: "Conditions", refunds: "Remboursement", contacts: "Contact", about: "À propos", cookies: "Cookies", accessibility: "Accessibilité" },
+  it: { start: "Avvio", home: "Home", building: "Costruzione", projects: "Progetti", geochron: "Geochron", design: "Design", architecture: "Architettura", starters: "Starter", blog: "Blog", privacy: "Privacy", terms: "Termini", refunds: "Rimborsi", contacts: "Contatti", about: "Chi siamo", cookies: "Cookie", accessibility: "Accessibilità" },
+  pt: { start: "Lançamento", home: "Página inicial", building: "Construção", projects: "Projetos", geochron: "Geochron", design: "Design", architecture: "Arquitetura", starters: "Starters", blog: "Blog", privacy: "Privacidade", terms: "Termos", refunds: "Reembolso", contacts: "Contatos", about: "Sobre nós", cookies: "Cookies", accessibility: "Acessibilidade" },
+  tr: { start: "Kurulum", home: "Ana sayfa", building: "Geliştirme", projects: "Projeler", geochron: "Geochron", design: "Tasarım", architecture: "Mimari", starters: "Başlangıç paketleri", blog: "Blog", privacy: "Gizlilik", terms: "Koşullar", refunds: "İadeler", contacts: "İletişim", about: "Hakkımızda", cookies: "Çerezler", accessibility: "Erişilebilirlik" },
+  zh: { start: "部署", home: "首页", building: "构建", projects: "项目", geochron: "Geochron", design: "设计", architecture: "架构", starters: "启动包", blog: "博客", privacy: "隐私", terms: "条款", refunds: "退款", contacts: "联系我们", about: "关于我们", cookies: "Cookie", accessibility: "无障碍" },
 }
 
 /** The font of the header and the footer on the sites: projects.fractera.ai computes the system sans stack for them
@@ -66,7 +66,7 @@ export function ownFooterGroups(lang: string): ShellGroup[] {
   const w = words(lang)
   const label = { start: w.home, building: w.building, projects: w.projects, geochron: w.geochron, design: w.design, architecture: w.architecture, starters: w.starters }
   const sites = SITES.map((s, i) => link(s === "start" ? "home" : s, label[s], siteHref(s, lang), i + 1))
-  const legal = (["terms", "refunds", "contacts", "privacy", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
+  const legal = (["about", "terms", "refunds", "contacts", "privacy", "cookies", "accessibility"] as const).map((id, i) => link(id, w[id], `/${lang}/${id}`, 10 + i))
   const [first, ...rest] = sites
   return [first, link("launch", w.start, launchHref(lang), 1), ...rest, ...web4(lang), link("blog", w.blog, `/${lang}/blog`, 9), ...partners(lang), ...legal, ...ownSocials(lang).map((x, i) => link(x.icon, x.label, x.href, 30 + i))]
 }

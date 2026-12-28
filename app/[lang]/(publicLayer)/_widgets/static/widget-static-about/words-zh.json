@@ -1,0 +1,46 @@
+{
+  "brand": "关于我们",
+  "h1": "谁在打造 Fractera",
+  "people": [
+    {
+      "id": "roma",
+      "name": "Roma Armstrong",
+      "role": "联合创始人，CTO",
+      "place": "俄罗斯，伏尔加格勒",
+      "facts": [
+        "从商 30 多年",
+        "创办了一家年营业额 100 万美元的家具公司",
+        "2016 年毕业于 IIDF（Internet Initiatives Development Fund）加速器第八期"
+      ]
+    },
+    {
+      "id": "yulia",
+      "name": "Yulia Kovalchuk",
+      "role": "联合创始人，CPO",
+      "place": "乌克兰，基辅",
+      "facts": [
+        "商业分析师，B2B 产品负责人（Product Owner）",
+        "打造并推出了一款年交易额 40 亿美元的金融科技产品"
+      ]
+    }
+  ],
+  "company": {
+    "title": "公司信息",
+    "name": [
+      "公司",
+      "Fractera, Inc."
+    ],
+    "address": [
+      "地址",
+      "1111B S Governors Ave STE 45122, Dover, DE 19904, USA"
+    ],
+    "mail": [
+      "邮箱",
+      "admin@fractera.ai"
+    ],
+    "chat": [
+      "Telegram",
+      "Fractera 频道"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "brand": "Hakkımızda",
+  "h1": "Fractera’yı kim yapıyor",
+  "people": [
+    {
+      "id": "roma",
+      "name": "Roma Armstrong",
+      "role": "Kurucu ortak, CTO",
+      "place": "Volgograd, Rusya",
+      "facts": [
+        "30 yılı aşkın deneyime sahip iş insanı",
+        "Yıllık cirosu 1 milyon $ olan bir mobilya şirketi kurdu",
+        "IIDF (Internet Initiatives Development Fund) hızlandırma programı mezunu, sekizinci dönem, 2016"
+      ]
+    },
+    {
+      "id": "yulia",
+      "name": "Yulia Kovalchuk",
+      "role": "Kurucu ortak, CPO",
+      "place": "Kiev, Ukrayna",
+      "facts": [
+        "İş analisti, B2B alanında Product Owner",
+        "Yıllık hacmi 4 milyar $ olan bir fintek ürünü geliştirip pazara sundu"
+      ]
+    }
+  ],
+  "company": {
+    "title": "Şirket bilgileri",
+    "name": [
+      "Şirket",
+      "Fractera, Inc."
+    ],
+    "address": [
+      "Adres",
+      "1111B S Governors Ave STE 45122, Dover, DE 19904, USA"
+    ],
+    "mail": [
+      "E-posta",
+      "admin@fractera.ai"
+    ],
+    "chat": [
+      "Telegram",
+      "Fractera kanalı"
+    ]
+  }
+}

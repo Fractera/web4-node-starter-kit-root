@@ -1,0 +1,46 @@
+{
+  "brand": "Über uns",
+  "h1": "Wer Fractera macht",
+  "people": [
+    {
+      "id": "roma",
+      "name": "Roma Armstrong",
+      "role": "Mitgründer, CTO",
+      "place": "Wolgograd, Russland",
+      "facts": [
+        "Unternehmer mit mehr als 30 Jahren Erfahrung",
+        "Hat ein Möbelunternehmen mit 1 Mio. $ Jahresumsatz aufgebaut",
+        "Absolvent des Accelerators IIDF (Internet Initiatives Development Fund), achter Jahrgang, 2016"
+      ]
+    },
+    {
+      "id": "yulia",
+      "name": "Yulia Kovalchuk",
+      "role": "Mitgründerin, CPO",
+      "place": "Kyjiw, Ukraine",
+      "facts": [
+        "Business-Analystin und Product Owner im B2B",
+        "Hat ein Fintech-Produkt mit 4 Mrd. $ Jahresumsatz entwickelt und auf den Markt gebracht"
+      ]
+    }
+  ],
+  "company": {
+    "title": "Firmendaten",
+    "name": [
+      "Firma",
+      "Fractera, Inc."
+    ],
+    "address": [
+      "Adresse",
+      "1111B S Governors Ave STE 45122, Dover, DE 19904, USA"
+    ],
+    "mail": [
+      "E-Mail",
+      "admin@fractera.ai"
+    ],
+    "chat": [
+      "Telegram",
+      "Kanal von Fractera"
+    ]
+  }
+}

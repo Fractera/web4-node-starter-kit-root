@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { About } from './static/widget-static-about'
 import { Architecture } from './static/widget-static-architecture'
 import { Building } from './static/widget-static-building'
 import { Launch } from './static/widget-static-launch'
@@ -17,6 +18,8 @@ import { Web4 } from './static/widget-static-web4'
 // `"widget"`; ищется он только здесь. Удалили ветку — список ушёл вместе с ней.
 // 706-5: прежний лендинг агента снят, как в кастомном шаблоне; главная root остаётся своей — первый экран агента узла (542).
 export const WIDGETS: Record<string, (lang: string) => ReactNode> = {
+  // Roma to the core, Telegram 2953 (2026-12-28): the two co-founders and the details of the company.
+  'widget-static-about': (lang) => <About lang={lang} />,
   // Policy pages — the Google Analytics section, only while it is on (node step 449-2).
   'widget-static-policy-analytics': (lang) => <PolicyAnalytics lang={lang} />,
   // Главная эталонного стартового шаблона — одна надпись по центру (узел, шаг 542).

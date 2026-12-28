@@ -510,6 +510,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-about/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-architecture/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-building/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/board-film.tsx",
@@ -1933,6 +1934,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/index.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/server-table-tools.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-about/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-architecture/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-building/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/first-screen.tsx",

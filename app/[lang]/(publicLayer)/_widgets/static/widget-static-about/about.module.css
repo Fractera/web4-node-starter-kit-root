@@ -1,0 +1,24 @@
+/* «About»: the two co-founders side by side and the details of the company under them; the bands and the type are the home's own. */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(2.25rem, 3.6vw, 3.25rem); }
+.person { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 1.6rem 1.75rem; padding: clamp(1.5rem, 2.4vw, 2.25rem); border-radius: 28px; background: rgb(9 11 40 / 0.62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+.person img { width: 9.5rem; height: 9.5rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #ffd9a4; }
+.person .name { margin: 0; font-family: inherit; font-size: clamp(1.45rem, 2.1vw, 1.8rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+.role { margin: 0.4rem 0 0; font-size: 1.0938rem; font-weight: 640; line-height: 1.35; color: #ffd9a4; }
+.place { display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0 0; font-size: 1.0313rem; line-height: 1.35; color: #dcd8f3; }
+.place svg { flex: none; width: 1.65rem; height: 1.1rem; border-radius: 3px; }
+.about { grid-column: 1 / -1; display: grid; gap: 0.75rem; margin: 0; padding: 1.4rem 0 0; border-top: 1px solid rgb(255 255 255 / 0.14); list-style: none; }
+.about li { max-width: min(44rem, var(--app-w)); font-size: 1.0938rem; line-height: 1.5; color: #fff; text-wrap: pretty; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 32px); margin: 1.5rem 0 0; }
+.details > div { padding: 1.15rem 0; border-top: 1px solid rgb(255 255 255 / 0.14); }
+.details dt { font-size: 1rem; line-height: 1.4; color: #cfcaf0; }
+.details dd { margin: 0.2rem 0 0; font-size: 1.1563rem; font-weight: 600; line-height: 1.45; color: #fff; text-wrap: pretty; }
+.details a { color: #ffd9a4; text-decoration: underline; text-decoration-color: rgb(255 217 164 / 0.45); text-underline-offset: 4px; }
+.details a:hover { text-decoration-color: currentColor; }
+.details a:focus-visible { outline: 3px solid #ffd9a4; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 60rem) { .people { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 44rem) {
+  .person { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .place { justify-content: center; }
+  .about { width: 100%; text-align: left; }
+  .details { grid-template-columns: minmax(0, 1fr); }
+}

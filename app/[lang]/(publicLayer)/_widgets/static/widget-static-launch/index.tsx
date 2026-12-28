@@ -93,7 +93,7 @@ function Compare({ lang, w }: { lang: string; w: LaunchWords }) {
         <p data-block="lc083" className={home.goldLine}>{w.compare.gold}</p>
         <div data-block="lc084" className={cn(s.striped, h.slim)} role="table" aria-label={w.compare.title}>
           <div data-block="lc085" role="row" className={s.compareTop}>{w.compare.head.map((x) => <span data-block="lc086" role="columnheader" key={x}>{x}</span>)}</div>
-          {w.compare.rows.map((r, n) => <div data-block="lc087" role="row" key={r[0]}>{r.map((c, i) => <span data-block="lc088" role={i ? "cell" : "rowheader"} data-name={w.compare.head[i]} key={w.compare.head[i]}>{i ? c : <Link data-block="lh051" href={wayHref(lang, WAYS[n].id)}>{c}</Link>}</span>)}</div>)}
+          {w.compare.rows.map((r, n) => <div data-block="lc087" role="row" key={r[0]} className={cn(WAYS[n].id === "hq" && h.pickRow)}>{r.map((c, i) => <span data-block="lc088" role={i ? "cell" : "rowheader"} data-name={w.compare.head[i]} key={w.compare.head[i]}>{i ? c : <Link data-block="lh051" href={wayHref(lang, WAYS[n].id)}>{c}</Link>}</span>)}</div>)}
         </div>
         <span data-block="lh052" id="person" className={h.anchor} />
         <PlainLink href={wayHref(lang, "person")} label={w.hub.addPerson} />

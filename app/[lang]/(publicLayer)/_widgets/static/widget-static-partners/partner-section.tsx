@@ -18,7 +18,7 @@ export function PartnerSection({ lang, of }: { lang: string; of?: "hq" | "togeth
       <div data-block="pn081" className={cn(home.inner, s.sheet)}>
         <div data-block="pn082">
           <p data-block="pn083" className={s.kick}><Handshake aria-hidden />{w.kicker}</p>
-          <H2 data-block="pn084" className={cn("font-sans", s.sheetTitle)}>{of === "hq" ? w.hqTitle : w.title}</H2>
+          <H2 data-block="pn084" className={cn("font-sans", s.sheetTitle)}>{of === "together" || of === "team" ? w.bigTitle : w.title}</H2>
           <P data-block="pn085" className={s.sheetText}>{of ? w[of] : w.text}</P>
         </div>
         <Link data-block="pn086" href={partnersHref(lang)} className={cn(buttonVariants({ variant: "bare", size: "bare" }), home.btn, home.btnP)}>{w.link}<ArrowRight aria-hidden /></Link>

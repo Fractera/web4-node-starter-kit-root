@@ -1,13 +1,20 @@
 {
  "brand": "Programme partenaire",
  "h1": "Lancer des agents IA en tant que partenaire : comment gagner de l’argent",
- "gold": "Vous avez l’audience, nous avons l’agent. La moitié du paiement vous revient",
- "lead": "Un programme pour les blogueurs, les auteurs de chaînes et tous ceux qui s’adressent à leur propre audience. Vous montrez comment un agent IA vit dans Telegram et vous donnez un lien. La personne paie une installation ou une heure de conception, et la moitié de la somme vous revient. Pour chaque personne qui prend un QG personnel, vous touchez 10 $, une seule fois.",
+ "gold": "Vous avez l’audience, nous avons l’agent. 10 $ pour chaque client",
+ "lead": "Un programme pour les blogueurs, les auteurs de chaînes et tous ceux qui s’adressent à leur propre audience. Vous montrez comment un agent IA vit dans Telegram et vous donnez un lien. Une personne prend le QG personnel à 19 $ par mois, et vous touchez 10 $, plus de la moitié de son premier paiement.",
  "ask": "Devenir partenaire",
  "how": "Comment ça marche",
  "rates": {
   "title": "Ce que vous touchez",
   "rows": [
+   [
+    "10 $",
+    "Pour chaque QG personnel",
+    "Le client paie 19 $ pour le premier mois et écrit aussitôt à son agent. 10 $ sont à vous, une fois pour chaque client.",
+    "Voir le QG personnel",
+    "hq"
+   ],
    [
     "75 $",
     "Sur chaque installation",
@@ -21,19 +28,12 @@
     "L’équipe paie 150 $ pour une heure pendant laquelle nous concevons ensemble le déploiement.",
     "Voir Enterprise",
     "team"
-   ],
-   [
-    "10 $",
-    "Pour chaque QG personnel, une fois",
-    "Une personne prend le QG personnel à 19 $ par mois. Vous êtes rémunéré pour son premier paiement.",
-    "Voir le QG personnel",
-    "hq"
    ]
   ]
  },
  "steps": {
   "title": "Comment ça marche",
-  "gold": "D’un message dans le chat à vos premiers 75 $",
+  "gold": "Du message dans le chat aux premiers 10 $",
   "items": [
    [
     "Écrivez-nous dans le chat",
@@ -41,19 +41,19 @@
    ],
    [
     "Recevez votre lien",
-    "Nous convenons des conditions et vous envoyons le lien dans le chat. Il mène directement au QG personnel, à « Installer ensemble » ou à Enterprise."
+    "Nous convenons des conditions et vous envoyons le lien dans le chat. Il mène directement à la page du QG personnel."
    ],
    [
     "Faites votre présentation",
-    "Une vidéo, une publication ou un direct. Rien ne vaut un exemple en situation : vous écrivez à votre agent dans Telegram et il exécute la tâche."
+    "Une vidéo, un post ou un direct. Un exemple réel marche le mieux : vous écrivez à votre agent dans Telegram, et il fait la tâche. Vos spectateurs peuvent le refaire le jour même."
    ],
    [
     "Le visiteur voit qu’il vient de votre part",
     "Quand on suit votre lien, l’en-tête et le pied de page du site deviennent violets, et votre nom apparaît sous le menu."
    ],
    [
-    "La séance a eu lieu, les 75 $ sont à vous",
-    "Nous payons après la séance avec le client. Nous conviendrons du mode de versement au moment de nous accorder sur votre lien. Pour un QG personnel, nous versons 10 $ une fois, après le premier paiement du client."
+    "Le client a payé, les 10 $ sont à vous",
+    "Nous payons après le premier paiement du client. Nous conviendrons du mode de versement au moment de nous accorder sur votre lien."
    ]
   ]
  },
@@ -68,23 +68,18 @@
   "rows": [
    [
     "10 QG personnels",
-    "190 $ le premier mois",
-    "100 $"
+    "190 $ le premier mois",
+    "100 $"
    ],
    [
-    "4 installations",
-    "600 $",
-    "300 $"
+    "50 QG personnels",
+    "950 $ le premier mois",
+    "500 $"
    ],
    [
-    "10 installations",
-    "1 500 $",
-    "750 $"
-   ],
-   [
-    "10 installations et 6 heures Enterprise",
-    "2 400 $",
-    "1 200 $"
+    "100 QG personnels",
+    "1 900 $ le premier mois",
+    "1 000 $"
    ]
   ]
  },
@@ -111,11 +106,11 @@
   "items": [
    [
     "Quand vais-je recevoir l’argent ?",
-    "Après la séance avec le client. Si la séance n’a pas eu lieu et que nous avons remboursé le client, il n’y a pas de rémunération. Pour un QG personnel, une fois, après le premier paiement du client."
+    "Après le premier paiement du client. Pour une installation et une heure Enterprise, après la séance avec le client. Si nous avons remboursé le client, il n’y a pas de rémunération."
    ],
    [
-    "Les 10 $ de préparation Enterprise sont-ils partagés ?",
-    "Non. Ils servent à analyser le besoin et à préparer une présentation pour le client. La moitié se calcule sur les 150 $ de l’heure."
+    "Dois-je payer quelque chose, et suis-je payé chaque mois ?",
+    "La participation est gratuite. Vous touchez 10 $ une fois pour chaque client, quel que soit le nombre de mois où il utilise son QG."
    ],
    [
     "Faut-il préciser qu’il s’agit d’un lien partenaire ?",
@@ -137,19 +132,19 @@
   "list": [
    "qui compose votre audience et combien de personnes elle compte",
    "où vous échangez avec elle",
-   "ce que vous voulez montrer : le QG personnel, l’installation ou Enterprise"
+   "ce que vous voulez montrer : le QG personnel ou le travail pour les entreprises"
   ],
   "listTitle": "Indiquez dans votre message :",
   "go": "Ouvrir le chat"
  },
  "short": {
   "kicker": "Partenaires",
-  "title": "Amenez des clients, touchez 75 $",
-  "text": "Vous avez une chaîne, un blog ou une communauté ? Partagez votre lien. Nous vous reversons 50 % du paiement : 75 $ par installation et 75 $ par heure Enterprise. Chaque QG personnel vous rapporte 10 $ de plus, une fois.",
-  "hqTitle": "Amenez des clients, touchez 10 $",
+  "title": "Amenez des clients, touchez 10 $",
+  "text": "Vous avez une chaîne, un blog ou une communauté ? Partagez votre lien. Pour chaque personne qui prend le QG personnel à 19 $, vous touchez 10 $.",
   "hq": "Parlez du QG personnel à votre audience. Pour chaque personne qui le prend, vous touchez 10 $, une seule fois.",
   "together": "Parlez de cette installation à votre audience. La personne paie 150 $, dont 75 $ pour vous.",
   "team": "Une entreprise ou une équipe en a besoin ? Sur chaque heure de conception à 150 $, vous touchez 75 $.",
-  "link": "Conditions partenaires"
+  "link": "Conditions partenaires",
+  "bigTitle": "Amenez des clients, touchez 75 $"
  }
 }

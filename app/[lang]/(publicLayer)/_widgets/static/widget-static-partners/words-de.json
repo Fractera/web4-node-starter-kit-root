@@ -1,13 +1,20 @@
 {
  "brand": "Partnerprogramm",
  "h1": "KI-Agenten starten als Partner: So kannst du Geld verdienen",
- "gold": "Du hast das Publikum, wir haben den Agenten. Die Hälfte der Zahlung gehört dir",
- "lead": "Ein Programm für Blogger, Kanalbetreiber und alle, die mit einem eigenen Publikum arbeiten. Du zeigst den Leuten, wie ein KI-Agent in Telegram lebt, und gibst ihnen einen Link. Bezahlt jemand eine Installation oder eine Planungsstunde, bekommst du die Hälfte des Betrags. Für jeden, der eine Persönliche Zentrale nimmt, bekommst du einmalig 10 $.",
+ "gold": "Du hast das Publikum, wir haben den Agenten. 10 $ für jeden Kunden",
+ "lead": "Ein Programm für Blogger, Kanalbetreiber und alle, die mit einem eigenen Publikum arbeiten. Du zeigst den Leuten, wie ein KI-Agent in Telegram lebt, und gibst ihnen einen Link. Jemand nimmt die Persönliche Zentrale für 19 $ im Monat, und du bekommst 10 $, mehr als die Hälfte seiner ersten Zahlung.",
  "ask": "Partner werden",
  "how": "So funktioniert es",
  "rates": {
   "title": "Das bekommst du",
   "rows": [
+   [
+    "10 $",
+    "Für jede Persönliche Zentrale",
+    "Der Kunde zahlt 19 $ für den ersten Monat und schreibt sofort seinem Agenten. 10 $ davon gehören dir, einmal für jeden Kunden.",
+    "Persönliche Zentrale ansehen",
+    "hq"
+   ],
    [
     "75 $",
     "Für jede Installation",
@@ -21,19 +28,12 @@
     "Ein Team zahlt 150 $ für eine Stunde, in der wir gemeinsam die Einführung planen.",
     "Enterprise ansehen",
     "team"
-   ],
-   [
-    "10 $",
-    "Für jede Persönliche Zentrale, einmalig",
-    "Jemand nimmt die Persönliche Zentrale für 19 $ im Monat. Du wirst für die erste Zahlung vergütet.",
-    "Persönliche Zentrale ansehen",
-    "hq"
    ]
   ]
  },
  "steps": {
   "title": "So funktioniert es",
-  "gold": "Von der Nachricht im Chat zu den ersten 75 $",
+  "gold": "Von der Nachricht im Chat bis zu den ersten 10 $",
   "items": [
    [
     "Schreib uns im Chat",
@@ -41,19 +41,19 @@
    ],
    [
     "Hol dir deinen Link",
-    "Wir stimmen die Bedingungen ab und schicken dir den Link im Chat. Er führt direkt zur Persönlichen Zentrale, zu „Gemeinsam installieren“ oder zu Enterprise."
+    "Wir stimmen die Bedingungen ab und schicken dir den Link im Chat. Er führt direkt zur Seite der Persönlichen Zentrale."
    ],
    [
     "Stell den Agenten vor",
-    "Mit einem Video, einem Beitrag oder einem Livestream. Am besten wirkt ein Beispiel in Aktion: Du schreibst deinem Agenten in Telegram, und er erledigt die Aufgabe."
+    "Ein Video, ein Post oder ein Livestream. Am besten wirkt ein echtes Beispiel: Du schreibst deinem Agenten in Telegram, und er erledigt die Aufgabe. Deine Zuschauer können das noch am selben Tag nachmachen."
    ],
    [
     "Der Besucher sieht, dass er von dir kommt",
     "Über deinen Link werden Kopf- und Fußzeile der Website violett, und unter dem Menü erscheint dein Name."
    ],
    [
-    "Termin vorbei, 75 $ für dich",
-    "Wir zahlen nach dem Termin mit dem Kunden. Den Auszahlungsweg vereinbaren wir, wenn wir deinen Link abstimmen. Für eine Persönliche Zentrale zahlen wir einmalig 10 $, nach der ersten Zahlung des Kunden."
+    "Der Kunde hat bezahlt, 10 $ für dich",
+    "Wir zahlen nach der ersten Zahlung des Kunden. Den Auszahlungsweg vereinbaren wir, wenn wir deinen Link abstimmen."
    ]
   ]
  },
@@ -68,23 +68,18 @@
   "rows": [
    [
     "10 Persönliche Zentralen",
-    "190 $ im ersten Monat",
-    "100 $"
+    "190 $ im ersten Monat",
+    "100 $"
    ],
    [
-    "4 Installationen",
-    "600 $",
-    "300 $"
+    "50 Persönliche Zentralen",
+    "950 $ im ersten Monat",
+    "500 $"
    ],
    [
-    "10 Installationen",
-    "1.500 $",
-    "750 $"
-   ],
-   [
-    "10 Installationen und 6 Enterprise-Stunden",
-    "2.400 $",
-    "1.200 $"
+    "100 Persönliche Zentralen",
+    "1.900 $ im ersten Monat",
+    "1.000 $"
    ]
   ]
  },
@@ -111,11 +106,11 @@
   "items": [
    [
     "Wann bekomme ich das Geld?",
-    "Nach dem Termin mit dem Kunden. Hat der Termin nicht stattgefunden und wir haben dem Kunden die Zahlung erstattet, gibt es keine Vergütung. Für eine Persönliche Zentrale einmalig, nach der ersten Zahlung des Kunden."
+    "Nach der ersten Zahlung des Kunden. Für eine Installation und eine Enterprise-Stunde nach dem Termin mit dem Kunden. Haben wir dem Kunden die Zahlung erstattet, gibt es keine Vergütung."
    ],
    [
-    "Werden die 10 $ für die Enterprise-Vorbereitung geteilt?",
-    "Nein. Sie fließen in die Analyse der Aufgabe und in die Präsentation für den Kunden. Die Hälfte wird von den 150 $ pro Stunde berechnet."
+    "Zahle ich etwas, und werde ich jeden Monat vergütet?",
+    "Die Teilnahme ist kostenlos. Du bekommst 10 $ einmal für jeden Kunden, egal wie viele Monate er seine Zentrale nutzt."
    ],
    [
     "Muss ich sagen, dass es ein Partnerlink ist?",
@@ -137,19 +132,19 @@
   "list": [
    "wer dein Publikum ist und wie viele Menschen dazugehören",
    "wo du dich mit ihm austauschst",
-   "was du zeigen möchtest: die Persönliche Zentrale, die Installation oder Enterprise"
+   "was du zeigen möchtest: die Persönliche Zentrale oder Arbeit für Firmen"
   ],
   "listTitle": "Schreib in deine Nachricht:",
   "go": "Chat öffnen"
  },
  "short": {
   "kicker": "Für Partner",
-  "title": "Bring Kunden und erhalte 75 $",
-  "text": "Du hast einen Kanal, Blog oder eine Community? Gib den Leuten deinen Link. Du bekommst 50 % der Zahlung: 75 $ pro Installation und 75 $ pro Enterprise-Stunde. Für jede Persönliche Zentrale kommen einmalig 10 $ dazu.",
-  "hqTitle": "Bring Kunden und erhalte 10 $",
+  "title": "Bring Kunden und erhalte 10 $",
+  "text": "Du hast einen Kanal, Blog oder eine Community? Gib den Leuten deinen Link. Für jeden, der die Persönliche Zentrale für 19 $ nimmt, bekommst du 10 $.",
   "hq": "Erzähl deinem Publikum von der Persönlichen Zentrale. Für jeden, der sie nimmt, bekommst du einmalig 10 $.",
   "together": "Erzähl deinem Publikum von dieser Installation. Der Kunde zahlt 150 $, davon bekommst du 75 $.",
   "team": "Kennst du eine Firma oder ein Team, das so etwas braucht? Für jede Planungsstunde zu 150 $ bekommst du 75 $.",
-  "link": "Partnerbedingungen"
+  "link": "Partnerbedingungen",
+  "bigTitle": "Bring Kunden und erhalte 75 $"
  }
 }

@@ -32,12 +32,14 @@
    and the glow around it breathes; a phone and a person who asked for less motion get the same frame at rest */
 .pick { isolation: isolate; margin-block: 0.6rem 0.9rem; background: rgb(184 243 90 / 0.07); }
 .pick + .entry { box-shadow: none; }
-.pick::before, .pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-.pick::before { padding: 2px; background: linear-gradient(90deg, #8fdc3c 0%, #8fdc3c 34%, #f2ffd6 50%, #8fdc3c 66%, #8fdc3c 100%) 50% 0 / 300% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.pick::after { z-index: -1; box-shadow: 0 0 14px rgb(174 240 80 / 0.5), 0 0 44px rgb(150 226 60 / 0.34); opacity: 0.75; }
+/* its row in the comparison wears the same frame (Roma, 2867) */
+.slim > .pickRow.pickRow.pickRow { position: relative; z-index: 1; isolation: isolate; border-radius: 14px; background: #24405a; }
+.pick::before, .pick::after, .pickRow::before, .pickRow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.pick::before, .pickRow::before { padding: 2px; background: linear-gradient(90deg, #8fdc3c 0%, #8fdc3c 34%, #f2ffd6 50%, #8fdc3c 66%, #8fdc3c 100%) 50% 0 / 300% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pick::after, .pickRow::after { z-index: -1; box-shadow: 0 0 14px rgb(174 240 80 / 0.5), 0 0 44px rgb(150 226 60 / 0.34); opacity: 0.75; }
 @media (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
-  .pick::before { animation: pick-run 3.2s linear infinite; }
-  .pick::after { animation: pick-breathe 3.2s ease-in-out infinite; }
+  .pick::before, .pickRow::before { animation: pick-run 3.2s linear infinite; }
+  .pick::after, .pickRow::after { animation: pick-breathe 3.2s ease-in-out infinite; }
 }
 @keyframes pick-run { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes pick-breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }

@@ -1,13 +1,20 @@
 {
  "brand": "Ortaklık programı",
  "h1": "Ortaklık programıyla yapay zekâ ajanı kurmak: nasıl kazanılır",
- "gold": "Sizde kitle var, bizde ajan. Ödemenin yarısı sizin",
- "lead": "Blog yazarları, kanal sahipleri ve kendi kitlesiyle çalışan herkes için bir program. İnsanlara bir yapay zekâ ajanının Telegram’da nasıl yaşadığını gösterir ve bir bağlantı verirsiniz. Kişi kurulum veya bir saatlik tasarım çalışması için ödeme yapar, tutarın yarısı size kalır. Kişisel Karargâh alan her kişi için bir kez $10 alırsınız.",
+ "gold": "Sizde kitle var, bizde ajan. Her müşteri için $10",
+ "lead": "Blog yazarları, kanal sahipleri ve kendi kitlesiyle çalışan herkes için bir program. İnsanlara bir yapay zekâ ajanının Telegram’da nasıl yaşadığını gösterir ve bir bağlantı verirsiniz. Biri ayda $19’a Kişisel Karargâh alır, siz de $10 alırsınız: ilk ödemesinin yarısından fazlası.",
  "ask": "Ortak olmak istiyorum",
  "how": "Nasıl işliyor",
  "rates": {
   "title": "Kazancınız",
   "rows": [
+   [
+    "$10",
+    "Her Kişisel Karargâh için",
+    "Müşteri ilk ay için $19 öder ve hemen ajanına yazmaya başlar. Bunun $10’ı sizindir, her müşteri için bir kez.",
+    "Kişisel Karargâh sayfasına bakın",
+    "hq"
+   ],
    [
     "$75",
     "Her kurulumdan",
@@ -21,19 +28,12 @@
     "Ekip, sisteme geçişi birlikte tasarladığımız bir saat için $150 öder.",
     "Enterprise sayfasına bakın",
     "team"
-   ],
-   [
-    "$10",
-    "Her Kişisel Karargâh için, bir kez",
-    "Kişi ayda $19’a Kişisel Karargâh alır. Size onun ilk ödemesi için pay verilir.",
-    "Kişisel Karargâh sayfasına bakın",
-    "hq"
    ]
   ]
  },
  "steps": {
   "title": "Nasıl işliyor",
-  "gold": "Sohbetteki mesajdan ilk $75’a",
+  "gold": "Sohbetteki mesajdan ilk $10’a",
   "items": [
    [
     "Sohbetten bize yazın",
@@ -41,19 +41,19 @@
    ],
    [
     "Bağlantınızı alın",
-    "Koşullarda anlaşır, bağlantıyı size sohbetten göndeririz. Bağlantı doğrudan Kişisel Karargâh, “Birlikte kuralım” veya Enterprise sayfasına götürür."
+    "Koşullarda anlaşır, bağlantıyı size sohbetten göndeririz. Bağlantı doğrudan Kişisel Karargâh sayfasına götürür."
    ],
    [
     "Tanıtımınızı yapın",
-    "Video, gönderi veya canlı yayın olabilir. En iyi sonucu canlı bir örnek verir: Telegram’da ajanınıza yazarsınız, o da görevi yerine getirir."
+    "Bir video, gönderi veya canlı yayın. En iyisi gerçek bir örnektir: Telegram’da ajanınıza yazarsınız, o da işi yapar. İzleyenler aynı gün bunu tekrarlayabilir."
    ],
    [
     "Ziyaretçi sizden geldiğini görür",
     "Bağlantınızla gelindiğinde sitenin üst ve alt bölümü mora döner, menünün altında da adınız görünür."
    ],
    [
-    "Görüşme yapıldı, $75 sizin",
-    "Ödemeyi müşteriyle görüşmeden sonra yaparız. Ödeme yöntemini bağlantıyı kararlaştırırken belirleriz. Kişisel Karargâh için bir kez $10 öderiz, müşterinin ilk ödemesinden sonra."
+    "Müşteri ödedi, $10 sizin",
+    "Ödemeyi müşterinin ilk ödemesinden sonra yaparız. Ödeme yöntemini bağlantıyı kararlaştırırken belirleriz."
    ]
   ]
  },
@@ -68,23 +68,18 @@
   "rows": [
    [
     "10 Kişisel Karargâh",
-    "ilk ay için $190",
+    "ilk ay için $190",
     "$100"
    ],
    [
-    "4 kurulum",
-    "$600",
-    "$300"
+    "50 Kişisel Karargâh",
+    "ilk ay için $950",
+    "$500"
    ],
    [
-    "10 kurulum",
-    "$1.500",
-    "$750"
-   ],
-   [
-    "10 kurulum ve 6 Enterprise saati",
-    "$2.400",
-    "$1.200"
+    "100 Kişisel Karargâh",
+    "ilk ay için $1.900",
+    "$1.000"
    ]
   ]
  },
@@ -111,11 +106,11 @@
   "items": [
    [
     "Paramı ne zaman alacağım?",
-    "Müşteriyle görüşmeden sonra. Görüşme gerçekleşmediyse ve müşteriye ödemesini iade ettiysek pay ödenmez. Kişisel Karargâh için bir kez, müşterinin ilk ödemesinden sonra."
+    "Müşterinin ilk ödemesinden sonra. Kurulum ve Enterprise saati için müşteriyle görüşmeden sonra. Müşteriye ödemesini iade ettiysek pay ödenmez."
    ],
    [
-    "Enterprise hazırlığı için alınan $10 paylaşılıyor mu?",
-    "Hayır. Bu para, görevin incelenmesine ve müşteri için hazırlanan sunuma gider. Yarı pay, saati $150 olan ücret üzerinden hesaplanır."
+    "Bir şey ödüyor muyum, her ay pay alıyor muyum?",
+    "Katılmak ücretsizdir. Müşteri Karargâhını kaç ay kullanırsa kullansın, her müşteri için bir kez $10 alırsınız."
    ],
    [
     "Bunun bir ortaklık bağlantısı olduğunu söylemek gerekiyor mu?",
@@ -137,19 +132,19 @@
   "list": [
    "kitleniz kimlerden oluşuyor ve kaç kişi",
    "onlarla nerede iletişim kuruyorsunuz",
-   "ne göstermek istiyorsunuz: Kişisel Karargâh’ı mı, kurulumu mu, Enterprise’ı mı"
+   "ne göstermek istiyorsunuz: Kişisel Karargâh’ı mı, şirketler için çalışmayı mı"
   ],
   "listTitle": "Mesajınızda şunları yazın:",
   "go": "Sohbeti aç"
  },
  "short": {
   "kicker": "Ortaklara",
-  "title": "Müşteri getirin, $75 kazanın",
-  "text": "Kanalınız, blogunuz veya topluluğunuz mu var? İnsanlara bağlantınızı verin. Ödemenin %50’si sizin: her kurulumdan $75, her Enterprise saatinden $75. Her Kişisel Karargâh size bir kez $10 daha kazandırır.",
-  "hqTitle": "Müşteri getirin, $10 kazanın",
+  "title": "Müşteri getirin, $10 kazanın",
+  "text": "Kanalınız, blogunuz veya topluluğunuz mu var? İnsanlara bağlantınızı verin. $19’a Kişisel Karargâh alan her kişi için $10 alırsınız.",
   "hq": "Kişisel Karargâh’ı kitlenize anlatın. Onu alan her kişi için bir kez $10 alırsınız.",
   "together": "Bu kurulumu kitlenize anlatın. Kişi $150 öder, bunun $75’ı sizin olur.",
   "team": "Buna ihtiyacı olan bir şirket veya ekip tanıyor musunuz? $150’lık her tasarım saatinden $75 alırsınız.",
-  "link": "Ortaklık koşulları"
+  "link": "Ortaklık koşulları",
+  "bigTitle": "Müşteri getirin, $75 kazanın"
  }
 }

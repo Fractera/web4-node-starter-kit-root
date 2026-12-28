@@ -1,13 +1,20 @@
 {
  "brand": "Programma di affiliazione",
  "h1": "Lanciare agenti IA con l’affiliazione: come guadagnare",
- "gold": "Tu hai il pubblico, noi abbiamo l’agente. Metà del pagamento è tua",
- "lead": "Un programma per blogger, autori di canali e tutti quelli che lavorano con un proprio pubblico. Mostri alle persone come un agente IA vive in Telegram e dai loro un link. Quando qualcuno paga l’installazione o un’ora di progettazione, metà della somma va a te. Per ogni persona che prende un Quartier generale ricevi 10 $, una sola volta.",
+ "gold": "Tu hai il pubblico, noi abbiamo l’agente. 10 $ per ogni cliente",
+ "lead": "Un programma per blogger, autori di canali e tutti quelli che lavorano con un proprio pubblico. Mostri alle persone come un agente IA vive in Telegram e dai loro un link. Una persona prende il Quartier generale a 19 $ al mese e tu ricevi 10 $, più della metà del suo primo pagamento.",
  "ask": "Voglio diventare partner",
  "how": "Come funziona",
  "rates": {
   "title": "Quanto ricevi",
   "rows": [
+   [
+    "10 $",
+    "Per ogni Quartier generale",
+    "Il cliente paga 19 $ per il primo mese e scrive subito al suo agente. 10 $ sono tuoi, una volta per ogni cliente.",
+    "Vedi Quartier generale",
+    "hq"
+   ],
    [
     "75 $",
     "Per ogni installazione",
@@ -21,19 +28,12 @@
     "Il team paga 150 $ per un’ora in cui progettiamo insieme l’adozione.",
     "Vedi Enterprise",
     "team"
-   ],
-   [
-    "10 $",
-    "Per ogni Quartier generale, una volta",
-    "Una persona prende il Quartier generale a 19 $ al mese. Vieni pagato per il suo primo pagamento.",
-    "Vedi Quartier generale",
-    "hq"
    ]
   ]
  },
  "steps": {
   "title": "Come funziona",
-  "gold": "Da un messaggio in chat ai primi 75 $",
+  "gold": "Dal messaggio in chat ai primi 10 $",
   "items": [
    [
     "Scrivici in chat",
@@ -41,19 +41,19 @@
    ],
    [
     "Ricevi il tuo link",
-    "Concordiamo le condizioni e ti mandiamo il link in chat. Porta direttamente al Quartier generale, a «Installiamo insieme» o a Enterprise."
+    "Concordiamo le condizioni e ti mandiamo il link in chat. Porta direttamente alla pagina del Quartier generale."
    ],
    [
     "Fai la tua presentazione",
-    "Un video, un post o una diretta. Funziona meglio di tutto un esempio dal vivo: scrivi al tuo agente in Telegram e lui esegue il compito."
+    "Un video, un post o una diretta. Funziona meglio un esempio dal vivo: scrivi al tuo agente in Telegram e lui svolge il compito. Chi guarda può rifarlo il giorno stesso."
    ],
    [
     "Chi arriva vede che lo mandi tu",
     "Seguendo il tuo link, l’intestazione e il piè di pagina del sito diventano viola e sotto il menu compare il tuo nome."
    ],
    [
-    "Incontro fatto, 75 $ sono tuoi",
-    "Paghiamo dopo l’incontro con il cliente. Il metodo di pagamento lo stabiliamo quando concordiamo il link. Per un Quartier generale paghiamo 10 $ una volta, dopo il primo pagamento del cliente."
+    "Il cliente ha pagato, 10 $ sono tuoi",
+    "Paghiamo dopo il primo pagamento del cliente. Il metodo di pagamento lo stabiliamo quando concordiamo il link."
    ]
   ]
  },
@@ -68,23 +68,18 @@
   "rows": [
    [
     "10 Quartier generali",
-    "190 $ nel primo mese",
-    "100 $"
+    "190 $ nel primo mese",
+    "100 $"
    ],
    [
-    "4 installazioni",
-    "600 $",
-    "300 $"
+    "50 Quartier generali",
+    "950 $ nel primo mese",
+    "500 $"
    ],
    [
-    "10 installazioni",
-    "1.500 $",
-    "750 $"
-   ],
-   [
-    "10 installazioni e 6 ore Enterprise",
-    "2.400 $",
-    "1.200 $"
+    "100 Quartier generali",
+    "1.900 $ nel primo mese",
+    "1.000 $"
    ]
   ]
  },
@@ -111,11 +106,11 @@
   "items": [
    [
     "Quando riceverò i soldi?",
-    "Dopo l’incontro con il cliente. Se l’incontro non c’è stato e abbiamo rimborsato il cliente, non c’è alcun compenso. Per un Quartier generale, una volta, dopo il primo pagamento del cliente."
+    "Dopo il primo pagamento del cliente. Per un’installazione e un’ora Enterprise, dopo l’incontro con il cliente. Se abbiamo rimborsato il cliente, non c’è alcun compenso."
    ],
    [
-    "Si dividono anche i 10 $ per la preparazione Enterprise?",
-    "No. Servono per analizzare il compito e preparare la presentazione per il cliente. La metà si calcola sui 150 $ all’ora."
+    "Pago qualcosa, e vengo pagato ogni mese?",
+    "Partecipare è gratis. Ricevi 10 $ una volta per ogni cliente, per quanti mesi usi il suo Quartier generale."
    ],
    [
     "Devo dire che è un link di affiliazione?",
@@ -137,19 +132,19 @@
   "list": [
    "chi è il tuo pubblico e quante persone lo compongono",
    "dove comunichi con loro",
-   "che cosa vuoi mostrare: il Quartier generale, l’installazione o Enterprise"
+   "che cosa vuoi mostrare: il Quartier generale o il lavoro per le aziende"
   ],
   "listTitle": "Nel messaggio scrivi:",
   "go": "Apri la chat"
  },
  "short": {
   "kicker": "Per i partner",
-  "title": "Porta clienti e ricevi 75 $",
-  "text": "Hai un canale, un blog o una community? Dai alle persone il tuo link. Ti diamo il 50% del pagamento: 75 $ a installazione e 75 $ a ora Enterprise. Ogni Quartier generale ti porta altri 10 $, una volta.",
-  "hqTitle": "Porta clienti e ricevi 10 $",
+  "title": "Porta clienti e ricevi 10 $",
+  "text": "Hai un canale, un blog o una community? Dai alle persone il tuo link. Per ogni persona che prende il Quartier generale a 19 $ ricevi 10 $.",
   "hq": "Parla del Quartier generale al tuo pubblico. Per ogni persona che lo prende ricevi 10 $, una sola volta.",
   "together": "Parla di questa installazione al tuo pubblico. Il cliente paga 150 $, di cui 75 $ vanno a te.",
   "team": "Conosci un’azienda o un team a cui serve? Per ogni ora di progettazione da 150 $ ricevi 75 $.",
-  "link": "Condizioni per i partner"
+  "link": "Condizioni per i partner",
+  "bigTitle": "Porta clienti e ricevi 75 $"
  }
 }

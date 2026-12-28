@@ -1,13 +1,20 @@
 {
  "brand": "Programa de parceiros",
  "h1": "Lançar agentes de IA como parceiro: como ganhar dinheiro",
- "gold": "Você tem o público, nós temos o agente. Metade do pagamento é sua",
- "lead": "Um programa para bloggers, autores de canais e todos os que trabalham com um público próprio. Mostra às pessoas como um agente de IA vive no Telegram e dá-lhes um link. Quando alguém paga uma instalação ou uma hora de conceção, metade do valor fica para si. Por cada pessoa que aderir ao QG pessoal, recebe 10 $, uma única vez.",
+ "gold": "Você tem o público, nós temos o agente. 10 $ por cada cliente",
+ "lead": "Um programa para bloggers, autores de canais e todos os que trabalham com um público próprio. Mostra às pessoas como um agente de IA vive no Telegram e dá-lhes um link. Alguém adere ao QG pessoal por 19 $ por mês e recebe 10 $, mais de metade do primeiro pagamento dessa pessoa.",
  "ask": "Quero ser parceiro",
  "how": "Como funciona",
  "rates": {
   "title": "O que recebe",
   "rows": [
+   [
+    "10 $",
+    "Por cada QG pessoal",
+    "O cliente paga 19 $ pelo primeiro mês e começa logo a escrever ao seu agente. 10 $ são seus, uma vez por cada cliente.",
+    "Ver QG pessoal",
+    "hq"
+   ],
    [
     "75 $",
     "Por cada instalação",
@@ -21,19 +28,12 @@
     "A equipa paga 150 $ por uma hora em que concebemos em conjunto a implementação.",
     "Ver Enterprise",
     "team"
-   ],
-   [
-    "10 $",
-    "Por cada QG pessoal, uma vez",
-    "A pessoa adere ao QG pessoal por 19 $ por mês. Recebe pelo primeiro pagamento dela.",
-    "Ver QG pessoal",
-    "hq"
    ]
   ]
  },
  "steps": {
   "title": "Como funciona",
-  "gold": "Da mensagem no chat aos primeiros 75 $",
+  "gold": "Da mensagem no chat aos primeiros 10 $",
   "items": [
    [
     "Escreva-nos no chat",
@@ -41,19 +41,19 @@
    ],
    [
     "Receba o seu link",
-    "Acertamos as condições e enviamos-lhe o link no chat. Leva diretamente ao QG pessoal, a «Instalar juntos» ou a Enterprise."
+    "Acertamos as condições e enviamos-lhe o link no chat. Leva diretamente à página do QG pessoal."
    ],
    [
     "Faça a apresentação",
-    "Um vídeo, uma publicação ou um direto. O que melhor funciona é um exemplo ao vivo: escreve ao seu agente no Telegram e ele executa a tarefa."
+    "Um vídeo, um post ou um direto. O que funciona melhor é um exemplo real: escreve ao seu agente no Telegram e ele faz a tarefa. Quem vê pode repetir no mesmo dia."
    ],
    [
     "O visitante vê que vem da sua parte",
     "Com o seu link, o cabeçalho e o rodapé do site ficam roxos e o seu nome aparece por baixo do menu."
    ],
    [
-    "Feita a reunião, os 75 $ são seus",
-    "Pagamos depois da reunião com o cliente. A forma de pagamento fica combinada quando acertarmos o link. Por um QG pessoal pagamos 10 $ uma vez, depois do primeiro pagamento do cliente."
+    "O cliente pagou, os 10 $ são seus",
+    "Pagamos depois do primeiro pagamento do cliente. A forma de pagamento fica combinada quando acertarmos o link."
    ]
   ]
  },
@@ -68,23 +68,18 @@
   "rows": [
    [
     "10 QG pessoais",
-    "190 $ no primeiro mês",
-    "100 $"
+    "190 $ no primeiro mês",
+    "100 $"
    ],
    [
-    "4 instalações",
-    "600 $",
-    "300 $"
+    "50 QG pessoais",
+    "950 $ no primeiro mês",
+    "500 $"
    ],
    [
-    "10 instalações",
-    "1500 $",
-    "750 $"
-   ],
-   [
-    "10 instalações e 6 horas Enterprise",
-    "2400 $",
-    "1200 $"
+    "100 QG pessoais",
+    "1900 $ no primeiro mês",
+    "1000 $"
    ]
   ]
  },
@@ -111,11 +106,11 @@
   "items": [
    [
     "Quando recebo o dinheiro?",
-    "Depois da reunião com o cliente. Se a reunião não se realizou e devolvemos o pagamento ao cliente, não há recompensa. Por um QG pessoal, uma vez, depois do primeiro pagamento do cliente."
+    "Depois do primeiro pagamento do cliente. Por uma instalação e uma hora Enterprise, depois da reunião com o cliente. Se devolvemos o pagamento ao cliente, não há recompensa."
    ],
    [
-    "Os 10 $ da preparação Enterprise são divididos?",
-    "Não. Destinam-se à análise da tarefa e à apresentação para o cliente. A metade é calculada sobre os 150 $ por hora."
+    "Pago alguma coisa, e recebo todos os meses?",
+    "Participar é gratuito. Recebe 10 $ uma vez por cada cliente, sejam quantos forem os meses em que ele use o QG."
    ],
    [
     "Tenho de dizer que é um link de parceiro?",
@@ -137,19 +132,19 @@
   "list": [
    "quem é o seu público e quantas pessoas o compõem",
    "onde comunica com ele",
-   "o que quer mostrar: o QG pessoal, a instalação ou Enterprise"
+   "o que quer mostrar: o QG pessoal ou o trabalho para empresas"
   ],
   "listTitle": "Indique na mensagem:",
   "go": "Abrir o chat"
  },
  "short": {
   "kicker": "Para parceiros",
-  "title": "Traga clientes e receba 75 $",
-  "text": "Tem um canal, blogue ou comunidade? Dê às pessoas o seu link. Damos-lhe 50% do pagamento: 75 $ por instalação e 75 $ por hora Enterprise. Cada QG pessoal rende-lhe mais 10 $, uma vez.",
-  "hqTitle": "Traga clientes e receba 10 $",
+  "title": "Traga clientes e receba 10 $",
+  "text": "Tem um canal, blogue ou comunidade? Dê às pessoas o seu link. Por cada pessoa que aderir ao QG pessoal por 19 $, recebe 10 $.",
   "hq": "Fale do QG pessoal ao seu público. Por cada pessoa que aderir, recebe 10 $, uma única vez.",
   "together": "Fale desta instalação ao seu público. A pessoa paga 150 $ e 75 $ são para si.",
   "team": "Conhece uma empresa ou equipa que precise disto? Por cada hora de conceção a 150 $, recebe 75 $.",
-  "link": "Condições para parceiros"
+  "link": "Condições para parceiros",
+  "bigTitle": "Traga clientes e receba 75 $"
  }
 }

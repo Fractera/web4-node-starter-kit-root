@@ -270,7 +270,7 @@
         "Conecta um bot e o seu plano",
         "19 $ por mês",
         "O seu plano do Claude",
-        "Só starters do conjunto da Fractera, os dados ficam no nosso servidor"
+        "Até 3 novos starters por mês, os dados ficam no nosso servidor"
       ],
       [
         "Servidor pronto",
@@ -320,7 +320,7 @@
       ],
       [
         "Qual é a diferença entre o QG pessoal e “Tudo incluído”?",
-        "O QG pessoal custa 19 $ por mês: um conjunto de ferramentas pronto e o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
+        "O QG pessoal custa 19 $ por mês: os starters básicos, até três novos por mês e o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
       ],
       [
         "Posso começar no computador e lançar um servidor depois?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "QG pessoal: pague e escreva ao seu agente",
         "gold": "A forma mais rápida, sem instalar nada.",
-        "text": "O QG pessoal já está instalado no nosso servidor e espera por você. Depois do pagamento você conecta o seu bot do Telegram e o seu plano do Claude Code. A Fractera escolhe as ferramentas, e elas só aumentam.",
+        "text": "O QG pessoal já está instalado no nosso servidor e espera por você. Depois do pagamento você conecta o seu bot do Telegram e o seu plano do Claude Code. Os starters básicos já estão dentro, e todo mês você pode adicionar até três novos.",
         "example": "você não quer lidar com servidores nem domínios. Paga um mês, conecta o bot e já dá a ele a primeira tarefa.",
-        "price": "{hq} por mês"
+        "price": "{hq} por mês",
+        "line": "Starters básicos incluídos e a opção de adicionar novos, até 3 por mês"
       },
       "ready": {
         "h": "Servidor pronto: os ajustes são por nossa conta",
@@ -735,12 +736,12 @@
         "Trabalho com clientes, criação de vídeo, locução, busca na internet, navegador e e-mail."
       ],
       [
-        "O conjunto cresce",
-        "A Fractera acrescenta novas ferramentas, e todos que usam um QG pessoal as recebem."
+        "Novos starters",
+        "Você mesmo os adiciona, até três por mês. Um starter é um serviço pronto que se conecta ao seu QG."
       ],
       [
-        "O que não dá para fazer aqui",
-        "Adicionar starters próprios. Se precisar deles, escolha o seu servidor ou um servidor pronto."
+        "Se precisar de mais",
+        "Escolha o seu próprio servidor: lá você instala tantos starters quanto a potência dele permitir."
       ]
     ],
     "need": "Telegram e um plano do Claude Code. Ele não entra no preço: você o contrata com a Anthropic e paga diretamente a ela.",

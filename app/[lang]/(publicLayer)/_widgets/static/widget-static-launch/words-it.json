@@ -270,7 +270,7 @@
         "Colleghi un bot e il tuo piano",
         "19 $ al mese",
         "Il tuo piano Claude",
-        "Solo starter scelti da Fractera, i dati sono sul nostro server"
+        "Fino a 3 nuovi starter al mese, i dati sono sul nostro server"
       ],
       [
         "Server pronto",
@@ -320,7 +320,7 @@
       ],
       [
         "In che cosa il Quartier generale è diverso da «Tutto incluso»?",
-        "Il Quartier generale costa 19 $ al mese: una raccolta di strumenti pronta e il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
+        "Il Quartier generale costa 19 $ al mese: gli starter di base, fino a tre nuovi al mese e il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
       ],
       [
         "Posso cominciare dal computer e avviare un server dopo?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "Quartier generale: paghi e scrivi all’agente",
         "gold": "Il modo più veloce, senza installare nulla.",
-        "text": "Il Quartier generale è già installato sul nostro server e ti aspetta. Dopo il pagamento colleghi il tuo bot Telegram e il tuo piano Claude Code. Gli strumenti li sceglie Fractera, e aumentano.",
+        "text": "Il Quartier generale è già installato sul nostro server e ti aspetta. Dopo il pagamento colleghi il tuo bot Telegram e il tuo piano Claude Code. Gli starter di base sono già dentro, e ogni mese puoi aggiungerne fino a tre nuovi.",
         "example": "non hai voglia di occuparti di server e domini. Paghi un mese, colleghi il bot e gli dai subito il primo compito.",
-        "price": "{hq} al mese"
+        "price": "{hq} al mese",
+        "line": "Starter di base inclusi e la possibilità di aggiungerne di nuovi, fino a 3 al mese"
       },
       "ready": {
         "h": "Server pronto: le impostazioni le facciamo noi",
@@ -735,12 +736,12 @@
         "Lavoro con i clienti, video, voce, ricerca in rete, browser e posta."
       ],
       [
-        "La raccolta cresce",
-        "Fractera aggiunge nuovi strumenti, e li riceve chiunque usi un Quartier generale."
+        "Nuovi starter",
+        "Li aggiungi tu, fino a tre al mese. Uno starter è un servizio pronto che si collega al tuo Quartier generale."
       ],
       [
-        "Che cosa qui non si può fare",
-        "Aggiungere starter propri. Se ti servono, scegli il tuo server o un server pronto."
+        "Se te ne servono di più",
+        "Scegli il tuo server: lì installi tanti starter quanti ne consente la sua potenza."
       ]
     ],
     "need": "Telegram e un piano Claude Code. Non è compreso nel prezzo: lo prendi da Anthropic e lo paghi direttamente a loro.",

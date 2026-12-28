@@ -2,7 +2,7 @@
  "brand": "Programma di affiliazione",
  "h1": "Lanciare agenti IA con l’affiliazione: come guadagnare",
  "gold": "Tu hai il pubblico, noi abbiamo l’agente. Metà del pagamento è tua",
- "lead": "Un programma per blogger, autori di canali e tutti quelli che lavorano con un proprio pubblico. Mostri alle persone come un agente IA vive in Telegram e dai loro un link. Quando qualcuno paga l’installazione o un’ora di progettazione, metà della somma va a te.",
+ "lead": "Un programma per blogger, autori di canali e tutti quelli che lavorano con un proprio pubblico. Mostri alle persone come un agente IA vive in Telegram e dai loro un link. Quando qualcuno paga l’installazione o un’ora di progettazione, metà della somma va a te. Per ogni persona che prende un Quartier generale ricevi 10 $, una sola volta.",
  "ask": "Voglio diventare partner",
  "how": "Come funziona",
  "rates": {
@@ -21,6 +21,13 @@
     "Il team paga 150 $ per un’ora in cui progettiamo insieme l’adozione.",
     "Vedi Enterprise",
     "team"
+   ],
+   [
+    "10 $",
+    "Per ogni Quartier generale, una volta",
+    "Una persona prende il Quartier generale a 19 $ al mese. Vieni pagato per il suo primo pagamento.",
+    "Vedi Quartier generale",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Ricevi il tuo link",
-    "Concordiamo le condizioni e ti mandiamo il link in chat. Porta direttamente a «Installiamo insieme» o a Enterprise."
+    "Concordiamo le condizioni e ti mandiamo il link in chat. Porta direttamente al Quartier generale, a «Installiamo insieme» o a Enterprise."
    ],
    [
     "Fai la tua presentazione",
@@ -46,7 +53,7 @@
    ],
    [
     "Incontro fatto, 75 $ sono tuoi",
-    "Paghiamo dopo l’incontro con il cliente. Il metodo di pagamento lo stabiliamo quando concordiamo il link."
+    "Paghiamo dopo l’incontro con il cliente. Il metodo di pagamento lo stabiliamo quando concordiamo il link. Per un Quartier generale paghiamo 10 $ una volta, dopo il primo pagamento del cliente."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "Quanto hai ricevuto"
   ],
   "rows": [
+   [
+    "10 Quartier generali",
+    "190 $ nel primo mese",
+    "100 $"
+   ],
    [
     "4 installazioni",
     "600 $",
@@ -99,7 +111,7 @@
   "items": [
    [
     "Quando riceverò i soldi?",
-    "Dopo l’incontro con il cliente. Se l’incontro non c’è stato e abbiamo rimborsato il cliente, non c’è alcun compenso."
+    "Dopo l’incontro con il cliente. Se l’incontro non c’è stato e abbiamo rimborsato il cliente, non c’è alcun compenso. Per un Quartier generale, una volta, dopo il primo pagamento del cliente."
    ],
    [
     "Si dividono anche i 10 $ per la preparazione Enterprise?",
@@ -125,7 +137,7 @@
   "list": [
    "chi è il tuo pubblico e quante persone lo compongono",
    "dove comunichi con loro",
-   "che cosa vuoi mostrare: l’installazione o Enterprise"
+   "che cosa vuoi mostrare: il Quartier generale, l’installazione o Enterprise"
   ],
   "listTitle": "Nel messaggio scrivi:",
   "go": "Apri la chat"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "Per i partner",
   "title": "Porta clienti e ricevi 75 $",
-  "text": "Hai un canale, un blog o una community? Dai alle persone il tuo link. Ti diamo il 50% del pagamento: 75 $ a installazione e 75 $ a ora Enterprise.",
+  "text": "Hai un canale, un blog o una community? Dai alle persone il tuo link. Ti diamo il 50% del pagamento: 75 $ a installazione e 75 $ a ora Enterprise. Ogni Quartier generale ti porta altri 10 $, una volta.",
+  "hqTitle": "Porta clienti e ricevi 10 $",
+  "hq": "Parla del Quartier generale al tuo pubblico. Per ogni persona che lo prende ricevi 10 $, una sola volta.",
   "together": "Parla di questa installazione al tuo pubblico. Il cliente paga 150 $, di cui 75 $ vanno a te.",
   "team": "Conosci un’azienda o un team a cui serve? Per ogni ora di progettazione da 150 $ ricevi 75 $.",
   "link": "Condizioni per i partner"

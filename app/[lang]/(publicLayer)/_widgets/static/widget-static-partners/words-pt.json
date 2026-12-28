@@ -2,7 +2,7 @@
  "brand": "Programa de parceiros",
  "h1": "Lançar agentes de IA como parceiro: como ganhar dinheiro",
  "gold": "Você tem o público, nós temos o agente. Metade do pagamento é sua",
- "lead": "Um programa para bloggers, autores de canais e todos os que trabalham com um público próprio. Mostra às pessoas como um agente de IA vive no Telegram e dá-lhes um link. Quando alguém paga uma instalação ou uma hora de conceção, metade do valor fica para si.",
+ "lead": "Um programa para bloggers, autores de canais e todos os que trabalham com um público próprio. Mostra às pessoas como um agente de IA vive no Telegram e dá-lhes um link. Quando alguém paga uma instalação ou uma hora de conceção, metade do valor fica para si. Por cada pessoa que aderir ao QG pessoal, recebe 10 $, uma única vez.",
  "ask": "Quero ser parceiro",
  "how": "Como funciona",
  "rates": {
@@ -21,6 +21,13 @@
     "A equipa paga 150 $ por uma hora em que concebemos em conjunto a implementação.",
     "Ver Enterprise",
     "team"
+   ],
+   [
+    "10 $",
+    "Por cada QG pessoal, uma vez",
+    "A pessoa adere ao QG pessoal por 19 $ por mês. Recebe pelo primeiro pagamento dela.",
+    "Ver QG pessoal",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Receba o seu link",
-    "Acertamos as condições e enviamos-lhe o link no chat. Leva diretamente a «Instalar juntos» ou a Enterprise."
+    "Acertamos as condições e enviamos-lhe o link no chat. Leva diretamente ao QG pessoal, a «Instalar juntos» ou a Enterprise."
    ],
    [
     "Faça a apresentação",
@@ -46,7 +53,7 @@
    ],
    [
     "Feita a reunião, os 75 $ são seus",
-    "Pagamos depois da reunião com o cliente. A forma de pagamento fica combinada quando acertarmos o link."
+    "Pagamos depois da reunião com o cliente. A forma de pagamento fica combinada quando acertarmos o link. Por um QG pessoal pagamos 10 $ uma vez, depois do primeiro pagamento do cliente."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "Você recebeu"
   ],
   "rows": [
+   [
+    "10 QG pessoais",
+    "190 $ no primeiro mês",
+    "100 $"
+   ],
    [
     "4 instalações",
     "600 $",
@@ -99,7 +111,7 @@
   "items": [
    [
     "Quando recebo o dinheiro?",
-    "Depois da reunião com o cliente. Se a reunião não se realizou e devolvemos o pagamento ao cliente, não há recompensa."
+    "Depois da reunião com o cliente. Se a reunião não se realizou e devolvemos o pagamento ao cliente, não há recompensa. Por um QG pessoal, uma vez, depois do primeiro pagamento do cliente."
    ],
    [
     "Os 10 $ da preparação Enterprise são divididos?",
@@ -125,7 +137,7 @@
   "list": [
    "quem é o seu público e quantas pessoas o compõem",
    "onde comunica com ele",
-   "o que quer mostrar: a instalação ou Enterprise"
+   "o que quer mostrar: o QG pessoal, a instalação ou Enterprise"
   ],
   "listTitle": "Indique na mensagem:",
   "go": "Abrir o chat"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "Para parceiros",
   "title": "Traga clientes e receba 75 $",
-  "text": "Tem um canal, blogue ou comunidade? Dê às pessoas o seu link. Damos-lhe 50% do pagamento: 75 $ por instalação e 75 $ por hora Enterprise.",
+  "text": "Tem um canal, blogue ou comunidade? Dê às pessoas o seu link. Damos-lhe 50% do pagamento: 75 $ por instalação e 75 $ por hora Enterprise. Cada QG pessoal rende-lhe mais 10 $, uma vez.",
+  "hqTitle": "Traga clientes e receba 10 $",
+  "hq": "Fale do QG pessoal ao seu público. Por cada pessoa que aderir, recebe 10 $, uma única vez.",
   "together": "Fale desta instalação ao seu público. A pessoa paga 150 $ e 75 $ são para si.",
   "team": "Conhece uma empresa ou equipa que precise disto? Por cada hora de conceção a 150 $, recebe 75 $.",
   "link": "Condições para parceiros"

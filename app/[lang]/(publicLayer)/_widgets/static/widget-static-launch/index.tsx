@@ -21,7 +21,7 @@ import { PlainLink } from "../widget-static-next-pages/more-link"
 import { Chooser } from "./chooser.client"
 import { Shot } from "./steps"
 import { WAY_ICON } from "./way-icons"
-import { wayHref, WAYS, type Way } from "./ways"
+import { lineOf, wayHref, WAYS, type Way } from "./ways"
 import { launchWords, priced, type LaunchWords } from "./words"
 import s from "./launch.module.css"
 import h from "./hub.module.css"
@@ -44,11 +44,11 @@ function WayMap({ lang, w }: { lang: string; w: LaunchWords }) {
                 {WAYS.filter((x) => x.group === g).map((x) => {
                   const Icon = WAY_ICON[x.id], [title, who] = rowOf(w, x)
                   return (
-                    <li data-block="lh017" key={x.id} className={h.entry}>
+                    <li data-block="lh017" key={x.id} className={cn(h.entry, x.id === "hq" && h.pick)}>
                       <span data-block="lh018" aria-hidden className={screen.tile}><Icon /></span>
                       <span data-block="lh019" className={h.entryText}>
                         <a data-block="lh020" href={`#${x.id}`}>{title}</a>
-                        <span data-block="lh021">{who}</span>
+                        <span data-block="lh021">{lineOf(w, x) ?? who}</span>
                         <b data-block="lh022">{priced(w.hub.ways[x.id].price, lang)}</b>
                       </span>
                     </li>

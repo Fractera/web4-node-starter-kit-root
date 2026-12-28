@@ -2,7 +2,7 @@
  "brand": "Affiliate program",
  "h1": "Launching AI agents as an affiliate: how you can earn",
  "gold": "You have the audience, we have the agent. Half the payment is yours",
- "lead": "A program for bloggers, channel authors and everyone who works with an audience of their own. You show people how an AI agent lives in Telegram and give them a link. When someone pays for an installation or an hour of design work, half of the money goes to you.",
+ "lead": "A program for bloggers, channel authors and everyone who works with an audience of their own. You show people how an AI agent lives in Telegram and give them a link. When someone pays for an installation or an hour of design work, half of the money goes to you. For everyone who takes a Personal HQ you get $10, once.",
  "ask": "Become a partner",
  "how": "How it works",
  "rates": {
@@ -21,6 +21,13 @@
     "A team pays $150 for an hour in which we design the rollout together.",
     "See Enterprise",
     "team"
+   ],
+   [
+    "$10",
+    "For every Personal HQ, once",
+    "Someone takes a Personal HQ for $19 a month. You are paid for their first payment.",
+    "See Personal HQ",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Get your link",
-    "We’ll agree on the terms and send you a link in the chat. It leads straight to “Installing it together” or to Enterprise."
+    "We’ll agree on the terms and send you a link in the chat. It leads straight to Personal HQ, “Installing it together” or Enterprise."
    ],
    [
     "Give your presentation",
@@ -46,7 +53,7 @@
    ],
    [
     "The meeting is held, $75 is yours",
-    "We pay after the meeting with the client. We’ll settle the payout method when we agree on your link."
+    "We pay after the meeting with the client. We’ll settle the payout method when we agree on your link. For a Personal HQ we pay $10 once, after the client’s first payment."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "You got"
   ],
   "rows": [
+   [
+    "10 Personal HQs",
+    "$190 for the first month",
+    "$100"
+   ],
    [
     "4 installations",
     "$600",
@@ -99,7 +111,7 @@
   "items": [
    [
     "When will I get the money?",
-    "After the meeting with the client. If the meeting didn’t take place and we refunded the client, there is no reward."
+    "After the meeting with the client. If the meeting didn’t take place and we refunded the client, there is no reward. For a Personal HQ, once, after the client’s first payment."
    ],
    [
     "Is the $10 Enterprise preparation fee split?",
@@ -125,7 +137,7 @@
   "list": [
    "who your audience is and how many people are in it",
    "where you talk to them",
-   "what you want to show: the installation or Enterprise"
+   "what you want to show: Personal HQ, the installation or Enterprise"
   ],
   "listTitle": "Include in your message:",
   "go": "Open the chat"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "For partners",
   "title": "Bring clients and get $75",
-  "text": "Have a channel, blog or community? Give people your link. We give you 50% of the payment: $75 per installation and $75 per Enterprise hour.",
+  "text": "Have a channel, blog or community? Give people your link. We give you 50% of the payment: $75 per installation and $75 per Enterprise hour. Every Personal HQ brings you another $10, once.",
+  "hqTitle": "Bring clients and get $10",
+  "hq": "Tell your audience about the Personal HQ. For everyone who takes it you get $10, once.",
   "together": "Tell your audience about this installation. The client pays $150, and you get $75 of it.",
   "team": "Know a company or team that needs this? For every $150 hour of design work you get $75.",
   "link": "Partner terms"

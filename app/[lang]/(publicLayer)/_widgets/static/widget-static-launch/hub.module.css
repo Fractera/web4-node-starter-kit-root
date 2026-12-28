@@ -28,6 +28,21 @@
 .entryText b { font-size: 1rem; font-weight: 650; color: #ffd9a4; font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .entry:hover { background: rgb(255 255 255 / 0.07); } }
 
+/* the way that is shown first (Roma, 2834: «в легкой салатовый рамке немного пульсировать … градиентом слева направо с эффектом свечения»): a light green frame, on a computer a light runs through it from left to right
+   and the glow around it breathes; a phone and a person who asked for less motion get the same frame at rest */
+.pick { isolation: isolate; margin-block: 0.6rem 0.9rem; background: rgb(184 243 90 / 0.07); }
+.pick + .entry { box-shadow: none; }
+.pick::before, .pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.pick::before { padding: 2px; background: linear-gradient(90deg, #8fdc3c 0%, #8fdc3c 34%, #f2ffd6 50%, #8fdc3c 66%, #8fdc3c 100%) 50% 0 / 300% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pick::after { z-index: -1; box-shadow: 0 0 14px rgb(174 240 80 / 0.5), 0 0 44px rgb(150 226 60 / 0.34); opacity: 0.75; }
+@media (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .pick::before { animation: pick-run 3.2s linear infinite; }
+  .pick::after { animation: pick-breathe 3.2s ease-in-out infinite; }
+}
+@keyframes pick-run { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes pick-breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@media (hover: hover) { .pick:hover { background: rgb(184 243 90 / 0.13); } }
+
 /* a way in short */
 .short.short { padding-block: clamp(56px, 5vw, 84px); }
 .picture > div > img { aspect-ratio: 16 / 10; border-radius: 28px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 80px -30px rgb(3 4 20 / 0.85); }

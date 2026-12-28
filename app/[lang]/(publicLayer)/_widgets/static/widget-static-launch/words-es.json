@@ -270,7 +270,7 @@
         "Conectas un bot y tu propio plan",
         "19 $ al mes",
         "Tu plan de Claude",
-        "Solo starters del conjunto de Fractera, los datos están en nuestro servidor"
+        "Hasta 3 starters nuevos al mes, los datos están en nuestro servidor"
       ],
       [
         "Servidor listo",
@@ -320,7 +320,7 @@
       ],
       [
         "¿En qué se diferencia el Centro personal de «Todo incluido»?",
-        "El Centro personal cuesta 19 $ al mes: un conjunto de herramientas listo y tu propio plan de Claude Code. «Todo incluido» empieza en 49 $: es un servidor entero donde puedes construir lo tuyo, y la inteligencia artificial entra en el precio."
+        "El Centro personal cuesta 19 $ al mes: los starters básicos, hasta tres nuevos al mes y tu propio plan de Claude Code. «Todo incluido» empieza en 49 $: es un servidor entero donde puedes construir lo tuyo, y la inteligencia artificial entra en el precio."
       ],
       [
         "¿Puedo empezar en el ordenador y lanzar un servidor después?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "Centro personal: pagas y escribes a tu agente",
         "gold": "La forma más rápida, sin instalar nada.",
-        "text": "El Centro personal ya está instalado en nuestro servidor y te espera. Tras el pago conectas tu bot de Telegram y tu plan de Claude Code. Las herramientas las elige Fractera, y cada vez hay más.",
+        "text": "El Centro personal ya está instalado en nuestro servidor y te espera. Tras el pago conectas tu bot de Telegram y tu plan de Claude Code. Los starters básicos ya están dentro, y cada mes puedes añadir hasta tres nuevos.",
         "example": "no te apetece lidiar con servidores ni dominios. Pagas un mes, conectas el bot y le das enseguida la primera tarea.",
-        "price": "{hq} al mes"
+        "price": "{hq} al mes",
+        "line": "Starters básicos incluidos y la opción de añadir nuevos, hasta 3 al mes"
       },
       "ready": {
         "h": "Servidor listo: lo configuramos nosotros",
@@ -735,12 +736,12 @@
         "Trabajo con clientes, creación de vídeo, locución, búsqueda en internet, navegador y correo."
       ],
       [
-        "El conjunto crece",
-        "Fractera añade herramientas nuevas, y las reciben todos los que usan un Centro personal."
+        "Starters nuevos",
+        "Los añades tú, hasta tres al mes. Un starter es un servicio listo que se conecta a tu Centro."
       ],
       [
-        "Qué no se puede hacer aquí",
-        "Añadir starters propios. Si los necesitas, elige tu servidor o un servidor listo."
+        "Si necesitas más",
+        "Elige tu propio servidor: allí instalas tantos starters como permita su potencia."
       ]
     ],
     "need": "Telegram y un plan de Claude Code. No entra en el precio: lo contratas con Anthropic y se lo pagas directamente.",

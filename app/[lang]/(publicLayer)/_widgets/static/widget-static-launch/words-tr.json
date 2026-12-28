@@ -270,7 +270,7 @@
         "Bot ve kendi planınızı bağlarsınız",
         "ayda 19 $",
         "Kendi Claude planınız",
-        "Yalnızca Fractera’nın seçtiği paketler, veriler bizim sunucumuzda"
+        "Ayda en çok 3 yeni başlangıç paketi, veriler bizim sunucumuzda"
       ],
       [
         "Hazır sunucu",
@@ -320,7 +320,7 @@
       ],
       [
         "Kişisel Karargâh ile “Her şey dahil” arasındaki fark nedir?",
-        "Kişisel Karargâh ayda 19 $’dır: hazır araçlar ve kendi Claude Code planınız. “Her şey dahil” 49 $’dan başlar: kendi projelerinizi kurabileceğiniz bütün bir sunucudur ve yapay zekâ fiyatın içindedir."
+        "Kişisel Karargâh ayda 19 $’dır: temel başlangıç paketleri, ayda en çok üç yeni paket ve kendi Claude Code planınız. “Her şey dahil” 49 $’dan başlar: kendi projelerinizi kurabileceğiniz bütün bir sunucudur ve yapay zekâ fiyatın içindedir."
       ],
       [
         "Bilgisayarda başlayıp sonra sunucu açabilir miyim?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "Kişisel Karargâh: ödeyin, ajanınıza yazın",
         "gold": "En hızlı yol, kurulacak bir şey yok.",
-        "text": "Kişisel Karargâh bizim sunucumuzda kurulu, sizi bekliyor. Ödemeden sonra Telegram botunuzu ve Claude Code planınızı bağlarsınız. İçindeki araçları Fractera seçer, sayıları da artar.",
+        "text": "Kişisel Karargâh bizim sunucumuzda kurulu, sizi bekliyor. Ödemeden sonra Telegram botunuzu ve Claude Code planınızı bağlarsınız. Temel başlangıç paketleri içindedir, her ay en çok üç yeni paket ekleyebilirsiniz.",
         "example": "sunucularla ve alan adlarıyla uğraşmak istemiyorsunuz. Bir ay için öder, botu bağlar ve ona hemen ilk işi verirsiniz.",
-        "price": "ayda {hq}"
+        "price": "ayda {hq}",
+        "line": "Temel başlangıç paketleri hazır gelir, ayda en çok 3 yenisini ekleyebilirsiniz"
       },
       "ready": {
         "h": "Hazır sunucu: ayarlar bizden",
@@ -735,12 +736,12 @@
         "Müşterilerle çalışma, video, seslendirme, internette arama, tarayıcı ve posta."
       ],
       [
-        "Araçlar artıyor",
-        "Yeni araçları Fractera ekler, Kişisel Karargâh kullanan herkes bunları alır."
+        "Yeni başlangıç paketleri",
+        "Onları kendiniz eklersiniz, ayda en çok üç. Başlangıç paketi, Karargâhınıza bağlanan hazır bir servistir."
       ],
       [
-        "Burada ne yapılamaz",
-        "Kendi başlangıç paketlerinizi eklemek. Gerekiyorsa kendi sunucunuzu ya da hazır sunucuyu seçin."
+        "Daha fazlası gerekirse",
+        "Kendi sunucunuzu seçin: oraya gücünün izin verdiği kadar paket kurarsınız."
       ]
     ],
     "need": "Telegram ve bir Claude Code planı. Fiyata dahil değildir: Anthropic’ten alır, doğrudan onlara ödersiniz.",

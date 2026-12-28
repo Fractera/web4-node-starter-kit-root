@@ -1,5 +1,6 @@
 import type { BackName } from "../widget-static-fractera-home/back"
 import { launchHref } from "@/lib/menu/own-pages"
+import type { LaunchWords } from "./words"
 
 // The eight ways of «Launch» and the guide «Add a person», one list for the page, its pages, the tile at their foot and the machine copies (Roma to the core, Telegram 2596, 2026-12-26). No words here.
 export type WayId = "computer" | "server" | "domain" | "hq" | "ready" | "all" | "together" | "team"
@@ -23,4 +24,6 @@ export type PageId = WayId | "person"
 export const LAUNCH_BRANCH = ["(publicLayer)", "launch"]
 export const slugOf = (id: PageId) => (id === "person" ? PERSON_SLUG : WAYS.find((x) => x.id === id)!.slug)
 export const wayHref = (lang: string, id: PageId) => `${launchHref(lang)}/${slugOf(id)}`
+/** What a way says of itself on the map and on a tile, in the place of whom it fits (Roma, 2836: the starters of the Personal HQ). */
+export const lineOf = (w: LaunchWords, x: Way): string | undefined => { const t = w.hub.ways[x.id]; return "line" in t ? t.line : undefined }
 export const idOfSlug = (slug: string): PageId | null => (slug === PERSON_SLUG ? "person" : (WAYS.find((x) => x.slug === slug)?.id ?? null))

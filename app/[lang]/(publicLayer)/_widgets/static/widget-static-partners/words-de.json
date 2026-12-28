@@ -2,7 +2,7 @@
  "brand": "Partnerprogramm",
  "h1": "KI-Agenten starten als Partner: So kannst du Geld verdienen",
  "gold": "Du hast das Publikum, wir haben den Agenten. Die Hälfte der Zahlung gehört dir",
- "lead": "Ein Programm für Blogger, Kanalbetreiber und alle, die mit einem eigenen Publikum arbeiten. Du zeigst den Leuten, wie ein KI-Agent in Telegram lebt, und gibst ihnen einen Link. Bezahlt jemand eine Installation oder eine Planungsstunde, bekommst du die Hälfte des Betrags.",
+ "lead": "Ein Programm für Blogger, Kanalbetreiber und alle, die mit einem eigenen Publikum arbeiten. Du zeigst den Leuten, wie ein KI-Agent in Telegram lebt, und gibst ihnen einen Link. Bezahlt jemand eine Installation oder eine Planungsstunde, bekommst du die Hälfte des Betrags. Für jeden, der eine Persönliche Zentrale nimmt, bekommst du einmalig 10 $.",
  "ask": "Partner werden",
  "how": "So funktioniert es",
  "rates": {
@@ -21,6 +21,13 @@
     "Ein Team zahlt 150 $ für eine Stunde, in der wir gemeinsam die Einführung planen.",
     "Enterprise ansehen",
     "team"
+   ],
+   [
+    "10 $",
+    "Für jede Persönliche Zentrale, einmalig",
+    "Jemand nimmt die Persönliche Zentrale für 19 $ im Monat. Du wirst für die erste Zahlung vergütet.",
+    "Persönliche Zentrale ansehen",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Hol dir deinen Link",
-    "Wir stimmen die Bedingungen ab und schicken dir den Link im Chat. Er führt direkt zu „Gemeinsam installieren“ oder zu Enterprise."
+    "Wir stimmen die Bedingungen ab und schicken dir den Link im Chat. Er führt direkt zur Persönlichen Zentrale, zu „Gemeinsam installieren“ oder zu Enterprise."
    ],
    [
     "Stell den Agenten vor",
@@ -46,7 +53,7 @@
    ],
    [
     "Termin vorbei, 75 $ für dich",
-    "Wir zahlen nach dem Termin mit dem Kunden. Den Auszahlungsweg vereinbaren wir, wenn wir deinen Link abstimmen."
+    "Wir zahlen nach dem Termin mit dem Kunden. Den Auszahlungsweg vereinbaren wir, wenn wir deinen Link abstimmen. Für eine Persönliche Zentrale zahlen wir einmalig 10 $, nach der ersten Zahlung des Kunden."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "Du hast bekommen"
   ],
   "rows": [
+   [
+    "10 Persönliche Zentralen",
+    "190 $ im ersten Monat",
+    "100 $"
+   ],
    [
     "4 Installationen",
     "600 $",
@@ -99,7 +111,7 @@
   "items": [
    [
     "Wann bekomme ich das Geld?",
-    "Nach dem Termin mit dem Kunden. Hat der Termin nicht stattgefunden und wir haben dem Kunden die Zahlung erstattet, gibt es keine Vergütung."
+    "Nach dem Termin mit dem Kunden. Hat der Termin nicht stattgefunden und wir haben dem Kunden die Zahlung erstattet, gibt es keine Vergütung. Für eine Persönliche Zentrale einmalig, nach der ersten Zahlung des Kunden."
    ],
    [
     "Werden die 10 $ für die Enterprise-Vorbereitung geteilt?",
@@ -125,7 +137,7 @@
   "list": [
    "wer dein Publikum ist und wie viele Menschen dazugehören",
    "wo du dich mit ihm austauschst",
-   "was du zeigen möchtest: die Installation oder Enterprise"
+   "was du zeigen möchtest: die Persönliche Zentrale, die Installation oder Enterprise"
   ],
   "listTitle": "Schreib in deine Nachricht:",
   "go": "Chat öffnen"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "Für Partner",
   "title": "Bring Kunden und erhalte 75 $",
-  "text": "Du hast einen Kanal, Blog oder eine Community? Gib den Leuten deinen Link. Du bekommst 50 % der Zahlung: 75 $ pro Installation und 75 $ pro Enterprise-Stunde.",
+  "text": "Du hast einen Kanal, Blog oder eine Community? Gib den Leuten deinen Link. Du bekommst 50 % der Zahlung: 75 $ pro Installation und 75 $ pro Enterprise-Stunde. Für jede Persönliche Zentrale kommen einmalig 10 $ dazu.",
+  "hqTitle": "Bring Kunden und erhalte 10 $",
+  "hq": "Erzähl deinem Publikum von der Persönlichen Zentrale. Für jeden, der sie nimmt, bekommst du einmalig 10 $.",
   "together": "Erzähl deinem Publikum von dieser Installation. Der Kunde zahlt 150 $, davon bekommst du 75 $.",
   "team": "Kennst du eine Firma oder ein Team, das so etwas braucht? Für jede Planungsstunde zu 150 $ bekommst du 75 $.",
   "link": "Partnerbedingungen"

@@ -270,7 +270,7 @@
         "Relier un bot et votre forfait",
         "19 $ par mois",
         "Votre forfait Claude",
-        "Seulement les starters choisis par Fractera, les données sont sur notre serveur"
+        "Jusqu’à 3 nouveaux starters par mois, les données sont sur notre serveur"
       ],
       [
         "Serveur prêt",
@@ -320,7 +320,7 @@
       ],
       [
         "Quelle différence entre le QG personnel et « Tout compris » ?",
-        "Le QG personnel coûte 19 $ par mois : un ensemble d’outils prêt et votre propre forfait Claude Code. « Tout compris » commence à 49 $ : c’est un serveur entier où vous pouvez construire vos projets, et l’intelligence artificielle est dans le prix."
+        "Le QG personnel coûte 19 $ par mois : les starters de base, jusqu’à trois nouveaux par mois et votre propre forfait Claude Code. « Tout compris » commence à 49 $ : c’est un serveur entier où vous pouvez construire vos projets, et l’intelligence artificielle est dans le prix."
       ],
       [
         "Peut-on commencer sur un ordinateur et lancer un serveur ensuite ?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "QG personnel : payez et écrivez à votre agent",
         "gold": "La façon la plus rapide, sans rien installer.",
-        "text": "Le QG personnel est déjà installé sur notre serveur et vous attend. Après le paiement, vous reliez votre bot Telegram et votre forfait Claude Code. Fractera choisit les outils, et il y en a de plus en plus.",
+        "text": "Le QG personnel est déjà installé sur notre serveur et vous attend. Après le paiement, vous reliez votre bot Telegram et votre forfait Claude Code. Les starters de base sont déjà dedans, et chaque mois vous pouvez en ajouter jusqu’à trois nouveaux.",
         "example": "vous n’avez pas envie de vous occuper de serveurs ni de domaines. Vous payez un mois, reliez le bot et lui donnez aussitôt sa première tâche.",
-        "price": "{hq} par mois"
+        "price": "{hq} par mois",
+        "line": "Starters de base inclus, et vous pouvez en ajouter de nouveaux, jusqu’à 3 par mois"
       },
       "ready": {
         "h": "Serveur prêt : nous faisons les réglages",
@@ -735,12 +736,12 @@
         "Le travail avec les clients, la vidéo, la voix off, la recherche sur internet, le navigateur et le courrier."
       ],
       [
-        "L’ensemble s’agrandit",
-        "Fractera ajoute de nouveaux outils, et tous ceux qui ont un QG personnel les reçoivent."
+        "Nouveaux starters",
+        "Vous les ajoutez vous-même, jusqu’à trois par mois. Un starter est un service prêt qui se relie à votre QG."
       ],
       [
-        "Ce qui n’est pas possible ici",
-        "Ajouter vos propres starters. S’il vous en faut, prenez votre serveur ou un serveur prêt."
+        "S’il vous en faut plus",
+        "Prenez votre propre serveur : vous y installez autant de starters que sa puissance le permet."
       ]
     ],
     "need": "Telegram et un forfait Claude Code. Il n’est pas dans le prix : vous le prenez chez Anthropic et le leur payez directement.",

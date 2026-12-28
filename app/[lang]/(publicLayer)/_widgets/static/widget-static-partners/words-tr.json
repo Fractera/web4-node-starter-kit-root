@@ -2,7 +2,7 @@
  "brand": "Ortaklık programı",
  "h1": "Ortaklık programıyla yapay zekâ ajanı kurmak: nasıl kazanılır",
  "gold": "Sizde kitle var, bizde ajan. Ödemenin yarısı sizin",
- "lead": "Blog yazarları, kanal sahipleri ve kendi kitlesiyle çalışan herkes için bir program. İnsanlara bir yapay zekâ ajanının Telegram’da nasıl yaşadığını gösterir ve bir bağlantı verirsiniz. Kişi kurulum veya bir saatlik tasarım çalışması için ödeme yapar, tutarın yarısı size kalır.",
+ "lead": "Blog yazarları, kanal sahipleri ve kendi kitlesiyle çalışan herkes için bir program. İnsanlara bir yapay zekâ ajanının Telegram’da nasıl yaşadığını gösterir ve bir bağlantı verirsiniz. Kişi kurulum veya bir saatlik tasarım çalışması için ödeme yapar, tutarın yarısı size kalır. Kişisel Karargâh alan her kişi için bir kez $10 alırsınız.",
  "ask": "Ortak olmak istiyorum",
  "how": "Nasıl işliyor",
  "rates": {
@@ -21,6 +21,13 @@
     "Ekip, sisteme geçişi birlikte tasarladığımız bir saat için $150 öder.",
     "Enterprise sayfasına bakın",
     "team"
+   ],
+   [
+    "$10",
+    "Her Kişisel Karargâh için, bir kez",
+    "Kişi ayda $19’a Kişisel Karargâh alır. Size onun ilk ödemesi için pay verilir.",
+    "Kişisel Karargâh sayfasına bakın",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Bağlantınızı alın",
-    "Koşullarda anlaşır, bağlantıyı size sohbetten göndeririz. Bağlantı doğrudan “Birlikte kuralım” veya Enterprise sayfasına götürür."
+    "Koşullarda anlaşır, bağlantıyı size sohbetten göndeririz. Bağlantı doğrudan Kişisel Karargâh, “Birlikte kuralım” veya Enterprise sayfasına götürür."
    ],
    [
     "Tanıtımınızı yapın",
@@ -46,7 +53,7 @@
    ],
    [
     "Görüşme yapıldı, $75 sizin",
-    "Ödemeyi müşteriyle görüşmeden sonra yaparız. Ödeme yöntemini bağlantıyı kararlaştırırken belirleriz."
+    "Ödemeyi müşteriyle görüşmeden sonra yaparız. Ödeme yöntemini bağlantıyı kararlaştırırken belirleriz. Kişisel Karargâh için bir kez $10 öderiz, müşterinin ilk ödemesinden sonra."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "Siz ne aldınız"
   ],
   "rows": [
+   [
+    "10 Kişisel Karargâh",
+    "ilk ay için $190",
+    "$100"
+   ],
    [
     "4 kurulum",
     "$600",
@@ -99,7 +111,7 @@
   "items": [
    [
     "Paramı ne zaman alacağım?",
-    "Müşteriyle görüşmeden sonra. Görüşme gerçekleşmediyse ve müşteriye ödemesini iade ettiysek pay ödenmez."
+    "Müşteriyle görüşmeden sonra. Görüşme gerçekleşmediyse ve müşteriye ödemesini iade ettiysek pay ödenmez. Kişisel Karargâh için bir kez, müşterinin ilk ödemesinden sonra."
    ],
    [
     "Enterprise hazırlığı için alınan $10 paylaşılıyor mu?",
@@ -125,7 +137,7 @@
   "list": [
    "kitleniz kimlerden oluşuyor ve kaç kişi",
    "onlarla nerede iletişim kuruyorsunuz",
-   "ne göstermek istiyorsunuz: kurulumu mu, Enterprise’ı mı"
+   "ne göstermek istiyorsunuz: Kişisel Karargâh’ı mı, kurulumu mu, Enterprise’ı mı"
   ],
   "listTitle": "Mesajınızda şunları yazın:",
   "go": "Sohbeti aç"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "Ortaklara",
   "title": "Müşteri getirin, $75 kazanın",
-  "text": "Kanalınız, blogunuz veya topluluğunuz mu var? İnsanlara bağlantınızı verin. Ödemenin %50’si sizin: her kurulumdan $75, her Enterprise saatinden $75.",
+  "text": "Kanalınız, blogunuz veya topluluğunuz mu var? İnsanlara bağlantınızı verin. Ödemenin %50’si sizin: her kurulumdan $75, her Enterprise saatinden $75. Her Kişisel Karargâh size bir kez $10 daha kazandırır.",
+  "hqTitle": "Müşteri getirin, $10 kazanın",
+  "hq": "Kişisel Karargâh’ı kitlenize anlatın. Onu alan her kişi için bir kez $10 alırsınız.",
   "together": "Bu kurulumu kitlenize anlatın. Kişi $150 öder, bunun $75’ı sizin olur.",
   "team": "Buna ihtiyacı olan bir şirket veya ekip tanıyor musunuz? $150’lık her tasarım saatinden $75 alırsınız.",
   "link": "Ortaklık koşulları"

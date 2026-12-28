@@ -270,7 +270,7 @@
         "Connect a bot and your own plan",
         "$19 a month",
         "Your own Claude plan",
-        "Only starters from Fractera’s set, the data is on our server"
+        "Up to 3 new starters a month, the data is on our server"
       ],
       [
         "A ready server",
@@ -320,7 +320,7 @@
       ],
       [
         "How is a Personal HQ different from all inclusive?",
-        "A Personal HQ costs $19 a month: a ready set of tools and your own Claude Code plan. All inclusive starts at $49: it is a whole server where you can build things of your own, and artificial intelligence is part of the price."
+        "A Personal HQ costs $19 a month: the basic starters, up to three new ones a month and your own Claude Code plan. All inclusive starts at $49: it is a whole server where you can build things of your own, and artificial intelligence is part of the price."
       ],
       [
         "Can I start on a computer and launch a server later?",
@@ -634,9 +634,10 @@
       "hq": {
         "h": "Personal HQ: pay and write to your agent",
         "gold": "The fastest way, with nothing to install.",
-        "text": "A Personal HQ is already installed on our server and waits for you. After the payment you connect your Telegram bot and your Claude Code plan. Fractera chooses the tools inside, and the set keeps growing.",
+        "text": "A Personal HQ is already installed on our server and waits for you. After the payment you connect your Telegram bot and your Claude Code plan. The basic starters are already inside, and every month you can add up to three new ones.",
         "example": "you would rather not deal with servers or domains. You pay for a month, connect a bot and give it the first task right away.",
-        "price": "{hq} a month"
+        "price": "{hq} a month",
+        "line": "Basic starters by default, and you can add new ones, up to 3 a month"
       },
       "ready": {
         "h": "A ready server: we do the setup",
@@ -735,12 +736,12 @@
         "Work with clients, video making, voice-over, web search, a browser and mail."
       ],
       [
-        "The set keeps growing",
-        "Fractera adds new tools, and everyone who uses a Personal HQ gets them."
+        "New starters",
+        "You add them yourself, up to three a month. A starter is a finished service that connects to your HQ."
       ],
       [
-        "What you cannot do here",
-        "Add starters of your own. If you need them, take your own server or a ready one."
+        "If you need more",
+        "Take your own server: there you install as many starters as its power allows."
       ]
     ],
     "need": "Telegram and a Claude Code plan. It is not part of the price: you take it from Anthropic and pay them directly.",

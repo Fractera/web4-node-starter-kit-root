@@ -8,7 +8,7 @@ import { urlFor } from "@/lib/seo/alternates"
 import { cn } from "@/lib/utils"
 import n from "../widget-static-next-pages/next-pages.module.css"
 import { PlainLink } from "../widget-static-next-pages/more-link"
-import { slugOf, wayHref, WAYS, type PageId } from "./ways"
+import { lineOf, slugOf, wayHref, WAYS, type PageId } from "./ways"
 import { launchWords, priced } from "./words"
 import h from "./hub.module.css"
 
@@ -32,7 +32,7 @@ export function OtherWays({ lang, current }: { lang: string; current: PageId }) 
               <li data-block="lo006" key={x.id} className={cn(n.card, i === 0 && others.length % 3 === 1 && n.wide)}>
                 <p data-block="lo007" className={n.name}>{priced(w.hub.ways[x.id].price, lang)}</p>
                 <H3 data-block="lo008" className={n.cardTitle}><Link data-block="lo009" href={wayHref(lang, x.id)}>{name}<ArrowRight aria-hidden /></Link></H3>
-                <P data-block="lo010" className={n.text}>{who}</P>
+                <P data-block="lo010" className={n.text}>{lineOf(w, x) ?? who}</P>
               </li>
             )
           })}

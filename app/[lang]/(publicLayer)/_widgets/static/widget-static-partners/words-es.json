@@ -2,7 +2,7 @@
  "brand": "Programa de afiliados",
  "h1": "Lanzar agentes de IA como afiliado: cómo ganar dinero",
  "gold": "Tú tienes la audiencia, nosotros el agente. La mitad del pago es tuya",
- "lead": "Un programa para blogueros, autores de canales y cualquiera que trabaje con su propia audiencia. Enseñas a la gente cómo vive un agente de IA en Telegram y le das un enlace. Cuando alguien paga una instalación o una hora de diseño, la mitad del importe es para ti.",
+ "lead": "Un programa para blogueros, autores de canales y cualquiera que trabaje con su propia audiencia. Enseñas a la gente cómo vive un agente de IA en Telegram y le das un enlace. Cuando alguien paga una instalación o una hora de diseño, la mitad del importe es para ti. Por cada persona que contrate un Centro personal recibes 10 $, una sola vez.",
  "ask": "Quiero ser afiliado",
  "how": "Cómo funciona",
  "rates": {
@@ -21,6 +21,13 @@
     "Un equipo paga 150 $ por una hora en la que diseñamos juntos la implantación.",
     "Ver Enterprise",
     "team"
+   ],
+   [
+    "10 $",
+    "Por cada Centro personal, una vez",
+    "Alguien contrata el Centro personal por 19 $ al mes. Cobras por su primer pago.",
+    "Ver Centro personal",
+    "hq"
    ]
   ]
  },
@@ -34,7 +41,7 @@
    ],
    [
     "Recibe tu enlace",
-    "Acordamos las condiciones y te enviamos el enlace en el chat. Lleva directamente a «Instalarlo juntos» o a Enterprise."
+    "Acordamos las condiciones y te enviamos el enlace en el chat. Lleva directamente al Centro personal, a «Instalarlo juntos» o a Enterprise."
    ],
    [
     "Haz tu presentación",
@@ -46,7 +53,7 @@
    ],
    [
     "Hecha la reunión, los 75 $ son tuyos",
-    "Pagamos después de la reunión con el cliente. La forma de pago la decidiremos cuando acordemos tu enlace."
+    "Pagamos después de la reunión con el cliente. La forma de pago la decidiremos cuando acordemos tu enlace. Por un Centro personal pagamos 10 $ una vez, tras el primer pago del cliente."
    ]
   ]
  },
@@ -59,6 +66,11 @@
    "Has recibido"
   ],
   "rows": [
+   [
+    "10 Centros personales",
+    "190 $ el primer mes",
+    "100 $"
+   ],
    [
     "4 instalaciones",
     "600 $",
@@ -99,7 +111,7 @@
   "items": [
    [
     "¿Cuándo recibiré el dinero?",
-    "Después de la reunión con el cliente. Si la reunión no se ha celebrado y le hemos devuelto el pago al cliente, no hay recompensa."
+    "Después de la reunión con el cliente. Si la reunión no se ha celebrado y le hemos devuelto el pago al cliente, no hay recompensa. Por un Centro personal, una vez, tras el primer pago del cliente."
    ],
    [
     "¿Se reparten los 10 $ de la preparación de Enterprise?",
@@ -125,7 +137,7 @@
   "list": [
    "quién es tu audiencia y cuántas personas la forman",
    "dónde hablas con ella",
-   "qué quieres enseñar: la instalación o Enterprise"
+   "qué quieres enseñar: el Centro personal, la instalación o Enterprise"
   ],
   "listTitle": "Escribe en el mensaje:",
   "go": "Abrir el chat"
@@ -133,7 +145,9 @@
  "short": {
   "kicker": "Para afiliados",
   "title": "Trae clientes y recibe 75 $",
-  "text": "¿Tienes un canal, un blog o una comunidad? Dales tu enlace. Te damos el 50 % del pago: 75 $ por instalación y 75 $ por hora de Enterprise.",
+  "text": "¿Tienes un canal, un blog o una comunidad? Dales tu enlace. Te damos el 50 % del pago: 75 $ por instalación y 75 $ por hora de Enterprise. Cada Centro personal te suma otros 10 $, una vez.",
+  "hqTitle": "Trae clientes y recibe 10 $",
+  "hq": "Habla del Centro personal a tu audiencia. Por cada persona que lo contrate recibes 10 $, una sola vez.",
   "together": "Habla de esta instalación a tu audiencia. El cliente paga 150 $ y 75 $ son para ti.",
   "team": "¿Conoces una empresa o un equipo que lo necesite? Por cada hora de diseño de 150 $ recibes 75 $.",
   "link": "Condiciones para afiliados"

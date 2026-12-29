@@ -4,6 +4,9 @@ import { getAppConfig, metaForLang } from '@/config/app-config'
 import { SUPPORTED_LANGUAGES, SINGLE_LANG_MODE } from '@/config/translations/translations.config'
 import { homeWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/words'
 import { dayWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/words'
+import { priced } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/plans'
+import { slugOf } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/ways'
+import { launchWords } from '@/app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/words'
 import LLMS_EXTRA_JSON from './llms-extra.generated.json'
 
 // 451-5: документы для llms-full.txt, собранные `scripts/build-llms-extra.mjs` из `assets/llms-extra/<язык>/`.
@@ -73,7 +76,9 @@ export function buildLlmsTxt(lang: string): string {
   const day = dayWords(lang)
   const ru = lang === 'ru'
   out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
-  for (const st of [w.matter, w.site, w.content, w.proactive, w.browser, ...(day ? [day] : []), w.market, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
+  // the green key of the home's first screen: a launch on Fractera's server and its price
+  if (w.hero.fast) out.push(`**[${w.hero.fast}](${mdUrlFor(lang, `/launch/${slugOf('hq')}`)})** · ${priced(launchWords(lang).hub.ways.hq.price, lang)}`, '')
+  for (const st of [w.matter, w.site, w.content, w.posts, w.rivals, w.proactive, w.browser, w.mail, ...(day ? [day] : []), w.market, w.talk]) if (st.title) out.push(`- **${st.title}.** ${st.how}`)
   out.push('')
   if (w.compare.title) {
     out.push(`## ${w.compare.title}`, '', ...w.compare.text.flatMap(p => [p, '']))

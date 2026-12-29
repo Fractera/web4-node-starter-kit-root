@@ -3,6 +3,9 @@ import { dayWords } from "./day/words"
 import { buildingHref, ownPageHref, OWN_PAGES } from "@/lib/menu/own-pages"
 import { getAppConfig } from "@/config/app-config"
 import { buildingLine, linkWords } from "../widget-static-next-pages/words"
+import { priced } from "../widget-static-launch/plans"
+import { wayHref } from "../widget-static-launch/ways"
+import { launchWords } from "../widget-static-launch/words"
 import { homeWords, installWords, type StepWords } from "./words"
 
 // The home for machines (the page's Markdown copy `/<lang>/index.md`, `llms-full.txt`): the same sections in the same order, in the
@@ -19,6 +22,8 @@ export function markdown(lang: string): string {
   const out: string[] = [
     `# ${w.hero.title}`, "",
     w.hero.lead, "",
+    // the green key of the first screen (Roma to the core, 2972, 2984)
+    `**[${w.hero.fast}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${wayHref(lang, "hq")})** · ${priced(launchWords(lang).hub.ways.hq.price, lang)}`, "",
     w.hero.facts.join(" · "), "",
     `## ${w.hero.get}`, "",
     install.pcText, "",

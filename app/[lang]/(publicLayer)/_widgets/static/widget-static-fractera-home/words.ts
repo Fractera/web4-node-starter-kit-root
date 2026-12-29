@@ -13,6 +13,9 @@ export type Column = { name: string; tag: string; items: [string, string, string
  *  caption under its scene. */
 /** `sub` — the human line under a heading that carries the search phrase (Roma, Telegram 1322). */
 export type StepWords = { kicker: string; title: string; sub?: string; how: string; gain: string; recipe: string; caption?: string }
+/** «Ask Google»: `prefix` — the site's opening line, put before the question on the way to Google; `label` — its short form in the box; `back` — the window that meets a visitor who has returned. */
+export type AskWords = { title: string; sub: string; label: string; prefix: string; items: string[]; own: string; go: string; foot: string; corner: string; back: { title: string; text: string; get: string; own: string } }
+
 export type HomeWords = {
   /** `compare` — the second button, «Compare with Claude Duet», down to the comparison (Roma, Telegram 1176) */
   hero: { brand: string; badge: string; title: string; lead: string; get: string; compare: string; github: string; fast: string; facts: string[] }
@@ -70,6 +73,7 @@ export type HomeWords = {
    *  of the facts about Duet and the line on who owns what */
   compare: { kicker: string; title: string; text: string[]; source: string; note: string; duet: Column; both: Column; ours: Column }
   faq: { label: string; sub?: string; items: Pair[] }
+  ask: AskWords
   final: { title: string; sub?: string; get: string }
 }
 
@@ -168,6 +172,7 @@ const EMPTY: HomeWords = {
   yours: { label: "", title: "", lead: "", places: [], marks: [], rows: [], end: "" },
   compare: { kicker: "", title: "", text: [], source: "", note: "", duet: COLUMN, both: COLUMN, ours: COLUMN },
   faq: { label: "", items: [] },
+  ask: { title: "", sub: "", label: "", prefix: "", items: [], own: "", go: "", foot: "", corner: "", back: { title: "", text: "", get: "", own: "" } },
   final: { title: "", get: "" },
 }
 

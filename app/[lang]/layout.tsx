@@ -24,6 +24,8 @@ import { PartnerLine } from "./_components/partner/partner-line.client";
 import { partnerUi } from "./_components/partner/partner.i18n";
 import { FollowBanner } from "./_components/follow-banner/follow-banner.client";
 import { followUi } from "./_components/follow-banner/follow-banner.i18n";
+import { AskCorner } from "./(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-corner.client";
+import { homeWords } from "./(publicLayer)/_widgets/static/widget-static-fractera-home/words";
 import { featureOn } from "@/config/platform-config";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw.client";
 import { InstallPrompt } from "@/components/pwa/install-prompt.client";
@@ -208,6 +210,8 @@ export default async function LangLayout({
             {bannerOn && <CookieBanner lang={lang} strings={bannerStrings} />}
             {/* Roma to the core, 2607: «на всех страницах сайта снизу» — the invitation to Telegram and X, after the cookie question is answered. */}
             <FollowBanner lang={lang} strings={followUi(lang)} afterConsent={bannerOn} />
+            {/* Roma to the core, 3115, 3122: the AI chat icon in the corner of every public page; its words live with the home's section «Ask Google». */}
+            <AskCorner lang={lang} w={homeWords(lang).ask} close={appDialogUi(lang).close} />
             <Toaster position="bottom-right" richColors closeButton />
             {/* 260-3: плашка «вы вошли» — сверху, своим контейнером, как просил владелец. */}
             <Toaster id={SIGN_IN_TOASTER} position="top-center" richColors closeButton />

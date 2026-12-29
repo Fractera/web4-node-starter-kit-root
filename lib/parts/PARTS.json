@@ -945,6 +945,8 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-architecture/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-building/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/film-player.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-corner.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-form.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/scene.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/day/tour.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/film-stage/player.client.tsx",
@@ -1449,6 +1451,7 @@
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/socials-field.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-users-table/user-dialog.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-form.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-ask.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/prices.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-starters/index.tsx",
@@ -1666,6 +1669,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-corner.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-launch/order-pay.client.tsx",
         "components/menu/drawer/drawer-panel.client.tsx",
         "components/shell/shell-account.client.tsx"
@@ -1859,6 +1863,7 @@
         "_tools/tool-voice-input/client/voice-input.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_components/design-editors/design-brief.client.tsx",
         "app/[lang]/(protectedLayer)/admin/_widgets/dynamic/widget-dynamic-site-settings/field-row.client.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-form.client.tsx",
         "components/request/pre-step-request.client.tsx"
       ]
     },
@@ -1885,6 +1890,7 @@
         ]
       },
       "usedBy": [
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-corner.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/board.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/day-engine.client.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/day-map.client.tsx",
@@ -1938,6 +1944,7 @@
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-architecture/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-building/index.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/architecture/first-screen.tsx",
+        "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/ask/ask-section.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/gold-line.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/hero.tsx",
         "app/[lang]/(publicLayer)/_widgets/static/widget-static-fractera-home/home-or-server.tsx",

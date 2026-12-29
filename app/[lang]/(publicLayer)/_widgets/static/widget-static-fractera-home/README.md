@@ -93,6 +93,8 @@ core's main agent through this repository while root's Claude account was at its
   `hello.cta`, the GitHub link). Never a link to a Telegram channel or group.
 - The alt of every picture: `pictureAlt(heading, what?)` of `lib/picture-alt.ts`, «Fractera | the heading of its section» (Roma, 1925); the part that draws a picture takes `heading` from the variable its H2 is drawn from. The old
   descriptions (`altPlan`, `altCore`, `clientsFilm.alt` …) stay in the words as notes of what is drawn; no picture reads them.
+- `ask/` — «Ask Google» (Roma to the core, 3089, 3091, 3101): the section between the questions and the last call (`ask-section.tsx`), the question box (`ask-form.client.tsx`), the round chat icon in the corner of every public page (drawn by `app/[lang]/layout.tsx`) with its window and the
+  «is it clearer now?» after a return (`ask-corner.client.tsx`), the address (`google.ts`: Google's AI Mode as a plain link, no request of ours, no logo). The words promise nothing about the answer. Words: `home.ask`.
 - `words.ts` — the words from `_data/<lang>.json` → `home` (en is Roma's text word for word, ru its translation; other languages get
   English until their translation pass — `development-docs/translation-debt.md`).
 - `markdown.ts` — the machine copy (`/<lang>/index.md`, `llms-full.txt`): the same sections, words and order.

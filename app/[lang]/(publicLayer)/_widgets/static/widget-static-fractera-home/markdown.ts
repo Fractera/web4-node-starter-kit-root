@@ -1,4 +1,5 @@
 import { markdown as faqMarkdown } from "@/components/sections/section-faq/markdown"
+import { googleHref } from "./ask/google"
 import { dayWords } from "./day/words"
 import { buildingHref, ownPageHref, OWN_PAGES } from "@/lib/menu/own-pages"
 import { getAppConfig } from "@/config/app-config"
@@ -25,6 +26,8 @@ export function markdown(lang: string): string {
     // the green key of the first screen (Roma to the core, 2972, 2984)
     `**[${w.hero.fast}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${wayHref(lang, "hq")})** · ${priced(launchWords(lang).hub.ways.hq.price, lang)}`, "",
     w.hero.facts.join(" · "), "",
+    // the first question of the FAQ leads the machine copy too (Roma to the core, 3117: «чтобы этот ответ не затерялся»)
+    ...w.faq.items.slice(0, 1).flatMap(([q, a]) => [`## ${q}`, "", a, ""]),
     `## ${w.hero.get}`, "",
     install.pcText, "",
     ...install.steps.map((step, i) => `${i + 1}. ${step}`), "",
@@ -60,7 +63,10 @@ export function markdown(lang: string): string {
     ]),
     w.compare.source, "",
     w.compare.note, "",
-    ...faqMarkdown({ title: w.faq.label, items: w.faq.items.map(([q, a]) => ({ q, a })) }), "",
+    ...faqMarkdown({ title: w.faq.label, items: w.faq.items.slice(1).map(([q, a]) => ({ q, a })) }), "",
+    `## ${w.ask.title}`, "", ...under(w.ask.sub),
+    ...w.ask.items.map((item) => `- [${item}](${googleHref(w.ask.prefix, item)})`), "",
+    w.ask.foot, "",
     `## ${w.final.title}`, "", ...under(w.final.sub),
     `[${w.final.get}](${REPO})`, "",
     ...OWN_PAGES.map((p) => `- [${linkWords(lang)[p]}](${(getAppConfig().url ?? "").replace(/\/+$/, "")}${ownPageHref(p, lang)}/index.md)`),

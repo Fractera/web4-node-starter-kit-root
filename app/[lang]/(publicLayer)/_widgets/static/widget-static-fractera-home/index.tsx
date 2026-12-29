@@ -6,6 +6,7 @@ import { DailyBanner } from "@/app/[lang]/_components/daily-banner/daily-banner.
 import { dailyUi } from "@/app/[lang]/_components/daily-banner/daily-banner.i18n"
 import { cn } from "@/lib/utils"
 import { Architecture } from "./architecture/first-screen"
+import { Ask } from "./ask/ask-section"
 import { DayPlan } from "./day/scene"
 import { Hero } from "./hero"
 import { Benefits, Does, Rhythm } from "./sections-a"
@@ -43,6 +44,7 @@ export function FracteraHome({ lang }: { lang: string }) {
       <Steps w={w} />
       <Compare lang={lang} w={w} />
       <Questions w={w} />
+      <Ask w={w} />
       <Final lang={lang} w={w} />
       <DailyBanner lang={lang} strings={dailyUi(lang)} after="proactive" before="marketplace" />
     </div>

@@ -1191,6 +1191,10 @@
       "sub": "Servidor, dominio, precio y qué ve Telegram.",
       "items": [
         [
+          "¿Puede Fractera crear aplicaciones más complejas que Claude Duet o Codex Dots?",
+          "Sí. Duet y Dots ayudan sobre todo con el día a día: reuniones, mensajes, tareas. Fractera añade la base para un producto propio. El acceso de usuarios, los roles, la base de datos, los archivos y la memoria ya están listos, y la aplicación se compone de microservicios: puede bastar uno o hacer falta cientos. Cada uno tiene su tarea y su propio agente Claude Code, y juntos trabajan como un solo sistema. Así se puede crear la gestión de un taller con máquinas CNC: trabajos, cola, carga, control. O un servicio con las funciones de Facebook, Airbnb o Uber para tu ciudad o tu sector. Incluso el reparto en tu ciudad, al estilo de Glovo, está a tu alcance gracias al motor Geochron integrado. O un entorno de trabajo para una oficina de hasta 60 personas, donde cada una tiene su propio agente y las tareas de todo el equipo están coordinadas. Cuanta más carga, más potente debe ser el servidor."
+        ],
+        [
           "¿Necesito un servidor?",
           "No. Fractera funciona en un ordenador de casa normal con Windows, macOS o Linux. Mientras el ordenador esté encendido y con internet, el agente te responde en Telegram. Un servidor merece la pena si quieres que el agente trabaje día y noche, incluso con el portátil cerrado. Puedes ponerlo en marcha más adelante sin cambiar nada en tu ordenador."
         ],
@@ -1229,6 +1233,10 @@
         [
           "¿Cómo actúa el agente en sitios web y aplicaciones?",
           "A través de tu navegador. Telegram es el mando: tú escribes la tarea y el agente de Claude Code trabaja en tu Chrome con la extensión de Claude, con tu suscripción. Mueve el cursor, abre pestañas, rellena formularios y pulsa botones en tu nombre, por ejemplo añade los registros del dominio en el registrador o reúne datos de varias páginas. El último paso es tuyo: el agente no escribe tus contraseñas ni pulsa «Comprar», «Pagar» o «Publicar». Esos botones los pulsas tú."
+        ],
+        [
+          "¿Para qué necesito Fractera si existen Claude y ChatGPT?",
+          "Fractera no es rival de Claude: funciona con él. Anthropic pone un motor potente y Fractera construye a su alrededor una máquina para tu tarea: en tu ordenador o servidor y con tus datos. Un servicio ya hecho es el mismo para millones de personas; aquí la aplicación se crea para lo que tú haces y la cambias tú. Fractera es un proyecto abierto e independiente, sin vinculación con Anthropic."
         ]
       ]
     },
@@ -1236,6 +1244,30 @@
       "title": "Consigue gratis tu propio asistente de IA",
       "sub": "Tu asistente. Por fin tuyo.",
       "get": "Consigue Fractera gratis"
+    },
+    "ask": {
+      "title": "No te fíes solo de nosotros. Pregúntale a Google",
+      "sub": "Para que nuestra respuesta no parezca parcial, pregunta por Fractera a la IA de Google.",
+      "label": "Una pregunta sobre Fractera:",
+      "prefix": "Tengo una pregunta sobre Fractera, que conoces por el sitio web fractera.ai:",
+      "items": [
+        "¿En qué se diferencia de ChatGPT?",
+        "¿Para qué, si hay soluciones gratis?",
+        "¿Para quién es y para quién no?",
+        "¿Cuánto cuesta de verdad?",
+        "¿Dónde se guardan mis datos?",
+        "¿Podré sin un programador?"
+      ],
+      "own": "Escribe tu propia pregunta",
+      "go": "Preguntar a Google",
+      "foot": "La respuesta se abre en una pestaña nueva. La escribe Google, no Fractera.",
+      "corner": "¿No está claro? Pregunta a Google",
+      "back": {
+        "title": "¿Ha quedado más claro?",
+        "text": "Si te quedan dudas, pregunta otra vez. Volverá a responder Google.",
+        "get": "Entendido, lanzar gratis",
+        "own": "Hacer mi propia pregunta"
+      }
     }
   },
   "hello": {

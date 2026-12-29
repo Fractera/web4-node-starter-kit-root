@@ -1191,6 +1191,10 @@
       "sub": "Serveur, domaine, prix et ce que voit Telegram.",
       "items": [
         [
+          "Fractera peut-elle créer des applications plus complexes que Claude Duet ou Codex Dots ?",
+          "Oui. Duet et Dots aident surtout au quotidien : réunions, messages, tâches. Fractera apporte en plus la base d’un produit bien à vous. La connexion des utilisateurs, les rôles, la base de données, les fichiers et la mémoire sont déjà prêts, et l’application s’assemble à partir de microservices : un seul peut suffire, ou il en faudra des centaines. Chacun a sa tâche et son propre agent Claude Code, et ensemble ils forment un seul système. On peut ainsi créer la gestion d’un atelier de machines CNC : travaux, file d’attente, charge, contrôle. Ou un service avec les fonctions de Facebook, Airbnb ou Uber pour votre ville ou votre secteur. Même la livraison dans votre ville, à la manière de Glovo, est à votre portée grâce au moteur Geochron intégré. Ou un espace de travail pour un bureau de 60 personnes au maximum, où chacun a son agent et où les tâches de toute l’équipe sont coordonnées. Plus la charge est forte, plus le serveur doit être puissant."
+        ],
+        [
           "Ai-je besoin d’un serveur ?",
           "Non. Fractera fonctionne sur un ordinateur personnel ordinaire sous Windows, macOS ou Linux. Tant que l’ordinateur est allumé et connecté, l’agent vous répond dans Telegram. Un serveur vaut le coup si vous voulez que l’agent travaille jour et nuit, même ordinateur portable fermé. Vous pourrez le lancer plus tard sans rien changer sur votre ordinateur."
         ],
@@ -1229,6 +1233,10 @@
         [
           "Comment l’agent agit-il sur les sites et dans les applications ?",
           "Par votre navigateur. Telegram sert de télécommande : vous écrivez la tâche, et l’agent Claude Code travaille dans votre Chrome avec l’extension Claude, sur votre abonnement. Il déplace le curseur, ouvre des onglets, remplit des formulaires et clique sur des boutons en votre nom, par exemple pour saisir les enregistrements d’un domaine chez le registraire ou rassembler des informations sur plusieurs pages. La dernière étape reste la vôtre : l’agent ne saisit pas vos mots de passe et ne clique pas sur « Acheter », « Payer » ou « Publier ». Ces boutons, c’est vous qui les cliquez."
+        ],
+        [
+          "Pourquoi choisir Fractera s’il existe déjà Claude et ChatGPT ?",
+          "Fractera n’est pas un rival de Claude, elle fonctionne avec lui. Anthropic fournit un moteur puissant et Fractera construit autour de lui une machine pour votre tâche : sur votre ordinateur ou votre serveur, avec vos données. Un service tout fait est le même pour des millions de personnes ; ici, l’application est créée pour votre activité, et c’est vous qui la modifiez. Fractera est un projet ouvert et indépendant, sans lien avec Anthropic."
         ]
       ]
     },
@@ -1236,6 +1244,30 @@
       "title": "Obtenez gratuitement votre propre assistant IA",
       "sub": "Votre assistant. Enfin à vous.",
       "get": "Obtenir Fractera gratuitement"
+    },
+    "ask": {
+      "title": "Ne nous croyez pas sur parole. Demandez à Google",
+      "sub": "Pour que notre réponse ne paraisse pas partiale, interrogez l’IA de Google sur Fractera.",
+      "label": "Une question sur Fractera :",
+      "prefix": "J’ai une question sur Fractera, que tu connais par le site fractera.ai :",
+      "items": [
+        "Quelle différence avec ChatGPT ?",
+        "Pourquoi, s’il existe des solutions gratuites ?",
+        "Pour qui est-ce fait, et pour qui non ?",
+        "Combien ça coûte vraiment ?",
+        "Où sont stockées mes données ?",
+        "Puis-je m’en sortir sans développeur ?"
+      ],
+      "own": "Écrivez votre question",
+      "go": "Demander à Google",
+      "foot": "La réponse s’ouvre dans un nouvel onglet. C’est Google qui l’écrit, pas Fractera.",
+      "corner": "Pas clair ? Demandez à Google",
+      "back": {
+        "title": "Est-ce plus clair ?",
+        "text": "S’il vous reste des questions, posez-les. Google répondra de nouveau.",
+        "get": "Compris, lancer gratuitement",
+        "own": "Poser ma propre question"
+      }
     }
   },
   "hello": {

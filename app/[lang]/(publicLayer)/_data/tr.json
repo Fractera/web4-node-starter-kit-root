@@ -1191,6 +1191,10 @@
       "sub": "Sunucu, alan adı, fiyat ve Telegram'ın gördükleri.",
       "items": [
         [
+          "Fractera, Claude Duet veya Codex Dots'tan daha karmaşık uygulamalar oluşturabilir mi?",
+          "Evet. Duet ve Dots öncelikle günlük işlere yardım eder: toplantılar, yazışmalar, görevler. Fractera buna ek olarak kendi ürününüz için bir temel sunar. Kullanıcı girişi, roller, veritabanı, dosyalar ve hafıza baştan hazırdır; uygulama ise mikro hizmetlerden kurulur: bazen bir tanesi yeter, bazen yüzlercesi gerekir. Her birinin kendi görevi ve kendi Claude Code ajanı vardır, birlikte tek bir sistem gibi çalışırlar. Böylece CNC tezgâhlı bir atölyenin yönetimini kurabilirsiniz: işler, sıra, doluluk, kontrol. Ya da kendi şehriniz veya sektörünüz için Facebook, Airbnb veya Uber işlevlerine sahip bir hizmet. Yerleşik Geochron motoru sayesinde Glovo benzeri bir şehir içi teslimat hizmeti bile kurabilirsiniz. Ya da 60 kişiye kadar bir ofis için, herkesin kendi ajanının olduğu ve tüm ekibin görevlerinin birbiriyle uyumlu yürüdüğü bir çalışma ortamı. Yük arttıkça daha güçlü bir sunucu gerekir."
+        ],
+        [
           "Sunucuya ihtiyacım var mı?",
           "Hayır. Fractera, Windows, macOS veya Linux çalışan sıradan bir ev bilgisayarında çalışır. Bilgisayar açık ve internete bağlı olduğu sürece ajan size Telegram'da yanıt verir. Ajanın dizüstü kapalıyken bile gece gündüz çalışmasını istiyorsanız bir sunucu almaya değer. Sunucuyu daha sonra başlatabilirsiniz, bilgisayarınızda hiçbir şeyi değiştirmeniz gerekmez."
         ],
@@ -1229,6 +1233,10 @@
         [
           "Ajan sitelerde ve uygulamalarda nasıl çalışır?",
           "Tarayıcınız üzerinden. Telegram burada bir kumandadır: görevi siz yazarsınız, Claude Code ajanı da aboneliğinizle Chrome'unuzda Claude uzantısıyla çalışır. İmleci hareket ettirir, sekmeler açar, formları doldurur ve sizin adınıza düğmelere basar; örneğin kayıt şirketinde alan adı kayıtlarını girer ya da birkaç sayfadan bilgi toplar. Son adım size aittir: ajan parolalarınızı girmez ve \"Satın al\", \"Öde\" veya \"Yayınla\" düğmelerine basmaz. Bu düğmelere siz kendiniz basarsınız."
+        ],
+        [
+          "Claude ve ChatGPT varken Fractera'ya neden ihtiyacım var?",
+          "Fractera, Claude'un rakibi değildir, onunla çalışır. Anthropic güçlü bir motor sunar, Fractera ise bu motorun etrafında sizin işinize göre bir makine kurar: kendi bilgisayarınızda veya sunucunuzda ve kendi verilerinizle. Hazır bir hizmet milyonlarca kişi için aynıdır; burada ise uygulama sizin işiniz için kurulur ve onu siz değiştirirsiniz. Fractera bağımsız ve açık bir projedir, Anthropic ile bağlantılı değildir."
         ]
       ]
     },
@@ -1236,6 +1244,30 @@
       "title": "Kendi yapay zekâ asistanınızı ücretsiz edinin",
       "sub": "Asistanınız. Sonunda sizin.",
       "get": "Fractera'yı ücretsiz edinin"
+    },
+    "ask": {
+      "title": "Sadece bize inanmayın. Google’a sorun",
+      "sub": "Cevabımız taraflı görünmesin diye Fractera’yı Google’ın yapay zekâsına sorun.",
+      "label": "Fractera hakkında soru:",
+      "prefix": "fractera.ai sitesinden bildiğin Fractera hakkında bir sorum var:",
+      "items": [
+        "ChatGPT’den farkı ne?",
+        "Ücretsiz çözümler varken neden?",
+        "Kime uygun, kime değil?",
+        "Gerçekte ne kadar tutar?",
+        "Verilerim nerede saklanıyor?",
+        "Programcı olmadan başarabilir miyim?"
+      ],
+      "own": "Kendi sorunuzu yazın",
+      "go": "Google’a sor",
+      "foot": "Cevap yeni sekmede açılır. Onu Fractera değil, Google yazar.",
+      "corner": "Anlaşılmadı mı? Google’a sorun",
+      "back": {
+        "title": "Şimdi daha açık mı?",
+        "text": "Sorunuz kaldıysa yine sorun. Yine Google cevaplar.",
+        "get": "Anladım, ücretsiz kur",
+        "own": "Kendi sorumu sorayım"
+      }
     }
   },
   "hello": {

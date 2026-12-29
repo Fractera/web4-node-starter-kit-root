@@ -1191,6 +1191,10 @@
       "sub": "Server, Domain, Preis und was Telegram sieht.",
       "items": [
         [
+          "Kann Fractera komplexere Anwendungen bauen als Claude Duet oder Codex Dots?",
+          "Ja. Duet und Dots helfen vor allem im Alltag: Termine, Nachrichten, Aufgaben. Fractera gibt dir zusätzlich das Fundament für ein eigenes Produkt. Anmeldung, Rollen, Datenbank, Dateien und Gedächtnis sind von Anfang an fertig, und die Anwendung entsteht aus Microservices: Manchmal reicht einer, manchmal braucht es Hunderte. Jeder hat seine eigene Aufgabe und seinen eigenen Claude-Code-Agenten, und zusammen arbeiten sie als ein System. So lässt sich die Steuerung einer Werkstatt mit CNC-Maschinen organisieren: Aufträge, Warteschlange, Auslastung, Kontrolle. Oder ein Dienst mit den Funktionen von Facebook, Airbnb oder Uber für deine Stadt oder Branche. Sogar ein Lieferdienst für deine Stadt, ähnlich wie Glovo, ist dank der eingebauten Geochron-Engine machbar. Oder eine Arbeitsumgebung für ein Büro mit bis zu 60 Personen, in der jeder seinen eigenen Agenten hat und die Aufgaben des ganzen Teams aufeinander abgestimmt sind. Je höher die Last, desto stärker muss der Server sein."
+        ],
+        [
           "Brauche ich einen Server?",
           "Nein. Fractera läuft auf einem normalen Heimcomputer mit Windows, macOS oder Linux. Solange der Computer an ist und Internet hat, antwortet dir der Agent in Telegram. Ein Server lohnt sich, wenn der Agent rund um die Uhr arbeiten soll, auch bei zugeklapptem Laptop. Du kannst ihn später starten, und an deinem Computer musst du dafür nichts ändern."
         ],
@@ -1229,6 +1233,10 @@
         [
           "Wie handelt der Agent auf Websites und in Apps?",
           "Über deinen Browser. Telegram ist hier die Fernbedienung: Du schreibst die Aufgabe, und der Claude-Code-Agent arbeitet in deinem Chrome mit der Claude-Erweiterung über dein Abo. Er bewegt den Cursor, öffnet Tabs, füllt Formulare aus und klickt Buttons in deinem Namen, zum Beispiel trägt er Domain-Einträge beim Registrar ein oder sammelt Angaben von mehreren Seiten. Der letzte Schritt bleibt bei dir: Der Agent gibt deine Passwörter nicht ein und klickt nicht auf „Kaufen“, „Bezahlen“ oder „Veröffentlichen“. Diese Buttons klickst du selbst."
+        ],
+        [
+          "Wozu brauche ich Fractera, wenn es Claude und ChatGPT gibt?",
+          "Fractera ist kein Rivale von Claude, es läuft damit. Anthropic liefert einen starken Motor, und Fractera baut darum herum eine Maschine für deine Aufgabe: auf deinem Computer oder Server und mit deinen Daten. Ein fertiger Dienst ist für Millionen Menschen derselbe, hier entsteht die Anwendung für dein Vorhaben, und du änderst sie selbst. Fractera ist ein unabhängiges offenes Projekt und nicht mit Anthropic verbunden."
         ]
       ]
     },
@@ -1236,6 +1244,30 @@
       "title": "Hol dir deinen eigenen KI-Assistenten kostenlos",
       "sub": "Dein Assistent. Endlich deiner.",
       "get": "Fractera kostenlos holen"
+    },
+    "ask": {
+      "title": "Glaub nicht nur uns. Frag Google",
+      "sub": "Damit unsere Antwort nicht voreingenommen wirkt, frag die KI von Google nach Fractera.",
+      "label": "Eine Frage zu Fractera:",
+      "prefix": "Ich habe eine Frage zu Fractera, das du von der Website fractera.ai kennst:",
+      "items": [
+        "Was ist anders als bei ChatGPT?",
+        "Wozu, wenn es kostenlose Lösungen gibt?",
+        "Für wen passt es und für wen nicht?",
+        "Was kostet es wirklich?",
+        "Wo liegen meine Daten?",
+        "Schaffe ich das ohne Programmierer?"
+      ],
+      "own": "Schreib deine eigene Frage",
+      "go": "Google fragen",
+      "foot": "Die Antwort öffnet sich in einem neuen Tab. Google schreibt sie, nicht Fractera.",
+      "corner": "Unklar? Frag Google",
+      "back": {
+        "title": "Ist es jetzt klarer?",
+        "text": "Wenn noch Fragen offen sind, frag weiter. Google antwortet wieder.",
+        "get": "Alles klar, kostenlos starten",
+        "own": "Eigene Frage stellen"
+      }
     }
   },
   "hello": {

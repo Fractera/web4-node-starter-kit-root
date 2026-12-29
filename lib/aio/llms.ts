@@ -75,6 +75,8 @@ export function buildLlmsTxt(lang: string): string {
   const w = homeWords(lang)
   const day = dayWords(lang)
   const ru = lang === 'ru'
+  // the first question of the home's FAQ, whole, before everything else (Roma to the core, 3117: «чтобы этот ответ не затерялся llms, llms full и index.md»)
+  for (const [q, a] of w.faq.items.slice(0, 1)) out.push(`## ${q}`, '', a, '')
   out.push(ru ? '## Что умеет узел' : '## What the node does', '', `${w.hero.lead}.`, '')
   // the green key of the home's first screen: a launch on Fractera's server and its price
   if (w.hero.fast) out.push(`**[${w.hero.fast}](${mdUrlFor(lang, `/launch/${slugOf('hq')}`)})** · ${priced(launchWords(lang).hub.ways.hq.price, lang)}`, '')

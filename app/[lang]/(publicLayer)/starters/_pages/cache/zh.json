@@ -167,7 +167,7 @@
       "items": [
         "[小应用的数据库](/zh/starters/database)：今天的浏览量由它来数，计划里它会从这里收到总数。",
         "其他几种存储都已经在工作：[地址长久的文件](/zh/starters/file-storage)、[向量](/zh/starters/vector-database)和[事实之间的关系](/zh/starters/knowledge-graph)。",
-        "[做出这个服务的模具](/zh/starters/service-template)：它带着一个处理长任务的队列，现在就能用，所以邮件和图片不必等缓存。",
+        "[带队列的启动包](/zh/starters/service-template)：它带着一个处理长任务的队列，现在就能用，所以邮件和图片不必等缓存。",
         "谁来唤醒节点上的服务、让它们睡下，写在 [AI agent orchestrator](/en/ai-workspace-architect/ai-agent-orchestrator)（英文）。"
       ],
       "bid": "ks018"

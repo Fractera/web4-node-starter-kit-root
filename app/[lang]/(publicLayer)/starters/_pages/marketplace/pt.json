@@ -206,7 +206,7 @@
     {
       "kind": "text-list",
       "items": [
-        "[Modelo de microsserviço de IA](/pt/starters/service-template): a loja não tinha nada que servisse, então o núcleo faz um serviço novo a partir desta base.",
+        "[Servidor de ferramentas de IA](/pt/starters/service-template): a loja não tinha nada que servisse, então o núcleo faz um serviço novo a partir deste starter.",
         "[Banco de dados do nó](/pt/starters/database): lá está escrito o que você pegou, comprou e recusou, e a mesma oferta não vem duas vezes.",
         "[Stripe para os seus clientes](/pt/starters/payments): esta página é sobre o que você compra, aquela sobre o que você vende.",
         "O lado de quem vende, os preços e o caminho de uma compra estão em [AI microservices marketplace](/en/ai-workspace-architect/ai-microservices-marketplace) (em inglês)."
@@ -259,7 +259,7 @@
         ],
         [
           "Estado",
-          "funciona, a prateleira é nova",
+          "funciona, por enquanto com um serviço pago",
           "prévia, segundo os autores",
           "funciona"
         ]
@@ -293,7 +293,7 @@
     {
       "kind": "text-list",
       "items": [
-        "A prateleira está quase vazia: há um serviço pago à venda, uma busca na web pelo Exa por 7 dólares.",
+        "O catálogo acabou de abrir: há um serviço pago à venda, uma busca na web pelo Exa por 7 dólares.",
         "Um serviço grátis já foi instalado do primeiro ao último clique. Uma compra paga ainda não foi vista até o fim.",
         "Um serviço pronto é um começo. Pode precisar de trabalho para o seu caso."
       ],

@@ -30,10 +30,10 @@
       ],
       [
         "How it is built",
-        "Each service has its own repository, process, port, version and Claude Code agent. Services communicate over HTTP through published contracts, and each application's key is derived with HMAC-SHA256. There is no access to another service's code or tables. The core keeps the registry, creates services from a template with a pinned version, checks their availability every 30 seconds and restarts those that do not respond. No model is involved."
+        "Each service has its own repository, process, port, version and Claude Code agent. Services communicate over HTTP through published contracts, and each application's key is derived with HMAC-SHA256. There is no access to another service's code or tables. The core keeps the registry, creates services from a starter with a pinned version, checks their availability every 30 seconds and restarts those that do not respond. No model is involved."
       ],
       [
-        "Why nineteen starters",
+        "Why so many starters",
         "The infrastructure layer is moved out of the products: authentication, SQLite with a separate file per application, file storage, embeddings, vector search, the LightRAG graph, memory, configuration, payments. A new product receives this layer when it is created and contains only business logic. The agent does not generate the layer again and spends no tokens on it."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "A Claude Code agent lives inside. It is a starter, make it yours:"
   },
   "groups": {
-    "yours": "Your first one",
+    "yours": "Your first product",
     "base": "Foundation",
     "keep": "Storage",
     "think": "Memory and search",
@@ -69,6 +69,16 @@
     "make": "For new services"
   },
   "parts": {
+    "native": {
+      "name": "Native starter",
+      "title": "Native starter: a tool server for all your apps",
+      "gold": "An empty server to which the agent adds what you ask for.",
+      "text": [
+        "Pictures, photos, video, sound, voice, market data, sales: when several apps need such a function, each of them gets its own code, its own key and its own bill for it. A native element takes one kind of work on itself, and all the apps of the node send their requests to one address.",
+        "The key check, the cost of every request, protection from paying twice and long work that continues after a power cut are ready. There are no tools at the start: you name the one you need in words or by voice, and the agent writes the code and checks it. A service is replaced in one place, and the apps do not change. The limit: it does not speak MCP and refuses agents from outside the node. For products with a site there is another starter, the Personal HQ."
+      ],
+      "ask": "Add a tool that makes pictures for all my apps"
+    },
     "hq": {
       "name": "Personal HQ",
       "title": "Personal HQ: a product template with an agent and a Mini App",
@@ -272,16 +282,6 @@
         "to come"
       ],
       "ask": "Connect Valkey and open doors for counters"
-    },
-    "native": {
-      "name": "Template",
-      "title": "Service template: the base of a shared tool",
-      "gold": "A template for a shared service: doors, keys, a job queue and an agent.",
-      "text": [
-        "A function needed by several applications is moved into a shared service. The requirements for such services are the same: verifying the caller, handling each caller's keys, idempotency, a job queue. The template implements them once.",
-        "The caller is identified by its key, not by the content of the request. A paid provider is called with the key of the application that made the request. A job with the same key runs once and survives a restart. More than fifty checks precede a build. The limit: the template does no work by itself. Products have a different one, from which the Personal HQ is created."
-      ],
-      "ask": "Build a cover generator that uses the key of each app"
     }
   },
   "store": {

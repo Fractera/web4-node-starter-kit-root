@@ -30,10 +30,10 @@
       ],
       [
         "Como é construído",
-        "Cada serviço tem repositório, processo, porta, versão e agente Claude Code próprios. Os serviços se comunicam por HTTP por meio de contratos publicados, e a chave de cada aplicação é calculada com HMAC-SHA256. Não há acesso ao código nem às tabelas dos outros. O núcleo mantém o registro, cria serviços a partir de um template com versão fixada, verifica a disponibilidade deles a cada 30 segundos e reinicia os que não respondem. Nenhum modelo participa disso."
+        "Cada serviço tem repositório, processo, porta, versão e agente Claude Code próprios. Os serviços se comunicam por HTTP por meio de contratos publicados, e a chave de cada aplicação é calculada com HMAC-SHA256. Não há acesso ao código nem às tabelas dos outros. O núcleo mantém o registro, cria serviços a partir de um starter com versão fixada, verifica a disponibilidade deles a cada 30 segundos e reinicia os que não respondem. Nenhum modelo participa disso."
       ],
       [
-        "Para que dezenove starters",
+        "Para que tantos starters",
         "A camada de infraestrutura fica fora dos produtos: autenticação, SQLite com um arquivo por aplicação, armazenamento de arquivos, embeddings, busca vetorial, grafo LightRAG, memória, configuração, pagamentos. Um produto novo a recebe ao ser criado e contém apenas a lógica de negócio. O agente não gera essa camada de novo nem gasta tokens com ela."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "Um agente Claude Code mora aqui dentro. É um starter, deixe do seu jeito:"
   },
   "groups": {
-    "yours": "O primeiro, o seu",
+    "yours": "O seu primeiro produto",
     "base": "Alicerce",
     "keep": "Armazenamento",
     "think": "Memória e busca",
@@ -69,6 +69,16 @@
     "make": "Para serviços novos"
   },
   "parts": {
+    "native": {
+      "name": "Starter nativo",
+      "title": "Starter nativo: um servidor de ferramentas para todos os seus apps",
+      "gold": "Um servidor vazio ao qual o agente acrescenta o que você pede.",
+      "text": [
+        "Imagens, fotos, vídeo, som, voz, bolsa, vendas: quando vários apps precisam de uma função assim, cada um acaba com o próprio código, a própria chave e a própria conta. Um elemento nativo assume um tipo de trabalho, e todos os apps do nó enviam os pedidos a um só endereço.",
+        "A verificação da chave, o custo de cada pedido, a proteção contra pagar duas vezes e o trabalho longo que continua depois de um apagão já estão prontos. No começo não há ferramentas: você diz de qual precisa, por escrito ou por voz, e o agente escreve e confere o código. Um serviço é trocado em um só lugar, e os apps não mudam. O limite: ele não fala MCP e recusa agentes de fora do nó. Para produtos com site há outro starter, o QG pessoal."
+      ],
+      "ask": "Acrescente uma ferramenta que cria imagens para todos os meus apps"
+    },
     "hq": {
       "name": "QG pessoal",
       "title": "QG pessoal: modelo de produto com agente e Mini App",
@@ -272,16 +282,6 @@
         "em breve"
       ],
       "ask": "Conecte o Valkey e abra portas para contadores"
-    },
-    "native": {
-      "name": "Modelo",
-      "title": "Modelo de serviço: a base de uma ferramenta comum",
-      "gold": "Um modelo de serviço comum: portas, chaves, fila de trabalhos e agente.",
-      "text": [
-        "Uma função de que várias aplicações precisam vai para um serviço comum. Os requisitos desses serviços são os mesmos: verificação de quem chama, tratamento das chaves alheias, idempotência, fila de trabalhos. O template os implementa uma única vez.",
-        "Quem chama é identificado pela chave, e não pelo conteúdo da requisição. Um provedor pago é chamado com a chave da aplicação que fez o pedido. Um trabalho com a mesma chave é executado uma vez e sobrevive a um reinício. Mais de cinquenta verificações precedem uma compilação. O limite: sozinho, o template não faz trabalho nenhum. Para produtos existe outro, do qual é criado o QG pessoal."
-      ],
-      "ask": "Construa um gerador de capas que use a chave de cada app"
     }
   },
   "store": {

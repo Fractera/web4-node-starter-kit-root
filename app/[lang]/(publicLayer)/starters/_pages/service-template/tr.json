@@ -1,30 +1,30 @@
 {
-  "title": "Yapay zekâ mikroservis şablonu: her uygulamaya tek bir iş",
-  "description": "Next.js ile yapay zekâ mikroservis şablonu: kapılar, anahtarlar, elektrik kesintisinden sağ çıkan işler, içinde Claude Code. FastMCP ve Mastra ile kıyas.",
-  "keywords": "yapay zekâ mikroservis şablonu, Next.js mikroservis şablonu, FastMCP alternatifi, Mastra alternatifi, Claude Code servisi, yapay zekâ araç sunucusu",
+  "title": "Yapay zekâ araç sunucusu: tüm uygulamalar için başlangıç paketi",
+  "description": "Next.js ile boş bir yapay zekâ araç sunucusu: anahtarlar, her isteğin maliyeti ve içinde Claude Code ajanı. FastMCP ve Mastra ile kıyas. MIT.",
+  "keywords": "yapay zekâ araç sunucusu, mikroservis başlangıç paketi, FastMCP alternatifi, Mastra alternatifi, Next.js başlangıç paketi, Claude Code ajanı, yapay zekâ ajanları için araçlar",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Bütün uygulamalarınız için bir servisin doğduğu taslak: bir resim üreteci, bir posta gönderimi, bir web araması. Kapılar, anahtarlar, iş kuyruğu, denetimler ve bir ajan içindedir. Siz bir işi anlatırsınız, yeni servisin ajanı onu kurar.",
+      "text": "Yerel başlangıç paketi, düğümünüzde bütün uygulamalar için tek tür iş yapan bir program oluşturur: resim, video, ses, borsa verisi, satış. Henüz hiçbir aracı yoktur. Hangisinin gerektiğini yazarak ya da sesle söylersiniz, içindeki Claude Code ajanı kodunu yazar.",
       "bid": "ls000"
     },
     {
       "kind": "text-h2",
-      "text": "Mikroservis şablonu hangi sorunu çözer",
+      "text": "Yapay zekâ araç sunucusu hangi sorunu çözer",
       "bid": "ls001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Üç uygulamaya resim gerekir ve her ajan kendi üretecini, kendi anahtarı ve kendi hatalarıyla yazar.",
-        "Tek bir ajan için yapılmış araç bir geceyi atlatamaz: bilgisayar yeniden başlar, mektup ya iki kez gider ya hiç.",
-        "Birkaç kişi ücretli bir sağlayıcıyı kullanınca kimin isteğinin ne tuttuğunu kimse bilmez."
+        "Üç uygulamaya aynı işlev gerekiyor. Ortak sunucu olmadan bu, üç ayrı kod, üç anahtar ve sağlayıcıdan üç fatura demektir.",
+        "Sunucu işin yapıldığını hatırlamıyorsa, bir arızadan sonra yinelenen istek ikinci kez ödenir.",
+        "Model ya da sağlayıcı değişikliği, onu çağıran her uygulamada düzeltme gerektirir."
       ],
       "bid": "ls002"
     },
     {
       "kind": "text-p",
-      "text": "Birçok uygulamanın kullanacağı araçlar ve böyle bir aracı satmak isteyen geliştiriciler içindir.",
+      "text": "Paket, birkaç uygulaması olan düğüm sahibi ve başkaları için araç yapan geliştirici içindir.",
       "bid": "ls003"
     },
     {
@@ -35,21 +35,21 @@
     {
       "kind": "text-list",
       "items": [
-        "Servis kimin çağırdığını anahtardan bilir, isteğin sözlerinden asla. Bir uygulama kendini başkasının adıyla tanıtamaz.",
-        "Çağıran öder. Ücretli sağlayıcı, isteyen uygulamanın anahtarıyla çağrılır; herkes yalnızca kendi geçmişini görür ve her yanıt ne tuttuğunu söyler.",
-        "Bir iş, çağıranın ona verdiği anahtarla tanınır. İki kez istense de tek iştir. Elektrik kesintisinden sonra sakladıklarıyla yeniden başlar ve önce dış dünyaya mektubun gidip gitmediğini sorar.",
-        "Servisin kendi geliştiricisi vardır. Klasöründe mühürlü talimatı, becerileri ve Telegram’da botu olan bir Claude Code ajanı yaşar ve sözünüzle servisi değiştirir."
+        "Uygulama anahtarından tanınır. Düğüm her birine ayrı bir anahtar verir, uygulama yalnızca kendi isteklerini görür.",
+        "Her isteğin bir numarası vardır. Aynı numarayla yinelenen istek hazır yanıtı alır ya da süren işe katılır, iş ikinci kez yapılmaz.",
+        "Kimin ödediği servisin açıklamasında yazar: kendi anahtarıyla uygulama, düğümün sahibi ya da hiç kimse. Maliyet her yanıtta yer alır.",
+        "Ret kendini açıklar. Nedenini, kimin harekete geçeceğini ve sonraki adımı söyler. İş başlamadan önceki ret ücretsizdir."
       ],
       "bid": "ls005"
     },
     {
       "kind": "text-h2",
-      "text": "Neden her sunucuyla birlikte gelir",
+      "text": "Neden her düğümle birlikte gelir",
       "bid": "ls006"
     },
     {
       "kind": "text-p",
-      "text": "Bu çalışan bir servis değil, hepsinin kalıbıdır. Bir düğümün on bir servisi ondan yapıldı; bu yüzden aynı kapıları, aynı kilidi ve aynı denetimleri vardır, birini bilen ajan hepsini bilir. Çekirdek şablonun adresini ve kesin sürümünü saklar; komşularda ve mağazada ihtiyacınız olan şey yoksa ondan yeni bir servis yapar. Böylece bir sunucu kendi kendine büyüyebilir, ilk gün de bir yıl sonra da.",
+      "text": "Fractera’da kodu ajanlar yazar ve bir sahibin hangi araca gerek duyacağı önceden bilinmez. Bu yüzden düğüm, değişmez bir işlev kümesi yerine istenen işlevi eklemenin yolunu alır. Çekirdek bu paketten yerel bir öğe oluşturur, ona adres, anahtarlar ve bir ajan verir. Ortak bölüm hepsinde aynıdır: birini çağırabilen uygulama ötekileri de çağırır.",
       "bid": "ls007"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "kind": "text-p",
-      "text": "Şablon tamamlanmak için vardır. Claude Code yeni servise kodla birlikte gelir, isteğinizi okur ve işi kurar; iskelet ise denenmiş haliyle kalır.",
+      "text": "Pakette bilerek araç yoktur: onları öğenin klasöründe yaşayan Claude Code ajanı ekler. Aracın klasörünü açar, kodu yazar, dener ve yeni sürümü çalışanın yanında gösterir.",
       "bid": "ls009"
     },
     {
@@ -70,9 +70,9 @@
     {
       "kind": "text-list",
       "items": [
-        "“Gönderiler için kapak çizen bir servis yap”",
-        "“Her sabah üç rakibin fiyatlarını topla”",
-        "“Uygulamalarım adına e-posta gönder”"
+        "“Açıklamadan resim üreten bir araç ekle”",
+        "“Konuşma tanımayı bağla, ücreti isteyen uygulama ödesin”",
+        "“Hisse fiyatlarını dakikada bir yenileyen bir araç ekle”"
       ],
       "bid": "ls011"
     },
@@ -95,115 +95,115 @@
       ],
       "rows": [
         [
-          "İskelet",
+          "Sunucu",
           "Next.js 16.2, React 19, TypeScript",
-          "tek sunucuda sayfalar ve kapılar"
+          "uygulamalara yanıt verir ve kılavuzlu bir site gösterir"
         ],
         [
-          "Çağıranın denetimi",
-          "her uygulamanın anahtarı",
-          "kim soruyor ve ne yapabilir"
+          "Araç",
+          "own/tools klasörü: açıklama, program, örnekler",
+          "tek işlev, adresi klasörün adından oluşur"
         ],
         [
-          "Ücretli çağrılar",
-          "tek işlev, paidCall",
-          "çağıranın anahtarı, maliyet, günlükte bir satır"
+          "Servis",
+          "own/engines klasörü, engine.json dosyası",
+          "model, fiyat, hangi anahtarın ödediği"
         ],
         [
-          "İşler",
-          "POST, GET ve DELETE /api/jobs",
-          "sırada, çalışıyor, bekliyor, bitti, başarısız, iptal"
+          "Uzun iş",
+          "kuyruk ve her istek için bir dosya",
+          "elektrik kesintisinden sonra bitmemiş parçadan sürer"
+        ],
+        [
+          "Kayıt defteri",
+          "her istek için bir satır, 90 gün saklanır",
+          "kim istedi, araç, sonuç, süre, maliyet"
         ],
         [
           "Ajan",
-          "Claude Code, mühürlü bir talimat",
-          "servisi kurar ve onarır"
+          "Claude Code, talimat ve beceriler",
+          "araç ekler ve servisleri değiştirir"
         ],
         [
           "Denetimler",
-          "derlemeden önce elliden fazla adım",
-          "kırmızı olan durdurur"
-        ],
-        [
-          "Kart",
-          "bir pasaport ve bir A2A kartı",
-          "komşulara ne yapabildiğini söyler"
+          "npm run prebuild, yaklaşık 15 saniye",
+          "kırmızı olan derlemeyi durdurur"
         ]
       ],
       "bid": "ls014"
     },
     {
       "kind": "text-h2",
-      "text": "Ne alır, ne verir",
+      "text": "Ne alır, ne döndürür",
       "bid": "ls015"
     },
     {
       "kind": "text-table",
       "head": [
         "İstek",
-        "Alır",
-        "Verir"
+        "Aldığı",
+        "Döndürdüğü"
       ],
       "rows": [
         [
-          "sizin kendi kapınız",
-          "siz neye karar verirseniz, kartta örneğiyle",
-          "sonucu ve maliyetini"
+          "`POST /api/callers/<app>/tools/<group>/<tool>`",
+          "isteğin numarası ve aracın açıklamasındaki alanlar",
+          "sonuç ve maliyeti ya da nedeniyle birlikte ret"
         ],
         [
-          "`POST /api/jobs`",
-          "aracı, çağıranın iş için verdiği anahtarı, girdiyi",
-          "durumu ve ne zaman hazır olmayı düşündüğünü"
+          "`GET /api/callers/<app>/jobs/<number>`",
+          "isteğin numarası",
+          "durum ve ertesi günün sonuna dek saklanan yanıt"
         ],
         [
-          "`GET /api/jobs/<key>`",
-          "işin anahtarını",
-          "durumu, sonucu ya da nedeni"
+          "`DELETE /api/callers/<app>/jobs/<number>`",
+          "isteğin numarası",
+          "durdurulmuş iş"
         ],
         [
-          "`DELETE /api/jobs/<key>`",
-          "işin anahtarını",
-          "durdurulmuş bir iş"
+          "`GET /api/callers/<app>/access`",
+          "uygulamanın anahtarı",
+          "hangi servislerin ona açık olduğu"
         ],
         [
-          "`GET /api/own-service-props`",
+          "`GET /api/contract`",
           "hiçbir şey",
-          "servisin pasaportunu"
+          "bütün araçların grupları ve JSON Schema açıklamaları"
         ]
       ],
       "bid": "ls016"
     },
     {
       "kind": "text-h2",
-      "text": "Üstünlükler ve nereden doğrulanacağı",
+      "text": "Üstünlükleri ve nerede denetlenir",
       "bid": "ls017"
     },
     {
       "kind": "text-table",
       "head": [
         "Üstünlük",
-        "Nereden doğrulanır"
+        "Nerede denetlenir"
       ],
       "rows": [
         [
-          "On uygulamaya tek araç",
-          "servis bir tane, çağıranlar anahtarla ayrılır"
+          "Sağlayıcı tek yerde değişir",
+          "own/engines klasörü, uygulamalara dokunulmaz"
         ],
         [
-          "Hiçbir şey iki kez gitmez",
-          "README’deki iş anahtarı kuralı, npm run test:jobs testleri"
+          "Yineleme iki kez ödenmez",
+          "isteğin numarası, npm run test:requests testleri"
         ],
         [
-          "Dürüst hesaplar",
-          "paidCall’u atlayan ücretli çağrı denetimden geçmez"
+          "Kimse başka uygulamanın anahtarını harcamaz",
+          "her uygulama için ayrı anahtar dosyası, lib/requests/keys.mjs"
         ],
         [
-          "Yeni ajan hemen işe yarar",
-          "talimat, beceriler ve denetimler klasörde"
+          "Güncelleme işinizi silmez",
+          "size ait her şey own klasöründedir, check-tree denetimi"
         ],
         [
-          "Servisiniz sizin kalır",
-          "şablonun yeni sürümü doğmuş bir servise dokunmaz"
+          "Giderler başkasının sözleri okunmadan görülür",
+          "kayıtta isteğin sözleri yoktur, npm run callers"
         ]
       ],
       "bid": "ls018"
@@ -216,78 +216,70 @@
     {
       "kind": "text-list",
       "items": [
-        "[Kendi sunucunuzda giriş](/tr/starters/auth): yeni servis kimin geldiğini ona sorar ve giriş kodu yazmaz.",
-        "[Kendi tablosu](/tr/starters/database): servis anahtarını doğarken alır ve kayıtlarını orada tutar.",
-        "[Hazır servisler mağazası](/tr/starters/marketplace): önce oraya bakın. Taslak, henüz kimsenin yapmadığı şey içindir.",
-        "[Sitelerin dinlediği ayarlar](/tr/starters/settings): yeni servisin sayfaları adını ve dillerini oradan alır.",
-        "[Hızlı sayaçlar](/tr/starters/cache): henüz kurulmamış tek komşu ve şimdilik taslak olarak duran bir servis örneği.",
-        "Tek bir işin neden kendi sunucusunu hak ettiği [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) belgesinde savunuluyor (İngilizce)."
+        "[Kendi sunucunuzda giriş](/tr/starters/auth): herkesin açamayacağı bir sayfa gelenin kim olduğunu ona sorar, öğe giriş kodu yazmaz.",
+        "[Kendine ait bir tablo](/tr/starters/database): kayıt tutması gereken araç orada komşulara kapalı kendi alanını alır.",
+        "[Hazır servislerin mağazası](/tr/starters/marketplace): önce oraya bakın. Yerel başlangıç paketi, henüz kimsenin yapmadığı şey içindir.",
+        "[Sitelerin dinlediği ayarlar](/tr/starters/settings): yeni bir öğenin sayfaları adını ve anahtarlarını oradan alır.",
+        "Tek tür işin neden kendi sunucusunu hak ettiği [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) belgesinde anlatılır (İngilizce)."
       ],
       "bid": "ls020"
     },
     {
       "kind": "text-h2",
-      "text": "FastMCP, Mastra ve ShipFast ile karşılaştırma",
+      "text": "FastMCP ve Mastra ile karşılaştırma",
       "bid": "ls021"
     },
     {
       "kind": "text-table",
       "head": [
         "",
-        "Bu şablon",
+        "Bu paket",
         "FastMCP",
-        "Mastra",
-        "ShipFast"
+        "Mastra"
       ],
       "rows": [
         [
-          "Ne olduğu",
-          "ajanıyla birlikte bütün bir servis",
+          "Nedir",
+          "hazır bir sunucu, henüz araçsız",
           "MCP sunucuları için bir çatı",
-          "ajanlar için bir çatı",
-          "tek ürünün hazır temeli"
+          "ajanlar ve uygulamalar için bir çatı"
         ],
         [
           "Dil",
-          "TypeScript",
-          "Python",
-          "TypeScript",
-          "JavaScript ya da TypeScript"
+          "TypeScript ve JavaScript",
+          "Python, TypeScript sürümü de var",
+          "TypeScript"
         ],
         [
-          "Onu kim çağırır",
-          "sunucunuzun uygulamaları ve ajanları",
+          "Kim çağırır",
+          "düğümünüzün uygulamaları ve ajanları, HTTP ile",
           "herhangi bir MCP istemcisi",
-          "kodunuz",
-          "insanlar"
+          "sizin kodunuz ve MCP istemcileri"
         ],
         [
-          "Giriş, veritabanı, dosyalar",
-          "komşulardan, hazır",
-          "siz eklersiniz",
-          "siz eklersiniz",
-          "giriş ve ödemeler içinde"
+          "Anahtarlar, maliyet ve istek kaydı",
+          "içinde",
+          "siz yazarsınız",
+          "siz yazarsınız"
         ],
         [
-          "İçinde kendi geliştiricisi",
-          "bir Claude Code ajanı",
-          "yok",
-          "yok",
-          "yok"
+          "Aracın kodunu kim yazar",
+          "içindeki ajan, sizin Claude aboneliğinizle",
+          "siz",
+          "siz"
         ],
         [
-          "Fiyat",
-          "ücretsiz, MIT",
-          "ücretsiz, açık",
-          "açık kaynak",
-          "bir kez, 199 dolardan başlar"
+          "Lisans",
+          "MIT",
+          "Apache 2.0",
+          "Apache 2.0, ee klasörleri dışında"
         ]
       ],
       "bid": "ls022"
     },
     {
       "kind": "text-p",
-      "text": "Diğerleriyle ilgili bilgiler 24 Aralık 2026’da kendi sayfalarından okundu.",
+      "text": "Diğerleriyle ilgili bilgiler 30 Aralık 2026’da kendi depolarından okundu.",
       "bid": "ls023"
     },
     {
@@ -298,24 +290,24 @@
     {
       "kind": "text-list",
       "items": [
-        "Bu şablon: bir sunucudaki birçok uygulama için, bir ajanın kurup baktığı bir araç.",
-        "FastMCP: Claude ve öteki MCP istemcileri için, Python’da, istediğiniz yere konan bir araç.",
-        "Mastra: kendi TypeScript ürününüzün içindeki ajan ve iş akışı mantığı.",
-        "ShipFast: girişi ve ödemeleri olan, müşterilere yönelik tek bir ürün."
+        "Bu paket: tek düğümde birkaç uygulama, ortak bir araç, kodu ajan yazar.",
+        "FastMCP: araç, düğümün dışındaki bir sohbetten ya da editörden çağrılmalıdır.",
+        "Mastra: kendi TypeScript ürününüzün içindeki ajan ve süreç mantığı."
       ],
       "bid": "ls025"
     },
     {
       "kind": "text-h2",
-      "text": "Sınırlar",
+      "text": "Sınırları",
       "bid": "ls026"
     },
     {
       "kind": "text-list",
       "items": [
-        "Taslak kendi başına hiçbir iş yapmaz.",
-        "Bir düğümde yaşar: giriş ve depolar komşulardan gelir.",
-        "Başka düğümlerin ajanları için çalışmak henüz açık değil."
+        "Araç olmadan öğe hiçbir iş yapmaz.",
+        "MCP konuşmaz: uygulama sıradan bir HTTP isteği gönderir.",
+        "Düğümün dışındaki ajanları reddeder.",
+        "İnsanlar onu görmez, sonucu bir uygulama gösterir."
       ],
       "bid": "ls027"
     },
@@ -324,16 +316,16 @@
       "title": "Sorular ve yanıtlar",
       "items": [
         {
-          "q": "Bir site ya da mağaza için hangi şablon?",
-          "a": "Öteki, uygulamalar için olan. Kişisel Karargâhınız ondan doğdu."
+          "q": "Programlama bilmek gerekir mi?",
+          "a": "Hayır. Hangi aracın ekleneceğini söylersiniz, öğenin içindeki ajan kodu yazar ve denetler."
         },
         {
-          "q": "Servis Python ile yazılabilir mi?",
-          "a": "İskelet TypeScript’tir. İçinde başka programlar başlatabilir, bilgi grafımızın Python’ı başlatması gibi."
+          "q": "Hangi modelleri kullanabilir?",
+          "a": "Kodu sizin aboneliğinizle Claude yazar. Aracın arkasındaki modeli siz seçersiniz, adı tek bir dosyada durur."
         },
         {
-          "q": "Ondan nasıl servis yaparım?",
-          "a": "Telegram’da ana ajana neyin eksik olduğunu söyleyin. Çekirdek kopyayı yapar ve ajanını uyandırır."
+          "q": "Ondan nasıl öğe oluştururum?",
+          "a": "Düğümün ana ajanına uygulamalarınıza hangi işin gerektiğini söyleyin. Öğeyi o oluşturur, ilk aracı ise artık öğenin kendi ajanından istersiniz."
         }
       ],
       "bid": "ls028"

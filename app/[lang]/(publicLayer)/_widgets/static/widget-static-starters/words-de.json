@@ -30,10 +30,10 @@
       ],
       [
         "Wie es aufgebaut ist",
-        "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einer Vorlage mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
+        "Jeder Dienst hat ein eigenes Repository, einen eigenen Prozess, Port, eine eigene Version und einen Agenten mit Claude Code. Die Dienste kommunizieren per HTTP über veröffentlichte Verträge, der Schlüssel jeder App wird mit HMAC-SHA256 berechnet. Zugriff auf fremden Code und fremde Tabellen gibt es nicht. Der Kern führt das Register, erzeugt Dienste aus einem Starter mit fester Version, prüft alle 30 Sekunden ihre Erreichbarkeit und startet die neu, die nicht antworten. Ein Modell ist daran nicht beteiligt."
       ],
       [
-        "Wozu neunzehn Starter",
+        "Wozu so viele Starter",
         "Die Infrastrukturschicht ist aus den Produkten herausgelöst: Anmeldung, SQLite mit eigener Datei pro App, Dateispeicher, Embeddings, Vektorsuche, LightRAG-Graph, Gedächtnis, Konfiguration, Zahlungen. Ein neues Produkt erhält sie bei der Erstellung und enthält nur Geschäftslogik. Der Agent erzeugt diese Schicht nicht noch einmal und verbraucht dafür keine Tokens."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "Im Inneren lebt ein Agent mit Claude Code. Es ist ein Starter, mach ihn zu deinem:"
   },
   "groups": {
-    "yours": "Dein erster",
+    "yours": "Dein erstes Produkt",
     "base": "Fundament",
     "keep": "Speicher",
     "think": "Gedächtnis und Suche",
@@ -69,6 +69,16 @@
     "make": "Für neue Dienste"
   },
   "parts": {
+    "native": {
+      "name": "Nativer Starter",
+      "title": "Nativer Starter: ein Tool-Server für alle deine Apps",
+      "gold": "Ein leerer Server, dem der Agent hinzufügt, worum du bittest.",
+      "text": [
+        "Bilder, Fotos, Video, Ton, Stimme, Börse, Verkäufe: Brauchen mehrere Apps so eine Funktion, bekommt jede dafür eigenen Code, einen eigenen Schlüssel und eine eigene Rechnung. Ein natives Element übernimmt eine Art von Arbeit, und alle Apps des Knotens schicken ihre Anfragen an eine Adresse.",
+        "Die Prüfung des Schlüssels, die Kosten jeder Anfrage, der Schutz vor doppelter Bezahlung und lange Arbeit, die nach einem Stromausfall weitergeht, sind fertig. Werkzeuge gibt es am Anfang keine: Du nennst das nötige in Worten oder per Sprache, der Agent schreibt und prüft den Code. Ein Dienst wird an einer Stelle ausgetauscht, die Apps ändern sich nicht. Die Grenze: Es spricht kein MCP und lehnt Agenten von außerhalb des Knotens ab. Für Produkte mit Website gibt es einen anderen Starter, die Persönliche Zentrale."
+      ],
+      "ask": "Füge ein Werkzeug hinzu, das Bilder für alle meine Apps erzeugt"
+    },
     "hq": {
       "name": "Persönliche Zentrale",
       "title": "Persönliche Zentrale: Produktvorlage mit Agent und Mini App",
@@ -272,16 +282,6 @@
         "folgt"
       ],
       "ask": "Binde Valkey ein und öffne Türen für Zähler"
-    },
-    "native": {
-      "name": "Vorlage",
-      "title": "Dienst-Vorlage: Grundlage für ein gemeinsames Werkzeug",
-      "gold": "Vorlage für einen gemeinsamen Dienst: Türen, Schlüssel, Auftragswarteschlange und Agent.",
-      "text": [
-        "Eine Funktion, die mehrere Apps brauchen, wird in einen gemeinsamen Dienst ausgelagert. Die Anforderungen an solche Dienste sind gleich: Prüfung des Aufrufers, Umgang mit fremden Schlüsseln, Idempotenz, Auftragswarteschlange. Die Vorlage setzt sie einmal um.",
-        "Der Aufrufer wird an seinem Schlüssel erkannt, nicht am Inhalt der Anfrage. Ein kostenpflichtiger Anbieter wird mit dem Schlüssel der App aufgerufen, die angefragt hat. Ein Auftrag mit demselben Schlüssel läuft einmal und übersteht einen Neustart. Einem Build gehen mehr als fünfzig Prüfungen voraus. Die Grenze: Die Vorlage selbst leistet keine Arbeit. Für Produkte gibt es eine andere, aus ihr entsteht die Persönliche Zentrale."
-      ],
-      "ask": "Bau einen Generator für Titelbilder, der den Schlüssel jeder App nutzt"
     }
   },
   "store": {

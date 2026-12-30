@@ -206,7 +206,7 @@
     {
       "kind": "text-list",
       "items": [
-        "[AI 微服务模板](/zh/starters/service-template)：商店里没有合适的，核心就用这个毛坯做一个新服务。",
+        "[AI 工具服务器](/zh/starters/service-template)：商店里没有合适的，核心就用这个启动包做一个新服务。",
         "[节点的数据库](/zh/starters/database)：你要了什么、买了什么、拒绝了什么都写在那里，同样的推荐不会来两次。",
         "[面向你自己客户的 Stripe](/zh/starters/payments)：这一页讲你买什么，那一页讲你卖什么。",
         "卖方那一侧、价格和购买的过程，见 [AI microservices marketplace](/en/ai-workspace-architect/ai-microservices-marketplace)（英文）。"
@@ -259,7 +259,7 @@
         ],
         [
           "状态",
-          "能用，货架还很新",
+          "能用，目前有一个收费服务",
           "按作者的说法是预览版",
           "能用"
         ]
@@ -293,7 +293,7 @@
     {
       "kind": "text-list",
       "items": [
-        "货架几乎是空的：在售的只有一个收费服务，用 Exa 做网页搜索，7 美元。",
+        "目录刚刚开放：在售的只有一个收费服务，用 Exa 做网页搜索，7 美元。",
         "免费服务已经从第一次点击走到最后一次，装成功了。收费的购买，我们还没有从头到尾看过一遍。",
         "现成的服务只是开头。用在你的情况里，也许还要再改。"
       ],

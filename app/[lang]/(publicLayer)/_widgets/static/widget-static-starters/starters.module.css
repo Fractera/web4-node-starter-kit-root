@@ -83,6 +83,12 @@
   .chip [data-m="now"] { animation: now 7s linear infinite alternate; }
   .chip [data-m="look"] { animation: look 7.5s ease-in-out calc(var(--i) * 2.5s) infinite both; }
   .chip [data-m="scan"] { animation: scan 3.8s ease-in-out infinite alternate; }
+  /* the jigsaw piece of the native starter: seven forms, seven scenes, 2.4 s each (puzzle.tsx) */
+  .chip :is([data-m="knob-out"], [data-m="notch-in"]) { transform-box: fill-box; transform-origin: center; }
+  .chip [data-m="knob-out"] { animation: knobout 16.8s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * -2.4s) infinite both; }
+  .chip [data-m="notch-in"] { animation: notchin 16.8s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * -2.4s) infinite both; }
+  .chip [data-m="scene"] { animation: scene 16.8s linear calc(var(--i) * 2.4s - 16.8s) infinite both; }
+  .chip [data-m="four"] { opacity: 0; }
   .chip [data-m="ring"] { animation: blink 3.2s ease-in-out infinite; }
   .page:has(.still [data-state="checked"]) .chip [data-m] { animation-play-state: paused; }
 }
@@ -96,3 +102,6 @@
 @keyframes now { from { transform: translateX(-26px); } to { transform: translateX(42px); } }
 @keyframes look { 0%, 100% { opacity: 0; } 12%, 30% { opacity: 1; } 42% { opacity: 0; } }
 @keyframes scan { from { transform: translateY(-36px); } to { transform: translateY(36px); } }
+@keyframes knobout { 14.29%, 28.57%, 57.14%, 85.71% { opacity: 0; transform: scale(0.2); } 0%, 11.69%, 31.17%, 54.54%, 88.31%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes notchin { 0%, 14.29%, 28.57%, 57.14%, 85.71%, 100% { opacity: 0; transform: scale(0.2); } 16.89%, 25.97%, 59.74%, 83.11% { opacity: 1; transform: scale(1); } }
+@keyframes scene { 0%, 13.4% { opacity: 1; } 15.2%, 98.2% { opacity: 0; } 100% { opacity: 1; } }

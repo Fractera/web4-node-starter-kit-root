@@ -30,10 +30,10 @@
       ],
       [
         "Comment c’est construit",
-        "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un template à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
+        "Chaque service a son dépôt, son processus, son port, sa version et son agent Claude Code. Les services communiquent en HTTP par des contrats publiés, et la clé de chaque application est calculée en HMAC-SHA256. Aucun accès au code ni aux tables des autres. Le noyau tient le registre, crée les services à partir d’un starter à version fixée, vérifie leur disponibilité toutes les 30 secondes et relance ceux qui ne répondent pas. Aucun modèle n’intervient."
       ],
       [
-        "Pourquoi dix-neuf starters",
+        "Pourquoi tant de starters",
         "La couche d’infrastructure est sortie des produits : authentification, SQLite avec un fichier par application, stockage de fichiers, embeddings, recherche vectorielle, graphe LightRAG, mémoire, configuration, paiements. Un nouveau produit la reçoit à sa création et ne contient que la logique métier. L’agent ne génère pas cette couche une seconde fois et n’y dépense aucun token."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "Un agent Claude Code vit à l’intérieur. C’est un starter, faites-en le vôtre :"
   },
   "groups": {
-    "yours": "Le premier, le vôtre",
+    "yours": "Votre premier produit",
     "base": "Fondations",
     "keep": "Stockage",
     "think": "Mémoire et recherche",
@@ -69,6 +69,16 @@
     "make": "Pour de nouveaux services"
   },
   "parts": {
+    "native": {
+      "name": "Starter natif",
+      "title": "Starter natif : un serveur d’outils pour toutes vos apps",
+      "gold": "Un serveur vide auquel l’agent ajoute ce que vous demandez.",
+      "text": [
+        "Images, photos, vidéo, son, voix, bourse, ventes : quand plusieurs apps ont besoin d’une telle fonction, chacune se retrouve avec son code, sa clé et sa facture. Un élément natif prend en charge un type de travail, et toutes les apps du nœud envoient leurs requêtes à une seule adresse.",
+        "Le contrôle de la clé, le coût de chaque requête, la protection contre le double paiement et le travail long qui reprend après une coupure sont déjà prêts. Au départ, il n’y a aucun outil : vous nommez celui qu’il vous faut, par écrit ou de vive voix, l’agent écrit le code et le vérifie. Un service se remplace à un seul endroit, les apps ne changent pas. La limite : il ne parle pas MCP et refuse les agents extérieurs au nœud. Pour les produits avec un site, il existe un autre starter, le QG personnel."
+      ],
+      "ask": "Ajoute un outil qui crée des images pour toutes mes apps"
+    },
     "hq": {
       "name": "QG personnel",
       "title": "QG personnel : un modèle de produit avec agent et Mini App",
@@ -272,16 +282,6 @@
         "à venir"
       ],
       "ask": "Branche Valkey et ouvre des portes pour les compteurs"
-    },
-    "native": {
-      "name": "Modèle",
-      "title": "Modèle de service : la base d’un outil commun",
-      "gold": "Un modèle de service commun : portes, clés, file de travaux et agent.",
-      "text": [
-        "Une fonction dont plusieurs applications ont besoin est placée dans un service commun. Les exigences envers ces services sont les mêmes : vérification de l’appelant, gestion des clés d’autrui, idempotence, file de travaux. Le template les met en œuvre une seule fois.",
-        "L’appelant est identifié par sa clé, pas par le contenu de la requête. Un fournisseur payant est appelé avec la clé de l’application qui a fait la demande. Un travail portant la même clé s’exécute une fois et survit à un redémarrage. Plus de cinquante contrôles précèdent un build. La limite : le template ne fait aucun travail par lui-même. Pour les produits, il en existe un autre, dont est issu le QG personnel."
-      ],
-      "ask": "Construis un générateur de couvertures qui utilise la clé de chaque app"
     }
   },
   "store": {

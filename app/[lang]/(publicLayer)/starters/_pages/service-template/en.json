@@ -1,30 +1,30 @@
 {
-  "title": "AI Microservice Starter Template: One Job for Every App",
-  "description": "AI microservice starter template in Next.js: doors, keys, jobs that survive a power cut, a Claude Code agent inside. Compared with FastMCP and Mastra.",
-  "keywords": "AI microservice starter template, Next.js microservice template, FastMCP alternative, Mastra alternative, Claude Code service template, AI tool server",
+  "title": "AI Tool Server Starter Kit for All Your Apps",
+  "description": "An empty AI tool server in Next.js: keys, the cost of every request and a Claude Code agent inside. Compared with FastMCP and Mastra. Free, MIT.",
+  "keywords": "AI tool server starter kit, AI tool server, FastMCP alternative, Mastra alternative, Next.js microservice starter, Claude Code agent tools, self-hosted AI tools",
   "body": [
     {
       "kind": "text-lead",
-      "text": "A blank from which a service for all your apps is born: a picture generator, a mailing, a web search. The doors, the keys, the queue of jobs, the checks and an agent are inside. You describe one job, and the agent of the new service builds it.",
+      "text": "The native starter creates a program on your node that does one kind of work for all your apps: pictures, video, voice, market data, sales. It has no tools yet. You name the one you need in words or by voice, and the Claude Code agent inside writes its code.",
       "bid": "ls000"
     },
     {
       "kind": "text-h2",
-      "text": "What the AI microservice template solves",
+      "text": "What an AI tool server solves",
       "bid": "ls001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Three apps need pictures, and each agent writes its own generator, with its own key and its own mistakes.",
-        "A tool made for one agent does not survive a night: the computer restarts, and the letter goes twice or never.",
-        "When several people use one paid provider, nobody knows whose request cost how much."
+        "Three apps need the same function. Without a shared server that means three implementations, three keys and three bills from the provider.",
+        "A request repeated after a failure is paid for again if the server does not remember that the work is already done.",
+        "A change of model or provider means an edit in every app that calls it."
       ],
       "bid": "ls002"
     },
     {
       "kind": "text-p",
-      "text": "It is for tools that many apps will use, and for developers who want to sell such a tool.",
+      "text": "The starter is for the owner of a node with several apps, and for a developer who builds a tool for others.",
       "bid": "ls003"
     },
     {
@@ -35,21 +35,21 @@
     {
       "kind": "text-list",
       "items": [
-        "The service knows who is calling from the key and never from the words of the request. An app cannot call itself by another's name.",
-        "The caller pays. A paid provider is called with the key of the app that asked, each sees only its own history, and every answer names its cost.",
-        "A job is known by the caller's own key. Asked twice, it is one job. After a power cut it begins again with what it had kept and first asks the outside world whether the letter has already left.",
-        "The service has its own developer. A Claude Code agent lives in its folder, with a sealed instruction, skills and a bot in Telegram, and changes the service by your word."
+        "An app is known by its key. The node gives each app a key of its own, and the app sees only its own requests.",
+        "Every request has a number. A repeat with the same number returns the ready answer or joins the running work, and the work is not done a second time.",
+        "The payer is named in the description of the service: the app with its own key, the owner of the node, or nobody. The cost stands in every answer.",
+        "A refusal explains itself. It names the reason, who has to act and the next step. A refusal before the work begins costs nothing."
       ],
       "bid": "ls005"
     },
     {
       "kind": "text-h2",
-      "text": "Why it comes with every server",
+      "text": "Why it comes with every node",
       "bid": "ls006"
     },
     {
       "kind": "text-p",
-      "text": "This one is not a running service, it is the mould for them. All eleven services of a node were made from it, so they have the same doors, the same lock and the same checks, and an agent that knows one knows them all. The core keeps the address and the exact version of the template, and when nobody among the neighbours and in the store has what you need, it makes a new service from it. So a server can grow by itself, on the first day and in a year.",
+      "text": "Agents write the code in Fractera, and nobody knows in advance which tool an owner will need. So a node gets a way to add any function in place of a fixed set of them. The core creates a native element from this starter and gives it an address, keys and an agent. The common part is the same in all such elements: an app that can call one can call the others.",
       "bid": "ls007"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "kind": "text-p",
-      "text": "A template exists to be finished. Claude Code comes into the new service together with the code, reads your request and builds the job, while the frame stays proven.",
+      "text": "The starter has no tools on purpose: they are added by the Claude Code agent that lives in the folder of the element. It makes the folder of a tool, writes the code, tries it and shows the new version beside the working one.",
       "bid": "ls009"
     },
     {
@@ -70,9 +70,9 @@
     {
       "kind": "text-list",
       "items": [
-        "\"Make a service that draws covers for posts\"",
-        "\"Collect the prices of three competitors every morning\"",
-        "\"Send letters in the name of my apps\""
+        "\"Add a tool that makes pictures from a description\"",
+        "\"Connect speech recognition, and let the app that asks pay for it\"",
+        "\"Add a tool with share prices, refreshed once a minute\""
       ],
       "bid": "ls011"
     },
@@ -95,39 +95,39 @@
       ],
       "rows": [
         [
-          "Frame",
+          "Server",
           "Next.js 16.2, React 19, TypeScript",
-          "pages and doors in one server"
+          "answers the apps and shows a site with the guide"
         ],
         [
-          "Caller check",
-          "the key of each app",
-          "who asks and what it may do"
+          "Tool",
+          "the folder own/tools: a description, a program, examples",
+          "one function, its address comes from the name of the folder"
         ],
         [
-          "Paid calls",
-          "one function, paidCall",
-          "the caller's key, the cost, a line in the journal"
+          "Service",
+          "the folder own/engines, the file engine.json",
+          "the model, the price, whose key pays"
         ],
         [
-          "Jobs",
-          "POST, GET and DELETE /api/jobs",
-          "queued, running, waiting, done, failed, cancelled"
+          "Long work",
+          "a queue and a file for each request",
+          "continues after a power cut from the unfinished part"
+        ],
+        [
+          "Journal",
+          "one record for each request, kept for 90 days",
+          "who asked, the tool, the result, the time, the cost"
         ],
         [
           "Agent",
-          "Claude Code, an instruction with a seal",
-          "builds and repairs the service"
+          "Claude Code, an instruction and skills",
+          "adds tools and changes services"
         ],
         [
           "Checks",
-          "more than fifty steps before a build",
-          "a red one stops it"
-        ],
-        [
-          "Card",
-          "a passport and an A2A card",
-          "tells the neighbours what it can do"
+          "npm run prebuild, about 15 seconds",
+          "a red one stops the build"
         ]
       ],
       "bid": "ls014"
@@ -146,29 +146,29 @@
       ],
       "rows": [
         [
-          "your own door",
-          "what you decide, shown by an example in the card",
-          "the result and its cost"
+          "`POST /api/callers/<app>/tools/<group>/<tool>`",
+          "the number of the request and the fields from the tool's description",
+          "the result and its cost, or a refusal with the reason"
         ],
         [
-          "`POST /api/jobs`",
-          "the tool, the caller's key of the job, the input",
-          "the state and when it means to be ready"
+          "`GET /api/callers/<app>/jobs/<number>`",
+          "the number of the request",
+          "the state and the answer, kept until the end of the next day"
         ],
         [
-          "`GET /api/jobs/<key>`",
-          "the key of the job",
-          "the state, the result or the reason"
+          "`DELETE /api/callers/<app>/jobs/<number>`",
+          "the number of the request",
+          "the stopped work"
         ],
         [
-          "`DELETE /api/jobs/<key>`",
-          "the key of the job",
-          "a stopped job"
+          "`GET /api/callers/<app>/access`",
+          "the key of the app",
+          "which services are open to it"
         ],
         [
-          "`GET /api/own-service-props`",
+          "`GET /api/contract`",
           "nothing",
-          "the passport of the service"
+          "the groups and the descriptions of all tools in JSON Schema"
         ]
       ],
       "bid": "ls016"
@@ -186,24 +186,24 @@
       ],
       "rows": [
         [
-          "One tool for ten apps",
-          "the service is one, the callers are told apart by keys"
+          "A provider is replaced in one place",
+          "the folder own/engines, the apps are not touched"
         ],
         [
-          "Nothing goes out twice",
-          "the rule of the job's key in the README, tests in npm run test:jobs"
+          "A repeat is not paid for twice",
+          "the number of the request, the tests npm run test:requests"
         ],
         [
-          "Honest bills",
-          "a paid call that bypasses paidCall fails the check"
+          "Nobody spends another app's key",
+          "a separate file of keys for each app, lib/requests/keys.mjs"
         ],
         [
-          "A new agent is useful at once",
-          "the instruction, the skills and the checks are in the folder"
+          "An update does not erase your work",
+          "everything of yours lies in the folder own, the check check-tree"
         ],
         [
-          "Your service stays yours",
-          "a new version of the template does not touch a born one"
+          "Costs are seen without reading anyone's words",
+          "the journal holds no words of a request, npm run callers"
         ]
       ],
       "bid": "ls018"
@@ -216,78 +216,70 @@
     {
       "kind": "text-list",
       "items": [
-        "[Self-hosted sign-in](/en/starters/auth): a new service asks it who came and writes no login code.",
-        "[A table of its own](/en/starters/database): the service gets its key at birth and keeps its records there.",
-        "[The store of ready services](/en/starters/marketplace): look there first. The blank is for what nobody has made yet.",
-        "[Settings the sites listen to](/en/starters/settings): the pages of a new service take their name and languages from there.",
-        "[Fast counters](/en/starters/cache): the one neighbour that is not built yet, and an example of a service that stands as a blank.",
-        "Why one job deserves a server of its own is argued in [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents)."
+        "[Self-hosted sign-in](/en/starters/auth): a page that not everybody may open asks it who came, and the element writes no login code.",
+        "[A table of its own](/en/starters/database): a tool that has to keep records gets its own space there, closed to the neighbours.",
+        "[The store of ready services](/en/starters/marketplace): look there first. The native starter is for what nobody has made yet.",
+        "[Settings the sites listen to](/en/starters/settings): the pages of a new element take their name and switches from there.",
+        "Why one kind of work deserves a server of its own is argued in [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents)."
       ],
       "bid": "ls020"
     },
     {
       "kind": "text-h2",
-      "text": "Compared with FastMCP, Mastra and ShipFast",
+      "text": "Compared with FastMCP and Mastra",
       "bid": "ls021"
     },
     {
       "kind": "text-table",
       "head": [
         "",
-        "This template",
+        "This starter",
         "FastMCP",
-        "Mastra",
-        "ShipFast"
+        "Mastra"
       ],
       "rows": [
         [
           "What it is",
-          "a whole service with its agent",
+          "a finished server, without tools yet",
           "a framework for MCP servers",
-          "a framework for agents",
-          "a boilerplate of one product"
+          "a framework for agents and apps"
         ],
         [
           "Language",
-          "TypeScript",
-          "Python",
-          "TypeScript",
-          "JavaScript or TypeScript"
+          "TypeScript and JavaScript",
+          "Python, with a TypeScript edition",
+          "TypeScript"
         ],
         [
           "Who calls it",
-          "apps and agents of your server",
+          "apps and agents of your node, over HTTP",
           "any MCP client",
-          "your code",
-          "people"
+          "your code and MCP clients"
         ],
         [
-          "Sign-in, database, files",
-          "from the neighbours, ready",
-          "you add them",
-          "you add them",
-          "a sign-in and payments inside"
+          "Keys, cost and a journal of requests",
+          "inside",
+          "you write them",
+          "you write them"
         ],
         [
-          "Own developer inside",
-          "a Claude Code agent",
-          "no",
-          "no",
-          "no"
+          "Who writes the code of a tool",
+          "the agent inside, on your Claude plan",
+          "you",
+          "you"
         ],
         [
-          "Price",
-          "free, MIT",
-          "free, open",
-          "open source",
-          "from $199 once"
+          "License",
+          "MIT",
+          "Apache 2.0",
+          "Apache 2.0, except the ee folders"
         ]
       ],
       "bid": "ls022"
     },
     {
       "kind": "text-p",
-      "text": "The facts about the others were read on their own pages on 24 December 2026.",
+      "text": "The facts about the others were read in their repositories on 30 December 2026.",
       "bid": "ls023"
     },
     {
@@ -298,10 +290,9 @@
     {
       "kind": "text-list",
       "items": [
-        "This template: a tool for many apps of one server, built and looked after by an agent.",
-        "FastMCP: a tool for Claude and other MCP clients, in Python, to be placed anywhere.",
-        "Mastra: the logic of agents and workflows inside your own TypeScript product.",
-        "ShipFast: one product for customers with a sign-in and payments."
+        "This starter: several apps on one node, a shared tool, an agent writes the code.",
+        "FastMCP: the tool has to be called from a chat or an editor outside the node.",
+        "Mastra: the logic of agents and workflows inside your own TypeScript product."
       ],
       "bid": "ls025"
     },
@@ -313,9 +304,10 @@
     {
       "kind": "text-list",
       "items": [
-        "By itself the blank does no job.",
-        "It lives in a node: the sign-in and the stores come from the neighbours.",
-        "Work for agents of other nodes is not open yet."
+        "Without a tool the element does no work.",
+        "It does not speak MCP: an app sends a plain HTTP request.",
+        "It refuses agents from outside the node.",
+        "People do not see it, an app shows them the result."
       ],
       "bid": "ls027"
     },
@@ -324,16 +316,16 @@
       "title": "Questions and answers",
       "items": [
         {
-          "q": "Which template for a site or a shop?",
-          "a": "The other one, for apps. Your Personal HQ was born from it."
+          "q": "Do I have to know how to program?",
+          "a": "No. You say which tool to add, and the agent inside the element writes the code and checks it."
         },
         {
-          "q": "Can the service be written in Python?",
-          "a": "The frame is TypeScript. Inside, it may start other programs, as our knowledge graph starts Python."
+          "q": "Which models can it use?",
+          "a": "The code is written by Claude on your own subscription. The model behind a tool is your choice, and it is named in one file."
         },
         {
-          "q": "How do I make a service from it?",
-          "a": "Tell the main agent in Telegram what you miss. The core makes the copy and wakes its agent."
+          "q": "How do I make an element from it?",
+          "a": "Tell the main agent of the node which work your apps need. It creates the element, and you ask that element's own agent for the first tool."
         }
       ],
       "bid": "ls028"

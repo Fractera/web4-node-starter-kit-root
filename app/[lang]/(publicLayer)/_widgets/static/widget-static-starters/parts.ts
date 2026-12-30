@@ -2,7 +2,7 @@ import { ARCHITECTURE, architectureHref, docLang, startersHref } from "@/lib/men
 import { branchChild } from "@/lib/page-tree"
 import type { GroupId, PartId } from "./words"
 
-// The nineteen starters of the project in the order of the page: the repository of each, the colour of its chip, the page of this site that tells of it at length.
+// The starters of the project in the order of the page, the empty native one first (Roma, 3157): the repository of each, the colour of its chip, the page of this site that tells of it at length.
 export const GIT = "https://github.com/Fractera/"
 export const REPO = `${GIT}web4-node-starter-kit`
 /** The pages of the single starters: starters/_pages/<slug>/. Until a page stands there, the button leads to `page`. */
@@ -12,6 +12,7 @@ export type Part = { id: PartId; group: GroupId; /** left out while the starter 
 
 const ARCH = `/${ARCHITECTURE}`
 export const PARTS: Part[] = [
+  { id: "native", group: "make", repo: "fractera-native-item-starter", hue: "#5cc8ff", slug: "service-template", page: `${ARCH}/microservices-for-ai-agents` },
   { id: "hq", group: "yours", repo: "fractera-custom-item-starter", hue: "#ffa14a", slug: "personal-hq", page: "" },
   { id: "core", group: "base", repo: "web4-node-starter-kit", hue: "#8fb6ff", slug: "core", page: ARCH },
   { id: "auth", group: "base", repo: "fractera-auth-starter", hue: "#58e6b0", slug: "auth", page: `${ARCH}/auth-and-roles` },
@@ -32,7 +33,6 @@ export const PARTS: Part[] = [
   { id: "design", group: "ready", repo: "fractera-design", hue: "#5cc8ff", slug: "design", page: "/design" },
   { id: "stripe", group: "later", repo: "fractera-stripe-starter", hue: "#b58cff", slug: "payments", page: ARCH },
   { id: "cache", group: "later", repo: "fractera-redis-cache-starter", hue: "#ffd9a4", slug: "cache", page: ARCH },
-  { id: "native", group: "make", repo: "fractera-native-item-starter", hue: "#5cc8ff", slug: "service-template", page: `${ARCH}/microservices-for-ai-agents` },
 ]
 
 /** Does the starter's own page stand in this language? */

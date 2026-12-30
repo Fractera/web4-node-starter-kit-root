@@ -30,10 +30,10 @@
       ],
       [
         "Come è costruito",
-        "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da un template a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
+        "Ogni servizio ha repository, processo, porta, versione e agente Claude Code propri. I servizi comunicano via HTTP attraverso contratti pubblicati e la chiave di ogni applicazione è calcolata con HMAC-SHA256. Non c’è accesso al codice e alle tabelle altrui. Il nucleo tiene il registro, crea i servizi da uno starter a versione fissata, ne verifica la disponibilità ogni 30 secondi e riavvia quelli che non rispondono. Nessun modello è coinvolto."
       ],
       [
-        "Perché diciannove starter",
+        "Perché così tanti starter",
         "Lo strato infrastrutturale è fuori dai prodotti: autenticazione, SQLite con un file per applicazione, archivio dei file, embedding, ricerca vettoriale, grafo LightRAG, memoria, configurazione, pagamenti. Un nuovo prodotto lo riceve alla creazione e contiene solo la logica di business. L’agente non genera di nuovo questo strato e non vi spende token."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "Dentro vive un agente Claude Code. È uno starter, rendilo tuo:"
   },
   "groups": {
-    "yours": "Il primo, il tuo",
+    "yours": "Il tuo primo prodotto",
     "base": "Fondamenta",
     "keep": "Archivi",
     "think": "Memoria e ricerca",
@@ -69,6 +69,16 @@
     "make": "Per nuovi servizi"
   },
   "parts": {
+    "native": {
+      "name": "Starter nativo",
+      "title": "Starter nativo: un server di strumenti per tutte le tue app",
+      "gold": "Un server vuoto a cui l’agente aggiunge ciò che chiedi.",
+      "text": [
+        "Immagini, foto, video, suono, voce, borsa, vendite: quando una funzione così serve a più app, ognuna si ritrova con il proprio codice, la propria chiave e il proprio conto. Un elemento nativo si prende un tipo di lavoro, e tutte le app del nodo inviano le richieste a un solo indirizzo.",
+        "Il controllo della chiave, il costo di ogni richiesta, la protezione dal doppio pagamento e il lavoro lungo che riprende dopo un blackout sono già pronti. All’inizio non ci sono strumenti: dici quale ti serve, per iscritto o a voce, e l’agente scrive il codice e lo verifica. Un servizio si cambia in un solo posto, le app non cambiano. Il limite: non parla MCP e rifiuta gli agenti esterni al nodo. Per i prodotti con un sito c’è un altro starter, il Quartier generale."
+      ],
+      "ask": "Aggiungi uno strumento che crea immagini per tutte le mie app"
+    },
     "hq": {
       "name": "Quartier generale",
       "title": "Quartier generale: modello di prodotto con agente e Mini App",
@@ -272,16 +282,6 @@
         "in arrivo"
       ],
       "ask": "Collega Valkey e apri le porte per i contatori"
-    },
-    "native": {
-      "name": "Modello",
-      "title": "Modello di servizio: la base di uno strumento comune",
-      "gold": "Un modello di servizio comune: porte, chiavi, coda dei lavori e agente.",
-      "text": [
-        "Una funzione che serve a più applicazioni viene portata in un servizio comune. I requisiti di questi servizi sono gli stessi: verifica di chi chiama, gestione delle chiavi altrui, idempotenza, coda dei lavori. Il template li realizza una volta sola.",
-        "Chi chiama è identificato dalla chiave, non dal contenuto della richiesta. Un fornitore a pagamento viene chiamato con la chiave dell’applicazione che ha fatto la richiesta. Un lavoro con la stessa chiave si esegue una volta e sopravvive a un riavvio. Più di cinquanta controlli precedono una build. Il limite: da solo il template non svolge alcun lavoro. Per i prodotti ce n’è un altro, da cui nasce il Quartier generale."
-      ],
-      "ask": "Costruisci un generatore di copertine che usi la chiave di ogni app"
     }
   },
   "store": {

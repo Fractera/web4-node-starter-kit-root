@@ -25,7 +25,7 @@ export const PARTS: { id: PartId; slug: string; check: Place[]; take: Place[]; /
   { id: "microservices", slug: "microservices-for-ai-agents", check: [file("WEB4-ITEMS-REGISTRY/web4-items.json")], take: [repo("fractera-custom-item-starter")] },
   { id: "orchestrator", slug: "ai-agent-orchestrator", check: [file("package.json")], take: [repo("web4-node-starter-kit")] },
   { id: "claude", slug: "claude-code-agents", check: [["scripts/check-instruction.mjs", `${GIT}fractera-custom-item-starter/blob/main/scripts/check-instruction.mjs`]], take: [repo("fractera-custom-item-starter")] },
-  { id: "zero", slug: "zero-token-architecture", check: [skill("repeated-work-to-scripts")], take: [repo("fractera-native-item-starter"), starter("service-template", "AI microservice starter template", "Шаблон ИИ-микросервиса")] },
+  { id: "zero", slug: "zero-token-architecture", check: [skill("repeated-work-to-scripts")], take: [repo("fractera-native-item-starter"), starter("service-template", "AI tool server starter kit", "Сервер инструментов для ИИ")] },
   { id: "models", slug: "which-ai-model-for-which-task", check: [file("lib/agent-kit/modes.cjs")], take: [repo("web4-node-starter-kit")] },
   { id: "memory", slug: "ai-agent-memory", check: [["README.md", `${GIT}fractera-memory-starter#using-the-memory`]], take: [repo("fractera-memory-starter"), starter("memory", "Long-term memory starter", "Стартер долгой памяти")] },
   { id: "graph", slug: "knowledge-graph-without-llm", check: [["fractera-embeddings-starter", `${GIT}fractera-embeddings-starter#the-model`]], take: [repo("fractera-graph-lightrag-starter"), starter("knowledge-graph", "LightRAG starter", "Стартер LightRAG")] },

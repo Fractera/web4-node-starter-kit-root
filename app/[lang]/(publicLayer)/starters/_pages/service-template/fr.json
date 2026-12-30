@@ -1,55 +1,55 @@
 {
-  "title": "Modèle de microservice IA : un seul travail, pour toutes les apps",
-  "description": "Modèle de microservice IA en Next.js : portes, clés, travaux qui survivent à une coupure, un agent Claude Code à l’intérieur. Face à FastMCP et Mastra.",
-  "keywords": "modèle de microservice IA, modèle Next.js de microservice, alternative à FastMCP, alternative à Mastra, service Claude Code, serveur d’outils IA",
+  "title": "Serveur d’outils IA : un starter pour toutes vos apps",
+  "description": "Un serveur d’outils IA vide, en Next.js : clés, coût de chaque requête et un agent Claude Code à l’intérieur. Face à FastMCP et Mastra. Licence MIT.",
+  "keywords": "serveur d’outils IA, starter de microservice, alternative à FastMCP, alternative à Mastra, starter Next.js, agent Claude Code, outils pour agents IA",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Une ébauche d’où naît un service pour toutes vos apps : un générateur d’images, un envoi d’e-mails, une recherche web. Les portes, les clés, la file des travaux, les contrôles et un agent sont dedans. Vous décrivez un travail, et l’agent du nouveau service le construit.",
+      "text": "Le starter natif crée sur votre nœud un programme qui fait un seul type de travail pour toutes les apps : images, vidéo, voix, données de bourse, ventes. Il n’a encore aucun outil. Vous nommez celui qu’il vous faut, par écrit ou de vive voix, et l’agent Claude Code qui vit à l’intérieur écrit son code.",
       "bid": "ls000"
     },
     {
       "kind": "text-h2",
-      "text": "Le problème que résout le modèle de microservice",
+      "text": "Quel problème résout un serveur d’outils IA",
       "bid": "ls001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Trois apps ont besoin d’images, et chaque agent écrit son propre générateur, avec sa clé et ses erreurs.",
-        "Un outil fait pour un seul agent ne passe pas la nuit : l’ordinateur redémarre, et la lettre part deux fois ou jamais.",
-        "Quand plusieurs personnes utilisent un fournisseur payant, personne ne sait quelle demande a coûté combien."
+        "Trois apps ont besoin de la même fonction. Sans serveur commun, cela fait trois réalisations, trois clés et trois factures chez le fournisseur.",
+        "Une requête répétée après une panne est payée une seconde fois si le serveur ne se souvient pas que ce travail est déjà fait.",
+        "Changer de modèle ou de fournisseur oblige à modifier chaque app qui l’appelle."
       ],
       "bid": "ls002"
     },
     {
       "kind": "text-p",
-      "text": "Il s’adresse aux outils que beaucoup d’apps utiliseront, et aux développeurs qui veulent en vendre un.",
+      "text": "Le starter s’adresse au propriétaire d’un nœud avec plusieurs apps et au développeur qui crée un outil pour d’autres.",
       "bid": "ls003"
     },
     {
       "kind": "text-h2",
-      "text": "Ce qu’il a de nouveau",
+      "text": "Ce qui est nouveau",
       "bid": "ls004"
     },
     {
       "kind": "text-list",
       "items": [
-        "Le service sait qui appelle grâce à la clé, jamais d’après les mots de la requête. Une app ne peut pas se présenter sous le nom d’une autre.",
-        "C’est celui qui appelle qui paie. Un fournisseur payant est appelé avec la clé de l’app qui a demandé, chacune ne voit que son historique, et chaque réponse annonce son coût.",
-        "Un travail se reconnaît à la clé que lui donne celui qui appelle. Demandé deux fois, il reste un seul travail. Après une coupure, il reprend avec ce qu’il avait gardé et demande d’abord dehors si la lettre est déjà partie.",
-        "Le service a son propre développeur. Un agent Claude Code vit dans son dossier, avec une instruction scellée, des skills et un bot Telegram, et modifie le service quand vous le dites."
+        "L’app est reconnue à sa clé. Le nœud en donne une à chacune, et elle ne voit que ses propres requêtes.",
+        "Chaque requête porte un numéro. Une répétition avec le même numéro rend la réponse déjà prête ou rejoint le travail en cours, qui n’est pas fait une seconde fois.",
+        "Le payeur est nommé dans la description du service : l’app avec sa clé, le propriétaire du nœud ou personne. Le coût figure dans chaque réponse.",
+        "Un refus s’explique. Il indique la raison, qui doit agir et l’étape suivante. Avant le début du travail, il ne coûte rien."
       ],
       "bid": "ls005"
     },
     {
       "kind": "text-h2",
-      "text": "Pourquoi il est livré avec chaque serveur",
+      "text": "Pourquoi il vient avec chaque nœud",
       "bid": "ls006"
     },
     {
       "kind": "text-p",
-      "text": "Celui-ci n’est pas un service en marche, c’est le moule de tous les autres. Les onze services d’un nœud en sont sortis : ils ont donc les mêmes portes, la même serrure et les mêmes contrôles, et un agent qui en connaît un les connaît tous. Le noyau garde l’adresse et la version exacte du modèle. Quand personne parmi les voisins ni au magasin n’a ce qu’il vous faut, il en fait un nouveau service. Un serveur peut ainsi grandir tout seul, le premier jour comme au bout d’un an.",
+      "text": "Dans Fractera, ce sont des agents qui écrivent le code, et personne ne sait d’avance de quel outil un propriétaire aura besoin. Le nœud reçoit donc, au lieu d’un ensemble figé de fonctions, un moyen d’en ajouter n’importe laquelle. Le noyau crée un élément natif à partir de ce starter et lui donne une adresse, des clés et un agent. La partie commune est la même pour tous : une app qui sait en appeler un sait appeler les autres.",
       "bid": "ls007"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "kind": "text-p",
-      "text": "Un modèle existe pour être terminé. Claude Code arrive dans le nouveau service avec le code, lit votre demande et construit le travail, pendant que la charpente reste celle qui a fait ses preuves.",
+      "text": "Le starter n’a volontairement aucun outil : c’est l’agent Claude Code, qui vit dans le dossier de l’élément, qui les ajoute. Il crée le dossier de l’outil, écrit le code, l’essaie et montre la nouvelle version à côté de celle qui fonctionne.",
       "bid": "ls009"
     },
     {
@@ -70,9 +70,9 @@
     {
       "kind": "text-list",
       "items": [
-        "« Fais un service qui dessine des couvertures pour les publications »",
-        "« Relève chaque matin les prix de trois concurrents »",
-        "« Envoie des e-mails au nom de mes apps »"
+        "« Ajoute un outil qui crée des images d’après une description »",
+        "« Branche la reconnaissance vocale, et que l’app qui demande paie »",
+        "« Ajoute un outil avec les cours des actions, actualisés chaque minute »"
       ],
       "bid": "ls011"
     },
@@ -95,115 +95,115 @@
       ],
       "rows": [
         [
-          "Charpente",
+          "Serveur",
           "Next.js 16.2, React 19, TypeScript",
-          "pages et portes dans un seul serveur"
+          "répond aux apps et montre un site avec le guide"
         ],
         [
-          "Contrôle de l’appelant",
-          "la clé de chaque app",
-          "qui demande et ce qu’il a le droit de faire"
+          "Outil",
+          "le dossier own/tools : description, programme, exemples",
+          "une fonction, son adresse vient du nom du dossier"
         ],
         [
-          "Appels payants",
-          "une fonction, paidCall",
-          "la clé de l’appelant, le coût, une ligne au journal"
+          "Service",
+          "le dossier own/engines, le fichier engine.json",
+          "le modèle, le prix, la clé qui paie"
         ],
         [
-          "Travaux",
-          "POST, GET et DELETE /api/jobs",
-          "en file, en cours, en attente, fait, échoué, annulé"
+          "Travail long",
+          "une file et un fichier par requête",
+          "reprend après une coupure à la partie inachevée"
+        ],
+        [
+          "Journal",
+          "une ligne par requête, gardée 90 jours",
+          "qui a demandé, l’outil, le résultat, la durée, le coût"
         ],
         [
           "Agent",
-          "Claude Code, une instruction scellée",
-          "construit et répare le service"
+          "Claude Code, une instruction et des skills",
+          "ajoute des outils et change les services"
         ],
         [
           "Contrôles",
-          "plus de cinquante étapes avant un build",
-          "une seule rouge l’arrête"
-        ],
-        [
-          "Carte",
-          "un passeport et une carte A2A",
-          "dit aux voisins ce qu’il sait faire"
+          "npm run prebuild, environ 15 secondes",
+          "un contrôle rouge arrête le build"
         ]
       ],
       "bid": "ls014"
     },
     {
       "kind": "text-h2",
-      "text": "Ce qu’il reçoit et ce qu’il renvoie",
+      "text": "Ce qu’il reçoit et ce qu’il rend",
       "bid": "ls015"
     },
     {
       "kind": "text-table",
       "head": [
         "Requête",
-        "Reçoit",
-        "Renvoie"
+        "Il reçoit",
+        "Il rend"
       ],
       "rows": [
         [
-          "votre propre porte",
-          "ce que vous décidez, montré par un exemple sur la carte",
-          "le résultat et son coût"
+          "`POST /api/callers/<app>/tools/<group>/<tool>`",
+          "le numéro de la requête et les champs de la description de l’outil",
+          "le résultat et son coût, ou un refus avec sa raison"
         ],
         [
-          "`POST /api/jobs`",
-          "l’outil, la clé du travail donnée par l’appelant, l’entrée",
-          "l’état et l’heure où il compte être prêt"
+          "`GET /api/callers/<app>/jobs/<number>`",
+          "le numéro de la requête",
+          "l’état et la réponse, gardée jusqu’à la fin du lendemain"
         ],
         [
-          "`GET /api/jobs/<key>`",
-          "la clé du travail",
-          "l’état, le résultat ou la raison"
+          "`DELETE /api/callers/<app>/jobs/<number>`",
+          "le numéro de la requête",
+          "le travail arrêté"
         ],
         [
-          "`DELETE /api/jobs/<key>`",
-          "la clé du travail",
-          "un travail arrêté"
+          "`GET /api/callers/<app>/access`",
+          "la clé de l’app",
+          "les services qui lui sont ouverts"
         ],
         [
-          "`GET /api/own-service-props`",
+          "`GET /api/contract`",
           "rien",
-          "le passeport du service"
+          "les groupes et les descriptions de tous les outils en JSON Schema"
         ]
       ],
       "bid": "ls016"
     },
     {
       "kind": "text-h2",
-      "text": "Les avantages et où les vérifier",
+      "text": "Avantages et où les vérifier",
       "bid": "ls017"
     },
     {
       "kind": "text-table",
       "head": [
         "Avantage",
-        "Où vérifier"
+        "Où le vérifier"
       ],
       "rows": [
         [
-          "Un outil pour dix apps",
-          "le service est unique, les appelants se distinguent par leur clé"
+          "Le fournisseur se remplace à un seul endroit",
+          "le dossier own/engines, les apps ne changent pas"
         ],
         [
-          "Rien ne part deux fois",
-          "la règle de la clé du travail dans le README, les tests de npm run test:jobs"
+          "Une répétition n’est pas payée deux fois",
+          "le numéro de la requête, les tests npm run test:requests"
         ],
         [
-          "Des comptes honnêtes",
-          "un appel payant qui contourne paidCall échoue au contrôle"
+          "Personne ne dépense la clé d’une autre app",
+          "un fichier de clés par app, lib/requests/keys.mjs"
         ],
         [
-          "Un nouvel agent est utile tout de suite",
-          "l’instruction, les skills et les contrôles sont dans le dossier"
+          "Une mise à jour n’efface pas votre travail",
+          "tout ce qui est à vous est dans le dossier own, le contrôle check-tree"
         ],
         [
-          "Votre service reste à vous",
-          "une nouvelle version du modèle ne touche pas à un service déjà né"
+          "Les dépenses se voient sans lire les textes d’autrui",
+          "le journal ne contient aucun mot de la requête, npm run callers"
         ]
       ],
       "bid": "ls018"
@@ -216,78 +216,70 @@
     {
       "kind": "text-list",
       "items": [
-        "[La connexion auto-hébergée](/fr/starters/auth) : un nouveau service lui demande qui est là et n’écrit aucun code de connexion.",
-        "[Une table à soi](/fr/starters/database) : le service reçoit sa clé à la naissance et y garde ses enregistrements.",
-        "[Le magasin de services prêts](/fr/starters/marketplace) : regardez-y d’abord. L’ébauche est pour ce que personne n’a encore fait.",
-        "[Les réglages que les sites écoutent](/fr/starters/settings) : les pages d’un nouveau service y prennent leur nom et leurs langues.",
-        "[Les compteurs rapides](/fr/starters/cache) : le seul voisin qui n’est pas encore construit, et l’exemple d’un service resté à l’état d’ébauche.",
-        "Pourquoi un seul travail mérite un serveur à lui : [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) (en anglais)."
+        "[La connexion sur votre serveur](/fr/starters/auth) : une page que tout le monde ne peut pas ouvrir lui demande qui est venu, et l’élément n’écrit aucun code de connexion.",
+        "[Une table à lui](/fr/starters/database) : l’outil qui doit garder des données y reçoit son propre espace, fermé aux voisins.",
+        "[Le magasin des services prêts](/fr/starters/marketplace) : regardez d’abord là. Le starter natif sert à ce que personne n’a encore fait.",
+        "[Les réglages que les sites écoutent](/fr/starters/settings) : les pages d’un nouvel élément y prennent leur nom et leurs interrupteurs.",
+        "Pourquoi un type de travail mérite son propre serveur : voir [microservices for AI agents](/en/ai-workspace-architect/microservices-for-ai-agents) (en anglais)."
       ],
       "bid": "ls020"
     },
     {
       "kind": "text-h2",
-      "text": "Comparaison avec FastMCP, Mastra et ShipFast",
+      "text": "Comparaison avec FastMCP et Mastra",
       "bid": "ls021"
     },
     {
       "kind": "text-table",
       "head": [
         "",
-        "Ce modèle",
+        "Ce starter",
         "FastMCP",
-        "Mastra",
-        "ShipFast"
+        "Mastra"
       ],
       "rows": [
         [
           "Ce que c’est",
-          "un service entier avec son agent",
+          "un serveur fini, encore sans outils",
           "un framework pour serveurs MCP",
-          "un framework pour agents",
-          "la base d’un produit"
+          "un framework pour agents et apps"
         ],
         [
           "Langage",
-          "TypeScript",
-          "Python",
-          "TypeScript",
-          "JavaScript ou TypeScript"
+          "TypeScript et JavaScript",
+          "Python, avec une édition TypeScript",
+          "TypeScript"
         ],
         [
           "Qui l’appelle",
-          "les apps et les agents de votre serveur",
+          "les apps et agents de votre nœud, en HTTP",
           "n’importe quel client MCP",
-          "votre code",
-          "des personnes"
+          "votre code et des clients MCP"
         ],
         [
-          "Connexion, base, fichiers",
-          "chez les voisins, prêts",
-          "à ajouter",
-          "à ajouter",
-          "connexion et paiements inclus"
+          "Clés, coût et journal des requêtes",
+          "inclus",
+          "à écrire vous-même",
+          "à écrire vous-même"
         ],
         [
-          "Son propre développeur à l’intérieur",
-          "un agent Claude Code",
-          "non",
-          "non",
-          "non"
+          "Qui écrit le code d’un outil",
+          "l’agent à l’intérieur, avec votre abonnement Claude",
+          "vous",
+          "vous"
         ],
         [
-          "Prix",
-          "gratuit, MIT",
-          "gratuit, ouvert",
-          "code ouvert",
-          "à partir de 199 $ une fois"
+          "Licence",
+          "MIT",
+          "Apache 2.0",
+          "Apache 2.0, sauf les dossiers ee"
         ]
       ],
       "bid": "ls022"
     },
     {
       "kind": "text-p",
-      "text": "Les informations sur les autres ont été lues sur leurs propres pages le 24 décembre 2026.",
+      "text": "Les informations sur les autres ont été lues dans leurs dépôts le 30 décembre 2026.",
       "bid": "ls023"
     },
     {
@@ -298,10 +290,9 @@
     {
       "kind": "text-list",
       "items": [
-        "Ce modèle : un outil pour beaucoup d’apps d’un serveur, construit et suivi par un agent.",
-        "FastMCP : un outil pour Claude et d’autres clients MCP, en Python, à placer où l’on veut.",
-        "Mastra : la logique d’agents et de flux dans votre propre produit TypeScript.",
-        "ShipFast : un produit pour des clients, avec connexion et paiements."
+        "Ce starter : plusieurs apps sur un nœud, un outil commun, un agent écrit le code.",
+        "FastMCP : l’outil doit être appelé depuis un chat ou un éditeur hors du nœud.",
+        "Mastra : la logique des agents et des processus dans votre propre produit TypeScript."
       ],
       "bid": "ls025"
     },
@@ -313,9 +304,10 @@
     {
       "kind": "text-list",
       "items": [
-        "Seule, l’ébauche ne fait aucun travail.",
-        "Elle vit dans un nœud : la connexion et les stockages viennent des voisins.",
-        "Travailler pour les agents d’autres nœuds n’est pas encore ouvert."
+        "Sans outil, l’élément ne fait aucun travail.",
+        "Il ne parle pas MCP : l’app envoie une requête HTTP ordinaire.",
+        "Il refuse les agents extérieurs au nœud.",
+        "Les personnes ne le voient pas, c’est une app qui montre le résultat."
       ],
       "bid": "ls027"
     },
@@ -324,16 +316,16 @@
       "title": "Questions et réponses",
       "items": [
         {
-          "q": "Quel modèle pour un site ou une boutique ?",
-          "a": "L’autre, celui des apps. Votre QG personnel en est né."
+          "q": "Faut-il savoir programmer ?",
+          "a": "Non. Vous dites quel outil ajouter, et l’agent de l’élément écrit le code et le vérifie."
         },
         {
-          "q": "Le service peut-il être écrit en Python ?",
-          "a": "La charpente est en TypeScript. À l’intérieur, elle peut lancer d’autres programmes, comme notre graphe de connaissances lance Python."
+          "q": "Quels modèles peut-il utiliser ?",
+          "a": "Le code est écrit par Claude avec votre propre abonnement. Le modèle qui travaille derrière un outil, c’est vous qui le choisissez, et il est nommé dans un seul fichier."
         },
         {
-          "q": "Comment en faire un service ?",
-          "a": "Dites à l’agent principal dans Telegram ce qui vous manque. Le noyau fait la copie et réveille son agent."
+          "q": "Comment en faire un élément ?",
+          "a": "Dites à l’agent principal du nœud de quel travail vos apps ont besoin. Il crée l’élément, puis vous demandez le premier outil à l’agent de cet élément."
         }
       ],
       "bid": "ls028"

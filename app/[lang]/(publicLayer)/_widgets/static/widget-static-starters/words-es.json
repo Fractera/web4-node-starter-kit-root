@@ -30,10 +30,10 @@
       ],
       [
         "Cómo está construido",
-        "Cada servicio tiene su propio repositorio, proceso, puerto, versión y agente de Claude Code. Los servicios se comunican por HTTP mediante contratos publicados, y la clave de cada aplicación se calcula con HMAC-SHA256. No hay acceso al código ni a las tablas de otros. El núcleo lleva el registro, crea servicios a partir de una plantilla con versión fijada, comprueba su disponibilidad cada 30 segundos y reinicia los que no responden. Ningún modelo participa en ello."
+        "Cada servicio tiene su propio repositorio, proceso, puerto, versión y agente de Claude Code. Los servicios se comunican por HTTP mediante contratos publicados, y la clave de cada aplicación se calcula con HMAC-SHA256. No hay acceso al código ni a las tablas de otros. El núcleo lleva el registro, crea servicios a partir de un starter con versión fijada, comprueba su disponibilidad cada 30 segundos y reinicia los que no responden. Ningún modelo participa en ello."
       ],
       [
-        "Para qué diecinueve starters",
+        "Para qué tantos starters",
         "La capa de infraestructura está fuera de los productos: autenticación, SQLite con un archivo por aplicación, almacenamiento de archivos, embeddings, búsqueda vectorial, grafo LightRAG, memoria, configuración, pagos. Un producto nuevo la recibe al crearse y contiene solo lógica de negocio. El agente no vuelve a generar esta capa ni gasta tokens en ella."
       ],
       [
@@ -58,7 +58,7 @@
     "inside": "Dentro vive un agente de Claude Code. Es un starter, hazlo tuyo:"
   },
   "groups": {
-    "yours": "El primero, el tuyo",
+    "yours": "Tu primer producto",
     "base": "Cimientos",
     "keep": "Almacenes",
     "think": "Memoria y búsqueda",
@@ -69,6 +69,16 @@
     "make": "Para servicios nuevos"
   },
   "parts": {
+    "native": {
+      "name": "Starter nativo",
+      "title": "Starter nativo: un servidor de herramientas para todas tus apps",
+      "gold": "Un servidor vacío al que el agente añade lo que le pides.",
+      "text": [
+        "Imágenes, fotos, vídeo, sonido, voz, bolsa, ventas: cuando varias apps necesitan una función así, cada una acaba con su propio código, su clave y su factura. Un elemento nativo asume un tipo de trabajo, y todas las apps del nodo envían sus peticiones a una sola dirección.",
+        "La verificación de la clave, el coste de cada petición, la protección contra el doble pago y el trabajo largo que continúa tras un apagón ya están listos. Al principio no hay herramientas: dices cuál necesitas, por escrito o de viva voz, y el agente escribe el código y lo comprueba. Un servicio se cambia en un solo sitio, y las apps no cambian. El límite: no habla MCP y rechaza a los agentes de fuera del nodo. Para productos con sitio web hay otro starter, el Centro personal."
+      ],
+      "ask": "Añade una herramienta que cree imágenes para todas mis apps"
+    },
     "hq": {
       "name": "Centro personal",
       "title": "Centro personal: plantilla de producto con agente y Mini App",
@@ -272,16 +282,6 @@
         "en camino"
       ],
       "ask": "Conecta Valkey y abre puertas para contadores"
-    },
-    "native": {
-      "name": "Plantilla",
-      "title": "Plantilla de servicio: la base de una herramienta común",
-      "gold": "Plantilla de un servicio común: puertas, claves, cola de trabajos y agente.",
-      "text": [
-        "Una función que necesitan varias aplicaciones se traslada a un servicio común. Los requisitos de estos servicios son los mismos: verificación de quien llama, gestión de claves ajenas, idempotencia, cola de trabajos. La plantilla los implementa una sola vez.",
-        "Quien llama se identifica por su clave, no por el contenido de la petición. A un proveedor de pago se le llama con la clave de la aplicación que hizo la petición. Un trabajo con la misma clave se ejecuta una vez y sobrevive a un reinicio. Más de cincuenta comprobaciones preceden a la compilación. El límite: la plantilla no hace ningún trabajo por sí misma. Para productos existe otra, de la que se crea el Centro personal."
-      ],
-      "ask": "Haz un generador de portadas que use la clave de cada app"
     }
   },
   "store": {

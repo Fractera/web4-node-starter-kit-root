@@ -1,30 +1,30 @@
 {
-  "title": "Vorlage für KI-Microservices: Eine Aufgabe, erledigt für jede App",
-  "description": "Vorlage für KI-Microservices in Next.js: Türen, Schlüssel, Aufträge, die einen Stromausfall überstehen, Claude Code darin. Vergleich mit FastMCP und Mastra.",
-  "keywords": "KI-Microservice Vorlage, Next.js Microservice Template, FastMCP Alternative, Mastra Alternative, Claude Code Dienst, Werkzeugserver für KI",
+  "title": "Starter für einen KI-Tool-Server: Einer für alle deine Apps",
+  "description": "Leerer KI-Tool-Server in Next.js: Schlüssel, Kosten jeder Anfrage und ein Agent mit Claude Code sind schon drin. Vergleich mit FastMCP und Mastra. MIT.",
+  "keywords": "KI-Tool-Server, Starter für Microservices, FastMCP Alternative, Mastra Alternative, Next.js Starter, Claude Code Agent, Tools für KI-Agenten",
   "body": [
     {
       "kind": "text-lead",
-      "text": "Ein Rohling, aus dem ein Dienst für alle deine Apps entsteht: ein Bildgenerator, ein Mailversand, eine Websuche. Türen, Schlüssel, die Warteschlange für Aufträge, Prüfungen und ein Agent sind schon drin. Du beschreibst eine Aufgabe, und der Agent des neuen Dienstes baut sie.",
+      "text": "Der native Starter erzeugt auf deinem Knoten ein Programm, das eine Art von Arbeit für alle Apps erledigt: Bilder, Video, Stimme, Börsendaten, Verkäufe. Werkzeuge hat es noch keine. Du nennst das nötige in Worten oder per Sprache, und der Agent mit Claude Code darin schreibt den Code.",
       "bid": "ls000"
     },
     {
       "kind": "text-h2",
-      "text": "Welches Problem die Microservice-Vorlage löst",
+      "text": "Welches Problem ein KI-Tool-Server löst",
       "bid": "ls001"
     },
     {
       "kind": "text-list",
       "items": [
-        "Drei Apps brauchen Bilder, und jeder Agent schreibt seinen eigenen Generator, mit eigenem Schlüssel und eigenen Fehlern.",
-        "Ein Werkzeug für einen einzigen Agenten übersteht keine Nacht: Der Computer startet neu, und der Brief geht zweimal raus oder nie.",
-        "Nutzen mehrere Leute einen bezahlten Anbieter, weiß niemand, wessen Anfrage wie viel gekostet hat."
+        "Drei Apps brauchen dieselbe Funktion. Ohne gemeinsamen Server sind das drei Umsetzungen, drei Schlüssel und drei Rechnungen beim Anbieter.",
+        "Eine nach einem Fehler wiederholte Anfrage wird noch einmal bezahlt, wenn der Server nicht weiß, dass die Arbeit schon getan ist.",
+        "Ein Wechsel von Modell oder Anbieter bedeutet eine Änderung in jeder App, die ihn aufruft."
       ],
       "bid": "ls002"
     },
     {
       "kind": "text-p",
-      "text": "Gedacht ist sie für Werkzeuge, die viele Apps nutzen werden, und für Entwickler, die so ein Werkzeug verkaufen wollen.",
+      "text": "Der Starter ist für Besitzer eines Knotens mit mehreren Apps und für Entwickler, die ein Werkzeug für andere bauen.",
       "bid": "ls003"
     },
     {
@@ -35,21 +35,21 @@
     {
       "kind": "text-list",
       "items": [
-        "Der Dienst erkennt am Schlüssel, wer ruft, und nie an den Worten der Anfrage. Eine App kann sich nicht unter fremdem Namen melden.",
-        "Wer ruft, zahlt. Ein bezahlter Anbieter wird mit dem Schlüssel der App aufgerufen, die gefragt hat, jede sieht nur ihren eigenen Verlauf, und jede Antwort nennt ihre Kosten.",
-        "Einen Auftrag erkennt man am eigenen Schlüssel des Rufenden. Zweimal gestellt, bleibt es ein Auftrag. Nach einem Stromausfall beginnt er mit dem, was er behalten hat, und fragt zuerst draußen nach, ob der Brief schon weg ist.",
-        "Der Dienst hat seinen eigenen Entwickler. In seinem Ordner lebt ein Agent mit Claude Code, mit versiegelter Anweisung, Skills und einem Bot in Telegram, und er ändert den Dienst auf dein Wort hin."
+        "Eine App wird an ihrem Schlüssel erkannt. Der Knoten gibt jeder einen eigenen, und sie sieht nur ihre eigenen Anfragen.",
+        "Jede Anfrage hat eine Nummer. Eine Wiederholung mit derselben Nummer liefert die fertige Antwort oder schließt sich der laufenden Arbeit an, ein zweites Mal wird sie nicht ausgeführt.",
+        "Wer zahlt, steht in der Beschreibung des Dienstes: die App mit eigenem Schlüssel, der Besitzer des Knotens oder niemand. Die Kosten stehen in jeder Antwort.",
+        "Eine Ablehnung erklärt sich. Sie nennt den Grund, wer handeln muss und den nächsten Schritt. Vor Beginn der Arbeit kostet sie nichts."
       ],
       "bid": "ls005"
     },
     {
       "kind": "text-h2",
-      "text": "Warum sie auf jedem Server dabei ist",
+      "text": "Warum er auf jedem Knoten dabei ist",
       "bid": "ls006"
     },
     {
       "kind": "text-p",
-      "text": "Sie ist kein laufender Dienst, sie ist die Form für alle. Die elf Dienste eines Knotens sind aus ihr entstanden, darum haben sie dieselben Türen, dasselbe Schloss und dieselben Prüfungen, und ein Agent, der einen kennt, kennt alle. Der Kern bewahrt die Adresse und die genaue Version der Vorlage auf. Hat niemand unter den Nachbarn und im Laden, was du brauchst, macht er daraus einen neuen Dienst. So kann ein Server von selbst wachsen, am ersten Tag und nach einem Jahr.",
+      "text": "In Fractera schreiben Agenten den Code, und niemand weiß im Voraus, welches Werkzeug ein Besitzer braucht. Darum bekommt der Knoten statt fester Funktionen einen Weg, jede beliebige hinzuzufügen. Der Kern erzeugt aus diesem Starter ein natives Element und gibt ihm Adresse, Schlüssel und Agenten. Der gemeinsame Teil ist bei allen gleich: Eine App, die eines aufrufen kann, kann auch die anderen aufrufen.",
       "bid": "ls007"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "kind": "text-p",
-      "text": "Eine Vorlage ist dazu da, fertiggebaut zu werden. Claude Code kommt zusammen mit dem Code in den neuen Dienst, liest deine Bitte und baut die Aufgabe, während der Rahmen erprobt bleibt.",
+      "text": "Der Starter hat absichtlich keine Werkzeuge: Sie kommen vom Agenten mit Claude Code, der im Ordner des Elements lebt. Er legt den Ordner des Werkzeugs an, schreibt den Code, probiert ihn aus und zeigt die neue Version neben der laufenden.",
       "bid": "ls009"
     },
     {
@@ -70,9 +70,9 @@
     {
       "kind": "text-list",
       "items": [
-        "„Mach einen Dienst, der Titelbilder für Beiträge zeichnet“",
-        "„Sammle jeden Morgen die Preise von drei Konkurrenten“",
-        "„Verschicke E-Mails im Namen meiner Apps“"
+        "„Füge ein Werkzeug hinzu, das Bilder nach einer Beschreibung erzeugt“",
+        "„Binde Spracherkennung an, bezahlen soll die App, die fragt“",
+        "„Füge ein Werkzeug mit Aktienkursen hinzu, einmal pro Minute aktualisiert“"
       ],
       "bid": "ls011"
     },
@@ -83,7 +83,7 @@
     },
     {
       "kind": "text-h2",
-      "text": "Woraus sie besteht",
+      "text": "Woraus er besteht",
       "bid": "ls013"
     },
     {
@@ -95,46 +95,46 @@
       ],
       "rows": [
         [
-          "Rahmen",
+          "Server",
           "Next.js 16.2, React 19, TypeScript",
-          "Seiten und Türen in einem Server"
+          "antwortet den Apps und zeigt eine Website mit Anleitung"
         ],
         [
-          "Prüfung des Rufenden",
-          "der Schlüssel jeder App",
-          "wer fragt und was er darf"
+          "Werkzeug",
+          "der Ordner own/tools: Beschreibung, Programm, Beispiele",
+          "eine Funktion, die Adresse ergibt sich aus dem Ordnernamen"
         ],
         [
-          "Bezahlte Aufrufe",
-          "eine Funktion, paidCall",
-          "der Schlüssel des Rufenden, die Kosten, eine Zeile im Protokoll"
+          "Dienst",
+          "der Ordner own/engines, die Datei engine.json",
+          "Modell, Preis, wessen Schlüssel zahlt"
         ],
         [
-          "Aufträge",
-          "POST, GET und DELETE /api/jobs",
-          "in der Schlange, läuft, wartet, fertig, gescheitert, abgebrochen"
+          "Lange Arbeit",
+          "eine Warteschlange und eine Datei je Anfrage",
+          "geht nach einem Stromausfall beim unfertigen Teil weiter"
+        ],
+        [
+          "Protokoll",
+          "ein Eintrag je Anfrage, 90 Tage aufbewahrt",
+          "wer gefragt hat, Werkzeug, Ergebnis, Zeit, Kosten"
         ],
         [
           "Agent",
-          "Claude Code, eine versiegelte Anweisung",
-          "baut und repariert den Dienst"
+          "Claude Code, Anweisung und Skills",
+          "fügt Werkzeuge hinzu und tauscht Dienste"
         ],
         [
           "Prüfungen",
-          "mehr als fünfzig Schritte vor einem Build",
-          "ein roter hält ihn an"
-        ],
-        [
-          "Karte",
-          "ein Passport und eine A2A-Karte",
-          "sagt den Nachbarn, was er kann"
+          "npm run prebuild, etwa 15 Sekunden",
+          "eine rote hält den Build an"
         ]
       ],
       "bid": "ls014"
     },
     {
       "kind": "text-h2",
-      "text": "Was sie annimmt und was sie zurückgibt",
+      "text": "Was er annimmt und was er zurückgibt",
       "bid": "ls015"
     },
     {
@@ -146,29 +146,29 @@
       ],
       "rows": [
         [
-          "deine eigene Tür",
-          "was du festlegst, in der Karte an einem Beispiel gezeigt",
-          "das Ergebnis und seine Kosten"
+          "`POST /api/callers/<app>/tools/<group>/<tool>`",
+          "die Nummer der Anfrage und die Felder aus der Beschreibung des Werkzeugs",
+          "das Ergebnis und seine Kosten oder eine Ablehnung mit Grund"
         ],
         [
-          "`POST /api/jobs`",
-          "das Werkzeug, den Schlüssel des Auftrags, die Eingabe",
-          "den Zustand und wann er fertig sein will"
+          "`GET /api/callers/<app>/jobs/<number>`",
+          "die Nummer der Anfrage",
+          "den Zustand und die Antwort, aufbewahrt bis zum Ende des nächsten Tages"
         ],
         [
-          "`GET /api/jobs/<key>`",
-          "den Schlüssel des Auftrags",
-          "den Zustand, das Ergebnis oder den Grund"
+          "`DELETE /api/callers/<app>/jobs/<number>`",
+          "die Nummer der Anfrage",
+          "die angehaltene Arbeit"
         ],
         [
-          "`DELETE /api/jobs/<key>`",
-          "den Schlüssel des Auftrags",
-          "einen angehaltenen Auftrag"
+          "`GET /api/callers/<app>/access`",
+          "den Schlüssel der App",
+          "welche Dienste ihr offenstehen"
         ],
         [
-          "`GET /api/own-service-props`",
+          "`GET /api/contract`",
           "nichts",
-          "den Passport des Dienstes"
+          "die Gruppen und Beschreibungen aller Werkzeuge in JSON Schema"
         ]
       ],
       "bid": "ls016"
@@ -186,24 +186,24 @@
       ],
       "rows": [
         [
-          "Ein Werkzeug für zehn Apps",
-          "der Dienst ist einer, die Rufenden unterscheiden sich am Schlüssel"
+          "Der Anbieter wird an einer Stelle gewechselt",
+          "der Ordner own/engines, die Apps bleiben unberührt"
         ],
         [
-          "Nichts geht zweimal raus",
-          "die Regel zum Auftragsschlüssel in der README, Tests in npm run test:jobs"
+          "Eine Wiederholung wird nicht doppelt bezahlt",
+          "die Nummer der Anfrage, die Tests npm run test:requests"
         ],
         [
-          "Ehrliche Rechnungen",
-          "ein bezahlter Aufruf an paidCall vorbei fällt durch die Prüfung"
+          "Kein fremder Schlüssel wird verbraucht",
+          "eine eigene Schlüsseldatei je App, lib/requests/keys.mjs"
         ],
         [
-          "Ein neuer Agent ist sofort nützlich",
-          "Anweisung, Skills und Prüfungen liegen im Ordner"
+          "Ein Update löscht deine Arbeit nicht",
+          "alles Eigene liegt im Ordner own, die Prüfung check-tree"
         ],
         [
-          "Dein Dienst bleibt deiner",
-          "eine neue Version der Vorlage rührt einen geborenen nicht an"
+          "Kosten sichtbar, ohne fremde Texte zu lesen",
+          "das Protokoll enthält keine Worte der Anfrage, npm run callers"
         ]
       ],
       "bid": "ls018"
@@ -216,78 +216,70 @@
     {
       "kind": "text-list",
       "items": [
-        "[Anmeldung auf eigenem Server](/de/starters/auth): Ein neuer Dienst fragt sie, wer gekommen ist, und schreibt keinen Login-Code.",
-        "[Eine eigene Tabelle](/de/starters/database): Der Dienst bekommt bei der Geburt seinen Schlüssel und hebt dort seine Datensätze auf.",
-        "[Der Laden mit fertigen Diensten](/de/starters/marketplace): Sieh zuerst dort nach. Der Rohling ist für das da, was noch niemand gemacht hat.",
-        "[Einstellungen, auf die die Websites hören](/de/starters/settings): Die Seiten eines neuen Dienstes holen sich dort Namen und Sprachen.",
-        "[Schnelle Zähler](/de/starters/cache): der einzige Nachbar, der noch nicht gebaut ist, und ein Beispiel für einen Dienst, der als Rohling dasteht.",
-        "Warum eine Aufgabe einen eigenen Server verdient, begründet [Microservices for AI Agents](/en/ai-workspace-architect/microservices-for-ai-agents) (auf Englisch)."
+        "[Anmeldung auf eigenem Server](/de/starters/auth): Eine Seite, die nicht jeder öffnen darf, fragt sie, wer gekommen ist, und das Element schreibt keinen Login-Code.",
+        "[Eine eigene Tabelle](/de/starters/database): Ein Werkzeug, das Datensätze braucht, bekommt dort seinen eigenen Raum, für die Nachbarn geschlossen.",
+        "[Der Laden mit fertigen Diensten](/de/starters/marketplace): Sieh zuerst dort nach. Der native Starter ist für das da, was noch niemand gebaut hat.",
+        "[Einstellungen, auf die die Websites hören](/de/starters/settings): Die Seiten eines neuen Elements holen sich dort Namen und Schalter.",
+        "Warum eine Art von Arbeit einen eigenen Server verdient, begründet [Microservices for AI Agents](/en/ai-workspace-architect/microservices-for-ai-agents) (auf Englisch)."
       ],
       "bid": "ls020"
     },
     {
       "kind": "text-h2",
-      "text": "Vergleich mit FastMCP, Mastra und ShipFast",
+      "text": "Vergleich mit FastMCP und Mastra",
       "bid": "ls021"
     },
     {
       "kind": "text-table",
       "head": [
         "",
-        "Diese Vorlage",
+        "Dieser Starter",
         "FastMCP",
-        "Mastra",
-        "ShipFast"
+        "Mastra"
       ],
       "rows": [
         [
           "Was es ist",
-          "ein ganzer Dienst mit seinem Agenten",
+          "ein fertiger Server, noch ohne Werkzeuge",
           "ein Framework für MCP-Server",
-          "ein Framework für Agenten",
-          "ein Grundgerüst für ein Produkt"
+          "ein Framework für Agenten und Apps"
         ],
         [
           "Sprache",
-          "TypeScript",
-          "Python",
-          "TypeScript",
-          "JavaScript oder TypeScript"
+          "TypeScript und JavaScript",
+          "Python, mit einer TypeScript-Ausgabe",
+          "TypeScript"
         ],
         [
           "Wer es aufruft",
-          "Apps und Agenten deines Servers",
+          "Apps und Agenten deines Knotens, über HTTP",
           "jeder MCP-Client",
-          "dein Code",
-          "Menschen"
+          "dein Code und MCP-Clients"
         ],
         [
-          "Anmeldung, Datenbank, Dateien",
-          "von den Nachbarn, fertig",
-          "fügst du hinzu",
-          "fügst du hinzu",
-          "Anmeldung und Zahlungen dabei"
+          "Schlüssel, Kosten und Protokoll der Anfragen",
+          "enthalten",
+          "schreibst du selbst",
+          "schreibst du selbst"
         ],
         [
-          "Eigener Entwickler darin",
-          "ein Agent mit Claude Code",
-          "nein",
-          "nein",
-          "nein"
+          "Wer den Code eines Werkzeugs schreibt",
+          "der Agent darin, über dein Claude-Abo",
+          "du",
+          "du"
         ],
         [
-          "Preis",
-          "kostenlos, MIT",
-          "kostenlos, offen",
-          "quelloffen",
-          "ab 199 $ einmalig"
+          "Lizenz",
+          "MIT",
+          "Apache 2.0",
+          "Apache 2.0, außer den Ordnern ee"
         ]
       ],
       "bid": "ls022"
     },
     {
       "kind": "text-p",
-      "text": "Die Angaben zu den anderen stammen von ihren eigenen Seiten, gelesen am 24. Dezember 2026.",
+      "text": "Die Angaben zu den anderen stammen aus ihren Repositories, gelesen am 30. Dezember 2026.",
       "bid": "ls023"
     },
     {
@@ -298,10 +290,9 @@
     {
       "kind": "text-list",
       "items": [
-        "Diese Vorlage: ein Werkzeug für viele Apps eines Servers, gebaut und gepflegt von einem Agenten.",
-        "FastMCP: ein Werkzeug für Claude und andere MCP-Clients, in Python, überall einsetzbar.",
-        "Mastra: die Logik von Agenten und Abläufen in deinem eigenen TypeScript-Produkt.",
-        "ShipFast: ein Produkt für Kunden mit Anmeldung und Zahlungen."
+        "Dieser Starter: mehrere Apps auf einem Knoten, ein gemeinsames Werkzeug, den Code schreibt ein Agent.",
+        "FastMCP: Das Werkzeug muss aus einem Chat oder Editor außerhalb des Knotens aufgerufen werden.",
+        "Mastra: die Logik von Agenten und Abläufen in deinem eigenen TypeScript-Produkt."
       ],
       "bid": "ls025"
     },
@@ -313,9 +304,10 @@
     {
       "kind": "text-list",
       "items": [
-        "Von allein tut der Rohling nichts.",
-        "Er lebt in einem Knoten: Anmeldung und Speicher kommen von den Nachbarn.",
-        "Arbeit für Agenten anderer Knoten ist noch nicht offen."
+        "Ohne Werkzeug leistet das Element keine Arbeit.",
+        "MCP spricht es nicht: Eine App sendet eine gewöhnliche HTTP-Anfrage.",
+        "Agenten von außerhalb des Knotens lehnt es ab.",
+        "Menschen sehen es nicht, das Ergebnis zeigt ihnen eine App."
       ],
       "bid": "ls027"
     },
@@ -324,16 +316,16 @@
       "title": "Fragen und Antworten",
       "items": [
         {
-          "q": "Welche Vorlage passt für eine Website oder einen Shop?",
-          "a": "Die andere, für Apps. Aus ihr ist deine Persönliche Zentrale entstanden."
+          "q": "Muss ich programmieren können?",
+          "a": "Nein. Du sagst, welches Werkzeug dazukommen soll, und der Agent im Element schreibt und prüft den Code."
         },
         {
-          "q": "Kann der Dienst in Python geschrieben sein?",
-          "a": "Der Rahmen ist TypeScript. Darin darf er andere Programme starten, so wie unser Wissensgraph Python startet."
+          "q": "Welche Modelle kann er nutzen?",
+          "a": "Den Code schreibt Claude über dein eigenes Abo. Das Modell hinter einem Werkzeug wählst du, es steht in einer einzigen Datei."
         },
         {
-          "q": "Wie mache ich daraus einen Dienst?",
-          "a": "Sag dem Hauptagenten in Telegram, was dir fehlt. Der Kern macht die Kopie und weckt ihren Agenten."
+          "q": "Wie mache ich daraus ein Element?",
+          "a": "Sag dem Hauptagenten des Knotens, welche Arbeit deine Apps brauchen. Er erzeugt das Element, und um das erste Werkzeug bittest du dessen eigenen Agenten."
         }
       ],
       "bid": "ls028"

@@ -1,7 +1,8 @@
 // @local — what lives in the window of every chip on the page «Starters» (Roma to the core, Telegram 1977: «на ней есть анимация минимальная примерно в том стиле»). The motifs are
-// those of the motherboard (development-docs/home-board/scene/windows.tsx), redrawn for a square window of 100 × 100; core, sign-in, projects, Geochron, design, payments and the template are
-// new. Each picture is whole without motion; what may move carries data-m, and only starters.module.css moves it.
+// those of the motherboard (development-docs/home-board/scene/windows.tsx), redrawn for a square window of 100 × 100; core, sign-in, projects, Geochron, design and payments are
+// new, the native starter has its own file (puzzle.tsx). Each picture is whole without motion; what may move carries data-m, and only starters.module.css moves it.
 import type { CSSProperties, ReactNode } from "react"
+import { Puzzle } from "./puzzle"
 import type { PartId } from "./words"
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties
@@ -67,8 +68,7 @@ const FACES: Partial<Record<PartId, ReactNode>> = {
     {["#5cc8ff", "#ff8fd0", "#ffb45c", "#58e6b0"].map((c, i) => <circle key={c} cx={20 + i * 20} cy="82" r="6.6" fill={c} />)}</>,
   stripe: <>{ink("#0f1033")}<g transform="rotate(-7 50 46)"><rect x="12" y="22" width="76" height="48" rx="7" fill="url(#st-card)" /><rect x="12" y="32" width="76" height="9" fill="#0f1033" opacity=".55" /><rect x="20" y="52" width="26" height="4.4" rx="2.2" fill="#fff" opacity=".8" /><rect x="20" y="60" width="16" height="3.6" rx="1.8" fill="#fff" opacity=".5" /></g>
     <circle cx="74" cy="74" r="13" fill="#58e6b0" /><path data-m="tick" d="M67.6 74.4l4.6 4.8 8.4-9.6" fill="none" stroke="#06231a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></>,
-  native: <>{ink("#0c1c44")}<g stroke="#8fb6ff" strokeOpacity=".22" strokeWidth="1">{[20, 40, 60, 80].flatMap((n) => [<path key={`v${n}`} d={`M${n} 0V100`} />, <path key={`h${n}`} d={`M0 ${n}H100`} />])}</g><rect x="22" y="22" width="56" height="56" rx="7" fill="none" stroke="#cfe0ff" strokeWidth="2.4" strokeDasharray="6 5" />
-    <path data-m="blink" d="M50 38V62M38 50H62" stroke="#ffd9a4" strokeWidth="5" strokeLinecap="round" /><path data-m="scan" d="M4 50H96" stroke="#5cc8ff" strokeWidth="2.6" strokeLinecap="round" opacity=".85" /></>,
+  native: <Puzzle />,
 }
 
 export const Face = ({ id }: { id: PartId }) => FACES[id] ?? null

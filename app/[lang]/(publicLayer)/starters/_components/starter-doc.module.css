@@ -4,4 +4,6 @@
 @media (max-width: 40rem) { .cover { aspect-ratio: 4 / 3; } .cover .chip { width: 88%; } }
 /* the chip plays once when the page opens and then stands still, so a reader needs no switch */
 .cover .chip [data-m] { animation-iteration-count: 1; }
+/* the jigsaw piece of the native starter shows one scene at a time: stopped after one turn it would stay dark, so it goes on */
+.cover .chip :is([data-m="scene"], [data-m="knob-out"], [data-m="notch-in"]) { animation-iteration-count: infinite; }
 .cover .chip [data-m]:not([data-m="spark"]) { animation-fill-mode: none; }

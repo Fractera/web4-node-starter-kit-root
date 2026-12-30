@@ -167,7 +167,7 @@
       "items": [
         "[Banco de dados para apps pequenos](/pt/starters/database): hoje é ele que conta suas visualizações, e no plano recebe daqui os totais.",
         "Os outros tipos de memória já funcionam: [arquivos com endereço que dura](/pt/starters/file-storage), [vetores](/pt/starters/vector-database) e [ligações entre fatos](/pt/starters/knowledge-graph).",
-        "[O molde de onde este serviço saiu](/pt/starters/service-template): ele tem uma fila para trabalhos longos que já funciona, então e-mails e imagens não precisam esperar pelo cache.",
+        "[O starter com fila](/pt/starters/service-template): ele tem uma fila para trabalhos longos que já funciona, então e-mails e imagens não precisam esperar pelo cache.",
         "Quem acorda os serviços de um nó e os deixa dormir está em [AI agent orchestrator](/en/ai-workspace-architect/ai-agent-orchestrator) (em inglês)."
       ],
       "bid": "ks018"

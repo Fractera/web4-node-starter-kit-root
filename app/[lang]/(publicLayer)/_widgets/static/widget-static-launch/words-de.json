@@ -268,7 +268,7 @@
         "Persönliche Zentrale",
         "Du brauchst sofort einen Agenten, ohne Installation",
         "Bot und eigenes Abo verbinden",
-        "19 $ im Monat, Basis-Starter und bis zu 3 neue im Monat kostenlos",
+        "19 $ im Monat, die beliebtesten Starter sind dabei, ohne Aufpreis",
         "Eigenes Claude-Abo",
         "Die Daten liegen auf unserem Server"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "Was unterscheidet die Persönliche Zentrale von „Alles inklusive“?",
-        "Die Persönliche Zentrale kostet 19 $ im Monat: die Basis-Starter, bis zu drei neue im Monat und dein eigenes Claude-Code-Abo. „Alles inklusive“ beginnt bei 49 $: ein ganzer Server, auf dem du Eigenes bauen kannst, und die künstliche Intelligenz ist im Preis."
+        "Die Persönliche Zentrale kostet 19 $ im Monat: Die beliebtesten Starter sind ohne Aufpreis dabei, und die künstliche Intelligenz läuft über dein eigenes Claude-Code-Abo. „Alles inklusive“ beginnt bei 49 $: ein ganzer Server, auf dem du Eigenes bauen kannst, und die künstliche Intelligenz ist im Preis."
       ],
       [
         "Kann ich auf dem Computer anfangen und später einen Server starten?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "Persönliche Zentrale: bezahlen und losschreiben",
         "gold": "Der schnellste Weg, ganz ohne Installation.",
-        "text": "Die Persönliche Zentrale ist auf unserem Server schon installiert und wartet auf dich. Nach der Zahlung verbindest du deinen Telegram-Bot und dein Claude-Code-Abo. Die Basis-Starter sind schon drin, und jeden Monat kannst du bis zu drei neue hinzufügen.",
+        "text": "Die Persönliche Zentrale ist auf unserem Server schon installiert und wartet auf dich. Nach der Zahlung verbindest du deinen Telegram-Bot und dein Claude-Code-Abo. Die beliebtesten Starter sind schon drin, ohne Aufpreis. Brauchst du später einen eigenen Server, exportierst du deine Daten, lädst sie dort hoch und machst an derselben Stelle weiter.",
         "example": "du möchtest dich weder mit Servern noch mit Domains befassen. Du zahlst einen Monat, verbindest den Bot und gibst ihm gleich die erste Aufgabe.",
         "price": "{hq} im Monat",
-        "line": "Basis-Starter sind dabei, neue kannst du hinzufügen, bis zu 3 im Monat"
+        "line": "Die beliebtesten Starter sind dabei, ohne Aufpreis"
       },
       "ready": {
         "h": "Fertiger Server: wir richten ihn ein",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "Was schon drin ist",
-        "Arbeit mit Kunden, Videos, Vertonung, Websuche, Browser und Mail."
+        "Beliebte Starter sind schon drin",
+        "Arbeit mit Kunden, Videos, Vertonung, Websuche, Browser und Mail. Ein Starter ist ein fertiger Dienst, er ist schon mit deiner Zentrale verbunden."
       ],
       [
-        "Neue Starter",
-        "Du fügst sie selbst hinzu, bis zu drei im Monat. Ein Starter ist ein fertiger Dienst, der sich mit deiner Zentrale verbindet."
+        "Ohne Aufpreis",
+        "Das ganze Set gehört von Anfang an zum Monatspreis, für die Starter zahlst du nichts extra."
       ],
       [
-        "Wenn du mehr brauchst",
-        "Nimm einen eigenen Server: Dort installierst du so viele Starter, wie seine Leistung zulässt."
+        "Wenn du einen eigenen Server brauchst",
+        "Exportiere deine Daten aus der Zentrale, richte den neuen Server ein, wann du willst, und lade sie dort hoch. Du machst an derselben Stelle weiter."
       ]
     ],
     "need": "Telegram und ein Claude-Code-Abo. Es ist nicht im Preis enthalten: Du schließt es bei Anthropic ab und zahlst direkt dort.",

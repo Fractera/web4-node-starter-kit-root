@@ -268,7 +268,7 @@
         "Quartier generale",
         "Ti serve subito un agente, senza installare",
         "Colleghi un bot e il tuo piano",
-        "19 $ al mese, starter di base e fino a 3 nuovi al mese gratis",
+        "19 $ al mese, gli starter più popolari inclusi, senza costi extra",
         "Il tuo piano Claude",
         "I dati sono sul nostro server"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "In che cosa il Quartier generale è diverso da «Tutto incluso»?",
-        "Il Quartier generale costa 19 $ al mese: gli starter di base, fino a tre nuovi al mese e il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
+        "Il Quartier generale costa 19 $ al mese: gli starter più popolari sono inclusi senza costi extra, e l’intelligenza artificiale funziona con il tuo piano Claude Code. «Tutto incluso» parte da 49 $: è un server intero dove puoi costruire cose tue, e l’intelligenza artificiale è compresa nel prezzo."
       ],
       [
         "Posso cominciare dal computer e avviare un server dopo?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "Quartier generale: paghi e scrivi all’agente",
         "gold": "Il modo più veloce, senza installare nulla.",
-        "text": "Il Quartier generale è già installato sul nostro server e ti aspetta. Dopo il pagamento colleghi il tuo bot Telegram e il tuo piano Claude Code. Gli starter di base sono già dentro, e ogni mese puoi aggiungerne fino a tre nuovi.",
+        "text": "Il Quartier generale è già installato sul nostro server e ti aspetta. Dopo il pagamento colleghi il tuo bot Telegram e il tuo piano Claude Code. Gli starter più popolari sono già dentro, senza costi extra. Quando ti serve un server tuo, esporti i tuoi dati, li carichi lì e riprendi dallo stesso punto.",
         "example": "non hai voglia di occuparti di server e domini. Paghi un mese, colleghi il bot e gli dai subito il primo compito.",
         "price": "{hq} al mese",
-        "line": "Starter di base inclusi e la possibilità di aggiungerne di nuovi, fino a 3 al mese"
+        "line": "Gli starter più popolari inclusi, senza costi extra"
       },
       "ready": {
         "h": "Server pronto: le impostazioni le facciamo noi",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "Che cosa c’è già dentro",
-        "Lavoro con i clienti, video, voce, ricerca in rete, browser e posta."
+        "Gli starter popolari sono già dentro",
+        "Lavoro con i clienti, video, voce, ricerca in rete, browser e posta. Uno starter è un servizio pronto, già collegato al tuo Quartier generale."
       ],
       [
-        "Nuovi starter",
-        "Li aggiungi tu, fino a tre al mese. Uno starter è un servizio pronto che si collega al tuo Quartier generale."
+        "Senza costi extra",
+        "Tutto l’insieme è compreso di base nel prezzo mensile, per gli starter non paghi nulla in più."
       ],
       [
-        "Se te ne servono di più",
-        "Scegli il tuo server: lì installi tanti starter quanti ne consente la sua potenza."
+        "Quando ti serve un server tuo",
+        "Esporta i tuoi dati dal Quartier generale, installa il nuovo server quando vuoi e caricali lì. Riprendi dallo stesso punto."
       ]
     ],
     "need": "Telegram e un piano Claude Code. Non è compreso nel prezzo: lo prendi da Anthropic e lo paghi direttamente a loro.",

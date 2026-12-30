@@ -268,7 +268,7 @@
         "Personal HQ",
         "You need an agent now, without installing",
         "Connect a bot and your own plan",
-        "$19 a month, basic starters and up to 3 new ones a month for free",
+        "$19 a month, the most popular starters included, no extra charge",
         "Your own Claude plan",
         "The data is on our server"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "How is a Personal HQ different from all inclusive?",
-        "A Personal HQ costs $19 a month: the basic starters, up to three new ones a month and your own Claude Code plan. All inclusive starts at $49: it is a whole server where you can build things of your own, and artificial intelligence is part of the price."
+        "A Personal HQ costs $19 a month: the most popular starters are included at no extra charge, and the artificial intelligence runs on your own Claude Code plan. All inclusive starts at $49: it is a whole server where you can build things of your own, and artificial intelligence is part of the price."
       ],
       [
         "Can I start on a computer and launch a server later?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "Personal HQ: pay and write to your agent",
         "gold": "The fastest way, with nothing to install.",
-        "text": "A Personal HQ is already installed on our server and waits for you. After the payment you connect your Telegram bot and your Claude Code plan. The basic starters are already inside, and every month you can add up to three new ones.",
+        "text": "A Personal HQ is already installed on our server and waits for you. After the payment you connect your Telegram bot and your Claude Code plan. The most popular starters are already inside, with nothing extra to pay. When you need a server of your own, export your data, load it there and go on from the same place.",
         "example": "you would rather not deal with servers or domains. You pay for a month, connect a bot and give it the first task right away.",
         "price": "{hq} a month",
-        "line": "Basic starters by default, and you can add new ones, up to 3 a month"
+        "line": "The most popular starters included, no extra charge"
       },
       "ready": {
         "h": "A ready server: we do the setup",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "What is already inside",
-        "Work with clients, video making, voice-over, web search, a browser and mail."
+        "Popular starters are already inside",
+        "Work with clients, video making, voice-over, web search, a browser and mail. A starter is a finished service, and it is already connected to your HQ."
       ],
       [
-        "New starters",
-        "You add them yourself, up to three a month. A starter is a finished service that connects to your HQ."
+        "No extra charge",
+        "The whole set is part of the monthly price by default, so you pay nothing more for the starters."
       ],
       [
-        "If you need more",
-        "Take your own server: there you install as many starters as its power allows."
+        "When you need your own server",
+        "Export your data from the HQ, set up the new server at any time and load the data there. You go on from the same place."
       ]
     ],
     "need": "Telegram and a Claude Code plan. It is not part of the price: you take it from Anthropic and pay them directly.",

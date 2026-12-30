@@ -268,7 +268,7 @@
         "Kişisel Karargâh",
         "Hemen bir ajan, kurulumsuz",
         "Bot ve kendi planınızı bağlarsınız",
-        "ayda 19 $, temel başlangıç paketleri ve ayda en çok 3 yenisi ücretsiz",
+        "ayda 19 $, en popüler başlangıç paketleri dahil, ek ücret yok",
         "Kendi Claude planınız",
         "Veriler bizim sunucumuzda"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "Kişisel Karargâh ile “Her şey dahil” arasındaki fark nedir?",
-        "Kişisel Karargâh ayda 19 $’dır: temel başlangıç paketleri, ayda en çok üç yeni paket ve kendi Claude Code planınız. “Her şey dahil” 49 $’dan başlar: kendi projelerinizi kurabileceğiniz bütün bir sunucudur ve yapay zekâ fiyatın içindedir."
+        "Kişisel Karargâh ayda 19 $’dır: en popüler başlangıç paketleri ek ücret olmadan içindedir, yapay zekâ ise kendi Claude Code planınızla çalışır. “Her şey dahil” 49 $’dan başlar: kendi projelerinizi kurabileceğiniz bütün bir sunucudur ve yapay zekâ fiyatın içindedir."
       ],
       [
         "Bilgisayarda başlayıp sonra sunucu açabilir miyim?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "Kişisel Karargâh: ödeyin, ajanınıza yazın",
         "gold": "En hızlı yol, kurulacak bir şey yok.",
-        "text": "Kişisel Karargâh bizim sunucumuzda kurulu, sizi bekliyor. Ödemeden sonra Telegram botunuzu ve Claude Code planınızı bağlarsınız. Temel başlangıç paketleri içindedir, her ay en çok üç yeni paket ekleyebilirsiniz.",
+        "text": "Kişisel Karargâh bizim sunucumuzda kurulu, sizi bekliyor. Ödemeden sonra Telegram botunuzu ve Claude Code planınızı bağlarsınız. En popüler başlangıç paketleri ek ücret olmadan içindedir. Kendi sunucunuz gerektiğinde verilerinizi dışa aktarır, oraya yükler ve kaldığınız yerden devam edersiniz.",
         "example": "sunucularla ve alan adlarıyla uğraşmak istemiyorsunuz. Bir ay için öder, botu bağlar ve ona hemen ilk işi verirsiniz.",
         "price": "ayda {hq}",
-        "line": "Temel başlangıç paketleri hazır gelir, ayda en çok 3 yenisini ekleyebilirsiniz"
+        "line": "En popüler başlangıç paketleri dahil, ek ücret yok"
       },
       "ready": {
         "h": "Hazır sunucu: ayarlar bizden",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "İçinde neler var",
-        "Müşterilerle çalışma, video, seslendirme, internette arama, tarayıcı ve posta."
+        "Popüler başlangıç paketleri içinde",
+        "Müşterilerle çalışma, video, seslendirme, internette arama, tarayıcı ve posta. Başlangıç paketi hazır bir servistir ve Karargâhınıza bağlı gelir."
       ],
       [
-        "Yeni başlangıç paketleri",
-        "Onları kendiniz eklersiniz, ayda en çok üç. Başlangıç paketi, Karargâhınıza bağlanan hazır bir servistir."
+        "Ek ücret yok",
+        "Setin tamamı aylık fiyata dahildir, başlangıç paketleri için ayrıca ödeme yapmazsınız."
       ],
       [
-        "Daha fazlası gerekirse",
-        "Kendi sunucunuzu seçin: oraya gücünün izin verdiği kadar paket kurarsınız."
+        "Kendi sunucunuz gerektiğinde",
+        "Verilerinizi Karargâhtan dışa aktarın, yeni sunucuyu istediğiniz zaman kurun ve verileri oraya yükleyin. Kaldığınız yerden devam edersiniz."
       ]
     ],
     "need": "Telegram ve bir Claude Code planı. Fiyata dahil değildir: Anthropic’ten alır, doğrudan onlara ödersiniz.",

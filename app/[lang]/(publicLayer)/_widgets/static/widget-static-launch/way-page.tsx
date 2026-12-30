@@ -3,7 +3,7 @@
 import "@fontsource-variable/geologica/wght.css"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, Clock, Gift, Infinity as NoLimit, Layers, OctagonX, Rocket, Wrench, type LucideIcon } from "lucide-react"
+import { ArrowDown, Clock, Gift, Infinity as NoLimit, Layers, Rocket, type LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { appDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { buttonVariants } from "@/components/ui/button"
@@ -62,7 +62,7 @@ function Facts({ id, lang, w }: { id: WayId; lang: string; w: LaunchWords }) {
   )
 }
 
-/** Three boxes: what is inside and what is not. */
+/** Three boxes under the steps: what is inside and on which terms. */
 function Boxes({ rows }: { rows: readonly (readonly [LucideIcon, string, string])[] }) {
   return <div data-block="lc068" className={s.boxes}>{rows.map(([Icon, name, text]) => <div data-block="lc069" key={name}><H3 data-block="lc070" className={s.stepName}><Icon aria-hidden />{name}</H3><p data-block="lc071">{text}</p></div>)}</div>
 }
@@ -80,7 +80,7 @@ function More({ id, lang, w }: { id: PageId; lang: string; w: LaunchWords }) {
 
 export function WayPage({ lang, id }: { lang: string; id: PageId }) {
   const w = launchWords(lang), t = w[id], Icon = WAY_ICON[id], kind = ORDER[id], steps = "steps" in t ? t.steps : null, scene = teamSceneWords(lang).lang
-  const boxes = id === "all" ? ([[NoLimit, w.all.freeTitle, w.all.free], [Gift, w.all.startersTitle, w.all.starters], [Clock, w.all.paidTitle, w.all.paid]] as const) : id === "hq" ? ([[Layers, ...w.hq.boxes[0]], [Wrench, ...w.hq.boxes[1]], [OctagonX, ...w.hq.boxes[2]]] as unknown as [LucideIcon, string, string][]) : null
+  const boxes = id === "all" ? ([[NoLimit, w.all.freeTitle, w.all.free], [Gift, w.all.startersTitle, w.all.starters], [Clock, w.all.paidTitle, w.all.paid]] as const) : id === "hq" ? ([[Layers, ...w.hq.boxes[0]], [Gift, ...w.hq.boxes[1]], [WAY_ICON.server, ...w.hq.boxes[2]]] as unknown as [LucideIcon, string, string][]) : null
   const page = (
     <div data-block="lw001" className={cn("dark", home.page)}>
       <section data-block="lw002" id="top" className={cn(home.sec, home.bgHero, screen.screen)}>

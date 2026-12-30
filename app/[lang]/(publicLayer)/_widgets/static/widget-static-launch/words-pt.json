@@ -268,7 +268,7 @@
         "QG pessoal",
         "Precisa de um agente agora, sem instalar",
         "Conecta um bot e o seu plano",
-        "19 $ por mês, starters básicos e até 3 novos por mês grátis",
+        "19 $ por mês, os starters mais populares incluídos, sem custo extra",
         "O seu plano do Claude",
         "Os dados ficam no nosso servidor"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "Qual é a diferença entre o QG pessoal e “Tudo incluído”?",
-        "O QG pessoal custa 19 $ por mês: os starters básicos, até três novos por mês e o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
+        "O QG pessoal custa 19 $ por mês: os starters mais populares estão incluídos sem custo extra, e a inteligência artificial funciona com o seu próprio plano do Claude Code. “Tudo incluído” começa em 49 $: é um servidor inteiro onde você pode construir o que é seu, e a inteligência artificial entra no preço."
       ],
       [
         "Posso começar no computador e lançar um servidor depois?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "QG pessoal: pague e escreva ao seu agente",
         "gold": "A forma mais rápida, sem instalar nada.",
-        "text": "O QG pessoal já está instalado no nosso servidor e espera por você. Depois do pagamento você conecta o seu bot do Telegram e o seu plano do Claude Code. Os starters básicos já estão dentro, e todo mês você pode adicionar até três novos.",
+        "text": "O QG pessoal já está instalado no nosso servidor e espera por você. Depois do pagamento você conecta o seu bot do Telegram e o seu plano do Claude Code. Os starters mais populares já estão dentro, sem custo extra. Quando precisar de um servidor próprio, você exporta os seus dados, carrega-os lá e continua do mesmo ponto.",
         "example": "você não quer lidar com servidores nem domínios. Paga um mês, conecta o bot e já dá a ele a primeira tarefa.",
         "price": "{hq} por mês",
-        "line": "Starters básicos incluídos e a opção de adicionar novos, até 3 por mês"
+        "line": "Os starters mais populares incluídos, sem custo extra"
       },
       "ready": {
         "h": "Servidor pronto: os ajustes são por nossa conta",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "O que já está dentro",
-        "Trabalho com clientes, criação de vídeo, locução, busca na internet, navegador e e-mail."
+        "Os starters populares já estão dentro",
+        "Trabalho com clientes, criação de vídeo, locução, busca na internet, navegador e e-mail. Um starter é um serviço pronto, já conectado ao seu QG."
       ],
       [
-        "Novos starters",
-        "Você mesmo os adiciona, até três por mês. Um starter é um serviço pronto que se conecta ao seu QG."
+        "Sem custo extra",
+        "Todo o conjunto faz parte do preço do mês por padrão, você não paga nada a mais pelos starters."
       ],
       [
-        "Se precisar de mais",
-        "Escolha o seu próprio servidor: lá você instala tantos starters quanto a potência dele permitir."
+        "Quando precisar de um servidor próprio",
+        "Exporte os seus dados do QG, instale o novo servidor quando quiser e carregue-os lá. Você continua do mesmo ponto."
       ]
     ],
     "need": "Telegram e um plano do Claude Code. Ele não entra no preço: você o contrata com a Anthropic e paga diretamente a ela.",

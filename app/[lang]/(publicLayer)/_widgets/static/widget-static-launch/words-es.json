@@ -268,7 +268,7 @@
         "Centro personal",
         "Necesitas un agente ya, sin instalar",
         "Conectas un bot y tu propio plan",
-        "19 $ al mes, starters básicos y hasta 3 nuevos al mes gratis",
+        "19 $ al mes, los starters más populares incluidos, sin coste extra",
         "Tu plan de Claude",
         "Los datos están en nuestro servidor"
       ],
@@ -320,7 +320,7 @@
       ],
       [
         "¿En qué se diferencia el Centro personal de «Todo incluido»?",
-        "El Centro personal cuesta 19 $ al mes: los starters básicos, hasta tres nuevos al mes y tu propio plan de Claude Code. «Todo incluido» empieza en 49 $: es un servidor entero donde puedes construir lo tuyo, y la inteligencia artificial entra en el precio."
+        "El Centro personal cuesta 19 $ al mes: los starters más populares están incluidos sin coste extra, y la inteligencia artificial funciona con tu propio plan de Claude Code. «Todo incluido» empieza en 49 $: es un servidor entero donde puedes construir lo tuyo, y la inteligencia artificial entra en el precio."
       ],
       [
         "¿Puedo empezar en el ordenador y lanzar un servidor después?",
@@ -634,10 +634,10 @@
       "hq": {
         "h": "Centro personal: pagas y escribes a tu agente",
         "gold": "La forma más rápida, sin instalar nada.",
-        "text": "El Centro personal ya está instalado en nuestro servidor y te espera. Tras el pago conectas tu bot de Telegram y tu plan de Claude Code. Los starters básicos ya están dentro, y cada mes puedes añadir hasta tres nuevos.",
+        "text": "El Centro personal ya está instalado en nuestro servidor y te espera. Tras el pago conectas tu bot de Telegram y tu plan de Claude Code. Los starters más populares ya están dentro, sin coste extra. Cuando necesites tu propio servidor, exportas tus datos, los cargas allí y sigues desde el mismo punto.",
         "example": "no te apetece lidiar con servidores ni dominios. Pagas un mes, conectas el bot y le das enseguida la primera tarea.",
         "price": "{hq} al mes",
-        "line": "Starters básicos incluidos y la opción de añadir nuevos, hasta 3 al mes"
+        "line": "Los starters más populares incluidos, sin coste extra"
       },
       "ready": {
         "h": "Servidor listo: lo configuramos nosotros",
@@ -732,16 +732,16 @@
     ],
     "boxes": [
       [
-        "Qué hay ya dentro",
-        "Trabajo con clientes, creación de vídeo, locución, búsqueda en internet, navegador y correo."
+        "Los starters populares ya están dentro",
+        "Trabajo con clientes, creación de vídeo, locución, búsqueda en internet, navegador y correo. Un starter es un servicio listo, ya conectado a tu Centro."
       ],
       [
-        "Starters nuevos",
-        "Los añades tú, hasta tres al mes. Un starter es un servicio listo que se conecta a tu Centro."
+        "Sin coste extra",
+        "Todo el conjunto entra en el precio del mes por defecto, no pagas nada más por los starters."
       ],
       [
-        "Si necesitas más",
-        "Elige tu propio servidor: allí instalas tantos starters como permita su potencia."
+        "Cuando necesites tu propio servidor",
+        "Exporta tus datos del Centro, instala el servidor nuevo cuando quieras y cárgalos allí. Sigues desde el mismo punto."
       ]
     ],
     "need": "Telegram y un plan de Claude Code. No entra en el precio: lo contratas con Anthropic y se lo pagas directamente.",

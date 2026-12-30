@@ -8,8 +8,6 @@
 .caption { margin: calc(18 * var(--u)) 0 0; max-width: calc(560 * var(--u)); font-size: max(12px, calc(12.5 * var(--u))); line-height: 1.45; color: #dcd8f3; opacity: 0.78; }
 /* Roma's motherboards (1673, 1675), 2000 × 1125 units from the top of the section, its middle on the middle: the film holds the very same picture in the same place, a change here asks for the film again (development-docs/home-board/) */
 .ground { position: absolute; z-index: -1; top: 0; left: 50%; width: calc(2000 * var(--u)); height: calc(1125 * var(--u)); translate: -50% 0; pointer-events: none; }
-.ground picture { display: contents; }
-.ground img { display: block; width: 100%; height: 100%; max-width: none; }
 /* the recording begins at the very corner of the section, 70 units above the stage: the scene keeps its place whatever the words are */
 .scene { align-self: start; justify-self: start; padding-top: calc(70 * var(--u)); }
 /* the names as a plain list: only where the picture is too small to carry them */

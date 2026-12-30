@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
     // 458-3: шрифт сниппетов читается с диска (lib/snippet/render.mjs), сборщик сам его не находит.
     '/[lang]/**': ['./node_modules/@fontsource/inter/files/inter-*-normal.woff'],
   },
+  // Roma to the core, 3210 (2026-12-30): the text waited for twelve style files, and one that hung left a dark screen. The styles travel inside the HTML.
+  experimental: { inlineCss: true },
   turbopack: { root },
   serverExternalPackages: ["better-sqlite3"],
 

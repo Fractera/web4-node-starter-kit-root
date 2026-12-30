@@ -156,7 +156,7 @@ export default async function LangLayout({
         ))}
         {gaId && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
             <Script id="ga-init" strategy="afterInteractive">
               {/* Consent Mode v2: denied until the visitor accepts in the banner; an earlier choice (localStorage
                   `fractera-cookie-consent`, written by the banner) is applied before the first hit. */}

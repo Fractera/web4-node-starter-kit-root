@@ -66,7 +66,8 @@ for (const file of files) {
     if (!meta.width || !meta.height) continue;
 
     const tiny = await sharp(file)
-      .resize({ width: 12, withoutEnlargement: true })
+      // A background of the home stands behind a whole screen (Roma, 3210): 24 pixels, or the squares are seen.
+      .resize({ width: url.startsWith("/home/back/") ? 24 : 12, withoutEnlargement: true })
       .webp({ quality: 40 })
       .toBuffer();
 

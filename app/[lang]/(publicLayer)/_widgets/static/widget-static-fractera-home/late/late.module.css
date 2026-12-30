@@ -1,0 +1,17 @@
+/* A background that comes last (late-picture.client.tsx). Its place is given by whoever puts it there, so its own rules weigh nothing: `:where`.
+   `--late-at` — the point of the picture that stays in sight, `--late-size` — `cover`, or `100% 100%` where a film carries the same picture inside. */
+:where(.late) { position: absolute; inset: 0; pointer-events: none; }
+.soft, .real { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.soft { background: no-repeat var(--late-at, 50% 50%) / var(--late-size, cover); transition: opacity 0.7s linear 0.35s; }
+.real { opacity: 0; transition: opacity 0.7s linear; object-fit: cover; object-position: var(--late-at, 50% 50%); }
+.late[data-fill] { --late-size: 100% 100%; }
+.late[data-fill] .real { object-fit: fill; }
+.late[data-on] .real { opacity: 1; }
+.late[data-on] .soft { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .soft, .real { transition: none; } }
+
+/* The screens below the first one are laid out when their turn comes (wake.client.tsx), not all twenty-five before the first word is seen. The number is their usual height, only until they are drawn once. */
+.rest > :is(section, div):not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 108rem; }
+@media (min-width: 68.01rem) { .rest > :is(section, div):not(:first-child) { contain-intrinsic-size: auto 70rem; } }
+/* an address or a link that names a place in the page: every screen has its real height, or the place would move */
+.rest:has(:target) > :is(section, div):not(:first-child), .rest > :is(section, div)[data-awake]:not(:first-child) { content-visibility: visible; }

@@ -14,7 +14,7 @@ import { docLang } from "@/lib/menu/own-pages"
 import { BoardFilm, mainNames } from "../widget-static-fractera-home/architecture/board-film"
 import film from "../widget-static-fractera-home/architecture/hero.module.css"
 import root from "../widget-static-fractera-home/architecture/landing.module.css"
-import { NO_PICTURE } from "../widget-static-fractera-home/back"
+import { LatePicture } from "../widget-static-fractera-home/late/late-picture"
 import { LaunchButton } from "../widget-static-fractera-home/launch-button"
 import home from "../widget-static-fractera-home/home.module.css"
 import screen from "../widget-static-fractera-home/screens.module.css"
@@ -59,11 +59,7 @@ export function First({ lang, w, second }: { lang: string; w: ArchWords["hero"];
     <div data-block="ar010" className={cn(root.root, "dark")}>
       <section data-block="ar011" id="top" className={cn(film.hero, s.first)}>
         <div data-block="ar012" className={film.ground} aria-hidden>
-          <picture>
-            <source media="(max-width: 68rem)" srcSet={NO_PICTURE} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/home/back/board.avif" alt="" decoding="async" />
-          </picture>
+          <LatePicture name="board" fill first />
         </div>
         <div data-block="ar013" className={film.halves}>
           <div data-block="ar016" className={film.words}>

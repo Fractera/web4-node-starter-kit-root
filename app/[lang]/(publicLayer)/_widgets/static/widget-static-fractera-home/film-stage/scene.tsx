@@ -5,7 +5,7 @@
 // No blurred preview: the pictures are transparent, and next/image draws the preview of such a picture as a grey stain (seen on the live page, 2026-12-23).
 import { pictureAlt } from "@/lib/picture-alt"
 import Image from "next/image"
-import { NO_PICTURE } from "../back"
+import { LatePicture } from "../late/late-picture"
 import type { ControlWords } from "../words"
 import type { FilmWords } from "./films"
 import { FilmPlayer } from "./player.client"
@@ -36,11 +36,7 @@ export function FilmScene<K extends keyof FilmWords>({ film, lang, words, headin
 export function VideoScene({ film, lang, heading, spoken, hall, control }: Omit<Stills, "alt"> & { heading: string; spoken: string; hall: string; control: ControlWords }) {
   return (
     <FilmVideo src={`/home/${film}/${spoken}.mp4`} control={control}>
-      <picture>
-        <source media="(max-width: 68rem)" srcSet={NO_PICTURE} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/home/back/${hall}.avif`} alt="" loading="lazy" fetchPriority="low" decoding="async" className={v.hall} />
-      </picture>
+      <LatePicture name={hall} fill className={v.hall} />
       <StillPair film={film} lang={lang} alt={pictureAlt(heading)} />
     </FilmVideo>
   )

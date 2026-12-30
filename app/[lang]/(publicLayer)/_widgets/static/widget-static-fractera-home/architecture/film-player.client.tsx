@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { whenLoaded } from "../late/when-loaded"
 import type { ControlWords } from "../words"
 import f from "./board-film.module.css"
 
@@ -29,9 +30,9 @@ export function FilmPlayer({ lang, words, children }: { lang: string; words: Con
   useEffect(() => {
     const gate = window.matchMedia(GATE)
     const look = () => setAlive(gate.matches)
-    look()
+    const off = whenLoaded(look) // the text of the page first (3210)
     gate.addEventListener("change", look)
-    return () => gate.removeEventListener("change", look)
+    return () => { off(); gate.removeEventListener("change", look) }
   }, [])
 
   useEffect(() => {

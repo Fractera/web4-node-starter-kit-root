@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { whenLoaded } from "../late/when-loaded"
 import type { ControlWords } from "../words"
 import p from "./player.module.css"
 import v from "./video.module.css"
@@ -24,9 +25,9 @@ export function FilmVideo({ src, control, once = false, fit = v.film, children }
   useEffect(() => {
     const gate = window.matchMedia(GATE)
     const look = () => setAlive(gate.matches)
-    look()
+    const off = whenLoaded(look) // the text of the page first (3210)
     gate.addEventListener("change", look)
-    return () => gate.removeEventListener("change", look)
+    return () => { off(); gate.removeEventListener("change", look) }
   }, [])
 
   useEffect(() => {

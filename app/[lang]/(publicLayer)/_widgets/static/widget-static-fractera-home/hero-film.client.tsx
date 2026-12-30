@@ -4,6 +4,7 @@
 // film's code and Claire's day (public/home/film) are fetched after the page is painted, and the film takes the still's place at the same
 // first moment — the morning card, the board at the same minute — so nothing jumps. A film that cannot load leaves the still in place.
 import { useEffect, useState, type ReactNode } from "react"
+import { whenLoaded } from "./late/when-loaded"
 import type { FilmUi } from "./film-data"
 import type { FilmFiles, HeroLive } from "./hero-live.client"
 import type { HomeWords } from "./words"
@@ -19,12 +20,12 @@ export function HeroFilm({ lang, snippetDir, dir, words, ui, className, children
     if (!matchMedia(GATE).matches) return
     let alive = true
     const json = (name: string) => fetch(`${dir}/${name}-${lang}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${name}: ${r.status}`))))
-    Promise.all([import("./hero-live.client"), json("day"), json("scenes"), json("snippets")])
+    const off = whenLoaded(() => Promise.all([import("./hero-live.client"), json("day"), json("scenes"), json("snippets")])
       .then(([m, day, scenes, snippets]) => {
         if (alive) setFilm({ Live: m.HeroLive, files: { lang, day, scenes, snippets: snippets as Record<string, string>, snippetDir } })
       })
-      .catch(() => undefined) // the still stays
-    return () => { alive = false }
+      .catch(() => undefined)) // the still stays
+    return () => { alive = false; off() }
   }, [lang, snippetDir, dir])
   if (!film) return <>{children}</>
   const { Live, files } = film

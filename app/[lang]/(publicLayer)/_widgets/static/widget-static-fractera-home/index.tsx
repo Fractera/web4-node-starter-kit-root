@@ -14,13 +14,16 @@ import { HomeOrServer } from "./home-or-server"
 import { Compare, Final, Questions, Steps } from "./sections-b"
 import { Apps, Browser, Content, Mail, Market, Matter, Network, Posts, Proactive, Rivals, Site, Talk } from "./sections-c"
 import { Team } from "./team"
+import { Wake } from "./late/wake.client"
 import { homeWords } from "./words"
+import l from "./late/late.module.css"
 import s from "./home.module.css"
 
 export function FracteraHome({ lang }: { lang: string }) {
   const w = homeWords(lang)
   return (
-    <div data-block="hm001" className={cn("dark", s.page)}>
+    <div data-block="hm001" className={cn("dark", s.page, l.rest)}>
+      <Wake of="[data-block=hm001]" />
       <Hero lang={lang} w={w} />
       <Matter lang={lang} w={w} />
       <Site lang={lang} w={w} />
